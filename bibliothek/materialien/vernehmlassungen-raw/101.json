@@ -630,6 +630,35 @@
     },
     "cons": {
       "type": "uri",
+      "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/79/cons_1"
+    },
+    "status": {
+      "type": "uri",
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/1"
+    },
+    "titelDe": {
+      "type": "literal",
+      "xml:lang": "de",
+      "value": "Schaffung der rechtlichen Grundlagen für die Beteiligung des Bundes an der Beyond Gravity Holding AG"
+    },
+    "titelFr": {
+      "type": "literal",
+      "xml:lang": "fr",
+      "value": "Création des bases légales pour la participation de la Confédération à Beyond Gravity Holding SA"
+    },
+    "titelIt": {
+      "type": "literal",
+      "xml:lang": "it",
+      "value": "Creazione delle basi giuridiche per la partecipazione della Confederazione alla Beyond Gravity Holding SA"
+    }
+  },
+  {
+    "sr": {
+      "type": "literal",
+      "value": "101"
+    },
+    "cons": {
+      "type": "uri",
       "value": "https://fedlex.data.admin.ch/eli/dl/proj/6006/16/cons_1"
     },
     "status": {

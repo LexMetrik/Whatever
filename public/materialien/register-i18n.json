@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-11-01",
+  "erzeugt": "2026-12-01",
   "titel": {
     "BOTSCHAFT-2025-3067": {
       "fr": "Message concernant le programme d’allégement budgétaire 2027",
@@ -1637,6 +1637,18 @@
       "fr": "Message concernant la révision du Titre trente-deuxième du code des obligations (De la comptabilité commerciale)",
       "it": "Messaggio concernente la revisione del Titolo trentesimosecondo del Codice delle obbligazioni (Della contabilità commerciale)"
     },
+    "VERN-2026-101": {
+      "fr": "Modification de l’ordonnance relative à l’admission au séjour et à l’exercice d’une activité lucrative (OASA); Ouverture de la procédure de consultation",
+      "it": "Modifica dell’ordinanza sull’ammissione (OASA), il soggiorno e l’attività lucrativa; avvio della procedura di consultazione"
+    },
+    "VERN-2026-87": {
+      "fr": "Approbation et mise en oeuvre de la modification de l’Accord entre la Confédération suisse et l’Union européenne définissant des règles complémentaires relatives à l’instrument de soutien financier à la gestion des frontières et à la politique des visas, dans le cadre du fonds pour la gestion intégrée des frontières, pour la période 2021-2027; conclusion de l’échange de lettres",
+      "it": "Approvazione e attuazione della Scambio di lettere tra la Svizzera e l’Unione europea riguardante la modifica dell’Accordo tra la Confederazione Svizzera e l’Unione europea su disposizioni complementari in relazione allo strumento di sostegno finanziario per la gestione delle frontiere e la politica dei visti, nell’ambito del fondo per la gestione integrata delle frontiere, per il periodo 2021‒2027; conclusione dello scambio di note"
+    },
+    "VERN-2026-83": {
+      "fr": "Révision de la loi sur le CO2, concernant les véhicules, pour la période débutant en 2030, et de la loi sur l’énergie (étiquette du véhicule)",
+      "it": "Revisione della legge sul CO2 (veicoli) per il periodo successivo al 2030 e della legge federale sull’energia (etichetta per i veicoli)"
+    },
     "VERN-2026-68": {
       "fr": "Ordonnance modifiant diverses ordonnances de la prévoyance professionnelle en vue de la mise en œuvre des motions CSSS-E 22.3389, Ettlin Erich 24.3372 et Sil-berschmidt 24.3067",
       "it": "Ordinanza relativa alla modifica di diverse ordinanze della previdenza professionale, volta ad attuare le mozioni SGK-S 22.3389, Ettlin Erich 24.3372 e Silberschmidt 24.3067"
@@ -1648,6 +1660,10 @@
     "VERN-2026-24": {
       "fr": "Modification de la loi sur les produits chimiques (LChim) et de la loi sur les produits thérapeutiques (LPTh)",
       "it": "Modifica della legge sui prodotti chimici (LPChim) e della legge sugli agenti terapeutici (LATer)"
+    },
+    "VERN-2026-67": {
+      "fr": "Modification de la loi fédérale sur l’assurance-invalidité (Réforme d’intégration)",
+      "it": "Modifica della legge federale sull’assicurazione per l’invalidità (Riforma per l'integrazione)"
     },
     "VERN-2025-101": {
       "fr": "Révision du droit douanier, paquet d’ordonnances I (ordonnance définissant les tâches de l’OFDF, ordonnance sur les droits de douane et autres actes législatifs relevant ou non du droit fiscal)",
@@ -1673,22 +1689,6 @@
       "fr": "26.425 é Iv. pa. CIP-E. Modification de la Constitution concernant les Bilatérales III, projet 2 : Pratique Schubert",
       "it": "26.425 s Iv. pa. CIP-S. Adeguamento costituzionale concernente i Bilaterali III, progetto 2: prassi Schubert"
     },
-    "VERN-2026-34": {
-      "fr": "Modification de l’ordonnance relative à l’admission, au séjour et à l’exercice d’une activité lucrative (OASA): dématérialisation du système de déclaration dans le secteur de l’hébergement",
-      "it": "Modifica dell’ordinanza sull’ammissione, il soggiorno e l’attività lucrativa (OASA): digitalizzazione del sistema di notificazione nel settore alberghiero"
-    },
-    "VERN-2026-46": {
-      "fr": "Modification de l’ordonnance sur le registre foncier (Pièces justificatives relatives aux successions et aux trusts)",
-      "it": "Modifica dell’ordinanza sul registro fondiario (documenti giustificativi per successioni e trust)"
-    },
-    "VERN-2026-80": {
-      "fr": "Modification de l’ordonnance sur les règles de la circulation routière et de l’ordonnance réglant l’admission à la circulation routière, et édiction d’une ordonnance départementale visant à réglementer de manière uniforme l’accompagnement privé des convois exceptionnels",
-      "it": "Modifica dell’ordinanza sulle norme della circolazione stradale e dell’ordinanza sull’ammissione alla circolazione, nonché emanazione di un’ordinanza dipartimentale sul disciplinamento uniforme della scorta privata ai trasporti eccezionali"
-    },
-    "VERN-2026-49": {
-      "fr": "Modification de la loi sur les banques (mise en œuvre des mesures issues du rapport du Conseil fédéral sur la stabilité des banques et du rapport de la Commission d’enquête parlementaire)",
-      "it": "Modifica della legge sulle banche (attuazione delle misure definite nel rapporto del Consiglio federale sulla stabilità delle banche e nel rapporto della Commissione parlamentare d’inchiesta)"
-    },
     "VERN-2023-95": {
       "fr": "Révision du droit du nom (changement de nom)",
       "it": "Revisione del diritto del nome (cambiamento del nome)"
@@ -1701,9 +1701,17 @@
       "fr": "Modification du Code civil (Droit des successions: révision partielle et modernisation)",
       "it": "Modifica del Codice civile (Diritto successorio: revisione partiale e modernizzazione)"
     },
-    "VERN-2026-101": {
-      "fr": "Modification de l’ordonnance relative à l’admission au séjour et à l’exercice d’une activité lucrative (OASA)",
-      "it": "Modifica dell’ordinanza sull’ammissione (OASA), il soggiorno e l’attività lucrativa"
+    "VERN-2026-106": {
+      "fr": "Modification de l’ordonnance sur l’assurance-maladie et de l’ordonnance sur les prestations de l’assurance des soins (proches aidants)",
+      "it": "Modifica dell’ordinanza sull’assicurazione malattie e dell’ordinanza sulle prestazioni (familiari curanti)"
+    },
+    "VERN-2026-107": {
+      "fr": "Modifications d'ordonnances en raison de la modification de la loi fédérale sur la poursuite pour dettes et la faillite (Assainissement des dettes des personnes physiques)",
+      "it": "Modifiche ai regolamenti a seguito della modifica della Legge federale sulla esecuzione e sul fallimento (Procedura di risanamento per persone fisiche)"
+    },
+    "VERN-2026-110": {
+      "fr": "Avant-projet de loi fédérale sur les systèmes et modèles d’intelligence artificielle",
+      "it": "Avamprogetto di legge federale sui sistemi e sui modelli di intelligenza artificiale"
     },
     "VERN-2026-56": {
       "fr": "Modification de la loi fédérale sur l’assurance-maladie (LAMal) : contrats pluriannuels",
@@ -1721,33 +1729,25 @@
       "fr": "Reprise et mise en œuvre du règlement (UE) 2026/xxx établissant un système commun en matière de retour des ressortissants de pays tiers en séjour irrégulier dans l’Union, et abrogeant la directive 2008/115/CE du Parlement européen et du Conseil, la directive du Conseil 2001/40/CE et la décision du Conseil 2004/191/CE (développement de l’acquis de Schengen)",
       "it": "Recepimento e trasposizione del regolamento (UE) 2026/xxx che istituisce un sistema comune per il rimpatrio dei cittadini di paesi terzi il cui soggiorno nell’Unione è irregolare e che abroga la direttiva 2008/115/CE del Parlamento europeo e del Consiglio, la direttiva 2001/40/CE del Consiglio e la decisione 2004/191/CE del Consiglio (Sviluppo dell’acquis di Schengen)"
     },
-    "VERN-2026-67": {
-      "fr": "Modification de la loi fédérale sur l’assurance-invalidité (Réforme d’intégration)",
-      "it": "Modifica della legge federale sull’assicurazione per l’invalidità (Riforma per l'integrazione)"
-    },
     "VERN-2026-78": {
       "fr": "Révision partielle de l’Ordonnance réglant l’admission à la circulation routière (OAC) : Harmonisation des catégories de permis de conduire avec celles de l’UE et autres modifications",
       "it": "Revisione parziale dell’Ordinanza sull’ammissione alla circolazione (OAC): Armonizzazione delle categorie delle patenti di guida con quelle dell’UE e altre modifiche"
     },
+    "VERN-2026-79": {
+      "fr": "Création des bases légales pour la participation de la Confédération à Beyond Gravity Holding SA",
+      "it": "Creazione delle basi giuridiche per la partecipazione della Confederazione alla Beyond Gravity Holding SA"
+    },
     "VERN-2026-81": {
       "fr": "Révision partielle de sept ordonnances du droit de la circulation routière",
       "it": "Revisione parziale di sette ordinanze in materia di circolazione stradale"
-    },
-    "VERN-2026-83": {
-      "fr": "Révision de la loi sur le CO2, concernant les véhicules, pour la période débutant en 2030, et de la loi sur l'énergie (étiquette du véhicule)",
-      "it": "Revisione della legge sul CO2 (veicoli) per il periodo successivo al 2030 e della legge federale sull’energia (etichetta per i veicoli)"
-    },
-    "VERN-2026-87": {
-      "fr": "Approbation et mise en œuvre de la modification de l’accord entre la Confédération suisse et l’Union européenne définissant des règles complémentaires relatives à l’instrument de soutien financier à la gestion des frontières et à la politique des visas, dans le cadre du fonds pour la gestion intégrée des frontières, pour la période 2021-2027 ; conclusion de l’échange de lettres",
-      "it": "Approvazione e trasposizione nel diritto svizzero dell’accordo tra la Confederazione Svizzera e l’Unione europea su disposizioni complementari in relazione allo strumento di sostegno finanziario per la gestione delle frontiere e la politica dei visti, nell’ambito del fondo per la gestione integrata delle frontiere, per il periodo 2021‒2027; conclusione dello scambio di note e avvio della procedura di consultazione"
     },
     "VERN-2026-89": {
       "fr": "Révision totale de la loi fédérale relative à la Convention de La Haye sur l'adoption et aux mesures de protection de l'enfant en cas d'adoption internationale (LF-CLaH)",
       "it": "Revisione totale della legge federale relativa alla Convenzione dell’Aia sull’adozione e a provvedimenti per la protezione del minore nelle adozioni internazionali (LF-CAA)"
     },
     "VERN-2026-91": {
-      "fr": "Modification de la loi sur l'asile et de la loi sur les étrangers et l'intégration ainsi que de l’ordonnance relative à l’admission, au séjour et à l’exercice d’une activité lucrative (Stratégie en matière d'asile 2027)",
-      "it": "Modifica della legge sull’asilo e della legge sugli stranieri e sull’integrazione nonché dell’ ordinanza sull’ammissione, il soggiorno e l’attività lucrativa (Strategia in materia di asilo 2027)"
+      "fr": "Stratégie Asile 2027: loi fédérale sur le renforcement de la sécurité et de l’intégration et sur l’accélération des procédures dans le domaine de l’asile et des étrangers et modification de l’ordonnance relative à l’admission, au séjour et à l’exercice d’une activité lucrative",
+      "it": "Strategia Asilo 2027: legge federale sul rafforzamento della sicurezza e dell’integrazione nonché sull’accelerazione delle procedure nel settore dell’asilo e degli stranieri e modifica dell’ordinanza sull’ammissione, il soggiorno e l’attività lucra-tiva"
     },
     "VERN-2026-92": {
       "fr": "Suppression de la curatelle de portée générale - Modification du CC",
@@ -1761,45 +1761,25 @@
       "fr": "Reprise et mise en œuvre du règlement (UE) 2025/12 relatif à la collecte et à la transmission des données des dossiers passagers (API) afin d’améliorer et de faciliter les contrôles aux frontières extérieures, modifiant les règlements (UE) 2018/1726 et (UE) 2019/817 et abrogeant la directive 2004/82/CE du Conseil (développement de l’acquis de Schengen)",
       "it": "Recepimento e attuazione del regolamento (UE) 2025/12 relativo alla raccolta e alla trasmissione dei dati anticipati sui passeggeri aerei al fine di migliorare e agevolare i controlli alle frontiere esterne, che modifica i regolamenti (UE) 2018/1726 e (UE) 2019/817, nonché che abroga la direttiva 2004/82/CE del Consiglio (ulteriore sviluppo dell’acquis di Schengen)"
     },
-    "VERN-2026-73": {
-      "fr": "Iv.pa. 18.434 Punir enfin le pédopiégeage en ligne",
-      "it": "Iv.pa. 18.434 Rendere finalmente perseguibile l’adescamento in rete di minorenni"
+    "VERN-2026-34": {
+      "fr": "Modification de l’ordonnance relative à l’admission, au séjour et à l’exercice d’une activité lucrative (OASA): dématérialisation du système de déclaration dans le secteur de l’hébergement",
+      "it": "Modifica dell’ordinanza sull’ammissione, il soggiorno e l’attività lucrativa (OASA): digitalizzazione del sistema di notificazione nel settore alberghiero"
     },
-    "VERN-2026-21": {
-      "fr": "Modification 3b de la loi sur les produits thérapeutiques",
-      "it": "Modifica della legge sugli agenti terapeutici 3b"
+    "VERN-2026-46": {
+      "fr": "Modification de l’ordonnance sur le registre foncier (Pièces justificatives relatives aux successions et aux trusts)",
+      "it": "Modifica dell’ordinanza sul registro fondiario (documenti giustificativi per successioni e trust)"
+    },
+    "VERN-2026-80": {
+      "fr": "Modification de l’ordonnance sur les règles de la circulation routière et de l’ordonnance réglant l’admission à la circulation routière, et édiction d’une ordonnance départementale visant à réglementer de manière uniforme l’accompagnement privé des convois exceptionnels",
+      "it": "Modifica dell’ordinanza sulle norme della circolazione stradale e dell’ordinanza sull’ammissione alla circolazione, nonché emanazione di un’ordinanza dipartimentale sul disciplinamento uniforme della scorta privata ai trasporti eccezionali"
     },
     "VERN-2026-32": {
       "fr": "Révision partielle de l’Ordonnance sur les émoluments en matière d’état civil (OEEC)",
       "it": "Revisione parziale dell’Ordinanza sugli emolumenti in materia di stato civile (OESC)"
     },
-    "VERN-2026-53": {
-      "fr": "Modification de l’ordonnance n° 2 sur l’asile concernant les questions de financement (OA 2)",
-      "it": "Modifica dell’Ordinanza n. 2 sull’asilo relativa alle questioni finanziarie (OAsi 2)"
-    },
     "VERN-2026-43": {
       "fr": "Modification de la loi sur l’énergie: obligation de réaliser une installation de base pour la recharge de véhicules électriques (mise en œuvre de la motion 23.3936)",
       "it": "Modifica della legge federale sull’energia: obbligo di realizzare un’installazione di base per la ricarica dei veicoli elettrici (attuazione della mozione 23.3936)"
-    },
-    "VERN-2026-5": {
-      "fr": "Modification de la loi sur la TVA (LTVA) et de la loi fédérale sur les droits de timbre (LT) (Renforcer la compétitivité de l’économie suisse)",
-      "it": "Modifica della legge sull’IVA (LIVA) e della legge sulle tasse di bollo (LTB) (Rafforzare la competitività dell’economia svizzera)"
-    },
-    "VERN-2026-6": {
-      "fr": "Modification de l’ordonnance sur l’impôt anticipé, de l’ordonnance sur les droits de timbre, de l’ordonnance sur le dégrèvement des dividendes suisses payés dans les cas de participations importantes détenues par des sociétés étrangères et de l’ordonnance concernant la convention de double imposition américano-suisse du 2 octobre 1996 (renforcer la compétitivité de l’économie suisse)",
-      "it": "Modifica dell’ordinanza sull’imposta preventiva, dell’ordinanza concernente le tasse di bollo, dell’ordinanza concernente lo sgravio fiscale dei dividendi svizzeri da partecipazioni determinanti di società straniere e dell’ordinanza concernente la convenzione svizzero-americana di doppia imposizione (rafforzare la competitività dell’economia svizzera)"
-    },
-    "VERN-2026-19": {
-      "fr": "Modification de l’ordonnance du 20 décembre 1982 sur l’assurance-accidents (OLAA)",
-      "it": "Modifica dell'ordinanza del 20 dicembre 1982 sull'assicurazione contro gli infortuni (OAINF)"
-    },
-    "VERN-2025-100": {
-      "fr": "Modification de la loi sur les étrangers et l’intégration (Annonce des personnes ayant des besoins de conseil particuliers auprès d’un service d’orientation professionnelle, universitaire et de carrière)",
-      "it": "Modifica della legge federale sugli stranieri e la loro integrazione (Orientamento professionale, negli studi e nella carriera per persone ammesse nel quadro del ricongiungimento familiare)"
-    },
-    "VERN-2026-20": {
-      "fr": "Modification de la loi sur l’assurance-accidents (LAA)",
-      "it": "Modifica della legge sull’assicurazione contro gli infortuni (LAINF)"
     },
     "VERN-2026-22": {
       "fr": "Révision de l’ordonnance sur l’assurance-maladie (OAMal): Échange de données entre cantons et assureurs; assurés injoignables",
@@ -1809,17 +1789,37 @@
       "fr": "Révision de la loi fédérale sur l’assurance-maladie (LAMal): adaptation de la franchise",
       "it": "Revisione della legge federale sull'assicurazione malattie (LAMal): adeguamento della franchigia"
     },
-    "VERN-2025-77": {
-      "fr": "Modification de l’OAMal (2e volet de mesures visant à maîtriser les coûts – volet prestations de l’assurance-maladie)",
-      "it": "Modifica dell’OAMal (secondo pacchetto di misure di contenimento dei costi – pacchetto prestazioni dell’assicurazione malattie)"
-    },
     "VERN-2021-20": {
       "fr": "Dispositions d’exécution relatives à la modification de la loi sur les stupéfiants (médicaments à base de cannabis)",
       "it": "Diritto di esecuzione (modifica dell’OCStup e dell’OEStup-DFI) concernente la modifica della legge federale sugli stupefacenti (medicamenti a base di canapa)"
     },
+    "VERN-2026-49": {
+      "fr": "Modification de la loi sur les banques (mise en œuvre des mesures issues du rapport du Conseil fédéral sur la stabilité des banques et du rapport de la Commission d’enquête parlementaire)",
+      "it": "Modifica della legge sulle banche (attuazione delle misure definite nel rapporto del Consiglio federale sulla stabilità delle banche e nel rapporto della Commissione parlamentare d’inchiesta)"
+    },
+    "VERN-2026-73": {
+      "fr": "Iv.pa. 18.434 Punir enfin le pédopiégeage en ligne",
+      "it": "Iv.pa. 18.434 Rendere finalmente perseguibile l’adescamento in rete di minorenni"
+    },
+    "VERN-2026-21": {
+      "fr": "Modification 3b de la loi sur les produits thérapeutiques",
+      "it": "Modifica della legge sugli agenti terapeutici 3b"
+    },
     "VERN-2026-8": {
       "fr": "Loi fédérale sur la réforme du Ministère public de la Confédération et de son Autorité de surveillance et sur les modifications de la juridiction fédérale",
       "it": "Legge federale che riforma il Ministero pubblico della Confederazione e la sua autorità di vigilanza e modifica la giurisdizione federale"
+    },
+    "VERN-2026-53": {
+      "fr": "Modification de l’ordonnance n° 2 sur l’asile concernant les questions de financement (OA 2)",
+      "it": "Modifica dell’Ordinanza n. 2 sull’asilo relativa alle questioni finanziarie (OAsi 2)"
+    },
+    "VERN-2026-5": {
+      "fr": "Modification de la loi sur la TVA (LTVA) et de la loi fédérale sur les droits de timbre (LT) (Renforcer la compétitivité de l’économie suisse)",
+      "it": "Modifica della legge sull’IVA (LIVA) e della legge sulle tasse di bollo (LTB) (Rafforzare la competitività dell’economia svizzera)"
+    },
+    "VERN-2026-6": {
+      "fr": "Modification de l’ordonnance sur l’impôt anticipé, de l’ordonnance sur les droits de timbre, de l’ordonnance sur le dégrèvement des dividendes suisses payés dans les cas de participations importantes détenues par des sociétés étrangères et de l’ordonnance concernant la convention de double imposition américano-suisse du 2 octobre 1996 (renforcer la compétitivité de l’économie suisse)",
+      "it": "Modifica dell’ordinanza sull’imposta preventiva, dell’ordinanza concernente le tasse di bollo, dell’ordinanza concernente lo sgravio fiscale dei dividendi svizzeri da partecipazioni determinanti di società straniere e dell’ordinanza concernente la convenzione svizzero-americana di doppia imposizione (rafforzare la competitività dell’economia svizzera)"
     },
     "VERN-2026-58": {
       "fr": "23.443 n Iv. pa. Addor. Expulsion des étrangers criminels. Pour une pesée des intérêts conforme au bon sens",
@@ -1853,6 +1853,10 @@
       "fr": "21.464 é Iv. pa. Zopfi. Adapter les articles 276 CP et 98 CPM à la situation actuelle en vue de renforcer la liberté d'expression",
       "it": "21.464 s Iv. pa. Zopfi. Adeguare l’articolo 276 CP e l’articolo 98 CPM alla realtà attuale al fine di rafforzare la libertà di espressione"
     },
+    "VERN-2025-100": {
+      "fr": "Modification de la loi sur les étrangers et l’intégration (Annonce des personnes ayant des besoins de conseil particuliers auprès d’un service d’orientation professionnelle, universitaire et de carrière)",
+      "it": "Modifica della legge federale sugli stranieri e la loro integrazione (Orientamento professionale, negli studi e nella carriera per persone ammesse nel quadro del ricongiungimento familiare)"
+    },
     "VERN-2025-124": {
       "fr": "Modification de la loi fédérale sur les recueils du droit fédéral et la Feuille fédérale (Loi sur les publications officielles, LPubl)",
       "it": "Modifica della legge federale sulle raccolte del diritto federale e sul Foglio federale (Legge sulle pubblicazioni ufficiali, LPubb)"
@@ -1860,10 +1864,6 @@
     "VERN-2025-58": {
       "fr": "Modification de la loi fédérale sur l’acquisition d’immeubles par des personnes à l’étranger",
       "it": "Modifica della legge federale sull’acquisto di fondi da parte di persone all’estero"
-    },
-    "VERN-2025-116": {
-      "fr": "Contre-projet indirect (Loi fédérale sur la gestion durable des entreprises) à l’initiative populaire « Pour des grandes entreprises responsables – pour la protection de l’être humain et de l’environnement »",
-      "it": "Controprogetto indiretto (Legge federale sulla gestione sostenibile delle imprese) all'iniziativa popolare «Per grandi imprese responsabili – a tutela dell’essere umano e dell'ambiente»"
     },
     "VERN-2026-18": {
       "fr": "Modification de l’ordonnance du 27 juin 1995 sur l’assurance-maladie (OAMal) et révision totale de l’ordonnance sur le calcul des coûts et le classement des prestations par les hôpitaux, les maisons de naissance et les établissements médico sociaux dans l’assurance-maladie (OCP) – Mise en œuvre de la modification de la loi fédérale du 18 mars 1994 sur l’assurance-maladie (LAMal) relative au financement uniforme des prestations",
@@ -1889,10 +1889,6 @@
       "fr": "Paquet d’ordonnances environnementales de l’automne 2026",
       "it": "Pachetto d’ordinanze in materie ambientale, autunno 2026"
     },
-    "VERN-2025-99": {
-      "fr": "Révision partielle de la loi sur les télécommunications (LTC) dans le domaine de la téléphonie mobile",
-      "it": "Revisione parziale della legge sulle telecomunicazioni (LTC) nel settore della radiocomunicazione mobile"
-    },
     "VERN-2025-42": {
       "fr": "Loi fédérale sur l’imposition séparée des gains provenant de jeux d’argent au domicile fiscal au moment de la détermination du résultat (mise en œuvre mo. Zanetti 23.3701)",
       "it": "Legge federale sull’imposizione separata delle vincite da giochi in denaro al domicilio fiscale al momento dell’ottenimento del risultato (attuazione mo. Zanetti 23.3701)"
@@ -1912,10 +1908,6 @@
     "VERN-2025-37": {
       "fr": "Modification de la loi fédérale sur les établissements financiers",
       "it": "Modifica della legge federale sugli istituti finanziari"
-    },
-    "VERN-2024-82": {
-      "fr": "Modification de la loi fédérale sur les étrangers et l’intégration (réglementation spéciale pour les voyages à l’étranger effectués par des personnes en provenance d’Ukraine titulaires du statut de protection S)",
-      "it": "Modifica della legge federale sugli stranieri e la loro integrazione (regolamentazione speciale per i viaggi all’estero di persone provenienti dall’Ucraina con statuto di protezione S)"
     },
     "VERN-2025-65": {
       "fr": "Modification des ordonnances d’exécution relatifs aux restrictions de voyage à l'étranger (ODV, OASA, OEV, OERE et OA 1)",
@@ -2029,6 +2021,18 @@
       "fr": "13.426 Iv.pa. Renouvellement tacite des contrats de services. Améliorer l'information et la protection des consommateurs et des consommatrices",
       "it": "13.426 Iv.pa. Rinnovo tacito dei contratti di servizi. Migliorare l'informazione e la protezione dei consumatori"
     },
+    "VERN-2026-19": {
+      "fr": "Modification de l’ordonnance du 20 décembre 1982 sur l’assurance-accidents (OLAA)",
+      "it": "Modifica dell'ordinanza del 20 dicembre 1982 sull'assicurazione contro gli infortuni (OAINF)"
+    },
+    "VERN-2025-116": {
+      "fr": "Contre-projet indirect (Loi fédérale sur la gestion durable des entreprises) à l’initiative populaire « Pour des grandes entreprises responsables – pour la protection de l’être humain et de l’environnement »",
+      "it": "Controprogetto indiretto (Legge federale sulla gestione sostenibile delle imprese) all'iniziativa popolare «Per grandi imprese responsabili – a tutela dell’essere umano e dell'ambiente»"
+    },
+    "VERN-2026-20": {
+      "fr": "Modification de la loi sur l’assurance-accidents (LAA)",
+      "it": "Modifica della legge sull’assicurazione contro gli infortuni (LAINF)"
+    },
     "VERN-2026-17": {
       "fr": "25.434 Droits d'auteur. Pour une gestion claire des droits lors de concerts",
       "it": "25.434 Diritti d'autore. Per una gestione trasparente dei diritti durante i concerti"
@@ -2061,6 +2065,10 @@
       "fr": "Révision de l’ordonnance sur l’assurance-accidents (OLAA)",
       "it": "Ordinanza sull’assicurazione contro gli infortuni (OAINF)"
     },
+    "VERN-2025-99": {
+      "fr": "Révision partielle de la loi sur les télécommunications (LTC) dans le domaine de la téléphonie mobile",
+      "it": "Revisione parziale della legge sulle telecomunicazioni (LTC) nel settore della radiocomunicazione mobile"
+    },
     "VERN-2025-95": {
       "fr": "Placement des avoirs de libre passage de l’institution supplétive (modification de la LPP)",
       "it": "Investimento di fondi di libero passaggio dell’istituto collettore (modifica della LPP)"
@@ -2069,9 +2077,17 @@
       "fr": "Révision totale de la loi fédérale sur les entreprises d'armement de la Confédération (LEAC) et transformation de RUAG MRO en une société anonyme de droit public",
       "it": "Revisione totale della legge federale sulle imprese di armamento della Confederazione (LAAC) e trasformazione della RUAG MRO in una società anonima di diritto speciale"
     },
+    "VERN-2025-77": {
+      "fr": "Modification de l’OAMal (2e volet de mesures visant à maîtriser les coûts – volet prestations de l’assurance-maladie)",
+      "it": "Modifica dell’OAMal (secondo pacchetto di misure di contenimento dei costi – pacchetto prestazioni dell’assicurazione malattie)"
+    },
     "VERN-2025-84": {
       "fr": "Instauration d’une journée d’information obligatoire pour les Suissesses : révision partielle de la Constitution et des dispositions légales associées",
       "it": "Introduzione di una giornata informativa obbligatoria per le Svizzere: revisione parziale della Costituzione federale nonché delle relative disposizioni di legge"
+    },
+    "VERN-2024-82": {
+      "fr": "Modification de la loi fédérale sur les étrangers et l’intégration (réglementation spéciale pour les voyages à l’étranger effectués par des personnes en provenance d’Ukraine titulaires du statut de protection S)",
+      "it": "Modifica della legge federale sugli stranieri e la loro integrazione (regolamentazione speciale per i viaggi all’estero di persone provenienti dall’Ucraina con statuto di protezione S)"
     },
     "VERN-2025-34": {
       "fr": "Projet d’ordonnance sur les données relatives aux passagers aériens et modification d’autres ordonnances",
