@@ -322,22 +322,32 @@
     },
     "status": {
       "type": "uri",
-      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/1"
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/2"
     },
     "titelDe": {
       "type": "literal",
       "xml:lang": "de",
-      "value": "Änderung der Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit (VZAE)"
+      "value": "Änderung der Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit (VZAE); Eröffnung des Vernehmlassungsverfahrens"
     },
     "titelFr": {
       "type": "literal",
       "xml:lang": "fr",
-      "value": "Modification de l’ordonnance relative à l’admission au séjour et à l’exercice d’une activité lucrative (OASA)"
+      "value": "Modification de l’ordonnance relative à l’admission au séjour et à l’exercice d’une activité lucrative (OASA); Ouverture de la procédure de consultation"
     },
     "titelIt": {
       "type": "literal",
       "xml:lang": "it",
-      "value": "Modifica dell’ordinanza sull’ammissione (OASA), il soggiorno e l’attività lucrativa"
+      "value": "Modifica dell’ordinanza sull’ammissione (OASA), il soggiorno e l’attività lucrativa; avvio della procedura di consultazione"
+    },
+    "start": {
+      "type": "literal",
+      "datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "value": "2026-11-18"
+    },
+    "ende": {
+      "type": "literal",
+      "datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "value": "2027-03-05"
     }
   },
   {
@@ -380,7 +390,7 @@
     },
     "status": {
       "type": "uri",
-      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/2"
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/3"
     },
     "titelDe": {
       "type": "literal",
@@ -424,17 +434,17 @@
     "titelDe": {
       "type": "literal",
       "xml:lang": "de",
-      "value": "Änderung des Asylgesetzes und des Ausländer- und Integrationsgesetzes sowie der Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit (Asylstrategie 2027)"
+      "value": "Asylstrategie 2027: Bundesgesetz über die Stärkung der Sicherheit und der Integrati-on sowie über die Beschleunigung der Verfahren im Asyl- und Ausländerbereich und Änderung der Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit"
     },
     "titelFr": {
       "type": "literal",
       "xml:lang": "fr",
-      "value": "Modification de la loi sur l'asile et de la loi sur les étrangers et l'intégration ainsi que de l’ordonnance relative à l’admission, au séjour et à l’exercice d’une activité lucrative (Stratégie en matière d'asile 2027)"
+      "value": "Stratégie Asile 2027: loi fédérale sur le renforcement de la sécurité et de l’intégration et sur l’accélération des procédures dans le domaine de l’asile et des étrangers et modification de l’ordonnance relative à l’admission, au séjour et à l’exercice d’une activité lucrative"
     },
     "titelIt": {
       "type": "literal",
       "xml:lang": "it",
-      "value": "Modifica della legge sull’asilo e della legge sugli stranieri e sull’integrazione nonché dell’ ordinanza sull’ammissione, il soggiorno e l’attività lucrativa (Strategia in materia di asilo 2027)"
+      "value": "Strategia Asilo 2027: legge federale sul rafforzamento della sicurezza e dell’integrazione nonché sull’accelerazione delle procedure nel settore dell’asilo e degli stranieri e modifica dell’ordinanza sull’ammissione, il soggiorno e l’attività lucra-tiva"
     }
   },
   {

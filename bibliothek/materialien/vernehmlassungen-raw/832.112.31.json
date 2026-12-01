@@ -123,6 +123,35 @@
     },
     "cons": {
       "type": "uri",
+      "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/106/cons_1"
+    },
+    "status": {
+      "type": "uri",
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/1"
+    },
+    "titelDe": {
+      "type": "literal",
+      "xml:lang": "de",
+      "value": "Änderung der Verordnung über die Krankenversicherung sowie der Krankenpflege-Leistungsverordnung (Pflegende Angehörige)"
+    },
+    "titelFr": {
+      "type": "literal",
+      "xml:lang": "fr",
+      "value": "Modification de l’ordonnance sur l’assurance-maladie et de l’ordonnance sur les prestations de l’assurance des soins (proches aidants)"
+    },
+    "titelIt": {
+      "type": "literal",
+      "xml:lang": "it",
+      "value": "Modifica dell’ordinanza sull’assicurazione malattie e dell’ordinanza sulle prestazioni (familiari curanti)"
+    }
+  },
+  {
+    "sr": {
+      "type": "literal",
+      "value": "832.112.31"
+    },
+    "cons": {
+      "type": "uri",
       "value": "https://fedlex.data.admin.ch/eli/dl/proj/2025/78/cons_1"
     },
     "status": {

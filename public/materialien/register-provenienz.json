@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-11-01",
+  "erzeugt": "2026-12-01",
   "eintraege": {
     "ESTV-KS-DBG-5A": {
       "sha": "394a1b86f4be4483680f2d32241be25826662b9f8d28ada6850b41e7df254fcc"
@@ -12720,6 +12720,15 @@
         }
       ]
     },
+    "VERN-2026-101": {
+      "sha": "4da97c47a62633fb15b6186f88343e10fb7b85839b218b5104dd7d9a78c33664"
+    },
+    "VERN-2026-87": {
+      "sha": "ec063a1d66a7303dd98932b55dd95b02b3b2af3f25101b97aed399d8de71c2f2"
+    },
+    "VERN-2026-83": {
+      "sha": "873beeb92b521efde099ac02be9a4c63101bafacd472862ee703828d2a7c4397"
+    },
     "VERN-2026-68": {
       "sha": "8d8cad282e3b004820bffcd5da4ad246530fba2f6300e1de19d505788f88e286"
     },
@@ -12728,6 +12737,9 @@
     },
     "VERN-2026-24": {
       "sha": "0d88e96f3df7c37caf1bf4d5587c9a8ebeb39d3c65980cadf8a373321b155726"
+    },
+    "VERN-2026-67": {
+      "sha": "d3140199fa74c776cf64aaf773b084f0f380c22c50bb81cce422a9828553c900"
     },
     "VERN-2025-101": {
       "sha": "71081a2f60e590c6eada0a9722a8e9d7e17f496a1501bdbcfb4ce69fee09ba63"
@@ -12747,18 +12759,6 @@
     "VERN-2026-102": {
       "sha": "c4b589bfcfe8c58149f41dfb77515c0ad891ac21043e4a6e2f7144b1c24bece8"
     },
-    "VERN-2026-34": {
-      "sha": "abb5ada74b3a295aa7aa696df9c367caea69d5125e604b659bb1d20f7bf81b3e"
-    },
-    "VERN-2026-46": {
-      "sha": "38251d529ba160c773f594ba7a5dc2a7e5197beeb76c957fb075a2c333be2048"
-    },
-    "VERN-2026-80": {
-      "sha": "deafd8faa97268eaceea86a5f3c35c63e609b75325ac17466197269c020239a4"
-    },
-    "VERN-2026-49": {
-      "sha": "8d1f39d2de92821b0e059b20c2a7b079c7ff3bb716cadfc1a024c5530dc349f4"
-    },
     "VERN-2023-95": {
       "sha": "2c42814838f7e08db1986df00bf4a54756c64cbe7ca76b2d797f8192550bce92"
     },
@@ -12768,8 +12768,14 @@
     "VERN-2025-115": {
       "sha": "14bd792b4ed6fc30320c01dac143d548196a16df057b0623ca7997319cdcdf28"
     },
-    "VERN-2026-101": {
-      "sha": "b7173e3552727b2f7065c6d7fd0fd63fca7273ec88dffde6f6d776899373c065"
+    "VERN-2026-106": {
+      "sha": "9d33774ed33e966b09431bd9d717119b09f66005df3abc6ad82cb06eceae1fbd"
+    },
+    "VERN-2026-107": {
+      "sha": "09319e09442a785a246e35db8e107288145000e1ac45b166adc7b5bb113c3e31"
+    },
+    "VERN-2026-110": {
+      "sha": "7db519e45b36966d0c4d4ce1b7213c2a9bb06f39a2eb0caf8b8f592c2ae15b01"
     },
     "VERN-2026-56": {
       "sha": "f6311099d2a7e73fb5d48fc20f01ee03a43867899bc935fe758277c2acdf85ab"
@@ -12783,26 +12789,20 @@
     "VERN-2026-62": {
       "sha": "175d8da5dc1ea29d419a5be6e3e0e322875316e4f88e82c67654f22b9dd37019"
     },
-    "VERN-2026-67": {
-      "sha": "589aa9be4b2f80725c2f18ba96d46bf9c4d40e3917a663e7246089f174c0fd8c"
-    },
     "VERN-2026-78": {
       "sha": "379df1f1b1dda41b6c3a94166d0d99f310253e7475c2407f426198ed8fd963fd"
     },
+    "VERN-2026-79": {
+      "sha": "77a806e60bd150dbf3d7c687ce405ce64c296955eb541b1d529ca27211ca4f0a"
+    },
     "VERN-2026-81": {
       "sha": "9f571834db5a60c77b1667db8b24222579f004c6a0c10f905cea55660ec27eda"
-    },
-    "VERN-2026-83": {
-      "sha": "44dfd878e8ec68107aad54b0170bbdb49b14e117ddf2b2da5fd8fee3590b3b71"
-    },
-    "VERN-2026-87": {
-      "sha": "468cb18cc0836d6895606502de0f62a5a4146334f86c97c432fa0c2efbdffe3a"
     },
     "VERN-2026-89": {
       "sha": "f563e155a76e71d76d599502519dd531b20d4ba4304f25859813a12a153fe9ec"
     },
     "VERN-2026-91": {
-      "sha": "28b2cb0a7072c569e9f0d9ace09133b2c7e8686278830870a114a6d68005c035"
+      "sha": "5e85f3ae44b7a134b7dc5850f7d0fc6bf9d526365112c03d2d939ee32ff3f67c"
     },
     "VERN-2026-92": {
       "sha": "35ea6703a5204ec082ce08f8542a67c9820e91a27087f4ad675907ea0cfa0788"
@@ -12813,35 +12813,20 @@
     "VERN-2026-99": {
       "sha": "e852f011dd999041f215dfc912a4c1007f750a7e796f11dbbafc3edcc3bd0325"
     },
-    "VERN-2026-73": {
-      "sha": "c77fc8b76dc2a0f153f9688fd03fbdfe10ef211e02dd2b1732a6aa42c61bc526"
+    "VERN-2026-34": {
+      "sha": "42dbb690b047ab0190e54887bc93b5a95e7a0e08c25bd66572bf44eb7d52d767"
     },
-    "VERN-2026-21": {
-      "sha": "62f7cfc46ad9377a8fdd4a5e0d1ba90fb06aa46e96e29ab1793fc18a852bef34"
+    "VERN-2026-46": {
+      "sha": "de205a27be7680028f73908b65105788607ff4debda0686040c2cedf501781f3"
+    },
+    "VERN-2026-80": {
+      "sha": "c390d9a4c92b7d44ca9a9e48810edb7cfd0cfc499f9649263a910e29cbff8ee9"
     },
     "VERN-2026-32": {
       "sha": "472cd8135ec2a98af6f3b89ddbd21d1b559f323cd5e63b09202aaf9f64a8cc75"
     },
-    "VERN-2026-53": {
-      "sha": "ff2d336c5398f8286ce928564343cde54df075f583d4a554b946102fa7f1db6f"
-    },
     "VERN-2026-43": {
       "sha": "b1fb469fa0d5deb2aebc8ce353bc1d2d897f7f2fc52d718e9f3817c44bf90735"
-    },
-    "VERN-2026-5": {
-      "sha": "bf893bcc0bfd8d1d1121791fd559c2a4edf0bcb324fa930d51f0a7a9f638cb00"
-    },
-    "VERN-2026-6": {
-      "sha": "9cea203884187a3db42778e2b9bec7463ee496570b4f16b08b64e27c39234d34"
-    },
-    "VERN-2026-19": {
-      "sha": "3d0857c0a1f3aca05d5f4263681c4694947cc85e983ad01495e2389a5106380e"
-    },
-    "VERN-2025-100": {
-      "sha": "22a4ef06f0fce96e469e73c7f9d5e06b3de69ea5bcde11a098ad2d82d72d879d"
-    },
-    "VERN-2026-20": {
-      "sha": "7e51b19306e0fe377bad411c9d7ee99c637059174475f355c5172cc91c0f2b77"
     },
     "VERN-2026-22": {
       "sha": "bbcfad889a75fb8448d1d4ca05495bef67fb8dfc313942ef2bc368f7115350fa"
@@ -12849,14 +12834,29 @@
     "VERN-2025-103": {
       "sha": "1b2f5df0b2d0382cd10789948074069a2f0fa609b6f0b9f2c6cf29f69a2aa7a4"
     },
-    "VERN-2025-77": {
-      "sha": "80f2e97b242418bec9e6b536f57f8f7b960301f668f90de8eaa54f28bfcb07f5"
-    },
     "VERN-2021-20": {
       "sha": "3c710256ba571bf1971be5e5dbe74505957e9de0103e011414258d340b99d770"
     },
+    "VERN-2026-49": {
+      "sha": "b21f4ad35fa481622daa0c15b20fa90d0ab6347f012734364801a1d15909c65f"
+    },
+    "VERN-2026-73": {
+      "sha": "a517a3a9c3b1870e45b25b4a58b6778e3f28459fe9341cf3209159721b80146b"
+    },
+    "VERN-2026-21": {
+      "sha": "d210d06d0a7bc49e0b4586919119621861acb6cdc34df7e0acb057f85ca8e42f"
+    },
     "VERN-2026-8": {
       "sha": "de1c43df126214165dd09623793c2a3db6b4380daaa6ecfb0e82669362b67cfe"
+    },
+    "VERN-2026-53": {
+      "sha": "fc27c4d5aa5b68d4ce8714153e234b91b09881c0e80363545705490137ca4b86"
+    },
+    "VERN-2026-5": {
+      "sha": "a06867dac701f5144e78186653e8199fa3e421f54a121754ecf315b67f740a96"
+    },
+    "VERN-2026-6": {
+      "sha": "9c2ab653806d169b8a628bdd31b8eb897ef7a49b4203b91679b8e75ba1190d9c"
     },
     "VERN-2026-58": {
       "sha": "9135ef678968a486627e453fd0c7bfc989d7bc19891ff6f356b6f1c26ba2b8a5"
@@ -12882,14 +12882,14 @@
     "VERN-2026-44": {
       "sha": "8320d70c6b453b4d526303785a0dbe710f4430c8d8840588ff36420bf1b1f240"
     },
+    "VERN-2025-100": {
+      "sha": "7f34b2ad0b3e225609c6270d326931cf0c5ffdfc78477664c859ed54fa576c8b"
+    },
     "VERN-2025-124": {
       "sha": "53fadd383c490520672c156040626490924cbddb31463f4f3664915149e4221b"
     },
     "VERN-2025-58": {
       "sha": "f581ddfada45907bca4d6cbd9013b290b5519c88d6dbdc77369dcee28b657f8b"
-    },
-    "VERN-2025-116": {
-      "sha": "4e28c0bdc3dc0fff391d0c595e3683f683d81e58b21d7f519d869f50626f718e"
     },
     "VERN-2026-18": {
       "sha": "db971c8f94ec2e3a189f22d808126abe304bb4ef2b22ab4fbc65e062e17e9698"
@@ -12909,9 +12909,6 @@
     "VERN-2025-123": {
       "sha": "22d4fd4c832e94d5314aa415b8090c16fdfd6468f82ffd69b7be1b4f00cc2a20"
     },
-    "VERN-2025-99": {
-      "sha": "cbe9e87e3a376846f84ceb573172805cd72471c9e258b63707750cbb30923b54"
-    },
     "VERN-2025-42": {
       "sha": "2d3c3df94bbf37139b1f11db6f0a3036db1fca7d7a8fe0c372011580c7d180c5"
     },
@@ -12926,9 +12923,6 @@
     },
     "VERN-2025-37": {
       "sha": "5b4f317c204a89b6ff28bd47764f5f493e783addcb922e689289f3d893ec02db"
-    },
-    "VERN-2024-82": {
-      "sha": "91e85b234f3f57a755ea54f3935e4b6759628761f1c600974c998b0ad824e643"
     },
     "VERN-2025-65": {
       "sha": "ad34ab93b8fdb30cb0d56e415b03f4f2e269f16a504274c28e74eaa30e721413"
@@ -13014,6 +13008,15 @@
     "VERN-6017-44": {
       "sha": "1571a8bb2c0758c106098946325557ee9bedebc772900e854e1482b40e418cc5"
     },
+    "VERN-2026-19": {
+      "sha": "1639d7402c4d889cd09d57c522545e64cdc22327621250965ed3a64c1593faf5"
+    },
+    "VERN-2025-116": {
+      "sha": "dbe59bb7f2a8aba2e126f7c3a729539e9f9f3de30ee4ec8ad88355478d2ef5df"
+    },
+    "VERN-2026-20": {
+      "sha": "2dcf63b325cb2dead4f862b6c5c6f572997ef985ffa22d8aa125a58c019af884"
+    },
     "VERN-2026-17": {
       "sha": "b914bb887382c8e47e03ca22eb07fdd0c05819f6bdf3b31f198be1c7b62dba63"
     },
@@ -13038,14 +13041,23 @@
     "VERN-2025-105": {
       "sha": "a712e72574933f1a7cbe629136f553a81cb72c407ae41b10bb6f7422ce207dcf"
     },
+    "VERN-2025-99": {
+      "sha": "e29a2930840958375a36c7d0cbe7b1e2552bfd8675aeecf91472f033b907b9d6"
+    },
     "VERN-2025-95": {
       "sha": "566ce5f16e29cad3a7419abdafd9c7b565eefb5592b17b2f382bfce384eb41ed"
     },
     "VERN-2025-92": {
       "sha": "9dd9563ded09b190ab0c2d06887d86bc511eddfdc2ce543ad8c96369582db316"
     },
+    "VERN-2025-77": {
+      "sha": "f49c61bfc2846e054a18f94a4e622728f92c67d11a858b012b940bebd761b8e8"
+    },
     "VERN-2025-84": {
       "sha": "51b4a923943ea6eb2b5125850b1ad9088e8ad0ba3532d3e19fabcae8e431830c"
+    },
+    "VERN-2024-82": {
+      "sha": "ddd3499457591d861ab2648da3f71670b5fe1b0180e24310e9b7f7b81a3c12ec"
     },
     "VERN-2025-34": {
       "sha": "b313c3cdaf70368c3cd26df50879c56fc38d739ab9d755f4ef3b8eeb8f5552af"

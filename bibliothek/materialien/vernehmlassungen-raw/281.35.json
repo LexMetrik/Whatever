@@ -37,5 +37,34 @@
       "datatype": "http://www.w3.org/2001/XMLSchema#date",
       "value": "2018-07-13"
     }
+  },
+  {
+    "sr": {
+      "type": "literal",
+      "value": "281.35"
+    },
+    "cons": {
+      "type": "uri",
+      "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/107/cons_1"
+    },
+    "status": {
+      "type": "uri",
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/1"
+    },
+    "titelDe": {
+      "type": "literal",
+      "xml:lang": "de",
+      "value": "Verordnungsänderungen aufgrund der Änderung des Bundesgesetzes über Schuldbetreibung und Konkurs (Sanierungsverfahren für natürliche Personen)"
+    },
+    "titelFr": {
+      "type": "literal",
+      "xml:lang": "fr",
+      "value": "Modifications d'ordonnances en raison de la modification de la loi fédérale sur la poursuite pour dettes et la faillite (Assainissement des dettes des personnes physiques)"
+    },
+    "titelIt": {
+      "type": "literal",
+      "xml:lang": "it",
+      "value": "Modifiche ai regolamenti a seguito della modifica della Legge federale sulla esecuzione e sul fallimento (Procedura di risanamento per persone fisiche)"
+    }
   }
 ]
