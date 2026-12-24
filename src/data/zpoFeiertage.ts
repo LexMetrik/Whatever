@@ -407,9 +407,15 @@ const BEDINGT_BESCHREIBUNG: Record<BedingteArt, string> = {
     'im Kanton SO ein Feiertag nach Ruhetagsgesetz SO § 2 Abs. 1 lit. b (BGS 512.41), jedoch «mit Ausnahme '
     + 'Bezirk Bucheggberg»; ohne diese Ausnahme ist er Feiertag für Fristen nach der ZPO (EG ZPO SO § 22 Abs. 2, '
     + 'BGS 221.2), der StPO (EG StPO SO § 10bis, BGS 321.3) und im kantonalen Verwaltungsverfahren (VRG SO '
-    + '§ 9 Abs. 1, BGS 124.11); für andere Fristen sagen diese Bestimmungen es nicht ausdrücklich. Liegt der massgebende '
-    + 'Wohnsitz oder Sitz im Bezirk Bucheggberg, zählt er sonst möglicherweise nicht',
+    + '§ 9 Abs. 1, BGS 124.11); für andere Fristen sagen diese Bestimmungen es nicht ausdrücklich. EG StPO '
+    + '§ 10bis und VRG § 9 Abs. 1 nennen ihn erst seit 1.3.2015, EG ZPO § 22 Abs. 2 seit 1.1.2011',
 };
+
+/** Massgebender Ort je Kontext: Art. 78 Abs. 1 OR knüpft an den Erfüllungsort an, nicht an Wohnsitz/Sitz (RV-104). */
+function bucheggbergSatz(kontext: FeiertagsKontext): string {
+  const ort = kontext === 'allgemein' ? 'Ort (bei Fristen nach OR der Erfüllungsort, Art. 78 Abs. 1 OR)' : 'Wohnsitz oder Sitz';
+  return `. Liegt der massgebende ${ort} im Bezirk Bucheggberg, zählt er sonst möglicherweise nicht`;
+}
 
 const NE_SCHLIESSTAGE_AB = new Date(2015, 3, 1);   // LI-CPC Art. 10a / LI-CPP Art. 9a in Kraft
 const SO_1_MAI_AB = new Date(2015, 2, 1);          // EG ZPO SO § 22 Abs. 2, geprüfte Fassung ab 1.3.2015
@@ -583,7 +589,7 @@ export function unsichereFeiertageSatz(
     }
   }
   if (!art) return null;
-  const kopf = `Kantonaler Sonderfall: Der ${tage.join(', ')} ist ${BEDINGT_BESCHREIBUNG[art]}. `
+  const kopf = `Kantonaler Sonderfall: Der ${tage.join(', ')} ist ${BEDINGT_BESCHREIBUNG[art]}${art === 'so_bucheggberg' ? bucheggbergSatz(kontext) : ''}. `
     + 'Er ist hier als Feiertag mitgezählt; ob das Gericht ihn als Feiertag anerkennt, ist nicht gesichert. ';
   return richtung === 'frueher'
     ? kopf + `Berechnet ist das Fristende ${formatDatum(gezaehlt)}; zählt der Tag nicht als Feiertag, endet die `

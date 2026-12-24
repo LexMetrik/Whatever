@@ -71,15 +71,20 @@ const DISCLAIMER_STPO =
 // Mechanik-Presets seit FE-3 in lib/allgemeineFrist.ts (MECHANIK_PRESETS) —
 // der Preset-Index des Tagerechners listet sie von dort (§5).
 
-export function AllgemeineFristForm({ live, onStpo, ausStpo = false }: {
+export function AllgemeineFristForm({ live, onStpo, ausStpo = false, onPreset, regimeStand }: {
   /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die oben
    *  BERÜHRTEN Felder überschreiben die geteilten Felder hier, damit der
-   *  Rechenweg automatisch mitrechnet. */
-  live?: EinfacheFristMeldung;
-  /** RV-104: meldet dem Tagerechner, ob das Formular im StPO-Modus steht … */
-  onStpo?: (stpo: boolean) => void;
+   *  Rechenweg automatisch mitrechnet. `regimeNr` zählt die Regime-Wahlen
+   *  oben (RV-104); ohne sie zählt der Wert von `ferien`. */
+  live?: EinfacheFristMeldung & { regimeNr?: number };
+  /** RV-104: meldet dem Tagerechner, ob das Formular im StPO-Modus steht bzw. ihn durch ein Preset verlassen hat … */
+  onStpo?: (stpo: boolean, verlassen: boolean) => void;
   /** … und kommt nach einer Preset-Wahl über die Suche (Neu-Montage) zurück: davor galt die StPO. */
   ausStpo?: boolean;
+  /** RV-104: Preset-Chip gewählt — frühere Eingaben oben überschreiben die vom Preset gesetzten Felder nicht mehr. */
+  onPreset?: (felder: readonly ('laenge' | 'einheit')[]) => void;
+  /** RV-104: `regimeNr`, die beim Montieren schon galt (kein Regime-Wechsel). */
+  regimeStand?: number;
 } = {}) {
   const pk = usePaneKlasse();
   const [tab, setTab] = useState<'frist' | 'rueckwaerts' | 'zwischen'>('frist');
@@ -125,12 +130,12 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false }: {
   const set = <K extends keyof State>(k: K, v: State[K]) => setForm((f) => ({ ...f, [k]: v }));
   // RV-103: StPO-Modus (Art. 90 Abs. 2 StPO) — Anzeige-Weiche; gerechnet wird in lib/allgemeineFrist.ts.
   const stpo = form.kontext === 'stpo';
-  // RV-104: ein Familienrecht-Preset hat den StPO-Modus verlassen — Hinweis, bis das Regime neu gewählt wird.
-  const [famAusStpo, setFamAusStpo] = useState(ausStpo && famAusLink !== null);
+  // RV-104: ein Preset hat den StPO-Modus verlassen — Hinweis, bis das Regime neu gewählt wird.
+  const [famAusStpo, setFamAusStpo] = useState(ausStpo && !stpo);
   useEffect(() => {
-    onStpo?.(stpo);
-    return () => onStpo?.(false);
-  }, [onStpo, stpo]);
+    onStpo?.(stpo, famAusStpo);
+    return () => onStpo?.(false, false);
+  }, [onStpo, stpo, famAusStpo]);
   const waehleRegime = (r: Regime) => {
     setFamAusStpo(false);
     setForm((f) => r === 'stpo'
@@ -152,7 +157,7 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false }: {
   // hier weder aus dem Permalink/Preset stammen noch von Hand geändert
   // wurden. Der Unter-Tab bleibt, wo ihn die nutzende Person hingestellt
   // hat (GP-Befund B5).
-  const [ausLinkFelder] = useState(() => {
+  const [ausLinkFelder, setAusLinkFelder] = useState(() => {
     try {
       const aus = fristQueryLesen(window.location.search) ?? {};
       return {
@@ -163,20 +168,29 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false }: {
       };
     } catch { return { start: false, laenge: false, einheit: false, kanton: false }; }
   });
+  // RV-104: ein Preset-Chip schützt die Länge/Einheit, die er setzt, wie ein Preset-Link (sonst wurde aus
+  // «30 Tage» bei der nächsten Änderung oben still die Länge des einfachen Rechners).
+  const presetGewaehlt = (patch: Partial<AllgFristInput>) => {
+    const felder = (['laenge', 'einheit'] as const).filter((k) => patch[k] !== undefined);
+    setAusLinkFelder((f) => ({ ...f, ...Object.fromEntries(felder.map((k) => [k, true])) }));
+    onPreset?.(felder);
+  };
   // Mount-Stand als einmaliger State-Snapshot (kein Ref — Refs sind im
   // Render tabu, react-hooks/refs); nie aktualisiert, nur Vergleichsbasis.
   const [mountForm] = useState(form);
   const [letzterLive, setLetzterLive] = useState<EinfacheFristMeldung | undefined>(undefined);
   // RV-103: das oben gewählte Regime (keine↔stpo) setzt den Kontext NUR bei einem echten
-  // Wechsel; die erste Meldung nach dem Mount zählt als Wechsel (undefined). Werte-Meldungen
-  // im selben Regime überschreiben eine Hand-Wahl der Fristart unten nicht.
-  const [letztesFerien, setLetztesFerien] = useState<Ferien | undefined>(undefined);
+  // Wechsel; die erste Meldung nach dem Mount zählt als Wechsel, ausser die Wahl oben galt schon
+  // beim Montieren (`regimeStand`, RV-104). Werte-Meldungen im selben Regime überschreiben eine
+  // Preset- oder Hand-Wahl der Fristart unten nicht.
+  const [letzteWahl, setLetzteWahl] = useState<Ferien | number | undefined>(regimeStand);
   if (live && live !== letzterLive) {
     setLetzterLive(live);
     const n = { ...form };
     let geaendert = false;
-    if (live.ferien !== letztesFerien) {
-      setLetztesFerien(live.ferien);
+    const wahl = live.regimeNr ?? live.ferien;
+    if (wahl !== letzteWahl) {
+      setLetzteWahl(wahl);
       setFamAusStpo(false);
       const kontextNeu = live.ferien === 'stpo' ? 'stpo' : 'allgemein';
       if (kontextNeu === 'stpo') {
@@ -326,7 +340,7 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false }: {
               // A1 (GP RV-103): im StPO-Modus bleiben die mit Art. 90 Abs. 2 StPO vereinbaren Presets im
               // Kontext (kein stiller Wechsel nach OR): der Patch setzt den Kontext nicht, der Preset ohne
               // Verschiebung wird dort gar nicht angeboten (mechanikPresetsFuer).
-              <button type="button" key={p.label} onClick={() => setForm((f) => ({ ...f, ...p.patch }))}
+              <button type="button" key={p.label} onClick={() => { setForm((f) => ({ ...f, ...p.patch })); presetGewaehlt(p.patch); }}
                 title={p.info} className="lc-chip lc-hover-akzent">{p.label}</button>
             ))}
           </div>
@@ -338,15 +352,14 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false }: {
             <span className="lc-overline lc-overline-soft">Familienrecht &amp; Status:</span>
             {FAM_STATUS_PRESETS.map((p) => (
               <button type="button" key={p.label}
-                onClick={() => { setForm((f) => ({ ...f, ...famPresetPatch(p), kontext: 'allgemein' })); setFamPreset(p); if (stpo) setFamAusStpo(true); }}
+                onClick={() => { setForm((f) => ({ ...f, ...famPresetPatch(p), kontext: 'allgemein' })); setFamPreset(p); presetGewaehlt(p); if (stpo) setFamAusStpo(true); }}
                 title={`${p.norm} — ${p.info}`} className="lc-chip lc-hover-akzent">{p.label}</button>
             ))}
           </div>
           {famAusStpo && (
             <p className="lc-notice text-body-s">
-              Umgestellt auf Art. 77/78 OR: Die Voreinstellungen unter «Familienrecht &amp; Status» sind keine
-              strafprozessualen Fristen. Für eine Frist im Strafverfahren unter «Fristart» wieder
-              «Strafprozessuale Frist (StPO)» wählen.
+              Umgestellt auf Art. 77/78 OR: Die gewählte Voreinstellung rechnet nicht nach der
+              StPO. Für eine Frist im Strafverfahren unter «Fristart» wieder «Strafprozessuale Frist (StPO)» wählen.
               {live?.ferien === 'stpo' && ' Der einfache Rechner oben rechnet weiter nach der StPO.'}
             </p>
           )}
