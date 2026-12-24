@@ -10,7 +10,7 @@
 // keine künftige Fassung angekündigt):
 //  · LU  JusKV SRL 265, Fassung 1.1.2026: §§ 5–7, 9, 10, 31
 //  · UR  GGebR RB 2.3232, Fassung 1.10.2023: Art. 5–7, 9, 28, 29
-//  · OW  GebOR GDB 134.15, Fassung 1.3.2015: Art. 9, 12, 14, 35, 35a, 36;
+//  · OW  GebOR GDB 134.15, Fassung 1.3.2015: Art. 9, 12, 14, 32, 35, 35a, 36;
 //        Zuständigkeit GOG GDB 134.1, Fassung 1.4.2022: Art. 34 Abs. 1 lit. a/b
 // Erlass, Quelle, Stand und Bemessungskriterien kommen aus dem Basistarif (§5);
 // Prozent-Tarife werden aus dem Rahmen gerechnet, auf den die Norm verweist.
@@ -67,6 +67,43 @@ function anteil(regel: Rahmenregel, vonProzent: number, bisProzent: number, mind
     })),
   };
 }
+
+/** Hülle zweier Rahmen: tiefste Unter- bis höchste Obergrenze, je Band beider Staffeln.
+ *  Für Fälle, in denen zwei Normen in Frage kommen und der Rechner nicht weiss, welche gilt (§8). */
+function huelle(a: Rahmenregel, b: Rahmenregel): Rahmenregel {
+  if (a.typ === 'rahmen' && b.typ === 'rahmen') return rahmen(Math.min(a.vonChf, b.vonChf), Math.max(a.bisChf, b.bisChf));
+  if (a.typ !== 'staffel_rahmen' || b.typ !== 'staffel_rahmen') throw new Error('Hülle: zwei Rahmen oder zwei Staffeln erwartet.');
+  const grenzen = [...new Set([...a.baender, ...b.baender].map((x) => x.grenzeChf))].sort((x, y) => x - y);
+  return {
+    typ: 'staffel_rahmen',
+    baender: grenzen.map((grenzeChf) => {
+      const beide = [a, b].map((s) => s.baender.find((x) => grenzeChf <= x.grenzeChf)!);
+      const prozent = Math.max(...beide.map((x) => x.maxProzent ?? 0));
+      const fest = Math.max(...beide.map((x) => x.maxChf ?? 0));
+      // Treffen Franken und Prozent zusammen, müssen die Franken im ganzen Band höher sein.
+      if (fest > 0 && prozent > 0 && fest < (prozent * grenzeChf) / 100) throw new Error(`Hülle: Obergrenze im Band bis ${grenzeChf} nicht eindeutig.`);
+      const hinweis = beide.find((x) => x.hinweis)?.hinweis;
+      return {
+        grenzeChf,
+        minChf: Math.min(...beide.map((x) => x.minChf as number)),
+        ...(fest > 0 ? { maxChf: fest } : { maxProzent: prozent }),
+        ...(hinweis ? { hinweis } : {}),
+      };
+    }),
+  };
+}
+
+const zahlText = (n: number): string => (n < 10000 ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, ' '));
+/** Rahmen als Hinweistext, aus denselben Daten wie die Rechnung (§5). */
+const rahmenText = (r: Rahmenregel): string => r.typ === 'rahmen'
+  ? `${zahlText(r.vonChf)}–${zahlText(r.bisChf)}`
+  : r.baender.map((b, i) => {
+    const vor = r.baender[i - 1]?.grenzeChf;
+    const wo = b.grenzeChf === INF ? 'darüber'
+      : b.grenzeChf % 1 !== 0 ? `unter ${zahlText(Math.ceil(b.grenzeChf))}`
+      : vor !== undefined && vor % 1 !== 0 ? `genau ${zahlText(b.grenzeChf)}` : `bis ${zahlText(b.grenzeChf)}`;
+    return `${wo}: ${zahlText(b.minChf as number)}${b.maxProzent != null ? ` bis ${String(b.maxProzent).replace('.', ',')} % des Streitwerts` : `–${zahlText(b.maxChf as number)}`}`;
+  }).join('; ');
 
 const tarif = (basis: KantonalerTarif, artikel: string, regel: TarifRegel, hinweis?: string): KantonalerTarif =>
   ({ ...basis, artikel, regel, hinweis, verifiziert: 'recherche' });
@@ -138,11 +175,12 @@ const luRechtsmittel = (vf: keyof typeof LU_GK): EigenerTarif => {
 const UR_LUECKE = 'Für einen Streitwert von genau 10 000 nennt Art. 6 Abs. 2 keinen Ansatz (lit. a «weniger als», lit. b «über»); ausgewiesen ist dort der Rahmen beider Stufen.';
 const UR_FAMILIE_GK = 'Familienrechtliche Verfahren, auch summarische: 500–10 000 (Art. 8).';
 const UR_FAMILIE_PE = 'Familienrechtliche Verfahren, auch summarische: 1000–10 000 (Art. 28 Abs. 3).';
+const UR_FAMILIE_PE_RM = 'Familienrechtliche Verfahren, auch summarische: bis zu 60 % von 1000–10 000 (Art. 28 Abs. 3).';
 const UR_GK = {
   // Art. 5; das Basisband bis 30 000 ist materiell Art. 6 (siehe gerichtskosten.ts).
-  ordentlich: { v: rahmenregel(GERICHTSKOSTEN.UR), nv: rahmenregel(GERICHTSKOSTEN_NV.UR), normV: 'Art. 5 Abs. 2 (bis 30 000 Art. 6)', normNv: 'Art. 5 Abs. 1', hinweisV: '', hinweisNv: '' },
+  ordentlich: { v: rahmenregel(GERICHTSKOSTEN.UR), nv: rahmenregel(GERICHTSKOSTEN_NV.UR), normV: 'Art. 5 Abs. 2 (bis 30 000 Art. 6)', normNv: 'Art. 5 Abs. 1', hinweisV: '', hinweisNv: UR_FAMILIE_GK },
   vereinfacht: {
-    normV: 'Art. 6 Abs. 2', normNv: 'Art. 6 Abs. 1', hinweisV: UR_LUECKE, hinweisNv: '',
+    normV: 'Art. 6 Abs. 2', normNv: 'Art. 6 Abs. 1', hinweisV: UR_LUECKE, hinweisNv: UR_FAMILIE_GK,
     nv: rahmen(200, 5000), // Art. 6 Abs. 1
     v: { typ: 'staffel_rahmen', baender: [ // Art. 6 Abs. 2 lit. a–c
       { grenzeChf: 9999.99, minChf: 300, maxChf: 2500, hinweis: 'Streitwert unter CHF 10’000; Festsetzung im Ermessen der Behörde.' },
@@ -174,16 +212,16 @@ const urRechtsmittel = (vf: keyof typeof UR_GK): EigenerTarif => {
   const g = UR_GK[vf];
   const p = urPe[vf];
   const gleich = 'Gleicher Gebührenrahmen wie vor der Vorinstanz.';
-  const peHinweis = 'Bis zu 60 % der Ansätze von Art. 28, wenn die bisherige Anwältin oder der bisherige Anwalt das Verfahren führt; für eine neue Vertretung gilt diese Kürzung nicht. Keine Untergrenze im Tarif.';
-  const text = (...teile: string[]) => teile.filter(Boolean).join(' ');
+  const peHinweis = 'Bis zu 60 % der Ansätze von Art. 28, wenn die bisherige Anwältin oder der bisherige Anwalt das Verfahren führt; nur diesen Fall regelt Art. 29. Keine Untergrenze im Tarif.';
+  const text = (...teile: string[]) => [...new Set(teile.filter(Boolean))].join(' ');
   return {
     gerichtskosten: {
-      vermoegensrechtlich: tarif(GERICHTSKOSTEN.UR, `Art. 9 i.V.m. ${g.normV}`, g.v, text(gleich, 'Verringert sich der Streitwert, zählt der noch strittige Betrag (Art. 9 Abs. 2).', g.hinweisV)),
+      vermoegensrechtlich: tarif(GERICHTSKOSTEN.UR, `Art. 9 i.V.m. ${g.normV}`, g.v, text(gleich, 'Verringert sich der Streitwert, zählt der noch strittige Betrag (Art. 9 Abs. 2).', g.hinweisV, UR_FAMILIE_GK)),
       nichtVermoegensrechtlich: tarif(GERICHTSKOSTEN_NV.UR, `Art. 9 i.V.m. ${g.normNv}`, g.nv, text(gleich, g.hinweisNv)),
     },
     parteientschaedigung: {
-      vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.UR, `Art. 29 i.V.m. ${p.normV}`, anteil(p.v, 0, 60), text(peHinweis, 'Verringert sich der Streitwert, zählt der noch strittige Betrag (Art. 29 Abs. 2).')),
-      nichtVermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG_NV.UR, `Art. 29 i.V.m. ${p.normNv}`, anteil(p.nv, 0, 60), peHinweis),
+      vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.UR, `Art. 29 i.V.m. ${p.normV}`, anteil(p.v, 0, 60), text(peHinweis, 'Verringert sich der Streitwert, zählt der noch strittige Betrag (Art. 29 Abs. 2).', UR_FAMILIE_PE_RM)),
+      nichtVermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG_NV.UR, `Art. 29 i.V.m. ${p.normNv}`, anteil(p.nv, 0, 60), text(peHinweis, UR_FAMILIE_PE_RM)),
     },
   };
 };
@@ -215,33 +253,52 @@ const owPeSummarisch: TarifPaar = {
   nichtVermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG_NV.OW, 'Art. 35a', rahmen(400, 5000), OW_SEHR_HOCH),
 };
 
+/** Art. 14 Abs. 1 Ziff. 1: Beschwerde ans Obergericht, eigene Staffel. */
+const OW_BESCHWERDE = {
+  nv: rahmen(200, 5000), // lit. a
+  v: { typ: 'staffel_rahmen', baender: [ // lit. b–f
+    { grenzeChf: 30000, minChf: 300, maxChf: 3000 },
+    { grenzeChf: 50000, minChf: 1000, maxChf: 4000 },
+    { grenzeChf: 100000, minChf: 1500, maxChf: 5000 },
+    { grenzeChf: 300000, minChf: 2000, maxChf: 7500 },
+    { grenzeChf: INF, minChf: 2500, maxProzent: 2.5 },
+  ] } as Rahmenregel,
+};
+const OW_NUR_BESCHWERDE = 'Nur die Beschwerde steht offen gegen Entscheide des Vollstreckungsgerichts und in den SchKG-Sachen nach Art. 309 ZPO, namentlich Rechtsöffnung und Arrest; ebenso gegen prozessleitende Verfügungen (Art. 319 ZPO).';
+const OW_BERUFUNG_AB = 'Die Berufung setzt voraus, dass die zuletzt aufrechterhaltenen Rechtsbegehren vor erster Instanz mindestens 10 000 betrugen (Art. 308 Abs. 2 ZPO); der noch streitige Betrag ist dafür nicht massgebend. Sonst bleibt die Beschwerde.';
+const OW_STREITWERT = 'Ob für die Gerichtsgebühr der ursprüngliche oder der noch streitige Betrag zählt, sagt Art. 14 nicht (beim Honorar zählt der noch streitige, Art. 36).';
+
 /** Art. 14 Abs. 1: Berufung 70–100 % des Tarifs der Vorinstanz (Ziff. 2), Beschwerde
- *  eigene Staffel (Ziff. 1). Unter CHF 10 000 Streitwert ist die Berufung
- *  ausgeschlossen (Art. 308 Abs. 2 ZPO) → dort der Beschwerderahmen von Ziff. 1 lit. b.
- *  Art. 36: Anwaltsgebühr 20–100 % der erstinstanzlichen, mindestens CHF 500. */
+ *  eigene Staffel (Ziff. 1). Welches Rechtsmittel offensteht, weiss der Rechner nicht:
+ *  Art. 308 Abs. 2 ZPO stellt auf die vor erster Instanz zuletzt aufrechterhaltenen
+ *  Rechtsbegehren ab, Art. 309 ZPO auf die Sache. Darum die Hülle beider Rahmen; der
+ *  Hinweis nennt beide einzeln und wann sie gelten.
+ *  Art. 36: Anwaltsgebühr 20–100 % der erstinstanzlichen, mindestens CHF 500, ohne
+ *  Unterscheidung nach Rechtsmittel. */
 const owRechtsmittel = (vf: 'ordentlich' | 'vereinfacht' | 'summarisch'): EigenerTarif => {
-  const gkV = vf === 'ordentlich' ? rahmenregel(GERICHTSKOSTEN.OW) : OW_PRAESIDIUM.v;
-  const gkNv = vf === 'ordentlich' ? rahmenregel(GERICHTSKOSTEN_NV.OW) : OW_PRAESIDIUM.nv;
+  const berufungV = anteil(vf === 'ordentlich' ? rahmenregel(GERICHTSKOSTEN.OW) : OW_PRAESIDIUM.v, 70, 100);
+  const berufungNv = anteil(vf === 'ordentlich' ? rahmenregel(GERICHTSKOSTEN_NV.OW) : OW_PRAESIDIUM.nv, 70, 100);
   const vorinstanz = vf === 'ordentlich' ? 'Art. 12' : 'Art. 9';
+  const gkHinweis = (berufung: Rahmenregel, beschwerde: Rahmenregel, ...weitere: string[]) => [
+    'Ausgewiesen ist der Rahmen von Berufung und Beschwerde zusammen, denn der Tarif unterscheidet sie.',
+    `Berufung, 70–100 % des Tarifs der Vorinstanz (Ziff. 2): ${rahmenText(berufung)}.`,
+    `Beschwerde (Ziff. 1): ${rahmenText(beschwerde)}.`,
+    ...weitere, OW_NUR_BESCHWERDE,
+  ].join(' ');
   const peV = vf === 'summarisch' ? owPeSummarisch.vermoegensrechtlich : PARTEIENTSCHAEDIGUNG.OW;
   const peNv = vf === 'summarisch' ? owPeSummarisch.nichtVermoegensrechtlich : PARTEIENTSCHAEDIGUNG_NV.OW;
   const peNorm = vf === 'summarisch' ? 'Art. 35a' : 'Art. 35';
   const peHinweis = (zusatz: string) => ['20–100 % der für das Verfahren vor erster Instanz zulässigen Gebühr, jedenfalls nicht weniger als 500.', zusatz, vf === 'summarisch' ? OW_SEHR_HOCH : ''].filter(Boolean).join(' ');
-  const berufung = anteil(gkV, 70, 100);
-  if (berufung.typ !== 'staffel_rahmen') throw new Error('OW: Staffel erwartet.');
+  const ehesachen = vf === 'summarisch' ? '' : 'Ausgegangen wird vom Ansatz für Ehe- und Vaterschaftssachen (Art. 35 Abs. 2: 1200–10 000); für andere Streitigkeiten ohne Streitwert nennt der Tarif keinen Ansatz, dort gilt Ermessen (Art. 32 Abs. 2).';
   return {
     gerichtskosten: {
-      vermoegensrechtlich: tarif(GERICHTSKOSTEN.OW, `Art. 14 Abs. 1 (i.V.m. ${vf === 'ordentlich' ? 'Art. 12, bis 30 000 Art. 9' : vorinstanz})`, { typ: 'staffel_rahmen', baender: [
-        { grenzeChf: 9999.99, minChf: 300, maxChf: 3000, hinweis: 'Beschwerde (Art. 14 Abs. 1 Ziff. 1 lit. b GebOR); Festsetzung im Ermessen der Behörde.' },
-        ...berufung.baender,
-      ] }, 'Ab Streitwert 10 000 ausgewiesen: Berufung, 70–100 % des Tarifs der Vorinstanz (Ziff. 2). Darunter ist nur die Beschwerde möglich (Art. 308 Abs. 2 ZPO). '
-        + 'Beschwerde (Ziff. 1): bis 30 000: 300–3000; bis 50 000: 1000–4000; bis 100 000: 1500–5000; bis 300 000: 2000–7500; darüber: 2500 bis 2,5 % des Streitwerts.'),
-      nichtVermoegensrechtlich: tarif(GERICHTSKOSTEN_NV.OW, `Art. 14 Abs. 1 (i.V.m. ${vorinstanz})`, anteil(gkNv, 70, 100),
-        'Ausgewiesen: Berufung, 70–100 % des Tarifs der Vorinstanz (Ziff. 2). Beschwerde (Ziff. 1 lit. a): 200–5000.'),
+      vermoegensrechtlich: tarif(GERICHTSKOSTEN.OW, `Art. 14 Abs. 1 (i.V.m. ${vf === 'ordentlich' ? 'Art. 12, bis 30 000 Art. 9' : vorinstanz})`, huelle(berufungV, OW_BESCHWERDE.v),
+        gkHinweis(berufungV, OW_BESCHWERDE.v, 'Familienrechtliche Streitigkeiten: Rahmen wie ohne Vermögensinteressen (Ziff. 1 lit. a).', OW_STREITWERT, OW_BERUFUNG_AB)),
+      nichtVermoegensrechtlich: tarif(GERICHTSKOSTEN_NV.OW, `Art. 14 Abs. 1 (i.V.m. ${vorinstanz})`, huelle(berufungNv, OW_BESCHWERDE.nv), gkHinweis(berufungNv, OW_BESCHWERDE.nv)),
     },
     parteientschaedigung: {
       vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.OW, `Art. 36 (i.V.m. ${peNorm})`, anteil(rahmenregel(peV), 20, 100, 500), peHinweis('Bemessen nach dem in zweiter Instanz noch streitigen Betrag.')),
-      nichtVermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG_NV.OW, `Art. 36 (i.V.m. ${peNorm})`, anteil(rahmenregel(peNv), 20, 100, 500), peHinweis('')),
+      nichtVermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG_NV.OW, `Art. 36 (i.V.m. ${peNorm})`, anteil(rahmenregel(peNv), 20, 100, 500), peHinweis(ehesachen)),
     },
   };
 };

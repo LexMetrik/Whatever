@@ -717,7 +717,12 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
     });
   }
 
-  const warnungen = [...e.hinweise];
+  // Tarifhinweise der Karte, derselbe Text (§5): nennen Lesarten und Bedingungen der
+  // eigenen Tarife (RV-22). Nur Kantone mit eigenem Tarif; das Bundesgericht (anderer Erlass) nicht.
+  const tarifhinweise = ([['Gerichtskosten', e.gerichtskosten], ['Parteientschädigung', e.parteientschaedigung]] as const)
+    .filter(([, p]) => EIGENE_TARIFE[e.kanton] && p.quelle.erlassNr === GERICHTSKOSTEN[e.kanton].erlassNr && p.quelle.hinweis)
+    .map(([titel, p]) => `Tarif ${titel}: ${p.quelle.hinweis}`);
+  const warnungen = [...tarifhinweise, ...e.hinweise];
   if (zusatz.kostenrisiko) warnungen.push(...zusatz.kostenrisiko.hinweise);
   if (zusatz.instanzenzug) warnungen.push(...zusatz.instanzenzug.hinweise);
   warnungen.push(...WEITERE_KOSTENPOSTEN);

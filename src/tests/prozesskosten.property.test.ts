@@ -121,11 +121,6 @@ describe('prozesskosten — höherer Streitwert ⇒ nie tiefere Kosten', () => {
       for (const feld of ['gerichtskosten', 'parteientschaedigung'] as const) {
         const a = untergrenze(lo[feld]), b = untergrenze(hi[feld]);
         if (a === null || b === null) continue;
-        // DEKLARIERTE AUSNAHME (RV-22, 24.12.2026, §6.3): OW Rechtsmittel. Unter CHF 10'000 gibt es nur die
-        // Beschwerde (mindestens 300, Art. 14 Abs. 1 Ziff. 1 lit. b GebOR), darüber die Berufung mit 70 % der
-        // Untergrenze der Vorinstanz (Art. 9: 100 → 70, Ziff. 2). Der Sprung nach unten steht in der Norm.
-        if (e.kanton === 'OW' && e.instanz === 'rechtsmittel' && feld === 'gerichtskosten'
-          && e.streitwertCHF < 10_000 && e.streitwertCHF + zuschlag >= 10_000) continue;
         expect(b >= a - 0.5, `${e.kanton}/${e.materie}/${feld}: CHF ${e.streitwertCHF + zuschlag} kostet ${b} < ${a} bei CHF ${e.streitwertCHF}`).toBe(true);
       }
     }));

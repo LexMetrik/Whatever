@@ -93,3 +93,13 @@ describe('RV-21 Richtpunkt TG sichtbar', () => {
     for (const kanton of KANTONE) if (kanton !== 'TG') expect(bericht({ kanton }), kanton).not.toContain('Richtpunkt');
   });
 });
+
+describe('RV-22 Rechtsmittel im Formular', () => {
+  it('nennt die Verfahrensart der Vorinstanz und zeigt den Tarifhinweis OW auf der Karte', () => {
+    const rm = karte('?kt=OW&sw=50000&ph=entscheid&in=rechtsmittel&vf=summarisch');
+    expect(rm).toContain('Verfahrensart der Vorinstanz');
+    expect(rm).toContain("CHF 140 – CHF 4'000");
+    expect(rm).toContain('Nur die Beschwerde steht offen');
+    expect(karte('?kt=OW&sw=50000&ph=entscheid&vf=summarisch')).not.toContain('Verfahrensart der Vorinstanz');
+  });
+});

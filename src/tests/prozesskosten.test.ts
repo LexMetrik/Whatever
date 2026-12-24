@@ -723,13 +723,60 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
     pruefe('OW', 'parteientschaedigung', { vf: 'summarisch' }, [['nv', 400, 5000], [1000, 400, 5000], [1000000, 400, 5000]]);
     expect(rechne('OW', 1000000, { vf: 'summarisch' }).parteientschaedigung.quelle.hinweis).toContain('höchstens 15 000');
   });
-  it('OW Rechtsmittel: Beschwerde unter 10 000, sonst Berufung 70–100 % (Art. 14); Honorar 20–100 %, mindestens 500 (Art. 36)', () => {
+  // DEKLARIERTE ÄNDERUNG (RV-22 Nachzug, 24.12.2026, §6.3): vorher Beschwerde unter und Berufung ab 10 000 Streitwert.
+  // Das war falsch: Art. 308 Abs. 2 ZPO misst die vor erster Instanz zuletzt aufrechterhaltenen Rechtsbegehren, und
+  // Art. 309 ZPO schliesst die Berufung u. a. bei Rechtsöffnung aus. Darum die Hülle beider Rahmen (Art. 14 Abs. 1).
+  it('OW Rechtsmittel: Rahmen von Berufung und Beschwerde zusammen (Art. 14 Abs. 1); Honorar 20–100 %, mindestens 500 (Art. 36)', () => {
     const o: Fall = { vf: 'ordentlich', instanz: 'rechtsmittel' };
-    pruefe('OW', 'gerichtskosten', o, [['nv', 560, 10000], [9999, 300, 3000], [10000, 70, 3000], [30001, 1050, 5000], [1000000, 2100, 30000]]);
+    pruefe('OW', 'gerichtskosten', o, [
+      ['nv', 200, 10000], [8000, 70, 3000], [9999, 70, 3000], [10000, 70, 3000], [30000, 70, 3000], [30001, 1000, 5000], [50000, 1000, 5000],
+      [50001, 1400, 6000], [100000, 1400, 6000], [100001, 1750, 10500], [300000, 1750, 10500], [300001, 1750, 10500], [350000, 1750, 10500],
+      [400000, 2100, 12000], [1000000, 2100, 30000], // über 350 000: 3 % (Berufung) vor 2,5 % (Beschwerde)
+    ]);
     pruefe('OW', 'parteientschaedigung', o, [['nv', 500, 10000], [30000, 500, 7000], [50001, 600, 11000], [1000000, 2000, 35000]]);
-    pruefe('OW', 'gerichtskosten', { vf: 'vereinfacht', instanz: 'rechtsmittel' }, [['nv', 70, 5000], [9999, 300, 3000], [50000, 140, 3500], [1000000, 700, 25000]]);
+    for (const vf of ['vereinfacht', 'summarisch'] as const) pruefe('OW', 'gerichtskosten', { vf, instanz: 'rechtsmittel' }, [
+      ['nv', 70, 5000], [8000, 70, 3000], [30000, 70, 3000], [30001, 140, 4000], [50000, 140, 4000], [50001, 210, 5000], [99999, 210, 5000],
+      [100000, 210, 7500], [100001, 350, 7500], [200000, 350, 7500], [300000, 350, 7500], [400000, 700, 10000], [1000000, 700, 25000],
+    ]);
     pruefe('OW', 'parteientschaedigung', { vf: 'summarisch', instanz: 'rechtsmittel' }, [['nv', 500, 5000], [1000000, 500, 5000]]);
-    expect(rechne('OW', 1000000, o).gerichtskosten.quelle.hinweis).toContain('darüber: 2500 bis 2,5 % des Streitwerts');
+  });
+  it('OW Rechtsmittel: die Spanne enthält Berufungs- und Beschwerderahmen, von Hand aus Art. 9, 12 und 14 GebOR', () => {
+    // [Streitwert, Berufung ordentlich, Berufung vereinfacht/summarisch, Beschwerde]
+    const soll: [number, [number, number], [number, number], [number, number]][] = [
+      [8000, [70, 3000], [70, 3000], [300, 3000]], [50000, [1050, 5000], [140, 3500], [1000, 4000]], [80000, [1400, 6000], [210, 4000], [1500, 5000]],
+      [200000, [1750, 10500], [350, 7500], [2000, 7500]], [320000, [1750, 10500], [700, 8000], [2500, 8000]], [1000000, [2100, 30000], [700, 25000], [2500, 25000]],
+    ];
+    for (const [sw, bo, bp, be] of soll) for (const [vf, b] of [['ordentlich', bo], ['vereinfacht', bp], ['summarisch', bp]] as const) {
+      const e = rechne('OW', sw, { vf, instanz: 'rechtsmittel' }).gerichtskosten.ergebnis;
+      if (!e || e.deterministisch) throw new Error('kein Rahmen');
+      expect([e.vonChf, e.bisChf], `${vf} ${sw}`).toEqual([Math.min(b[0], be[0]), Math.max(b[1], be[1])]);
+    }
+  });
+  it('OW Rechtsmittel: Hinweis nennt beide Rahmen und wann sie gelten (Art. 308, 309, 319 ZPO)', () => {
+    const h = rechne('OW', 50000, { vf: 'summarisch', instanz: 'rechtsmittel' }).gerichtskosten.quelle.hinweis!;
+    expect(h).toContain('(Ziff. 2): bis 30 000: 70–3000; bis 50 000: 140–3500; unter 100 000: 210–4000; genau 100 000: 210–7500; bis 300 000: 350–7500; darüber: 700 bis 2,5 % des Streitwerts.');
+    expect(h).toContain('(Ziff. 1): bis 30 000: 300–3000; bis 50 000: 1000–4000; bis 100 000: 1500–5000; bis 300 000: 2000–7500; darüber: 2500 bis 2,5 % des Streitwerts.');
+    expect(h).toContain('zuletzt aufrechterhaltenen Rechtsbegehren vor erster Instanz mindestens 10 000 betrugen (Art. 308 Abs. 2 ZPO); der noch streitige Betrag ist dafür nicht massgebend');
+    for (const sw of [50000, 'nv'] as const) for (const vf of ['ordentlich', 'vereinfacht', 'summarisch'] as const) {
+      const t = rechne('OW', sw, { vf, instanz: 'rechtsmittel' }).gerichtskosten.quelle.hinweis!;
+      expect(t).toMatch(/Nur die Beschwerde steht offen .*Art\. 309 ZPO, namentlich Rechtsöffnung.*Art\. 319 ZPO/);
+      expect(t.includes('Art. 308')).toBe(sw !== 'nv'); // Streitwertgrenze nur in vermögensrechtlichen Sachen
+    }
+    const nv = rechne('OW', 'nv', { vf: 'ordentlich', instanz: 'rechtsmittel' }).gerichtskosten.quelle.hinweis!;
+    expect(nv).toContain('(Ziff. 2): 560–10 000.');
+    expect(nv).toContain('(Ziff. 1): 200–5000.');
+  });
+  it('Vorbehalte: Familienrecht UR (Art. 8, 28 Abs. 3), Ehesachen OW (Art. 35 Abs. 2), bisherige Vertretung UR (Art. 29)', () => {
+    for (const f of [{ vf: 'vereinfacht' }, { vf: 'ordentlich', instanz: 'rechtsmittel' }, { vf: 'vereinfacht', instanz: 'rechtsmittel' }, { vf: 'summarisch', instanz: 'rechtsmittel' }] as Fall[]) {
+      const r = rechne('UR', 'nv', f);
+      expect(r.gerichtskosten.quelle.hinweis!.match(/500–10 000 \(Art\. 8\)/g)).toHaveLength(1);
+      if (f.instanz) expect(r.parteientschaedigung.quelle.hinweis).toContain('bis zu 60 % von 1000–10 000 (Art. 28 Abs. 3)');
+    }
+    for (const sw of [50000, 'nv'] as const) {
+      const h = rechne('UR', sw, { vf: 'ordentlich', instanz: 'rechtsmittel' }).parteientschaedigung.quelle.hinweis;
+      expect(h).toContain('wenn die bisherige Anwältin oder der bisherige Anwalt das Verfahren führt; nur diesen Fall regelt Art. 29. Keine Untergrenze im Tarif.');
+    }
+    for (const vf of ['ordentlich', 'vereinfacht'] as const) expect(rechne('OW', 'nv', { vf, instanz: 'rechtsmittel' }).parteientschaedigung.quelle.hinweis).toContain('Ehe- und Vaterschaftssachen (Art. 35 Abs. 2: 1200–10 000)');
   });
 
   it('Karte und Bericht nennen Norm und eigenen Tarif, nie einen Faktor; Kantone ohne eigenen Tarif weiter mit Faktor', () => {
@@ -743,11 +790,36 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
     expect(zh.hinweise.join(' ')).toContain('Modifikator «summarisches Verfahren»: Faktor');
   });
 
+  it('Bericht trägt den Tarifhinweis der Karte wörtlich (LU, UR, OW); übrige Kantone und Bundesgericht unverändert', () => {
+    for (const kanton of ['LU', 'UR', 'OW'] as const) for (const vf of ['ordentlich', 'vereinfacht', 'summarisch'] as const) for (const instanz of [undefined, 'rechtsmittel'] as const) for (const sw of [50000, 'nv'] as const) {
+      const r = rechne(kanton, sw, { vf, instanz });
+      const { warnungen } = prozesskostenBericht(r);
+      for (const [titel, p] of [['Gerichtskosten', r.gerichtskosten], ['Parteientschädigung', r.parteientschaedigung]] as const) {
+        expect(warnungen.filter((w) => w === `Tarif ${titel}: ${p.quelle.hinweis}`), `${kanton} ${vf} ${instanz} ${sw} ${titel}`).toHaveLength(p.quelle.hinweis ? 1 : 0);
+      }
+    }
+    const andere = [berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein' }), berechneProzesskosten({ kanton: 'OW', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', instanz: 'bundesgericht' })];
+    for (const r of andere) expect(prozesskostenBericht(r).warnungen.some((w) => w.startsWith('Tarif '))).toBe(false);
+  });
+
+  it('Untergrenzen steigen mit dem Streitwert in allen eigenen Tarifen (Raster, ohne Ausnahme)', () => {
+    const raster = [0, 5000, 9999, 10000, 10001, 20001, 30000, 30001, 50000, 50001, 99999, 100000, 100001, 200001, 300000, 300001, 350001, 500001, 1000001, 20000000];
+    for (const kanton of ['LU', 'UR', 'OW'] as const) for (const vf of ['ordentlich', 'vereinfacht', 'summarisch'] as const) for (const posten of ['gerichtskosten', 'parteientschaedigung'] as const) {
+      const von = raster.map((sw) => { const e = rechne(kanton, sw, { vf, instanz: 'rechtsmittel' })[posten].ergebnis; return e && !e.deterministisch ? e.vonChf! : NaN; });
+      expect(von, `${kanton} ${vf} ${posten}`).toEqual([...von].sort((a, b) => a - b));
+    }
+  });
+
   it('kein eigener Tarif am Handelsgericht-Vergleich und in der Schlichtung', () => {
     const basis = berechneProzesskosten({ kanton: 'LU', streitwertCHF: 300000, phase: 'entscheid', materie: 'allgemein' });
     const hg = berechneProzesskosten({ kanton: 'LU', streitwertCHF: 300000, phase: 'entscheid', materie: 'allgemein', instanz: 'handelsgericht', verfahren: 'vereinfacht' });
     expect(hg.gerichtskosten).toEqual(basis.gerichtskosten);
     const s = berechneProzesskosten({ kanton: 'LU', streitwertCHF: 300000, phase: 'schlichtung', materie: 'allgemein', verfahren: 'vereinfacht' });
     expect(s.gerichtskosten.quelle.artikel).toBe('§ 4');
+    // Die Schlichtung kennt keine Verfahrensart: auch Honorar-Quelle und Hinweise bleiben beim Basistarif.
+    for (const kanton of ['LU', 'UR', 'OW'] as const) for (const instanz of ['erstinstanz', 'rechtsmittel'] as const) for (const verfahren of ['vereinfacht', 'summarisch'] as const) {
+      const e = { kanton, streitwertCHF: 300000, phase: 'schlichtung', materie: 'allgemein' } as const;
+      expect(berechneProzesskosten({ ...e, instanz, verfahren }), `${kanton} ${instanz} ${verfahren}`).toEqual(berechneProzesskosten(e));
+    }
   });
 });
