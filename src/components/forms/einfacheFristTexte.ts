@@ -57,7 +57,9 @@ export const FERIEN_OPTIONEN: { code: Ferien; label: string; sub: string }[] = [
   { code: 'zpo', label: 'Gerichtsferien (ZPO)', sub: 'Stillstand nach Art. 145 ZPO – Annahme: ordentliches Verfahren, gesetzliche Frist' },
   // Bug-Check §9 (fachliche Lupe, MITTEL): präzise Art.-63-Kurzform —
   // dritter TAG NACH Ferienende, Sa/So/Feiertage nicht mitgezählt.
-  { code: 'schkg', label: 'Betreibungsferien (SchKG)', sub: 'Art. 56/63 SchKG – Fristende in den Ferien → Verlängerung bis zum 3. Tag nach Ferienende (Sa/So/Feiertage zählen nicht)' },
+  // RV-104: Wechselbetreibung ausgenommen — Wortlaut wie das Regime-Label 'schkg_wechsel' in
+  // lib/schkgFristen.ts (dort nicht exportiert; der Gleichlaut ist in fristen-hinweise-rv104.test.tsx geprüft).
+  { code: 'schkg', label: 'Betreibungsferien (SchKG)', sub: 'Art. 56/63 SchKG – Fristende in den Ferien → Verlängerung bis zum 3. Tag nach Ferienende (Sa/So/Feiertage zählen nicht); gilt nicht in der Wechselbetreibung (keine Betreibungsferien, Art. 56 Abs. 1 Ziff. 2 SchKG)' },
   // Verwaltungs-/BGG-Stillstand (13.6.2026): gleiche drei Perioden wie die ZPO,
   // ABER nur für nach Tagen bestimmte Fristen (Wochen/Monate/Jahre stehen nicht
   // still) – die Engine legt das offen.

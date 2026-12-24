@@ -386,8 +386,9 @@ const BEDINGT_BESCHREIBUNG: Record<BedingteArt, string> = {
     + 'Art. 10a, LI-CPP Art. 9a, LPA Art. 33 Abs. 3), für BGG/VwVG anerkannt (BGer 9C_396/2018 E. 2.3; '
     + 'BVGer D-837/2025)',
   so_1_mai:
-    'der 1. Mai im Kanton SO: ganztags Feiertag nur für Fristen nach Art. 142 ZPO (EG ZPO SO § 22 Abs. 2, '
-    + 'BGS 221.2); allgemein ist er erst ab 12.00 Uhr Ruhetag (Ruhetagsgesetz SO § 2 Abs. 1 lit. b, BGS 512.41)',
+    'der 1. Mai im Kanton SO: ganztags Feiertag nur für Fristen nach der ZPO (EG ZPO SO § 22 Abs. 2, '
+    + 'BGS 221.2), der StPO (EG StPO SO § 10bis, BGS 321.3) und im kantonalen Verwaltungsverfahren (VRG SO '
+    + '§ 9 Abs. 1, BGS 124.11); allgemein ist er erst ab 12.00 Uhr Ruhetag (Ruhetagsgesetz SO § 2 Abs. 1 lit. b, BGS 512.41)',
   gl_berchtoldstag:
     'der Berchtoldstag im Kanton Glarus. Das Ruhetagsgesetz GL (GS IX B/21/1 Art. 2 Abs. 1) nennt ihn nicht '
     + 'als Feiertag; die Personalverordnung GL (GS II A/6/2 Art. 19 Abs. 2 lit. a) führt ihn nur als '
