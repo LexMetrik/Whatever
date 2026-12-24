@@ -47,7 +47,7 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
   prozesskosten: [
     STAFFEL,
     { fb: 'RV-21', text: 'Gerichtskosten SG, AR und AI: Erhöhung der Obergrenze über CHF 50’000 Streitwert nicht eingerechnet.' },
-    { fb: 'RV-22', text: 'Tarife je Verfahrensart (vereinfacht, summarisch) falsch (u. a. LU, UR, OW).' },
+    { fb: 'RV-22', text: 'SZ, SG, AI, AR, GR und BE: vereinfachtes und summarisches Verfahren sowie Rechtsmittel mit einem Faktor statt nach dem eigenen kantonalen Tarif gerechnet, Beträge teils falsch. Die übrigen Kantone ausser LU, UR und OW sind darauf noch nicht nachgeprüft.' },
     { fb: 'RV-23', text: 'Wallis: Parteientschädigung über CHF 1 Mio. bis CHF 8’200 zu hoch.' },
     { fb: 'RV-28', text: 'ZPO-Kosten Bund: Verfahrensart fest «ordentlich», Streitwert teils falsch bestimmt.' },
   ],
