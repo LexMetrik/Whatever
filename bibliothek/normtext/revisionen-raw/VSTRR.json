@@ -382,7 +382,8 @@
     "2019-01-01",
     "2020-01-01",
     "2023-07-01",
-    "2023-09-01"
+    "2023-09-01",
+    "2029-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {},
@@ -564,6 +565,11 @@
         "typ": 1,
         "datum": "2023-07-01",
         "fassung": "2023-07-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/663",
+        "typ": 1,
+        "datum": "2029-01-01"
       }
     ],
     "ocStamm": {
@@ -740,6 +746,13 @@
         "titelDe": "Bundesgesetz vom 17. Dezember 2021 über die Harmonisierung der Strafrahmen",
         "titelFr": "Loi fédérale du 17 décembre 2021 sur l’harmonisation des peines",
         "titelIt": "Legge federale del 17 dicembre 2021 sull’armonizzazione delle pene"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/663": {
+        "dateForce": "2029-01-01",
+        "dateDoc": "2025-09-26",
+        "titelDe": "Bundesgesetz über die Zustellung von Sendungen an Wochenenden und Feiertagen",
+        "titelFr": "Loi fédérale sur les notifications d’actes le week-end et les jours fériés",
+        "titelIt": "Legge federale sulla notificazione della posta nei fine settimana e nei giorni festivi"
       }
     }
   }

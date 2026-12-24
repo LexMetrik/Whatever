@@ -1,9 +1,24 @@
 {
   "erlassKey": "VSTV",
   "sr": "642.211",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2026-11-19",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/660",
+      "dateDocument": "2026-11-19",
+      "roFundstelle": "AS 2026 660",
+      "titelDe": "Verordnung über die Verrechnungssteuer (Verrechnungssteuerverordnung, VStV). Berichtigung (Betrifft nur den französischen Text)",
+      "titelFr": "Ordonnance sur l’impôt anticipé (OIA). Erratum",
+      "titelIt": "Ordinanza sull’imposta preventiva (OIPrev). Correzione (Concerne soltanto il testo francese)",
+      "wirkungen": [
+        "berichtigung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/660/de",
+      "sha": "9bfd6e1795711d22108c99a11e708dbe65054511455309010321c68fc593589c"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2025-01-01",
@@ -315,5 +330,5 @@
       "sha": "87fb07727ba9fd0adf2be150174357abf86d61970174faaba8921d0a1992f0c4"
     }
   ],
-  "sha": "1920f4654338dc49e4c7699ef3386294595906bf9fa5ba95f2d45720c81ffd67"
+  "sha": "297e1b4c8b777f387d34bd0cc24f2474bb0540a7ec070c2b010cea727b41b19d"
 }

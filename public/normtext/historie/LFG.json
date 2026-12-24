@@ -1,9 +1,9 @@
 {
  "erlass": "LFG",
  "abdeckung": {
-  "fussnoten": 320,
-  "ereignis": 274,
-  "referenz": 46,
+  "fussnoten": 323,
+  "ereignis": 275,
+  "referenz": 48,
   "unparsed": 0
  },
  "ueberschriftEreignisse": [
@@ -1226,7 +1226,7 @@
    ]
   },
   "29": {
-   "giltSeit": "2011-04-01",
+   "giltSeit": "2026-11-01",
    "ereignisse": [
     {
      "typ": "fassung",
@@ -1292,6 +1292,23 @@
      "absatz": null,
      "item": null,
      "anweisung": "«Bundesamt» → «BAZL»"
+    },
+    {
+     "typ": "eingefuegt",
+     "datum": "2026-11-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2025 739",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2025/739"
+      },
+      {
+       "label": "BBl 2024 1485",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2024/1485"
+      }
+     ],
+     "absatz": "5",
+     "item": null
     }
    ],
    "erbt": [

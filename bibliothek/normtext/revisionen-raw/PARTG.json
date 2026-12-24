@@ -265,7 +265,8 @@
     "2018-01-01",
     "2022-07-01",
     "2023-01-01",
-    "2025-01-01"
+    "2025-01-01",
+    "2027-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {},
@@ -357,6 +358,12 @@
         "typ": 1,
         "datum": "2025-01-01",
         "fassung": "2025-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/561",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {
@@ -436,6 +443,13 @@
         "titelDe": "Schweizerisches Zivilgesetzbuch (Massnahmen gegen Minderjährigenheiraten)",
         "titelFr": "Code civil suisse (Mesures de lutte contre les mariages avec un mineur)",
         "titelIt": "Codice civile svizzero (Misure contro i matrimoni con minorenni)"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/561": {
+        "dateForce": "2027-01-01",
+        "dateDoc": "2026-03-20",
+        "titelDe": "Schweizerisches Zivilgesetzbuch (Doppelnamen bei der Eheschliessung)",
+        "titelFr": "Code Civil suisse (Double nom après le mariage)",
+        "titelIt": "Codice civile svizzero (Doppio cognome dopo il matrimonio)"
       }
     }
   }

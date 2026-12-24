@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-14",
+  "erzeugt": "2026-12-24",
   "eintraege": [
     {
       "id": "bund/CO2_GESETZ/art_1",
@@ -11,14 +11,14 @@
       "bloecke": [
         {
           "absatz": null,
-          "text": "Dieses Gesetz bezweckt die Umsetzung der im Bundesgesetz vom 30. September 2022 über die Ziele im Klimaschutz, die Innovation und die Stärkung der Energiesicherheit (KIG) festgelegten Ziele."
+          "text": "Dieses Gesetz bezweckt die Umsetzung der im Bundesgesetz vom 30. September 2022 über die Ziele im Klimaschutz, die Innovation und die Stärkung der Energiesicherheit (KlG) festgelegten Ziele."
         }
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_1",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
-      "sha": "20223ae7d548a05cd1f9e60e1244270271c41bbbe42aae2d6132c996424e2fc8"
+      "sha": "3ea006f86f91cf8bc12b51f900074db3886a8b3b6b094c9dc31c8bc85c4dfc22"
     },
     {
       "id": "bund/CO2_GESETZ/art_2",
@@ -77,7 +77,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_2",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "cbf84321efe5b992fa32b0b0666260395a3c9a3e434c653e98a8383b980e7435"
     },
@@ -109,7 +109,7 @@
         },
         {
           "absatz": "3",
-          "text": "Der Bundesrat kann in Übereinstimmung mit Artikel 4 KIG Richtwerte für einzelne Sektoren festlegen."
+          "text": "Der Bundesrat kann in Übereinstimmung mit Artikel 4 KlG Richtwerte für einzelne Sektoren festlegen."
         },
         {
           "absatz": "4",
@@ -118,9 +118,9 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_3",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
-      "sha": "9c604357cd9bae13378e37ba7ac400f5df00de096e16adc60d3077ce790ec1c5"
+      "sha": "6ac6c2e13e2abc08f71a2c733165f695298b77044209a02a30efd7ad6dc40bca"
     },
     {
       "id": "bund/CO2_GESETZ/art_3_a",
@@ -145,7 +145,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_3_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "fa90a9d909ce80c3fc9474b62188d4aac81eb8b9e9c82289ae3540e051cac326"
     },
@@ -180,7 +180,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_4",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "0970406b025ec9a323c616507aab0092ba5f628292fbc250073333589b8d5bc6"
     },
@@ -199,7 +199,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_5",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "d78e41181464b40fd107a36ae6009ff1ecea54648de06a68258200e33d973dc2"
     },
@@ -246,7 +246,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_6",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "37845c9692886fba65cf1b427ca7d18b40b1f88ed5f876dbb649795da65796d9"
     },
@@ -265,7 +265,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_7",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "017a2689323ad9bc96e27c8fdf96f1967b8d3aa320ffa96a5ea58705e8fb4ad4"
     },
@@ -284,7 +284,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_7_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "e1c2fc4f9e8f8ca6bb6efbcc8560b29585f442907fa28c1cded6359f49078ade"
     },
@@ -307,7 +307,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_8",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "bd230f9033c5549018d5634072e932702eabf2e92811926d270a5124cbab1b31"
     },
@@ -326,7 +326,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_8_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "2a70b3fae489aad5bd59646431eedcab27bdb37ef68652c6e643255dc34ea84e"
     },
@@ -361,7 +361,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_9",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "0e464d3014478c6cf38813090f64d5b7bf42ca8b360ced381c92d46f8b00544f"
     },
@@ -424,7 +424,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_10",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "cdab2ed4ce0162bc68e82bd5a734893ebc0a3bafc3a31bdd560bfadabfaea0d3"
     },
@@ -444,7 +444,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_10_a_10_b",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5"
     },
@@ -507,7 +507,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_11",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "cf38df4db438f611a0d4bc7a4f78529a406623739b7684bac1a8ba32879095fe"
     },
@@ -530,7 +530,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_11_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "b8b992aef98aed89f2bf356bfc428736703a080d477c0927e53bb99a06b12a72"
     },
@@ -571,7 +571,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_12",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "1bf92c302d316fb019ece2fca8c452371cccbd3d2dd8178a96c6e2141e18ee58"
     },
@@ -630,7 +630,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_13",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "d4d52ff116dc2d8afcb73cc821bc58f9d7ced886d7d52f3d1a0eb6837c2cb778"
     },
@@ -698,7 +698,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_13_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "a39b30625507d96a5b401029bbfd0c01218de76d7e06992fcef2b7d01fff327e"
     },
@@ -731,7 +731,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_13_b",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "caa388bb97d82901dc6bf39a056b771278cd8dd56d14e6ca7cf1069fda12d72a"
     },
@@ -751,7 +751,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_14",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5"
     },
@@ -796,7 +796,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_15",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "85482f6147c5939313b14922105b3fcc68b1a96a9012f3ad4882e1b7cbbdeaeb"
     },
@@ -827,7 +827,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_16",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "9cf2be7993d7e3352649568fae3ecb6ce70a737c504f5e15b55ad76a06167525"
     },
@@ -868,7 +868,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_16_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "6d4b5012f29ff2bd73aa7f577fb1aee20b505db21ceea08456742abb142e87b4"
     },
@@ -891,7 +891,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_17",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "81559127cfd8a3135cd65886dceee3f95db3ed72a6f037d666602f3c114038a8"
     },
@@ -918,7 +918,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_18",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "365e80b860b814d2d4912fdcd6756f6e12a1c218098eb8e2d4a61cff0d6515bf"
     },
@@ -965,7 +965,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_19",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "eba6b6e16327901880149d70de6679508d6d3cf6bf5d3b5358913862a62455fe"
     },
@@ -1000,7 +1000,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_19_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "b6983300b4eaaa4a03c23a08cd9c3b7b07e9ed860d517a1d5e0377c28e5860a6"
     },
@@ -1023,7 +1023,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_20",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "f84e00e3ecee1fe74092b2a4945ed052df6c4a6c6e84a5cca807c47da886e8c9"
     },
@@ -1046,7 +1046,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_21",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "acc2280b8fcae1bba9da4e5d41d81919fcc86db6e5ab2e6331a57d9a7119bb30"
     },
@@ -1066,7 +1066,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_22_25",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5"
     },
@@ -1086,7 +1086,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_26_28",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5"
     },
@@ -1113,7 +1113,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_28_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "91ba39c55f3d257e20f567d046cb597915b7743d0f33c8e0105569a2819edaad"
     },
@@ -1144,7 +1144,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_28_b",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "a649053ed7187e872126308a0509a13f8484e3b3fafe338a7f53bd417b819fde"
     },
@@ -1171,7 +1171,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_28_c",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "c84851f070bcca711f80d82bb600135ac55b5fbd881bba790e757c8502723822"
     },
@@ -1204,7 +1204,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_28_d",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "f7f9cabbef4d6d4aa8730bbb0d132a1d6b2ad11bcbe763da7ffda5cc75e2a8bc"
     },
@@ -1233,7 +1233,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_28_e",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "29a0037928a3259bf69af42e789471f837995f422488646bd40f65e57aeda475"
     },
@@ -1256,7 +1256,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_28_f",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "3214607bb378cf8b697ecfa12b3266f8f38e6a9fa9d0aa2f314277a3d075f0ff"
     },
@@ -1343,7 +1343,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_28_g",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "6ebfb50ac8bd1ded6add2eb9965f0773e502b3f4036d17fed276ad69f38724ac"
     },
@@ -1366,7 +1366,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_29",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "3226585c2183f03601b160834ce4e92442ab20f64b4f2b4f65f9347752493d4f"
     },
@@ -1395,7 +1395,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_30",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "e7173f94be0b97b76de07a20d7d0ae408cf79714a91fa6b1aff864ed0df1a294"
     },
@@ -1444,7 +1444,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_31",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "cdbca67daf5521ce947f7ba3db9131f508f7c0106bc9a4c9af8f0cd7475ada66"
     },
@@ -1473,7 +1473,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_31_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "e67c01c53368c73b496f64696485343e4631b5967cd079e82aee3770a7bd55fa"
     },
@@ -1510,7 +1510,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_31_b",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "dff3d1a1da956fc9f0e0a22a34bdbc285db99b57046870af9bed583838635fd1"
     },
@@ -1555,7 +1555,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_31_c",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "3d836ef1128b644d4841b09fe840b49b11d38137c167b762c67cb17489d8bfd3"
     },
@@ -1584,7 +1584,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_32",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "8186f0b44cc60f1d40a537b4a43de5cbe2bb41391f9542432f6daca80d345434"
     },
@@ -1639,7 +1639,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_32_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "7553e3943949e60bbeb03392f5d27b1d92ad3177590035c0028b99c9796527ac"
     },
@@ -1680,7 +1680,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_32_b",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "1735967507171f45c444abf7cd04dab3b05ba231dc39c0816c1311931dc7ce26"
     },
@@ -1699,7 +1699,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_32_c",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "32304dda52b1d527a040cb5722fc864d899347daffea1e61679d4fcccd3c77c0"
     },
@@ -1722,7 +1722,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_33",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "1358f171769ab3937e18e5c57dc5ca3d0743b125d44981c62c21eb84850bb13f"
     },
@@ -1749,7 +1749,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_33_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "4780235c45e242a83b4caf2e57144d252b805fe441b575ad3d5380691ca6227c"
     },
@@ -1786,7 +1786,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_34",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "df896168c6362b0d582402471a5325ae00e4496e727959600db9862c943009fa"
     },
@@ -1835,7 +1835,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_34_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "3e8ebea6fb53af55ebc20aa977407f29555f352b64965be583ff5f590c7fb254"
     },
@@ -1880,7 +1880,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_35",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "bb5e7b24dca3280f02b6ab4dd8446f05ebcbb59c8bf296fdfbdb08ba16b0f200"
     },
@@ -1929,7 +1929,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_36",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "2735e1d33b8d9f58bcc2d124aceae30096e6cfec7f0f546beb8f87f284aab8e1"
     },
@@ -1948,7 +1948,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_37",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "553a09df539edebad6773cac4980f8a9a212dcef57d3503ee28455db878c9b40"
     },
@@ -2007,7 +2007,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_37_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "c48db1fa990d51fa3b847acc7148a6f1a522df2baa622c58e590340a5d11bd5f"
     },
@@ -2052,7 +2052,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_37_b",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "80fc010cdab74aa375dd4dd772d9356e5ff1d8fe0cefcc2247c6100ac9fe891f"
     },
@@ -2071,7 +2071,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_38",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "78d650ac6690aca075e1647bfb58b7f89b721546e4d5e779770db7a42482ae71"
     },
@@ -2128,7 +2128,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_39",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "30fa6789bb83edbfcf6a3a17e2d64c05c724d1a145b743095219a6a31aa14877"
     },
@@ -2169,7 +2169,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_40",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "7f2978d83a3f5ef284f566e267dbd05704cefb54e95aac0f18d76fd6c4694982"
     },
@@ -2222,7 +2222,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_40_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "605732995dd56bde8f8a697d68b25cace0e7704234ef7c5db80e94123b68265c"
     },
@@ -2249,7 +2249,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_40_b",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "bc6826d048683614073c46d6e13842541f9ca20523eb5e54d1fbacba99cf955b"
     },
@@ -2326,7 +2326,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_40_c",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "8f44aff2037589a91d1537452a00692cfa3f8b81546c4ca4138ce3438d1f4230"
     },
@@ -2353,7 +2353,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_40_d",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "c9ba2137d9934fd201c1990fbc8d215b426455188514dd201e07447fec55fa8a"
     },
@@ -2376,7 +2376,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_41",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "65acf85b7c2260c5f435ba349a07a446bc2ff237563e1c9151717bf0e8b6021b"
     },
@@ -2421,7 +2421,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_41_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "04a67e7db621fa06177e4d89c82589986cc93197174586ab813ade37693c47c1"
     },
@@ -2448,7 +2448,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_42",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "d113da78f024a4c8eb610f1bb84f724dcdf3905e0f54d3c68bbbce55113dfe3b"
     },
@@ -2497,7 +2497,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_43",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "cd015aa0785a15c1856fe12626bb4dd88a5fc78277a3daff1d7f7d144384e82e"
     },
@@ -2520,7 +2520,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_44",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "5b49e5393134d7a46abf67a6c8d2428fb60e21a196a59da63595ad041c25cc1d"
     },
@@ -2557,7 +2557,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_44_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "99e4eb7da63d87389a560e6d5e6e7986397d429f55bcb6788e1fb2f530205875"
     },
@@ -2598,7 +2598,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_45",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "4020c9a6f24d0b4ccb088943cb03a6b47736d05d9334e7d7b21073cbfb49bfae"
     },
@@ -2617,7 +2617,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_46",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "60303032c7b42316739889bb48a402d61550e4f951a860c09e5a779213744199"
     },
@@ -2636,7 +2636,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_47",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5"
     },
@@ -2659,7 +2659,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_48",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "890a7091de64318561972aad20eb0e8f30d5943075d11a631f0d76bc0aae360a"
     },
@@ -2682,7 +2682,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_48_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "3f7991840bf032b51ebb95a3371993f9e773b2018fce434a0fadd90176d34fb5"
     },
@@ -2709,7 +2709,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_48_b",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "73af519d12447489c648eaac173080d9d774e46ce6f617978db91cdb41db7e0e"
     },
@@ -2740,7 +2740,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_48_c",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "ddf70cb606c924aba1b94e0d679d09823df8e7ebaf9679808ca2537091e4714b"
     },
@@ -2763,7 +2763,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_49",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "e6015910bd58adfa84d7ce3c66c4c41ef3baca6f9b5915df51ecf00dacfe2106"
     },
@@ -2790,7 +2790,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_49_a",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "f3a8496481bea19d18a413f62058b3215ae2ec9ffd6db7023a77d370da399793"
     },
@@ -2813,7 +2813,7 @@
       ],
       "stand": "2025-01-01",
       "quelleUrl": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_50",
-      "abgerufen": "2026-09-14",
+      "abgerufen": "2026-12-24",
       "fassungsToken": "20250101",
       "sha": "917f2b9dc0ea8d81aa43538af7c6943f35d4219aa1a845ffaf8965b1017bf238"
     }

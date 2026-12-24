@@ -1,8 +1,8 @@
 {
  "erlass": "TGBV",
  "abdeckung": {
-  "fussnoten": 47,
-  "ereignis": 30,
+  "fussnoten": 48,
+  "ereignis": 31,
   "referenz": 15,
   "unparsed": 2
  },
@@ -316,6 +316,14 @@
    "giltSeit": "2023-01-01",
    "ereignisse": [
     {
+     "typ": "inkraft",
+     "datum": "2020-07-01",
+     "wirkung": true,
+     "quellen": [],
+     "absatz": "1",
+     "item": "b"
+    },
+    {
      "typ": "eingefuegt",
      "datum": "2023-01-01",
      "wirkung": false,
@@ -593,7 +601,7 @@
  "residuum": [
   {
    "token": "11",
-   "nr": "32",
+   "nr": "33",
    "roh": "Diese Norm kann kostenlos eingesehen und gegen Bezahlung bezogen werden bei der Schweizerischen Normen-Vereinigung (SNV), Sulzerallee 70, 8404 Winterthur; www.snv.ch ."
   },
   {

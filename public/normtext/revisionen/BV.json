@@ -1,7 +1,7 @@
 {
   "erlassKey": "BV",
   "sr": "101",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -19,6 +19,21 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/212/de",
       "sha": "b2fc13beaaff143e7181c23cb9c745e97f5edc426eecab821e6b707f8a9bc19e"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2026-03-08",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/738",
+      "dateDocument": "2025-09-17",
+      "roFundstelle": "AS 2026 738",
+      "titelDe": "Bundesbeschluss über die schweizerische Währung und die Bargeldversorgung (direkter Gegenentwurf zur Volksinitiative «Ja zu einer unabhängigen, freien Schweizer Währung mit Münzen oder Banknoten [Bargeld ist Freiheit]»)",
+      "titelFr": "Arrêté fédéral sur la monnaie suisse et l’approvisionnement en numéraire (contre-projet direct à l’initiative populaire «Oui à une monnaie suisse libre et indépendante sous forme de pièces ou de billets [l’argent liquide, c’est la liberté]»)",
+      "titelIt": "Decreto federale concernente l’unità monetaria svizzera e l’approvvigionamento in numerario (controprogetto diretto all’iniziativa popolare «Sì a una valuta svizzera indipendente e libera con monete o banconote [Il denaro contante è libertà]»)",
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/738/de",
+      "sha": "ba856db98572013372308d74c34f433cb5ee2facb902898fb683ecad55c54a6b"
     },
     {
       "art": "aenderung",
@@ -748,5 +763,5 @@
       "sha": "f4f2ff0708add3e1da92e67c7b4b3d68874514ea8747bcfaba75afbed50e302c"
     }
   ],
-  "sha": "617823a9c9dc844400c00bbe228e2673534f220ef2098099f9561e55232dfc18"
+  "sha": "b1e21973a56f18c70b6509240e03d2d1ba40eea2bce2eb5bc2fdf0fc1b69c3f2"
 }

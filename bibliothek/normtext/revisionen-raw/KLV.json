@@ -14529,6 +14529,38 @@
         "type": "literal",
         "value": "Ordinanza del DFI sulle prestazioni dell’assicurazione obbligatoria delle cure medico-sanitarie (Ordinanza sulle prestazioni, OPre)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "832.112.31"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/790"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-27"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung des EDI über Leistungen in der obligatorischen Krankenpflegeversicherung (Krankenpflege-Leistungsverordnung, KLV)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance du DFI sur les prestations dans l’assurance obligatoire des soins en cas de maladie (Ordonnance sur les prestations de l’assurance des soins, OPAS)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza del DFI sulle prestazioni dell’assicurazione obbligatoria delle cure medico-sanitarie (Ordinanza sulle prestazioni, OPre)"
+      }
     }
   ],
   "aStaende": [
@@ -16663,6 +16695,23 @@
         "typ": 1,
         "datum": "2027-01-01",
         "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/790",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/790",
+        "typ": 7,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/790",
+        "typ": 7,
+        "datum": "2028-01-01"
       }
     ],
     "ocStamm": {

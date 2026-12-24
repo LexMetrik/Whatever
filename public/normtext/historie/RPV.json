@@ -1,10 +1,10 @@
 {
  "erlass": "RPV",
  "abdeckung": {
-  "fussnoten": 117,
-  "ereignis": 102,
-  "referenz": 14,
-  "unparsed": 1
+  "fussnoten": 119,
+  "ereignis": 104,
+  "referenz": 15,
+  "unparsed": 0
  },
  "ueberschriftEreignisse": [
   {
@@ -1151,7 +1151,7 @@
    ]
   },
   "32_b": {
-   "giltSeit": "2015-01-01",
+   "giltSeit": "2026-11-01",
    "ereignisse": [
     {
      "typ": "fassung",
@@ -1163,8 +1163,34 @@
        "url": "https://fedlex.data.admin.ch/eli/oc/2014/616"
       }
      ],
-     "absatz": null,
+     "absatz": "1",
      "item": "a"
+    },
+    {
+     "typ": "fassung",
+     "datum": "2026-11-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 488",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/488"
+      }
+     ],
+     "absatz": "1",
+     "item": "b"
+    },
+    {
+     "typ": "fassung",
+     "datum": "2026-11-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 488",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/488"
+      }
+     ],
+     "absatz": "2",
+     "item": null
     }
    ],
    "erbt": [
@@ -1879,11 +1905,5 @@
    ]
   }
  },
- "residuum": [
-  {
-   "token": "32_b",
-   "nr": "36",
-   "roh": "Die einzelnen Objekte können beim Koordinationsorgan für Geoinformation des Bundes kostenlos abgerufen werden unter: map.geo.admin.ch > Geokatalog > Bevölkerung und Wirtschaft > Gesellschaft, Kultur > Bundesinventar ISOS."
-  }
- ]
+ "residuum": []
 }

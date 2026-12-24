@@ -1,7 +1,7 @@
 {
   "erlassKey": "RVOV",
   "sr": "172.010.1",
-  "abgerufen": "2026-10-01",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -19,6 +19,40 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/101/de",
       "sha": "42dce1075c695ce102b5395f4ad00400047eb33e6788ea079c194f303b8180ef"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/556",
+      "dateDocument": "2026-10-20",
+      "roFundstelle": "AS 2026 556",
+      "titelDe": "Bundespersonalverordnung (BPV). Berichtigung (Betrifft nur den französischen Text)",
+      "titelFr": "Ordonnance sur le personnel de la Confédération (OPers). Erratum",
+      "titelIt": "Ordinanza sul personale federale (OPers). Correzione (Concerne soltanto il testo francese)",
+      "nichtKonsolidiert": true,
+      "plausibilitaet": "berichtigung-fremdes-as-dokument",
+      "plausibilitaetsGrund": "Fedlex verknüpft diese Berichtigung (jolux:rectifies) mit dem AS-Dokument AS 2026 101, das unter SR 172.220.111.3 klassiert ist — häufig, weil die berichtigte Bestimmung im Anhang eines anderen Erlasses geändert wurde; massgeblich ist die amtliche Sammlung (§7/§8).",
+      "wirkungen": [
+        "berichtigung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/556/de",
+      "sha": "847a9ed83a591cd6d4d3780441b6c7b9ebb0dc5c6327dd073669d39f1d4cf0e7"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/690",
+      "dateDocument": "2026-11-18",
+      "roFundstelle": "AS 2026 690",
+      "titelDe": "Bundespersonalverordnung (BPV)",
+      "titelFr": "Ordonnance sur le personnel de la Confédération (OPers)",
+      "titelIt": "Ordinanza sul personale federale (OPers)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/690/de",
+      "sha": "31ab18d14d2694594de2ff39d6097db15cb2b6a045f26c8b13d483ae1ed42408"
     },
     {
       "art": "aenderung",
@@ -2028,5 +2062,5 @@
       "sha": "38449fdecc8f71d1b00cf2fd6d41f4acec28a56d455041df5a7009ba4b67b110"
     }
   ],
-  "sha": "1e295d4541d84f8add392421ef3953141dc2fe9db2c6be787e228458236f1419"
+  "sha": "c22c5d2390d9ec340ff24041174b77087060fc1a9c3c21c6234c72a7abb80c64"
 }

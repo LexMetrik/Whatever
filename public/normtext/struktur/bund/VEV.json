@@ -1,6 +1,6 @@
 {
  "zaehler":{"2":[2,0],"3":[1,0],"22":[3,0]},
- "erzeugt": "2026-10-01",
+ "erzeugt": "2026-12-24",
  "stand": "2026-10-01",
  "fassungsToken": "20261001",
  "kopf": {
@@ -2217,14 +2217,14 @@
     },
     {
      "nr": "120",
-     "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. c.",
+     "text": "Vgl. die Fussnote zu Art. 1 Abs. 4 Bst. bbis",
      "links": [],
      "absatz": "1",
      "item": null,
      "pos": {
       "b": 0,
-      "o": 156,
-      "l": 411
+      "o": 172,
+      "l": 372
      },
      "kl": "V"
     },
@@ -2242,31 +2242,13 @@
      "item": null,
      "pos": {
       "b": 0,
-      "o": 250,
-      "l": 411
+      "o": 332,
+      "l": 372
      },
      "kl": "V"
     },
     {
      "nr": "122",
-     "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 240).",
-     "links": [
-      {
-       "label": "AS <b>2026</b> 240",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2026/240"
-      }
-     ],
-     "absatz": "1",
-     "item": null,
-     "pos": {
-      "b": 0,
-      "o": 411,
-      "l": 411
-     },
-     "kl": "A"
-    },
-    {
-     "nr": "123",
      "text": "Fassung gemäss Ziff. I der V vom 17. Dez. 2021, in Kraft seit 15. Jan. 2022 (AS <b>2021</b> 913).",
      "links": [
       {
@@ -2279,7 +2261,7 @@
      "kl": "A"
     },
     {
-     "nr": "124",
+     "nr": "123",
      "text": "Fassung gemäss Ziff. I der V vom 17. Dez. 2021, in Kraft seit 15. Jan. 2022 (AS <b>2021</b> 913).",
      "links": [
       {
@@ -2292,20 +2274,7 @@
      "kl": "A"
     },
     {
-     "nr": "125",
-     "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 240).",
-     "links": [
-      {
-       "label": "AS <b>2026</b> 240",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2026/240"
-      }
-     ],
-     "absatz": "1",
-     "item": "e",
-     "kl": "A"
-    },
-    {
-     "nr": "126",
+     "nr": "124",
      "text": "Eingefügt durch Ziff. I der V vom 17. Dez. 2021, in Kraft seit 15. Jan. 2022 (AS <b>2021</b> 913).",
      "links": [
       {
@@ -2318,7 +2287,7 @@
      "kl": "A"
     },
     {
-     "nr": "127",
+     "nr": "125",
      "text": "Fassung gemäss Ziff. I der V vom 11. Aug. 2021, in Kraft seit 15. Sept. 2021 (AS <b>2021</b> 503).",
      "links": [
       {
@@ -2337,7 +2306,7 @@
      "kl": "A"
     },
     {
-     "nr": "128",
+     "nr": "126",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. b.",
      "links": [],
      "absatz": "2",
@@ -2350,7 +2319,7 @@
      "kl": "V"
     },
     {
-     "nr": "129",
+     "nr": "127",
      "text": "Eingefügt durch Ziff. I der V vom 19. Dez. 2018, in Kraft seit 1. Febr. 2019 (AS <b>2019</b> 153).",
      "links": [
       {
@@ -2368,7 +2337,7 @@
      "kl": "A"
     },
     {
-     "nr": "130",
+     "nr": "128",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. a.",
      "links": [],
      "absatz": "3",
@@ -2381,7 +2350,7 @@
      "kl": "V"
     },
     {
-     "nr": "131",
+     "nr": "129",
      "text": "Fassung gemäss Ziff. I der V vom 19. Dez. 2018, in Kraft seit 1. Febr. 2019 (AS <b>2019</b> 153).",
      "links": [
       {
@@ -2399,7 +2368,7 @@
      "kl": "A"
     },
     {
-     "nr": "132",
+     "nr": "130",
      "text": "Eingefügt durch Ziff. I der V vom 19. Dez. 2018, in Kraft seit 1. Febr. 2019 (AS <b>2019</b> 153).",
      "links": [
       {
@@ -2412,7 +2381,7 @@
      "kl": "A"
     },
     {
-     "nr": "133",
+     "nr": "131",
      "text": "Eingefügt durch Ziff. I der V vom 19. Dez. 2018, in Kraft seit 1. Febr. 2019 (AS <b>2019</b> 153).",
      "links": [
       {
@@ -2425,7 +2394,7 @@
      "kl": "A"
     },
     {
-     "nr": "134",
+     "nr": "132",
      "text": "Eingefügt durch Ziff. I der V vom 19. Dez. 2018, in Kraft seit 1. Febr. 2019 (AS <b>2019</b> 153).",
      "links": [
       {
@@ -2452,7 +2421,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "188",
+     "nr": "186",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 240).",
      "links": [
       {
@@ -2491,7 +2460,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "189",
+     "nr": "187",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 240).",
      "links": [
       {
@@ -2518,7 +2487,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "190",
+     "nr": "188",
      "text": "Fassung gemäss Anhang 3 Ziff. 2 der V vom 26. Aug. 2026 über das europäische und das nationale Reiseinformations- und -genehmigungssystem, in Kraft seit 1. Okt. 2026 (AS <b>2026</b> 474).",
      "links": [
       {
@@ -2536,7 +2505,7 @@
      "kl": "A"
     },
     {
-     "nr": "191",
+     "nr": "189",
      "text": "SR <b>192.12</b>",
      "links": [
       {
@@ -2594,7 +2563,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "194",
+     "nr": "192",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. c.",
      "links": [],
      "absatz": "2",
@@ -2621,7 +2590,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "195",
+     "nr": "193",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. c.",
      "links": [],
      "absatz": "1",
@@ -2648,7 +2617,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "196",
+     "nr": "194",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. c.",
      "links": [],
      "absatz": null,
@@ -2686,7 +2655,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "197",
+     "nr": "195",
      "text": "Fassung gemäss Ziff. I der V vom 10. Nov. 2021, in Kraft seit 1. Mai 2022 (AS <b>2021</b> 733).",
      "links": [
       {
@@ -2700,7 +2669,7 @@
      "kl": "A"
     },
     {
-     "nr": "198",
+     "nr": "196",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 240).",
      "links": [
       {
@@ -2728,7 +2697,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "199",
+     "nr": "197",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 240).",
      "links": [
       {
@@ -2852,7 +2821,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "200",
+     "nr": "198",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 240).",
      "links": [
       {
@@ -2884,7 +2853,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "201",
+     "nr": "199",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 240).",
      "links": [
       {
@@ -2917,7 +2886,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "202",
+     "nr": "200",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 240).",
      "links": [
       {
@@ -2944,7 +2913,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "203",
+     "nr": "201",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 240).",
      "links": [
       {
@@ -2971,7 +2940,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "204",
+     "nr": "202",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. c.",
      "links": [],
      "absatz": "1",
@@ -3010,7 +2979,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "211",
+     "nr": "209",
      "text": "[AS <b>2008</b> 5441, 6273 Ziff. III; <b>2009</b> 5097, 6937 Anhang 4 Ziff. II 6; <b>2010</b> 1205, 5763, 5767, <b>2011</b> 3317; <b>2012</b> 3817, 4891; <b>2013</b> 2733; <b>2014</b> 1393; <b>2015</b> 1849 Ziff. I 2, 1867, 3035, 3723, 4237 Ziff. III; <b>2016</b> 1283, 3721; <b>2017</b> 563 Ziff. I 2, 1683, 2549, 3273]",
      "links": [
       {
@@ -3116,7 +3085,7 @@
      "kl": "Z"
     },
     {
-     "nr": "212",
+     "nr": "210",
      "text": "Die Änderungen können unter AS <b>2018</b> 3087 konsultiert werden.",
      "links": [
       {
@@ -3303,7 +3272,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "135",
+     "nr": "133",
      "text": "Eingefügt durch Ziff. I der V vom 13. Febr. 2019, in Kraft seit 1. April 2019 (AS <b>2019</b> 907).",
      "links": [
       {
@@ -3316,7 +3285,7 @@
      "kl": "A"
     },
     {
-     "nr": "136",
+     "nr": "134",
      "text": "Verordnung (EU) 2018/1240 des Europäischen Parlaments und des Rates vom 12. September 2018 über die Einrichtung eines Europäischen Reiseinformations- und ‑genehmigungssystems (ETIAS) und zur Änderung der Verordnungen (EU) Nr. 1077/2011, (EU) Nr. 515/2014, (EU) 2016/399, (EU) 2016/1624 und (EU) 2017/2226, Fassung gemäss ABl. L 236 vom 19.9.2018, S. 1.",
      "links": [],
      "absatz": "1",
@@ -3329,7 +3298,7 @@
      "kl": "V"
     },
     {
-     "nr": "137",
+     "nr": "135",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -3348,7 +3317,7 @@
      "kl": "V"
     },
     {
-     "nr": "138",
+     "nr": "136",
      "text": "Fassung gemäss Ziff. I der V vom 11. Aug. 2021, in Kraft seit 15. Sept. 2021 (AS <b>2021</b> 503).",
      "links": [
       {
@@ -3361,7 +3330,7 @@
      "kl": "A"
     },
     {
-     "nr": "139",
+     "nr": "137",
      "text": "Eingefügt durch Ziff. I der V vom 11. Aug. 2021, in Kraft seit 15. Sept. 2021 (AS <b>2021</b> 503).",
      "links": [
       {
@@ -3374,7 +3343,7 @@
      "kl": "A"
     },
     {
-     "nr": "140",
+     "nr": "138",
      "text": "Eingefügt durch Ziff. I der V vom 11. Aug. 2021, in Kraft seit 15. Sept. 2021 (AS <b>2021</b> 503).",
      "links": [
       {
@@ -3387,7 +3356,7 @@
      "kl": "A"
     },
     {
-     "nr": "141",
+     "nr": "139",
      "text": "Eingefügt durch Ziff. I der V vom 11. Aug. 2021, in Kraft seit 15. Sept. 2021 (AS <b>2021</b> 503).",
      "links": [
       {
@@ -3414,7 +3383,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "142",
+     "nr": "140",
      "text": "Eingefügt durch Ziff. I der V vom 14. Aug. 2019, in Kraft seit 2. Febr. 2020 (AS <b>2019</b> 2633).",
      "links": [
       {
@@ -3427,7 +3396,7 @@
      "kl": "A"
     },
     {
-     "nr": "143",
+     "nr": "141",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. c.",
      "links": [],
      "absatz": "1",
@@ -3440,7 +3409,7 @@
      "kl": "V"
     },
     {
-     "nr": "144",
+     "nr": "142",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -3459,7 +3428,7 @@
      "kl": "V"
     },
     {
-     "nr": "145",
+     "nr": "143",
      "text": "Fassung gemäss Ziff. I der V vom 8. Dez. 2023, in Kraft seit 1. Febr. 2024 (AS <b>2023</b> 808).",
      "links": [
       {
@@ -3472,7 +3441,7 @@
      "kl": "A"
     },
     {
-     "nr": "146",
+     "nr": "144",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 240).",
      "links": [
       {
@@ -3485,7 +3454,7 @@
      "kl": "A"
     },
     {
-     "nr": "147",
+     "nr": "145",
      "text": "Eingefügt durch Ziff. I der V vom 10. April 2024, in Kraft seit 15. Mai 2024 (AS <b>2024</b> 168).",
      "links": [
       {
@@ -3498,7 +3467,7 @@
      "kl": "A"
     },
     {
-     "nr": "148",
+     "nr": "146",
      "text": "Fassung gemäss Ziff. I der V vom 26. Juni 2024, in Kraft seit 1. Aug. 2024 (AS <b>2024</b> 345).",
      "links": [
       {
@@ -3511,7 +3480,7 @@
      "kl": "A"
     },
     {
-     "nr": "149",
+     "nr": "147",
      "text": "Fassung gemäss Ziff. I der V vom 26. Juni 2024, in Kraft seit 1. Aug. 2024 (AS <b>2024</b> 345).",
      "links": [
       {
@@ -3524,7 +3493,7 @@
      "kl": "A"
     },
     {
-     "nr": "150",
+     "nr": "148",
      "text": "Eingefügt durch Ziff. I der V vom 14. Febr. 2024, in Kraft seit 1. März 2024 (AS <b>2024</b> 75).",
      "links": [
       {
@@ -3557,7 +3526,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "151",
+     "nr": "149",
      "text": "Eingefügt durch Ziff. I der V vom 13. Mai 2020, in Kraft seit 15. Juni 2020 (AS <b>2020</b> 1837).",
      "links": [
       {
@@ -3570,7 +3539,7 @@
      "kl": "A"
     },
     {
-     "nr": "152",
+     "nr": "150",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. d.",
      "links": [],
      "absatz": "1",
@@ -3583,7 +3552,7 @@
      "kl": "V"
     },
     {
-     "nr": "153",
+     "nr": "151",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. e.",
      "links": [],
      "absatz": "1",
@@ -3596,7 +3565,7 @@
      "kl": "V"
     },
     {
-     "nr": "154",
+     "nr": "152",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -3615,7 +3584,7 @@
      "kl": "V"
     },
     {
-     "nr": "155",
+     "nr": "153",
      "text": "Eingefügt durch Ziff. I der V vom 11. Aug. 2021, in Kraft seit 15. Sept. 2021 (AS <b>2021</b> 503).",
      "links": [
       {
@@ -3628,7 +3597,7 @@
      "kl": "A"
     },
     {
-     "nr": "156",
+     "nr": "154",
      "text": "Eingefügt durch Ziff. I der V vom 11. Aug. 2021, in Kraft seit 15. Sept. 2021 (AS <b>2021</b> 503).",
      "links": [
       {
@@ -3655,7 +3624,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "157",
+     "nr": "155",
      "text": "Eingefügt durch Ziff. I der V vom 13. Mai 2020, in Kraft seit 15. Juni 2020 (AS <b>2020</b> 1837).",
      "links": [
       {
@@ -3668,7 +3637,7 @@
      "kl": "A"
     },
     {
-     "nr": "158",
+     "nr": "156",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. f.",
      "links": [],
      "absatz": "1",
@@ -3681,7 +3650,7 @@
      "kl": "V"
     },
     {
-     "nr": "159",
+     "nr": "157",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -3700,7 +3669,7 @@
      "kl": "V"
     },
     {
-     "nr": "160",
+     "nr": "158",
      "text": "Fassung gemäss Ziff. I der V vom 10. April 2024, in Kraft seit 15. Mai 2024 (AS <b>2024</b> 168).",
      "links": [
       {
@@ -3718,7 +3687,7 @@
      "kl": "A"
     },
     {
-     "nr": "161",
+     "nr": "159",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. g.",
      "links": [],
      "absatz": "2",
@@ -3745,7 +3714,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "162",
+     "nr": "160",
      "text": "Eingefügt durch Ziff. I der V vom 17. Dez. 2021, in Kraft seit 15. Jan. 2022 (AS <b>2021</b> 913).",
      "links": [
       {
@@ -3758,7 +3727,7 @@
      "kl": "A"
     },
     {
-     "nr": "163",
+     "nr": "161",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. h.",
      "links": [],
      "absatz": "1",
@@ -3771,7 +3740,7 @@
      "kl": "V"
     },
     {
-     "nr": "164",
+     "nr": "162",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -3790,7 +3759,7 @@
      "kl": "V"
     },
     {
-     "nr": "165",
+     "nr": "163",
      "text": "Fassung gemäss Ziff. I der V vom 10. April 2024, in Kraft seit 15. Mai 2024 (AS <b>2024</b> 168).",
      "links": [
       {
@@ -3803,7 +3772,7 @@
      "kl": "A"
     },
     {
-     "nr": "166",
+     "nr": "164",
      "text": "Eingefügt durch Ziff. I der V vom 10. April 2024, in Kraft seit 15. Mai 2024 (AS <b>2024</b> 168).",
      "links": [
       {
@@ -3816,7 +3785,7 @@
      "kl": "A"
     },
     {
-     "nr": "167",
+     "nr": "165",
      "text": "Fassung gemäss Ziff. I der V vom 10. April 2024, in Kraft seit 15. Mai 2024 (AS <b>2024</b> 168).",
      "links": [
       {
@@ -3829,7 +3798,7 @@
      "kl": "A"
     },
     {
-     "nr": "168",
+     "nr": "166",
      "text": "Eingefügt durch Ziff. I der V vom 10. April 2024, in Kraft seit 15. Mai 2024 (AS <b>2024</b> 168).",
      "links": [
       {
@@ -3856,7 +3825,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "169",
+     "nr": "167",
      "text": "Eingefügt durch Ziff. I der V vom 17. Dez. 2021, in Kraft seit 15. Jan. 2022 (AS <b>2021</b> 913).",
      "links": [
       {
@@ -3869,7 +3838,7 @@
      "kl": "A"
     },
     {
-     "nr": "170",
+     "nr": "168",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. i.",
      "links": [],
      "absatz": "1",
@@ -3882,7 +3851,7 @@
      "kl": "V"
     },
     {
-     "nr": "171",
+     "nr": "169",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -3901,7 +3870,7 @@
      "kl": "V"
     },
     {
-     "nr": "172",
+     "nr": "170",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. j.",
      "links": [],
      "absatz": "3",
@@ -3928,7 +3897,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "173",
+     "nr": "171",
      "text": "Eingefügt durch Ziff. I der V vom 15. Sept. 2023, in Kraft seit 15. Okt. 2023 (AS <b>2023</b> 549).",
      "links": [
       {
@@ -3941,7 +3910,7 @@
      "kl": "A"
     },
     {
-     "nr": "174",
+     "nr": "172",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. k.",
      "links": [],
      "absatz": null,
@@ -3955,7 +3924,7 @@
      "kl": "V"
     },
     {
-     "nr": "175",
+     "nr": "173",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -3989,7 +3958,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "176",
+     "nr": "174",
      "text": "Eingefügt durch Ziff. I der V vom 10. April 2024, in Kraft seit 15. Mai 2024 (AS <b>2024</b> 168).",
      "links": [
       {
@@ -4002,7 +3971,7 @@
      "kl": "A"
     },
     {
-     "nr": "177",
+     "nr": "175",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. l.",
      "links": [],
      "absatz": null,
@@ -4016,7 +3985,7 @@
      "kl": "V"
     },
     {
-     "nr": "178",
+     "nr": "176",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -4050,7 +4019,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "179",
+     "nr": "177",
      "text": "Eingefügt durch Ziff. I der V vom 26. Juni 2024, in Kraft seit 1. Aug. 2024 (AS <b>2024</b> 345).",
      "links": [
       {
@@ -4063,7 +4032,7 @@
      "kl": "A"
     },
     {
-     "nr": "180",
+     "nr": "178",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. m.",
      "links": [],
      "absatz": "1",
@@ -4076,7 +4045,7 @@
      "kl": "V"
     },
     {
-     "nr": "181",
+     "nr": "179",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -4109,7 +4078,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "182",
+     "nr": "180",
      "text": "Eingefügt durch Ziff. I der V vom 26. Febr. 2025, in Kraft seit 1. April 2025 (AS <b>2025</b> 163).",
      "links": [
       {
@@ -4122,7 +4091,7 @@
      "kl": "A"
     },
     {
-     "nr": "183",
+     "nr": "181",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. n.",
      "links": [],
      "absatz": null,
@@ -4136,7 +4105,7 @@
      "kl": "V"
     },
     {
-     "nr": "184",
+     "nr": "182",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -4170,7 +4139,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "185",
+     "nr": "183",
      "text": "Eingefügt durch Ziff. I der V vom 20. Juni 2025, in Kraft seit 1. Aug. 2025 (AS <b>2025</b> 431).",
      "links": [
       {
@@ -4183,7 +4152,7 @@
      "kl": "A"
     },
     {
-     "nr": "186",
+     "nr": "184",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. o.",
      "links": [],
      "absatz": "1",
@@ -4196,7 +4165,7 @@
      "kl": "V"
     },
     {
-     "nr": "187",
+     "nr": "185",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -4229,7 +4198,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "192",
+     "nr": "190",
      "text": "Eingefügt durch Ziff. I der V vom 15. Sept. 2023, in Kraft seit 15. Okt. 2023 (AS <b>2023</b> 549).",
      "links": [
       {
@@ -4242,7 +4211,7 @@
      "kl": "A"
     },
     {
-     "nr": "193",
+     "nr": "191",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. c.",
      "links": [],
      "absatz": "2",
@@ -4279,7 +4248,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "206",
+     "nr": "204",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. n.",
      "links": [],
      "absatz": "1",
@@ -4293,7 +4262,7 @@
      "kl": "V"
     },
     {
-     "nr": "207",
+     "nr": "205",
      "text": "SR <b>235.1</b>",
      "links": [
       {
@@ -4313,7 +4282,7 @@
      "kl": "V"
     },
     {
-     "nr": "208",
+     "nr": "206",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. m.",
      "links": [],
      "absatz": "2",
@@ -4327,7 +4296,7 @@
      "kl": "V"
     },
     {
-     "nr": "205",
+     "nr": "203",
      "text": "Eingefügt durch Ziff. I der V vom 20. Mai 2026, in Kraft seit 12. Juni 2026 (AS <b>2026</b> 261).",
      "links": [
       {
@@ -4367,7 +4336,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "209",
+     "nr": "207",
      "text": "SR <b>142.31</b>",
      "links": [
       {
@@ -4401,7 +4370,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "210",
+     "nr": "208",
      "text": "Siehe Fussnote zu Art. 1 Abs. 4 Bst. n.",
      "links": [],
      "absatz": "1",

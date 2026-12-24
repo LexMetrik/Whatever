@@ -1,9 +1,40 @@
 {
   "erlassKey": "ASYLV2",
   "sr": "142.312",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/646",
+      "dateDocument": "2026-11-04",
+      "roFundstelle": "AS 2026 646",
+      "titelDe": "Asylverordnung 2 über Finanzierungsfragen (Asylverordnung 2, AsylV 2)",
+      "titelFr": "Ordonnance 2 sur l’asile relative au financement (Ordonnance 2 sur l’asile, OA 2)",
+      "titelIt": "Ordinanza 2 sull’asilo relativa alle questioni finanziarie (Ordinanza 2 sull’asilo, OAsi 2)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/646/de",
+      "sha": "751000f289a9fb6be3b27da4a6b223fdf511062287b7ad487b0eff112ff42926"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2026-12-17",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/770",
+      "dateDocument": "2026-12-17",
+      "roFundstelle": "AS 2026 770",
+      "titelDe": "Asylverordnung 2 über Finanzierungsfragen (Asylverordnung 2, AsylV 2). Berichtigung (Betrifft nur den italienischen Text)",
+      "titelFr": "Ordonnance 2 sur l’asile relative au financement (Ordonnance 2 sur l’asile, OA 2). Erratum (ne concerne que le texte italien)",
+      "titelIt": "Ordinanza 2 sull’asilo relativa alle questioni finanziarie (Ordinanza 2 sull’asilo, OAsi 2). Correzione",
+      "wirkungen": [
+        "berichtigung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/770/de",
+      "sha": "14448b24695723278150fd714333c98e6034b557b9e3b7346549ea2c71bbc339"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-07-14",
@@ -657,5 +688,5 @@
       "sha": "e779ce3829821bfc671a7ba5c2442ef7a732c343ad1b27a7f28c1565961325da"
     }
   ],
-  "sha": "33d2f5009ec6633cc15a53b2cf5d936a880e66c04e4a48ca7542577574bd603e"
+  "sha": "ab01f76016354de5b7b0b7ad326732bcf18cf046d8ae19d0eada7a943fb5aef7"
 }

@@ -1,9 +1,24 @@
 {
   "erlassKey": "ARGV2",
   "sr": "822.112",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2026-12-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/594",
+      "dateDocument": "2026-10-28",
+      "roFundstelle": "AS 2026 594",
+      "titelDe": "Verordnung 2 zum Arbeitsgesetz (ArGV 2) (Sonderbestimmungen für bestimmte Gruppen von Betrieben oder Arbeitnehmern und Arbeitnehmerinnen)",
+      "titelFr": "Ordonnance 2 relative à la loi sur le travail (OLT 2) (Dispositions spéciales pour certaines catégories d’entreprises et de travailleurs)",
+      "titelIt": "Ordinanza 2 concernente la legge sul lavoro (OLL 2) (Disposizioni speciali per determinate categorie di aziende e di lavoratori)",
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/594/de",
+      "sha": "d041e0fedfcba2b3a543026b8ecf1a664c6cb2e0def20f0125a1f9104d715437"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-02-01",
@@ -337,5 +352,5 @@
       "sha": "e35435d6c3c9d18304413ee6ffc48286df46c92e5de23ba2af3d971674611faa"
     }
   ],
-  "sha": "f6fa2f8c14b4786771199fce654dbdd7225c8e38360fcb6ffdfc8dd1def8642d"
+  "sha": "11d831c2eb65827bd88bd618abe8e4c96623d1c50d79d526dec7025e171108c4"
 }

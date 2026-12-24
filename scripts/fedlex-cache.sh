@@ -46,7 +46,7 @@ mkdir -p "$CACHE_DIR"
 # kein Sachinhalt): Details bibliothek/register/fedlex-currency-2026-07-05.md.
 # EMRK/NYÜ (pdf-embed) separat in src/lib/normtext/pdf-embed.ts re-gepinnt.
 EINTRAEGE=(
-  "or|cc/27/317_321_377|20261001|3|art_11,art_32,art_77,art_104,art_216,art_324_a,art_335_c,art_336_c,art_396,art_493|220"
+  "or|cc/27/317_321_377|20261001|5|art_11,art_32,art_77,art_104,art_216,art_324_a,art_335_c,art_336_c,art_396,art_493|220"
   # Re-Pin 20260101→20260701 (§7-Nachverifikation 1.7.2026, AS 2026 94 gewaltfreie
   # Erziehung art_302 + AS 2026 16 Besitzesschutz art_926 ff.). Alle 6 zitierten Anker
   # byte-identisch, Inventar 1099→1099 (art_302 Intra-Artikel, kein neuer Anker).
@@ -56,12 +56,12 @@ EINTRAEGE=(
   # fedlex-repin-kanonik.ts (isExemplifiedBy) und bewacht von check:fedlex-versionen.
   # (Der Kommentar nannte bis 3.8.2026 «html-1 kanonisch», während das Feld auf 2
   # stand: eine zweite Wahrheit neben dem Pin, §5 — darum jetzt ohne Revisionsnummer.)
-  "zgb|cc/24/233_245_233|20260701|2|art_19_c,art_360,art_361,art_370,art_467,art_505|210"
+  "zgb|cc/24/233_245_233|20260701|3|art_19_c,art_360,art_361,art_370,art_467,art_505|210"
   # ZPO-Anker um die Rechtsmittel-Artikel erweitert (Umbau 6.6.2026).
   # Re-Pin 20250101→20260701 (§7-Nachverifikation 1.7.2026, AS 2026 16 Besitzesschutz:
   # neu art_260_a/art_260_b, nicht zitiert). No-Suffix (n=0; n≥1 = Casemates-SPA). Alle 14
   # zitierten Anker operativ byte-identisch (art_314 nur Fussnoten-Reklassifikation, Fristen 10/30 T. unverändert).
-  "zpo|cc/2010/262|20260701|1|art_4,art_6,art_68,art_145,art_197,art_198,art_199,art_210,art_212,art_243,art_308,art_314,art_319,art_321|272"
+  "zpo|cc/2010/262|20260701|4|art_4,art_6,art_68,art_145,art_197,art_198,art_199,art_210,art_212,art_243,art_308,art_314,art_319,art_321|272"
   # SchKG-Anker um die Zuständigkeits-Karten-Pillen erweitert (Katalog-Split 6.6.2026).
   # Re-Pin 20250101→20260101 (§7-Nachverifikation 7.6.2026): alle engine-
   # tragenden Artikel (46–53, 56, 63, 83–88, 166, 174, 250, 271–280) body-
@@ -126,19 +126,19 @@ EINTRAEGE=(
   # (Eurodac/Schengen) ändert nur Art. 354/357 (nicht verdrahtet); alle
   # zitierten Artikel normtext-identisch, Anker-Inventar 477/477 stabil;
   # neue Datei liegt OHNE -N-Suffix (n=0, Muster GebV SchKG).
-  "stgb|cc/54/757_781_799|20261001|0|art_30,art_97,art_98,art_101,art_109,art_333,art_389|311.0"
+  "stgb|cc/54/757_781_799|20261101|3|art_30,art_97,art_98,art_101,art_109,art_333,art_389|311.0"
   # StG: gepinnt 6.6.2026 (Emissionsabgabe in den Gründungs-Masken:
   # Art. 8 Abs. 1 = 1 %, Art. 6 Abs. 1 lit. h = Freibetrag 1 Mio.;
   # 20240101 = neuste Konsolidierung).
-  "stg|cc/1974/11_11_11|20240101|3|art_5,art_6,art_8|641.10"
+  "stg|cc/1974/11_11_11|20240101|4|art_5,art_6,art_8|641.10"
   # KVG: gepinnt 11.6.2026 (KVG-Preset der Kündigungs-Maske 3 — Art. 7
   # Wechsel des Versicherers, Art. 64a Abs. 6 Ausstands-Sperre; 20260101 =
   # neuste echte Konsolidierung, 202602–202606 liefern nur die SPA-Shell;
   # Datei OHNE -N-Suffix. Dossier kvg-grundversicherung-kuendigung.md).
-  "kvg|cc/1995/1328_1328_1328|20260701|1|art_7,art_62,art_64_a|832.10"
+  "kvg|cc/1995/1328_1328_1328|20260701|2|art_7,art_62,art_64_a|832.10"
   # KVV: gepinnt 11.6.2026 (besondere Versicherungsformen: Art. 94 Abs. 2 /
   # Art. 100 Abs. 3 — Wechsel nur auf Jahresende, Fassung AS 2024 697).
-  "kvv|cc/1995/3867_3867_3867|20260801|0|art_94,art_99,art_100|832.102"
+  "kvv|cc/1995/3867_3867_3867|20261022|0|art_94,art_99,art_100|832.102"
   # ── Erweiterung 17.6.2026 (jedes zitierte Bundesgesetz mit Volltext-Snapshot,
   # Auftrag David). ELI + geltende Konsolidierung via Fedlex-SPARQL ermittelt,
   # SR-Nr. + Pflicht-Anker am Filestore-HTML empirisch verifiziert (§7). Alle n=0.
@@ -146,23 +146,23 @@ EINTRAEGE=(
   "urg|cc/1993/1798_1798_1798|20250701|7|art_17|231.1"
   "bewg|cc/1984/1148_1148_1148|20230701|7|art_2,art_5,art_18|211.412.41"
   "eog|cc/1952/1021_1046_1050|20260601|1|art_16_c|834.1"
-  "svg|cc/1959/679_705_685|20260701|0|art_65|741.01"
+  "svg|cc/1959/679_705_685|20260701|2|art_65|741.01"
   "dsg|cc/2022/491|20250707|1|art_25|235.1"
-  "bbg|cc/2003/674|20261001|2|art_14|412.10"
+  "bbg|cc/2003/674|20261001|4|art_14|412.10"
   # GBV/JStPO ergänzt 17.6.2026. GBV: neuste Konsolidierung MIT Filestore-HTML
   # ist 20240101 (spätere nur SPA-Shell, Live-Link massgeblich, Muster VMWG).
   "gbv|cc/2011/667|20240101|7|art_86|211.432.1"
   "jstpo|cc/2010/226|20250701|3|art_10|312.1"
   # ── Volltext-Ausbau 19.6.2026 (Batch «wichtigste»): ELI/Konsolidierung/n=0
   #    empirisch am Filestore-HTML verifiziert, alle Pflicht-Anker vorhanden. ──
-  "bv|cc/1999/404|20240303|10|art_1,art_5,art_8,art_36,art_190|101"
+  "bv|cc/1999/404|20260308|0|art_1,art_5,art_8,art_36,art_190|101"
   "dbg|cc/1991/1184_1184_1184|20260902|1|art_1,art_16,art_33,art_125,art_205|642.11"
   "vstg|cc/1966/371_385_384|20250101|11|art_1,art_4,art_13,art_21,art_61|642.21"
   "kg|cc/1996/546_546_546|20230701|5|art_1,art_4,art_5,art_7,art_30|251"
   "fusg|cc/2004/320|20230101|9|art_1,art_3,art_29,art_69|221.301"
   "mschg|cc/1993/274_274_274|20250701|3|art_1,art_3,art_13,art_30|232.11"
   "uwg|cc/1988/223_223_223|20250101|5|art_1,art_2,art_3,art_23|241"
-  "patg|cc/1955/871_893_899|20250701|5|art_1,art_3,art_8,art_66|232.14"
+  "patg|cc/1955/871_893_899|20250701|6|art_1,art_3,art_8,art_66|232.14"
   # ── Volltext-Ausbau Bund 23.6.2026 (Promotion aus nur-live-link-Stubs;
   #    Konsolidierung via ELI-Resolver/SPARQL geltend-verifiziert, art_1 am
   #    Filestore-HTML bestätigt, §7). NUR Erlasse, die der bestehende Extraktor
@@ -179,18 +179,18 @@ EINTRAEGE=(
   "bvg|cc/1983/797_797_797|20250101|13|art_1|831.40"
   "uvg|cc/1982/1676_1676_1676|20260101|0|art_1|832.20"
   "avig|cc/1982/2184_2184_2184|20260101|1|art_1|837.0"
-  "rpg|cc/1979/1573_1573_1573|20260701|3|art_1|700"
-  "usg|cc/1984/1122_1122_1122|20260801|3|art_1|814.01"
-  "vgg|cc/2006/352|20260612|2|art_1|173.32"
+  "rpg|cc/1979/1573_1573_1573|20260701|7|art_1|700"
+  "usg|cc/1984/1122_1122_1122|20261201|1|art_1|814.01"
+  "vgg|cc/2006/352|20261101|0|art_1|173.32"
   "bgfa|cc/2002/153|20250701|1|art_1|935.61"
   "kkg|cc/2002/593|20230901|5|art_1|221.214.1"
-  "gwg|cc/1998/892_892_892|20261001|2|art_1|955.0"
+  "gwg|cc/1998/892_892_892|20261001|5|art_1|955.0"
   # ── Batch 3 (23.6.2026) — Resolver-Daten; Currency via check:fedlex-versionen korrigiert. ──
   "ivg|cc/1959/827_857_845|20260101|8|art_1|831.20"
   "famzg|cc/2008/51|20260101|1|art_1|836.2"
-  "sthg|cc/1991/1256_1256_1256|20250101|11|art_1|642.14"
-  "aig|cc/2007/758|20260612|3|art_1|142.20"
-  "asylg|cc/1999/358|20260612|0|art_1|142.31"
+  "sthg|cc/1991/1256_1256_1256|20250101|12|art_1|642.14"
+  "aig|cc/2007/758|20261101|6|art_1|142.20"
+  "asylg|cc/1999/358|20260612|1|art_1|142.31"
   "glg|cc/1996/1498_1498_1498|20200701|7|art_1|151.1"
   "finmag|cc/2008/736|20250401|3|art_1|956.1"
   "bgbb|cc/1993/1410_1410_1410|20140101|10|art_1|211.412.11"
@@ -208,24 +208,24 @@ EINTRAEGE=(
   "bpr|cc/1978/688_688_688|20221023|11|art_1|161.1"
   "vg|cc/1958/1413_1483_1489|20250615|0|art_1|170.32"
   "publg|cc/2004/745|20230901|9|art_1|170.512"
-  "parlg|cc/2003/510|20260302|2|art_1|171.10"
+  "parlg|cc/2003/510|20260302|4|art_1|171.10"
   "rvog|cc/1997/2022_2022_2022|20250501|3|art_1|172.010"
   "boeb|cc/2020/126|20260101|1|art_1|172.056.1"
-  "bpg|cc/2001/123|20240101|7|art_1|172.220.1"
+  "bpg|cc/2001/123|20240101|14|art_1|172.220.1"
   "stbog|cc/2010/444|20240101|2|art_1|173.71"
   "desg|cc/2002/226|20250701|4|art_1|232.12"
   "ohg|cc/2008/232|20250101|5|art_1|312.5"
-  "nhg|cc/1966/1637_1694_1679|20250801|2|art_1|451"
+  "nhg|cc/1966/1637_1694_1679|20250801|4|art_1|451"
   "entg|cc/47/689_701_723|20210101|7|art_1|711"
-  "gschg|cc/1992/1860_1860_1860|20250801|5|art_1|814.20"
-  "entsg|cc/2003/231|20240101|2|art_1|823.20"
+  "gschg|cc/1992/1860_1860_1860|20250801|6|art_1|814.20"
+  "entsg|cc/2003/231|20240101|3|art_1|823.20"
   "elg|cc/2007/804|20260101|3|art_1|831.30"
   "fzg|cc/1994/2386_2386_2386|20240101|3|art_1|831.42"
   "wag|cc/1992/2521_2521_2521|20250801|3|art_1|921.0"
   "pueg|cc/1986/895_895_895|20260508|1|art_1|942.20"
   "fidleg|cc/2019/758|20261001|3|art_1|950.1"
-  "kag|cc/2006/822|20261001|2|art_1|951.31"
-  "finig|cc/2018/801|20261001|1|art_1|954.1"
+  "kag|cc/2006/822|20261001|3|art_1|951.31"
+  "finig|cc/2018/801|20261001|2|art_1|954.1"
   "finfrag|cc/2015/853|20240201|5|art_1|958.1"
   "vag|cc/2005/734|20240901|6|art_1|961.01"
   # ── Punkt 12 Batch 2 (24.6.2026, Bund-VERORDNUNGEN Volltext, Promotion aus
@@ -239,21 +239,21 @@ EINTRAEGE=(
   "bvv_2|cc/1984/543_543_543|20260801|0|art_1|831.441.1"
   "uvv|cc/1983/38_38_38|20260101|0|art_1|832.202"
   "aviv|cc/1983/1205_1205_1205|20260801|0|art_1|837.02"
-  "atsv|cc/2002/569|20240101|2|art_1|830.11"
-  "klv|cc/1995/4964_4964_4964|20260801|0|art_1|832.112.31"
-  "mwstv|cc/2009/828|20250101|11|art_1|641.201"
-  "vstv|cc/1966/1585_1641_1624|20250101|6|art_1|642.211"
-  "vzae|cc/2007/759|20261001|0|art_1|142.201"
-  "vrv|cc/1962/1364_1409_1420|20261001|0|art_1|741.11"
+  "atsv|cc/2002/569|20240101|5|art_1|830.11"
+  "klv|cc/1995/4964_4964_4964|20260801|1|art_1|832.112.31"
+  "mwstv|cc/2009/828|20261028|1|art_1|641.201"
+  "vstv|cc/1966/1585_1641_1624|20261119|0|art_1|642.211"
+  "vzae|cc/2007/759|20261001|1|art_1|142.201"
+  "vrv|cc/1962/1364_1409_1420|20261001|2|art_1|741.11"
   "vzv|cc/1976/2423_2423_2423|20260101|3|art_1|741.51"
-  "ssv|cc/1979/1961_1961_1961|20261001|2|art_1|741.21"
+  "ssv|cc/1979/1961_1961_1961|20261001|3|art_1|741.21"
   "dsv|cc/2022/568|20251201|2|art_1|235.11"
-  "argv1|cc/2000/243|20240901|3|art_1|822.111"
+  "argv1|cc/2000/243|20240901|6|art_1|822.111"
   "bewv|cc/1984/1164_1164_1164|20240301|4|art_1|211.412.411"
   "buev|cc/2016/405|20260801|0|art_1|141.01"
   "fzv|cc/1994/2399_2399_2399|20260801|0|art_1|831.425"
   "kov|cc/27/751_749_771|20210801|14|art_1|281.32"
-  "rpv|cc/2000/310|20260701|2|art_1|700.1"
+  "rpv|cc/2000/310|20261101|0|art_1|700.1"
   "vbb|cc/1996/2877_2877_2877|20160101|8|art_1|281.31"
   "voeb|cc/2020/127|20230901|8|art_1|172.056.11"
   "vzg|cc/36/425_433_469|20120101|6|art_1|281.42"
@@ -261,68 +261,68 @@ EINTRAEGE=(
   "mvv|cc/1993/3080_3080_3080|20260101|0|art_1|833.11"
   "eov|cc/2005/187|20260601|0|art_1|834.11"
   "famzv|cc/2008/52|20250101|6|art_1|836.21"
-  "argv2|cc/2000/244|20260201|0|art_1|822.112"
+  "argv2|cc/2000/244|20261201|0|art_1|822.112"
   "argv3|cc/1993/2553_2553_2553|20240901|3|art_1|822.113"
   "argv4|cc/1993/2564_2564_2564|20150501|6|art_1|822.114"
-  "vev|cc/2018/493|20261001|0|art_1|142.204"
+  "vev|cc/2018/493|20261001|1|art_1|142.204"
   "vinta|cc/2018/511|20251201|0|art_1|142.205"
   "asylv1|cc/1999/359|20260612|0|art_1|142.311"
-  "asylv2|cc/1999/360|20260714|2|art_1|142.312"
+  "asylv2|cc/1999/360|20261217|0|art_1|142.312"
   "asylv3|cc/1999/361|20260612|0|art_1|142.314"
   "gschv|cc/1998/2863_2863_2863|20251201|1|art_1|814.201"
   "lrv|cc/1986/208_208_208|20260801|2|art_1|814.318.142.1"
   "lsv|cc/1987/338_338_338|20260401|1|art_1|814.41"
   "vvea|cc/2015/891|20260801|4|art_1|814.600"
   "chemv|cc/2015/366|20260424|0|art_1|813.11"
-  "nhv|cc/1991/249_249_249|20250801|2|art_1|451.1"
+  "nhv|cc/1991/249_249_249|20250801|3|art_1|451.1"
   "wav|cc/1992/2538_2538_2538|20250801|2|art_1|921.01"
-  "vts|cc/1995/4425_4425_4425|20261001|0|art_1|741.41"
+  "vts|cc/1995/4425_4425_4425|20261001|1|art_1|741.41"
   "bankv|cc/2014/273|20250101|10|art_1|952.02"
-  "kkv|cc/2006/859|20251125|5|art_1|951.311"
+  "kkv|cc/2006/859|20251125|7|art_1|951.311"
   "erv|cc/2012/629|20250124|7|art_1|952.03"
   "finiv|cc/2019/763|20250101|4|art_1|954.11"
   "finfrav|cc/2015/854|20250101|4|art_1|958.11"
   "fidlev|cc/2019/759|20220101|11|art_1|950.11"
-  "avo|cc/2005/735|20260226|0|art_1|961.011"
-  "gwv_finma|cc/2015/390|20230101|10|art_1|955.033.0"
+  "avo|cc/2005/735|20260226|2|art_1|961.011"
+  "gwv_finma|cc/2015/390|20230101|11|art_1|955.033.0"
   "vam|cc/2018/588|20260101|0|art_1|812.212.21"
   "ambv|cc/2018/786|20250315|1|art_1|812.212.1"
   "mepv|cc/2020/552|20260701|2|art_1|812.213"
   "epv|cc/2015/298|20250101|2|art_1|818.101.1"
-  "bpv|cc/2001/319|20260701|1|art_1|172.220.111.3"
-  "rvov|cc/1999/170|20261001|0|art_1|172.010.1"
+  "bpv|cc/2001/319|20260701|6|art_1|172.220.111.3"
+  "rvov|cc/1999/170|20261001|1|art_1|172.010.1"
   "vgke|cc/2008/321|20100401|6|art_1|173.320.2"
-  "betmkv|cc/2011/362|20230123|3|art_1|812.121.1"
+  "betmkv|cc/2011/362|20230123|10|art_1|812.121.1"
   "qstv|cc/2018/274|20250110|1|art_1|642.118.2"
   # ── Punkt 12 Batch 3 (25.6.2026): Promotion nur-live-link-Stub → Volltext ──
   #    (16 Gesetze + ZStV; geltende Konsolidierung + SR-Sonde je Pin geprüft).
   "sortg|cc/1977/862_862_862|20110101|14|art_1|232.16"
   "prg|cc/1993/3152_3152_3152|20210820|9|art_1|944.3"
   "beg|cc/2009/450|20261001|3|art_1|957.1"
-  "mstg|cc/43/359_375_369|20260608|0|art_1|321.0"
+  "mstg|cc/43/359_375_369|20260608|2|art_1|321.0"
   "mstp|cc/1979/1059_1059_1059|20240701|4|art_1|322.1"
   "irsg|cc/1982/846_846_846|20240101|9|art_1|351.1"
   "mvg|cc/1993/3043_3043_3043|20240101|3|art_1|833.1"
   "eng|cc/2017/762|20260401|1|art_1|730.0"
-  "co2_gesetz|cc/2012/855|20250101|6|art_1|641.71"
+  "co2_gesetz|cc/2012/855|20250101|9|art_1|641.71"
   "epg|cc/2015/297|20250801|2|art_1|818.101"
   "txg|cc/2007/279|20210201|12|art_1|810.21"
   "lmg|cc/2017/62|20241001|5|art_1|817.0"
-  "lfg|cc/1950/471_491_479|20260101|0|art_1|748.0"
+  "lfg|cc/1950/471_491_479|20261101|0|art_1|748.0"
   "ebg|cc/1958/335_341_347|20260101|0|art_1|742.101"
-  "fmg|cc/1997/2187_2187_2187|20260601|2|art_1|784.10"
-  "mg|cc/1995/4093_4093_4093|20260601|1|art_1|510.10"
+  "fmg|cc/1997/2187_2187_2187|20260601|8|art_1|784.10"
+  "mg|cc/1995/4093_4093_4093|20260601|2|art_1|510.10"
   "zstv|cc/2004/362|20250601|5|art_1|211.112.2"
   "thg|cc/1996/1725_1725_1725|20230901|4|art_1|946.51"
   "bgbm|cc/1996/1738_1738_1738|20250101|4|art_1|943.02"
   # ── Punkt 12 Batch 3 (25.6.2026): kuratierte zentrale Bundes-VERORDNUNGEN ──
   #    (geltende Konsolidierung via date-geordnete Taxonomie + SR-Sonde geprüft;
   #    repealte Vorgänger-ELIs des einfachen Resolvers verworfen.)
-  "mschv|cc/1993/296_296_296|20250701|4|art_1|232.111"
+  "mschv|cc/1993/296_296_296|20250701|5|art_1|232.111"
   "patv|cc/1977/2027_2027_2027|20250701|7|art_1|232.141"
-  "desv|cc/2002/183|20250701|1|art_1|232.121"
+  "desv|cc/2002/183|20261116|1|art_1|232.121"
   "urv|cc/1993/1821_1821_1821|20250701|6|art_1|231.11"
-  "tgbv|cc/2013/3|20240101|8|art_1|211.432.11"
+  "tgbv|cc/2013/3|20240101|9|art_1|211.432.11"
   "bkv|cc/1993/1363_1363_1363|20260101|0|art_1|642.118.1"
   "zentv|cc/2002/29|20230901|5|art_1|360.1"
   "vkkg|cc/2002/594|20210701|10|art_1|221.214.11"
@@ -330,7 +330,7 @@ EINTRAEGE=(
   "vvk|cc/2007/101|20230101|3|art_1|832.105"
   "vkl|cc/2002/418|20250601|0|art_1|832.104"
   "vfv|cc/1961/419_429_439|20250101|5|art_1|831.111"
-  "bbv|cc/2003/748|20261001|2|art_1|412.101"
+  "bbv|cc/2003/748|20261101|3|art_1|412.101"
   "bmv|cc/2009/423|20160823|7|art_1|412.103.1"
   # ── TOTALREVISION BMV (W2·18-FEHLERBUCH, 12.9.2026) ────────────────────────
   # SR 412.103.1 trägt seit dem 1.3.2026 einen NEUEN Erlass: die Verordnung vom
@@ -349,21 +349,21 @@ EINTRAEGE=(
   # 2026-03-01, kein dateNoLongerInForce, Taxonomie-Slot 6599 skos:notation
   # «412.103.1», Status CURRENT.
   "bmv_2025|cc/2025/408|20260301|0|art_1,art_34,art_36|412.103.1"
-  "zemis_v|cc/2006/303|20261001|0|art_1|142.513"
+  "zemis_v|cc/2006/303|20261101|2|art_1|142.513"
   "adov|cc/2011/505|20230123|5|art_1|211.221.36"
-  "rdv|cc/2012/713|20260820|1|art_1|143.5"
+  "rdv|cc/2012/713|20260820|2|art_1|143.5"
   "zavv|cc/2008/760|20230101|4|art_1|364.3"
   "akkbv|cc/1996/1904_1904_1904|20250101|7|art_1|946.512"
   "finfrav_finma|cc/2015/855|20230201|5|art_1|958.111"
   "finma_gebv|cc/2008/749|20240301|17|art_1|956.122"
   "kkv_finma|cc/2014/707|20210101|14|art_1|951.312"
-  "nbv|cc/2004/233|20240701|4|art_1|951.131"
+  "nbv|cc/2004/233|20261101|2|art_1|951.131"
   "pavo|cc/1977/1931_1931_1931|20230123|3|art_1|211.222.338"
-  "vgr|cc/2008/320|20230601|3|art_1|173.320.1"
+  "vgr|cc/2008/320|20230601|4|art_1|173.320.1"
   "skv|cc/2007/296|20260101|1|art_1|741.013"
   "vvv|cc/1959/1271_1321_1317|20260101|1|art_1|741.31"
   "vil|cc/1994/3050_3050_3050|20260701|0|art_1|748.131.1"
-  "fdv|cc/2007/166|20260701|1|art_1|784.101.1"
+  "fdv|cc/2007/166|20261218|0|art_1|784.101.1"
   "fav|cc/2016/24|20240815|10|art_1|784.101.2"
   "uvpv|cc/1988/1931_1931_1931|20250101|1|art_1|814.011"
   # Re-Pin 20260101→20260716 (§7-Nachverifikation 18.7.2026): Fedlex publizierte
@@ -375,7 +375,7 @@ EINTRAEGE=(
   # isExemplifiedBy ist html-1 (…-20260716-de-html-1.html), von
   # fedlex-repin-kanonik.ts aufgelöst und re-gepinnt. Filestore-Sonde: 933 kB,
   # srnummer 814.81, art_1 vorhanden (kein Casemates-Shell).
-  "chemrrv|cc/2005/478|20260716|1|art_1|814.81"
+  "chemrrv|cc/2005/478|20261201|11|art_1|814.81"
   "veva|cc/2005/551|20250801|0|art_1|814.610"
   "vgvp|cc/2000/299|20220101|10|art_1|814.621"
   # ── International: Staatsverträge SR 0.* als Volltext (Auftrag David 25.6.2026) ──
@@ -408,9 +408,9 @@ EINTRAEGE=(
   # das kanonische N je Erlass explizit gepinnt: HUVÜ=3, EAUe=5, CMR=3, RBÜ=2,
   # Istanbul=1; HKsÜ/Montreal/UNO-BRK=0. SR-Sonde + art_1 je Datei verifiziert.
   # Beleg: bibliothek/register/fedlex-staatsvertraege-2026-07-10.md.
-  "hksue96|cc/2009/380|20260119|0|art_1|0.211.231.011"
+  "hksue96|cc/2009/380|20260119|4|art_1|0.211.231.011"
   "huvue|cc/1976/1559_1559_1559|20160915|3|art_1|0.211.213.02"
-  "eaue|cc/1967/814_854_850|20230628|5|art_1|0.353.1"
+  "eaue|cc/1967/814_854_850|20230628|6|art_1|0.353.1"
   "cmr|cc/1970/851_851_851|20210210|6|art_1|0.741.611"
   "montreal|cc/2005/566|20260407|0|art_1|0.748.411"
   "rbue|cc/1993/2659_2659_2659|20240606|2|art_1|0.231.15"

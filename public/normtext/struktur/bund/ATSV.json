@@ -1,6 +1,6 @@
 {
  "zaehler":{"1":[1,0],"2":[4,0],"3":[4,0],"4":[13,0],"5":[7,0],"7":[2,0],"10":[4,0],"11":[1,0],"12":[4,0],"7j":[6,0],"7m":[1,0],"7p":[1,0]},
- "erzeugt": "2026-09-14",
+ "erzeugt": "2026-12-24",
  "stand": "2024-01-01",
  "fassungsToken": "20240101",
  "kopf": {
@@ -31,7 +31,8 @@
     "links": [
      {
       "label": "SR <b>830.1</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/2002/510"
+      "url": "https://fedlex.data.admin.ch/eli/cc/2002/510",
+      "rs": "830.1"
      }
     ],
     "absatz": null,
@@ -62,7 +63,8 @@
      "links": [
       {
        "label": "SR <b>210</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/24/233_245_233"
+       "url": "https://fedlex.data.admin.ch/eli/cc/24/233_245_233",
+       "rs": "210"
       }
      ],
      "absatz": "1",
@@ -227,7 +229,8 @@
      "links": [
       {
        "label": "SR <b>831.30</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/804"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/804",
+       "rs": "831.30"
       }
      ],
      "absatz": "1",
@@ -299,6 +302,26 @@
    ],
    "marginalie": [
     "Zinssatz und Berechnung"
+   ],
+   "fussnoten": [
+    {
+     "nr": "11",
+     "text": "[AS <b>2002</b> 3703]",
+     "links": [
+      {
+       "label": "AS <b>2002</b> 3703",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2002/569"
+      }
+     ],
+     "absatz": "3",
+     "item": null,
+     "pos": {
+      "b": 2,
+      "o": 45,
+      "l": 264
+     },
+     "kl": "Z"
+    }
    ]
   },
   "8": {
@@ -319,7 +342,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "25",
+     "nr": "26",
      "text": "Fassung gemäss Ziff. I der V vom 7. Juni 2019, in Kraft seit 1. Okt. 2019 (AS <b>2019</b> 2833).",
      "links": [
       {
@@ -351,7 +374,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "33",
+     "nr": "34",
      "text": "Fassung gemäss Ziff. I der V vom 7. Juni 2019, in Kraft seit 1. Okt. 2019 (AS <b>2019</b> 2833).",
      "links": [
       {
@@ -364,12 +387,13 @@
      "kl": "A"
     },
     {
-     "nr": "34",
+     "nr": "35",
      "text": "SR <b>172.041.0</b>",
      "links": [
       {
        "label": "SR <b>172.041.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1969/760_780_777"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1969/760_780_777",
+       "rs": "172.041.0"
       }
      ],
      "absatz": "2",
@@ -382,12 +406,13 @@
      "kl": "V"
     },
     {
-     "nr": "35",
+     "nr": "36",
      "text": "SR <b>235.11</b>",
      "links": [
       {
        "label": "SR <b>235.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2022/568"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2022/568",
+       "rs": "235.11"
       }
      ],
      "absatz": "2",
@@ -400,7 +425,7 @@
      "kl": "V"
     },
     {
-     "nr": "36",
+     "nr": "37",
      "text": "Fassung des zweiten Satzes gemäss Anhang 2 Ziff. II 116 der Datenschutzverordnung vom 31. Aug. 2022, in Kraft seit 1. Sept. 2023 (AS <b>2022</b> 568).",
      "links": [
       {
@@ -437,12 +462,13 @@
    ],
    "fussnoten": [
     {
-     "nr": "40",
+     "nr": "41",
      "text": "SR <b>837.0</b>",
      "links": [
       {
        "label": "SR <b>837.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1982/2184_2184_2184"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1982/2184_2184_2184",
+       "rs": "837.0"
       }
      ],
      "absatz": "2",
@@ -456,12 +482,13 @@
      "kl": "V"
     },
     {
-     "nr": "41",
+     "nr": "42",
      "text": "SR <b>832.30</b>",
      "links": [
       {
        "label": "SR <b>832.30</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1983/1968_1968_1968"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1983/1968_1968_1968",
+       "rs": "832.30"
       }
      ],
      "absatz": "2",
@@ -535,7 +562,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "45",
+     "nr": "46",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 5149).",
      "links": [
       {
@@ -567,12 +594,13 @@
    ],
    "fussnoten": [
     {
-     "nr": "46",
+     "nr": "47",
      "text": "SR<b> 837.0</b>",
      "links": [
       {
        "label": "SR<b> 837.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1982/2184_2184_2184"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1982/2184_2184_2184",
+       "rs": "837.0"
       }
      ],
      "absatz": null,
@@ -600,7 +628,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "47",
+     "nr": "48",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 5149).",
      "links": [
       {
@@ -639,7 +667,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "67",
+     "nr": "68",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 5149).",
      "links": [
       {
@@ -652,7 +680,7 @@
      "kl": "A"
     },
     {
-     "nr": "66",
+     "nr": "67",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 5149).",
      "links": [
       {
@@ -695,7 +723,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "44",
+     "nr": "45",
      "text": "[AS <b>2006</b> 5305. AS <b>2008</b> 2209 Art. 22]. Siehe heute: das R vom 21. Febr. 2008 (SR <b>173.320.2</b>).",
      "links": [
       {
@@ -708,7 +736,8 @@
       },
       {
        "label": "SR <b>173.320.2</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2008/321"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2008/321",
+       "rs": "173.320.2"
       }
      ],
      "absatz": null,
@@ -722,7 +751,7 @@
      "kl": "Z"
     },
     {
-     "nr": "42",
+     "nr": "43",
      "text": "Eingefügt durch Ziff. II der V vom 21. Febr. 2007, in Kraft seit 1. Mai 2007 (AS <b>2007</b> 1075).",
      "links": [
       {
@@ -755,12 +784,13 @@
    ],
    "fussnoten": [
     {
-     "nr": "49",
+     "nr": "50",
      "text": "SR <b>837.0</b>",
      "links": [
       {
        "label": "SR <b>837.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1982/2184_2184_2184"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1982/2184_2184_2184",
+       "rs": "837.0"
       }
      ],
      "absatz": "1",
@@ -774,20 +804,23 @@
      "kl": "V"
     },
     {
-     "nr": "50",
+     "nr": "51",
      "text": "Verordnung (EG) Nr. 883/2004 des Europäischen Parlaments und des Rates vom 29. April 2004 zur Koordinierung der Systeme der sozialen Sicherheit, in der für die Schweiz gemäss Anhang II des Abkommens vom 21. Juni 1999 zwischen der Schweizerischen Eidgenossenschaft einerseits und der Europäischen Gemeinschaft und ihren Mitgliedstaaten andererseits über die Freizügigkeit (SR <b>0.142.112.681</b>) jeweils verbindlichen Fassung (eine unverbindliche, konsolidierte Fassung dieser Verordnung ist veröffentlicht in SR <b>0.831.109.268.1</b>) sowie in der für die Schweiz gemäss Anlage 2 Anhang K des Übereinkommens vom 4. Januar 1960 zur Errichtung der Europäischen Freihandelsassoziation (EFTA) (SR <b>0.632.31</b>) jeweils verbindlichen Fassung.",
      "links": [
       {
        "label": "SR <b>0.142.112.681</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2002/243"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2002/243",
+       "rs": "0.142.112.681"
       },
       {
        "label": "SR <b>0.831.109.268.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2012/323"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2012/323",
+       "rs": "0.831.109.268.1"
       },
       {
        "label": "SR <b>0.632.31</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1960/590_635_621"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1960/590_635_621",
+       "rs": "0.632.31"
       }
      ],
      "absatz": "2",
@@ -800,7 +833,7 @@
      "kl": "V"
     },
     {
-     "nr": "48",
+     "nr": "49",
      "text": "Eingefügt durch Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 5149).",
      "links": [
       {
@@ -833,12 +866,13 @@
    ],
    "fussnoten": [
     {
-     "nr": "51",
+     "nr": "52",
      "text": "SR <b>832.10</b>",
      "links": [
       {
        "label": "SR <b>832.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1995/1328_1328_1328"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1995/1328_1328_1328",
+       "rs": "832.10"
       }
      ],
      "absatz": null,
@@ -852,12 +886,13 @@
      "kl": "V"
     },
     {
-     "nr": "52",
+     "nr": "53",
      "text": "SR <b>832.102</b>",
      "links": [
       {
        "label": "SR <b>832.102</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1995/3867_3867_3867"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1995/3867_3867_3867",
+       "rs": "832.102"
       }
      ],
      "absatz": null,
@@ -871,12 +906,13 @@
      "kl": "V"
     },
     {
-     "nr": "53",
+     "nr": "54",
      "text": "SR <b>831.20</b>",
      "links": [
       {
        "label": "SR <b>831.20</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1959/827_857_845"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1959/827_857_845",
+       "rs": "831.20"
       }
      ],
      "absatz": null,
@@ -890,12 +926,13 @@
      "kl": "V"
     },
     {
-     "nr": "54",
+     "nr": "55",
      "text": "SR <b>831.40</b>",
      "links": [
       {
        "label": "SR <b>831.40</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1983/797_797_797"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1983/797_797_797",
+       "rs": "831.40"
       }
      ],
      "absatz": null,
@@ -909,12 +946,13 @@
      "kl": "V"
     },
     {
-     "nr": "55",
+     "nr": "56",
      "text": "SR <b>831.101</b>",
      "links": [
       {
        "label": "SR <b>831.101</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/63/1185_1183_1185"
+       "url": "https://fedlex.data.admin.ch/eli/cc/63/1185_1183_1185",
+       "rs": "831.101"
       }
      ],
      "absatz": null,
@@ -928,12 +966,13 @@
      "kl": "V"
     },
     {
-     "nr": "56",
+     "nr": "57",
      "text": "SR <b>832.20</b>",
      "links": [
       {
        "label": "SR <b>832.20</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1982/1676_1676_1676"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1982/1676_1676_1676",
+       "rs": "832.20"
       }
      ],
      "absatz": null,
@@ -947,12 +986,13 @@
      "kl": "V"
     },
     {
-     "nr": "57",
+     "nr": "58",
      "text": "SR <b>837.0</b>",
      "links": [
       {
        "label": "SR <b>837.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1982/2184_2184_2184"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1982/2184_2184_2184",
+       "rs": "837.0"
       }
      ],
      "absatz": null,
@@ -985,12 +1025,13 @@
    ],
    "fussnoten": [
     {
-     "nr": "58",
+     "nr": "59",
      "text": "SR <b>832.10</b>",
      "links": [
       {
        "label": "SR <b>832.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1995/1328_1328_1328"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1995/1328_1328_1328",
+       "rs": "832.10"
       }
      ],
      "absatz": null,
@@ -1004,12 +1045,13 @@
      "kl": "V"
     },
     {
-     "nr": "59",
+     "nr": "60",
      "text": "SR <b>837.0</b>",
      "links": [
       {
        "label": "SR <b>837.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1982/2184_2184_2184"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1982/2184_2184_2184",
+       "rs": "837.0"
       }
      ],
      "absatz": null,
@@ -1023,12 +1065,13 @@
      "kl": "V"
     },
     {
-     "nr": "60",
+     "nr": "61",
      "text": "SR <b>836.2</b>",
      "links": [
       {
        "label": "SR <b>836.2</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2008/51"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2008/51",
+       "rs": "836.2"
       }
      ],
      "absatz": null,
@@ -1042,12 +1085,13 @@
      "kl": "V"
     },
     {
-     "nr": "61",
+     "nr": "62",
      "text": "SR <b>836.1</b>",
      "links": [
       {
        "label": "SR <b>836.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1952/823_843_839"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1952/823_843_839",
+       "rs": "836.1"
       }
      ],
      "absatz": null,
@@ -1061,12 +1105,13 @@
      "kl": "V"
     },
     {
-     "nr": "62",
+     "nr": "63",
      "text": "SR <b>831.10</b>",
      "links": [
       {
        "label": "SR <b>831.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843"
+       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843",
+       "rs": "831.10"
       }
      ],
      "absatz": null,
@@ -1099,12 +1144,13 @@
    ],
    "fussnoten": [
     {
-     "nr": "63",
+     "nr": "64",
      "text": "SR <b>0.142.112.681</b>",
      "links": [
       {
        "label": "SR <b>0.142.112.681</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2002/243"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2002/243",
+       "rs": "0.142.112.681"
       }
      ],
      "absatz": "1",
@@ -1117,12 +1163,13 @@
      "kl": "V"
     },
     {
-     "nr": "64",
+     "nr": "65",
      "text": "SR <b>832.10</b>",
      "links": [
       {
        "label": "SR <b>832.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1995/1328_1328_1328"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1995/1328_1328_1328",
+       "rs": "832.10"
       }
      ],
      "absatz": "1",
@@ -1136,12 +1183,13 @@
      "kl": "V"
     },
     {
-     "nr": "65",
+     "nr": "66",
      "text": "SR <b>832.102</b>",
      "links": [
       {
        "label": "SR <b>832.102</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1995/3867_3867_3867"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1995/3867_3867_3867",
+       "rs": "832.102"
       }
      ],
      "absatz": "1",
@@ -1288,7 +1336,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "68",
+     "nr": "69",
      "text": "Eingefügt gemäss Anhang Ziff. 2 der V vom 22. Nov. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 750).",
      "links": [
       {
@@ -1315,7 +1363,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "69",
+     "nr": "70",
      "text": "Ursprünglich: Art. 18<i>a</i>. Eingefügt durch Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 5149).",
      "links": [
       {
@@ -1328,12 +1376,13 @@
      "kl": "A"
     },
     {
-     "nr": "70",
+     "nr": "71",
      "text": "SR <b>172.041.1</b>",
      "links": [
       {
        "label": "SR <b>172.041.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2004/677"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2004/677",
+       "rs": "172.041.1"
       }
      ],
      "absatz": null,
@@ -1361,7 +1410,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "71",
+     "nr": "72",
      "text": "Ursprünglich: Art. 18<i>a</i>. Eingefügt durch Ziff. I der V vom 7. Juni 2019, in Kraft seit 1. Okt. 2019 (AS <b>2019</b> 2833).",
      "links": [
       {
@@ -1393,7 +1442,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "11",
+     "nr": "12",
      "text": "Eingefügt durch Ziff. I der V vom 7. Juni 2019, in Kraft seit 1. Okt. 2019 (AS <b>2019</b> 2833).",
      "links": [
       {
@@ -1426,7 +1475,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "12",
+     "nr": "13",
      "text": "Fassung gemäss Anhang 10 Ziff. II 25 der Strafregisterverordnung vom 19. Okt. 2022, in Kraft seit 23. Jan. 2023 (AS <b>2022</b> 698).",
      "links": [
       {
@@ -1439,12 +1488,13 @@
      "kl": "A"
     },
     {
-     "nr": "13",
+     "nr": "14",
      "text": "SR <b>330</b>",
      "links": [
       {
        "label": "SR <b>330</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2022/600"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2022/600",
+       "rs": "330"
       }
      ],
      "absatz": "1",
@@ -1458,12 +1508,13 @@
      "kl": "V"
     },
     {
-     "nr": "14",
+     "nr": "15",
      "text": "SR <b>210</b>",
      "links": [
       {
        "label": "SR <b>210</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/24/233_245_233"
+       "url": "https://fedlex.data.admin.ch/eli/cc/24/233_245_233",
+       "rs": "210"
       }
      ],
      "absatz": "1",
@@ -1530,12 +1581,13 @@
    ],
    "fussnoten": [
     {
-     "nr": "15",
+     "nr": "16",
      "text": "SR <b>210</b>",
      "links": [
       {
        "label": "SR <b>210</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/24/233_245_233"
+       "url": "https://fedlex.data.admin.ch/eli/cc/24/233_245_233",
+       "rs": "210"
       }
      ],
      "absatz": "1",
@@ -1568,12 +1620,13 @@
    ],
    "fussnoten": [
     {
-     "nr": "16",
+     "nr": "17",
      "text": "SR <b>172.041.1</b>",
      "links": [
       {
        "label": "SR <b>172.041.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2004/677"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2004/677",
+       "rs": "172.041.1"
       }
      ],
      "absatz": "2",
@@ -1622,7 +1675,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "17",
+     "nr": "18",
      "text": "Eingefügt durch Ziff. I der V vom 7. Juni 2019, in Kraft seit 1. Okt. 2019 (AS <b>2019</b> 2833).",
      "links": [
       {
@@ -1672,7 +1725,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "18",
+     "nr": "19",
      "text": "Eingefügt durch Anhang Ziff. 1 der V vom 3. Nov. 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 706).",
      "links": [
       {
@@ -1722,12 +1775,13 @@
    ],
    "fussnoten": [
     {
-     "nr": "19",
+     "nr": "20",
      "text": "SR <b>831.20</b>",
      "links": [
       {
        "label": "SR <b>831.20</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1959/827_857_845"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1959/827_857_845",
+       "rs": "831.20"
       }
      ],
      "absatz": "1",
@@ -1759,12 +1813,13 @@
    ],
    "fussnoten": [
     {
-     "nr": "20",
+     "nr": "21",
      "text": "SR <b>811.112.0</b>",
      "links": [
       {
        "label": "SR <b>811.112.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/538"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/538",
+       "rs": "811.112.0"
       }
      ],
      "absatz": "1",
@@ -1778,12 +1833,13 @@
      "kl": "V"
     },
     {
-     "nr": "21",
+     "nr": "22",
      "text": "SR <b>811.11</b>",
      "links": [
       {
        "label": "SR <b>811.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/537"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/537",
+       "rs": "811.11"
       }
      ],
      "absatz": "1",
@@ -1797,7 +1853,7 @@
      "kl": "V"
     },
     {
-     "nr": "22",
+     "nr": "23",
      "text": "Siehe auch die UeB Änd. 03.11.2021 am Schluss des Textes.",
      "links": [],
      "absatz": "2",
@@ -1810,12 +1866,13 @@
      "kl": "V"
     },
     {
-     "nr": "23",
+     "nr": "24",
      "text": "SR <b>832.102</b>",
      "links": [
       {
        "label": "SR <b>832.102</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1995/3867_3867_3867"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1995/3867_3867_3867",
+       "rs": "832.102"
       }
      ],
      "absatz": "3",
@@ -1915,7 +1972,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "26",
+     "nr": "27",
      "text": "Eingefügt durch Ziff. I der V vom 7. Juni 2019, in Kraft seit 1. Okt. 2019 (AS <b>2019</b> 2833).",
      "links": [
       {
@@ -1947,7 +2004,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "27",
+     "nr": "28",
      "text": "Ursprünglich Art. 8.",
      "links": [],
      "absatz": null,
@@ -1955,7 +2012,7 @@
      "kl": "A"
     },
     {
-     "nr": "28",
+     "nr": "29",
      "text": "Fassung gemäss Ziff. II der V vom 19. Sept. 2014, in Kraft seit 1. Jan. 2015 (AS <b>2014</b> 3177).",
      "links": [
       {
@@ -1968,12 +2025,13 @@
      "kl": "A"
     },
     {
-     "nr": "29",
+     "nr": "30",
      "text": "SR <b>235.11</b>",
      "links": [
       {
        "label": "SR <b>235.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2022/568"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2022/568",
+       "rs": "235.11"
       }
      ],
      "absatz": "2",
@@ -1986,7 +2044,7 @@
      "kl": "V"
     },
     {
-     "nr": "30",
+     "nr": "31",
      "text": "Fassung des dritten Satzes gemäss Anhang 2 Ziff. II 116 der Datenschutzverordnung vom 31. Aug. 2022, in Kraft seit 1. Sept. 2023 (AS <b>2022</b> 568).",
      "links": [
       {
@@ -2004,12 +2062,13 @@
      "kl": "A"
     },
     {
-     "nr": "31",
+     "nr": "32",
      "text": "SR <b>935.61</b>",
      "links": [
       {
        "label": "SR <b>935.61</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2002/153"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2002/153",
+       "rs": "935.61"
       }
      ],
      "absatz": "3",
@@ -2042,7 +2101,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "32",
+     "nr": "33",
      "text": "Eingefügt durch Ziff. I der V vom 7. Juni 2019, in Kraft seit 1. Okt. 2019 (AS <b>2019</b> 2833).",
      "links": [
       {
@@ -2074,7 +2133,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "37",
+     "nr": "38",
      "text": "Eingefügt durch Ziff. I der V vom 7. Juni 2019, in Kraft seit 1. Okt. 2019 (AS <b>2019</b> 2833).",
      "links": [
       {
@@ -2106,7 +2165,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "38",
+     "nr": "39",
      "text": "Ursprünglich Art. 9<i>a</i>. Eingefügt durch Ziff. II der V vom 19. Sept. 2014, in Kraft seit 1. Jan. 2015 (AS <b>2014</b> 3177).",
      "links": [
       {

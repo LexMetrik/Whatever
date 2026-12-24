@@ -1,9 +1,41 @@
 {
   "erlassKey": "VZAE",
   "sr": "142.201",
-  "abgerufen": "2026-10-01",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-15",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/791",
+      "dateDocument": "2026-12-04",
+      "roFundstelle": "AS 2026 791",
+      "titelDe": "Verordnung vom 4. Dezember 2026 über das Eurodac-System",
+      "titelFr": "Ordonnance du 4 décembre 2026 sur le système Eurodac",
+      "titelIt": "Ordinanza del 4 dicembre 2026 sul sistema Eurodac",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aufhebung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/791/de",
+      "sha": "86832e3de3c17466594bb580ab4e5b695ffee344b72387fe6f9336d1b87c94d8"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/711",
+      "dateDocument": "2026-11-25",
+      "roFundstelle": "AS 2026 711",
+      "titelDe": "Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit (VZAE)",
+      "titelFr": "Ordonnance relative à l’admission, au séjour et à l’exercice d’une activité lucrative (OASA)",
+      "titelIt": "Ordinanza sull’ammissione, il soggiorno e l’attività lucrativa (OASA)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/711/de",
+      "sha": "eb4d92d51a53061d90f2f4907fff05abd688aa089b88ab04a0d5da9ad4fcdf67"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-10-01",
@@ -994,5 +1026,5 @@
       "sha": "f934161cb134a26fe2b9c6dd3ac9a3333a73c664741e7f230a804fb0be1d6a03"
     }
   ],
-  "sha": "628659b5953707ef1b38100b81db3a45bd97a529ae53ca7748c965aae8743beb"
+  "sha": "1a398558cc1eedcb0b84ec0bc22bb5c0d0b2676c58aebb3264dc98070e65f4d2"
 }

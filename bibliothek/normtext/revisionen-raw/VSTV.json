@@ -1,6 +1,6 @@
 {
   "sr": "642.211",
-  "korpusStand": "2025-01-01",
+  "korpusStand": "2026-11-19",
   "bBindings": [
     {
       "sr": {
@@ -801,6 +801,38 @@
         "type": "literal",
         "value": "Ordinanza sull’imposta preventiva (OIPrev)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "642.211"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/660"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-19"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-19"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung über die Verrechnungssteuer (Verrechnungssteuerverordnung, VStV). Berichtigung (Betrifft nur den französischen Text)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance sur l’impôt anticipé (OIA). Erratum"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza sull’imposta preventiva (OIPrev). Correzione (Concerne soltanto il testo francese)"
+      }
     }
   ],
   "aStaende": [
@@ -824,7 +856,8 @@
     "2023-01-01",
     "2023-09-01",
     "2024-06-01",
-    "2025-01-01"
+    "2025-01-01",
+    "2026-11-19"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {},
@@ -970,6 +1003,12 @@
         "typ": 1,
         "datum": "2024-06-01",
         "fassung": "2024-06-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/660",
+        "typ": 6,
+        "datum": "2026-11-19",
+        "fassung": "2026-11-19"
       }
     ],
     "ocStamm": {
