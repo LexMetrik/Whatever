@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { BekannteFehlerRahmen } from '../components/BekannterFehler';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { EinfacheFristForm } from '../components/forms/EinfacheFristForm';
 import { FristKalenderKompakt, type FristMarkierung } from '../components/forms/FristKalenderKompakt';
-import type { EinfacheFristMeldung, Ferien } from '../components/forms/einfacheFristTexte';
+import { EINHEITEN, FERIEN_OPTIONEN, type EinfacheFristMeldung, type Ferien } from '../components/forms/einfacheFristTexte';
 import { AllgemeineFristForm } from '../components/forms/AllgemeineFristForm';
 import { ZpoFristenForm } from '../components/forms/ZpoFristenForm';
 import { SchkgFristenForm } from '../components/forms/SchkgFristenForm';
@@ -54,6 +54,8 @@ const FERIEN_VERFAHREN: Partial<Record<Ferien, Verfahren>> = {
   keine: 'allgemein', stpo: 'allgemein', zpo: 'zpo', schkg: 'schkg',
 };
 
+const DAUER = ['laenge', 'einheit'] as const;
+
 // FE-4: Abzweigungs-Treffer — die Preset-Suche prüft deterministisch auch
 // die «Eigenes Regime»-Spezialrechner (katalogSuche über die Karten, §5);
 // reine Hinweise mit WARUM-Satz, keine Auto-Navigation.
@@ -84,19 +86,35 @@ export function RechnerTagerechner() {
   // des LinkTeilenButton schrieb sonst eine ZPO-Query unter #schkg, nach
   // Reload rechnete das falsche Regime mit den Werten — §1). Ein navigate je
   // Tastendruck entsteht so nicht: Werte-Meldungen navigieren nie.
+  // `live` ist immer die letzte Meldung von oben (das Allgemein-Formular vergleicht damit seine Werte und
+  // legt Abweichungen offen). `alt` = Meldung, die schon vor einer Preset- oder Tab-Wahl galt: ZPO-/SchKG-
+  // Formular bekommen sie nicht nochmals.
   const [live, setLive] = useState<(EinfacheFristMeldung & { regimeNr: number }) | null>(null);
+  const [alt, setAlt] = useState<typeof live>(null);
   // RV-104: Als Regime-Wechsel zählt NUR eine andere Ferien-Wahl oben. `regimeNr` zählt diese Wahlen;
   // `regimeStand` hält fest, welche davon bei einer Preset- oder Tab-Wahl unten schon galt — das neu
   // montierte Formular nimmt sie sonst für einen Wechsel (KESB-Preset fiel bei einer Kantonsänderung oben
   // still auf Art. 90 StPO zurück). `beruehrt`: oben geänderte Felder SEIT der letzten Preset-Wahl; ältere
-  // Eingaben dürfen Länge/Einheit des Presets nicht überschreiben.
+  // Eingaben dürfen Länge/Einheit des Presets nicht überschreiben. Länge und Einheit gelten nur gemeinsam
+  // («3» ohne «Tage» würde mit der Einheit des Presets zu «3 Monate»). `dauerSeitPreset`: Der einfache
+  // Rechner meldet erst ab der Ferien-Wahl; was davor geschah, zeigen die Eingabe-Ereignisse selbst
+  // (`merkeDauer`). `null` = noch kein Preset gewählt.
   const bruecke = useRef({
     letzte: null as EinfacheFristMeldung | null, regimeNr: 0, beruehrt: new Set<EinfacheFristMeldung['beruehrt'][number]>(),
+    dauerSeitPreset: null as boolean | null,
   });
   const [regimeStand, setRegimeStand] = useState(0);
-  const presetGewinnt = useCallback((felder: readonly ('laenge' | 'einheit')[]) => {
-    felder.forEach((k) => bruecke.current.beruehrt.delete(k));
+  const presetGewinnt = useCallback(() => {
+    const b = bruecke.current;
+    DAUER.forEach((k) => b.beruehrt.delete(k));
+    b.dauerSeitPreset = false;
   }, []);
+  const merkeDauer = (e: FormEvent) => {
+    const feld = e.target as HTMLInputElement;
+    if (bruecke.current.dauerSeitPreset === false && (feld.type === 'number' || EINHEITEN.some((x) => x.code === feld.value))) {
+      bruecke.current.dauerSeitPreset = true;
+    }
+  };
   // W2·23-STARTSEITE-V4 §3 #3: der kompakte Kalender kommt von «/» hierher. Er
   // ist reine VISUALISIERUNG des Ergebnisses, das der einfache Rechner ohnehin
   // meldet (#7) — keine zweite Eingabe, keine zweite Rechnung (§3/§5).
@@ -108,14 +126,13 @@ export function RechnerTagerechner() {
     const { letzte } = b;
     const regimeNeu = m.ferien !== letzte?.ferien;
     if (regimeNeu) b.regimeNr += 1;
-    (['start', 'laenge', 'einheit', 'kanton'] as const).forEach((k) => {
-      if (letzte ? m.werte[k] !== letzte.werte[k] : m.beruehrt.includes(k)) b.beruehrt.add(k);
-    });
+    const neu = (k: keyof EinfacheFristMeldung['werte']) => (letzte ? m.werte[k] !== letzte.werte[k] : m.beruehrt.includes(k));
+    (['start', 'kanton'] as const).forEach((k) => { if (neu(k)) b.beruehrt.add(k); });
+    if (DAUER.some(neu) && (letzte || b.dauerSeitPreset !== false)) DAUER.forEach((k) => b.beruehrt.add(k));
     b.letzte = m;
-    const v = FERIEN_VERFAHREN[m.ferien];
-    if (!v) { setLive(null); return; } // VwVG/BGG: unten kein Formular (GP-Befund B4 — keine veralteten Syncs stehen lassen)
     setLive({ ...m, beruehrt: [...b.beruehrt], regimeNr: b.regimeNr });
-    if (regimeNeu && v !== verfahrenRef.current) {
+    const v = FERIEN_VERFAHREN[m.ferien]; // VwVG/BGG: unten kein Formular, der Reiter bleibt (Hinweis unten)
+    if (v && regimeNeu && v !== verfahrenRef.current) {
       setVerfahren(v);
       navigate({ search: '', hash: v === 'allgemein' ? '' : `#${v}` }, { replace: true });
     }
@@ -127,7 +144,7 @@ export function RechnerTagerechner() {
     setVerfahren(v);
     // Manuelle Wahl gewinnt: alte Live-Werte dürfen ein danach (re)gemountetes
     // Formular nicht mehr überschreiben (Stomp-Loch, Bug-Check 1.9.2026).
-    setLive(null);
+    setAlt(live);
     setRegimeStand(bruecke.current.regimeNr);
     setPresetAusStpo(false);
     // Such-Parameter gehören zum bisherigen Tab — beim manuellen Wechsel
@@ -166,12 +183,15 @@ export function RechnerTagerechner() {
     // Mechanik-Presets, die mit Art. 90 Abs. 2 StPO vereinbar sind, bleiben wie beim Chip im StPO-Modus.
     const stpoBleibt = stpo && mechanikPresetsFuer('stpo').some((p) => `allgemein:${p.key}` === e.key);
     setPresetAusStpo(stpo || verlassen);
-    // Preset gewinnt: ohne dieses Leeren würde der Render-Sync der frisch
+    // Preset gewinnt: ohne `ohneDauer`/`alt` würde der Render-Sync der frisch
     // aus der Preset-URL hydratisierten Form sofort die ALTEN Live-Werte
     // darüberschreiben (letzterLive startet beim Remount undefined —
     // Stomp-Loch, Bug-Check 1.9.2026; e2e-Fall «Preset-Klick gewinnt»).
-    setLive(null);
-    presetGewinnt(['laenge', 'einheit']);
+    // Das Allgemein-Formular übernimmt daraus nur Datum und Kanton (die das Preset nicht setzt).
+    const ohneDauer = live && { ...live, beruehrt: live.beruehrt.filter((k) => k !== 'laenge' && k !== 'einheit') };
+    setLive(ohneDauer);
+    setAlt(ohneDauer);
+    presetGewinnt();
     setRegimeStand(bruecke.current.regimeNr);
     setPresetNonce((n) => n + 1);
     navigate({ search: stpoBleibt ? `${e.query}&r=s` : e.query, hash: e.hash }, { replace: true });
@@ -191,7 +211,9 @@ export function RechnerTagerechner() {
           Zustellarten, gerichtliche Fristen, Hemmung oder Presets die
           Rechner mit Vorauswahl darunter verwenden.
         </AbschnittKopf>
-        <EinfacheFristForm onEingaben={uebernehmeEingaben} onErgebnis={setFristErgebnis} />
+        <div onChange={merkeDauer}>
+          <EinfacheFristForm onEingaben={uebernehmeEingaben} onErgebnis={setFristErgebnis} />
+        </div>
         <div className="space-y-2 border-t border-line pt-4">
           <span className="lc-overline">Kalender-Ansicht</span>
           <FristKalenderKompakt markierung={fristErgebnis?.markierung ?? null}
@@ -356,15 +378,21 @@ export function RechnerTagerechner() {
         {/* Nonce-Key: NUR die Preset-Wahl erzwingt einen Remount (die Form
             hydratisiert dann aus der frisch gesetzten URL — dieselbe Mechanik
             wie die Prefill-Brücken); Teilen-Klicks remounten nicht. */}
-        {/* Live-Brücke: `live` erreicht nur die zum Regime passende Form
-            (sonst rechnete etwa die ZPO-Form mit «Keine Ferien»-Eingaben —
-            §1: zwei rechtlich verschiedene Regimes nie stillschweigend
-            gleich behandeln). */}
-        {verfahren === 'allgemein' && <AllgemeineFristForm key={presetNonce} onStpo={meldeStpo} ausStpo={presetAusStpo} onPreset={presetGewinnt} regimeStand={regimeStand} live={live?.ferien === 'keine' || live?.ferien === 'stpo' ? live : undefined} />}
+        {/* Live-Brücke: die ZPO-/SchKG-Form erreicht `live` nur im eigenen Regime
+            (§1: zwei rechtlich verschiedene Regimes nie stillschweigend gleich
+            behandeln); das Allgemein-Formular legt Abweichungen selbst offen. */}
+        {live && verfahren !== 'allgemein' && live.ferien !== verfahren && (
+          <p className="lc-notice text-body-s mt-3">
+            Abweichend vom einfachen Rechner oben: oben gewählt
+            «{FERIEN_OPTIONEN.find((o) => o.code === live.ferien)!.label}», hier gerechnet
+            «{VERFAHREN.find((x) => x.code === verfahren)!.label}». Datum, Dauer und Kanton von oben werden hier nicht übernommen.
+          </p>
+        )}
+        {verfahren === 'allgemein' && <AllgemeineFristForm key={presetNonce} onStpo={meldeStpo} ausStpo={presetAusStpo} onPreset={presetGewinnt} regimeStand={regimeStand} live={live ?? undefined} />}
         {/* WARNHINWEIS: eingebettete ZPO-/SchKG-Rechner tragen zusätzlich die
             Fehler ihres eigenen Werkzeugs (Rahmen vereinigen sich). */}
-        {verfahren === 'zpo' && <BekannteFehlerRahmen werkzeug="zpo-fristen"><ZpoFristenForm key={presetNonce} live={live?.ferien === 'zpo' ? live : undefined} /></BekannteFehlerRahmen>}
-        {verfahren === 'schkg' && <BekannteFehlerRahmen werkzeug="schkg-fristen"><SchkgFristenForm key={presetNonce} live={live?.ferien === 'schkg' ? live : undefined} /></BekannteFehlerRahmen>}
+        {verfahren === 'zpo' && <BekannteFehlerRahmen werkzeug="zpo-fristen"><ZpoFristenForm key={presetNonce} live={live !== alt && live?.ferien === 'zpo' ? live : undefined} /></BekannteFehlerRahmen>}
+        {verfahren === 'schkg' && <BekannteFehlerRahmen werkzeug="schkg-fristen"><SchkgFristenForm key={presetNonce} live={live !== alt && live?.ferien === 'schkg' ? live : undefined} /></BekannteFehlerRahmen>}
       </Card>
     </div>
     </BekannteFehlerRahmen>

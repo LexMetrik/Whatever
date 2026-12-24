@@ -23,7 +23,7 @@ import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { KANTONE } from '../../lib/kantone';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
-import { KANTON_ANKNUEPFUNG, type EinfacheFristMeldung, type Ferien } from './einfacheFristTexte';
+import { FERIEN_OPTIONEN, KANTON_ANKNUEPFUNG, type EinfacheFristMeldung, type Ferien } from './einfacheFristTexte';
 
 // ─── Allgemeiner Fristenrechner (Free) – UI ─────────────────────────────────
 // Reine Darstellung; sämtliche Rechtsregeln liegen in lib/allgemeineFrist.ts.
@@ -81,8 +81,8 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false, onPreset, r
   onStpo?: (stpo: boolean, verlassen: boolean) => void;
   /** … und kommt nach einer Preset-Wahl über die Suche (Neu-Montage) zurück: davor galt die StPO. */
   ausStpo?: boolean;
-  /** RV-104: Preset-Chip gewählt — frühere Eingaben oben überschreiben die vom Preset gesetzten Felder nicht mehr. */
-  onPreset?: (felder: readonly ('laenge' | 'einheit')[]) => void;
+  /** RV-104: Preset-Chip gewählt — frühere Eingaben oben überschreiben Länge/Einheit nicht mehr. */
+  onPreset?: () => void;
   /** RV-104: `regimeNr`, die beim Montieren schon galt (kein Regime-Wechsel). */
   regimeStand?: number;
 } = {}) {
@@ -131,13 +131,15 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false, onPreset, r
   // RV-103: StPO-Modus (Art. 90 Abs. 2 StPO) — Anzeige-Weiche; gerechnet wird in lib/allgemeineFrist.ts.
   const stpo = form.kontext === 'stpo';
   // RV-104: ein Preset hat den StPO-Modus verlassen — Hinweis, bis das Regime neu gewählt wird.
-  const [famAusStpo, setFamAusStpo] = useState(ausStpo && !stpo);
+  // 'preset' = das jetzt gewählte Preset ist mit der StPO unvereinbar, 'frueher' = nur ein vorheriges war es.
+  const [famAusStpo, setFamAusStpo] = useState<'preset' | 'frueher' | null>(
+    ausStpo && !stpo ? (famAusLink || !form.wochenendeVerschieben ? 'preset' : 'frueher') : null);
   useEffect(() => {
-    onStpo?.(stpo, famAusStpo);
+    onStpo?.(stpo, famAusStpo !== null);
     return () => onStpo?.(false, false);
   }, [onStpo, stpo, famAusStpo]);
   const waehleRegime = (r: Regime) => {
-    setFamAusStpo(false);
+    setFamAusStpo(null);
     setForm((f) => r === 'stpo'
       ? { ...f, fristart: 'gesetzlich', kontext: 'stpo', wochenendeVerschieben: true, feiertageVerschieben: true }
       : { ...f, fristart: r, kontext: 'allgemein' });
@@ -173,7 +175,7 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false, onPreset, r
   const presetGewaehlt = (patch: Partial<AllgFristInput>) => {
     const felder = (['laenge', 'einheit'] as const).filter((k) => patch[k] !== undefined);
     setAusLinkFelder((f) => ({ ...f, ...Object.fromEntries(felder.map((k) => [k, true])) }));
-    onPreset?.(felder);
+    onPreset?.();
   };
   // Mount-Stand als einmaliger State-Snapshot (kein Ref — Refs sind im
   // Render tabu, react-hooks/refs); nie aktualisiert, nur Vergleichsbasis.
@@ -191,22 +193,46 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false, onPreset, r
     const wahl = live.regimeNr ?? live.ferien;
     if (wahl !== letzteWahl) {
       setLetzteWahl(wahl);
-      setFamAusStpo(false);
-      const kontextNeu = live.ferien === 'stpo' ? 'stpo' : 'allgemein';
-      if (kontextNeu === 'stpo') {
+      // ZPO/SchKG/VwVG/BGG kennt dieses Formular nicht: Fristart bleibt, die Abweichung steht unten im Hinweis.
+      if (live.ferien === 'stpo') {
+        setFamAusStpo(null);
         // Art. 90 Abs. 2 StPO zwingend: gesetzliche Frist, beide Verschiebungen an.
         Object.assign(n, { kontext: 'stpo', fristart: 'gesetzlich', wochenendeVerschieben: true, feiertageVerschieben: true });
-      } else n.kontext = kontextNeu;
-      geaendert = (form.kontext ?? 'allgemein') !== kontextNeu
+      } else if (live.ferien === 'keine') {
+        setFamAusStpo(null);
+        n.kontext = 'allgemein';
+      }
+      geaendert = (form.kontext ?? 'allgemein') !== (n.kontext ?? 'allgemein')
         || n.fristart !== form.fristart || n.wochenendeVerschieben !== form.wochenendeVerschieben
         || n.feiertageVerschieben !== form.feiertageVerschieben;
     }
+    const darf = (k: keyof EinfacheFristMeldung['werte']) => live.beruehrt.includes(k) || (!ausLinkFelder[k] && form[k] === mountForm[k]);
+    // Länge und Einheit nur gemeinsam: eine Länge ohne ihre Einheit wäre eine andere Frist.
+    const dauer = (['laenge', 'einheit'] as const).every((k) => darf(k) || form[k] === live.werte[k]);
     (['start', 'laenge', 'einheit', 'kanton'] as const).forEach((k) => {
-      if (live.beruehrt.includes(k) || (!ausLinkFelder[k] && form[k] === mountForm[k])) {
-        if (n[k] !== live.werte[k]) { (n as Record<string, unknown>)[k] = live.werte[k]; geaendert = true; }
+      if ((k === 'laenge' || k === 'einheit' ? dauer : darf(k)) && n[k] !== live.werte[k]) {
+        (n as Record<string, unknown>)[k] = live.werte[k]; geaendert = true;
       }
     });
     if (geaendert) setForm(n);
+  }
+
+  // RV-104: Was hier anders gerechnet wird als oben, steht sichtbar da — aus dem Vergleich der Werte,
+  // nicht aus der Bedienfolge abgeleitet (so kann keine Folge still abweichen).
+  const datum = (iso: string) => iso.split('-').reverse().join('.');
+  const dauerText = (w: { laenge: number; einheit: Einheit }) => `${w.laenge} ${EINHEITEN.find((e) => e.code === w.einheit)?.label}`;
+  const abweichungen: string[] = [];
+  if (live) {
+    const { werte, ferien } = live;
+    if (ferien !== (stpo ? 'stpo' : 'keine')) {
+      abweichungen.push(`oben «${FERIEN_OPTIONEN.find((o) => o.code === ferien)!.label}», hier ${frist.norm}`);
+    }
+    if (form.fristart === 'vertraglich') abweichungen.push('hier Vertragsfrist (Samstag verschiebt nicht)');
+    if (form.start !== werte.start) abweichungen.push(`Datum oben ${datum(werte.start)}, hier ${datum(form.start) || 'leer'}`);
+    if (form.laenge !== werte.laenge || form.einheit !== werte.einheit) abweichungen.push(`Dauer oben ${dauerText(werte)}, hier ${dauerText(form)}`);
+    if (!form.feiertageVerschieben) {
+      abweichungen.push(form.wochenendeVerschieben ? 'hier ohne Verschiebung bei Feiertagen' : 'hier ohne Verschiebung auf den nächsten Werktag');
+    } else if (form.kanton !== werte.kanton) abweichungen.push(`Kanton oben ${werte.kanton}, hier ${form.kanton}`);
   }
 
   // P1.3 Validierung (sichtbare Meldungen statt stillem Verhalten)
@@ -340,7 +366,8 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false, onPreset, r
               // A1 (GP RV-103): im StPO-Modus bleiben die mit Art. 90 Abs. 2 StPO vereinbaren Presets im
               // Kontext (kein stiller Wechsel nach OR): der Patch setzt den Kontext nicht, der Preset ohne
               // Verschiebung wird dort gar nicht angeboten (mechanikPresetsFuer).
-              <button type="button" key={p.label} onClick={() => { setForm((f) => ({ ...f, ...p.patch })); presetGewaehlt(p.patch); }}
+              <button type="button" key={p.label} onClick={() => { setForm((f) => ({ ...f, ...p.patch })); setFamPreset(null); presetGewaehlt(p.patch);
+                if (famAusStpo) setFamAusStpo(p.patch.wochenendeVerschieben ? 'frueher' : 'preset'); }}
                 title={p.info} className="lc-chip lc-hover-akzent">{p.label}</button>
             ))}
           </div>
@@ -352,15 +379,23 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false, onPreset, r
             <span className="lc-overline lc-overline-soft">Familienrecht &amp; Status:</span>
             {FAM_STATUS_PRESETS.map((p) => (
               <button type="button" key={p.label}
-                onClick={() => { setForm((f) => ({ ...f, ...famPresetPatch(p), kontext: 'allgemein' })); setFamPreset(p); presetGewaehlt(p); if (stpo) setFamAusStpo(true); }}
+                onClick={() => { setForm((f) => ({ ...f, ...famPresetPatch(p), kontext: 'allgemein' })); setFamPreset(p); presetGewaehlt(p); if (stpo || famAusStpo) setFamAusStpo('preset'); }}
                 title={`${p.norm} — ${p.info}`} className="lc-chip lc-hover-akzent">{p.label}</button>
             ))}
           </div>
           {famAusStpo && (
             <p className="lc-notice text-body-s">
-              Umgestellt auf Art. 77/78 OR: Die gewählte Voreinstellung rechnet nicht nach der
-              StPO. Für eine Frist im Strafverfahren unter «Fristart» wieder «Strafprozessuale Frist (StPO)» wählen.
+              Umgestellt auf Art. 77/78 OR: {famAusStpo === 'preset'
+                ? 'Die gewählte Voreinstellung rechnet nicht nach der StPO.'
+                : 'Eine frühere Voreinstellung hat die Fristart «Strafprozessuale Frist (StPO)» verlassen.'}{' '}
+              Für eine Frist im Strafverfahren unter «Fristart» wieder «Strafprozessuale Frist (StPO)» wählen.
               {live?.ferien === 'stpo' && ' Der einfache Rechner oben rechnet weiter nach der StPO.'}
+            </p>
+          )}
+          {abweichungen.length > 0 && (
+            <p className="lc-notice text-body-s">
+              Abweichend vom einfachen Rechner oben: {abweichungen.join('; ')}. Hier gilt die gewählte Voreinstellung
+              bzw. was in diesem Formular steht.
             </p>
           )}
           {famHinweis && (

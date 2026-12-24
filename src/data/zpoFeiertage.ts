@@ -405,7 +405,7 @@ const BEDINGT_BESCHREIBUNG: Record<BedingteArt, string> = {
     + 'als Feiertag anerkannt (BGer 6B_730/2013 E. 1.2)',
   so_bucheggberg:
     'im Kanton SO ein Feiertag nach Ruhetagsgesetz SO § 2 Abs. 1 lit. b (BGS 512.41), jedoch «mit Ausnahme '
-    + 'Bezirk Bucheggberg»; ohne diese Ausnahme ist er Feiertag für Fristen nach der ZPO (EG ZPO SO § 22 Abs. 2, '
+    + 'Bezirk Bucheggberg» (bis 31.8.2014 inhaltlich gleich: § 1 Abs. 1 lit. c des Ruhetagsgesetzes vom 24.5.1964); ohne diese Ausnahme ist er Feiertag für Fristen nach der ZPO (EG ZPO SO § 22 Abs. 2, '
     + 'BGS 221.2), der StPO (EG StPO SO § 10bis, BGS 321.3) und im kantonalen Verwaltungsverfahren (VRG SO '
     + '§ 9 Abs. 1, BGS 124.11); für andere Fristen sagen diese Bestimmungen es nicht ausdrücklich. EG StPO '
     + '§ 10bis und VRG § 9 Abs. 1 nennen ihn erst seit 1.3.2015, EG ZPO § 22 Abs. 2 seit 1.1.2011',

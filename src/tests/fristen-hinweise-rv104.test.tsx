@@ -78,6 +78,13 @@ describe('RV-104 Nachzug · SO Bucheggberg: zeitliche Geltung der Kataloge und m
     expect(h).toContain('Liegt der massgebende Wohnsitz oder Sitz im Bezirk Bucheggberg');
     expect(h).not.toContain('Erfüllungsort');
   });
+  it('Fundstelle vor dem 1.9.2014: Hinweis nennt § 1 Abs. 1 lit. c des Ruhetagsgesetzes 1964', () => {
+    // BGS 512.41, https://bgs.so.ch/api/de/versions/3717/pdf_file (Fassung 1.10.2010 bis 31.8.2014, geöffnet 24.12.2026):
+    // § 1 Abs. 1 lit. c «Fronleichnam, Mariä Himmelfahrt und Allerheiligen, mit Ausnahme für den Bezirk Bucheggberg»;
+    // geltendes Ruhetagsgesetz vom 18.5.2014 in Kraft seit 1.9.2014 (§ 2 Abs. 1 lit. b, Fassung 4319).
+    expect(fall('2013-10-22', 'stpo').h).toContain('Ruhetagsgesetz SO § 2 Abs. 1 lit. b (BGS 512.41), jedoch «mit Ausnahme Bezirk Bucheggberg» '
+      + '(bis 31.8.2014 inhaltlich gleich: § 1 Abs. 1 lit. c des Ruhetagsgesetzes vom 24.5.1964); ohne diese Ausnahme');
+  });
   it('OR-Frist (Fronleichnam 4.6.2026): Erfüllungsort statt Wohnsitz/Sitz; SchKG-, VwVG- und BGG-Wortlaut unverändert', () => {
     const { ende, h } = fall('2026-05-25');
     expect(ende).toBe('05.06.2026');
