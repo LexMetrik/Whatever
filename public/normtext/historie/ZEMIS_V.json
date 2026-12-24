@@ -1,10 +1,10 @@
 {
  "erlass": "ZEMIS_V",
  "abdeckung": {
-  "fussnoten": 173,
-  "ereignis": 97,
-  "referenz": 76,
-  "unparsed": 0
+  "fussnoten": 176,
+  "ereignis": 98,
+  "referenz": 77,
+  "unparsed": 1
  },
  "artikel": {
   "2": {
@@ -433,7 +433,7 @@
    ]
   },
   "9": {
-   "giltSeit": "2026-10-01",
+   "giltSeit": "2026-11-01",
    "ereignisse": [
     {
      "typ": "eingefuegt",
@@ -525,6 +525,19 @@
      ],
      "absatz": null,
      "item": "8"
+    },
+    {
+     "typ": "eingefuegt",
+     "datum": "2026-11-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 513",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/513"
+      }
+     ],
+     "absatz": null,
+     "item": "9"
     },
     {
      "typ": "fassung",
@@ -1515,5 +1528,11 @@
    "aufgehobenSeit": "2025-01-01"
   }
  },
- "residuum": []
+ "residuum": [
+  {
+   "token": "16",
+   "nr": "138",
+   "roh": "Dieser Abs. ist heute aufgehoben. Siehe seit 29. Mai 2006 Art. 5 Abs. 1 BGIAA."
+  }
+ ]
 }

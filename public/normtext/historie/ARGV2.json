@@ -1,9 +1,9 @@
 {
  "erlass": "ARGV2",
  "abdeckung": {
-  "fussnoten": 77,
-  "ereignis": 66,
-  "referenz": 11,
+  "fussnoten": 79,
+  "ereignis": 67,
+  "referenz": 12,
   "unparsed": 0
  },
  "artikel": {
@@ -1016,6 +1016,24 @@
     }
    ]
   },
+  "32_c": {
+   "giltSeit": "2026-12-01",
+   "ereignisse": [
+    {
+     "typ": "eingefuegt",
+     "datum": "2026-12-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 594",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/594"
+      }
+     ],
+     "absatz": null,
+     "item": null
+    }
+   ]
+  },
   "34_a": {
    "giltSeit": "2023-07-01",
    "ereignisse": [
@@ -1094,7 +1112,7 @@
      "quellen": [
       {
        "label": "AS 2025 848",
-       "url": ""
+       "url": "https://fedlex.data.admin.ch/eli/oc/2025/848"
       }
      ],
      "absatz": null,

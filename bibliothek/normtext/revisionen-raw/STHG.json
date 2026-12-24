@@ -727,7 +727,8 @@
     "2024-03-01",
     "2025-01-01",
     "2028-01-01",
-    "2029-01-01"
+    "2029-01-01",
+    "2032-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {},
@@ -1227,6 +1228,24 @@
         "typ": 1,
         "datum": "2028-01-01",
         "fassung": "2028-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/663",
+        "typ": 1,
+        "datum": "2029-01-01",
+        "fassung": "2029-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/737",
+        "typ": 1,
+        "datum": "2032-01-01",
+        "fassung": "2032-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/737",
+        "typ": 2,
+        "datum": "2032-01-01",
+        "fassung": "2032-01-01"
       }
     ],
     "ocStamm": {
@@ -1746,6 +1765,20 @@
         "titelDe": "Bundesgesetz über die Erstreckung der Verlustverrechnung",
         "titelFr": "Loi fédérale sur la prolongation du délai de compensation des pertes",
         "titelIt": "Legge federale concernente l’estensione della compensazione delle perdite"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/663": {
+        "dateForce": "2029-01-01",
+        "dateDoc": "2025-09-26",
+        "titelDe": "Bundesgesetz über die Zustellung von Sendungen an Wochenenden und Feiertagen",
+        "titelFr": "Loi fédérale sur les notifications d’actes le week-end et les jours fériés",
+        "titelIt": "Legge federale sulla notificazione della posta nei fine settimana e nei giorni festivi"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/737": {
+        "dateForce": "2032-01-01",
+        "dateDoc": "2025-06-20",
+        "titelDe": "Bundesgesetz vom 20. Juni 2025 über die Individualbesteuerung",
+        "titelFr": "Loi fédérale du 20 juin 2025 sur l’imposition individuelle",
+        "titelIt": "Legge federale del 20 giugno 2025 sull’imposizione individuale"
       }
     }
   }

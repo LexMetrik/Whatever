@@ -2177,6 +2177,38 @@
         "type": "uri",
         "value": "https://fedlex.data.admin.ch/eli/oc/2021/666"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "211.112.2"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/742"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-25"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Zivilstandsverordnung (ZStV)\n"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance sur l’état civil (OEC)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza sullo stato civile (OSC)"
+      }
     }
   ],
   "aStaende": [
@@ -2208,7 +2240,8 @@
     "2024-11-11",
     "2024-11-18",
     "2025-01-01",
-    "2025-06-01"
+    "2025-06-01",
+    "2027-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {
@@ -2498,6 +2531,18 @@
         "typ": 1,
         "datum": "2025-06-01",
         "fassung": "2025-06-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/742",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/742",
+        "typ": 2,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {

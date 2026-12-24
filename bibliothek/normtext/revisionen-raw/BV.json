@@ -1,6 +1,6 @@
 {
   "sr": "101",
-  "korpusStand": "2024-03-03",
+  "korpusStand": "2026-03-08",
   "bBindings": [
     {
       "sr": {
@@ -5317,6 +5317,38 @@
         "type": "literal",
         "value": "Decreto federale concernente l’imposta immobiliare cantonale sulle abitazioni secondarie"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "101"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/738"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-03-08"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2025-09-17"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Bundesbeschluss über die schweizerische Währung und die Bargeldversorgung (direkter Gegenentwurf zur Volksinitiative «Ja zu einer unabhängigen, freien Schweizer Währung mit Münzen oder Banknoten [Bargeld ist Freiheit]»)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Arrêté fédéral sur la monnaie suisse et l’approvisionnement en numéraire (contre-projet direct à l’initiative populaire «Oui à une monnaie suisse libre et indépendante sous forme de pièces ou de billets [l’argent liquide, c’est la liberté]»)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Decreto federale concernente l’unità monetaria svizzera e l’approvvigionamento in numerario (controprogetto diretto all’iniziativa popolare «Sì a una valuta svizzera indipendente e libera con monete o banconote [Il denaro contante è libertà]»)"
+      }
     }
   ],
   "aStaende": [
@@ -5357,6 +5389,7 @@
     "2022-02-13",
     "2024-01-01",
     "2024-03-03",
+    "2026-03-08",
     "2029-01-01"
   ],
   "belegteOcs": [],
@@ -5683,6 +5716,12 @@
         "typ": 1,
         "datum": "2029-01-01",
         "fassung": "2029-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/738",
+        "typ": 1,
+        "datum": "2026-03-08",
+        "fassung": "2026-03-08"
       }
     ],
     "ocStamm": {}

@@ -1,7 +1,7 @@
 {
   "erlassKey": "DESV",
   "sr": "232.121",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -19,6 +19,21 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/290/de",
       "sha": "8e5e6dd39d0d130628d926ae2fc26f7bb59b08dfcccf082672f951f0bb27739b"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2026-11-16",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/647",
+      "dateDocument": "2026-11-16",
+      "roFundstelle": "AS 2026 647",
+      "titelDe": "Verordnung über den Schutz von Design (Designverordnung, DesV). Berichtigung (Betrifft nur den französischen Text)",
+      "titelFr": "Ordonnance sur la protection des designs (Ordonnance sur les designs, ODes). Erratum",
+      "titelIt": "Ordinanza sulla protezione del design (Ordinanza sul design, ODes). Correzione (Concerne soltanto il testo francese)",
+      "wirkungen": [
+        "berichtigung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/647/de",
+      "sha": "d93955117975910419e148d0bdd5822d33db3aaa803018f6565a5dbb5c53c9b5"
     },
     {
       "art": "aenderung",
@@ -194,5 +209,5 @@
       "sha": "cc68c4d704cdc2a2341233131e767a34469c1c7b3001ba1d50a769e81b8c3d5b"
     }
   ],
-  "sha": "15d5a34a9dca3f4186b00c6eb2957a8389b8ee1e6953b9e0fe58b589b0acd8cd"
+  "sha": "0dbf6ee7d5f79ad89e89ff784449cd9f007616b26c33a9e912d07c174f064db3"
 }

@@ -1,6 +1,6 @@
 {
   "sr": "142.513",
-  "korpusStand": "2026-10-01",
+  "korpusStand": "2026-11-01",
   "bBindings": [
     {
       "sr": {
@@ -1749,6 +1749,42 @@
         "type": "literal",
         "value": "Ordinanza concernente il sistema d’informazione centrale sulla migrazione (Ordinanza SIMIC)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "142.513"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/795"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-12-24"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-12-24"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung über das Zentrale Migrationsinformationssystem (ZEMIS-Verordnung). Berichtigung"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance sur le système d’information central sur la migration (Ordonnance SYMIC). Erratum"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza concernente il sistema d’informazione centrale sulla migrazione (Ordinanza SIMIC). Correzione"
+      },
+      "rectifies": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/513"
+      }
     }
   ],
   "aStaende": [
@@ -1796,7 +1832,13 @@
     "2026-11-01"
   ],
   "belegteOcs": [],
-  "rectifiesInfoProOc": {},
+  "rectifiesInfoProOc": {
+    "https://fedlex.data.admin.ch/eli/oc/2026/795": {
+      "fremdeSr": "142.513",
+      "zielOc": "https://fedlex.data.admin.ch/eli/oc/2026/513",
+      "zielFundstelle": "AS 2026 513"
+    }
+  },
   "kontext": {
     "abstractEli": "cc/2006/303",
     "basicAct": "https://fedlex.data.admin.ch/eli/oc/2006/303",

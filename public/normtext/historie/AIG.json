@@ -1,9 +1,9 @@
 {
  "erlass": "AIG",
  "abdeckung": {
-  "fussnoten": 696,
-  "ereignis": 508,
-  "referenz": 185,
+  "fussnoten": 698,
+  "ereignis": 509,
+  "referenz": 186,
   "unparsed": 3
  },
  "ueberschriftEreignisse": [
@@ -7534,7 +7534,7 @@
    ]
   },
   "109_c": {
-   "giltSeit": "2025-06-15",
+   "giltSeit": "2026-11-01",
    "ereignisse": [
     {
      "typ": "eingefuegt",
@@ -7620,6 +7620,23 @@
      ],
      "absatz": null,
      "item": "i"
+    },
+    {
+     "typ": "inkraft",
+     "datum": "2026-11-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2025 739",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2025/739"
+      },
+      {
+       "label": "BBl 2024 1485",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2024/1485"
+      }
+     ],
+     "absatz": null,
+     "item": "j"
     }
    ],
    "erbt": [
@@ -11050,7 +11067,7 @@
  "residuum": [
   {
    "token": "128",
-   "nr": "699",
+   "nr": "701",
    "roh": "Art. 2 Bst. a der V vom 26. Nov. 2008 (AS 2008 5405 Art. 2 Bst. a)"
   },
   {

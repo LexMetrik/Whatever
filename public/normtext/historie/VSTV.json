@@ -940,7 +940,7 @@
       }
      ],
      "absatz": "6",
-     "item": null
+     "item": "e"
     }
    ]
   },
@@ -1416,6 +1416,19 @@
       {
        "label": "AS 2024 161",
        "url": "https://fedlex.data.admin.ch/eli/oc/2024/161"
+      }
+     ],
+     "absatz": null,
+     "item": null
+    },
+    {
+     "typ": "berichtigt",
+     "datum": null,
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 660",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/660"
       }
      ],
      "absatz": null,

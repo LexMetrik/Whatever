@@ -1613,6 +1613,38 @@
         "type": "literal",
         "value": "Regolamento del Tribunale federale (RTF)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "173.110.131"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/691"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-06-18"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Reglement für das Bundesgericht (BGerR)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Règlement du Tribunal fédéral (RTF)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Regolamento del Tribunale federale (RTF)"
+      }
     }
   ],
   "aStaende": [
@@ -1632,7 +1664,8 @@
     "2023-07-01",
     "2024-01-01",
     "2024-02-13",
-    "2026-02-01"
+    "2026-02-01",
+    "2027-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {
@@ -1766,6 +1799,12 @@
         "typ": 1,
         "datum": "2026-02-01",
         "fassung": "2026-02-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/691",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {}

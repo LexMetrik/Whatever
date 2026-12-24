@@ -1,7 +1,7 @@
 {
   "erlassKey": "MWSTV",
   "sr": "641.201",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -23,6 +23,21 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2024/485/de",
       "sha": "217f0b985955588f70b562edc55d91d805fae4fb949ff479ecf11a6c6498585d"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2026-10-28",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/570",
+      "dateDocument": "2026-10-28",
+      "roFundstelle": "AS 2026 570",
+      "titelDe": "Mehrwertsteuerverordnung (MWSTV). Berichtigung (Betrifft nur den französischen Text)",
+      "titelFr": "Ordonnance régissant la taxe sur la valeur ajoutée (OTVA). Erratum",
+      "titelIt": "Ordinanza concernente l’imposta sul valore aggiunto (Ordinanza sull’IVA, OIVA). Correzione (Concerne soltanto il testo francese)",
+      "wirkungen": [
+        "berichtigung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/570/de",
+      "sha": "9aa5125b6aa047127839f80689bdb27350a5bf1329134cbb80c59939cdb65eb7"
     },
     {
       "art": "aenderung",
@@ -653,5 +668,5 @@
       "sha": "e195d680ab0988daa9a049f89f9b1eeb86b4303224fe1f948e210a4fb860b037"
     }
   ],
-  "sha": "a643856f49ceb690d2d19ad2a616b62a0cf6eea292834f16e47b5becb08caa1b"
+  "sha": "66b47dac01bc27b91f60f677168cf1e40b152b062159816506bed82706f76980"
 }

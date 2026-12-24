@@ -1,9 +1,25 @@
 {
   "erlassKey": "SSV",
   "sr": "741.21",
-  "abgerufen": "2026-10-01",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/689",
+      "dateDocument": "2026-11-18",
+      "roFundstelle": "AS 2026 689",
+      "titelDe": "Verordnung über den militärischen Strassenverkehr (VMSV)",
+      "titelFr": "Ordonnance sur la circulation militaire (OCM)",
+      "titelIt": "Ordinanza sulla circolazione stradale militare (OCSM)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/689/de",
+      "sha": "66b5786ed8f39a8161169b2d8c0cbbc08a6b64e0e7319b729331b2f5899300ca"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-10-01",
@@ -822,5 +838,5 @@
       "sha": "24e9b82b2df984176466e780b6579d9d681776fe895c6b58dd884b6a538d52f1"
     }
   ],
-  "sha": "aca918e806c29cb012df8eb9cb994652fc448133cf14c85b33ae0b3d95cf92dc"
+  "sha": "1df811e37be377a347b74650ab974f316af245dabf57dbd3a7a0bb7f6ca2934f"
 }

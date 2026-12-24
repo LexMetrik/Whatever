@@ -1,9 +1,26 @@
 {
   "erlassKey": "ZGB",
   "sr": "210",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/561",
+      "dateDocument": "2026-03-20",
+      "roFundstelle": "AS 2026 561",
+      "titelDe": "Schweizerisches Zivilgesetzbuch (Doppelnamen bei der Eheschliessung)",
+      "titelFr": "Code Civil suisse (Double nom après le mariage)",
+      "titelIt": "Codice civile svizzero (Doppio cognome dopo il matrimonio)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung",
+        "aufhebung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/561/de",
+      "sha": "58c1ef97405c99f685cacf0bebb6e896444b5a0c7642046d6abab352b913adf4"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-07-01",
@@ -1897,5 +1914,5 @@
       "sha": "ed3a8aa1bd89e875d516bd2f2c1b9f584684e0be20c84daaf2d370b000269acc"
     }
   ],
-  "sha": "0bd1b65034ae441b6323815ded129c8e87c6119c6aec717bf69b9efb0fe9b340"
+  "sha": "a9d6a47e0a826a3ac0db0df25fb1c9bd97f904f7b7b90a588045eda412ad2e3c"
 }

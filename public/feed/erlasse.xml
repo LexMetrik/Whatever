@@ -2,25 +2,137 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://lexmetrik.vercel.app/feed/erlasse.xml</id>
   <title>LexMetrik — geänderte Erlasse</title>
-  <updated>2026-10-01T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://lexmetrik.vercel.app/feed/erlasse.xml" />
   <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/" />
   <author>
     <name>LexMetrik</name>
   </author>
   <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/BBG</id>
-    <title>BBG — Bundesgesetz über die Berufsbildung</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/BBG" />
-    <updated>2026-10-01T00:00:00Z</updated>
-    <summary>Stand 2026-10-01 (SR 412.10).</summary>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/FDV</id>
+    <title>FDV — Verordnung über Fernmeldedienste (FDV)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/FDV" />
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>Stand 2026-12-18 (SR 784.101.1).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/ASYLV2</id>
+    <title>AsylV 2 — Asylverordnung 2 über Finanzierungsfragen (Asylverordnung 2, AsylV 2)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/ASYLV2" />
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Stand 2026-12-17 (SR 142.312).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/ARGV2</id>
+    <title>ArGV 2 — Verordnung 2 zum Arbeitsgesetz (ArGV 2) (Sonderbestimmungen für bestimmte Gruppen von Betrieben oder Arbeitnehmern und Arbeitnehmerinnen)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/ARGV2" />
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary>Stand 2026-12-01 (SR 822.112).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/CHEMRRV</id>
+    <title>ChemRRV — Chemikalien-Risikoreduktions-Verordnung (ChemRRV)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/CHEMRRV" />
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary>Stand 2026-12-01 (SR 814.81).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/USG</id>
+    <title>USG — Bundesgesetz über den Umweltschutz (Umweltschutzgesetz, USG)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/USG" />
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary>Stand 2026-12-01 (SR 814.01).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/VSTV</id>
+    <title>VStV — Verordnung über die Verrechnungssteuer (Verrechnungssteuerverordnung, VStV)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/VSTV" />
+    <updated>2026-11-19T00:00:00Z</updated>
+    <summary>Stand 2026-11-19 (SR 642.211).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/DESV</id>
+    <title>DesV — Verordnung über den Schutz von Design (Designverordnung, DesV)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/DESV" />
+    <updated>2026-11-16T00:00:00Z</updated>
+    <summary>Stand 2026-11-16 (SR 232.121).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/AIG</id>
+    <title>AIG — Bundesgesetz über die Ausländerinnen und Ausländer und über die Integration (Ausländer- und Integrationsgesetz, AIG)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/AIG" />
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>Stand 2026-11-01 (SR 142.20).</summary>
   </entry>
   <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/BBV</id>
     <title>BBV — Verordnung über die Berufsbildung (Berufsbildungsverordnung, BBV)</title>
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/BBV" />
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>Stand 2026-11-01 (SR 412.101).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/LFG</id>
+    <title>LFG — Bundesgesetz über die Luftfahrt (Luftfahrtgesetz, LFG)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/LFG" />
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>Stand 2026-11-01 (SR 748.0).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/NBV</id>
+    <title>NBV — Verordnung zum Bundesgesetz über die Schweizerische Nationalbank (Nationalbankverordnung, NBV)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/NBV" />
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>Stand 2026-11-01 (SR 951.131).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/RPV</id>
+    <title>RPV — Raumplanungsverordnung (RPV)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/RPV" />
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>Stand 2026-11-01 (SR 700.1).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/STGB</id>
+    <title>StGB — Schweizerisches Strafgesetzbuch</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/STGB" />
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>Stand 2026-11-01 (SR 311.0).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/VGG</id>
+    <title>VGG — Bundesgesetz über das Bundesverwaltungsgericht (Verwaltungsgerichtsgesetz, VGG)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/VGG" />
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>Stand 2026-11-01 (SR 173.32).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/ZEMIS_V</id>
+    <title>ZEMIS-V — Verordnung über das Zentrale Migrationsinformationssystem (ZEMIS-Verordnung)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/ZEMIS_V" />
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>Stand 2026-11-01 (SR 142.513).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/MWSTV</id>
+    <title>MWSTV — Mehrwertsteuerverordnung (MWSTV)</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/MWSTV" />
+    <updated>2026-10-28T00:00:00Z</updated>
+    <summary>Stand 2026-10-28 (SR 641.201).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/KVV</id>
+    <title>KVV — Verordnung über die Krankenversicherung</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/KVV" />
+    <updated>2026-10-22T00:00:00Z</updated>
+    <summary>Stand 2026-10-22 (SR 832.102).</summary>
+  </entry>
+  <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/BBG</id>
+    <title>BBG — Bundesgesetz über die Berufsbildung</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/BBG" />
     <updated>2026-10-01T00:00:00Z</updated>
-    <summary>Stand 2026-10-01 (SR 412.101).</summary>
+    <summary>Stand 2026-10-01 (SR 412.10).</summary>
   </entry>
   <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/BEG</id>
@@ -93,13 +205,6 @@
     <summary>Stand 2026-10-01 (SR 741.21).</summary>
   </entry>
   <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/STGB</id>
-    <title>StGB — Schweizerisches Strafgesetzbuch</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/STGB" />
-    <updated>2026-10-01T00:00:00Z</updated>
-    <summary>Stand 2026-10-01 (SR 311.0).</summary>
-  </entry>
-  <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/VEV</id>
     <title>VEV — Verordnung über die Einreise und die Visumerteilung (VEV)</title>
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/VEV" />
@@ -133,13 +238,6 @@
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/kanton/ZH-215.2" />
     <updated>2026-10-01T00:00:00Z</updated>
     <summary>Stand 2026-10-01 (SR LS 215.2).</summary>
-  </entry>
-  <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/ZEMIS_V</id>
-    <title>ZEMIS-V — Verordnung über das Zentrale Migrationsinformationssystem (ZEMIS-Verordnung)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/ZEMIS_V" />
-    <updated>2026-10-01T00:00:00Z</updated>
-    <summary>Stand 2026-10-01 (SR 142.513).</summary>
   </entry>
   <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/DBG</id>
@@ -275,13 +373,6 @@
     <summary>Stand 2026-08-01 (SR 832.112.31).</summary>
   </entry>
   <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/KVV</id>
-    <title>KVV — Verordnung über die Krankenversicherung</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/KVV" />
-    <updated>2026-08-01T00:00:00Z</updated>
-    <summary>Stand 2026-08-01 (SR 832.102).</summary>
-  </entry>
-  <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/LRV</id>
     <title>LRV — Luftreinhalte-Verordnung (LRV)</title>
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/LRV" />
@@ -324,13 +415,6 @@
     <summary>Stand 2026-08-01 (SR RiE 411.610).</summary>
   </entry>
   <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/USG</id>
-    <title>USG — Bundesgesetz über den Umweltschutz (Umweltschutzgesetz, USG)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/USG" />
-    <updated>2026-08-01T00:00:00Z</updated>
-    <summary>Stand 2026-08-01 (SR 814.01).</summary>
-  </entry>
-  <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/VVEA</id>
     <title>VVEA — Verordnung über die Vermeidung und die Entsorgung von Abfällen (Abfallverordnung, VVEA)</title>
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/VVEA" />
@@ -350,20 +434,6 @@
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/kanton/BS-410.700" />
     <updated>2026-07-31T00:00:00Z</updated>
     <summary>Stand 2026-07-31 (SR 410.700).</summary>
-  </entry>
-  <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/CHEMRRV</id>
-    <title>ChemRRV — Chemikalien-Risikoreduktions-Verordnung (ChemRRV)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/CHEMRRV" />
-    <updated>2026-07-16T00:00:00Z</updated>
-    <summary>Stand 2026-07-16 (SR 814.81).</summary>
-  </entry>
-  <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/ASYLV2</id>
-    <title>AsylV 2 — Asylverordnung 2 über Finanzierungsfragen (Asylverordnung 2, AsylV 2)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/ASYLV2" />
-    <updated>2026-07-14T00:00:00Z</updated>
-    <summary>Stand 2026-07-14 (SR 142.312).</summary>
   </entry>
   <entry>
     <id>https://lexmetrik.vercel.app/gesetze/kanton/BS-154.180</id>
@@ -399,13 +469,6 @@
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/kanton/BS-121.110" />
     <updated>2026-07-01T00:00:00Z</updated>
     <summary>Stand 2026-07-01 (SR 121.110).</summary>
-  </entry>
-  <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/FDV</id>
-    <title>FDV — Verordnung über Fernmeldedienste (FDV)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/FDV" />
-    <updated>2026-07-01T00:00:00Z</updated>
-    <summary>Stand 2026-07-01 (SR 784.101.1).</summary>
   </entry>
   <entry>
     <id>https://lexmetrik.vercel.app/gesetze/kanton/SZ-213.512</id>
@@ -464,13 +527,6 @@
     <summary>Stand 2026-07-01 (SR 700).</summary>
   </entry>
   <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/RPV</id>
-    <title>RPV — Raumplanungsverordnung (RPV)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/RPV" />
-    <updated>2026-07-01T00:00:00Z</updated>
-    <summary>Stand 2026-07-01 (SR 700.1).</summary>
-  </entry>
-  <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/SVG</id>
     <title>SVG — Strassenverkehrsgesetz</title>
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/SVG" />
@@ -506,13 +562,6 @@
     <summary>Stand 2026-07-01 (SR 272).</summary>
   </entry>
   <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/AIG</id>
-    <title>AIG — Bundesgesetz über die Ausländerinnen und Ausländer und über die Integration (Ausländer- und Integrationsgesetz, AIG)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/AIG" />
-    <updated>2026-06-12T00:00:00Z</updated>
-    <summary>Stand 2026-06-12 (SR 142.20).</summary>
-  </entry>
-  <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/ASYLG</id>
     <title>AsylG — Asylgesetz (AsylG)</title>
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/ASYLG" />
@@ -546,13 +595,6 @@
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/international/KRK" />
     <updated>2026-06-12T00:00:00Z</updated>
     <summary>Stand 2026-06-12 (SR 0.107).</summary>
-  </entry>
-  <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/VGG</id>
-    <title>VGG — Bundesgesetz über das Bundesverwaltungsgericht (Verwaltungsgerichtsgesetz, VGG)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/VGG" />
-    <updated>2026-06-12T00:00:00Z</updated>
-    <summary>Stand 2026-06-12 (SR 173.32).</summary>
   </entry>
   <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/MSTG</id>
@@ -793,6 +835,13 @@
     <summary>Stand 2026-03-12 (SR RiE 730.500).</summary>
   </entry>
   <entry>
+    <id>https://lexmetrik.vercel.app/gesetze/bund/BV</id>
+    <title>BV — Bundesverfassung der Schweizerischen Eidgenossenschaft</title>
+    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/BV" />
+    <updated>2026-03-08T00:00:00Z</updated>
+    <summary>Stand 2026-03-08 (SR 101).</summary>
+  </entry>
+  <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/PARLG</id>
     <title>ParlG — Bundesgesetz über die Bundesversammlung (Parlamentsgesetz, ParlG)</title>
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/PARLG" />
@@ -868,13 +917,6 @@
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/kanton/BS-730.110" />
     <updated>2026-02-05T00:00:00Z</updated>
     <summary>Stand 2026-02-05 (SR 730.110).</summary>
-  </entry>
-  <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/ARGV2</id>
-    <title>ArGV 2 — Verordnung 2 zum Arbeitsgesetz (ArGV 2) (Sonderbestimmungen für bestimmte Gruppen von Betrieben oder Arbeitnehmern und Arbeitnehmerinnen)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/ARGV2" />
-    <updated>2026-02-01T00:00:00Z</updated>
-    <summary>Stand 2026-02-01 (SR 822.112).</summary>
   </entry>
   <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/BGERR</id>
@@ -1197,13 +1239,6 @@
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/kanton/BS-834.410" />
     <updated>2026-01-01T00:00:00Z</updated>
     <summary>Stand 2026-01-01 (SR 834.410).</summary>
-  </entry>
-  <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/LFG</id>
-    <title>LFG — Bundesgesetz über die Luftfahrt (Luftfahrtgesetz, LFG)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/LFG" />
-    <updated>2026-01-01T00:00:00Z</updated>
-    <summary>Stand 2026-01-01 (SR 748.0).</summary>
   </entry>
   <entry>
     <id>https://lexmetrik.vercel.app/gesetze/kanton/BS-781.200</id>
@@ -1813,13 +1848,6 @@
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/DESG" />
     <updated>2025-07-01T00:00:00Z</updated>
     <summary>Stand 2025-07-01 (SR 232.12).</summary>
-  </entry>
-  <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/DESV</id>
-    <title>DesV — Verordnung über den Schutz von Design (Designverordnung, DesV)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/DESV" />
-    <updated>2025-07-01T00:00:00Z</updated>
-    <summary>Stand 2025-07-01 (SR 232.121).</summary>
   </entry>
   <entry>
     <id>https://lexmetrik.vercel.app/gesetze/kanton/ZH-212.81</id>
@@ -2557,13 +2585,6 @@
     <summary>Stand 2025-01-01 (SR RiE 164.110).</summary>
   </entry>
   <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/MWSTV</id>
-    <title>MWSTV — Mehrwertsteuerverordnung (MWSTV)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/MWSTV" />
-    <updated>2025-01-01T00:00:00Z</updated>
-    <summary>Stand 2025-01-01 (SR 641.201).</summary>
-  </entry>
-  <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/OHG</id>
     <title>OHG — Bundesgesetz über die Hilfe an Opfer von Straftaten (Opferhilfegesetz, OHG)</title>
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/OHG" />
@@ -2695,13 +2716,6 @@
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/VSTG" />
     <updated>2025-01-01T00:00:00Z</updated>
     <summary>Stand 2025-01-01 (SR 642.21).</summary>
-  </entry>
-  <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/VSTV</id>
-    <title>VStV — Verordnung über die Verrechnungssteuer (Verrechnungssteuerverordnung, VStV)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/VSTV" />
-    <updated>2025-01-01T00:00:00Z</updated>
-    <summary>Stand 2025-01-01 (SR 642.211).</summary>
   </entry>
   <entry>
     <id>https://lexmetrik.vercel.app/gesetze/kanton/BS-163.400</id>
@@ -3012,13 +3026,6 @@
     <summary>Stand 2024-07-01 (SR 322.1).</summary>
   </entry>
   <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/NBV</id>
-    <title>NBV — Verordnung zum Bundesgesetz über die Schweizerische Nationalbank (Nationalbankverordnung, NBV)</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/NBV" />
-    <updated>2024-07-01T00:00:00Z</updated>
-    <summary>Stand 2024-07-01 (SR 951.131).</summary>
-  </entry>
-  <entry>
     <id>https://lexmetrik.vercel.app/gesetze/kanton/BS-494.830</id>
     <title>Vereinbarung über die Zusammenarbeit der Kantone Basel-Stadt und Basel-Landschaft in der projektorientierten Kunst- und Kulturförderung — Vereinbarung über die Zusammenarbeit der Kantone Basel-Stadt und Basel-Landschaft in der projektorientierten Kunst- und Kulturförderung (494.830)</title>
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/kanton/BS-494.830" />
@@ -3262,13 +3269,6 @@
     <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/kanton/BS-912.210" />
     <updated>2024-04-01T00:00:00Z</updated>
     <summary>Stand 2024-04-01 (SR 912.210).</summary>
-  </entry>
-  <entry>
-    <id>https://lexmetrik.vercel.app/gesetze/bund/BV</id>
-    <title>BV — Bundesverfassung der Schweizerischen Eidgenossenschaft</title>
-    <link rel="alternate" type="text/html" href="https://lexmetrik.vercel.app/gesetze/bund/BV" />
-    <updated>2024-03-03T00:00:00Z</updated>
-    <summary>Stand 2024-03-03 (SR 101).</summary>
   </entry>
   <entry>
     <id>https://lexmetrik.vercel.app/gesetze/bund/BEWV</id>

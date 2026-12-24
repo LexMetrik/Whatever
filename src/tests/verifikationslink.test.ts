@@ -26,6 +26,16 @@ const eintrag = (d: SnapshotDatei, token: string): NormSnapshot => {
   return e;
 };
 
+// EINGEFRORENER Snapshot-Eintrag (KKV cc/2006/859, Fassung 20251125, html-5; Snapshot-Stand bis 24.12.2026):
+// Fedlex trug dort zwei <article id="art_126_z">. Seit html-7 hat Art. 126z tredecies die eigene id
+// `art_126_z_tredecies`; im Korpus trägt kein Artikel mehr ein «__N»-Token mit Namens-Anker. Die Regel bleibt.
+const KKV_126Z_2: NormSnapshot = {
+  ...eintrag(kkv, '126_z_tredecies'),
+  id: 'bund/KKV/art_126_z__2',
+  artikel: '126_z__2',
+  quelleUrl: 'https://www.fedlex.admin.ch/eli/cc/2006/859/de#ta126z',
+};
+
 const GELTEND = { aufgehoben: undefined } as const;
 
 describe('verifizierLinkArtikel — echte Snapshot-Fälle (§7)', () => {
@@ -58,15 +68,21 @@ describe('verifizierLinkArtikel — «__N»-Token mit eigenem amtlichem Namens-A
   it('KKV 126_z__2 («Wesentliche Mängel»): quelleUrl trägt #ta126z → Deep-Link freigegeben', () => {
     // Live-Beleg 30.9.2026 (fedlex.admin.ch, Chromium): …/eli/cc/2006/859/de#ta126z landet am
     // 2. Vorkommen «Art. 126z tredecies» (top −237 px), das 1. liegt bei −3334 px.
-    const e = eintrag(kkv, '126_z__2');
-    expect(e.quelleUrl).toBe('https://www.fedlex.admin.ch/eli/cc/2006/859/de#ta126z');
+    const e = KKV_126Z_2;
     expect(verifizierLinkArtikel(e, GELTEND)).toBe('https://www.fedlex.admin.ch/eli/cc/2006/859/de#ta126z');
   });
 
-  it('Korpus-Sweep: jede Freigabe eines «__N»-Tokens trägt einen amtlichen Namens-Anker (Struktur-Orakel ohne Produktiv-Regex); KKV 126_z__2 ist dabei', () => {
-    const bund = ['KKV', 'ZGB', 'OR'].flatMap((n) => lade(`bund/${n}.json`).eintraege);
+  it('KKV 126_z_tredecies (geltendes Token): Deep-Link auf den eigenen amtlichen Anker', () => {
+    expect(verifizierLinkArtikel(eintrag(kkv, '126_z_tredecies'), GELTEND))
+      .toBe('https://www.fedlex.admin.ch/eli/cc/2006/859/de#art_126_z_tredecies');
+    expect(kkv.eintraege.filter((e) => /__\d+$/.test(e.artikel))).toEqual([]);
+  });
+
+  it('Korpus-Sweep: jede Freigabe eines «__N»-Tokens trägt einen amtlichen Namens-Anker (Struktur-Orakel ohne Produktiv-Regex); der eingefrorene KKV-Fall 126_z__2 ist dabei', () => {
+    // VZV trägt die einzigen «__N»-Token des Bund-Korpus (annex_u1__2/__3, Stand 24.12.2026).
+    const bund = [KKV_126Z_2, ...['KKV', 'ZGB', 'OR', 'VZV'].flatMap((n) => lade(`bund/${n}.json`).eintraege)];
     const nToken = bund.filter((e) => /__\d+$/.test(e.artikel));
-    expect(nToken.map((e) => e.artikel)).toContain('126_z__2'); // Sabotage-Schutz: nicht leer (§6.7b)
+    expect(nToken.map((e) => e.artikel)).toEqual(['126_z__2', 'annex_u1__2', 'annex_u1__3']); // Sabotage-Schutz: nicht leer (§6.7b)
     let freigaben = 0;
     for (const e of nToken) {
       const url = verifizierLinkArtikel(e, GELTEND);
@@ -103,7 +119,7 @@ function istNamensAnkerStruktur(f: string): boolean {
 describe('verifizierLinkArtikel — «__N» nur bei amtlichem Namens-Anker, nie bei Struktur-Basis-Anker (Positivliste, W2·27)', () => {
   const BASIS = 'https://www.fedlex.admin.ch/eli/cc/2006/859/de';
   const mit = (artikel: string, fragment: string): NormSnapshot => ({
-    ...eintrag(kkv, '126_z__2'), artikel, quelleUrl: `${BASIS}#${fragment}`,
+    ...KKV_126Z_2, artikel, quelleUrl: `${BASIS}#${fragment}`,
   });
 
   // Anhang-/Sektions-Pfad des Generators (scripts/normtext-snapshot.ts): bei «__N» wird der
@@ -162,13 +178,13 @@ describe('verifizierLinkArtikel — kein Link statt falscher Link (§8)', () => 
   it('Synthese-Suffix «__2» OHNE eigenen amtlichen Anker (Fallback auf den Basis-Anker = 1. Vorkommen) → null', () => {
     // amtlicherAnker() fällt bei nicht eindeutigem Namens-Anker auf den Basis-Anker zurück
     // — der zeigt auf das ERSTE Vorkommen, also auf einen FREMDEN Artikel (§8).
-    const e = { ...eintrag(kkv, '126_z__2'), quelleUrl: 'https://www.fedlex.admin.ch/eli/cc/2006/859/de#art_126_z' };
+    const e = { ...KKV_126Z_2, quelleUrl: 'https://www.fedlex.admin.ch/eli/cc/2006/859/de#art_126_z' };
     expect(verifizierLinkArtikel(e, GELTEND)).toBeNull();
   });
 
   it('Synthese-Suffix «__2» im Schlussteil mit Basis-Anker «disp_u1/art_1» (fremder Artikel) → null', () => {
     const e = {
-      ...eintrag(kkv, '126_z__2'),
+      ...KKV_126Z_2,
       artikel: 'disp_u1_art_1__2',
       quelleUrl: 'https://www.fedlex.admin.ch/eli/cc/2006/859/de#disp_u1/art_1',
     };
@@ -176,7 +192,7 @@ describe('verifizierLinkArtikel — kein Link statt falscher Link (§8)', () => 
   });
 
   it('Synthese-Suffix «__2» ohne Fragment / ohne ELI-Form → null', () => {
-    const e = eintrag(kkv, '126_z__2');
+    const e = KKV_126Z_2;
     expect(verifizierLinkArtikel({ ...e, quelleUrl: 'https://www.fedlex.admin.ch/eli/cc/2006/859/de' }, GELTEND)).toBeNull();
     expect(verifizierLinkArtikel({ ...e, quelleUrl: 'https://fedlex.data.admin.ch/filestore/x/de/html/x.html#ta126z' }, GELTEND)).toBeNull();
   });

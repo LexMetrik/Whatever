@@ -630,6 +630,19 @@
      "item": null
     },
     {
+     "typ": "berichtigt",
+     "datum": null,
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 770",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/770"
+      }
+     ],
+     "absatz": "1",
+     "item": null
+    },
+    {
      "typ": "aufgehoben",
      "datum": "2018-01-01",
      "wirkung": true,

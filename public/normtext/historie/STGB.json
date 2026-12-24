@@ -1,8 +1,8 @@
 {
  "erlass": "STGB",
  "abdeckung": {
-  "fussnoten": 597,
-  "ereignis": 506,
+  "fussnoten": 598,
+  "ereignis": 507,
   "referenz": 85,
   "unparsed": 6
  },
@@ -13972,7 +13972,7 @@
    ]
   },
   "260_quater": {
-   "giltSeit": "2007-01-01",
+   "giltSeit": "2026-11-01",
    "ereignisse": [
     {
      "typ": "eingefuegt",
@@ -14003,6 +14003,23 @@
       {
        "label": "BBl 1999 1979",
        "url": ""
+      }
+     ],
+     "absatz": null,
+     "item": null
+    },
+    {
+     "typ": "inkraft",
+     "datum": "2026-11-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2025 739",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2025/739"
+      },
+      {
+       "label": "BBl 2024 1485",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2024/1485"
       }
      ],
      "absatz": null,
@@ -17684,17 +17701,17 @@
   },
   {
    "token": "264_c",
-   "nr": "358",
+   "nr": "359",
    "roh": "Genfer Abk. vom 12. Aug. 1949 zur Verbesserung des Loses der Verwundeten und Kran-ken der bewaffneten Kräfte im Felde (GA I), SR 0.518.12; Genfer Abk. vom 12. Aug. 1949 zur Verbesserung des Loses der Verwundeten, Kranken und Schiffbrüchigen der bewaffneten Kräfte zur See (GA II), SR 0.518.23; Genfer Abk. vom 12. Aug. 1949 über die Behandlung der Kriegsgefangenen (GA III), SR 0.518.42; Genfer Abk. vom 12. Aug. 1949 über den Schutz von Zivilpersonen in Kriegszeiten (GA IV), SR 0.518.51."
   },
   {
    "token": "355_c",
-   "nr": "568",
+   "nr": "569",
    "roh": "Abk. vom 26. Okt. 2004 zwischen der Schweizerischen Eidgenossenschaft, der Europäi-schen Union und der Europäischen Gemeinschaft über die Assoziierung dieses Staates bei der Umsetzung, Anwendung und Entwicklung des Schengen-Besitzstands (SR 0.362.31); Abk. vom 28. April 2005 zwischen der Schweizerischen Eidgenossenschaft und dem Kö-nigreich Dänemark über die Begründung von Rechten und Pflichten zwischen diesen bei-den Staaten hinsichtlich der Schengener Zusammenarbeit (SR 0.362.33); Übereink. vom 17. Dez. 2004 zwischen der Schweizerischen Eidgenossenschaft, der Republik Island und dem Königreich Norwegen über die Umsetzung, Anwendung und Entwicklung des Schengen-Besitzstands und über die Kriterien und Verfahren zur Bestimmung des zustän- digen Staates für die Prüfung eines in der Schweiz, in Island oder in Norwegen gestellten Asylantrags (SR 0.362.32); Prot. vom 28. Febr. 2008 zwischen der Schweizerischen Eid-genossenschaft, der Europäischen Union, der Europäischen Gemeinschaft und dem Für-stentum Liechtenstein über den Beitritt des Fürstentums Liechtenstein zum Abkommen zwischen der Schweizerischen Eidgenossenschaft, der Europäischen Union und der Europäischen Gemeinschaft über die Assoziierung der Schweizerischen Eidgenossenschaft bei der Umsetzung, Anwendung und Entwicklung des Schengen-Besitzstands (SR 0.362.311)."
   },
   {
    "token": "357",
-   "nr": "577",
+   "nr": "578",
    "roh": "Beschluss 2008/616/JI des Rates vom 23. Juni 2008 zur Durchführung des Beschlusses 2008/615/JI zur Vertiefung der grenzüberschreitenden Zusammenarbeit, insbesondere zur Bekämpfung des Terrorismus und der grenzüberschreitenden Kriminalität, ABl. L 210 vom 6.8.2008, S. 12."
   },
   {

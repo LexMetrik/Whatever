@@ -1,12 +1,12 @@
 {
  "zaehler":{"37":[1,0],"37m":[2,0]},
- "erzeugt": "2026-10-01",
- "stand": "2026-01-01",
- "fassungsToken": "20260101",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-11-01",
+ "fassungsToken": "20261101",
  "kopf": {
   "srNummer": "748.0",
   "titel": "Bundesgesetz über die Luftfahrt",
-  "erlassdatum": "vom 21. Dezember 1948 (Stand am 1. Januar 2026)",
+  "erlassdatum": "vom 21. Dezember 1948 (Stand am 1. November 2026)",
   "praeambel": [
    {
     "rolle": "autor",
@@ -1324,7 +1324,7 @@
    "fussnoten": [
     {
      "nr": "77",
-     "text": "Fassung gemäss Ziff. I des BG vom 2. Okt. 1959, in Kraft seit 1. Mai 1960 (AS <b>1960</b> 357; <i>BBl <b>1959</b> I 1396</i>).",
+     "text": "Fassung gemäss Ziff. I des BG vom 2. Okt. 1959, in Kraft seit 1. Mai 1960 (AS <b>1960</b> 357; BBl <b>1959</b> I 1396).",
      "links": [
       {
        "label": "AS <b>1960</b> 357",
@@ -1824,6 +1824,70 @@
       "l": 53
      },
      "kl": "A"
+    },
+    {
+     "nr": "99",
+     "text": "SR <b>129</b>",
+     "links": [
+      {
+       "label": "SR <b>129</b>",
+       "url": "https://fedlex.data.admin.ch/eli/cc/2025/739",
+       "rs": "129"
+      }
+     ],
+     "absatz": "5",
+     "item": null,
+     "pos": {
+      "b": 5,
+      "o": 157,
+      "l": 401
+     },
+     "kl": "V"
+    },
+    {
+     "nr": "100",
+     "text": "SR <b>142.20</b>",
+     "links": [
+      {
+       "label": "SR <b>142.20</b>",
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/758",
+       "rs": "142.20"
+      }
+     ],
+     "absatz": "5",
+     "item": null,
+     "pos": {
+      "b": 5,
+      "o": 256,
+      "l": 401
+     },
+     "kl": "V"
+    },
+    {
+     "nr": "101",
+     "text": "Eingefügt durch Anhang 3 Ziff. 7 des Flugpassagierdatengesetzes vom 21. März 2025, in Kraft seit 1. Nov. 2026 ( AS <b>2025</b> 739 ; <b>2026</b> 510; BBl <b>2024</b> 1485).",
+     "links": [
+      {
+       "label": "AS <b>2025</b> 739",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2025/739"
+      },
+      {
+       "label": "<b>2026</b> 510",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/510"
+      },
+      {
+       "label": "BBl <b>2024</b> 1485",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2024/1485"
+      }
+     ],
+     "absatz": "5",
+     "item": null,
+     "pos": {
+      "b": 5,
+      "o": 401,
+      "l": 401
+     },
+     "kl": "A"
     }
    ]
   },
@@ -1852,7 +1916,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "99",
+     "nr": "102",
      "text": "Fassung gemäss Ziff. I des BG vom 26. Juni 1998, in Kraft seit 15. Nov. 1998 (AS <b>1998</b> 2566; BBl <b>1997</b> III 1181).",
      "links": [
       {
@@ -1869,7 +1933,7 @@
      "kl": "A"
     },
     {
-     "nr": "100",
+     "nr": "103",
      "text": "Bezeichnung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915). Diese Änd. ist im ganzen Erlass berücksichtigt.",
      "links": [
       {
@@ -1917,7 +1981,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "101",
+     "nr": "104",
      "text": "Fassung gemäss Ziff. I des BG vom 26. Juni 1998, in Kraft seit 15. Nov. 1998 (AS <b>1998</b> 2566; BBl <b>1997</b> III 1181).",
      "links": [
       {
@@ -1960,7 +2024,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "102",
+     "nr": "105",
      "text": "Fassung gemäss Ziff. I des BG vom 26. Juni 1998, in Kraft seit 15. Nov. 1998 (AS <b>1998</b> 2566; BBl <b>1997</b> III 1181).",
      "links": [
       {
@@ -2002,7 +2066,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "103",
+     "nr": "106",
      "text": "Fassung gemäss Ziff. I des BG vom 26. Juni 1998, in Kraft seit 15. Nov. 1998 (AS <b>1998</b> 2566; BBl <b>1997</b> III 1181).",
      "links": [
       {
@@ -2044,7 +2108,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "104",
+     "nr": "107",
      "text": "Aufgehoben durch Ziff. I des BG vom 18. Juni 1993, mit Wirkung seit 1. Jan. 1995 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607).",
      "links": [
       {
@@ -2086,7 +2150,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "105",
+     "nr": "108",
      "text": "Aufgehoben durch Ziff. I des BG vom 26. Juni 1998, mit Wirkung seit 15. Nov. 1998 (AS <b>1998</b> 2566; BBl <b>1997</b> III 1181).",
      "links": [
       {
@@ -2128,8 +2192,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "107",
-     "text": "Fassung gemäss Ziff. I des BG vom 8. Okt. 1999, in Kraft seit 1. Aug. 2001 (AS <b>2001</b> 1678; <i>BBl <b>1998</b> 5596</i>).",
+     "nr": "110",
+     "text": "Fassung gemäss Ziff. I des BG vom 8. Okt. 1999, in Kraft seit 1. Aug. 2001 (AS <b>2001</b> 1678; BBl <b>1998</b> 5596).",
      "links": [
       {
        "label": "AS <b>2001</b> 1678",
@@ -2141,8 +2205,8 @@
      "kl": "A"
     },
     {
-     "nr": "106",
-     "text": "Fassung gemäss Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfa-chung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "109",
+     "text": "Fassung gemäss Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfa-chung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -2181,8 +2245,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "117",
-     "text": "Fassung gemäss Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "120",
+     "text": "Fassung gemäss Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -2194,7 +2258,7 @@
      "kl": "A"
     },
     {
-     "nr": "118",
+     "nr": "121",
      "text": "Eingefügt durch Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -2216,7 +2280,7 @@
      "kl": "A"
     },
     {
-     "nr": "119",
+     "nr": "122",
      "text": "SR <b>700</b>",
      "links": [
       {
@@ -2260,7 +2324,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "158",
+     "nr": "161",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2019 (AS <b>2017</b> 5607, <b>2018</b> 3841; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -2287,7 +2351,7 @@
      "kl": "A"
     },
     {
-     "nr": "159",
+     "nr": "162",
      "text": "Fassung gemäss Ziff. I 29 der V vom 12. Juni 2020 über die Anpassung von Gesetzen infolge der Änderung der Bezeichnung der Eidgenössischen Zollverwaltung im Rahmen von deren Weiterentwicklung, in Kraft seit 1. Jan. 2022 (AS <b>2020</b> 2743).",
      "links": [
       {
@@ -2305,7 +2369,7 @@
      "kl": "A"
     },
     {
-     "nr": "157",
+     "nr": "160",
      "text": "Ursprünglich: Ziff. 3.",
      "links": [],
      "absatz": null,
@@ -2339,7 +2403,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "160",
+     "nr": "163",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. Juni 2012 (AS <b>2011</b> 1119, <b>2012</b> 2751; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -2385,7 +2449,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "162",
+     "nr": "165",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -2402,7 +2466,7 @@
      "kl": "A"
     },
     {
-     "nr": "163",
+     "nr": "166",
      "text": "Fassung gemäss Anhang Ziff. 5 des BG vom 18. März 2022, in Kraft seit 1. Aug. 2023 (AS <b>2022</b> 725; BBl <b>2021</b> 2198).",
      "links": [
       {
@@ -2449,7 +2513,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "175",
+     "nr": "178",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2019 (AS <b>2017</b> 5607, <b>2018</b> 3841; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -2495,7 +2559,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "178",
+     "nr": "181",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -2512,7 +2576,7 @@
      "kl": "A"
     },
     {
-     "nr": "179",
+     "nr": "182",
      "text": "Eingefügt durch Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2019 (AS <b>2017</b> 5607, <b>2018</b> 3841; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -2564,7 +2628,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "180",
+     "nr": "183",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 1971, in Kraft seit 1. Jan. 1974 (AS <b>1973</b> 1738; BBl <b>1971</b> I 266).",
      "links": [
       {
@@ -2581,7 +2645,7 @@
      "kl": "A"
     },
     {
-     "nr": "181",
+     "nr": "184",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -2603,7 +2667,7 @@
      "kl": "A"
     },
     {
-     "nr": "182",
+     "nr": "185",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -2625,7 +2689,7 @@
      "kl": "A"
     },
     {
-     "nr": "183",
+     "nr": "186",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -2672,7 +2736,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "184",
+     "nr": "187",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 1971, in Kraft seit 1. Jan. 1974 (AS <b>1973</b> 1738; BBl <b>1971</b> I 266).",
      "links": [
       {
@@ -2689,7 +2753,7 @@
      "kl": "A"
     },
     {
-     "nr": "185",
+     "nr": "188",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -2711,7 +2775,7 @@
      "kl": "A"
     },
     {
-     "nr": "186",
+     "nr": "189",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -2733,7 +2797,7 @@
      "kl": "A"
     },
     {
-     "nr": "187",
+     "nr": "190",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -2756,7 +2820,7 @@
      "kl": "A"
     },
     {
-     "nr": "188",
+     "nr": "191",
      "text": "SR <b>711</b>",
      "links": [
       {
@@ -2775,7 +2839,7 @@
      "kl": "V"
     },
     {
-     "nr": "189",
+     "nr": "192",
      "text": "Fassung gemäss Anhang Ziff. 16 des BG vom 19. Juni 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
      "links": [
       {
@@ -2822,7 +2886,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "193",
+     "nr": "196",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 1971, in Kraft seit 1. Jan. 1974 (AS <b>1973</b> 1738; BBl <b>1971</b> I 266).",
      "links": [
       {
@@ -2839,7 +2903,7 @@
      "kl": "A"
     },
     {
-     "nr": "194",
+     "nr": "197",
      "text": "Fassung gemäss Ziff. I des BG vom 24. Juni 1977, in Kraft seit 1. Jan. 1978 (AS <b>1977</b> 2110; BBl <b>1976</b> III 1232).",
      "links": [
       {
@@ -2862,7 +2926,7 @@
      "kl": "A"
     },
     {
-     "nr": "195",
+     "nr": "198",
      "text": "Aufgehoben durch Ziff. I 62 des BG vom 14. Dez. 1984 über die Sparmassnahmen 1984 (AS <b>1985</b> 660; BBl <b>1984</b> I 1253).",
      "links": [
       {
@@ -2909,7 +2973,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "196",
+     "nr": "199",
      "text": "Aufgehoben durch Ziff. I des BG vom 1. Okt. 2010, mit Wirkung seit 1. April 2011 (AS <b>2011 </b>1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -2951,7 +3015,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "197",
+     "nr": "200",
      "text": "Fassung gemäss Ziff. I 62 des BG vom 14. Dez. 1984 über die Sparmassnahmen 1984, in Kraft seit 1. Jan. 1986 (AS <b>1985</b> 660; BBl <b>1984</b> I 1253).",
      "links": [
       {
@@ -2993,7 +3057,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "198",
+     "nr": "201",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -3034,7 +3098,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "199",
+     "nr": "202",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915). Die Abs. 3–5 sind in Kraft seit seit 1. Aug. 2011 (AS <b>2011</b> 1119 Ziff. V Abs. 2 3467).",
      "links": [
       {
@@ -3083,8 +3147,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "200",
-     "text": "Aufgehoben durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, mit Wirkung seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "203",
+     "text": "Aufgehoben durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, mit Wirkung seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -3120,7 +3184,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "201",
+     "nr": "204",
      "text": "Fassung gemäss Ziff. I des BG vom 18. Juni 1993, in Kraft seit 1. Jan. 1995 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607).",
      "links": [
       {
@@ -3162,7 +3226,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "202",
+     "nr": "205",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 1971, in Kraft seit 1. Jan. 1974 (AS <b>1973</b> 1738; BBl <b>1971</b> I 266).",
      "links": [
       {
@@ -3179,7 +3243,7 @@
      "kl": "A"
     },
     {
-     "nr": "203",
+     "nr": "206",
      "text": "Fassung gemäss Ziff. I des BG vom 18. Juni 1993, in Kraft seit 1. April 1994 (AS <b>1994</b> 733; BBl <b>1993</b> I 805).",
      "links": [
       {
@@ -3249,7 +3313,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "206",
+     "nr": "209",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -3290,7 +3354,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "207",
+     "nr": "210",
      "text": "Fassung gemäss Ziff. I des BG vom 18. Juni 1993, in Kraft seit 1. Jan. 1995 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607).",
      "links": [
       {
@@ -3307,7 +3371,7 @@
      "kl": "A"
     },
     {
-     "nr": "208",
+     "nr": "211",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -3329,7 +3393,7 @@
      "kl": "A"
     },
     {
-     "nr": "209",
+     "nr": "212",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -3375,7 +3439,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "210",
+     "nr": "213",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 1971, in Kraft seit 1. Jan. 1974 (AS <b>1973</b> 1738; BBl <b>1971</b> I 266).",
      "links": [
       {
@@ -3392,7 +3456,7 @@
      "kl": "A"
     },
     {
-     "nr": "211",
+     "nr": "214",
      "text": "Fassung gemäss Ziff. I des BG vom 18. Juni 1993, in Kraft seit 1. Jan. 1995 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607).",
      "links": [
       {
@@ -3414,7 +3478,7 @@
      "kl": "A"
     },
     {
-     "nr": "212",
+     "nr": "215",
      "text": "Fassung gemäss Anh. Ziff. II 8 des BG vom 22. März 2002 über die Anpassung von Organisationsbestimmungen des Bundesrechts, in Kraft seit 1. Febr. 2003 (AS <b>2003</b> 187; BBl <b>2001</b> 3845).",
      "links": [
       {
@@ -3482,7 +3546,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "213",
+     "nr": "216",
      "text": "Fassung gemäss Anhang Ziff. 5 des BG vom 18. März 2022, in Kraft seit 1. Aug. 2023 (AS <b>2022</b> 725; BBl <b>2021</b> 2198).",
      "links": [
       {
@@ -3504,7 +3568,7 @@
      "kl": "A"
     },
     {
-     "nr": "214",
+     "nr": "217",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -3527,7 +3591,7 @@
      "kl": "A"
     },
     {
-     "nr": "215",
+     "nr": "218",
      "text": "Eingefügt durch Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -3573,7 +3637,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "216",
+     "nr": "219",
      "text": "Aufgehoben durch Ziff. I des BG vom 1. Okt. 2010, mit Wirkung seit 1. April 2011 (AS <b>2011 </b>1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -3707,7 +3771,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "217",
+     "nr": "220",
      "text": "Aufgehoben durch Anhang 1 Ziff. II 25 der Zivilprozessordnung vom 19. Dez. 2008, mit Wirkung seit 1. Jan. 2011 (AS <b>2010</b> 1739; BBl <b>2006</b> 7221).",
      "links": [
       {
@@ -3743,7 +3807,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "218",
+     "nr": "221",
      "text": "Fassung gemäss Anhang Ziff. 16 des BG vom 15. Juni 2018 (Revision des Verjährungsrechts), in Kraft seit 1. Jan. 2020 (AS <b>2018</b> 5343; BBl <b>2014</b> 235).",
      "links": [
       {
@@ -3760,7 +3824,7 @@
      "kl": "A"
     },
     {
-     "nr": "219",
+     "nr": "222",
      "text": "SR <b>220</b>",
      "links": [
       {
@@ -3817,7 +3881,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "220",
+     "nr": "223",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -3913,7 +3977,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "221",
+     "nr": "224",
      "text": "Fassung gemäss Ziff. I des BG vom 18. Juni 1993, in Kraft seit 1. Jan. 1995 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607).",
      "links": [
       {
@@ -3949,7 +4013,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "222",
+     "nr": "225",
      "text": "Fassung gemäss Ziff. I des BG vom 24. Juni 1977, in Kraft seit 1. Jan. 1978 (AS <b>1977</b> 2110; BBl <b>1976</b> III 1232).",
      "links": [
       {
@@ -3966,7 +4030,7 @@
      "kl": "A"
     },
     {
-     "nr": "223",
+     "nr": "226",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -3988,7 +4052,7 @@
      "kl": "A"
     },
     {
-     "nr": "224",
+     "nr": "227",
      "text": "Eingefügt durch Ziff. I des BG vom 18. Juni 1993 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607). Aufgehoben durch Ziff. I des BG vom 1. Okt. 2010, mit Wirkung seit 1. April 2011 (AS <b>2011 </b>1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -4054,7 +4118,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "226",
+     "nr": "229",
      "text": "SR <b>832.20</b>",
      "links": [
       {
@@ -4073,7 +4137,7 @@
      "kl": "V"
     },
     {
-     "nr": "227",
+     "nr": "230",
      "text": "SR <b>830.1</b>",
      "links": [
       {
@@ -4092,8 +4156,8 @@
      "kl": "V"
     },
     {
-     "nr": "228",
-     "text": "Fassung gemäss Anhang Ziff. 5 des BG vom 6. Okt. 2000 über den Allgemeinen Teil des Sozialversicherungsrechts, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3371; BBl <b>1991</b> II 185 <i>910</i>, <b>1994 </b>V 921, <i><b>1999</b> 4523</i>).",
+     "nr": "231",
+     "text": "Fassung gemäss Anhang Ziff. 5 des BG vom 6. Okt. 2000 über den Allgemeinen Teil des Sozialversicherungsrechts, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3371; BBl <b>1991</b> II 185 910, <b>1994 </b>V 921, <b>1999</b> 4523).",
      "links": [
       {
        "label": "AS <b>2002</b> 3371",
@@ -4154,7 +4218,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "229",
+     "nr": "232",
      "text": "SR <b>220</b>",
      "links": [
       {
@@ -4284,7 +4348,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "231",
+     "nr": "234",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -4326,7 +4390,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "232",
+     "nr": "235",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -4343,7 +4407,7 @@
      "kl": "A"
     },
     {
-     "nr": "233",
+     "nr": "236",
      "text": "SR <b>311.0</b>",
      "links": [
       {
@@ -4387,7 +4451,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "237",
+     "nr": "240",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -4404,7 +4468,7 @@
      "kl": "A"
     },
     {
-     "nr": "238",
+     "nr": "241",
      "text": "Fassung gemäss Ziff. I 25 des BG vom 17. Dez. 2021 über die Harmonisierung der Strafrahmen, in Kraft seit 1. Juli 2023 (AS <b>2023</b> 259; BBl <b>2018</b> 2827).",
      "links": [
       {
@@ -4450,7 +4514,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "242",
+     "nr": "245",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -4467,7 +4531,7 @@
      "kl": "A"
     },
     {
-     "nr": "243",
+     "nr": "246",
      "text": "Eingefügt durch Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -4484,7 +4548,7 @@
      "kl": "A"
     },
     {
-     "nr": "244",
+     "nr": "247",
      "text": "Eingefügt durch Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -4501,7 +4565,7 @@
      "kl": "A"
     },
     {
-     "nr": "245",
+     "nr": "248",
      "text": "SR <b>514.54</b>",
      "links": [
       {
@@ -4569,7 +4633,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "248",
+     "nr": "251",
      "text": "Fassung gemäss Ziff. I des BG vom 26. Juni 1998, in Kraft seit 15. Nov. 1998 (AS <b>1998</b> 2566; BBl <b>1997</b> III 1181).",
      "links": [
       {
@@ -4611,7 +4675,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "249",
+     "nr": "252",
      "text": "Aufgehoben durch Ziff. 15 des Anhangs zum VStrR (AS <b>1974</b> 1857; BBl <b>1971</b> I 993).",
      "links": [
       {
@@ -4653,7 +4717,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "250",
+     "nr": "253",
      "text": "Aufgehoben durch Ziff. I des BG vom 16. Juni 2017, mit Wirkung seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -4695,7 +4759,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "251",
+     "nr": "254",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -4712,7 +4776,7 @@
      "kl": "A"
     },
     {
-     "nr": "252",
+     "nr": "255",
      "text": "SR <b>311.0</b>",
      "links": [
       {
@@ -4757,7 +4821,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "254",
+     "nr": "257",
      "text": "Fassung gemäss Ziff. I des BG vom 24. Juni 1977, in Kraft seit 1. Jan. 1978 (AS <b>1977</b> 2110; BBl <b>1976</b> III 1232).",
      "links": [
       {
@@ -4774,7 +4838,7 @@
      "kl": "A"
     },
     {
-     "nr": "255",
+     "nr": "258",
      "text": "Eingefügt durch Anhang des BB vom 18. Dez. 2020 über die Genehmigung des Prot. zur Änderung des Abk. von Tokio, in Kraft seit 1. Aug. 2021 (AS <b>2021</b> 468; BBl <b>2020 </b>5123).",
      "links": [
       {
@@ -4796,7 +4860,7 @@
      "kl": "A"
     },
     {
-     "nr": "256",
+     "nr": "259",
      "text": "SR <b>311.0</b>",
      "links": [
       {
@@ -4815,7 +4879,7 @@
      "kl": "V"
     },
     {
-     "nr": "257",
+     "nr": "260",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -4837,7 +4901,7 @@
      "kl": "A"
     },
     {
-     "nr": "253",
+     "nr": "256",
      "text": "Fassung gemäss Anhang des BB vom 18. Dez. 2020 über die Genehmigung des Prot. zur Änderung des Abk. von Tokio, in Kraft seit 1. Aug. 2021 (AS <b>2021</b> 468; BBl <b>2020 </b>5123).",
      "links": [
       {
@@ -4879,7 +4943,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "258",
+     "nr": "261",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 1971, in Kraft seit 1. Jan. 1974 (AS <b>1973</b> 1738; BBl <b>1971</b> I 266).",
      "links": [
       {
@@ -4901,7 +4965,7 @@
      "kl": "A"
     },
     {
-     "nr": "259",
+     "nr": "262",
      "text": "SR <b>313.0</b>",
      "links": [
       {
@@ -4920,7 +4984,7 @@
      "kl": "V"
     },
     {
-     "nr": "260",
+     "nr": "263",
      "text": "Fassung gemäss Ziff. 15 des Anhangs zum VStrR, in Kraft seit 1. Jan. 1975 (AS <b>1974</b> 1857; BBl <b>1971</b> I 993).",
      "links": [
       {
@@ -4942,7 +5006,7 @@
      "kl": "A"
     },
     {
-     "nr": "261",
+     "nr": "264",
      "text": "Fassung gemäss Ziff. 15 des Anhangs zum VStrR, in Kraft seit 1. Jan. 1975 (AS <b>1974</b> 1857; BBl <b>1971</b> I 993).",
      "links": [
       {
@@ -4988,7 +5052,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "262",
+     "nr": "265",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 1971, in Kraft seit 1. Jan. 1974 (AS <b>1973</b> 1738: BBl <b>1971</b> I 266).",
      "links": [
       {
@@ -5010,7 +5074,7 @@
      "kl": "A"
     },
     {
-     "nr": "263",
+     "nr": "266",
      "text": "Fassung gemäss Ziff. 15 des Anhangs zum VStrR, in Kraft seit 1. Jan. 1975 (AS <b>1974</b> 1857; BBl <b>1971</b> I 993).",
      "links": [
       {
@@ -5032,7 +5096,7 @@
      "kl": "A"
     },
     {
-     "nr": "264",
+     "nr": "267",
      "text": "Fassung gemäss Ziff. 15 des Anhangs zum VStrR, in Kraft seit 1. Jan. 1975 (AS <b>1974</b> 1857; BBl <b>1971</b> I 993).",
      "links": [
       {
@@ -5054,7 +5118,7 @@
      "kl": "A"
     },
     {
-     "nr": "265",
+     "nr": "268",
      "text": "Fassung gemäss Ziff. 15 des Anhangs zum VStrR, in Kraft seit 1. Jan. 1975 (AS <b>1974</b> 1857; BBl <b>1971</b> I 993).",
      "links": [
       {
@@ -5076,7 +5140,7 @@
      "kl": "A"
     },
     {
-     "nr": "266",
+     "nr": "269",
      "text": "SR <b>313.0</b>",
      "links": [
       {
@@ -5095,7 +5159,7 @@
      "kl": "V"
     },
     {
-     "nr": "267",
+     "nr": "270",
      "text": "Eingefügt durch Ziff. 15 des Anhangs zum VStrR, in Kraft seit 1. Jan. 1975 (AS <b>1974</b> 1857; BBl <b>1971</b> I 993).",
      "links": [
       {
@@ -5141,7 +5205,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "269",
+     "nr": "272",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -5158,7 +5222,7 @@
      "kl": "A"
     },
     {
-     "nr": "270",
+     "nr": "273",
      "text": "SR <b>120</b>. Dieser Art. ist nicht mehr in Kraft. Siehe heute: Art. 19 Abs. 2 Bst. a des Nachrichtendienstgesetzes vom 25. Sept. 2015 (SR <b>121</b>).",
      "links": [
       {
@@ -5183,7 +5247,7 @@
      "kl": "V"
     },
     {
-     "nr": "271",
+     "nr": "274",
      "text": "SR <b>311.0</b>",
      "links": [
       {
@@ -5203,7 +5267,7 @@
      "kl": "V"
     },
     {
-     "nr": "272",
+     "nr": "275",
      "text": "SR <b>812.121</b>",
      "links": [
       {
@@ -5223,7 +5287,7 @@
      "kl": "V"
     },
     {
-     "nr": "273",
+     "nr": "276",
      "text": "SR <b>941.41</b>",
      "links": [
       {
@@ -5243,7 +5307,7 @@
      "kl": "V"
     },
     {
-     "nr": "274",
+     "nr": "277",
      "text": "SR <b>514.54</b>",
      "links": [
       {
@@ -5263,7 +5327,7 @@
      "kl": "V"
     },
     {
-     "nr": "275",
+     "nr": "278",
      "text": "Eingefügt durch Ziff. I des BG vom 17. Dez. 2021, in Kraft seit 1. Mai 2022 (AS <b>2022</b> 229; BBl <b>2021 </b>626).",
      "links": [
       {
@@ -5285,7 +5349,7 @@
      "kl": "A"
     },
     {
-     "nr": "268",
+     "nr": "271",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 2021, in Kraft seit 1. Mai 2022 (AS <b>2022</b> 229; BBl <b>2021 </b>626).",
      "links": [
       {
@@ -5318,7 +5382,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "288",
+     "nr": "291",
      "text": "Fassung gemäss Ziff. I 62 des BG vom 14. Dez. 1984 über die Sparmassnahmen 1984, in Kraft seit 1. Jan. 1986 (AS <b>1985</b> 660; BBl <b>1984</b> I 1253).",
      "links": [
       {
@@ -5335,7 +5399,7 @@
      "kl": "A"
     },
     {
-     "nr": "289",
+     "nr": "292",
      "text": "Fassung gemäss Ziff. I des BG vom 18. Juni 1993, in Kraft seit 1. Jan. 1995 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607).",
      "links": [
       {
@@ -5357,7 +5421,7 @@
      "kl": "A"
     },
     {
-     "nr": "287",
+     "nr": "290",
      "text": "Fassung gemäss Ziff. I des BG vom 18. Juni 1993, in Kraft seit 1. Jan. 1995 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607).",
      "links": [
       {
@@ -5389,7 +5453,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "293",
+     "nr": "296",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 1971, in Kraft seit 1. Jan. 1974 (AS <b>1973</b> 1738; BBl <b>1971</b> I 266).",
      "links": [
       {
@@ -5420,7 +5484,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "295",
+     "nr": "298",
      "text": "Fassung gemäss Ziff. I des BG vom 19. März 2004, in Kraft seit 1. Sept. 2004 (AS <b>2004</b> 3867; BBl <b>2003</b> 6241).",
      "links": [
       {
@@ -5437,7 +5501,7 @@
      "kl": "A"
     },
     {
-     "nr": "296",
+     "nr": "299",
      "text": "SR <b>0.748.127.192.68</b>",
      "links": [
       {
@@ -5456,7 +5520,7 @@
      "kl": "V"
     },
     {
-     "nr": "297",
+     "nr": "300",
      "text": "Fassung gemäss Ziff. II 21 des BG vom 6. Okt. 2006 zur Neugestaltung des Finanzausgleichs und der Aufgabenteilung zwischen Bund und Kantonen (NFA), in Kraft seit 1. Jan. 2008 (AS <b>2007</b> 5779; BBl <b>2005</b> 6029).",
      "links": [
       {
@@ -5487,7 +5551,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "301",
+     "nr": "304",
      "text": "Fassung gemäss Anhang Ziff. 18 des Postorganisationsgesetzes vom 30. April 1997, in Kraft seit 1. Jan. 1998 (AS <b>1997</b> 2465; BBl <b>1996</b> III 1306).",
      "links": [
       {
@@ -5531,7 +5595,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "303",
+     "nr": "306",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2019 (AS <b>2017</b> 5607, <b>2018</b> 3841; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -5557,7 +5621,7 @@
      "kl": "A"
     },
     {
-     "nr": "304",
+     "nr": "307",
      "text": "Eingefügt durch Anhang Ziff. 5 des BG vom 18. März 2022, in Kraft seit 1. Aug. 2023 (AS <b>2022</b> 725; BBl <b>2021</b> 2198).",
      "links": [
       {
@@ -5579,7 +5643,7 @@
      "kl": "A"
     },
     {
-     "nr": "302",
+     "nr": "305",
      "text": "Fassung gemäss Anhang Ziff. 5 des BG vom 18. März 2022, in Kraft seit 1. Aug. 2023 (AS <b>2022</b> 725; BBl <b>2021</b> 2198).",
      "links": [
       {
@@ -5612,7 +5676,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "305",
+     "nr": "308",
      "text": "Fassung gemäss Anhang Ziff. 5 des BG vom 18. März 2022, in Kraft seit 1. Aug. 2023 (AS <b>2022</b> 725; BBl <b>2021</b> 2198).",
      "links": [
       {
@@ -5643,7 +5707,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "314",
+     "nr": "317",
      "text": "Fassung gemäss Ziff. I des BG vom 18. Juni 1993, in Kraft seit 1. Jan. 1995 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607).",
      "links": [
       {
@@ -5692,7 +5756,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "322",
+     "nr": "325",
      "text": "[AS <b>36</b> 171]",
      "links": [
       {
@@ -5711,7 +5775,7 @@
      "kl": "Z"
     },
     {
-     "nr": "323",
+     "nr": "326",
      "text": "[AS <b>37</b> 77]",
      "links": [
       {
@@ -5744,7 +5808,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "324",
+     "nr": "327",
      "text": "BRB vom 5. Juni 1950.",
      "links": [],
      "absatz": null,
@@ -5776,7 +5840,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "276",
+     "nr": "279",
      "text": "Eingefügt durch Ziff. I des BG vom 17. Dez. 1971, in Kraft seit 1. Jan. 1974 (AS <b>1973</b> 1738; BBl <b>1971</b> I 266).",
      "links": [
       {
@@ -5793,7 +5857,7 @@
      "kl": "A"
     },
     {
-     "nr": "277",
+     "nr": "280",
      "text": "Fassung des zweiten Satzes gemäss Anhang Ziff. II 4 des Postgesetzes 17. Dez. 2010, in Kraft seit 1. Okt. 2012 (AS <b>2012</b> 4993; BBl <b>2009</b> 5181).",
      "links": [
       {
@@ -5815,7 +5879,7 @@
      "kl": "A"
     },
     {
-     "nr": "278",
+     "nr": "281",
      "text": "Fassung gemäss Anhang Ziff. 18 des Postorganisationsgesetzes vom 30. April 1997, in Kraft seit 1. Jan. 1998 (AS <b>1997</b> 2465; BBl <b>1996</b> III 1306).",
      "links": [
       {
@@ -5837,7 +5901,7 @@
      "kl": "A"
     },
     {
-     "nr": "279",
+     "nr": "282",
      "text": "SR <b>170.32</b>",
      "links": [
       {
@@ -5880,7 +5944,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "281",
+     "nr": "284",
      "text": "Eingefügt durch Ziff. I des BG vom 17. Dez. 1971, in Kraft seit 1. Jan. 1974 (AS <b>1973</b> 1738; BBl <b>1971</b> I 266).",
      "links": [
       {
@@ -5897,7 +5961,7 @@
      "kl": "A"
     },
     {
-     "nr": "282",
+     "nr": "285",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 2021, in Kraft seit 1. Mai 2022 (AS <b>2022</b> 229; BBl <b>2021 </b>626).",
      "links": [
       {
@@ -5919,7 +5983,7 @@
      "kl": "A"
     },
     {
-     "nr": "283",
+     "nr": "286",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 2021, in Kraft seit 1. Mai 2022 (AS <b>2022</b> 229; BBl <b>2021 </b>626).",
      "links": [
       {
@@ -5941,7 +6005,7 @@
      "kl": "A"
     },
     {
-     "nr": "284",
+     "nr": "287",
      "text": "Eingefügt durch Ziff. I des BG vom 17. Dez. 2021, in Kraft seit 1. Mai 2022 (AS <b>2022</b> 229; BBl <b>2021 </b>626).",
      "links": [
       {
@@ -5963,7 +6027,7 @@
      "kl": "A"
     },
     {
-     "nr": "285",
+     "nr": "288",
      "text": "SR <b>0.748.127.192.</b><b>68</b>",
      "links": [
       {
@@ -5982,7 +6046,7 @@
      "kl": "V"
     },
     {
-     "nr": "286",
+     "nr": "289",
      "text": "Eingefügt durch Ziff. I des BG vom 17. Dez. 2021, in Kraft seit 1. Mai 2022 (AS <b>2022</b> 229; BBl <b>2021 </b>626).",
      "links": [
       {
@@ -6004,7 +6068,7 @@
      "kl": "A"
     },
     {
-     "nr": "280",
+     "nr": "283",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 2021, in Kraft seit 1. Mai 2022 (AS <b>2022</b> 229; BBl <b>2021 </b>626).",
      "links": [
       {
@@ -6037,7 +6101,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "290",
+     "nr": "293",
      "text": "Eingefügt durch Ziff. I des BG vom 18. Juni 1993 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607). Aufgehoben durch Ziff. II 21 des BG vom 6. Okt. 2006 zur Neugestaltung des Finanzausgleichs und der Aufgabenteilung zwischen Bund und Kantonen (NFA), mit Wirkung seit 1. Jan. 2008 (AS <b>2007</b> 5779; BBl <b>2005</b> 6029).",
      "links": [
       {
@@ -6077,7 +6141,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "291",
+     "nr": "294",
      "text": "Eingefügt durch Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -6094,7 +6158,7 @@
      "kl": "A"
     },
     {
-     "nr": "292",
+     "nr": "295",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2019 (AS <b>2017</b> 5607, <b>2018</b> 3841; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -6134,7 +6198,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "294",
+     "nr": "297",
      "text": "Eingefügt durch Ziff. I des BG vom 6. Mai 2020, in Kraft vom 7. Mai 2020 bis zum 31. Dez. 2025 (AS <b>2020</b> 1493; BBl <b>2020</b> 3667).",
      "links": [
       {
@@ -6165,7 +6229,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "298",
+     "nr": "301",
      "text": "Eingefügt durch Ziff. I des BG vom 18. Juni 1993, in Kraft seit 1. Jan. 1995 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607).",
      "links": [
       {
@@ -6196,7 +6260,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "299",
+     "nr": "302",
      "text": "Eingefügt durch Ziff. I des BG vom 18. Juni 1993 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607). Fassung gemäss Anhang Ziff. 3 des BG vom 15. März 2024, in Kraft seit 1. Jan. 2025 (AS <b>2024</b> 376; BBl <b>2022</b> 2651).",
      "links": [
       {
@@ -6235,7 +6299,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "300",
+     "nr": "303",
      "text": "Eingefügt durch Ziff. I des BG vom 18. Juni 1993 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607). Aufgehoben durch Ziff. I des BG vom 1. Okt. 2010, mit Wirkung seit 1. April 2011 (AS <b>2011 </b>1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -6275,8 +6339,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "306",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>). Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
+     "nr": "309",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren (AS <b>1999</b> 3071; BBl <b>1998</b> 2591). Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -6296,7 +6360,7 @@
      "kl": "A"
     },
     {
-     "nr": "307",
+     "nr": "310",
      "text": "Fassung gemäss Anhang 1 Ziff. II 65 des Datenschutzgesetzes vom 25. Sept. 2020, in Kraft seit 1. Sept. 2023 (AS <b>2022</b> 491; BBl <b>2017</b> 6941).",
      "links": [
       {
@@ -6318,7 +6382,7 @@
      "kl": "A"
     },
     {
-     "nr": "308",
+     "nr": "311",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2019 (AS <b>2017</b> 5607, <b>2018</b> 3841; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -6344,7 +6408,7 @@
      "kl": "A"
     },
     {
-     "nr": "309",
+     "nr": "312",
      "text": "Fassung des zweiten Satzes gemäss Anhang 1 Ziff. II 65 des Datenschutzgesetzes vom 25. Sept. 2020, in Kraft seit 1. Sept. 2023 (AS <b>2022</b> 491; BBl <b>2017</b> 6941).",
      "links": [
       {
@@ -6366,7 +6430,7 @@
      "kl": "A"
     },
     {
-     "nr": "310",
+     "nr": "313",
      "text": "SR <b>235.1</b>",
      "links": [
       {
@@ -6385,7 +6449,7 @@
      "kl": "V"
     },
     {
-     "nr": "311",
+     "nr": "314",
      "text": "Fassung gemäss Anhang 1 Ziff. II 65 des Datenschutzgesetzes vom 25. Sept. 2020, in Kraft seit 1. Sept. 2023 (AS <b>2022</b> 491; BBl <b>2017</b> 6941).",
      "links": [
       {
@@ -6407,7 +6471,7 @@
      "kl": "A"
     },
     {
-     "nr": "312",
+     "nr": "315",
      "text": "Eingefügt durch Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -6444,7 +6508,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "313",
+     "nr": "316",
      "text": "Eingefügt durch Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -6475,7 +6539,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "315",
+     "nr": "318",
      "text": "Eingefügt durch Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -6507,7 +6571,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "316",
+     "nr": "319",
      "text": "Eingefügt durch Ziff. I 11 des BG vom 25. Sept. 2020 über polizeiliche Massnahmen zur Bekämpfung von Terrorismus, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 565, 672; BBl <b>2019</b> 4751).",
      "links": [
       {
@@ -6543,7 +6607,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "317",
+     "nr": "320",
      "text": "Eingefügt durch Ziff. I 11 des BG vom 25. Sept. 2020 über polizeiliche Massnahmen zur Bekämpfung von Terrorismus, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 565, 672; BBl <b>2019</b> 4751).",
      "links": [
       {
@@ -6564,7 +6628,7 @@
      "kl": "A"
     },
     {
-     "nr": "318",
+     "nr": "321",
      "text": "Fassung gemäss Anhang Ziff. 2 2 des BG vom 25. Sept. 2020 über polizeiliche Massnahmen zur Bekämpfung von Terrorismus, in Kraft seit 1. Sept. 2023 (AS <b>2021</b> 565; <b>2022</b> 491; BBl <b>2019</b> 4751).",
      "links": [
       {
@@ -6590,7 +6654,7 @@
      "kl": "A"
     },
     {
-     "nr": "319",
+     "nr": "322",
      "text": "Fassung gemäss Anhang Ziff. 2 2 des BG vom 25. Sept. 2020 über polizeiliche Massnahmen zur Bekämpfung von Terrorismus, in Kraft seit 1. Sept. 2023 (AS <b>2021</b> 565; <b>2022</b> 491; BBl <b>2019</b> 4751).",
      "links": [
       {
@@ -6631,7 +6695,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "320",
+     "nr": "323",
      "text": "Eingefügt durch Ziff. I 11 des BG vom 25. Sept. 2020 über polizeiliche Massnahmen zur Bekämpfung von Terrorismus, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 565, 672; BBl <b>2019</b> 4751).",
      "links": [
       {
@@ -6667,7 +6731,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "321",
+     "nr": "324",
      "text": "Eingefügt durch Ziff. I 11 des BG vom 25. Sept. 2020 über polizeiliche Massnahmen zur Bekämpfung von Terrorismus, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 565, 672; BBl <b>2019</b> 4751).",
      "links": [
       {
@@ -7457,8 +7521,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "108",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "111",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -7496,8 +7560,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "109",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "112",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -7535,8 +7599,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "110",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "113",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -7574,8 +7638,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "111",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "114",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -7587,7 +7651,7 @@
      "kl": "A"
     },
     {
-     "nr": "112",
+     "nr": "115",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -7609,7 +7673,7 @@
      "kl": "A"
     },
     {
-     "nr": "113",
+     "nr": "116",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -7628,7 +7692,7 @@
      "kl": "V"
     },
     {
-     "nr": "114",
+     "nr": "117",
      "text": "SR <b>172.021</b>",
      "links": [
       {
@@ -7672,7 +7736,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "115",
+     "nr": "118",
      "text": "Eingefügt durch Ziff. I des BG vom 16. Juni 2017 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133). Fassung gemäss Anhang Ziff. 16 des BG vom 19. Juni 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
      "links": [
       {
@@ -7697,7 +7761,7 @@
      "kl": "A"
     },
     {
-     "nr": "116",
+     "nr": "119",
      "text": "SR <b>711</b>",
      "links": [
       {
@@ -7742,7 +7806,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "120",
+     "nr": "123",
      "text": "Eingefügt durch Ziff. I des BG vom 18. Juni 1993 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607). Fassung gemäss Anhang Ziff. 16 des BG vom 19. Juni 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
      "links": [
       {
@@ -7767,7 +7831,7 @@
      "kl": "A"
     },
     {
-     "nr": "121",
+     "nr": "124",
      "text": "SR <b>172.021</b>",
      "links": [
       {
@@ -7786,7 +7850,7 @@
      "kl": "V"
     },
     {
-     "nr": "122",
+     "nr": "125",
      "text": "SR <b>711</b>",
      "links": [
       {
@@ -7831,8 +7895,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "123",
-     "text": "Eingefügt durch Ziff. I des BG vom 18. Juni 1993 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607). Fassung gemäss Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "126",
+     "text": "Eingefügt durch Ziff. I des BG vom 18. Juni 1993 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607). Fassung gemäss Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1994</b> 3010",
@@ -7878,8 +7942,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "124",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "127",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -7917,8 +7981,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "126",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfa-chung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "129",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfa-chung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -7930,7 +7994,7 @@
      "kl": "A"
     },
     {
-     "nr": "127",
+     "nr": "130",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -7952,7 +8016,7 @@
      "kl": "A"
     },
     {
-     "nr": "128",
+     "nr": "131",
      "text": "Aufgehoben durch Anhang Ziff. 16 des BG vom 19. Juni 2020, mit Wirkung seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
      "links": [
       {
@@ -7974,7 +8038,7 @@
      "kl": "A"
     },
     {
-     "nr": "125",
+     "nr": "128",
      "text": "Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -8018,8 +8082,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "129",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>). Aufgehoben durch Anhang Ziff. 16 des BG vom 19. Juni 2020, mit Wirkung seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
+     "nr": "132",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren (AS <b>1999</b> 3071; BBl <b>1998</b> 2591). Aufgehoben durch Anhang Ziff. 16 des BG vom 19. Juni 2020, mit Wirkung seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8065,8 +8129,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "130",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "133",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8078,7 +8142,7 @@
      "kl": "A"
     },
     {
-     "nr": "131",
+     "nr": "134",
      "text": "SR <b>172.021</b>",
      "links": [
       {
@@ -8097,7 +8161,7 @@
      "kl": "V"
     },
     {
-     "nr": "132",
+     "nr": "135",
      "text": "Fassung gemäss Anhang Ziff. 16 des BG vom 19. Juni 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
      "links": [
       {
@@ -8119,7 +8183,7 @@
      "kl": "A"
     },
     {
-     "nr": "133",
+     "nr": "136",
      "text": "SR <b>711</b>",
      "links": [
       {
@@ -8138,7 +8202,7 @@
      "kl": "V"
     },
     {
-     "nr": "134",
+     "nr": "137",
      "text": "Fassung gemäss Anhang Ziff. 16 des BG vom 19. Juni 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
      "links": [
       {
@@ -8186,8 +8250,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "135",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "138",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8199,7 +8263,7 @@
      "kl": "A"
     },
     {
-     "nr": "136",
+     "nr": "139",
      "text": "SR <b>172.010</b>",
      "links": [
       {
@@ -8244,8 +8308,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "137",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "140",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8282,8 +8346,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "138",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "141",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8320,8 +8384,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "140",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "143",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8333,7 +8397,7 @@
      "kl": "A"
     },
     {
-     "nr": "141",
+     "nr": "144",
      "text": "SR <b>711</b>",
      "links": [
       {
@@ -8352,7 +8416,7 @@
      "kl": "V"
     },
     {
-     "nr": "142",
+     "nr": "145",
      "text": "Fassung gemäss Anhang Ziff. 16 des BG vom 19. Juni 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
      "links": [
       {
@@ -8374,7 +8438,7 @@
      "kl": "A"
     },
     {
-     "nr": "143",
+     "nr": "146",
      "text": "Aufgehoben durch Anhang Ziff. 16 des BG vom 19. Juni 2020, mit Wirkung seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
      "links": [
       {
@@ -8396,7 +8460,7 @@
      "kl": "A"
     },
     {
-     "nr": "139",
+     "nr": "142",
      "text": "Fassung gemäss Anhang Ziff. 16 des BG vom 19. Juni 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
      "links": [
       {
@@ -8439,8 +8503,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "144",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "147",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8477,8 +8541,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "145",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "148",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8517,8 +8581,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "146",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfa-chung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "149",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfa-chung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8557,8 +8621,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "147",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "150",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8597,8 +8661,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "148",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "151",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8637,8 +8701,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "149",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfa-chung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "152",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfa-chung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8677,8 +8741,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "150",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "153",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8717,8 +8781,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "151",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "154",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8730,7 +8794,7 @@
      "kl": "A"
     },
     {
-     "nr": "152",
+     "nr": "155",
      "text": "Satz aufgehoben durch Anhang Ziff. 82 des Verwaltungsgerichtsgesetzes vom 17. Juni 2005, mit Wirkung seit 1. Jan. 2007 (AS <b>2006</b> 2197 1069; BBl <b>2001</b> 4202).",
      "links": [
       {
@@ -8782,8 +8846,8 @@
    ],
    "fussnoten": [
     {
-     "nr": "153",
-     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "nr": "156",
+     "text": "Eingefügt durch Ziff. I 13 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -8795,7 +8859,7 @@
      "kl": "A"
     },
     {
-     "nr": "154",
+     "nr": "157",
      "text": "SR <b>711</b>",
      "links": [
       {
@@ -8840,7 +8904,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "156",
+     "nr": "159",
      "text": "Ursprünglich: Art. 36<i>e</i>. Eingefügt durch Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -8857,7 +8921,7 @@
      "kl": "A"
     },
     {
-     "nr": "155",
+     "nr": "158",
      "text": "Fassung gemäss Anhang Ziff. 16 des BG vom 19. Juni 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 4085; BBl <b>2018</b> 4713).",
      "links": [
       {
@@ -8900,7 +8964,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "161",
+     "nr": "164",
      "text": "Eingefügt durch Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -9299,7 +9363,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "164",
+     "nr": "167",
      "text": "Eingefügt durch Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2019 (AS <b>2017</b> 5607, <b>2018</b> 3841; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -9320,7 +9384,7 @@
      "kl": "A"
     },
     {
-     "nr": "165",
+     "nr": "168",
      "text": "Noch nicht in Kraft.",
      "links": [],
      "absatz": "3",
@@ -9358,7 +9422,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "166",
+     "nr": "169",
      "text": "Ursprünglich: Art. 40<i>a</i>.Eingefügt durch Ziff. I des BG vom 18. Juni 1993 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607). Fassung gemäss Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -9383,7 +9447,7 @@
      "kl": "A"
     },
     {
-     "nr": "167",
+     "nr": "170",
      "text": "Fassung gemäss Anhang Ziff. 5 des BG vom 18. März 2022, in Kraft seit 1. Aug. 2023 (AS <b>2022</b> 725; BBl <b>2021</b> 2198).",
      "links": [
       {
@@ -9430,7 +9494,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "168",
+     "nr": "171",
      "text": "Eingefügt durch Ziff. I des BG vom 18. Juni 1993 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607). Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2019 (AS <b>2017</b> 5607, <b>2018</b> 3841; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -9484,7 +9548,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "169",
+     "nr": "172",
      "text": "Eingefügt durch Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2019 (AS <b>2017</b> 5607, <b>2018</b> 3841; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -9530,7 +9594,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "170",
+     "nr": "173",
      "text": "Eingefügt durch Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -9572,7 +9636,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "171",
+     "nr": "174",
      "text": "Eingefügt durch Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -9614,7 +9678,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "172",
+     "nr": "175",
      "text": "Eingefügt durch Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -9656,7 +9720,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "173",
+     "nr": "176",
      "text": "Eingefügt durch Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -9698,7 +9762,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "174",
+     "nr": "177",
      "text": "Eingefügt durch Ziff. I des BG vom 1. Okt. 2010, in Kraft seit 1. April 2011 (AS <b>2011</b> 1119; BBl <b>2009</b> 4915).",
      "links": [
       {
@@ -9740,7 +9804,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "176",
+     "nr": "179",
      "text": "Eingefügt durch Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2019 (AS <b>2017</b> 5607, <b>2018</b> 3841; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -9786,7 +9850,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "177",
+     "nr": "180",
      "text": "Eingefügt durch Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2019 (AS <b>2017</b> 5607, <b>2018</b> 3841; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -9832,7 +9896,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "190",
+     "nr": "193",
      "text": "Ursprünglich Art. 44bis.",
      "links": [],
      "absatz": null,
@@ -9865,7 +9929,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "191",
+     "nr": "194",
      "text": "Eingefügt durch Ziff. I des BG vom 17. Dez. 1971, in Kraft seit 1. Jan. 1974 (AS <b>1973</b> 1738; BBl <b>1971</b> I 266).",
      "links": [
       {
@@ -9882,7 +9946,7 @@
      "kl": "A"
     },
     {
-     "nr": "192",
+     "nr": "195",
      "text": "Ursprünglich Art. 44ter.",
      "links": [],
      "absatz": null,
@@ -9915,7 +9979,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "204",
+     "nr": "207",
      "text": "Aufgehoben durch Ziff. I des BG vom 18. Juni 1993, mit Wirkung seit 1. April 1994 (AS <b>1994</b> 733; BBl <b>1993</b> I 805).",
      "links": [
       {
@@ -9956,7 +10020,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "205",
+     "nr": "208",
      "text": "Eingefügt durch Anhang Ziff. 5 des BG vom 18. März 2022, in Kraft seit 1. Aug. 2023 (AS <b>2022</b> 725; BBl <b>2021</b> 2198).",
      "links": [
       {
@@ -10095,7 +10159,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "225",
+     "nr": "228",
      "text": "Eingefügt durch Ziff. I des BG vom 18. Juni 1993, in Kraft seit 1. Jan. 1995 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607).",
      "links": [
       {
@@ -10131,7 +10195,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "230",
+     "nr": "233",
      "text": "Aufgehoben durch Anhang 1 Ziff. II 1 der Zivilprozessordnung vom 19. Dez. 2008, mit Wirkung seit 1. Jan. 2011 (AS <b>2010</b> 1739; BBl <b>2006</b> 7221).",
      "links": [
       {
@@ -10173,7 +10237,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "234",
+     "nr": "237",
      "text": "Eingefügt durch Ziff. I des BG vom 18. Juni 1993, in Kraft seit 1. Jan. 1995 (AS <b>1994</b> 3010; BBl <b>1992</b> I 607).",
      "links": [
       {
@@ -10190,7 +10254,7 @@
      "kl": "A"
     },
     {
-     "nr": "235",
+     "nr": "238",
      "text": "Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -10212,7 +10276,7 @@
      "kl": "A"
     },
     {
-     "nr": "236",
+     "nr": "239",
      "text": "SR <b>311.0</b>",
      "links": [
       {
@@ -10298,7 +10362,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "240",
+     "nr": "243",
      "text": "Eingefügt durch Ziff. I des BG vom 17. Dez. 1971 (AS <b>1973</b> 1738; BBl <b>1971</b> I 266). Fassung gemäss Ziff. I des BG vom 16. Juni 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5607; BBl <b>2016</b> 7133).",
      "links": [
       {
@@ -10323,7 +10387,7 @@
      "kl": "A"
     },
     {
-     "nr": "241",
+     "nr": "244",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 2021, in Kraft seit 1. Mai 2022 (AS <b>2022</b> 229; BBl <b>2021 </b>626).",
      "links": [
       {
@@ -10340,7 +10404,7 @@
      "kl": "A"
     },
     {
-     "nr": "239",
+     "nr": "242",
      "text": "Fassung gemäss Ziff. I des BG vom 17. Dez. 2021, in Kraft seit 1. Mai 2022 (AS <b>2022</b> 229; BBl <b>2021 </b>626).",
      "links": [
       {
@@ -10382,7 +10446,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "246",
+     "nr": "249",
      "text": "Eingefügt durch Ziff. 15 des Anhangs zum VStrR, in Kraft seit 1. Jan. 1975 (AS <b>1974</b> 1857; BBl <b>1971</b> I 993).",
      "links": [
       {
@@ -10399,7 +10463,7 @@
      "kl": "A"
     },
     {
-     "nr": "247",
+     "nr": "250",
      "text": "SR <b>313.0</b>",
      "links": [
       {

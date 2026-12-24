@@ -821,6 +821,38 @@
         "type": "literal",
         "value": "Ordinanza dell’Autorità federale di vigilanza sui mercati finanziari sulla lotta contro il riciclaggio di denaro e il finanziamento del terrorismo nel settore finanziario (Ordinanza FINMA sul riciclaggio di denaro, ORD-FINMA)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "955.033.0"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/618"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-10-29"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung der Eidgenössischen Finanzmarktaufsicht über die Bekämpfung von Geldwäscherei und Terrorismusfinanzierung im Finanzsektor (Geldwäschereiverordnung-FINMA, GwV-FINMA)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance de l’Autorité fédérale de surveillance des marchés financiers sur la lutte contre le blanchiment d’argent et le financement du terrorisme dans le secteur financier (Ordonnance de la FINMA sur le blanchiment d’argent, OBA-FINMA)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza dell’Autorità federale di vigilanza sui mercati finanziari sulla lotta contro il riciclaggio di denaro e il finanziamento del terrorismo nel settore finanziario (Ordinanza FINMA sul riciclaggio di denaro, ORD-FINMA)"
+      }
     }
   ],
   "aStaende": [
@@ -828,7 +860,8 @@
     "2019-01-01",
     "2020-01-01",
     "2021-01-01",
-    "2023-01-01"
+    "2023-01-01",
+    "2027-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {},
@@ -890,6 +923,12 @@
         "typ": 2,
         "datum": "2023-01-01",
         "fassung": "2023-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/618",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {

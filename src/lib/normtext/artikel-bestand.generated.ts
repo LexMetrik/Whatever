@@ -1,5 +1,5 @@
 // AUTO-GENERIERT von scripts/normtext/artikel-bestand-generieren.ts — NICHT von Hand editieren.
-// Artikel-Bestand je Bund-Snapshot (231 Erlasse, 7065 Läufe/Token),
+// Artikel-Bestand je Bund-Snapshot (231 Erlasse, 7068 Läufe/Token),
 // lauf-kodiert: «a-b» = geschlossener Ganzzahl-Lauf, alles Übrige wörtlich.
 // Quelle: public/normtext/bund/*.json (Projektion, §5). Herleitung, §15-Messung
 // und der Mechanik-Entscheid stehen im Kopf des Generators.
@@ -15,7 +15,7 @@ export const ARTIKEL_BESTAND: Readonly<Record<string, string>> = {
   APOSTILLE: '1-15,annex_u1,decl_u2,scope_u1',
   ARG: '1-32,35-66,71-74,15_a,17_a,17_b,17_c,17_d,17_e,20_a,33_34,35_a,35_b,36_a,3_a,44_a,44_b,67_70',
   ARGV1: '1-46,60-94,32_a,47_59,4_a,73_a,73_b,annex_u1',
-  ARGV2: '1-55,17_a,17_b,17_c,17_d,17_e,19_a,26_a,27_a,30_a,32_a,32_b,34_a,43_a,48_a,48_b,51_a,51_b,8_a,8_b',
+  ARGV2: '1-55,17_a,17_b,17_c,17_d,17_e,19_a,26_a,27_a,30_a,32_a,32_b,32_c,34_a,43_a,48_a,48_b,51_a,51_b,8_a,8_b',
   ARGV3: '1-41,24_a',
   ARGV4: '1-48',
   ARGV5: '1-23,22_a,4_a,4_b',
@@ -129,7 +129,7 @@ export const ARTIKEL_BESTAND: Readonly<Record<string, string>> = {
   KAG: '1-2,7-17,19-27,36-74,78-126,130-153,159,102_a,118_a,118_b,118_c,118_d,118_e,118_f,118_g,118_h,118_i,118_j,118_k,118_l,118_m,118_n,118_o,118_p,127_129,138_a,138_b,138_c,138_d,154_158,158_a_158_e,18_18_c,28_35,3_6,44_a,46_a,75_77,78_a,annex_u1',
   KG: '1-15,18-63,16_17,42_a,42_b,49_a,53_a,59_a,annex_u1',
   KKG: '1-42,27_a,32_a,36_a,36_b,annex_1,annex_2',
-  KKV: '1-2,5-24,29-41,51-137,141-145,102_a,105_a,107_a,107_b_107_e,108_a,110_a,115_a,122_a,122_b,126_a,126_b,126_c,126_d,126_e,126_f,126_g,126_h,126_i,126_j,126_k,126_l,126_m,126_n,126_o,126_p,126_q,126_r,126_s,126_t,126_u,126_v,126_w,126_x,126_y,126_z,126_z__2,126_z_bis,126_z_decies,126_z_duodecies,126_z_novies,126_z_octies,126_z_quater,126_z_quinquies,126_z_septies,126_z_sexies,126_z_ter,126_z_undecies,127_a,127_b,128_a,129_a,129_b,12_a,12_b,12_c,12_d,131_a,138_140,13_a,144_a_144_b,144_c,144_d,1_a,1_b,1_c,24_a,25_28,29_a_29_f,30_a,31_a,32_a,32_b,34_a,35_a,3_4,42_50,62_a,62_b,6_a,73_a,91_a,annex_1,annex_2,annex_3',
+  KKV: '1-2,5-24,29-41,51-137,141-145,102_a,105_a,107_a,107_b_107_e,108_a,110_a,115_a,122_a,122_b,126_a,126_b,126_c,126_d,126_e,126_f,126_g,126_h,126_i,126_j,126_k,126_l,126_m,126_n,126_o,126_p,126_q,126_r,126_s,126_t,126_u,126_v,126_w,126_x,126_y,126_z,126_z_bis,126_z_decies,126_z_duodecies,126_z_novies,126_z_octies,126_z_quater,126_z_quinquies,126_z_septies,126_z_sexies,126_z_ter,126_z_tredecies,126_z_undecies,127_a,127_b,128_a,129_a,129_b,12_a,12_b,12_c,12_d,131_a,138_140,13_a,144_a_144_b,144_c,144_d,1_a,1_b,1_c,24_a,25_28,29_a_29_f,30_a,31_a,32_a,32_b,34_a,35_a,3_4,42_50,62_a,62_b,6_a,73_a,91_a,annex_1,annex_2,annex_3',
   KKV_FINMA: '1-67,72,77-119,116_a,66_a,66_b,68_71,73_76,annex_1,annex_2,annex_3',
   KLV: '1-46,11_a,11_b,11_c,12_a,12_b,12_c,12_d,12_e,19_a,19_b,20_a,30_a,31_a,31_b,31_c,31_d,34_a,34_a_bis,34_b,34_c,34_d,34_e,34_f,34_g,34_h,35_a,35_b,35_c,37_a,37_b,37_c,37_d,37_e,38_a,38_b,38_c,38_d,38_e,38_f,38_g,3_a,3_b,3_c,3_d,4_a,4_b,7_a,7_b,7_c,8_a,8_b,8_c,9_a,9_b,9_c,annex_1,annex_1_a,annex_2,annex_3,annex_4',
   KOV: '1-100,15_a,24_a,54_a',
@@ -193,7 +193,7 @@ export const ARTIKEL_BESTAND: Readonly<Record<string, string>> = {
   UNO_PAKT_II: '1-53,decl_u2,decl_u3,decl_u4,scope_u1',
   URG: '1-84,13_a,22_a,22_b,22_c,24_a,24_b,24_c,24_d,24_e,33_a,35_a,39_a,39_b,39_c,39_d,43_a,66_a,69_a,77_a,77_b,77_c,77_d,77_e,77_f,77_g,77_h,77_h_bis,77_i,81_a',
   URV: '1-23,16_a,16_b,16_c,16_d,16_e,16_f,16_g,17_a,18_a,18_b,20_a,20_b,20_c,20_d,21_a_21_f',
-  USG: '1-67,10_a,10_b,10_c,10_d,10_e,10_f,10_g,10_h,29_a,29_b,29_c,29_d,29_d_bis,29_e,29_f,29_g,29_h,30_a,30_b,30_c,30_d,30_e,30_f,30_g,30_h,31_a,31_b,31_c,32_a,32_a_bis,32_a_octies,32_a_quater,32_a_quinquies,32_a_septies,32_a_sexies,32_a_ter,32_b,32_b_bis,32_c,32_d,32_d_bis,32_e,32_e_bis,32_e_ter,35_a,35_b,35_b_bis,35_c,35_d,35_e,35_f,35_g,35_h,35_i,35_j,41_a,43_a,44_a,48_a,49_a,53_a,55_a,55_b,55_c,55_d,55_e,55_f,58_a,59_a,59_a_bis,59_b,59_c,59_d,61_a,61_b,62_a,65_a',
+  USG: '1-67,10_a,10_b,10_c,10_d,10_e,10_f,10_g,10_h,29_a,29_b,29_c,29_d,29_d_bis,29_e,29_f,29_g,29_h,30_a,30_b,30_c,30_d,30_e,30_f,30_g,30_h,31_a,31_b,31_c,32_a,32_a_bis,32_a_octies,32_a_quater,32_a_quinquies,32_a_septies,32_a_sexies,32_a_ter,32_b,32_b_bis,32_c,32_d,32_d_bis,32_e,32_e_bis,32_e_ter,35_a,35_b,35_b_bis,35_c,35_d,35_e,35_f,35_g,35_h,35_i,35_j,41_a,43_a,44_a,48_a,49_a,53_a,55_a,55_b,55_c,55_d,55_e,55_f,58_a,59_a,59_a_bis,59_b,59_c,59_d,61_a,61_b,62_a,65_a,65_b',
   UVG: '1-39,42,45-50,53-106,109-113,116-120,102_a,105_a,107_108,114_115,115_a,1_a,40_41,43_44,51_52,54_a,59_a,60_a,64_a,64_b,64_c,65_a,65_b,65_c,67_a,67_b,78_a,82_a,87_a,90_a,90_b,90_c,90_c_bis,90_d,annex_u1',
   UVPV: '1-25,12_a,12_b,13_a,17_a,6_a,8_a,annex_u1',
   UVV: '1-148,102_a,103_a,112_a,117_a,123_a,132_a,132_b,132_c,140_a,147_a,147_b,147_c,1_a,33_a,33_b,33_c,69_a,70_a,70_b,70_c,72_a,72_b,95_a,annex_1,annex_2,annex_3',
@@ -205,7 +205,7 @@ export const ARTIKEL_BESTAND: Readonly<Record<string, string>> = {
   VEVA: '1-46,36_a,annex_1,annex_2,annex_3',
   VFV: '1-22,25-26,13_a,13_b,14_a,14_b,14_bis,14_ter,18_a,23_24,annex_u1',
   VG: '1-27,14_bis,14_ter,19_a,19_b,19_c,annex_u1',
-  VGG: '1-54,27_a,27_b,36_a,36_b,annex_u1',
+  VGG: '1-54,27_a,27_b,36_a,36_b,36_c,annex_u1',
   VGKE: '1-23,6_a',
   VGR: '1-42,14_a,16_a,25_a,32_a,32_b,32_c,41_a,annex_u1',
   VGVP: '1-23',

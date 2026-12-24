@@ -1,11 +1,11 @@
 {
- "erzeugt": "2026-09-14",
- "stand": "2026-07-14",
- "fassungsToken": "20260714",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-12-17",
+ "fassungsToken": "20261217",
  "kopf": {
   "srNummer": "142.312",
   "titel": "Asylverordnung 2 über Finanzierungsfragen",
-  "erlassdatum": "vom 11. August 1999 (Stand am 14. Juli 2026)",
+  "erlassdatum": "vom 11. August 1999 (Stand am 17. Dezember 2026)",
   "praeambel": [
    {
     "rolle": "autor",
@@ -820,11 +820,15 @@
    "fussnoten": [
     {
      "nr": "41",
-     "text": "Fassung gemäss Ziff. I der V vom 15. Nov. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 6545).",
+     "text": "Fassung gemäss Ziff. I der V vom 15. Nov. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 6545). Die Berichtigung vom 17. Dez. 2026 betrifft nur den italienischen Text (AS <b>2026</b> 770).",
      "links": [
       {
        "label": "AS <b>2017</b> 6545",
        "url": "https://fedlex.data.admin.ch/eli/oc/2017/721"
+      },
+      {
+       "label": "AS <b>2026</b> 770",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/770"
       }
      ],
      "absatz": "1",

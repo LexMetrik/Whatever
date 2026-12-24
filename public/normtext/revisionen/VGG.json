@@ -1,7 +1,7 @@
 {
   "erlassKey": "VGG",
   "sr": "173.32",
-  "abgerufen": "2026-10-19",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -30,12 +30,11 @@
       "titelDe": "Bundesgesetz vom 21. März 2025 über die Bearbeitung von Flugpassagierdaten zur Bekämpfung von terroristischen und anderen schweren Straftaten (Flugpassagierdatengesetz, FPG)",
       "titelFr": "Loi fédérale du 21 mars 2025 sur le traitement des données relatives aux passagers aériens pour la lutte contre les infractions terroristes et les autres infractions pénales graves (Loi sur les données relatives aux passagers aériens, LDPa)",
       "titelIt": "Legge federale del 21 marzo 2025 sul trattamento dei dati dei passeggeri aerei per la lotta ai reati terroristici e ad altri reati gravi (Legge sui dati dei passeggeri aerei, LDPA)",
-      "nichtKonsolidiert": true,
       "wirkungen": [
         "aenderung"
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2025/739/de",
-      "sha": "e692edb046060487130cb00e72ea9ca1c98286225d07c47078d774e18b995a04"
+      "sha": "65bbcedc860b0d2bac160fb5fdc202e2bad4d9dd85032ccb38282bf22fbd5efa"
     },
     {
       "art": "aenderung",
@@ -46,12 +45,11 @@
       "titelDe": "Verordnung über die abschliessende Inkraftsetzung des Flugpassagierdatengesetzes",
       "titelFr": "Ordonnance portant dernière mise en vigueur partielle de la loi sur les données relatives aux passagers aériens",
       "titelIt": "Ordinanza sull’entrata in vigore integrale della legge sui dati dei passeggeri aerei",
-      "nichtKonsolidiert": true,
       "wirkungen": [
         "inkrafttreten"
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/510/de",
-      "sha": "faea5e228c26f92e748cdcca2ba05bd1b2913060acc17053e5f00a8be2399ca5"
+      "sha": "ea4986d6aef5dc07e270da9d4e35ada5eba2def1d4899c0b0c2427ee1df77de7"
     },
     {
       "art": "aenderung",
@@ -643,5 +641,5 @@
       "sha": "c569381200c94591e5ced1c2170764e28612789d2e6212edaf89b04273e99413"
     }
   ],
-  "sha": "113270f3a51f284d1dade0d148260dc16b7f40ef91df3c2260df4ab7dc60df71"
+  "sha": "009193b154cb4083e8acefa9ab61514df9ac31611b5b5ff9f026d9575cdd2b82"
 }

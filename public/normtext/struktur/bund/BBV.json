@@ -1,12 +1,12 @@
 {
  "zaehler":{"69":[1,0],"69a":[1,0]},
- "erzeugt": "2026-10-01",
- "stand": "2026-10-01",
- "fassungsToken": "20261001",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-11-01",
+ "fassungsToken": "20261101",
  "kopf": {
   "srNummer": "412.101",
   "titel": "Verordnung über die Berufsbildung",
-  "erlassdatum": "vom 19. November 2003 (Stand am 1. Oktober 2026)",
+  "erlassdatum": "vom 19. November 2003 (Stand am 1. November 2026)",
   "praeambel": [
    {
     "rolle": "autor",
@@ -1077,26 +1077,20 @@
     }
    ],
    "marginalie": [
-    "Lehrkräfte für die schulische Grundbildung und die Berufsmaturität"
+    "Lehrpersonen für die schulische Grundbildung und die Berufsmaturität"
    ],
    "fussnoten": [
     {
      "nr": "23",
-     "text": "Fassung gemäss Art. 82 Ziff. 3 der Sportförderungsverordnung vom 23. Mai 2012, in Kraft seit 1. Okt. 2012 (AS <b>2012</b> 3967).",
+     "text": "Fassung gemäss Ziff. I der V vom 9. Sept. 2026, in Kraft seit 1. Nov. 2026 (AS <b>2026</b> 471).",
      "links": [
       {
-       "label": "AS <b>2012</b> 3967",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2012/461"
+       "label": "AS <b>2026</b> 471",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/471"
       }
      ],
-     "absatz": "3",
-     "item": "c",
-     "pos": {
-      "b": 2,
-      "it": 2,
-      "o": 104,
-      "l": 104
-     },
+     "absatz": null,
+     "item": null,
      "kl": "A"
     }
    ]
@@ -1116,6 +1110,26 @@
    ],
    "marginalie": [
     "Nebenberufliche Bildungstätigkeit"
+   ],
+   "fussnoten": [
+    {
+     "nr": "24",
+     "text": "Fassung gemäss Ziff. I der V vom 9. Sept. 2026, in Kraft seit 1. Nov. 2026 (AS <b>2026</b> 471).",
+     "links": [
+      {
+       "label": "AS <b>2026</b> 471",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/471"
+      }
+     ],
+     "absatz": "3",
+     "item": null,
+     "pos": {
+      "b": 2,
+      "o": 179,
+      "l": 179
+     },
+     "kl": "A"
+    }
    ]
   },
   "48": {
@@ -1301,7 +1315,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "25",
+     "nr": "26",
      "text": "Fassung gemäss Ziff. I der V vom 15. Sept. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5147).",
      "links": [
       {
@@ -1314,7 +1328,7 @@
      "kl": "A"
     },
     {
-     "nr": "26",
+     "nr": "27",
      "text": "Fassung gemäss Ziff. I der V vom 15. Sept. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5147).",
      "links": [
       {
@@ -1344,7 +1358,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "27",
+     "nr": "28",
      "text": "Aufgehoben durch Ziff. I 1 der V vom 7. Nov. 2007 über die Neugestaltung des Finanzausgleichs und die Aufgabenteilung zwischen Bund und Kantonen, mit Wirkung seit 1. Jan. 2008 (AS <b>2007</b> 5823).",
      "links": [
       {
@@ -1381,7 +1395,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "29",
+     "nr": "30",
      "text": "Fassung gemäss Ziff. I der V vom 15. Sept. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5147).",
      "links": [
       {
@@ -1394,7 +1408,7 @@
      "kl": "A"
     },
     {
-     "nr": "28",
+     "nr": "29",
      "text": "Fassung gemäss Ziff. I der V vom 15. Sept. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5147).",
      "links": [
       {
@@ -1427,7 +1441,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "30",
+     "nr": "31",
      "text": "Eingefügt durch Ziff. I der V vom 25. Sept. 2015 (AS <b>2015 </b>3807). Aufgehoben durch Art. 36 der V vom 23. Febr. 2022 über die internationale Zusammenarbeit und Mobilität in der Bildung, mit Wirkung seit 1. April 2022 (AS <b>2022</b> 165).",
      "links": [
       {
@@ -1468,7 +1482,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "32",
+     "nr": "33",
      "text": "Fassung gemäss Ziff. I der V vom 14. Nov. 2012, in Kraft seit 1. Jan. 2013 (AS <b>2012</b> 6473).",
      "links": [
       {
@@ -1481,7 +1495,7 @@
      "kl": "A"
     },
     {
-     "nr": "31",
+     "nr": "32",
      "text": "Eingefügt durch Ziff. I der V vom 15. Sept. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5147).",
      "links": [
       {
@@ -1512,7 +1526,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "35",
+     "nr": "36",
      "text": "Aufgehoben durch Ziff. I der V vom 15. Sept. 2017, mit Wirkung seit 1. Jan. 2018 (AS <b>2017</b> 5147).",
      "links": [
       {
@@ -1525,7 +1539,7 @@
      "kl": "A"
     },
     {
-     "nr": "36",
+     "nr": "37",
      "text": "Fassung gemäss Ziff. I der V vom 29. Jan. 2025, in Kraft seit 1. März 2025 (AS <b>2025</b> 82).",
      "links": [
       {
@@ -1543,7 +1557,7 @@
      "kl": "A"
     },
     {
-     "nr": "37",
+     "nr": "38",
      "text": "Aufgehoben durch Ziff. I der V vom 29. Jan. 2025, mit Wirkung seit 1. März 2025 (AS <b>2025</b> 82).",
      "links": [
       {
@@ -1555,8 +1569,8 @@
      "item": null,
      "pos": {
       "b": 1,
-      "o": 3,
-      "l": 3
+      "o": 1,
+      "l": 1
      },
      "kl": "A"
     }
@@ -1595,7 +1609,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "45",
+     "nr": "46",
      "text": "Eingefügt durch Ziff. I der V vom 3. Dez. 2010, in Kraft seit 1. Jan. 2011 (AS <b>2010</b> 6005).",
      "links": [
       {
@@ -1608,7 +1622,7 @@
      "kl": "A"
     },
     {
-     "nr": "46",
+     "nr": "47",
      "text": "Aufgehoben durch Ziff. I der V vom 3. Dez. 2010, mit Wirkung seit 1. Jan. 2011 (AS <b>2010</b> 6005).",
      "links": [
       {
@@ -1627,7 +1641,7 @@
      "kl": "A"
     },
     {
-     "nr": "44",
+     "nr": "45",
      "text": "Fassung gemäss Ziff. I der V vom 15. Sept. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5147).",
      "links": [
       {
@@ -1655,7 +1669,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "52",
+     "nr": "53",
      "text": "Fassung gemäss Anhang Ziff. 2 der V vom 12. Nov. 2014 zum Hochschulförderungs- und -koordinationsgesetz, in Kraft seit 1. Jan. 2015 (AS <b>2014</b> 4137).",
      "links": [
       {
@@ -1668,7 +1682,7 @@
      "kl": "A"
     },
     {
-     "nr": "51",
+     "nr": "52",
      "text": "Fassung gemäss Anhang Ziff. 2 der V vom 12. Nov. 2014 zum Hochschulförderungs- und -koordinationsgesetz, in Kraft seit 1. Jan. 2015 (AS <b>2014</b> 4137).",
      "links": [
       {
@@ -1694,7 +1708,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "56",
+     "nr": "57",
      "text": "Aufgehoben durch Anhang Ziff. 2 der V vom 12. Nov. 2014 zum Hochschulförderungs- und -koordinationsgesetz, mit Wirkung seit 1. Jan. 2015 (AS <b>2014</b> 4137).",
      "links": [
       {
@@ -1726,7 +1740,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "57",
+     "nr": "58",
      "text": "SR <b>0.142.112.681</b>",
      "links": [
       {
@@ -1746,7 +1760,7 @@
      "kl": "V"
     },
     {
-     "nr": "58",
+     "nr": "59",
      "text": "SR <b>0.632.31</b>",
      "links": [
       {
@@ -1802,7 +1816,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "61",
+     "nr": "62",
      "text": "Die Berichtigung vom 8. Febr. 2021 betrifft nur den französischen Text (AS <b>2021</b> 74).",
      "links": [
       {
@@ -1837,7 +1851,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "64",
+     "nr": "65",
      "text": "[AS <b>1979</b> 1687; <b>1985</b> 660 Ziff. I 21; <b>1987</b> 600 Art. 17 Ziff. 3; <b>1991</b> 857 Anhang Ziff. 4; <b>1992</b> 288 Anhang Ziff. 17, 2521 Art. 55 Ziff. 1; <b>1996</b> 2588 Art. 25 Abs. 2 und Anhang Ziff. 1; <b>1998</b> 1822 Art. 2; <b>1999</b> 2374 Ziff. I 2; <b>2003</b> 187 Anhang Ziff. II 2. AS <b>2003</b> 4557 Anhang Ziff. I 1]",
      "links": [
       {
@@ -1919,7 +1933,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "65",
+     "nr": "66",
      "text": "[AS <b>1979</b> 1687; <b>1985</b> 660 Ziff. I 21; <b>1987</b> 600 Art. 17 Ziff. 3; <b>1991</b> 857 Anhang Ziff. 4; <b>1992</b> 288 Anhang Ziff. 17, 2521 Art. 55 Ziff. 1; <b>1996</b> 2588 Art. 25 Abs. 2 und Anhang Ziff. 1; <b>1998</b> 1822 Art. 2; <b>1999</b> 2374 Ziff. I 2; <b>2003</b> 187 Anhang Ziff. II 2. AS <b>2003</b> 4557 Anhang Ziff. I 1]",
      "links": [
       {
@@ -1965,7 +1979,7 @@
      "kl": "Z"
     },
     {
-     "nr": "66",
+     "nr": "67",
      "text": "Aufgehoben durch Anhang Ziff. 1 der V vom 14. Dez. 2018, mit Wirkung seit 1. Febr. 2019 (AS <b>2019</b> 155).",
      "links": [
       {
@@ -2044,7 +2058,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "24",
+     "nr": "25",
      "text": "Aufgehoben durch Anhang Ziff. 1 der V vom 14. Dez. 2018, mit Wirkung seit 1. Febr. 2019 (AS <b>2019</b> 155).",
      "links": [
       {
@@ -2076,7 +2090,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "33",
+     "nr": "34",
      "text": "Eingefügt durch Ziff. I der V vom 14. Nov. 2012, in Kraft seit 1. Jan. 2013 (AS <b>2012</b> 6473).",
      "links": [
       {
@@ -2108,7 +2122,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "38",
+     "nr": "39",
      "text": "Eingefügt durch Ziff. I der V vom 15. Sept. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5147).",
      "links": [
       {
@@ -2192,7 +2206,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "39",
+     "nr": "40",
      "text": "SR <b>616.1</b>",
      "links": [
       {
@@ -2230,7 +2244,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "40",
+     "nr": "41",
      "text": "Zu finden auf der Website der Konferenz der kantonalen Erziehungsdirektoren (EDK) unter www.edk.ch > Arbeiten > Finanzierungs-Vereinbarungen > Höhere Fachschulen",
      "links": [
       {
@@ -2267,7 +2281,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "41",
+     "nr": "42",
      "text": "SR <b>170.512</b>",
      "links": [
       {
@@ -2286,7 +2300,7 @@
      "kl": "V"
     },
     {
-     "nr": "42",
+     "nr": "43",
      "text": "Die Liste ist abrufbar unter: www.sbfi.admin.ch > Bildung > Höhere Berufsbildung > Bundesbeiträge vorbereitende Kurse BP und HFP > Liste der vorbereitenden Kurse",
      "links": [
       {
@@ -2374,7 +2388,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "47",
+     "nr": "48",
      "text": "Eingefügt durch Ziff. I der V vom 3. Dez. 2010, in Kraft seit 1. Jan. 2011 (AS <b>2010</b> 6005).",
      "links": [
       {
@@ -2387,7 +2401,7 @@
      "kl": "A"
     },
     {
-     "nr": "48",
+     "nr": "49",
      "text": "SR <b>281.1</b>",
      "links": [
       {
@@ -2425,7 +2439,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "49",
+     "nr": "50",
      "text": "Eingefügt durch Ziff. I der V vom 3. Dez. 2010, in Kraft seit 1. Jan. 2011 (AS <b>2010</b> 6005). Die bisherigen Abs. 5–7 von Art. 68 wurden zu Abs. 1–3 dieses Artikels.",
      "links": [
       {
@@ -2438,7 +2452,7 @@
      "kl": "A"
     },
     {
-     "nr": "50",
+     "nr": "51",
      "text": "SR <b>220</b>",
      "links": [
       {
@@ -2471,7 +2485,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "53",
+     "nr": "54",
      "text": "Eingefügt durch Anhang Ziff. 2 der V vom 12. Nov. 2014 zum Hochschulförderungs- und -koordinationsgesetz, in Kraft seit 1. Jan. 2015 (AS <b>2014</b> 4137).",
      "links": [
       {
@@ -2498,7 +2512,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "54",
+     "nr": "55",
      "text": "Eingefügt durch Anhang Ziff. 2 der V vom 12. Nov. 2014 zum Hochschulförderungs- und -koordinationsgesetz, in Kraft seit 1. Jan. 2015 (AS <b>2014</b> 4137).",
      "links": [
       {
@@ -2523,7 +2537,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "55",
+     "nr": "56",
      "text": "Ursprünglich: Art. 69<i>a</i>. Eingefügt durch Ziff. II der V vom 14. Sept. 2005 (AS <b>2005</b> 4645). Aufgehoben durch Anhang Ziff. 2 der V vom 21. Dez. 2016, mit Wirkung seit 1. Jan. 2017 (AS <b>2016</b> 5113).",
      "links": [
       {
@@ -2559,7 +2573,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "59",
+     "nr": "60",
      "text": "Eingefügt durch Anhang Ziff. 2 der Gebührenverordnung SBFI vom 16. Juni 2006, in Kraft seit 1. Aug. 2006 (AS <b>2006</b> 2639).",
      "links": [
       {
@@ -2572,7 +2586,7 @@
      "kl": "A"
     },
     {
-     "nr": "60",
+     "nr": "61",
      "text": "SR <b>412.109.3</b>",
      "links": [
       {
@@ -2611,7 +2625,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "62",
+     "nr": "63",
      "text": "Eingefügt durch Ziff. I der V vom 8. Mai 2024, in Kraft seit 1. Juli 2024 (AS <b>2024</b> 217).",
      "links": [
       {
@@ -2624,7 +2638,7 @@
      "kl": "A"
     },
     {
-     "nr": "63",
+     "nr": "64",
      "text": "SR <b> 412.109.3</b>",
      "links": [
       {
@@ -2661,12 +2675,16 @@
    ],
    "fussnoten": [
     {
-     "nr": "67",
-     "text": "Eingefügt durch Art. 82 Ziff. 3 der Sportförderungsverordnung vom 23. Mai 2012, in Kraft seit 1. Okt. 2012 (AS <b>2012</b> 3967).",
+     "nr": "68",
+     "text": "Eingefügt durch Art. 82 Ziff. 3 der Sportförderungsverordnung vom 23. Mai (AS <b>2012</b> 3967). Fassung gemäss Ziff. I der V vom 9. Sept. 2026, in Kraft seit 1. Nov. 2026 (AS <b>2026</b> 471).",
      "links": [
       {
        "label": "AS <b>2012</b> 3967",
        "url": "https://fedlex.data.admin.ch/eli/oc/2012/461"
+      },
+      {
+       "label": "AS <b>2026</b> 471",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/471"
       }
      ],
      "absatz": null,
@@ -2691,7 +2709,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "68",
+     "nr": "69",
      "text": "Aufgehoben durch Ziff. I der V vom 24. Juni 2026, mit Wirkung seit 1. Okt. 2026 (AS <b>2026</b> 359).",
      "links": [
       {
@@ -2723,7 +2741,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "69",
+     "nr": "70",
      "text": "Eingefügt durch Ziff. I der V vom 15. Sept. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 5147).",
      "links": [
       {

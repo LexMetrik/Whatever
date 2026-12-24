@@ -1047,7 +1047,8 @@
     "2020-01-01",
     "2022-01-01",
     "2023-04-01",
-    "2026-01-01"
+    "2026-01-01",
+    "2027-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {
@@ -1157,6 +1158,18 @@
         "typ": 6,
         "datum": "2026-01-01",
         "fassung": "2026-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/723",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/723",
+        "typ": 2,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {
@@ -1182,6 +1195,13 @@
         "titelDe": "Mitteilung über die Anpassung von Erlassen infolge der Änderung der Bezeichnung der Eidgenössischen Zollverwaltung im Rahmen von deren Weiterentwicklung",
         "titelFr": "Communication concernant l’adaptation d’actes législatifs à la suite de la modification de la désignation de l’Administration fédérale des douanes dans le cadre du développement de cette dernière",
         "titelIt": "Comunicazione sull’adeguamento di atti normativi in seguito al cambiamento della designazione dell’Amministrazione federale delle dogane nel quadro del suo ulteriore sviluppo"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/723": {
+        "dateForce": "2027-01-01",
+        "dateDoc": "2026-11-25",
+        "titelDe": "Verordnung vom 25. November 2026 über das Informationssystem Strassenverkehrskontrollen (ISKV)",
+        "titelFr": "Ordonnance du 25 novembre 2026 sur le système d’information relatif aux contrôles de la circulation routière (OSICR)",
+        "titelIt": "Ordinanza del 25 novembre 2026 concernente il sistema d’informazione sui controlli della circolazione stradale (OSICC)"
       }
     }
   }

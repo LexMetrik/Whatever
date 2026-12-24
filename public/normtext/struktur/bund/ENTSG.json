@@ -1,6 +1,6 @@
 {
  "zaehler":{"1":[1,0],"2":[2,0],"3":[1,0],"7":[1,0],"9":[1,0],"12":[1,0]},
- "erzeugt": "2026-09-14",
+ "erzeugt": "2026-12-24",
  "stand": "2024-01-01",
  "fassungsToken": "20240101",
  "kopf": {
@@ -49,7 +49,8 @@
     "links": [
      {
       "label": "SR <b>101</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/1999/404"
+      "url": "https://fedlex.data.admin.ch/eli/cc/1999/404",
+      "rs": "101"
      }
     ],
     "absatz": null,
@@ -101,7 +102,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "2",
@@ -115,11 +117,11 @@
     },
     {
      "nr": "6",
-     "text": "Fassung gemäss Ziff. I 2 des BG vom 15. Juni 2012 über die Anpassung der flankierenden Massnahmen zur Personenfreizügigkeit, in Kraft seit 1. Jan. 2013 (AS <b>2012</b> 6703; BBl <b>2012</b> 3397).",
+     "text": "Letzter Satz eingefügt durch Ziff. I des BG vom 14. Dez. 2012, in Kraft seit 15. Juli 2013 (AS <b>2013 </b>2121; BBl <b>2012</b> 3397).",
      "links": [
       {
-       "label": "AS <b>2012</b> 6703",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2012/811"
+       "label": "AS <b>2013 </b>2121",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2013/450"
       },
       {
        "label": "BBl <b>2012</b> 3397",
@@ -137,10 +139,10 @@
     },
     {
      "nr": "7",
-     "text": "Letzter Satz eingefügt durch Ziff. I des BG vom 14. Dez. 2012, in Kraft seit 15. Juli 2013 (AS <b>2012 </b>6703; BBl <b>2012</b> 3397).",
+     "text": "Fassung gemäss Ziff. I 2 des BG vom 15. Juni 2012 über die Anpassung der flankierenden Massnahmen zur Personenfreizügigkeit, in Kraft seit 1. Jan. 2013 (AS <b>2012</b> 6703; BBl <b>2012</b> 3397).",
      "links": [
       {
-       "label": "AS <b>2012 </b>6703",
+       "label": "AS <b>2012</b> 6703",
        "url": "https://fedlex.data.admin.ch/eli/oc/2012/811"
       },
       {
@@ -193,7 +195,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "1",
@@ -425,11 +428,11 @@
    "fussnoten": [
     {
      "nr": "21",
-     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2012, in Kraft seit 15. Juli 2013 (AS <b>2012 </b>6703; BBl <b>2012</b> 3397).",
+     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2012, in Kraft seit 15. Juli 2013 (AS <b>2013</b> 2121; BBl <b>2012</b> 3397).",
      "links": [
       {
-       "label": "AS <b>2012 </b>6703",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2012/811"
+       "label": "AS <b>2013</b> 2121",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2013/450"
       },
       {
        "label": "BBl <b>2012</b> 3397",
@@ -522,7 +525,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "1",
@@ -627,7 +631,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "4",
@@ -692,7 +697,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "2",
@@ -819,7 +825,8 @@
      "links": [
       {
        "label": "SR <b>311.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/54/757_781_799"
+       "url": "https://fedlex.data.admin.ch/eli/cc/54/757_781_799",
+       "rs": "311.0"
       }
      ],
      "absatz": "1",
@@ -901,7 +908,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "1",
@@ -1003,7 +1011,8 @@
      "links": [
       {
        "label": "SR <b>0.142.112.681</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2002/243"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2002/243",
+       "rs": "0.142.112.681"
       }
      ],
      "absatz": "2",
@@ -1033,11 +1042,11 @@
    "fussnoten": [
     {
      "nr": "49",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2012, in Kraft seit 15. Juli 2013 (AS <b>2012 </b>6703; BBl <b>2012</b> 3397).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2012, in Kraft seit 15. Juli 2013 (AS <b>2013 </b>2121; BBl <b>2012</b> 3397).",
      "links": [
       {
-       "label": "AS <b>2012 </b>6703",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2012/811"
+       "label": "AS <b>2013 </b>2121",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2013/450"
       },
       {
        "label": "BBl <b>2012</b> 3397",
@@ -1079,7 +1088,8 @@
      "links": [
       {
        "label": "SR <b>0.142.112.681</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2002/243"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2002/243",
+       "rs": "0.142.112.681"
       }
      ],
      "absatz": "2",
@@ -1152,7 +1162,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "1",

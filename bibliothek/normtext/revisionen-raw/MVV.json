@@ -2413,6 +2413,70 @@
         "type": "literal",
         "value": "Ordinanza sull’assicurazione militare (OAM)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "833.11"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/679"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-11"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung über die Militärversicherung (MVV)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance sur l’assurance militaire (OAM)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza sull’assicurazione militare (OAM)"
+      }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "833.11"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/702"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-18"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung über die Militärversicherung (MVV)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance sur l’assurance militaire (OAM)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza sull’assicurazione militare (OAM)"
+      }
     }
   ],
   "aStaende": [
@@ -2452,7 +2516,8 @@
     "2024-01-01",
     "2025-01-01",
     "2025-06-01",
-    "2026-01-01"
+    "2026-01-01",
+    "2027-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {},
@@ -2832,6 +2897,18 @@
         "typ": 1,
         "datum": "2026-01-01",
         "fassung": "2026-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/679",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/702",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {
