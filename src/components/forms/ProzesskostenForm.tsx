@@ -14,7 +14,7 @@ import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
 import {
   berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung,
   berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht,
-  vergleichAlleKantone, postenText, MATERIEN, VERFAHRENSPHASEN, VERFAHRENSARTEN, INSTANZEN, KANTONE, WEITERE_KOSTENPOSTEN,
+  vergleichAlleKantone, postenText, richtpunktText, MATERIEN, VERFAHRENSPHASEN, VERFAHRENSARTEN, INSTANZEN, KANTONE, WEITERE_KOSTENPOSTEN,
   VERFAHRENSAUSGAENGE, KOSTENVERTEILUNG_SONDERFAELLE,
   type KantonCode, type Verfahrensphase, type Materie, type Verfahrensart, type Instanz, type Verfahrensausgang, type PostenErgebnis,
 } from '../../lib/prozesskosten';
@@ -65,10 +65,12 @@ const vergleichSortwert = (r: { gerichtskosten: PostenErgebnis; parteientschaedi
 
 function PostenKarte({ titel, posten }: { titel: string; posten: PostenErgebnis }) {
   const q = posten.quelle;
+  const richtpunkt = richtpunktText(posten);
   return (
     <div className="lc-tile lc-akzent-w">
       <p className="text-xs text-ink-500 mb-1">{titel}</p>
       <p key={postenText(posten)} className="lc-wert-puls text-body-l font-semibold text-ink-900 num">{postenText(posten)}</p>
+      {richtpunkt && <p className="mt-1 text-body-s text-ink-800 num"><KantonNormText text={richtpunkt} quelle={q} /></p>}
       {posten.kostenlos
         ? <p className="mt-1 text-body-s text-ink-600">{posten.kostenlosGrund}</p>
         : posten.schlichtungspauschale

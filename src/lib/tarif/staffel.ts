@@ -182,6 +182,11 @@ const round2 = (x: number) => Math.round(x * 100) / 100;
 // Geteilte Formatter-Heimat (lib/format, H-9) statt Lokal-Duplikat — byte-gleich.
 const chf = chfGanz;
 
+/** Rechenweg mit Ergebnisrundung (RV-21, NE): bis zu vier Dezimalen, sonst stünde
+ *  379.98 als 380 da und die Abrundung wäre nicht nachrechenbar. */
+const chfGenau = (n: number): string =>
+  `CHF ${n.toLocaleString('de-CH', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 4 })}`;
+
 const pruefeBasis = (basisChf: number): void => {
   if (!Number.isFinite(basisChf) || basisChf < 0) {
     throw new RangeError(`Bemessungswert muss eine Zahl ≥ 0 sein (erhalten: ${basisChf}).`);
@@ -251,6 +256,12 @@ const mitSatz = (hinweis: string, satz: string): string => {
   return `${h} ${satz}`;
 };
 
+/** Richtpunkt-Satz im Hinweis eines interpolierten Bands bzw. einer Summe. Eine
+ *  Stelle, weil `skaliereErgebnis` genau diesen Satz wieder entfernt (RV-21). */
+const richtpunktSatz = (chfWert: number): string =>
+  `Richtpunkt nach Streitwert interpoliert: ${chfBedingt(chfWert)}; die Festsetzung im Rahmen bleibt der Behörde vorbehalten.`;
+const richtpunktSatzSumme = (chfWert: number): string => `Richtpunkt der Summe: ${chfBedingt(chfWert)}.`;
+
 /** Faktor der Streitwert-Stufung für den Bemessungswert (siehe `StreitwertFaktor`). */
 const faktorFuer = (f: StreitwertFaktor, basisChf: number): number => {
   if (f.stufen.length === 0) throw new RangeError('streitwertFaktor: mindestens eine Stufe nötig.');
@@ -307,10 +318,12 @@ const wendeFaktorAn = (
 
 /** Wirksames Mindest-/Höchstbetrags-Fenster eines deterministischen Ergebnisses
  *  (inkl. Band-Grenzen). Wird von `werteAus` befüllt, damit die Ergebnisrundung
- *  nach dem Runden dieselbe Klammer erneut anwenden kann (RL-27, A2). */
-type Fenster = { minChf?: number; maxChf?: number };
-const merke = (f: Fenster | undefined, minChf: number | undefined, maxChf: number | undefined): void => {
-  if (f) { f.minChf = minChf; f.maxChf = maxChf; }
+ *  nach dem Runden dieselbe Klammer erneut anwenden kann (RL-27, A2).
+ *  `rohChf`: Betrag VOR der Rappenrundung. Die Ergebnisrundung geht von ihm aus,
+ *  sonst wird 4379.998 erst zu 4380.00 und «ab 10» liefert 4380 statt 4370 (RV-21, NE). */
+type Fenster = { minChf?: number; maxChf?: number; rohChf?: number };
+const merke = (f: Fenster | undefined, minChf: number | undefined, maxChf: number | undefined, rohChf?: number): void => {
+  if (f) { f.minChf = minChf; f.maxChf = maxChf; f.rohChf = rohChf; }
 };
 
 /** Fasst Teilergebnisse einer `summe` zusammen (siehe Typ-Doku). */
@@ -380,7 +393,7 @@ const ausSumme = (regel: Extract<TarifRegel, { typ: 'summe' }>, basisChf: number
   let hinweis = `Summe aus ${etiketten}: Gebührenrahmen ${spanne}; Festsetzung der Rahmen-Teile im Ermessen der Behörde.`;
   if (unbeziffert.length > 0) hinweis = mitSatz(hinweis, `Nicht beziffert: ${unbeziffert.map((x) => x.etikett).join(', ')}.`);
   if (geklammert) hinweis = mitSatz(hinweis, 'Mindest- bzw. Höchstbetrag der Summe angewandt.');
-  if (richt !== undefined) hinweis = mitSatz(hinweis, `Richtpunkt der Summe: ${chfBedingt(richt)}.`);
+  if (richt !== undefined) hinweis = mitSatz(hinweis, richtpunktSatzSumme(richt));
   const out: TarifErgebnis = { deterministisch: false, vonChf: von, bisChf: bis, hinweis };
   if (richt !== undefined) out.richtpunktChf = richt;
   return out;
@@ -390,7 +403,9 @@ const ausSumme = (regel: Extract<TarifRegel, { typ: 'summe' }>, basisChf: number
  *  Verfahren ½–¾, Rechtsmittelinstanz, Schlichtungs-Bruchteil). Ergebnis wird
  *  zur Spanne (vonChf×faktorMin … bisChf×faktorMax); ein deterministischer
  *  Betrag wird zur Spanne. Faktor [1,1] lässt das Ergebnis unverändert. Nicht
- *  bezifferte Ergebnisse (formel_extern) bleiben unverändert. */
+ *  bezifferte Ergebnisse (formel_extern) bleiben unverändert. Ein Richtpunkt
+ *  gilt nur für den unskalierten Rahmen: Zahl UND Satz entfallen (RV-21; die
+ *  Anwendung des Faktors auf das interpolierte Honorar ist RV-22). */
 export function skaliereErgebnis(e: TarifErgebnis, faktorMin: number, faktorMax: number, hinweis: string): TarifErgebnis {
   if (faktorMin === 1 && faktorMax === 1) return e;
   if (e.deterministisch) {
@@ -399,7 +414,9 @@ export function skaliereErgebnis(e: TarifErgebnis, faktorMin: number, faktorMax:
   const von = typeof e.vonChf === 'number' ? Math.round(e.vonChf * faktorMin) : undefined;
   const bis = typeof e.bisChf === 'number' ? Math.round(e.bisChf * faktorMax) : undefined;
   if (von === undefined && bis === undefined) return e;
-  return { deterministisch: false, vonChf: von, bisChf: bis, hinweis: `${e.hinweis} · ${hinweis}` };
+  const basisHinweis = e.richtpunktChf === undefined ? e.hinweis
+    : e.hinweis.replace(` ${richtpunktSatz(e.richtpunktChf)}`, '').replace(` ${richtpunktSatzSumme(e.richtpunktChf)}`, '');
+  return { deterministisch: false, vonChf: von, bisChf: bis, hinweis: `${basisHinweis} · ${hinweis}` };
 }
 
 /** Kern-Auswertung ohne regel-weite Rundung (siehe `auswertenTarif`). */
@@ -416,16 +433,18 @@ function werteAus(regel: TarifRegel, basisChf: number, fenster?: Fenster): Tarif
       const schritte: string[] = [];
       if (sockel > 0) schritte.push(`Sockel ${chf(sockel)}`);
       schritte.push(`${regel.prozent} % auf ${chf(ueberschuss)}${ab > 0 ? ` (Überschuss über ${chf(ab)})` : ''} = ${chf(ueberschuss * regel.prozent / 100)}`);
-      const roh = round2(sockel + (ueberschuss * regel.prozent) / 100);
-      merke(fenster, regel.minChf, regel.maxChf);
+      const rohChf = sockel + (ueberschuss * regel.prozent) / 100;
+      const roh = round2(rohChf);
+      merke(fenster, regel.minChf, regel.maxChf, rohChf);
       return { deterministisch: true, betragChf: klammere(roh, regel.minChf, regel.maxChf, schritte), schritte };
     }
 
     case 'promille': {
       pruefeBasis(basisChf);
       const schritte = [`${regel.promille} ‰ von ${chf(basisChf)} = ${chf((basisChf * regel.promille) / 1000)}`];
-      const roh = round2((basisChf * regel.promille) / 1000);
-      merke(fenster, regel.minChf, regel.maxChf);
+      const rohChf = (basisChf * regel.promille) / 1000;
+      const roh = round2(rohChf);
+      merke(fenster, regel.minChf, regel.maxChf, rohChf);
       return { deterministisch: true, betragChf: klammere(roh, regel.minChf, regel.maxChf, schritte), schritte };
     }
 
@@ -456,9 +475,11 @@ function werteAus(regel: TarifRegel, basisChf: number, fenster?: Fenster): Tarif
 
       const schritte: string[] = [];
       if (b.sockelChf > 0) schritte.push(`Sockel ${chf(b.sockelChf)}`);
-      schritte.push(`${b.prozent} % auf ${chf(ueberschuss)}${b.abChf > 0 ? ` (Überschuss über ${chf(b.abChf)})` : ''} = ${chf((ueberschuss * b.prozent) / 100)}`);
-      const roh = round2(b.sockelChf + (ueberschuss * b.prozent) / 100);
-      merke(fenster, b.minChf, b.maxChf);
+      const zeig = regel.ergebnisRundung ? chfGenau : chf;
+      schritte.push(`${b.prozent} % auf ${zeig(ueberschuss)}${b.abChf > 0 ? ` (Überschuss über ${chf(b.abChf)})` : ''} = ${zeig((ueberschuss * b.prozent) / 100)}`);
+      const rohChf = b.sockelChf + (ueberschuss * b.prozent) / 100;
+      const roh = round2(rohChf);
+      merke(fenster, b.minChf, b.maxChf, rohChf);
       const det = klammere(roh, b.minChf, b.maxChf, schritte);
 
       // (b) Regel-weiter Ermessens-Aufschlag: über dem deterministischen Betrag
@@ -483,8 +504,9 @@ function werteAus(regel: TarifRegel, basisChf: number, fenster?: Fenster): Tarif
       const b = regel.baender.find((x) => basisChf <= x.bisChf);
       if (!b) throw new RangeError(`Voll-Prozent-Staffel deckt ${chf(basisChf)} nicht (letztes Band braucht bisChf: Infinity).`);
       const schritte = [`Fix ${chf(b.fixChf)} + ${b.prozent} % von ${chf(basisChf)} = ${chf(b.fixChf + (basisChf * b.prozent) / 100)}`];
-      const roh = round2(b.fixChf + (basisChf * b.prozent) / 100);
-      merke(fenster, b.minChf, b.maxChf);
+      const rohChf = b.fixChf + (basisChf * b.prozent) / 100;
+      const roh = round2(rohChf);
+      merke(fenster, b.minChf, b.maxChf, rohChf);
       return { deterministisch: true, betragChf: klammere(roh, b.minChf, b.maxChf, schritte), schritte };
     }
 
@@ -541,7 +563,7 @@ function werteAus(regel: TarifRegel, basisChf: number, fenster?: Fenster): Tarif
         if (von != null && bis != null) {
           const t = Math.min(1, Math.max(0, (basisChf - unten) / (b.grenzeChf - unten)));
           richtpunkt = round2(von + t * (bis - von));
-          hinweis = mitSatz(hinweis, `Richtpunkt nach Streitwert interpoliert: ${chfBedingt(richtpunkt)}; die Festsetzung im Rahmen bleibt der Behörde vorbehalten.`);
+          hinweis = mitSatz(hinweis, richtpunktSatz(richtpunkt));
         }
       }
       const ergebnis: TarifErgebnis = { deterministisch: false, vonChf: von, bisChf: bis, hinweis };
@@ -617,7 +639,12 @@ export function auswertenTarif(regel: TarifRegel, basisChf: number): TarifErgebn
   // der Rundung vor; ist eine Grenze kein Vielfaches des Schritts, gilt die
   // Grenze selbst (normkonforme Lesart «Höchstbetrag gilt»).
   const schritte = [...aus.schritte];
-  schritte.push(`Ergebnis ${wort}: ${chfOhnePraefix(runde(aus.betragChf, er, true))}.`);
-  const betrag = klammere(runde(aus.betragChf, er, true), fenster.minChf, fenster.maxChf, schritte);
+  // RV-21 (NE Art. 12 al. 1): vom ungerundeten Betrag aus runden, vorher geklammert.
+  // Ohne `rohChf` (fix, Bracket-Staffel, Summe) gilt der Rappenbetrag wie bisher.
+  const gerundet = fenster.rohChf === undefined
+    ? runde(aus.betragChf, er, true)
+    : runde(klammere(fenster.rohChf, fenster.minChf, fenster.maxChf, []), er, false);
+  schritte.push(`Ergebnis ${wort}: ${chfOhnePraefix(gerundet)}.`);
+  const betrag = klammere(gerundet, fenster.minChf, fenster.maxChf, schritte);
   return { ...aus, betragChf: betrag, schritte };
 }

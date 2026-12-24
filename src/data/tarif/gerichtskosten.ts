@@ -151,24 +151,28 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   ZG: {
+    // RV-21: § 11 Abs. 1 kennt je Band einen Frankenrahmen UND «jedoch höchstens % des
+    // Streitwerts»; massgebend ist der tiefere Wert. Darum maxProzent + hoechstChf statt
+    // maxChf (maxChf ginge im Primitiv vor). Das Band bis 1000 trägt keinen Prozentsatz.
+    // Verifiziert am Volltext (LexWork bgs.zg.ch/api, Fassung 1.7.2026, Abruf 24.12.2026).
     kanton: 'ZG', erlassName: 'Kostenverordnung Obergericht (KoV OG)', erlassNr: 'BGS 161.7',
     artikel: '§ 11 Abs. 1', stand: '1.7.2026', kriterien: ['Streitwert bzw. tatsächliches Streitinteresse', 'Bedeutung des Falls', 'Zeitaufwand', 'Schwierigkeit des Falls'],
     kriterienNorm: '§ 3 Abs. 1 KoV OG',
     verifiziert: 'doppelt',
     quelleUrl: 'https://bgs.zg.ch/app/de/texts_of_law/161.7',
-    hinweis: 'Rahmen je Band (zusätzlich %-Decke des Streitwerts); >5 Mio: ab CHF 60 000 / max 1,2 %.',
+    hinweis: 'Rahmen je Band, ab Streitwert über 1000 zusätzlich höchstens ein Prozentsatz des Streitwerts (22 % sinkend bis 2,5 %; eingerechnet); >5 Mio: CHF 60 000 bis 1,2 % des Streitwerts.',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 1000, minChf: 100, maxChf: 200 },
-      { grenzeChf: 3000, minChf: 220, maxChf: 540 },
-      { grenzeChf: 5000, minChf: 540, maxChf: 800 },
-      { grenzeChf: 10000, minChf: 800, maxChf: 1400 },
-      { grenzeChf: 20000, minChf: 1400, maxChf: 2400 },
-      { grenzeChf: 50000, minChf: 2400, maxChf: 4000 },
-      { grenzeChf: 100000, minChf: 4000, maxChf: 6000 },
-      { grenzeChf: 200000, minChf: 6000, maxChf: 10000 },
-      { grenzeChf: 500000, minChf: 10000, maxChf: 17500 },
-      { grenzeChf: 1000000, minChf: 17500, maxChf: 25000 },
-      { grenzeChf: 5000000, minChf: 25000, maxChf: 60000 },
+      { grenzeChf: 3000, minChf: 220, maxProzent: 22, hoechstChf: 540 },
+      { grenzeChf: 5000, minChf: 540, maxProzent: 18, hoechstChf: 800 },
+      { grenzeChf: 10000, minChf: 800, maxProzent: 16, hoechstChf: 1400 },
+      { grenzeChf: 20000, minChf: 1400, maxProzent: 14, hoechstChf: 2400 },
+      { grenzeChf: 50000, minChf: 2400, maxProzent: 12, hoechstChf: 4000 },
+      { grenzeChf: 100000, minChf: 4000, maxProzent: 8, hoechstChf: 6000 },
+      { grenzeChf: 200000, minChf: 6000, maxProzent: 6, hoechstChf: 10000 },
+      { grenzeChf: 500000, minChf: 10000, maxProzent: 5, hoechstChf: 17500 },
+      { grenzeChf: 1000000, minChf: 17500, maxProzent: 3.5, hoechstChf: 25000 },
+      { grenzeChf: 5000000, minChf: 25000, maxProzent: 2.5, hoechstChf: 60000 },
       { grenzeChf: INF, minChf: 60000, maxProzent: 1.2 },
     ] },
   },
@@ -235,14 +239,14 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 81 Abs. 1 JG',
     verifiziert: 'doppelt',
     quelleUrl: 'https://rechtsbuch.sh.ch/app/de/texts_of_law/173.200',
-    hinweis: 'Rahmen je Band; nur erhoben «wenn Verfahren nicht kostenlos» (Art. 113/114 ZPO). >2 Mio: oberer Rahmen nach Tarif.',
+    hinweis: 'Rahmen je Band; nur erhoben «wenn Verfahren nicht kostenlos» (Art. 113/114 ZPO). >2 Mio: CHF 10 000 bis 5 % des Streitwerts (Art. 83 Abs. 1 lit. f).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 100, maxChf: 1000 },
       { grenzeChf: 30000, minChf: 200, maxChf: 10000 },
       { grenzeChf: 100000, minChf: 500, maxChf: 25000 },
       { grenzeChf: 500000, minChf: 1000, maxChf: 50000 },
       { grenzeChf: 2000000, minChf: 2000, maxChf: 100000 },
-      { grenzeChf: INF, minChf: 10000, maxChf: null, hinweis: 'über 2 Mio: oberer Rahmen nach Tarif' },
+      { grenzeChf: INF, minChf: 10000, maxProzent: 5 }, // Art. 83 Abs. 1 lit. f
     ] },
   },
   AR: {
@@ -320,7 +324,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 2 LTG',
     verifiziert: 'doppelt',
     quelleUrl: 'https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/137',
-    hinweis: 'Rahmen je Band; >10 Mio: oberer Rahmen nach Tarif.',
+    hinweis: 'Rahmen je Band; >10 Mio: CHF 75 000 bis 1 % des Streitwerts.',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 30000, minChf: 500, maxChf: 4000 },
       { grenzeChf: 50000, minChf: 2500, maxChf: 5000 },
@@ -331,7 +335,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
       { grenzeChf: 2000000, minChf: 25000, maxChf: 60000 },
       { grenzeChf: 5000000, minChf: 35000, maxChf: 80000 },
       { grenzeChf: 10000000, minChf: 55000, maxChf: 100000 },
-      { grenzeChf: INF, minChf: 75000, maxChf: null, hinweis: 'über 10 Mio: oberer Rahmen nach Tarif' },
+      { grenzeChf: INF, minChf: 75000, maxProzent: 1 }, // Art. 7 cpv. 1: «75'000 a 1% del valore»
     ] },
   },
   VD: {
@@ -377,8 +381,9 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 6 LTFrais (i.V.m. Art. 12)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://rsn.ne.ch/DATA/program/books/RSN2024/20245/htm/164.1.htm',
-    hinweis: 'Gemischt: fix bis 10 000; 10–30k = 13 % des Streitwerts; 30–100k = 4000 + 3 % über 30 000; 100k–1 Mio = 6500 + 3 % über 100 000; >1 Mio = 4 % (max CHF 300 000).',
-    regel: { typ: 'staffel_sockel_prozent', baender: [
+    hinweis: 'Gemischt: fix bis 10 000; 10–30k = 13 % des Streitwerts; 30–100k = 4000 + 3 % über 30 000; 100k–1 Mio = 6500 + 3 % über 100 000; >1 Mio = 4 % (max CHF 300 000). Auf den nächsttieferen Zehner abgerundet (Art. 12 al. 1).',
+    // RV-21: Art. 12 al. 1 Schlusssatz «L'émolument est arrondi à la dizaine inférieure».
+    regel: { typ: 'staffel_sockel_prozent', ergebnisRundung: { schrittChf: 10, richtung: 'ab' }, baender: [
       { bisChf: 2000, sockelChf: 500, abChf: 0, prozent: 0 },
       { bisChf: 5000, sockelChf: 900, abChf: 0, prozent: 0 },
       { bisChf: 8000, sockelChf: 1000, abChf: 0, prozent: 0 },
