@@ -13,7 +13,7 @@ import type { Berechnungsergebnis, Rechenschritt, Normverweis } from '../types/l
 import { chfBedingt, chfGanz } from './format';
 import { auswertenTarif, skaliereErgebnis, type TarifErgebnis } from './tarif/staffel';
 import { MODIFIKATOREN, type Faktor } from '../data/tarif/modifikatoren';
-import { EIGENE_TARIFE } from '../data/tarif/verfahrensart-tarife';
+import { EIGENE_TARIFE, mitHinweis, vermerkText } from '../data/tarif/verfahrensart-tarife';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
 import { SCHLICHTUNG } from '../data/tarif/schlichtung';
 import { PARTEIENTSCHAEDIGUNG, RICHTPUNKT_GRUNDLAGE } from '../data/tarif/parteientschaedigung';
@@ -237,7 +237,9 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const eigenPe = eigen?.parteientschaedigung?.[gegenstand];
   const gkTarif = eigenGk ?? (nv ? GERICHTSKOSTEN_NV[e.kanton] : GERICHTSKOSTEN[e.kanton]);
   const schlichtungTarif = nv ? SCHLICHTUNG_NV[e.kanton] : SCHLICHTUNG[e.kanton];
-  const peTarif = eigenPe ?? (nv ? PARTEIENTSCHAEDIGUNG_NV[e.kanton] : PARTEIENTSCHAEDIGUNG[e.kanton]);
+  const peZusatz = eigenPe ? undefined : eigen?.honorarBasis?.[gegenstand];
+  const peBasis = nv ? PARTEIENTSCHAEDIGUNG_NV[e.kanton] : PARTEIENTSCHAEDIGUNG[e.kanton];
+  const peTarif = eigenPe ?? (peZusatz?.hinweis ? mitHinweis(peBasis, peZusatz.hinweis) : peBasis);
 
   // Gerichtskosten (Art. 95 II): im Entscheidverfahren die Entscheidgebühr
   // (lit. b) nach kantonalem Tarif; im Schlichtungsverfahren die Pauschale für
@@ -285,14 +287,19 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   }
 
   // Nur ausgewiesene Posten nennen (Art. 114 ZPO: keine Gerichtskosten).
-  const vermerkGk = gkFrei.kostenlos ? undefined : eigen?.gerichtskosten?.vermerk;
+  const swVermerk = nv ? 0 : e.streitwertCHF;
+  const vermerkGk = gkFrei.kostenlos ? undefined : vermerkText(eigen?.gerichtskosten?.vermerk ?? eigen?.vermerkGerichtskosten, swVermerk);
+  const vermerkPe = vermerkText(eigen?.parteientschaedigung?.vermerk ?? eigen?.vermerkParteientschaedigung, swVermerk);
   if (vermerkGk) gerichtskosten = { ...gerichtskosten, vermerk: vermerkGk };
-  if (eigen?.parteientschaedigung?.vermerk) parteientschaedigung = { ...parteientschaedigung, vermerk: eigen.parteientschaedigung.vermerk };
+  if (vermerkPe) parteientschaedigung = { ...parteientschaedigung, vermerk: vermerkPe };
   // Das ordentliche Verfahren erster Instanz ist der Basistarif selbst: kein eigener Satz.
-  const teile = [!gkFrei.kostenlos && eigenGk && `Gerichtskosten ${eigenGk.artikel}`, eigenPe && `Parteientschädigung ${eigenPe.artikel}`].filter(Boolean).join('; ');
+  // Stehen Gebühr und Honorar in zwei Erlassen, trägt jeder Teil seine Nummer.
+  const zweiErlasse = !!eigenGk && !!eigenPe && !gkFrei.kostenlos && eigenGk.erlassNr !== eigenPe.erlassNr;
+  const nr = (t: KantonalerTarif) => (zweiErlasse ? `, ${t.erlassNr}` : '');
+  const teile = [!gkFrei.kostenlos && eigenGk && `Gerichtskosten ${eigenGk.artikel}${nr(eigenGk)}`, eigenPe && `Parteientschädigung ${eigenPe.artikel}${nr(eigenPe)}`].filter(Boolean).join('; ');
   if (teile && (e.instanz === 'rechtsmittel' || verfahren !== 'ordentlich')) {
     const vf = verfahren === 'summarisch' ? 'summarisches Verfahren' : verfahren === 'vereinfacht' ? 'vereinfachtes Verfahren' : 'ordentliches Verfahren';
-    hinweise.push(`${e.instanz === 'rechtsmittel' ? `Rechtsmittelinstanz (Vorinstanz: ${vf})` : `Vor erster Instanz, ${vf}`}: eigener Tarif des Kantons ${e.kanton} (${(eigenGk ?? eigenPe)!.erlassNr}): ${teile}; nicht abschliessend verifiziert.`);
+    hinweise.push(`${e.instanz === 'rechtsmittel' ? `Rechtsmittelinstanz (Vorinstanz: ${vf})` : `Vor erster Instanz, ${vf}`}: eigener Tarif des Kantons ${e.kanton}${zweiErlasse ? '' : ` (${(gkFrei.kostenlos ? eigenPe : eigenGk ?? eigenPe)!.erlassNr})`}: ${teile}; nicht abschliessend verifiziert.`);
   }
 
   // Verfahrensart-/Instanz-Modifikator (Entscheidphase, kantonale Instanz):
@@ -310,10 +317,11 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
       if (!eigenGk && !gerichtskosten.kostenlos && gerichtskosten.ergebnis) {
         gerichtskosten = { ...gerichtskosten, ergebnis: skaliereErgebnis(gerichtskosten.ergebnis, fak.gkMin, fak.gkMax, `${label}: Faktor ${fak.gkMin}–${fak.gkMax} (${mod.artikel}${caveat})`) };
       }
-      if (!eigenPe && !parteientschaedigung.kostenlos && parteientschaedigung.ergebnis) {
+      if (!eigenPe && !peZusatz?.ohneFaktor && !parteientschaedigung.kostenlos && parteientschaedigung.ergebnis) {
         parteientschaedigung = { ...parteientschaedigung, ergebnis: skaliereErgebnis(parteientschaedigung.ergebnis, fak.peMin, fak.peMax, `${label}: Faktor ${fak.peMin}–${fak.peMax} (${mod.artikel}${caveat})`) };
       }
-      hinweise.push(`Modifikator «${label}»: Faktor auf den erstinstanzlichen Basistarif (${mod.artikel})${caveat}.`);
+      if (!eigenGk) hinweise.push(`Modifikator «${label}»: Faktor auf den erstinstanzlichen Basistarif (${mod.artikel})${caveat}.`);
+      else if (!eigenPe && !peZusatz?.ohneFaktor) hinweise.push(`Parteientschädigung, ${label}: Faktor ${fak.peMin}–${fak.peMax} auf den erstinstanzlichen Basistarif (${mod.artikel})${caveat}.`);
     }
   }
 
@@ -734,7 +742,7 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
   // eigenen Tarife (RV-22). Nur Kantone mit eigenem Tarif; das Bundesgericht (anderer Erlass) nicht;
   // kein Hinweis zu einem Posten, der nicht ausgewiesen ist (Art. 113/114 ZPO).
   const tarifhinweise = ([['Gerichtskosten', e.gerichtskosten], ['Parteientschädigung', e.parteientschaedigung]] as const)
-    .filter(([, p]) => !p.kostenlos && EIGENE_TARIFE[e.kanton] && p.quelle.erlassNr === GERICHTSKOSTEN[e.kanton].erlassNr && p.quelle.hinweis)
+    .filter(([, p]) => !p.kostenlos && EIGENE_TARIFE[e.kanton] && [GERICHTSKOSTEN, PARTEIENTSCHAEDIGUNG].some((t) => t[e.kanton].erlassNr === p.quelle.erlassNr) && p.quelle.hinweis)
     .map(([titel, p]) => `Tarif ${titel}: ${p.quelle.hinweis}`);
   const warnungen = [...tarifhinweise, ...e.hinweise];
   if (zusatz.kostenrisiko) warnungen.push(...zusatz.kostenrisiko.hinweise);

@@ -29,10 +29,8 @@
 //    AR summarisch-pe 0.1–0.5 (HonO bGS 145.53 Art.10) und Rechtsmittel-pe 0.2–0.75
 //    (Art.20) — war fälschlich 1/1 (überzeichnete die Parteientschädigung).
 //  · BE Rechtsmittel-gk = 1.0 (Berufung Art. 44 VKD BSG 161.12: in den oberen
-//    Bändern deckungsgleich mit dem ordentlichen Rahmen Art. 36). OFFEN (deferiert):
-//    Art. 44 (Berufung) und Art. 46 (Beschwerde, fixer Deckel 300–7'500 TP) sind in
-//    EINEM rechtsmittel-Topf vermengt — die Beschwerde ist damit überzeichnet;
-//    sauber nur über einen eigenen Instanz-Zweig lösbar.
+//    Bändern deckungsgleich mit dem ordentlichen Rahmen Art. 36). Seit 24.12.2026
+//    (RV-22 Teil b) rechnen Art. 44–46 als eigener Tarif in verfahrensart-tarife.ts.
 //  · KORRIGIERT (QS-GP 2.7.2026, am Wortlaut § 13 vs § 11 VGG RB 638.1): TG
 //    Rechtsmittel-gk 1.0 → 1.3–1.5. Das Obergericht (§ 13 Ziff. 1: 100–500k =
 //    3'000–12'000; 500k–1M = 10'000–20'000; >1M = 1,5–4,5 %) liegt systematisch
@@ -61,11 +59,13 @@ const EINS = f(1, 1, 1, 1);
 
 export const MODIFIKATOREN: Record<KantonCode, KantonModifikatoren> = {
   ZH: { vereinfacht: EINS, summarisch: f(0.5, 0.75, 0.2, 0.6667), rechtsmittel: f(0.33, 1, 0.2, 1), artikel: 'GebV OG § 8/§ 12; AnwGebV § 9/§ 13', verifiziert: 'recherche' },
-  BE: { vereinfacht: EINS, summarisch: f(0.1, 1, 0.3, 0.6), rechtsmittel: f(1, 1, 0.2, 0.5), artikel: 'VKD (BSG 161.12) — Berufung/Beschwerde eigene Taxpunkt-Bänder (kein Zuschlag); PKV (BSG 168.811) Art. 5 Abs. 3 (summ. 30–60%) / Art. 7 (RM bis 50%, Beschwerde bis 20%)', verifiziert: 'recherche' },
+  BE: { vereinfacht: EINS, summarisch: f(1, 1, 0.3, 0.6), rechtsmittel: EINS, artikel: 'Art. 5 Abs. 3 PKV (BSG 168.811)', verifiziert: 'recherche' },
+  // SZ, SG, AI, AR, GR, BE: Gerichtskosten und teils Honorar nach eigenem Tarif, siehe
+  // verfahrensart-tarife.ts (RV-22 Teil b, 24.12.2026); Faktoren hier nur noch fürs Honorar.
   // LU, UR, OW: eigene Tarife statt Faktoren, siehe verfahrensart-tarife.ts (RV-22, 24.12.2026).
   LU: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'JusKV (SRL 265) §§ 6, 7, 9, 10, 31', verifiziert: 'recherche' },
   UR: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GGebR (RB 2.3232) Art. 6, 7, 9, 28, 29', verifiziert: 'recherche' },
-  SZ: { vereinfacht: EINS, summarisch: f(1, 1, 0.2, 0.6), rechtsmittel: f(1, 1, 0.2, 0.6), artikel: 'GebO (SRSZ 173.111); GebT (SRSZ 280.411)', verifiziert: 'recherche' },
+  SZ: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GebO (SRSZ 173.111) §§ 33, 34; GebT (SRSZ 280.411) §§ 10–12', verifiziert: 'recherche' },
   OW: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GebOR (GDB 134.15) Art. 9, 14, 35, 35a, 36', verifiziert: 'recherche' },
   NW: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: f(0.667, 0.667, 0.2, 0.6), artikel: 'PKoG (NG 261.2)', verifiziert: 'recherche' },
   GL: { vereinfacht: EINS, summarisch: f(0, 0.5, 1, 1), rechtsmittel: EINS, artikel: 'ZSPKoV (GS III A/5) Art. 3 III («höchstens ½»); EG ZPO Art. 20', verifiziert: 'recherche' },
@@ -75,10 +75,10 @@ export const MODIFIKATOREN: Record<KantonCode, KantonModifikatoren> = {
   BS: { vereinfacht: f(1, 1, 0.667, 1), summarisch: f(1, 1, 0.2, 0.667), rechtsmittel: f(1, 1.5, 0.5, 0.667), artikel: 'GGR (SG 154.810); HoR (SG 291.400) § 5', verifiziert: 'recherche' },
   BL: { vereinfacht: EINS, summarisch: f(0.5, 1, 1, 1), rechtsmittel: f(1, 1, 0.5, 1), artikel: 'GebT (SGS 170.31); Tarifordnung (SGS 178.112)', verifiziert: 'recherche' },
   SH: { vereinfacht: EINS, summarisch: f(0, 0.5, 1, 1), rechtsmittel: EINS, artikel: 'JG (SHR 173.200) Art. 83 II («höchstens ½»)', verifiziert: 'recherche' },
-  AR: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.5), rechtsmittel: f(1, 1, 0.2, 0.75), artikel: 'GebV bGS 233.3 (keine Verfahrensfaktoren); Honorarordnung bGS 145.53 Art. 10 (summ. 10–50%) / Art. 20 (Rechtsmittel 20–50% schriftl., 40–75% mündl.)', verifiziert: 'recherche' },
-  AI: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.5), rechtsmittel: f(1, 1, 0.2, 0.75), artikel: 'GGV (GS 173.810); AnwHV (GS 177.410) Art. 11 (summ. 10–50%) / Art. 26 (Rechtsmittel 20–50% schriftl., 40–75% mündl.)', verifiziert: 'recherche' },
-  SG: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.6), rechtsmittel: f(1, 1, 0.2, 0.75), artikel: 'GKV (sGS 941.12); HonO (sGS 963.75) Art. 16', verifiziert: 'recherche' },
-  GR: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'VGZ (BR 320.210) Pauschale «vor jeder Instanz»; HV (BR 310.250) aufwandbasiert', verifiziert: 'recherche' },
+  AR: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.5), rechtsmittel: f(1, 1, 0.2, 0.75), artikel: 'Anwaltstarif (bGS 145.53) Art. 10 summarisch, Art. 20 Rechtsmittel', verifiziert: 'recherche' },
+  AI: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.5), rechtsmittel: f(1, 1, 0.2, 0.75), artikel: 'AnwHV (GS 177.410) Art. 11 summarisch, Art. 26 Rechtsmittel', verifiziert: 'recherche' },
+  SG: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.6), rechtsmittel: f(1, 1, 0.2, 0.75), artikel: 'HonO (sGS 963.75) Art. 16 summarisch, Art. 26 Rechtsmittel', verifiziert: 'recherche' },
+  GR: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'VGZ (BR 320.210) Art. 4, 5, 11, 12; HV (BR 310.250) ohne Unterscheidung', verifiziert: 'recherche' },
   AG: { vereinfacht: EINS, summarisch: f(1, 1, 0.25, 1), rechtsmittel: f(1, 1, 0.5, 1), artikel: 'GebührD (SAR 662.110); AnwT (SAR 291.150) § 3', verifiziert: 'recherche' },
   TG: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.6), rechtsmittel: f(1.3, 1.5, 0.333, 0.667), artikel: 'VGG (RB 638.1) § 13 Obergericht ~1,5× § 11 Bezirksgericht (Berufungs-Gerichtsgebühr; QS-GP 2.7.2026); AnwT (RB 176.31) § 6 (summ. 10–60%) / § 11 Abs. 2 (RM: Berufung ½ bzw. ⅔, Beschwerde ⅓–½)', verifiziert: 'recherche' },
   TI: { vereinfacht: EINS, summarisch: f(0.5, 0.5, 1, 1), rechtsmittel: f(1, 1, 0.3, 0.6), artikel: 'LTG (RL 178.200); Tariffa onorari (RL 178.310) Art. 11 II', verifiziert: 'recherche' },

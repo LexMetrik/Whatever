@@ -8,6 +8,7 @@
 // Parteientschädigung gesprochen (Engine-Vorschalter). Abnahme David offen (§7).
 
 import type { KantonCode, KantonalerTarif } from './typen';
+import { PE_HINWEIS } from './hinweistexte';
 import type { SockelProzentBand } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
@@ -83,9 +84,9 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 9 PKV (Zuschlag; Grundhonorar Art. 5 nach Streitwert)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.belex.sites.be.ch/app/de/texts_of_law/168.811',
-    hinweis: 'Rahmen je Band; >2 Mio: bis 3,8 % des Streitwerts. Nicht bestimmbar: CHF 400–11 800; summarisch 30–60 %.',
+    hinweis: PE_HINWEIS.BE.v,
     regel: { typ: 'staffel_rahmen', baender: [
-      { grenzeChf: 8000, minChf: 100, maxChf: 3000 },
+      { grenzeChf: 7999.99, minChf: 100, maxChf: 3000 }, // «unter 8 000» (RV-22)
       { grenzeChf: 20000, minChf: 1500, maxChf: 7900 },
       { grenzeChf: 50000, minChf: 3200, maxChf: 15700 },
       { grenzeChf: 100000, minChf: 3900, maxChf: 23700 },
@@ -93,7 +94,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
       { grenzeChf: 600000, minChf: 11800, maxChf: 49200 },
       { grenzeChf: 1000000, minChf: 19700, maxChf: 59000 },
       { grenzeChf: 2000000, minChf: 38500, maxChf: 78700 },
-      { grenzeChf: INF, minChf: 38500, maxProzent: 3.8 },
+      { grenzeChf: INF, minChf: 0, maxProzent: 3.8 }, // «bis zu 3,8%», ohne Untergrenze (RV-22)
     ] },
   },
   LU: {
@@ -141,9 +142,9 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 2 Abs. 1 GebT Rechtsanwälte',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.sz.ch/public/upload/assets/5862/280_411.pdf',
-    hinweis: 'Rahmen je Band; <2000 nach Zeitaufwand (max CHF 1500); >1 Mio: 1–3,5 % des Streitwerts.',
+    hinweis: PE_HINWEIS.SZ.v,
     regel: { typ: 'staffel_rahmen', baender: [
-      { grenzeChf: 2000, minChf: null, maxChf: 1500, hinweis: '< CHF 2000: nach Zeitaufwand (Ansatz 180–220), höchstens CHF 1500' },
+      { grenzeChf: 1999.99, minChf: null, maxChf: 1500, hinweis: 'Streitwert unter CHF 2000: in der Regel nach Zeitaufwand (180–220 je Stunde), höchstens CHF 1500.' }, // § 8 Abs. 1 «weniger als» (RV-22)
       { grenzeChf: 4000, minChf: 440, maxChf: 1650 },
       { grenzeChf: 10000, minChf: 500, maxChf: 2000 },
       { grenzeChf: 20000, minChf: 1100, maxChf: 3300 },
@@ -279,7 +280,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 11 V. über den Anwaltstarif',
     verifiziert: 'doppelt',
     quelleUrl: 'https://ar.clex.ch/app/de/texts_of_law/145.53',
-    hinweis: 'Mittleres Honorar (Fix + % vom Gesamtstreitwert); Art. 11 ±¼; summarisch 10–50 % (Art. 10). Ohne MwSt/Barauslagen.',
+    hinweis: PE_HINWEIS.AR.v,
     regel: { typ: 'staffel_voll_prozent', baender: [
       { bisChf: 5000, fixChf: 500, prozent: 30 },
       { bisChf: 20000, fixChf: 1230, prozent: 15.4 },
@@ -297,7 +298,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 13 Abs. 1 AnwHV',
     verifiziert: 'doppelt',
     quelleUrl: 'https://ai.clex.ch/app/de/texts_of_law/177.410',
-    hinweis: 'Mittleres Honorar (Fix + % vom Gesamtstreitwert); Art. 13 ±¼; summarisch 10–50 % (Art. 11); einzige Instanz +⅕ (Art. 12).',
+    hinweis: PE_HINWEIS.AI.v,
     regel: { typ: 'staffel_voll_prozent', baender: [
       { bisChf: 5000, fixChf: 500, prozent: 30 },
       { bisChf: 20000, fixChf: 1230, prozent: 15.4 },
@@ -315,7 +316,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 17 Abs. 1 HonO',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/963.75',
-    hinweis: 'Verbindlicher Tarif um ein mittleres Honorar (Fix + % vom Gesamtstreitwert), nach Art. 17 um bis zu ±50 % über-/unterschreitbar (Art. 2 HonO); Handels-/Kantonsgericht +20 % (Art. 15); summarisch 10–60 % (Art. 16).',
+    hinweis: PE_HINWEIS.SG.v,
     regel: { typ: 'staffel_voll_prozent', baender: [
       { bisChf: 10000, fixChf: 800, prozent: 26 },
       { bisChf: 30000, fixChf: 2000, prozent: 14 },
@@ -332,7 +333,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 2 i.V.m. Art. 3 HV',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.gr-lex.gr.ch/app/de/texts_of_law/310.250',
-    hinweis: 'Aufwandbasiert: Stundenansatz CHF 210–270 + einmaliger streitwertabhängiger Interessenwertzuschlag (>1 Mio max 2 %). Kein reiner Streitwert-Tarif.',
+    hinweis: PE_HINWEIS.GR.v,
     regel: { typ: 'formel_extern', hinweis: 'Honorar = Zeitaufwand × CHF 210–270 + fakultativer Interessenwertzuschlag (Art. 3 Abs. 2); kein streitwertabhängiger Grundtarif.' },
   },
   AG: {

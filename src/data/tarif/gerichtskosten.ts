@@ -8,6 +8,7 @@
 // reiner Rahmen. %-Tails als minProzent/maxProzent des Streitwerts.
 
 import type { KantonCode, KantonalerTarif } from './typen';
+import { GK_HINWEIS } from './hinweistexte';
 
 const INF = Infinity;
 
@@ -36,9 +37,9 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 5 VKD',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.belex.sites.be.ch/app/de/texts_of_law/161.12',
-    hinweis: 'Rahmen je Band; Festsetzung nach Aufwand/Bedeutung/Leistungsfähigkeit. ≥2 Mio: 0,5–7 % des Streitwerts.',
+    hinweis: GK_HINWEIS.BE.v,
     regel: { typ: 'staffel_rahmen', baender: [
-      { grenzeChf: 10000, minChf: 300, maxChf: 2500 },
+      { grenzeChf: 9999.99, minChf: 300, maxChf: 2500 }, // Art. 38 lit. a «weniger als 10'000» (RV-22)
       { grenzeChf: 30000, minChf: 900, maxChf: 7500 },
       { grenzeChf: 100000, minChf: 1000, maxChf: 20000 },
       { grenzeChf: 500000, minChf: 4000, maxChf: 36000 },
@@ -87,7 +88,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 3 Abs. 2 GebO',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.sz.ch/public/upload/assets/32452/173_111.pdf',
-    hinweis: 'Reiner Rahmen, NICHT streitwert-gestaffelt; Festsetzung nach Bedeutung/Zeitaufwand (Ansatz max. CHF 180/Std.). Einzelrichter (vereinfacht): CHF 100–50 000.',
+    hinweis: GK_HINWEIS.SZ.v,
     regel: { typ: 'rahmen', vonChf: 100, bisChf: 100000 },
   },
   OW: {
@@ -255,7 +256,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 4 Abs. 1 Gebührenordnung',
     verifiziert: 'doppelt',
     quelleUrl: 'https://ar.clex.ch/app/de/texts_of_law/233.3',
-    hinweis: 'Grundrahmen CHF 100–5000; Streitwert-Multiplikator Art. 20: >50k–100k ×2 (max 10 000), >100k–250k ×3 (max 15 000), je +250k +100 %, besonders aufwendig ×4.',
+    hinweis: GK_HINWEIS.AR.v,
     regel: { typ: 'rahmen', vonChf: 100, bisChf: 5000 },
   },
   AI: {
@@ -264,7 +265,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 2 Abs. 1 GGV',
     verifiziert: 'doppelt',
     quelleUrl: 'https://ai.clex.ch/app/de/texts_of_law/173.810',
-    hinweis: 'Grundrahmen CHF 500–6000 (Kollegialgericht); Streitwert-Decke Art. 15 (>50k 200 %, >100k 300 %, je +250k +100 %); Höchstrahmen Art. 45 GOG (90 000, ×4).',
+    hinweis: GK_HINWEIS.AI.v,
     regel: { typ: 'rahmen', vonChf: 500, bisChf: 6000 },
   },
   SG: {
@@ -273,14 +274,14 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 4 Abs. 2 GKV',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/941.12',
-    hinweis: 'Reiner Rahmen (Einzelrichter CHF 500–5000); Art. 11 streitwertabhängige %-Decke (>50k 200 %, >100k 300 %, je +250k +100 %).',
+    hinweis: GK_HINWEIS.SG.v,
     regel: { typ: 'rahmen', vonChf: 500, bisChf: 6000 },
   },
   GR: {
     kanton: 'GR', erlassName: 'V. über die Gerichtsgebühren in Zivilverfahren (VGZ)', erlassNr: 'BR 320.210',
     artikel: 'Art. 3', stand: '1.1.2025', verifiziert: 'doppelt',
     quelleUrl: 'https://www.gr-lex.gr.ch/app/de/texts_of_law/320.210',
-    hinweis: 'Reine Pauschale (keine Streitwert-Staffel); besonders aufwendige Verfahren bis CHF 100 000 (Art. 3 Abs. 2).',
+    hinweis: GK_HINWEIS.GR.v,
     regel: { typ: 'rahmen', vonChf: 3000, bisChf: 30000 },
   },
   AG: {
