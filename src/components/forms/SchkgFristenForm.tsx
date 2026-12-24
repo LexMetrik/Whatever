@@ -115,7 +115,7 @@ export function SchkgFristenForm({ live, vergleich }: {
   });
   const [rechtsstillstand, setRechtsstillstand] = useState<{ an: boolean; von: string; bis: string }>({ an: ausLink.rsAn ?? false, von: ausLink.rsVon ?? '', bis: ausLink.rsBis ?? '' });
 
-  const vorlageMitDauer = !!aktiv && (aktiv.laenge != null || !!aktiv.wartefrist);
+  const vorlageMitDauer = aktiv?.laenge != null;
   // RV-104: Was hier von Hand oder per Link gesetzt ist, gilt, bis DASSELBE Feld oben geändert wird (Sync während
   // des Renderns, Muster «adjusting state»); alles andere kommt von oben. Eine Frist-Vorlage mit eigener Dauer
   // behält sie, was immer oben geschieht. Ohne `live` (Einzelrechner) gelten allein die eigenen Felder.
@@ -150,7 +150,7 @@ export function SchkgFristenForm({ live, vergleich }: {
     setAktiv(p);
     setOverride('');
     setHemmung({ an: false, von: '', bis: '', von2: '', bis2: '' });
-    if (p.laenge != null || p.wartefrist) setEigen((e) => ({ ...e, dauer: false }));
+    if (p.laenge != null) setEigen((e) => ({ ...e, dauer: false }));
     setFelder((f) => ({
       ...f,
       modus: p.modus,

@@ -77,7 +77,10 @@ export function RechnerTagerechner() {
   const [letzterHash, setLetzterHash] = useState(hash);
   if (hash !== letzterHash) {
     setLetzterHash(hash);
-    if (HASH_VERFAHREN[hash]) { setVerfahren(HASH_VERFAHREN[hash]); setEigeneStpo(false); }
+    if (HASH_VERFAHREN[hash]) {
+      setVerfahren(HASH_VERFAHREN[hash]);
+      setEigeneStpo(false); // jeder Weg aus dem Reiter «Allgemein» führt hier durch
+    }
   }
   // Live-Brücke: gültige ÄNDERUNGEN im einfachen Rechner oben fliessen als
   // EIN stabiles Objekt (Referenz aus dem State) in das aktive Voll-Formular —
@@ -108,7 +111,6 @@ export function RechnerTagerechner() {
     const v = FERIEN_VERFAHREN[m.ferien]; // VwVG/BGG: unten kein Formular, der Reiter bleibt (Hinweis unten)
     if (v && m.ferien !== vorher?.ferien && v !== verfahrenRef.current) {
       setVerfahren(v);
-      setEigeneStpo(false);
       navigate({ search: '', hash: v === 'allgemein' ? '' : `#${v}` }, { replace: true });
     }
   }, [navigate]);
@@ -117,7 +119,6 @@ export function RechnerTagerechner() {
     // Query (und damit hydratisierte Eingaben) nicht verwerfen.
     if (v === verfahren) return;
     setVerfahren(v);
-    setEigeneStpo(false);
     // Such-Parameter gehören zum bisherigen Tab — beim manuellen Wechsel
     // fallen sie weg (die Forms hydratisieren ohnehin nur beim Mount).
     navigate({ search: '', hash: v === 'allgemein' ? '' : `#${v}` }, { replace: true });

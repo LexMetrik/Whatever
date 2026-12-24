@@ -118,7 +118,6 @@ const VATER = 'Vaterschaftsklage der Mutter – 1 Jahr';
 const MONAT = 'Monatsfrist (gesetzlich)';
 
 const BGER = 'Beschwerde ans Bundesgericht – 30 Tage';
-const ANTWORT = 'Klageantwort (ordentlich) – richterlich';
 const BERUFUNG = 'Berufung (ordentlich) – 30 Tage';
 const WECHSEL = 'Umgestellt auf Art. 77/78 OR';
 
@@ -195,6 +194,21 @@ describe('Benannte Folgen, Reiter «Allgemein»', () => {
     await klick(d, 'Allgemein (Vertrag/OR)');
     expect(ende(d)).toBe('07.04.2026');
     expect(hinweis(d)).toBeUndefined();
+  });
+  it('unten von Hand «StPO», Vorlage aus der Suche: bleibt StPO; nach einem Reiterwechsel gilt wieder die Wahl oben', async () => {
+    for (const weg of ['Reiter', 'oben'] as const) {
+      const d = await seite();
+      const fristart = () => props(mitOption(d, 'vertraglich')[0]).value;
+      await oben.regime(d, 'keine');
+      await setze(mitOption(d, 'vertraglich')[0], 'stpo');
+      await suche(d, 'Tagesfrist (Kalendertage)');
+      expect(fristart(), weg).toBe('stpo');
+      expect(hinweis(d), weg).toBe('Abweichend vom einfachen Rechner oben: oben «Keine Ferien», hier Art. 90 StPO. ');
+      if (weg === 'Reiter') { await klick(d, 'Zivilprozess (ZPO)'); await klick(d, 'Allgemein (Vertrag/OR)'); }
+      else { await oben.regime(d, 'zpo'); await oben.regime(d, 'keine'); }
+      expect(fristart(), weg).toBe('gesetzlich');
+      expect(hinweis(d), weg).toBeUndefined();
+    }
   });
   it('H1 · oben ZPO, Reiter «Allgemein»: Datum, Dauer und Kanton kommen an, das abweichende Regime steht da', async () => {
     const d = await seite();
@@ -433,6 +447,27 @@ describe('Benannte Folgen, Reiter ZPO und SchKG', () => {
       expect(hinweis(d), ferien).toBeUndefined();
     }
   });
+  it('eigene Dauer unten und Vorlage: die Vorlage ersetzt sie; danach von Hand geändert gilt sie auch über die Abwahl hinaus', async () => {
+    for (const [ferien, label] of [['zpo', BERUFUNG], ['schkg', 'Rechtsvorschlag – 10 Tage']] as const) {
+      const p = [...ZPO_PRESETS, ...PRESETS_SCHKG].find((x) => x.label === label)!;
+      const laenge = (d: Dom) => Number(props(feldUnten.laenge(d)).value);
+      const d = await seite();
+      await oben.laenge(d, 8);
+      await oben.regime(d, ferien);
+      await setze(feldUnten.laenge(d), '7');
+      await setze(vorlage(d), p.key);
+      expect(laenge(d), ferien).toBe(p.laenge);
+      await setze(vorlage(d), '');
+      expect(laenge(d), ferien).toBe(8);
+      expect(hinweis(d), ferien).toBeUndefined();
+      await setze(vorlage(d), p.key);
+      await setze(feldUnten.laenge(d), '25');
+      await oben.laenge(d, 45);
+      expect(hinweis(d), ferien).toContain('Dauer oben 45 Tage, hier 25 Tage');
+      await setze(vorlage(d), '');
+      expect(hinweis(d), ferien).toContain('Dauer oben 45 Tage, hier 25 Tage');
+    }
+  });
   it('gleiche Werte, weitere Angaben unten: nur das abweichende Fristende steht da (SchKG Ferienzustellung, ZPO ohne Gerichtshinweis)', async () => {
     const d = await seite();
     await oben.start(d, '2025-12-23');
@@ -652,8 +687,8 @@ describe('Invariante über Zufallsfolgen', () => {
       };
       const waehle = (v: Vorlage) => {
         z.vorlage = v;
-        if (v.dauer || v.doppel) delete z.eigen.dauer;
-        else if (!v.info) { // ohne eigene Länge setzt sie im Feld unten nur «Tage» (wie im Einzelrechner)
+        if (v.dauer) delete z.eigen.dauer;
+        else if (!v.info && !v.doppel) { // ohne eigene Länge setzt sie im Feld unten nur «Tage» (wie im Einzelrechner)
           z.beispiel = { ...z.beispiel, einheit: 'tage' };
           if (z.eigen.dauer) z.eigen.dauer = { ...z.eigen.dauer, einheit: 'tage' };
         }
@@ -676,7 +711,7 @@ describe('Invariante über Zufallsfolgen', () => {
         if (wechsel && ziel && ziel !== z.reiter) { oeffne(ziel); return; }
         if (anders.has('start')) delete z.eigen.start;
         if (anders.has('kanton')) delete z.eigen.kanton;
-        if ((anders.has('laenge') || anders.has('einheit')) && !z.vorlage?.dauer && !z.vorlage?.doppel) delete z.eigen.dauer;
+        if ((anders.has('laenge') || anders.has('einheit')) && !z.vorlage?.dauer) delete z.eigen.dauer;
         if (wechsel && z.eigen.regime && (z.eigen.regime.stpo ? z.ferien === 'keine' : z.ferien === 'stpo')) delete z.eigen.regime;
       };
       for (let n = 0; n < SCHRITTE; n++) {
@@ -710,7 +745,7 @@ describe('Invariante über Zufallsfolgen', () => {
           await (v.reiter === 'allgemein' ? klick(d, v.label) : setze(wahl, v.key));
           waehle(v);
         } else if (art === 'abwahl') {
-          if (!z.vorlage) continue;
+          if (!z.vorlage || (z.reiter === 'allgemein' && !knopf(d, z.vorlage.label))) continue; // im StPO-Modus nicht angeboten
           spur.push('Vorlage weg');
           if (z.reiter !== 'allgemein') { await setze(vorlage(d), ''); z.vorlage = null; } else {
             await klick(d, z.vorlage.label);

@@ -68,7 +68,7 @@ const DISCLAIMER_STPO =
   'Der Rechner ermittelt das Fristende ab dem eingegebenen Startdatum; den Fristbeginn ' +
   '(z. B. Zustellfiktionen) bestimmt er nicht. Im Strafverfahren gibt es keine Gerichtsferien (Art. 89 Abs. 2 StPO).';
 
-const CHIP = 'lc-chip lc-hover-akzent aria-pressed:bg-well aria-pressed:font-semibold aria-pressed:text-ink-900';
+const CHIP_GEWAEHLT = 'aria-pressed:bg-well aria-pressed:font-semibold aria-pressed:text-ink-900';
 
 // Mechanik-Presets seit FE-3 in lib/allgemeineFrist.ts (MECHANIK_PRESETS) —
 // der Preset-Index des Tagerechners listet sie von dort (§5).
@@ -391,7 +391,7 @@ export function AllgemeineFristForm({ live, obenLeer = false, onEigeneStpo, eige
               // Kontext (kein stiller Wechsel nach OR); der Preset ohne Verschiebung wird dort gar nicht
               // angeboten (mechanikPresetsFuer).
               <button type="button" key={p.label} onClick={() => waehleVorlage(mechanikVorlage(p))} aria-pressed={gewaehlt(p.key)}
-                title={p.info} className={CHIP}>{p.label}</button>
+                title={p.info} className={`lc-chip lc-hover-akzent ${CHIP_GEWAEHLT}`}>{p.label}</button>
             ))}
           </div>
           {/* Fach-Presets Familienrecht & Status (gebaut 10.6.2026, Bauspez.
@@ -402,7 +402,7 @@ export function AllgemeineFristForm({ live, obenLeer = false, onEigeneStpo, eige
             <span className="lc-overline lc-overline-soft">Familienrecht &amp; Status:</span>
             {FAM_STATUS_PRESETS.map((p) => (
               <button type="button" key={p.label} onClick={() => waehleVorlage(famVorlage(p))} aria-pressed={gewaehlt(p.key)}
-                title={`${p.norm} — ${p.info}`} className={CHIP}>{p.label}</button>
+                title={`${p.norm} — ${p.info}`} className={`lc-chip lc-hover-akzent ${CHIP_GEWAEHLT}`}>{p.label}</button>
             ))}
           </div>
           {vorlageGegenStpo && (
