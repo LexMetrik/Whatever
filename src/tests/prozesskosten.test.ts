@@ -596,11 +596,13 @@ describe('RV-21 Tarifstaffeln an den Bandgrenzen ± 1', () => {
     for (const [sw, soll] of NE) expect(betrag(entscheid('NE', sw).gerichtskosten), `NE ${sw}`).toBe(soll);
   });
 
-  it('NE: Rechenweg im Bericht ist bei Rappen-Streitwerten nachrechenbar, ganze Franken unverändert (H7)', () => {
+  it('NE: Rechenweg im Bericht ist nachrechenbar: Zwischenwerte ungerundet, bei Rappen und ganzen Franken (H7, A2)', () => {
     const weg = (sw: number) => prozesskostenBericht(entscheid('NE', sw)).rechenweg[0].zwischenergebnis.replace(/’/g, "'");
     expect(weg(42666.6)).toBe("CHF 4'370 (Sockel CHF 4'000; 3 % auf CHF 12'666.60 (Überschuss über CHF 30'000) = CHF 379.998; Ergebnis auf CHF 10 abgerundet: 4'370.)");
     expect(weg(7499999.99)).toContain("4 % auf CHF 7'499'999.99 = CHF 299'999.9996; Ergebnis auf CHF 10 abgerundet: 299'990.");
-    expect(weg(42666)).toBe("CHF 4'370 (Sockel CHF 4'000; 3 % auf CHF 12'666 (Überschuss über CHF 30'000) = CHF 380; Ergebnis auf CHF 10 abgerundet: 4'370.)");
+    expect(weg(42666)).toBe("CHF 4'370 (Sockel CHF 4'000; 3 % auf CHF 12'666 (Überschuss über CHF 30'000) = CHF 379.98; Ergebnis auf CHF 10 abgerundet: 4'370.)");
+    expect(weg(29999)).toBe("CHF 3'890 (13 % auf CHF 29'999 = CHF 3'899.87; Ergebnis auf CHF 10 abgerundet: 3'890.)");
+    expect(weg(12000)).toBe("CHF 1'560 (13 % auf CHF 12'000 = CHF 1'560; Ergebnis auf CHF 10 abgerundet: 1'560.)");
   });
 
   it('TG: Parteientschädigung mit Richtpunkt nach Streitwert, über 2 Mio bis 3 % (§ 5 Abs. 1/2, RB 176.31, Fassung 1.1.2025)', () => {
@@ -627,5 +629,9 @@ describe('RV-21 Tarifstaffeln an den Bandgrenzen ± 1', () => {
     expect(GERICHTSKOSTEN.SH.hinweis).toContain('5 % des Streitwerts');
     expect(GERICHTSKOSTEN.TI.hinweis).toContain('1 % des Streitwerts');
     expect(PARTEIENTSCHAEDIGUNG.TG.hinweis).toContain('3 % des Streitwerts');
+  });
+
+  it('TG: Hinweis nennt den Vorbehalt zur Schlichtung (§ 5 Abs. 4 i.V.m. § 7 Abs. 1 Ziff. 1 AnwT, H8)', () => {
+    expect(PARTEIENTSCHAEDIGUNG.TG.hinweis).toContain('Schlichtung im Grundhonorar inbegriffen (§ 5 Abs. 4), vorbehältlich Zuschlag für die Teilnahme an der Schlichtungsverhandlung (§ 7 Abs. 1 Ziff. 1).');
   });
 });
