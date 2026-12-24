@@ -83,16 +83,16 @@ const DEFAULTS: FormState = {
 // Form liest/teilt, der Preset-Index des Tagerechners baut dieselben Links).
 
 export function SchkgFristenForm({ live, vergleich }: {
-  /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die oben
-   *  BERÜHRTEN Felder überschreiben die geteilten Felder hier, damit der
-   *  Rechenweg automatisch mitrechnet. */
+  /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die Werte des
+   *  einfachen Rechners oben, damit der Rechenweg automatisch mitrechnet.
+   *  `beruehrt`: die mit DIESER Meldung geänderten Felder. */
   live?: EinfacheFristMeldung;
   /** Tagerechner: Hinweis auf Abweichungen vom einfachen Rechner oben. Nur dieses Formular kennt sein
    *  Stillstand-Regime und die zwei Fristen eines «frühestens/spätestens»-Presets. */
   vergleich?: (hier: HierGerechnet) => ReactNode;
 } = {}) {
   const ausLink = usePermalinkFelder(SCHKG_LINK_SPEC);
-  const [form, setForm] = useState<FormState>(() => ({
+  const [felder, setFelder] = useState<FormState>(() => ({
     ...DEFAULTS,
     kanton: getStandardKanton(), // Standard-Kanton (Einstellungen); Permalink unten geht vor
     ...(ausLink.ereignis ? { ereignis: ausLink.ereignis } : {}),
@@ -115,45 +115,43 @@ export function SchkgFristenForm({ live, vergleich }: {
   });
   const [rechtsstillstand, setRechtsstillstand] = useState<{ an: boolean; von: string; bis: string }>({ an: ausLink.rsAn ?? false, von: ausLink.rsVon ?? '', bis: ausLink.rsBis ?? '' });
 
-  // Live-Brücke: Sync während des Renderns (Muster «adjusting state»);
-  // Referenzvergleich genügt, die Seite hält `live` im State. Anwendungsregel
-  // (GP-Befund B2): oben Berührtes gewinnt immer; Unberührtes füllt nur
-  // Felder, die hier weder aus dem Permalink stammen noch von Hand geändert
-  // wurden. Der aktive Preset fällt nur bei echter Wert-Änderung.
-  const ausLinkFelder = { ereignis: !!ausLink.ereignis, laenge: ausLink.laenge != null, einheit: !!ausLink.einheit, kanton: !!ausLink.kanton };
-  // Mount-Stand als einmaliger State-Snapshot (kein Ref — Refs sind im
-  // Render tabu, react-hooks/refs); nie aktualisiert, nur Vergleichsbasis.
-  const [mountForm] = useState(form);
-  const ZUORDNUNG = { start: 'ereignis', laenge: 'laenge', einheit: 'einheit', kanton: 'kanton' } as const;
-  const [letzterLive, setLetzterLive] = useState<EinfacheFristMeldung | undefined>(undefined);
+  const vorlageMitDauer = !!aktiv && (aktiv.laenge != null || !!aktiv.wartefrist);
+  // RV-104: Was hier von Hand oder per Link gesetzt ist, gilt, bis DASSELBE Feld oben geändert wird (Sync während
+  // des Renderns, Muster «adjusting state»); alles andere kommt von oben. Eine Frist-Vorlage mit eigener Dauer
+  // behält sie, was immer oben geschieht. Ohne `live` (Einzelrechner) gelten allein die eigenen Felder.
+  const [eigen, setEigen] = useState({ ereignis: !!ausLink.ereignis, kanton: !!ausLink.kanton, dauer: ausLink.laenge != null && !aktiv });
+  const [letzterLive, setLetzterLive] = useState(live);
   if (live && live !== letzterLive) {
     setLetzterLive(live);
-    const n = { ...form };
-    let geaendert = false;
-    (['start', 'laenge', 'einheit', 'kanton'] as const).forEach((k) => {
-      const feld = ZUORDNUNG[k];
-      // Einheit: der einfache Rechner bietet im SchKG-Regime keine Wochen
-      // an (einheitEffektiv) — der Cast engt denselben Wert nur typseitig ein.
-      const wert = k === 'einheit' ? (live.werte.einheit as SchkgEinheit) : live.werte[k];
-      if (live.beruehrt.includes(k) || (!ausLinkFelder[feld] && form[feld] === mountForm[feld])) {
-        if (n[feld] !== wert) { (n as Record<string, unknown>)[feld] = wert; geaendert = true; }
-      }
+    const neu = (...k: EinfacheFristMeldung['beruehrt']) => k.some((x) => live.beruehrt.includes(x));
+    setEigen({
+      ereignis: eigen.ereignis && !neu('start'), kanton: eigen.kanton && !neu('kanton'),
+      dauer: eigen.dauer && (vorlageMitDauer || !neu('laenge', 'einheit')),
     });
-    if (geaendert) {
-      setForm(n);
-      setAktiv(null);
-    }
   }
+  const form: FormState = live ? {
+    ...felder,
+    ...(eigen.ereignis ? {} : { ereignis: live.werte.start }),
+    ...(eigen.kanton ? {} : { kanton: live.werte.kanton }),
+    // Das SchKG-Formular führt keine Wochen: dieselbe Dauer in Kalendertagen, der Hinweis nennt beides.
+    ...(eigen.dauer || vorlageMitDauer ? {} : live.werte.einheit === 'wochen'
+      ? { laenge: 7 * live.werte.laenge, einheit: 'tage' } : { laenge: live.werte.laenge, einheit: live.werte.einheit }),
+  } : felder;
 
   const pk = usePaneKlasse();
-  const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }));
+  const set = <K extends keyof FormState>(k: K, v: FormState[K]) => {
+    const dauer = k === 'laenge' || k === 'einheit';
+    setFelder((f) => ({ ...f, ...(dauer ? { laenge: form.laenge, einheit: form.einheit } : {}), [k]: v }));
+    if (dauer || k === 'ereignis' || k === 'kanton') setEigen((e) => ({ ...e, [dauer ? 'dauer' : k]: true }));
+  };
   const presetsDerPhase = PRESETS_SCHKG.filter((p) => p.phase === phase);
 
   const ladePreset = (p: SchkgPreset) => {
     setAktiv(p);
     setOverride('');
     setHemmung({ an: false, von: '', bis: '', von2: '', bis2: '' });
-    setForm((f) => ({
+    if (p.laenge != null || p.wartefrist) setEigen((e) => ({ ...e, dauer: false }));
+    setFelder((f) => ({
       ...f,
       modus: p.modus,
       fristnatur: p.fristnatur,

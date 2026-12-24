@@ -78,9 +78,9 @@ const DEFAULTS: ZpoInput = {
 
 
 export function ZpoFristenForm({ live, vergleich }: {
-  /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die oben
-   *  BERÜHRTEN Felder überschreiben die geteilten Felder hier, damit der
-   *  Rechenweg automatisch mitrechnet. */
+  /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die Werte des
+   *  einfachen Rechners oben, damit der Rechenweg automatisch mitrechnet.
+   *  `beruehrt`: die mit DIESER Meldung geänderten Felder. */
   live?: EinfacheFristMeldung;
   /** Tagerechner: Hinweis auf Abweichungen vom einfachen Rechner oben. Nur dieses Formular weiss, wonach es rechnet
    *  (BGG-Preset, Verfahrensart). */
@@ -89,7 +89,7 @@ export function ZpoFristenForm({ live, vergleich }: {
   const pk = usePaneKlasse();
   // Permalink einmalig lesen (lazy, validiert) — speist die Initialwerte.
   const ausLink = usePermalinkFelder(ZPO_LINK_SPEC);
-  const [form, setForm] = useState<ZpoInput>(() => ({
+  const [felder, setFelder] = useState<ZpoInput>(() => ({
     ...DEFAULTS,
     kanton: getStandardKanton(), // Standard-Kanton (Einstellungen); Permalink unten geht vor
     ...(ausLink.ereignis ? { ereignis: ausLink.ereignis } : {}),
@@ -128,41 +128,39 @@ export function ZpoFristenForm({ live, vergleich }: {
     laenge: ausLink.erstreckungLaenge ?? 10,
   });
 
-  // Live-Brücke: Sync während des Renderns (Muster «adjusting state»);
-  // Referenzvergleich genügt, die Seite hält `live` im State. Anwendungsregel
-  // (GP-Befund B2): oben Berührtes gewinnt immer; Unberührtes füllt nur
-  // Felder, die hier weder aus dem Permalink stammen noch von Hand geändert
-  // wurden. Der Preset-Hinweis fällt nur bei echter Wert-Änderung (Muster
-  // presetPasst, Bug-Check 10.6.2026: kein Hinweis neben fremder Rechnung).
-  const ausLinkFelder = { ereignis: !!ausLink.ereignis, laenge: ausLink.laenge != null, einheit: !!ausLink.einheit, kanton: !!ausLink.kanton };
-  // Mount-Stand als einmaliger State-Snapshot (kein Ref — Refs sind im
-  // Render tabu, react-hooks/refs); nie aktualisiert, nur Vergleichsbasis.
-  const [mountForm] = useState(form);
-  const ZUORDNUNG = { start: 'ereignis', laenge: 'laenge', einheit: 'einheit', kanton: 'kanton' } as const;
-  const [letzterLive, setLetzterLive] = useState<EinfacheFristMeldung | undefined>(undefined);
+  const aktPreset = PRESETS.find((p) => p.key === presetKey);
+  const vorlageMitDauer = aktPreset?.laenge != null;
+  // RV-104: Was hier von Hand oder per Link gesetzt ist, gilt, bis DASSELBE Feld oben geändert wird (Sync während
+  // des Renderns, Muster «adjusting state»); alles andere kommt von oben. Eine Frist-Vorlage mit eigener Dauer
+  // behält sie, was immer oben geschieht. Ohne `live` (Einzelrechner) gelten allein die eigenen Felder.
+  const [eigen, setEigen] = useState({ ereignis: !!ausLink.ereignis, kanton: !!ausLink.kanton, dauer: ausLink.laenge != null && !linkPreset });
+  const [letzterLive, setLetzterLive] = useState(live);
   if (live && live !== letzterLive) {
     setLetzterLive(live);
-    const n = { ...form };
-    let geaendert = false;
-    (['start', 'laenge', 'einheit', 'kanton'] as const).forEach((k) => {
-      const feld = ZUORDNUNG[k];
-      if (live.beruehrt.includes(k) || (!ausLinkFelder[feld] && form[feld] === mountForm[feld])) {
-        if (n[feld] !== live.werte[k]) { (n as Record<string, unknown>)[feld] = live.werte[k]; geaendert = true; }
-      }
+    const neu = (...k: EinfacheFristMeldung['beruehrt']) => k.some((x) => live.beruehrt.includes(x));
+    setEigen({
+      ereignis: eigen.ereignis && !neu('start'), kanton: eigen.kanton && !neu('kanton'),
+      dauer: eigen.dauer && (vorlageMitDauer || !neu('laenge', 'einheit')),
     });
-    if (geaendert) {
-      setForm(n);
-      setPresetKey('');
-      setPresetHinweis(null);
-    }
   }
+  const form: ZpoInput = live ? {
+    ...felder,
+    ...(eigen.ereignis ? {} : { ereignis: live.werte.start }),
+    ...(eigen.kanton ? {} : { kanton: live.werte.kanton }),
+    ...(eigen.dauer || vorlageMitDauer ? {} : { laenge: live.werte.laenge, einheit: live.werte.einheit }),
+  } : felder;
 
-  const set = <K extends keyof ZpoInput>(k: K, v: ZpoInput[K]) => setForm((f) => ({ ...f, [k]: v }));
+  const set = <K extends keyof ZpoInput>(k: K, v: ZpoInput[K]) => {
+    const dauer = k === 'laenge' || k === 'einheit';
+    setFelder((f) => ({ ...f, ...(dauer ? { laenge: form.laenge, einheit: form.einheit } : {}), [k]: v }));
+    if (dauer || k === 'ereignis' || k === 'kanton') setEigen((e) => ({ ...e, [dauer ? 'dauer' : k]: true }));
+  };
   const presetsDerPhase = PRESETS.filter((p) => p.phase === phase);
   const ladePreset = (p: ZpoPreset) => {
     setPresetKey(p.key);
     setPresetHinweis(p.hinweis ?? null);
-    setForm((f) => ({ ...f, einheit: p.einheit, verfahren: p.verfahren, fristnatur: p.fristnatur, ...(p.laenge != null ? { laenge: p.laenge } : {}) }));
+    if (p.laenge != null) setEigen((e) => ({ ...e, dauer: false }));
+    setFelder((f) => ({ ...f, einheit: p.einheit, verfahren: p.verfahren, fristnatur: p.fristnatur, ...(p.laenge != null ? { laenge: p.laenge } : {}) }));
     setErstreckungAn(false);
   };
 
@@ -177,9 +175,8 @@ export function ZpoFristenForm({ live, vergleich }: {
   // (Art. 45 Abs. 2 BGG), nicht am Gerichtsort (Art. 142 Abs. 3 ZPO). Die
   // ZPO-Engine bleibt unberührt (§1/§4: getrennte Regeln). Massgeblich ist das
   // GEWÄHLTE Preset (nicht nur `presetPasst`): auch mit geänderter Länge bleibt
-  // es eine BGG-Frist; ein Phasen-/Presetwechsel oder die Live-Brücke setzt
-  // presetKey zurück und damit auf die ZPO-Rechnung.
-  const aktPreset = PRESETS.find((p) => p.key === presetKey);
+  // es eine BGG-Frist; ein Phasen-/Presetwechsel setzt presetKey zurück und
+  // damit auf die ZPO-Rechnung.
   const bggPreset = aktPreset?.engine === 'bgg';
   // RL-20/F1-04: Presets ohne Art.-145-Abs.-3-Hinweisregel (Arrestprosekution)
   // — nur solange die Verfahrensart des Presets gewählt ist.
