@@ -10,12 +10,12 @@
 // Grundlage/Verifikation: bibliothek/recherche/prozesskosten-zpo-95-96.md.
 
 import type { Berechnungsergebnis, Rechenschritt, Normverweis } from '../types/legal';
-import { chfGanz } from './format';
+import { chfBedingt, chfGanz } from './format';
 import { auswertenTarif, skaliereErgebnis, type TarifErgebnis } from './tarif/staffel';
 import { MODIFIKATOREN, type Faktor } from '../data/tarif/modifikatoren';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
 import { SCHLICHTUNG } from '../data/tarif/schlichtung';
-import { PARTEIENTSCHAEDIGUNG } from '../data/tarif/parteientschaedigung';
+import { PARTEIENTSCHAEDIGUNG, RICHTPUNKT_GRUNDLAGE } from '../data/tarif/parteientschaedigung';
 import { KANTONE, MWST_NORMALSATZ_PROZENT, type KantonCode, type KantonalerTarif } from '../data/tarif/typen';
 import {
   BGER_GERICHTSKOSTEN, BGER_GERICHTSKOSTEN_REDUZIERT, BGER_GERICHTSKOSTEN_OHNE_VERMOEGEN,
@@ -110,6 +110,8 @@ interface TarifQuelle {
   kriterien?: string[];
   /** Bezeichnung der Bemessungsnorm, aus der `kriterien` stammen. */
   kriterienNorm?: string;
+  /** Norm des interpolierten Richtpunkts (nur Tarife mit `interpoliert`). */
+  richtpunktNorm?: string;
 }
 
 export interface PostenErgebnis {
@@ -298,6 +300,15 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const istSpanne = (p: PostenErgebnis) => !p.kostenlos && p.ergebnis !== undefined && !p.ergebnis.deterministisch;
   if (istSpanne(gerichtskosten) || istSpanne(parteientschaedigung)) {
     hinweise.push('Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif.');
+  }
+
+  // RV-21: Norm, Tarifhinweis «interpoliert» und Annahme nur, wo ein Richtpunkt
+  // ausgewiesen ist (nicht skaliert, nicht Schlichtung, nicht im offenen Band).
+  const grundlage = nv ? undefined : RICHTPUNKT_GRUNDLAGE[e.kanton];
+  if (grundlage && richtpunktText(parteientschaedigung)) {
+    const q = parteientschaedigung.quelle;
+    parteientschaedigung = { ...parteientschaedigung, quelle: { ...q, richtpunktNorm: grundlage.norm, hinweis: [q.hinweis, grundlage.hinweis].filter(Boolean).join(' ') } };
+    if (grundlage.annahme && e.streitwertCHF <= grundlage.annahme.bisStreitwertChf) hinweise.push(grundlage.annahme.text);
   }
 
   return { kanton: e.kanton, streitwertCHF: e.streitwertCHF, phase: e.phase, materie: e.materie, gerichtskosten, parteientschaedigung, hinweise };
@@ -639,7 +650,7 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
       ? ` (${p.ergebnis.schritte.join('; ')})` : '';
     const zwischen = p.kostenlos ? `keine Kosten — ${p.kostenlosGrund ?? ''}`
       : p.schlichtungspauschale ? 'Schlichtungspauschale (separater kantonaler Tarif, hier nicht beziffert)'
-      : `${postenText(p)}${detail}`;
+      : [`${postenText(p)}${detail}`, richtpunktText(p)].filter(Boolean).join('; ');
     return {
       beschreibung: `${titel}: ${p.quelle.erlassName} (${p.quelle.erlassNr}), ${p.quelle.artikel}, Stand ${p.quelle.stand}${p.quelle.verifiziert === 'recherche' ? ' — nicht abgenommen' : ''}`,
       zwischenergebnis: zwischen,
@@ -772,6 +783,15 @@ export function vergleichAlleKantone(
   instanz?: Instanz, verfahren?: Verfahrensart, nichtVermoegensrechtlich?: boolean,
 ): ProzesskostenErgebnis[] {
   return KANTONE.map((kanton) => berechneProzesskosten({ kanton, streitwertCHF, phase, materie, instanz, verfahren, nichtVermoegensrechtlich }));
+}
+
+/** Anzeige-Hilfe: interpolierter Richtpunkt innerhalb des Rahmens mit Norm, für
+ *  Karte und Bericht dieselbe Zeile (§5). `null`, wenn der Posten keinen trägt
+ *  (kein interpolierender Tarif, offenes Band oder skalierter Rahmen). */
+export function richtpunktText(p: PostenErgebnis): string | null {
+  const e = p.ergebnis;
+  if (p.kostenlos || !e || e.deterministisch || e.richtpunktChf === undefined) return null;
+  return `Richtpunkt nach Streitwert${p.quelle.richtpunktNorm ? `, ${p.quelle.richtpunktNorm}` : ''}: ${chfBedingt(e.richtpunktChf)}`;
 }
 
 /** Anzeige-Hilfe: ein PostenErgebnis als kurzer Text (Betrag, Spanne oder

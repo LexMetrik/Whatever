@@ -1,8 +1,8 @@
 {
  "erlass": "DESV",
  "abdeckung": {
-  "fussnoten": 51,
-  "ereignis": 47,
+  "fussnoten": 52,
+  "ereignis": 48,
   "referenz": 4,
   "unparsed": 0
  },
@@ -470,6 +470,19 @@
   "23": {
    "giltSeit": "2017-01-01",
    "ereignisse": [
+    {
+     "typ": "berichtigt",
+     "datum": null,
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 647",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/647"
+      }
+     ],
+     "absatz": "4",
+     "item": null
+    },
     {
      "typ": "fassung",
      "datum": "2017-01-01",

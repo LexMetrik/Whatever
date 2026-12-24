@@ -1,11 +1,11 @@
 {
- "erzeugt": "2026-09-14",
- "stand": "2024-07-01",
- "fassungsToken": "20240701",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-11-01",
+ "fassungsToken": "20261101",
  "kopf": {
   "srNummer": "951.131",
   "titel": "Verordnung zum Bundesgesetz über die Schweizerische Nationalbank",
-  "erlassdatum": "vom 18. März 2004 (Stand am 1. Juli 2024)",
+  "erlassdatum": "vom 18. März 2004 (Stand am 1. November 2026)",
   "praeambel": [
    {
     "rolle": "autor",
@@ -39,7 +39,8 @@
     "links": [
      {
       "label": "SR <b>951.11</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/2004/221"
+      "url": "https://fedlex.data.admin.ch/eli/cc/2004/221",
+      "rs": "951.11"
      }
     ],
     "absatz": null,
@@ -94,7 +95,8 @@
      "links": [
       {
        "label": "SR <b>952.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/51/117_121_129"
+       "url": "https://fedlex.data.admin.ch/eli/cc/51/117_121_129",
+       "rs": "952.0"
       }
      ],
      "absatz": "1",
@@ -126,7 +128,8 @@
      "links": [
       {
        "label": "SR <b>954.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2018/801"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2018/801",
+       "rs": "954.1"
       }
      ],
      "absatz": "1",
@@ -171,7 +174,8 @@
      "links": [
       {
        "label": "SR <b>951.31</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2006/822"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2006/822",
+       "rs": "951.31"
       }
      ],
      "absatz": "1",
@@ -203,7 +207,8 @@
      "links": [
       {
        "label": "SR <b>961.01</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2005/734"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2005/734",
+       "rs": "961.01"
       }
      ],
      "absatz": "1",
@@ -222,7 +227,8 @@
      "links": [
       {
        "label": "SR <b>831.40</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1983/797_797_797"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1983/797_797_797",
+       "rs": "831.40"
       }
      ],
      "absatz": "1",
@@ -254,7 +260,8 @@
      "links": [
       {
        "label": "SR <b>958.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853",
+       "rs": "958.1"
       }
      ],
      "absatz": "1",
@@ -410,7 +417,8 @@
      "links": [
       {
        "label": "SR <b>952.03</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2012/629"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2012/629",
+       "rs": "952.03"
       }
      ],
      "absatz": "1",
@@ -455,7 +463,8 @@
      "links": [
       {
        "label": "SR <b>952.024.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2019/760"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2019/760",
+       "rs": "952.024.1"
       }
      ],
      "absatz": "3",
@@ -647,11 +656,13 @@
      "links": [
       {
        "label": "SR <b>235.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2022/568"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2022/568",
+       "rs": "235.11"
       },
       {
        "label": "SR <b>170.512</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2004/745"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2004/745",
+       "rs": "170.512"
       }
      ],
      "absatz": "3",
@@ -705,7 +716,8 @@
      "links": [
       {
        "label": "SR <b>152.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1999/354"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1999/354",
+       "rs": "152.1"
       }
      ],
      "absatz": "2",
@@ -818,7 +830,8 @@
      "links": [
       {
        "label": "SR <b>952.024.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2019/760"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2019/760",
+       "rs": "952.024.1"
       }
      ],
      "absatz": "3",
@@ -1014,7 +1027,8 @@
      "links": [
       {
        "label": "SR <b>958.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853",
+       "rs": "958.1"
       }
      ],
      "absatz": "1",
@@ -1051,7 +1065,8 @@
      "links": [
       {
        "label": "SR <b>958.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853",
+       "rs": "958.1"
       }
      ],
      "absatz": null,
@@ -1248,7 +1263,8 @@
      "links": [
       {
        "label": "SR <b>958.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2015/854"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2015/854",
+       "rs": "958.11"
       }
      ],
      "absatz": "4",
@@ -1614,7 +1630,8 @@
      "links": [
       {
        "label": "SR <b>958.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853",
+       "rs": "958.1"
       }
      ],
      "absatz": "3",
@@ -1687,7 +1704,8 @@
      "links": [
       {
        "label": "SR <b>956.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2008/736"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2008/736",
+       "rs": "956.1"
       }
      ],
      "absatz": "2",
@@ -1732,7 +1750,8 @@
      "links": [
       {
        "label": "SR <b>958.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853",
+       "rs": "958.1"
       }
      ],
      "absatz": "1",
@@ -1809,7 +1828,8 @@
      "links": [
       {
        "label": "SR <b>958.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2015/853",
+       "rs": "958.1"
       }
      ],
      "absatz": "1",

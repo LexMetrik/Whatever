@@ -1,9 +1,26 @@
 {
   "erlassKey": "SKV",
   "sr": "741.013",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/723",
+      "dateDocument": "2026-11-25",
+      "roFundstelle": "AS 2026 723",
+      "titelDe": "Verordnung vom 25. November 2026 über das Informationssystem Strassenverkehrskontrollen (ISKV)",
+      "titelFr": "Ordonnance du 25 novembre 2026 sur le système d’information relatif aux contrôles de la circulation routière (OSICR)",
+      "titelIt": "Ordinanza del 25 novembre 2026 concernente il sistema d’informazione sui controlli della circolazione stradale (OSICC)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung",
+        "aufhebung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/723/de",
+      "sha": "b721e8434f1a1e4433e3f4a8ce66b23d60f6a688970de6072e12d14d10b72243"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-01-01",
@@ -204,5 +221,5 @@
       "sha": "e7d73413bbccb8297ef731bec08d9265e524e055f6d815c9e6cbfb45c294e72f"
     }
   ],
-  "sha": "a8692bf52c64d9bd185a392ed7bb89c962161dcafd7615e3e0a15d94eee0097b"
+  "sha": "b8b8df83233e6d223dd32262aa8db38431d8a0ad84ced15282bfce6c803702a8"
 }

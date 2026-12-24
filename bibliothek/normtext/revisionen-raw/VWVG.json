@@ -469,6 +469,38 @@
         "type": "literal",
         "value": "Decreto federale concernente l'approvazione e l'attuazione della Convenzione n. 94 del Consiglio d'Europa sulla notificazione all'estero dei documenti in materia amministrativa"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "172.021"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/663"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2029-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2025-09-26"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Bundesgesetz über die Zustellung von Sendungen an Wochenenden und Feiertagen"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Loi fédérale sur les notifications d’actes le week-end et les jours fériés"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Legge federale sulla notificazione della posta nei fine settimana e nei giorni festivi"
+      }
     }
   ],
   "aStaende": [
@@ -511,7 +543,8 @@
     "2020-04-01",
     "2021-01-01",
     "2022-07-01",
-    "2027-01-01"
+    "2027-01-01",
+    "2029-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {},
@@ -795,6 +828,11 @@
         "typ": 1,
         "datum": "2027-01-01",
         "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/663",
+        "typ": 1,
+        "datum": "2029-01-01"
       }
     ],
     "ocStamm": {

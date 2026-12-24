@@ -1,12 +1,12 @@
 {
  "zaehler":{"2":[2,0],"3":[24,0],"4":[3,0],"5":[283,0],"6":[1,0],"7":[25,0],"8":[202,0],"9":[451,0],"10":[97,0],"11":[30,0],"12":[16,0],"13":[208,0],"14":[11,0],"15":[9,0],"16":[47,0],"17":[14,0],"18":[2,0],"19":[11,0],"20":[3,0],"21":[4,0],"22":[26,0],"23":[3,0],"24":[8,0],"25":[23,0],"26":[43,0],"27":[52,0],"28":[8,0],"29":[640,0],"30":[107,0],"31":[130,0],"32":[136,0],"33":[3,0],"34":[27,0],"35":[16,0],"36":[210,0],"37":[3,0],"38":[6,0],"39":[4,0],"41":[10,0],"42":[7,0],"43":[3,0],"44":[7,0],"46":[13,0],"47":[14,0],"48":[4,0],"49":[55,0],"50":[16,0],"51":[7,0],"52":[2,0],"54":[4,0],"56":[1,0],"57":[1,0],"59":[3,0],"62":[8,0],"63":[1,0],"67":[2,0],"69":[1,0],"72":[3,0],"73":[4,0],"74":[6,0],"75":[10,0],"76":[4,0],"77":[2,0],"78":[18,0],"79":[1,0],"80":[5,0],"82":[3,0],"84":[1,0],"85":[2,0],"87":[4,0],"89":[5,0],"92":[3,0],"93":[5,0],"94":[19,0],"95":[6,0],"96":[1,0],"103":[1,0],"104":[1,0],"106":[4,0],"107":[2,0],"108":[9,0],"109":[5,0],"110":[4,0],"111":[7,0],"112":[5,0],"113":[6,0],"114":[2,0],"115":[8,0],"116":[1,0],"117":[2,0],"118":[8,0],"119":[3,0],"120":[2,0],"121":[8,0],"122":[12,0],"123":[17,0],"126":[2,0],"127":[60,0],"128":[3,0],"129":[13,0],"130":[6,0],"131":[1,0],"132":[2,0],"133":[1,0],"134":[3,0],"136":[3,0],"138":[1,0],"139":[4,0],"141":[4,0],"142":[1,0],"143":[1,0],"146":[2,0],"150":[1,0],"160":[1,0],"161":[1,0],"164":[23,0],"165":[2,0],"173":[1,0],"175":[1,0],"178":[5,0],"180":[1,0],"182":[5,0],"184":[7,0],"185":[14,0],"186":[2,0],"188":[7,0],"189":[24,0],"190":[63,0],"191":[3,0],"196":[2,0],"197":[3,0],"200":[1,0],"201":[1,0],"202":[1,0],"203":[1,0],"207":[1,0],"216":[1,0],"219":[1,0],"10a":[4,0],"112a":[4,0],"117a":[2,0],"119a":[1,0],"121a":[6,0],"123c":[2,0],"18a":[1,0],"191b":[7,0],"191c":[9,0],"29a":[96,0],"34quater":[2,0],"42quinquies":[1,0],"43a":[1,0],"5a":[2,0],"61a":[3,0],"63a":[5,0],"75b":[5,0],"81a":[1,0]},
- "erzeugt": "2026-10-01",
- "stand": "2024-03-03",
- "fassungsToken": "20240303",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-03-08",
+ "fassungsToken": "20260308",
  "kopf": {
   "srNummer": "101",
   "titel": "Bundesverfassung der Schweizerischen Eidgenossenschaft",
-  "erlassdatum": "vom 18. April 1999 (Stand am 3. März 2024)",
+  "erlassdatum": "vom 18. April 1999 (Stand am 8. März 2026)",
   "praeambelTitel": "Präambel",
   "praeambel": [
    {
@@ -48,11 +48,11 @@
   "fussnoten": [
    {
     "nr": "1",
-    "text": "Angenommen in der Volksabstimmung vom 18. April 1999 (BB vom 18. Dez. 1998, BRB vom 11. Aug. 1999 – AS <b>1999</b> 2556; BBl <b>1997</b> I 1; <i><b>1999</b> 162</i>, 5986).",
+    "text": "Angenommen in der Volksabstimmung vom 18. April 1999 (BB vom 18. Dez. 1998, BRB vom 11. Aug. 1999 – AS <b>1999</b> 2556; BBl <b>1997</b> I 1; <b>1999</b> 162, 5986).",
     "links": [
      {
       "label": "Volksabstimmung vom 18. April 1999",
-      "url": "http://www.admin.ch/ch/d/pore/va/19990418/index.html"
+      "url": "http://www.bk.admin.ch/ch/d/pore/va/19990418/index.html"
      },
      {
       "label": "AS <b>1999</b> 2556",
@@ -696,7 +696,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 12. Febr. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170212/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170212/index.html"
       },
       {
        "label": "AS <b>2017 </b>2643",
@@ -782,7 +782,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 13. Febr. 2022",
-       "url": "http://www.admin.ch/ch/d/pore/va/20220213/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20220213/index.html"
       },
       {
        "label": "AS <b>2022 </b>241",
@@ -839,7 +839,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -963,7 +963,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -997,7 +997,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -1055,7 +1055,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -1113,7 +1113,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -1148,7 +1148,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -1402,7 +1402,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -1482,7 +1482,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -1570,7 +1570,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -1608,7 +1608,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -1642,7 +1642,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -1680,7 +1680,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -1718,7 +1718,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -1780,7 +1780,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -1837,7 +1837,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -1875,7 +1875,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -1937,7 +1937,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -1999,7 +1999,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -2032,7 +2032,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -2094,7 +2094,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -2127,7 +2127,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -2277,7 +2277,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 29. Nov. 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20091129/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20091129/index.html"
       },
       {
        "label": "AS <b>2010 </b>2161",
@@ -2559,7 +2559,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 12. Febr. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170212/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170212/index.html"
       },
       {
        "label": "AS <b>2017 </b>6731",
@@ -2652,7 +2652,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140209/index.html"
       },
       {
        "label": "AS <b>2015 </b>645",
@@ -2722,7 +2722,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 12. Febr. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170212/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170212/index.html"
       },
       {
        "label": "AS <b>2017 </b>6731",
@@ -2815,7 +2815,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 23. Sept. 2018",
-       "url": "http://www.admin.ch/ch/d/pore/va/20180923/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20180923/index.html"
       },
       {
        "label": "AS <b>2019 </b>525",
@@ -3022,7 +3022,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 3. März 2013",
-       "url": "http://www.admin.ch/ch/d/pore/va/20130303/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20130303/index.html"
       },
       {
        "label": "AS <b>2013</b> 1303",
@@ -3147,6 +3147,76 @@
    ],
    "marginalie": [
     "Geld- und Währungspolitik"
+   ],
+   "fussnoten": [
+    {
+     "nr": "59",
+     "text": "Angenommen in der Volksabstimmung vom 8. März 2026, in Kraft seit 8. März 2026 (BB vom 17. Sept. 2025, BRB vom 7. Dez. 2026 – AS <b>2026</b> 738; BBl <b>2023</b> 602; BBl <b>2024</b> 1679; <b>2026</b> 3252).",
+     "links": [
+      {
+       "label": "Volksabstimmung vom 8. März 2026",
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20260308/index.html"
+      },
+      {
+       "label": "AS <b>2026</b> 738",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/738"
+      },
+      {
+       "label": "BBl <b>2023</b> 602",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2023/602"
+      },
+      {
+       "label": "BBl <b>2024</b> 1679",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2024/1679"
+      },
+      {
+       "label": "<b>2026</b> 3252",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2026/3252"
+      }
+     ],
+     "absatz": "1bis",
+     "item": null,
+     "pos": {
+      "b": 1,
+      "o": 43,
+      "l": 43
+     },
+     "kl": "A"
+    },
+    {
+     "nr": "60",
+     "text": "Angenommen in der Volksabstimmung vom 8. März 2026, in Kraft seit 8. März 2026 (BB vom 17. Sept. 2025, BRB vom 7. Dez. 2026 – AS <b>2026</b> 738; BBl <b>2023</b> 602; BBl <b>2024</b> 1679; <b>2026</b> 3252).",
+     "links": [
+      {
+       "label": "Volksabstimmung vom 8. März 2026",
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20260308/index.html"
+      },
+      {
+       "label": "AS <b>2026</b> 738",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/738"
+      },
+      {
+       "label": "BBl <b>2023</b> 602",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2023/602"
+      },
+      {
+       "label": "BBl <b>2024</b> 1679",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2024/1679"
+      },
+      {
+       "label": "<b>2026</b> 3252",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2026/3252"
+      }
+     ],
+     "absatz": "2bis",
+     "item": null,
+     "pos": {
+      "b": 3,
+      "o": 68,
+      "l": 68
+     },
+     "kl": "A"
+    }
    ]
   },
   "100": {
@@ -3216,7 +3286,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "59",
+     "nr": "61",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -3248,7 +3318,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "60",
+     "nr": "62",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -3324,12 +3394,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "62",
+     "nr": "64",
      "text": "Angenommen in der Volksabstimmung vom 11. März 2012, in Kraft seit 11. März 2012 (BB vom 29. Sept. 2011, BRB vom 20. Juni 2012 – AS <b>2012 </b>3629; BBl <b>2009</b> 7019; <b>2010</b> 7961; <b>2012</b> 6623).",
      "links": [
       {
        "label": "Volksabstimmung vom 11. März 2012",
-       "url": "http://www.admin.ch/ch/d/pore/va/20120311/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20120311/index.html"
       },
       {
        "label": "AS <b>2012 </b>3629",
@@ -3443,7 +3513,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "63",
+     "nr": "65",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -3497,7 +3567,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "64",
+     "nr": "66",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -3505,12 +3575,12 @@
      "kl": "V"
     },
     {
-     "nr": "65",
+     "nr": "67",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -3534,12 +3604,12 @@
      "kl": "A"
     },
     {
-     "nr": "66",
+     "nr": "68",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -3563,12 +3633,12 @@
      "kl": "A"
     },
     {
-     "nr": "67",
+     "nr": "69",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -3597,12 +3667,12 @@
      "kl": "A"
     },
     {
-     "nr": "68",
+     "nr": "70",
      "text": "Aufgehoben in der Volksabstimmung vom 28. Nov. 2004, mit Wirkung seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -3655,7 +3725,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "74",
+     "nr": "76",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -3775,12 +3845,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "78",
+     "nr": "80",
      "text": "Angenommen in der Volksabstimmung vom 13. Febr. 2022, in Kraft seit 13. Febr. 2022 (BB vom 1. Okt. 2021, BRB vom 11. Apr. 2022 – AS <b>2022 </b>241; BBl <b>2019</b> 6883; <b>2020</b> 7049; <b>2021</b> 2315; <b>2022</b> 895).",
      "links": [
       {
        "label": "Volksabstimmung vom 13. Febr. 2022",
-       "url": "http://www.admin.ch/ch/d/pore/va/20220213/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20220213/index.html"
       },
       {
        "label": "AS <b>2022 </b>241",
@@ -3808,7 +3878,7 @@
      "kl": "A"
     },
     {
-     "nr": "79",
+     "nr": "81",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": "2",
@@ -3846,12 +3916,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "82",
+     "nr": "84",
      "text": "Angenommen in der Volksabstimmung vom 14. Juni 2015, in Kraft seit 14. Juni 2015 (BB vom 12. Dez. 2014, BRB vom 21. Aug. 2015 – AS <b>2015</b> 2887; BBl <b>2013</b> 5853; <b>2014</b> 9675; <b>2015</b> 6313).",
      "links": [
       {
        "label": "Volksabstimmung vom 14. Juni 2015",
-       "url": "http://www.admin.ch/ch/d/pore/va/20150614/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20150614/index.html"
       },
       {
        "label": "AS <b>2015</b> 2887",
@@ -3899,7 +3969,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "84",
+     "nr": "86",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -3931,7 +4001,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "85",
+     "nr": "87",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -3939,12 +4009,12 @@
      "kl": "V"
     },
     {
-     "nr": "86",
+     "nr": "88",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2014, in Kraft seit 9. Febr. 2014 (BB vom 27. Sept. 2013, BRB vom 13. Mai 2014 – AS <b>2014</b> 1391; BBl <b>2011</b> 6269; <b>2012</b> 3869; <b>2013</b> 291, 7351; <b>2014</b> 4117).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140209/index.html"
       },
       {
        "label": "AS <b>2014</b> 1391",
@@ -3976,12 +4046,12 @@
      "kl": "A"
     },
     {
-     "nr": "87",
+     "nr": "89",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2010, in Kraft seit 28. Nov. 2010 (BB vom 18. Juni 2010, BRB 17. März 2011 – AS <b>2011</b> 1199; BBl <b>2008</b> 1927; <b>2009</b> 5097; <b>2010</b> 4241; <b>2011</b> 2771).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2010",
-       "url": "http://www.admin.ch/ch/d/pore/va/20101128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20101128/index.html"
       },
       {
        "label": "AS <b>2011</b> 1199",
@@ -4015,12 +4085,12 @@
      "kl": "A"
     },
     {
-     "nr": "88",
+     "nr": "90",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2010, in Kraft seit 28. Nov. 2010 (BB vom 18. Juni 2010, BRB 17. März 2011 – AS <b>2011</b> 1199; BBl <b>2008</b> 1927; <b>2009</b> 5097; <b>2010</b> 4241; <b>2011</b> 2771).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2010",
-       "url": "http://www.admin.ch/ch/d/pore/va/20101128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20101128/index.html"
       },
       {
        "label": "AS <b>2011</b> 1199",
@@ -4053,12 +4123,12 @@
      "kl": "A"
     },
     {
-     "nr": "89",
+     "nr": "91",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2010, in Kraft seit 28. Nov. 2010 (BB vom 18. Juni 2010, BRB 17. März 2011 – AS <b>2011</b> 1199; BBl <b>2008</b> 1927; <b>2009</b> 5097; <b>2010</b> 4241; <b>2011</b> 2771).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2010",
-       "url": "http://www.admin.ch/ch/d/pore/va/20101128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20101128/index.html"
       },
       {
        "label": "AS <b>2011</b> 1199",
@@ -4091,12 +4161,12 @@
      "kl": "A"
     },
     {
-     "nr": "90",
+     "nr": "92",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2010, in Kraft seit 28. Nov. 2010 (BB vom 18. Juni 2010, BRB 17. März 2011 – AS <b>2011</b> 1199; BBl <b>2008</b> 1927; <b>2009</b> 5097; <b>2010</b> 4241; <b>2011</b> 2771).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2010",
-       "url": "http://www.admin.ch/ch/d/pore/va/20101128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20101128/index.html"
       },
       {
        "label": "AS <b>2011</b> 1199",
@@ -4153,12 +4223,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "93",
+     "nr": "95",
      "text": "Angenommen in der Volksabstimmung vom 12. März 2000, in Kraft seit 1. Jan. 2007 (BB vom 8. Okt. 1999, BRB vom 17. Mai 2000, BB vom 8. März 2005 – AS <b>2002</b> 3148; <b>2006</b> 1059; BBl <b>1997</b> I 1; <b>1999 </b>8633; <b>2000</b> 2990; <b>2001</b> 4202).",
      "links": [
       {
        "label": "Volksabstimmung vom 12. März 2000",
-       "url": "http://www.admin.ch/ch/d/pore/va/20000312/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20000312/index.html"
       },
       {
        "label": "AS <b>2002</b> 3148",
@@ -4214,12 +4284,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "94",
+     "nr": "96",
      "text": "Angenommen in der Volksabstimmung vom 12. März 2000, in Kraft seit 1. April 2003 (BB vom 8. Okt. 1999, BRB vom 17. Mai 2000, BB vom 24. Sept. 2002 – AS <b>2002</b> 3148; BBl <b>1997</b> I 1; <b>1999 </b>8633; <b>2000</b> 2990; <b>2001</b> 4202).",
      "links": [
       {
        "label": "Volksabstimmung vom 12. März 2000",
-       "url": "http://www.admin.ch/ch/d/pore/va/20000312/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20000312/index.html"
       },
       {
        "label": "AS <b>2002</b> 3148",
@@ -4247,12 +4317,12 @@
      "kl": "A"
     },
     {
-     "nr": "95",
+     "nr": "97",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -4345,12 +4415,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "99",
+     "nr": "101",
      "text": "Angenommen in der Volksabstimmung vom 2. Dez. 2001, in Kraft seit 2. Dez. 2001 (BB vom 22. Juni 2001, BRB vom 4. Febr. 2002 – AS <b>2002</b> 241; BBl <b>2000</b> 4653; <b>2001 </b>2387, 2878; <b>2002</b> 1209).",
      "links": [
       {
        "label": "Volksabstimmung vom 2. Dez. 2001",
-       "url": "http://www.admin.ch/ch/d/pore/va/20011202/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20011202/index.html"
       },
       {
        "label": "AS <b>2002</b> 241",
@@ -4414,7 +4484,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "100",
+     "nr": "102",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -4422,12 +4492,12 @@
      "kl": "V"
     },
     {
-     "nr": "101",
+     "nr": "103",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2007 (BB vom 19. März 2004, BRB vom 26. Jan. 2005, BRB vom 2. Febr. 2006 – AS <b>2006</b> 1057; BBl <b>2003</b> 1531; <b>2004 </b>1363; <b>2005</b> 951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2006</b> 1057",
@@ -4451,12 +4521,12 @@
      "kl": "A"
     },
     {
-     "nr": "102",
+     "nr": "104",
      "text": "Aufgehoben in der Volksabstimmung vom 28. Nov. 2004, mit Wirkung seit 1. Jan. 2007 (BB vom 19. März 2004, BRB vom 26. Jan. 2005, BRB vom 2. Febr. 2006 – AS <b>2006</b> 1057; BBl <b>2003</b> 1531; <b>2004 </b>1363; <b>2005</b> 951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2006</b> 1057",
@@ -4480,12 +4550,12 @@
      "kl": "U"
     },
     {
-     "nr": "103",
+     "nr": "105",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -4550,12 +4620,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "105",
+     "nr": "107",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2007 (BB vom 19. März 2004, BRB vom 26. Jan. 2005, BRB vom 2. Febr. 2006 – AS <b>2006</b> 1057; BBl <b>2003</b> 1531; <b>2004 </b>1363; <b>2005</b> 951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2006</b> 1057",
@@ -4579,7 +4649,7 @@
      "kl": "A"
     },
     {
-     "nr": "106",
+     "nr": "108",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -4587,7 +4657,7 @@
      "kl": "V"
     },
     {
-     "nr": "107",
+     "nr": "109",
      "text": "Seit dem 1. Jan. 2024 beträgt der Sondersatz für Beherbergungsleistungen 3,8 % (Art. 25 Abs. 4 des Mehrwertsteuergesetzes vom 12. Juni 2009 – SR <b>641.20</b>).",
      "links": [
       {
@@ -4606,7 +4676,7 @@
      "kl": "U"
     },
     {
-     "nr": "108",
+     "nr": "110",
      "text": "Seit dem 1. Jan. 2024 betragen die Mehrwertsteuersätze 8,1 % (Normalsatz) und 2,6 % (ermässigter Satz) (Art. 25 Abs. 1 und 2 des Mehrwertsteuergesetzes vom 12. Juni 2009 – SR <b>641.20</b>).",
      "links": [
       {
@@ -4625,12 +4695,12 @@
      "kl": "U"
     },
     {
-     "nr": "109",
+     "nr": "111",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2014, in Kraft seit 1. Jan. 2016 (BB vom 20. Juni 2013, BRB vom 13. Mai 2014, BRB vom 2. Juni 2014, BRB vom 6. Juni 2014 – AS <b>2015 </b>645; BBl <b>2010</b>6637; <b>2012</b> 1577; <b>2013</b> 4725, 6518; <b>2014</b> 4113, 4117).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140209/index.html"
       },
       {
        "label": "AS <b>2015 </b>645",
@@ -4671,12 +4741,12 @@
      "kl": "A"
     },
     {
-     "nr": "110",
+     "nr": "112",
      "text": "Angenommen in der Volksabstimmung vom 25. Sept. 2022, in Kraft seit 1. Jan. 2024 (BB vom 17. Dez. 2021, BRB vom 9. Dez. 2022, BRB vom 20. Febr. 2023 – AS <b>2023 </b>91; BBl <b>2019</b> 6305; <b>2021</b> 2991; <b>2023</b> 486).",
      "links": [
       {
        "label": "Volksabstimmung vom 25. Sept. 2022",
-       "url": "http://www.admin.ch/ch/d/pore/va/20220925/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20220925/index.html"
       },
       {
        "label": "AS <b>2023 </b>91",
@@ -4705,12 +4775,12 @@
      "kl": "A"
     },
     {
-     "nr": "111",
+     "nr": "113",
      "text": "Angenommen in der Volksabstimmung vom 25. Sept. 2022, in Kraft seit 1. Jan. 2024 (BB vom 17. Dez. 2021, BRB vom 9. Dez. 2022, BRB vom 20. Febr. 2023 – AS <b>2023 </b>91; BBl <b>2019</b> 6305; <b>2021</b> 2991; <b>2023</b> 486).",
      "links": [
       {
        "label": "Volksabstimmung vom 25. Sept. 2022",
-       "url": "http://www.admin.ch/ch/d/pore/va/20220925/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20220925/index.html"
       },
       {
        "label": "AS <b>2023 </b>91",
@@ -4758,7 +4828,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "112",
+     "nr": "114",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -4766,12 +4836,12 @@
      "kl": "V"
     },
     {
-     "nr": "113",
+     "nr": "115",
      "text": "Angenommen in der Volksabstimmung vom 12. Febr. 2017, in Kraft seit 1. Jan. 2018 (BB vom 30. Sept. 2016, BRB vom 10. Nov. 2016 – AS <b>2017 </b>6731; BBl <b>2015</b> 2065; <b>2016</b> 7587; <b>2017</b> 3387).",
      "links": [
       {
        "label": "Volksabstimmung vom 12. Febr. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170212/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170212/index.html"
       },
       {
        "label": "AS <b>2017 </b>6731",
@@ -4801,12 +4871,12 @@
      "kl": "A"
     },
     {
-     "nr": "114",
+     "nr": "116",
      "text": "Angenommen in der Volksabstimmung vom 12. Febr. 2017, in Kraft seit 1. Jan. 2018 (BB vom 30. Sept. 2016, BRB vom 10. Nov. 2016 – AS <b>2017 </b>6731; BBl <b>2015</b> 2065; <b>2016</b> 7587; <b>2017</b> 3387).",
      "links": [
       {
        "label": "Volksabstimmung vom 12. Febr. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170212/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170212/index.html"
       },
       {
        "label": "AS <b>2017 </b>6731",
@@ -4854,12 +4924,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "115",
+     "nr": "117",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -4941,12 +5011,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "116",
+     "nr": "118",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -5023,12 +5093,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "117",
+     "nr": "119",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2003, in Kraft seit 1. Aug. 2003 (BB vom 4. Okt. 2002, BRB vom 25. März 2003, BB vom 19. Juni 2003 – AS <b>2003</b> 1949; BBl <b>2001</b> 4803, 6080; <b>2002 </b>6485; <b>2003</b> 3111, 3954, 3960).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2003",
-       "url": "http://www.admin.ch/ch/d/pore/va/20030209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20030209/index.html"
       },
       {
        "label": "AS <b>2003</b> 1949",
@@ -5088,12 +5158,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "118",
+     "nr": "120",
      "text": "Angenommen in der Volksabstimmung vom 27. Sept. 2009, in Kraft seit 27. Sept. 2009 (BB vom 19. Dez. 2008, BRB vom 1. Dez. 2009 – AS <b>2009</b> 6409; BBl <b>2008</b> 2891, 2907; <b>2009</b> 13, 8719).",
      "links": [
       {
        "label": "Volksabstimmung vom 27. Sept. 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20090927/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20090927/index.html"
       },
       {
        "label": "AS <b>2009</b> 6409",
@@ -5140,12 +5210,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "122",
+     "nr": "124",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2003 (BB vom 4. Okt. 2002, BRB vom 25. März 2003 – AS <b>2003</b> 1949; BBl <b>2001</b> 4803, 6080; <b>2002 </b>6485; <b>2003</b> 3111). Aufgehoben in der Volksabstimmung vom 27. Sept. 2009, mit Wirkung seit 27. Sept. 2009 (BB vom 19. Dez. 2008, BRB vom 1. Dez. 2009 – AS <b>2009</b> 6409; BBl <b>2008</b> 2891, 2907; <b>2009</b> 13 8719). Dieser Bst. in der Fassung des BB vom 4. Okt. 2002 ist nie in Kraft getreten.",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2003",
-       "url": "http://www.admin.ch/ch/d/pore/va/20030209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20030209/index.html"
       },
       {
        "label": "AS <b>2003</b> 1949",
@@ -5169,7 +5239,7 @@
       },
       {
        "label": "Volksabstimmung vom 27. Sept. 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20090927/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20090927/index.html"
       },
       {
        "label": "AS <b>2009</b> 6409",
@@ -5197,12 +5267,12 @@
      "kl": "A"
     },
     {
-     "nr": "123",
+     "nr": "125",
      "text": "Angenommen in der Volksabstimmung vom 27. Sept. 2009, in Kraft seit 27. Sept. 2009 (BB vom 19. Dez. 2008, BRB vom 1. Dez. 2009 – AS <b>2009</b> 6409; BBl <b>2008</b> 2891, 2907; <b>2009</b> 13, 8719).",
      "links": [
       {
        "label": "Volksabstimmung vom 27. Sept. 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20090927/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20090927/index.html"
       },
       {
        "label": "AS <b>2009</b> 6409",
@@ -5249,12 +5319,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "124",
+     "nr": "126",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2003, in Kraft seit 1. Aug. 2003 (BB vom 4. Okt. 2002, BRB vom 25. März 2003, BB vom 19. Juni 2003 – AS <b>2003</b> 1949; BBl <b>2001</b> 4803, 6080; <b>2002 </b>6485; <b>2003</b> 3111, 3954, 3960).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2003",
-       "url": "http://www.admin.ch/ch/d/pore/va/20030209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20030209/index.html"
       },
       {
        "label": "AS <b>2003</b> 1949",
@@ -5295,12 +5365,12 @@
      "kl": "A"
     },
     {
-     "nr": "125",
+     "nr": "127",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2003, in Kraft seit 1. Aug. 2003 (BB vom 4. Okt. 2002, BRB vom 25. März 2003, BB vom 19. Juni 2003 – AS <b>2003</b> 1949; BBl <b>2001</b> 4803, 6080; <b>2002 </b>6485; <b>2003</b> 3111, 3954, 3960).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2003",
-       "url": "http://www.admin.ch/ch/d/pore/va/20030209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20030209/index.html"
       },
       {
        "label": "AS <b>2003</b> 1949",
@@ -5336,12 +5406,12 @@
      "kl": "A"
     },
     {
-     "nr": "126",
+     "nr": "128",
      "text": "Aufgehoben in der Volksabstimmung vom 9. Febr. 2003, mit Wirkung seit 1. Aug. 2003 (BB vom 4. Okt. 2002, BRB vom 25. März 2003, BB vom 19. Juni 2003 – AS <b>2003</b> 1949; BBl <b>2001</b> 4803, 6080; <b>2002 </b>6485; <b>2003</b> 3111, 3954, 3960).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2003",
-       "url": "http://www.admin.ch/ch/d/pore/va/20030209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20030209/index.html"
       },
       {
        "label": "AS <b>2003</b> 1949",
@@ -5684,12 +5754,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "128",
+     "nr": "130",
      "text": "Angenommen in der Volksabstimmung vom 27. Sept. 2009, in Kraft seit 27. Sept. 2009 (BB vom 19. Dez. 2008, BRB vom 1. Dez. 2009 – AS <b>2009</b> 6409; BBl <b>2008</b> 2891, 2907; <b>2009</b> 13, 8719).",
      "links": [
       {
        "label": "Volksabstimmung vom 27. Sept. 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20090927/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20090927/index.html"
       },
       {
        "label": "AS <b>2009</b> 6409",
@@ -5717,12 +5787,12 @@
      "kl": "A"
     },
     {
-     "nr": "129",
+     "nr": "131",
      "text": "Angenommen in der Volksabstimmung vom 27. Sept. 2009, in Kraft seit 27. Sept. 2009 (BB vom 19. Dez. 2008, BRB vom 1. Dez. 2009 – AS <b>2009</b> 6409; BBl <b>2008</b> 2891, 2907; <b>2009</b> 13, 8719).",
      "links": [
       {
        "label": "Volksabstimmung vom 27. Sept. 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20090927/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20090927/index.html"
       },
       {
        "label": "AS <b>2009</b> 6409",
@@ -5750,12 +5820,12 @@
      "kl": "A"
     },
     {
-     "nr": "130",
+     "nr": "132",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2003, Bst. a und d in Kraft seit 1. Aug. 2003 (BB vom 4. Okt. 2002, BRB vom 25. März 2003, BB vom 19. Juni 2003 – AS <b>2003</b> 1949; BBl <b>2001</b> 4803, 6080; <b>2002 </b>6485; <b>2003</b> 3111, 3954, 3960).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2003",
-       "url": "http://www.admin.ch/ch/d/pore/va/20030209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20030209/index.html"
       },
       {
        "label": "AS <b>2003</b> 1949",
@@ -5865,12 +5935,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "131",
+     "nr": "133",
      "text": "Angenommen in der Volksabstimmung vom 2. Dez. 2001, in Kraft seit 2. Dez. 2001 (BB vom 22. Juni 2001, BRB vom 4. Febr. 2002 – AS <b>2002</b> 241; BBl <b>2000</b> 4653; <b>2001 </b>2387, 2878; <b>2002</b> 1209).",
      "links": [
       {
        "label": "Volksabstimmung vom 2. Dez. 2001",
-       "url": "http://www.admin.ch/ch/d/pore/va/20011202/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20011202/index.html"
       },
       {
        "label": "AS <b>2002</b> 241",
@@ -5898,12 +5968,12 @@
      "kl": "A"
     },
     {
-     "nr": "132",
+     "nr": "134",
      "text": "Angenommen in der Volksabstimmung vom 2. Dez. 2001, in Kraft seit 2. Dez. 2001 (BB vom 22. Juni 2001, BRB vom 4. Febr. 2002 – AS <b>2002</b> 241; BBl <b>2000</b> 4653; <b>2001 </b>2387, 2878; <b>2002</b> 1209).",
      "links": [
       {
        "label": "Volksabstimmung vom 2. Dez. 2001",
-       "url": "http://www.admin.ch/ch/d/pore/va/20011202/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20011202/index.html"
       },
       {
        "label": "AS <b>2002</b> 241",
@@ -6290,12 +6360,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "133",
-     "text": "Angenommen in der Volksabstimmung vom 7. Febr. 1999, in Kraft seit 1. Jan. 2000 (BB vom 9. Okt. 1998, BRB vom 2. März 1999 – AS <b>1999</b> 1239; BBl <b>1993 </b>IV 554, <b>1994</b> III 1370; <i><b>1998 </b>4800</i>; <i><b>1999 </b>2475</i>, 8768).",
+     "nr": "135",
+     "text": "Angenommen in der Volksabstimmung vom 7. Febr. 1999, in Kraft seit 1. Jan. 2000 (BB vom 9. Okt. 1998, BRB vom 2. März 1999 – AS <b>1999</b> 1239; BBl <b>1993 </b>IV 554, <b>1994</b> III 1370; <b>1998 </b>4800; <b>1999 </b>2475, 8768).",
      "links": [
       {
        "label": "Volksabstimmung vom 7. Febr. 1999",
-       "url": "http://www.admin.ch/ch/d/pore/va/19990207/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/19990207/index.html"
       },
       {
        "label": "AS <b>1999</b> 1239",
@@ -6324,12 +6394,12 @@
      "kl": "A"
     },
     {
-     "nr": "134",
-     "text": "Angenommen in der Volksabstimmung vom 7. Febr. 1999, in Kraft seit 1. Jan. 2000 (BB vom 9. Okt. 1998, BRB vom 2. März 1999 – AS <b>1999</b> 1239; BBl <b>1993 </b>IV 554; <b>1994</b> III 1370; <i><b>1998 </b>4800</i>; <i><b>1999 </b>2475</i>, 8768).",
+     "nr": "136",
+     "text": "Angenommen in der Volksabstimmung vom 7. Febr. 1999, in Kraft seit 1. Jan. 2000 (BB vom 9. Okt. 1998, BRB vom 2. März 1999 – AS <b>1999</b> 1239; BBl <b>1993 </b>IV 554; <b>1994</b> III 1370; <b>1998 </b>4800; <b>1999 </b>2475, 8768).",
      "links": [
       {
        "label": "Volksabstimmung vom 7. Febr. 1999",
-       "url": "http://www.admin.ch/ch/d/pore/va/19990207/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/19990207/index.html"
       },
       {
        "label": "AS <b>1999</b> 1239",
@@ -6641,12 +6711,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "135",
+     "nr": "137",
      "text": "Angenommen in der Volksabstimmung vom 12. März 2000, in Kraft seit 1. Jan. 2007 (BB vom 8. Okt. 1999, BRB vom 17. Mai 2000, BB vom 8. März 2005 – AS <b>2002</b> 3148; <b>2006</b> 1059; BBl <b>1997</b> I 1; <b>1999 </b>8633; <b>2000</b> 2990; <b>2001</b> 4202).",
      "links": [
       {
        "label": "Volksabstimmung vom 12. März 2000",
-       "url": "http://www.admin.ch/ch/d/pore/va/20000312/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20000312/index.html"
       },
       {
        "label": "AS <b>2002</b> 3148",
@@ -6698,12 +6768,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "136",
+     "nr": "138",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2003 (BB vom 4. Okt. 2002, BRB vom 25. März 2003 – AS <b>2003</b> 1949; BBl <b>2001</b> 4803, 6080; <b>2002 </b>6485; <b>2003</b> 3111). Aufgehoben in der Volksabstimmung vom 27. Sept. 2009, mit Wirkung seit 27. Sept. 2009 (BB vom 19. Dez. 2008, BRB vom 1. Dez. 2009 – AS <b>2009</b> 6409; BBl <b>2008</b> 2891, 2907; <b>2009</b> 13, 8719). Dieser Abs. in der Fassung des BB vom 4. Okt. 2002 ist nie in Kraft getreten.",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2003",
-       "url": "http://www.admin.ch/ch/d/pore/va/20030209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20030209/index.html"
       },
       {
        "label": "AS <b>2003</b> 1949",
@@ -6727,7 +6797,7 @@
       },
       {
        "label": "Volksabstimmung vom 27. Sept. 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20090927/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20090927/index.html"
       },
       {
        "label": "AS <b>2009</b> 6409",
@@ -6881,12 +6951,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "138",
+     "nr": "140",
      "text": "Angenommen in der Volksabstimmung vom 3. März 2002, in Kraft seit 3. März 2002 (BB vom 5. Okt. 2001, BRB vom 26. April 2002 – AS <b>2002</b> 885; BBl <b>2000</b> 2453; <b>2001 </b>1183, 5731; <b>2002</b> 3690).",
      "links": [
       {
        "label": "Volksabstimmung vom 3. März 2002",
-       "url": "http://www.admin.ch/ch/d/pore/va/20020303/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20020303/index.html"
       },
       {
        "label": "AS <b>2002</b> 885",
@@ -6914,7 +6984,7 @@
      "kl": "A"
     },
     {
-     "nr": "139",
+     "nr": "141",
      "text": "SR <b>741.01</b>",
      "links": [
       {
@@ -6933,7 +7003,7 @@
      "kl": "V"
     },
     {
-     "nr": "140",
+     "nr": "142",
      "text": "SR <b>641.81</b>",
      "links": [
       {
@@ -6952,12 +7022,12 @@
      "kl": "V"
     },
     {
-     "nr": "141",
+     "nr": "143",
      "text": "Angenommen in der Volksabstimmung vom 12. Febr. 2017, in Kraft seit 1. Jan. 2018 (BB vom 30. Sept. 2016, BRB vom 10. Nov. 2016 – AS <b>2017 </b>6731; BBl <b>2015</b> 2065; <b>2016</b> 7587; <b>2017</b> 3387).",
      "links": [
       {
        "label": "Volksabstimmung vom 12. Febr. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170212/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170212/index.html"
       },
       {
        "label": "AS <b>2017 </b>6731",
@@ -6987,12 +7057,12 @@
      "kl": "A"
     },
     {
-     "nr": "142",
+     "nr": "144",
      "text": "Angenommen in der Volksabstimmung vom 12. Febr. 2017, in Kraft seit 1. Jan. 2018 (BB vom 30. Sept. 2016, BRB vom 10. Nov. 2016 – AS <b>2017 </b>6731; BBl <b>2015</b> 2065; <b>2016</b> 7587; <b>2017</b> 3387).",
      "links": [
       {
        "label": "Volksabstimmung vom 12. Febr. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170212/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170212/index.html"
       },
       {
        "label": "AS <b>2017 </b>6731",
@@ -7021,12 +7091,12 @@
      "kl": "A"
     },
     {
-     "nr": "143",
+     "nr": "145",
      "text": "Angenommen in der Volksabstimmung vom 12. Febr. 2017, in Kraft seit 1. Jan. 2018 (BB vom 30. Sept. 2016, BRB vom 10. Nov. 2016 – AS <b>2017 </b>6731; BBl <b>2015</b> 2065; <b>2016</b> 7587; <b>2017</b> 3387).",
      "links": [
       {
        "label": "Volksabstimmung vom 12. Febr. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170212/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170212/index.html"
       },
       {
        "label": "AS <b>2017 </b>6731",
@@ -7055,12 +7125,12 @@
      "kl": "A"
     },
     {
-     "nr": "144",
+     "nr": "146",
      "text": "Angenommen in der Volksabstimmung vom 12. Febr. 2017, in Kraft seit 1. Jan. 2018 (BB vom 30. Sept. 2016, BRB vom 10. Nov. 2016 – AS <b>2017 </b>6731; BBl <b>2015</b> 2065; <b>2016</b> 7587; <b>2017</b> 3387).",
      "links": [
       {
        "label": "Volksabstimmung vom 12. Febr. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170212/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170212/index.html"
       },
       {
        "label": "AS <b>2017 </b>6731",
@@ -7089,12 +7159,12 @@
      "kl": "A"
     },
     {
-     "nr": "145",
+     "nr": "147",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2014, in Kraft seit 1. Jan. 2016 (BB vom 20. Juni 2013, BRB vom 13. Mai 2014, BRB vom 2. Juni 2014, BRB vom 6. Juni 2014 – AS <b>2015 </b>645; BBl <b>2010</b>6637; <b>2012</b> 1577; <b>2013</b> 4725, 6518; <b>2014</b> 4113, 4117).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140209/index.html"
       },
       {
        "label": "AS <b>2015 </b>645",
@@ -7135,7 +7205,7 @@
      "kl": "A"
     },
     {
-     "nr": "146",
+     "nr": "148",
      "text": "Art. 106 hat seit dem 11. März 2012 eine neue Fassung.",
      "links": [],
      "absatz": null,
@@ -7149,7 +7219,7 @@
      "kl": "V"
     },
     {
-     "nr": "147",
+     "nr": "149",
      "text": "SR <b>822.11</b>",
      "links": [
       {
@@ -7168,12 +7238,12 @@
      "kl": "V"
     },
     {
-     "nr": "148",
+     "nr": "150",
      "text": "Aufgehoben in der Volksabstimmung vom 28. Nov. 2004, mit Wirkung seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -7203,7 +7273,7 @@
      "kl": "U"
     },
     {
-     "nr": "149",
+     "nr": "151",
      "text": "Art. 126 hat seit dem 2. Dez. 2001 eine neue Fassung.",
      "links": [],
      "absatz": null,
@@ -7217,12 +7287,12 @@
      "kl": "V"
     },
     {
-     "nr": "150",
+     "nr": "152",
      "text": "Angenommen in der Volksabstimmung vom 4. März 2018, in Kraft seit 1. Jan. 2021 (BB vom 16. Juni 2017, BRB vom 13. Febr. 2019 – AS <b>2019</b> 769; BBl <b>2016</b> 6221; <b>2017</b> 4205; <b>2018 </b>2761).",
      "links": [
       {
        "label": "Volksabstimmung vom 4. März 2018",
-       "url": "http://www.admin.ch/ch/d/pore/va/20180304/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20180304/index.html"
       },
       {
        "label": "AS <b>2019</b> 769",
@@ -7252,12 +7322,12 @@
      "kl": "A"
     },
     {
-     "nr": "151",
+     "nr": "153",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2007 (BB vom 19. März 2004, BRB vom 26. Jan. 2005, BRB vom 2. Febr. 2006 – AS <b>2006</b> 1057; BBl <b>2003</b> 1531; <b>2004 </b>1363; <b>2005</b> 951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2006</b> 1057",
@@ -7287,12 +7357,12 @@
      "kl": "A"
     },
     {
-     "nr": "152",
+     "nr": "154",
      "text": "Angenommen in der Volksabstimmung vom 27. Sept. 2009, in Kraft seit 1. Jan. 2011 (BB vom 13. Juni 2008 und vom 12. Juni 2009, BRB vom 7. Sept. 2010 – AS <b>2010</b> 3821; BBl <b>2005 </b>4623; <b>2008</b> 5241; <b>2009 </b>4371, 4377, 4379, 8719).",
      "links": [
       {
        "label": "Volksabstimmung vom 27. Sept. 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20090927/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20090927/index.html"
       },
       {
        "label": "AS <b>2010</b> 3821",
@@ -7334,12 +7404,12 @@
      "kl": "A"
     },
     {
-     "nr": "153",
+     "nr": "155",
      "text": "Angenommen in der Volksabstimmung vom 4. März 2018, in Kraft seit 1. Jan. 2021 (BB vom 16. Juni 2017, BRB vom 13. Febr. 2019 – AS <b>2019</b> 769; BBl <b>2016</b> 6221; <b>2017</b> 4205; <b>2018 </b>2761).",
      "links": [
       {
        "label": "Volksabstimmung vom 4. März 2018",
-       "url": "http://www.admin.ch/ch/d/pore/va/20180304/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20180304/index.html"
       },
       {
        "label": "AS <b>2019</b> 769",
@@ -7368,12 +7438,12 @@
      "kl": "A"
     },
     {
-     "nr": "154",
+     "nr": "156",
      "text": "Angenommen in der Volksabstimmung vom 27. Sept. 2009, in Kraft seit 1. Jan. 2011 (BB vom 13. Juni 2008 und vom 12. Juni 2009, BRB vom 7. Sept. 2010 – AS <b>2010</b> 3821; BBl <b>2005 </b>4623; <b>2008</b> 5241; <b>2009 </b>4371, 4377, 4379, 8719).",
      "links": [
       {
        "label": "Volksabstimmung vom 27. Sept. 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20090927/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20090927/index.html"
       },
       {
        "label": "AS <b>2010</b> 3821",
@@ -7414,7 +7484,7 @@
      "kl": "A"
     },
     {
-     "nr": "155",
+     "nr": "157",
      "text": "SR <b>641.20</b>",
      "links": [
       {
@@ -7433,12 +7503,12 @@
      "kl": "V"
     },
     {
-     "nr": "156",
+     "nr": "158",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2014, in Kraft seit 1. Jan. 2016 (BB vom 20. Juni 2013, BRB vom 13. Mai 2014, BRB vom 2. Juni 2014, BRB vom 6. Juni 2014 – AS <b>2015 </b>645; BBl <b>2010</b>6637; <b>2012</b> 1577; <b>2013</b> 4725, 6518; <b>2014</b> 4113, 4117).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140209/index.html"
       },
       {
        "label": "AS <b>2015 </b>645",
@@ -7479,12 +7549,12 @@
      "kl": "A"
     },
     {
-     "nr": "157",
+     "nr": "159",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2014, in Kraft seit 1. Jan. 2016 (BB vom 20. Juni 2013, BRB vom 13. Mai 2014, BRB vom 2. Juni 2014, BRB vom 6. Juni 2014 – AS <b>2015 </b>645; BBl <b>2010</b>6637; <b>2012</b> 1577; <b>2013</b> 4725, 6518; <b>2014</b> 4113, 4117).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140209/index.html"
       },
       {
        "label": "AS <b>2015 </b>645",
@@ -7525,12 +7595,12 @@
      "kl": "A"
     },
     {
-     "nr": "158",
+     "nr": "160",
      "text": "Aufgehoben in der Volksabstimmung vom 4. März 2018, mit Wirkung seit 1. Jan. 2021 (BB vom 16. Juni 2017, BRB vom 13. Febr. 2019 – AS <b>2019</b> 769; BBl <b>2016</b> 6221, <b>2017</b> 4205; <b>2018 </b>2761).",
      "links": [
       {
        "label": "Volksabstimmung vom 4. März 2018",
-       "url": "http://www.admin.ch/ch/d/pore/va/20180304/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20180304/index.html"
       },
       {
        "label": "AS <b>2019</b> 769",
@@ -7560,12 +7630,12 @@
      "kl": "U"
     },
     {
-     "nr": "159",
+     "nr": "161",
      "text": "Aufgehoben in der Volksabstimmung vom 28. Nov. 2004, mit Wirkung seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -7614,12 +7684,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "160",
+     "nr": "162",
      "text": "Angenommen in der Volksabstimmung vom 3. März 2002, in Kraft seit 3. März 2002 (BB vom 5. Okt. 2001, BRB vom 26. April 2002 – AS <b>2002</b> 885; BBl <b>2000</b> 2453; <b>2001 </b>1183, 5731; <b>2002</b> 3690).",
      "links": [
       {
        "label": "Volksabstimmung vom 3. März 2002",
-       "url": "http://www.admin.ch/ch/d/pore/va/20020303/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20020303/index.html"
       },
       {
        "label": "AS <b>2002</b> 885",
@@ -7647,7 +7717,7 @@
      "kl": "A"
     },
     {
-     "nr": "161",
+     "nr": "163",
      "text": "SR <b>0.120</b>",
      "links": [
       {
@@ -7666,12 +7736,12 @@
      "kl": "V"
     },
     {
-     "nr": "162",
+     "nr": "164",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -7701,7 +7771,7 @@
      "kl": "A"
     },
     {
-     "nr": "163",
+     "nr": "165",
      "text": "AS <b>2007</b> 5765",
      "links": [
       {
@@ -7720,7 +7790,7 @@
      "kl": "Z"
     },
     {
-     "nr": "164",
+     "nr": "166",
      "text": "SR <b>831.20</b>",
      "links": [
       {
@@ -7740,12 +7810,12 @@
      "kl": "V"
     },
     {
-     "nr": "165",
+     "nr": "167",
      "text": "Art. 83 hat heute eine neue Fassung. Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -7775,7 +7845,7 @@
      "kl": "G"
     },
     {
-     "nr": "166",
+     "nr": "168",
      "text": "SR <b>725.113.11</b>",
      "links": [
       {
@@ -7795,7 +7865,7 @@
      "kl": "V"
     },
     {
-     "nr": "167",
+     "nr": "169",
      "text": "AS <b>2007</b> 5765",
      "links": [
       {
@@ -7814,12 +7884,12 @@
      "kl": "Z"
     },
     {
-     "nr": "168",
+     "nr": "170",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -7849,7 +7919,7 @@
      "kl": "A"
     },
     {
-     "nr": "169",
+     "nr": "171",
      "text": "AS <b>2007</b> 5765",
      "links": [
       {
@@ -7868,12 +7938,12 @@
      "kl": "Z"
     },
     {
-     "nr": "170",
+     "nr": "172",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -7903,7 +7973,7 @@
      "kl": "A"
     },
     {
-     "nr": "171",
+     "nr": "173",
      "text": "SR <b>831.10</b>",
      "links": [
       {
@@ -7923,7 +7993,7 @@
      "kl": "V"
     },
     {
-     "nr": "172",
+     "nr": "174",
      "text": "Diese Ziffer wurde nicht verwendet.",
      "links": [],
      "absatz": null,
@@ -7937,12 +8007,12 @@
      "kl": "U"
     },
     {
-     "nr": "173",
+     "nr": "175",
      "text": "Angenommen in der Volksabstimmung vom 27. Nov. 2005, in Kraft seit 27. Nov. 2005 (BB vom 17. Juni 2005, BRB vom 19. Jan. 2006 – AS <b>2006</b> 89; BBl <b>2003</b> 6903; <b>2004</b> 4937; <b>2005</b> 4039; <b>2006 </b>1061).",
      "links": [
       {
        "label": "Volksabstimmung vom 27. Nov. 2005",
-       "url": "http://www.admin.ch/ch/d/pore/va/20051127/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20051127/index.html"
       },
       {
        "label": "AS <b>2006</b> 89",
@@ -7976,12 +8046,12 @@
      "kl": "A"
     },
     {
-     "nr": "174",
+     "nr": "176",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2010, in Kraft seit 28. Nov. 2010 (BB vom 18. Juni 2010, BRB 17. März 2011 – AS <b>2011</b> 1199; BBl <b>2008</b> 1927; <b>2009</b> 5097; <b>2010</b> 4241; <b>2011</b> 2771).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2010",
-       "url": "http://www.admin.ch/ch/d/pore/va/20101128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20101128/index.html"
       },
       {
        "label": "AS <b>2011</b> 1199",
@@ -8015,12 +8085,12 @@
      "kl": "A"
     },
     {
-     "nr": "175",
+     "nr": "177",
      "text": "Angenommen in der Volksabstimmung vom 11. März 2012, in Kraft seit 11. März 2012 (BB vom 17. Juni 2011, BRB vom 20. Juni 2012 – AS <b>2012 </b>3627; BBl <b>2008 </b>1113, 8757; <b>2011</b> 4825; <b>2012</b> 6623).",
      "links": [
       {
        "label": "Volksabstimmung vom 11. März 2012",
-       "url": "http://www.admin.ch/ch/d/pore/va/20120311/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20120311/index.html"
       },
       {
        "label": "AS <b>2012 </b>3627",
@@ -8054,12 +8124,12 @@
      "kl": "A"
     },
     {
-     "nr": "176",
+     "nr": "178",
      "text": "Angenommen in der Volksabstimmung vom 3. März 2013, in Kraft seit 3. März 2013 (BRB vom 15. Nov. 2012 und 30. April 2013 – AS <b>2013</b> 1303; BBl <b>2006</b> 8755; <b>2008</b> 2577; <b>2009</b> 299; <b>2012</b> 9219; <b>2013</b> 3129).",
      "links": [
       {
        "label": "Volksabstimmung vom 3. März 2013",
-       "url": "http://www.admin.ch/ch/d/pore/va/20130303/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20130303/index.html"
       },
       {
        "label": "AS <b>2013</b> 1303",
@@ -8097,12 +8167,12 @@
      "kl": "A"
     },
     {
-     "nr": "177",
+     "nr": "179",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2014, in Kraft seit 9. Febr. 2014 (BB vom 27. Sept. 2013, BRB vom 13. Mai 2014 – AS <b>2014</b> 1391; BBl <b>2011</b> 6269; <b>2012</b> 3869; <b>2013</b> 291, 7351; <b>2014</b> 4117).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140209/index.html"
       },
       {
        "label": "AS <b>2014</b> 1391",
@@ -8140,12 +8210,12 @@
      "kl": "A"
     },
     {
-     "nr": "178",
+     "nr": "180",
      "text": "Angenommen in der Volksabstimmung vom 7. März 2021, in Kraft seit 7. März 2021 (BB vom 19. Juni 2020, BRB vom 31. Mai 2021 – AS <b>2021</b> 310; BBl <b>2017</b> 6447; <b>2019</b> 2913; <b>2020</b> 5507; <b>2021</b> 1185).",
      "links": [
       {
        "label": "Volksabstimmung vom 7. März 2021",
-       "url": "http://www.admin.ch/ch/d/pore/va/20210307/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20210307/index.html"
       },
       {
        "label": "AS <b>2021</b> 310",
@@ -8179,12 +8249,12 @@
      "kl": "A"
     },
     {
-     "nr": "179",
+     "nr": "181",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2021, in Kraft seit 28. Nov. 2021 (BB vom 18. Juni 2021, BRB vom 11. Apr. 2022 – AS <b>2022 </b>240; BBl <b>2017</b> 7724; <b>2018</b> 7653; <b>2021</b> 1488; <b>2022</b> 894).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2021",
-       "url": "http://www.admin.ch/ch/d/pore/va/20211128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20211128/index.html"
       },
       {
        "label": "AS <b>2022 </b>240",
@@ -8218,12 +8288,12 @@
      "kl": "A"
     },
     {
-     "nr": "180",
+     "nr": "182",
      "text": "Angenommen in der Volksabstimmung vom 13. Febr. 2022, in Kraft seit 13. Febr. 2022 (BB vom 1. Okt. 2021, BRB vom 11. Apr. 2022 – AS <b>2022 </b>241; BBl <b>2019</b> 6883; <b>2020</b> 7049; <b>2021</b> 2315; <b>2022</b> 895).",
      "links": [
       {
        "label": "Volksabstimmung vom 13. Febr. 2022",
-       "url": "http://www.admin.ch/ch/d/pore/va/20220213/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20220213/index.html"
       },
       {
        "label": "AS <b>2022 </b>241",
@@ -8257,12 +8327,12 @@
      "kl": "A"
     },
     {
-     "nr": "181",
+     "nr": "183",
      "text": "Angenommen in der Volksabstimmung vom 18. Juni 2023, in Kraft seit 1. Jan. 2024 (BB vom 16. Dez. 2022, BRB vom 12. April 2023, BRB vom 28. Aug. 2023 – AS <b>2023</b> 482; BBl <b>2022</b> 1700; <b>2023 </b>970, 2015).",
      "links": [
       {
        "label": "Volksabstimmung vom 18. Juni 2023",
-       "url": "http://www.admin.ch/ch/d/pore/va/20230618/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20230618/index.html"
       },
       {
        "label": "AS <b>2023</b> 482",
@@ -8292,12 +8362,12 @@
      "kl": "A"
     },
     {
-     "nr": "182",
+     "nr": "184",
      "text": "Angenommen in der Volksabstimmung vom 3. März 2024, in Kraft seit 3. März 2024 (BB vom 17. März 2023, BRB vom 7. Mai 2024 – AS <b>2024</b> 197; BBl <b>2021</b> 1505; <b>2022</b> 1485; <b>2023</b> 781; <b>2024</b> 996).",
      "links": [
       {
        "label": "Volksabstimmung vom 3. März 2024",
-       "url": "http://www.admin.ch/ch/d/pore/va/20240303/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20240303/index.html"
       },
       {
        "label": "AS <b>2024</b> 197",
@@ -8331,7 +8401,7 @@
      "kl": "A"
     },
     {
-     "nr": "183",
+     "nr": "185",
      "text": "BB vom 28. Sept. 1999 (AS <b>1999</b> 2555; BBl <b>1999</b> 7922)",
      "links": [
       {
@@ -8372,12 +8442,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "61",
+     "nr": "63",
      "text": "Angenommen in der Volksabstimmung vom 24. Sept. 2017, in Kraft seit 24. Sept. 2017 (BB vom 14. März 2017, BRB vom 30. Nov. 2017 – AS <b>2017 </b>6735; BBl <b>2014</b> 6135; <b>2015</b> 5753; <b>2017</b> 2495, 7829).",
      "links": [
       {
        "label": "Volksabstimmung vom 24. Sept. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170924/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170924/index.html"
       },
       {
        "label": "AS <b>2017 </b>6735",
@@ -8429,7 +8499,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 7. März 2021",
-       "url": "http://www.admin.ch/ch/d/pore/va/20210307/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20210307/index.html"
       },
       {
        "label": "AS <b>2021</b> 310",
@@ -8489,12 +8559,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "69",
+     "nr": "71",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -8542,73 +8612,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "70",
-     "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
-     "links": [
-      {
-       "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
-      },
-      {
-       "label": "AS <b>2007 </b>5765",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2007/785"
-      },
-      {
-       "label": "BBl <b>2002</b> 2291",
-       "url": "https://fedlex.data.admin.ch/eli/fga/2002/316"
-      },
-      {
-       "label": "<b>2003</b> 6591",
-       "url": "https://fedlex.data.admin.ch/eli/fga/2003/1089"
-      },
-      {
-       "label": "<b>2005 </b>951",
-       "url": "https://fedlex.data.admin.ch/eli/fga/2005/116"
-      }
-     ],
-     "absatz": null,
-     "item": null,
-     "kl": "A"
-    },
-    {
-     "nr": "71",
-     "text": "Mit Übergangsbestimmung.",
-     "links": [],
-     "absatz": null,
-     "item": null,
-     "kl": "V"
-    }
-   ]
-  },
-  "112_c": {
-   "gliederung": [
-    {
-     "ebene": 1,
-     "label": "3. Titel: Bund, Kantone und Gemeinden",
-     "eId": "tit_3"
-    },
-    {
-     "ebene": 2,
-     "label": "2. Kapitel: Zuständigkeiten",
-     "eId": "tit_3/chap_2"
-    },
-    {
-     "ebene": 3,
-     "label": "8. Abschnitt: Wohnen, Arbeit, soziale Sicherheit und Gesundheit",
-     "eId": "tit_3/chap_2/sec_8"
-    }
-   ],
-   "marginalie": [
-    "Betagten- und Behindertenhilfe*"
-   ],
-   "fussnoten": [
-    {
      "nr": "72",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -8641,6 +8650,67 @@
     }
    ]
   },
+  "112_c": {
+   "gliederung": [
+    {
+     "ebene": 1,
+     "label": "3. Titel: Bund, Kantone und Gemeinden",
+     "eId": "tit_3"
+    },
+    {
+     "ebene": 2,
+     "label": "2. Kapitel: Zuständigkeiten",
+     "eId": "tit_3/chap_2"
+    },
+    {
+     "ebene": 3,
+     "label": "8. Abschnitt: Wohnen, Arbeit, soziale Sicherheit und Gesundheit",
+     "eId": "tit_3/chap_2/sec_8"
+    }
+   ],
+   "marginalie": [
+    "Betagten- und Behindertenhilfe*"
+   ],
+   "fussnoten": [
+    {
+     "nr": "74",
+     "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2004, in Kraft seit 1. Jan. 2008 (BB vom 3. Okt. 2003, BRB vom 26. Jan. 2005, BRB vom 7. Nov. 2007 – AS <b>2007 </b>5765; BBl <b>2002</b> 2291; <b>2003</b> 6591; <b>2005 </b>951).",
+     "links": [
+      {
+       "label": "Volksabstimmung vom 28. Nov. 2004",
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
+      },
+      {
+       "label": "AS <b>2007 </b>5765",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2007/785"
+      },
+      {
+       "label": "BBl <b>2002</b> 2291",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2002/316"
+      },
+      {
+       "label": "<b>2003</b> 6591",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2003/1089"
+      },
+      {
+       "label": "<b>2005 </b>951",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2005/116"
+      }
+     ],
+     "absatz": null,
+     "item": null,
+     "kl": "A"
+    },
+    {
+     "nr": "75",
+     "text": "Mit Übergangsbestimmung.",
+     "links": [],
+     "absatz": null,
+     "item": null,
+     "kl": "V"
+    }
+   ]
+  },
   "117_a": {
    "gliederung": [
     {
@@ -8664,12 +8734,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "75",
+     "nr": "77",
      "text": "Angenommen in der Volksabstimmung vom 18. Mai 2014, in Kraft seit 18. Mai 2014 (BB vom 19. Sept. 2013, BRB vom 18. Aug. 2014 – AS <b>2014 </b>2769; BBl <b>2010</b> 2939; <b>2011 </b>7553; <b>2013</b> 7347; <b>2014 </b>6349).",
      "links": [
       {
        "label": "Volksabstimmung vom 18. Mai 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140518/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140518/index.html"
       },
       {
        "label": "AS <b>2014 </b>2769",
@@ -8721,12 +8791,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "76",
+     "nr": "78",
      "text": "Angenommen in der Volksabstimmung vom 28. Nov. 2021, in Kraft seit 28. Nov. 2021 (BB vom 18. Juni 2021, BRB vom 11. Apr. 2022 – AS <b>2022 </b>240; BBl <b>2017</b> 7724; <b>2018</b> 7653; <b>2021</b> 1488; <b>2022</b> 894).",
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2021",
-       "url": "http://www.admin.ch/ch/d/pore/va/20211128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20211128/index.html"
       },
       {
        "label": "AS <b>2022 </b>240",
@@ -8754,7 +8824,7 @@
      "kl": "A"
     },
     {
-     "nr": "77",
+     "nr": "79",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -8786,12 +8856,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "80",
+     "nr": "82",
      "text": "Angenommen in der Volksabstimmung vom 17. Mai 2009, in Kraft seit 17. Mai 2009 (BB vom 3. Okt. 2008, BRB vom 21. Okt. 2009 – AS <b>2009</b> 5325; BBl <b>2005 </b>6001; <b>2006 </b>7591; <b>2008</b> 8229; <b>2009</b> 7539).",
      "links": [
       {
        "label": "Volksabstimmung vom 17. Mai 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20090517/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20090517/index.html"
       },
       {
        "label": "AS <b>2009</b> 5325",
@@ -8843,12 +8913,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "81",
+     "nr": "83",
      "text": "Angenommen in der Volksabstimmung vom 7. März 2010, in Kraft seit 7. März 2010 (BB vom 25. Sept. 2009, BRB vom 15. April 2010 – AS <b>2010</b> 1569; BBl <b>2007</b> 6713; <b>2009</b> 6649; <b>2010</b> 2625).",
      "links": [
       {
        "label": "Volksabstimmung vom 7. März 2010",
-       "url": "http://www.admin.ch/ch/d/pore/va/20100307/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20100307/index.html"
       },
       {
        "label": "AS <b>2010</b> 1569",
@@ -8896,12 +8966,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "83",
-     "text": "Angenommen in der Volksabstimmung vom 7. Febr. 1999, in Kraft seit 1. Jan. 2000 (BB vom 26. Juni 1998, BRB vom 23. März 1999 – AS <b>1999</b> 1341; BBl <b>1997</b> III 653; <i><b>1998 </b>3473</i>; <i><b>1999 </b>2912</i>, 8768).",
+     "nr": "85",
+     "text": "Angenommen in der Volksabstimmung vom 7. Febr. 1999, in Kraft seit 1. Jan. 2000 (BB vom 26. Juni 1998, BRB vom 23. März 1999 – AS <b>1999</b> 1341; BBl <b>1997</b> III 653; <b>1998 </b>3473; <b>1999 </b>2912, 8768).",
      "links": [
       {
        "label": "Volksabstimmung vom 7. Febr. 1999",
-       "url": "http://www.admin.ch/ch/d/pore/va/19990207/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/19990207/index.html"
       },
       {
        "label": "AS <b>1999</b> 1341",
@@ -8945,12 +9015,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "91",
+     "nr": "93",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2014, in Kraft seit 9. Febr. 2014 (BB vom 27. Sept. 2013, BRB vom 13. Mai 2014 – AS <b>2014</b> 1391; BBl <b>2011</b> 6269; <b>2012</b> 3869; <b>2013</b> 291, 7351; <b>2014</b> 4117).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140209/index.html"
       },
       {
        "label": "AS <b>2014</b> 1391",
@@ -8982,7 +9052,7 @@
      "kl": "A"
     },
     {
-     "nr": "92",
+     "nr": "94",
      "text": "Mit Übergangsbestimmung.",
      "links": [],
      "absatz": null,
@@ -9012,12 +9082,12 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "96",
+     "nr": "98",
      "text": "Angenommen in der Volksabstimmung vom 8. Febr. 2004, in Kraft seit 8. Febr. 2004 (BB vom 20. Juni 2003, BRB vom 21. April 2004 – AS <b>2004</b> 2341; BBl <b>2000</b> 3336; <b>2001</b> 3433; <b>2003</b> 4434; <b>2004</b> 2199).",
      "links": [
       {
        "label": "Volksabstimmung vom 8. Febr. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20040208/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20040208/index.html"
       },
       {
        "label": "AS <b>2004</b> 2341",
@@ -9069,12 +9139,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "97",
+     "nr": "99",
      "text": "Angenommen in der Volksabstimmung vom 30. Nov. 2008, in Kraft seit 30. Nov. 2008 (BB vom 13. Juni 2008, BRB vom 23. Jan. 2009 – AS <b>2009</b> 471; BBl <b>2006</b> 3657; <b>2007</b> 5369; <b>2008</b> 5245; <b>2009</b> 605).",
      "links": [
       {
        "label": "Volksabstimmung vom 30. Nov. 2008",
-       "url": "http://www.admin.ch/ch/d/pore/va/20081130/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20081130/index.html"
       },
       {
        "label": "AS <b>2009</b> 471",
@@ -9126,12 +9196,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "98",
+     "nr": "100",
      "text": "Angenommen in der Volksabstimmung vom 18. Mai 2014, in Kraft seit 18. Mai 2014 (BRB vom 20. Febr. 2014 – AS <b>2014</b> 2771; BBl <b>2009</b> 7021; <b>2011</b> 4435; <b>2012</b> 8819; <b>2014</b> 6349, 1779).",
      "links": [
       {
        "label": "Volksabstimmung vom 18. Mai 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140518/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140518/index.html"
       },
       {
        "label": "AS <b>2014</b> 2771",
@@ -9182,12 +9252,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "104",
+     "nr": "106",
      "text": "Angenommen in der Volksabstimmung vom 18. Juni 2023, in Kraft seit 1. Jan. 2024 (BB vom 16. Dez. 2022, BRB vom 12. April 2023, BRB vom 28. Aug. 2023 – AS <b>2023</b> 482; BBl <b>2022</b> 1700; <b>2023 </b>970, 2015).",
      "links": [
       {
        "label": "Volksabstimmung vom 18. Juni 2023",
-       "url": "http://www.admin.ch/ch/d/pore/va/20230618/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20230618/index.html"
       },
       {
        "label": "AS <b>2023</b> 482",
@@ -9228,12 +9298,12 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "119",
+     "nr": "121",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2003 (BB vom 4. Okt. 2002, BRB vom 25. März 2003 – AS <b>2003</b> 1949; BBl <b>2001</b> 4803, 6080; <b>2002 </b>6485; <b>2003</b> 3111). Aufgehoben in der Volksabstimmung vom 27. Sept. 2009, mit Wirkung seit 27. Sept. 2009 (BB vom 19. Dez. 2008, BRB vom 1. Dez. 2009 – AS <b>2009</b> 6409; BBl <b>2008</b> 2891, 2907; <b>2009</b> 13, 8719). Dieser Art. in der Fassung des BB vom 4. Okt. 2002 ist nie in Kraft getreten.",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2003",
-       "url": "http://www.admin.ch/ch/d/pore/va/20030209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20030209/index.html"
       },
       {
        "label": "AS <b>2003</b> 1949",
@@ -9257,7 +9327,7 @@
       },
       {
        "label": "Volksabstimmung vom 27. Sept. 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20090927/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20090927/index.html"
       },
       {
        "label": "AS <b>2009</b> 6409",
@@ -9304,12 +9374,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "120",
+     "nr": "122",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2003, Abs. 2 und 3 in Kraft seit 1. Aug. 2003 (BB vom 4. Okt. 2002, BRB vom 25. März 2003, BB vom 19. Juni 2003 – AS <b>2003</b> 1949; BBl <b>2001</b> 4803, 6080; <b>2002 </b>6485; <b>2003</b> 3111, 3954, 3960). Abs. 1 in der Fassung des BB vom 4. Okt. 2002 ist nie in Kraft getreten.",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2003",
-       "url": "http://www.admin.ch/ch/d/pore/va/20030209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20030209/index.html"
       },
       {
        "label": "AS <b>2003</b> 1949",
@@ -9345,12 +9415,12 @@
      "kl": "A"
     },
     {
-     "nr": "121",
+     "nr": "123",
      "text": "Angenommen in der Volksabstimmung vom 27. Sept. 2009, in Kraft seit 27. Sept. 2009 (BB vom 19. Dez. 2008, BRB vom 1. Dez. 2009 – AS <b>2009</b> 6409; BBl <b>2008</b> 2891, 2907; <b>2009</b> 13, 8719).",
      "links": [
       {
        "label": "Volksabstimmung vom 27. Sept. 2009",
-       "url": "http://www.admin.ch/ch/d/pore/va/20090927/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20090927/index.html"
       },
       {
        "label": "AS <b>2009</b> 6409",
@@ -9402,12 +9472,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "127",
+     "nr": "129",
      "text": "Angenommen in der Volksabstimmung vom 9. Febr. 2003, in Kraft seit 1. Aug. 2003 (BB vom 4. Okt. 2002, BRB vom 25. März 2003, BB vom 19. Juni 2003 – AS <b>2003</b> 1949; BBl <b>2001</b> 4803, 6080; <b>2002 </b>6485; <b>2003</b> 3111, 3954, 3960).",
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2003",
-       "url": "http://www.admin.ch/ch/d/pore/va/20030209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20030209/index.html"
       },
       {
        "label": "AS <b>2003</b> 1949",
@@ -9462,12 +9532,12 @@
    ],
    "fussnoten": [
     {
-     "nr": "137",
+     "nr": "139",
      "text": "Angenommen in der Volksabstimmung vom 12. März 2000, Abs. 1 in Kraft seit 1. April 2003 und die Abs. 2 und 3 seit 1. Sept. 2005 (BB vom 8. Okt. 1999, BRB vom 17. Mai 2000, BB vom 24. Sept. 2002 und 2. März 2005 – AS <b>2002</b> 3148; <b>2005</b> 1475; BBl <b>1997</b> I 1; <b>1999 </b>8633; <b>2000</b> 2990; <b>2001</b> 4202; <b>2004</b> 4787).",
      "links": [
       {
        "label": "Volksabstimmung vom 12. März 2000",
-       "url": "http://www.admin.ch/ch/d/pore/va/20000312/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20000312/index.html"
       },
       {
        "label": "AS <b>2002</b> 3148",
@@ -9561,7 +9631,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 12. März 2000",
-       "url": "http://www.admin.ch/ch/d/pore/va/20000312/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20000312/index.html"
       },
       {
        "label": "AS <b>2002</b> 3148",
@@ -9622,7 +9692,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -9675,7 +9745,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -9704,7 +9774,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -9737,7 +9807,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -9784,7 +9854,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -9837,7 +9907,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -9913,7 +9983,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -9970,7 +10040,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 21. Mai 2006",
-       "url": "http://www.admin.ch/ch/d/pore/va/20060521/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20060521/index.html"
       },
       {
        "label": "AS <b>2006</b> 3033",
@@ -10027,7 +10097,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 23. Sept. 2012",
-       "url": "http://www.admin.ch/ch/d/pore/va/20120923/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20120923/index.html"
       },
       {
        "label": "AS <b>2013 </b>435",
@@ -10088,7 +10158,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 28. Nov. 2004",
-       "url": "http://www.admin.ch/ch/d/pore/va/20041128/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20041128/index.html"
       },
       {
        "label": "AS <b>2007 </b>5765",
@@ -10141,7 +10211,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 11. März 2012",
-       "url": "http://www.admin.ch/ch/d/pore/va/20120311/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20120311/index.html"
       },
       {
        "label": "AS <b>2012 </b>3627",
@@ -10206,7 +10276,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140209/index.html"
       },
       {
        "label": "AS <b>2015 </b>645",
@@ -10271,7 +10341,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 12. Febr. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170212/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170212/index.html"
       },
       {
        "label": "AS <b>2017 </b>6731",
@@ -10324,7 +10394,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 9. Febr. 2014",
-       "url": "http://www.admin.ch/ch/d/pore/va/20140209/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20140209/index.html"
       },
       {
        "label": "AS <b>2015 </b>645",
@@ -10397,7 +10467,7 @@
      "links": [
       {
        "label": "Volksabstimmung vom 12. Febr. 2017",
-       "url": "http://www.admin.ch/ch/d/pore/va/20170212/index.html"
+       "url": "http://www.bk.admin.ch/ch/d/pore/va/20170212/index.html"
       },
       {
        "label": "AS <b>2017 </b>6731",

@@ -1,9 +1,41 @@
 {
   "erlassKey": "MVV",
   "sr": "833.11",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/679",
+      "dateDocument": "2026-11-11",
+      "roFundstelle": "AS 2026 679",
+      "titelDe": "Verordnung über die Militärversicherung (MVV)",
+      "titelFr": "Ordonnance sur l’assurance militaire (OAM)",
+      "titelIt": "Ordinanza sull’assicurazione militare (OAM)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/679/de",
+      "sha": "10eb7ab112ad0ed9c27e8378d6a0d73c5b3fe45ccd3d633d1f42201b609a1c5e"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/702",
+      "dateDocument": "2026-11-18",
+      "roFundstelle": "AS 2026 702",
+      "titelDe": "Verordnung über die Militärversicherung (MVV)",
+      "titelFr": "Ordonnance sur l’assurance militaire (OAM)",
+      "titelIt": "Ordinanza sull’assicurazione militare (OAM)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/702/de",
+      "sha": "fd66048ad1332a055777c0928d0f8e55f44705e35948028f153cb7b4950ca01e"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-01-01",
@@ -836,5 +868,5 @@
       "sha": "4e60da1d902e15fc5ac9126039a5d487572c4e274f756f7957a4fc321175c6f3"
     }
   ],
-  "sha": "a2822cd83f556e53b53c53f342052f175adaf1187c25abd25645c253392cf81e"
+  "sha": "0229bc1ef23e31d70129be5a38ef6f076444d8514126f87bfa75c0497a6cd96b"
 }

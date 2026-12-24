@@ -1,9 +1,25 @@
 {
   "erlassKey": "MSTG",
   "sr": "321.0",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2029-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/663",
+      "dateDocument": "2025-09-26",
+      "roFundstelle": "AS 2026 663",
+      "titelDe": "Bundesgesetz über die Zustellung von Sendungen an Wochenenden und Feiertagen",
+      "titelFr": "Loi fédérale sur les notifications d’actes le week-end et les jours fériés",
+      "titelIt": "Legge federale sulla notificazione della posta nei fine settimana e nei giorni festivi",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/663/de",
+      "sha": "c1b09a9b1bf008922e0919d332b110245df902964532b2430b01bd61293cb0a7"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-06-08",
@@ -1150,5 +1166,5 @@
       "sha": "870394184b5f5b45b3194f3092327bc401196ad75b91b919964ff71763a7fa92"
     }
   ],
-  "sha": "0b96d0c4cf0c8bf814478420c84c27245a70d53ab78627d6d55b7c60075362b4"
+  "sha": "dd26edfcc5e9cb02b7e83921a1f02de84b2bb39ad31b3bad64e70af3c5bba1bf"
 }

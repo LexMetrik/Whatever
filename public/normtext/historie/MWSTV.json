@@ -1,8 +1,8 @@
 {
  "erlass": "MWSTV",
  "abdeckung": {
-  "fussnoten": 190,
-  "ereignis": 154,
+  "fussnoten": 191,
+  "ereignis": 155,
   "referenz": 36,
   "unparsed": 0
  },
@@ -621,6 +621,19 @@
      ],
      "absatz": null,
      "item": null
+    },
+    {
+     "typ": "berichtigt",
+     "datum": null,
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 570",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/570"
+      }
+     ],
+     "absatz": "3",
+     "item": "1"
     },
     {
      "typ": "fassung",

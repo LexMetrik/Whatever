@@ -1,6 +1,6 @@
 {
   "sr": "784.101.1",
-  "korpusStand": "2026-07-01",
+  "korpusStand": "2026-12-18",
   "bBindings": [
     {
       "sr": {
@@ -2885,6 +2885,42 @@
         "type": "literal",
         "value": "Ordinanza sui servizi di telecomunicazione (OST)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "784.101.1"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/777"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-12-18"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-12-18"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung über Fernmeldedienste (FDV). Berichtigung (Betrifft nur den italienischen Text)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance sur les services de télécommunication (OST). Erratum (ne concerne que le texte italien)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza sui servizi di telecomunicazione (OST). Correzione"
+      },
+      "rectifies": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2020/1020"
+      }
     }
   ],
   "aStaende": [
@@ -2913,10 +2949,17 @@
     "2024-01-01",
     "2025-06-01",
     "2026-03-01",
-    "2026-07-01"
+    "2026-07-01",
+    "2026-12-18"
   ],
   "belegteOcs": [],
-  "rectifiesInfoProOc": {},
+  "rectifiesInfoProOc": {
+    "https://fedlex.data.admin.ch/eli/oc/2026/777": {
+      "fremdeSr": "784.101.1",
+      "zielOc": "https://fedlex.data.admin.ch/eli/oc/2020/1020",
+      "zielFundstelle": "AS 2020 6183"
+    }
+  },
   "kontext": {
     "abstractEli": "cc/2007/166",
     "basicAct": "https://fedlex.data.admin.ch/eli/oc/2007/166",
@@ -3155,6 +3198,12 @@
         "typ": 1,
         "datum": "2026-03-01",
         "fassung": "2026-03-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/777",
+        "typ": 6,
+        "datum": "2026-12-18",
+        "fassung": "2026-12-18"
       }
     ],
     "ocStamm": {

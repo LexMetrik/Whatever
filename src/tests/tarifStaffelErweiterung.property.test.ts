@@ -11,7 +11,7 @@
 // (keine Wiederverwendung der Implementierung im Erwartungswert).
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
-import { auswertenTarif, type TarifRegel, type TarifErgebnis } from '../lib/tarif/staffel';
+import { auswertenTarif, type Rundung, type TarifRegel, type TarifErgebnis } from '../lib/tarif/staffel';
 import * as beurkundung from '../data/tarif/beurkundung';
 import * as gerichtskosten from '../data/tarif/gerichtskosten';
 import * as notariat from '../data/tarif/notariat-grundbuch';
@@ -24,17 +24,20 @@ import * as grundbuch from '../data/tarif/grundbuch';
 fc.configureGlobal({ seed: 20261015, numRuns: 300 });
 
 // ─── Korpus: ALLE Tarifregeln aller Datenmodule (generisch eingesammelt) ──────
-function sammle(v: unknown, out: TarifRegel[], tiefe = 0): void {
+// Je Regel mit Fundort «modul.EXPORT.…KANTON», damit das Options-Inventar am Kanton hängt.
+interface Fund { pfad: string; regel: TarifRegel }
+function sammle(v: unknown, pfad: string, out: Fund[], tiefe = 0): void {
   if (!v || typeof v !== 'object' || tiefe > 4) return;
   const o = v as Record<string, unknown>;
   const r = o.regel as { typ?: unknown } | undefined;
-  if (r && typeof r === 'object' && typeof r.typ === 'string') out.push(r as TarifRegel);
-  for (const k of Object.keys(o)) if (k !== 'regel') sammle(o[k], out, tiefe + 1);
+  if (r && typeof r === 'object' && typeof r.typ === 'string') out.push({ pfad, regel: r as TarifRegel });
+  for (const k of Object.keys(o)) if (k !== 'regel') sammle(o[k], `${pfad}.${k}`, out, tiefe + 1);
 }
-const KORPUS: TarifRegel[] = [];
-for (const m of [beurkundung, gerichtskosten, notariat, parteientschaedigung, nv, schlichtung, bger, grundbuch]) {
-  for (const v of Object.values(m)) sammle(v, KORPUS);
+const FUNDE: Fund[] = [];
+for (const [modul, m] of Object.entries({ beurkundung, gerichtskosten, notariat, parteientschaedigung, nv, schlichtung, bger, grundbuch })) {
+  for (const [name, v] of Object.entries(m)) sammle(v, `${modul}.${name}`, FUNDE);
 }
+const KORPUS: TarifRegel[] = FUNDE.map((f) => f.regel);
 
 const rappen = (max: number) => fc.integer({ min: 0, max });
 const chfVon = (r: number) => r / 100;
@@ -50,30 +53,50 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
   // und eine andere Regel vergleichen. Sie werden gezählt und als Liste fixiert.
   const hatOption = (r: TarifRegel): boolean => {
     const o = r as { basisRundung?: unknown; ergebnisRundung?: unknown; streitwertFaktor?: unknown };
-    return o.basisRundung !== undefined || o.ergebnisRundung !== undefined || o.streitwertFaktor !== undefined;
+    // RV-21: der Richtpunkt (`interpoliert`, TG AnwT § 5 Abs. 2) ist ebenfalls eine RL-27-Option (je Band)
+    const interpoliert = r.typ === 'staffel_rahmen' && r.baender.some((b) => b.interpoliert);
+    return interpoliert || o.basisRundung !== undefined || o.ergebnisRundung !== undefined || o.streitwertFaktor !== undefined;
   };
   const OHNE_OPTION = KORPUS.filter((r) => !hatOption(r));
-  const MIT_OPTION = KORPUS.filter(hatOption);
+  /** Alle gesetzten Optionen einer Regel als Text (Teil des Inventars). */
+  const optionen = (r: TarifRegel): string => {
+    const o = r as { basisRundung?: Rundung; ergebnisRundung?: Rundung; streitwertFaktor?: unknown };
+    const baender = r.typ === 'staffel_rahmen' ? r.baender.filter((b) => b.interpoliert).map((b) => b.grenzeChf) : [];
+    return [
+      o.basisRundung && `basis ${o.basisRundung.richtung} ${o.basisRundung.schrittChf}`,
+      o.ergebnisRundung && `ergebnis ${o.ergebnisRundung.richtung} ${o.ergebnisRundung.schrittChf}`,
+      o.streitwertFaktor !== undefined && `faktor ${JSON.stringify(o.streitwertFaktor)}`,
+      baender.length > 0 && `interpoliert bis ${baender.join('/')}`,
+    ].filter(Boolean).join(' + ');
+  };
 
-  it('Regeln mit gesetzter Option im Korpus: Eintragsregeln BS/AG/VS (Basisrundung 1’000), VS Grundpfand (RL-28 T2), SZ-Regeln (Tranchen 50’000 aufwärts); Aliase werden mehrfach eingesammelt', () => {
-    const liste = MIT_OPTION.map((r) => JSON.stringify({ typ: r.typ, promille: (r as { promille?: number }).promille, basisRundung: (r as { basisRundung?: unknown }).basisRundung }));
-    const bs = JSON.stringify({ typ: 'promille', promille: 1, basisRundung: { schrittChf: 1000, richtung: 'auf' } });
-    const vs = JSON.stringify({ typ: 'promille', promille: 2, basisRundung: { schrittChf: 1000, richtung: 'auf' } });
-    const ag = JSON.stringify({ typ: 'promille', promille: 4, basisRundung: { schrittChf: 1000, richtung: 'naechste' } });
-    const sz = JSON.stringify({ typ: 'staffel_sockel_prozent', basisRundung: { schrittChf: 50000, richtung: 'auf' } });
-    expect(liste.sort()).toEqual([
-      // BS: V EG ZGB § 51 Abs. 1 lit. b (RL-28 Eintragsteil Grundpfand) + RL-29 T3 GRUNDBUCH.BS; GRUNDBUCH wird als GRUNDBUCH_EIGENTUM_KAUF (Alias in grundbuch.ts) zweimal eingesammelt
-      bs, bs, bs,
-      // VS Grundpfand: OcRF Art. 32 al. 3 (RL-28 Teil 2, GRUNDBUCH_EINTRAG.grundpfand.VS), ebenfalls promille 1 auf 1’000
-      bs,
-      JSON.stringify({ typ: 'promille', promille: 1.5, basisRundung: { schrittChf: 1000, richtung: 'naechste' } }),
-      // RL-29 T3: VS OcRF Art. 32 al. 3 («arrondie au millier de francs supérieurs»), GRUNDBUCH.VS, 2× wegen Alias
-      vs, vs,
-      // RL-29 T3: AG GBAG § 4 Abs. 1 («auf jeweils Fr. 1’000 auf- oder abzurunden»), GRUNDBUCH.AG, 2× wegen Alias
-      ag, ag,
-      // SZ: SRSZ 213.512 § 5 Abs. 1 Nr. 2 Schuldbrief (RL-28-Nachzug A4) + RL-29 T3 Nr. 1 NOTARIAT.SZ («bzw. Bruchteile davon»), NOTARIAT 2× wegen Alias GRUNDSTUECKKAUF_BEURKUNDUNG
-      sz, sz, sz,
-    ].sort());
+  // DEKLARIERTE VERSCHÄRFUNG (RV-21 Nachzug, 24.12.2026, §6.3): vorher zählte das Inventar
+  // nur Regeltyp + Basisrundung; eine Option am falschen Kanton blieb grün. Jetzt steht
+  // je Fundort (Modul, Export, Kanton) genau, welche Option gesetzt ist.
+  it('Inventar: jede gesetzte Option steht am richtigen Tarif und Kanton', () => {
+    const ist = Object.fromEntries(FUNDE.filter((f) => hatOption(f.regel)).map((f) => [f.pfad, `${f.regel.typ}${f.regel.typ === 'promille' ? ` ${f.regel.promille}` : ''}: ${optionen(f.regel)}`]));
+    expect(ist).toEqual({
+      // SZ: SRSZ 213.512 § 5 Abs. 1 Nr. 1/2 («bzw. Bruchteile davon»), GRUNDSTUECKKAUF_BEURKUNDUNG ist Alias von NOTARIAT
+      'notariat.NOTARIAT.SZ': 'staffel_sockel_prozent: basis auf 50000',
+      'beurkundung.GRUNDSTUECKKAUF_BEURKUNDUNG.SZ': 'staffel_sockel_prozent: basis auf 50000',
+      'beurkundung.SONDERTARIFE.schuldbrief.SZ': 'staffel_sockel_prozent: basis auf 50000',
+      // Eigentum Kauf (RL-29 T3); GRUNDBUCH_EIGENTUM_KAUF ist Alias von GRUNDBUCH.
+      // BS V EG ZGB § 51 Abs. 1 lit. b · AG GBAG § 4 Abs. 1 · VS OcRF Art. 32 al. 3
+      'notariat.GRUNDBUCH.BS': 'promille 1: basis auf 1000',
+      'grundbuch.GRUNDBUCH_EIGENTUM_KAUF.BS': 'promille 1: basis auf 1000',
+      'notariat.GRUNDBUCH.AG': 'promille 4: basis naechste 1000',
+      'grundbuch.GRUNDBUCH_EIGENTUM_KAUF.AG': 'promille 4: basis naechste 1000',
+      'notariat.GRUNDBUCH.VS': 'promille 2: basis auf 1000',
+      'grundbuch.GRUNDBUCH_EIGENTUM_KAUF.VS': 'promille 2: basis auf 1000',
+      // Grundpfand (RL-28), dieselben Normen
+      'grundbuch.GRUNDBUCH_EINTRAG.grundpfand.BS': 'promille 1: basis auf 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.grundpfand.AG': 'promille 1.5: basis naechste 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.grundpfand.VS': 'promille 1: basis auf 1000',
+      // RV-21: NE LTFrais Art. 12 al. 1 «arrondi à la dizaine inférieure»
+      'gerichtskosten.GERICHTSKOSTEN.NE': 'staffel_sockel_prozent: ergebnis ab 10',
+      // RV-21: TG AnwT § 5 Abs. 2 «nach dem Streitwert interpoliert»; oberstes Band offen, ohne Richtpunkt
+      'parteientschaedigung.PARTEIENTSCHAEDIGUNG.TG': 'staffel_rahmen: interpoliert bis 2000/5000/10000/30000/100000/500000/2000000',
+    });
   });
 
   it('jede reale Regel ohne gesetzte Option: explizit leere Optionen (undefined) == Regel ohne diese Felder (strikt, inkl. schritte)', () => {
@@ -149,21 +172,17 @@ describe('ergebnisRundung — Eigenschaften', () => {
   const richtung = fc.constantFrom('auf', 'ab') as fc.Arbitrary<'auf' | 'ab'>;
   const schritt = fc.constantFrom(5, 10, 50, 1000);
   const basisRegel: TarifRegel = { typ: 'sockel_prozent', prozent: 13, maxChf: 300_000 };
-  it('Ergebnis ist Vielfaches des Schritts; ab ≤ roh < ab + Schritt; auf-Gegenstück; nie über (gerundetem) Deckel', () => {
+  // DEKLARIERTE ÄNDERUNG (RV-21 Nachzug, 24.12.2026, §6.3): der Vergleichswert war der bereits
+  // auf Rappen gerundete Betrag und trug damit die Zwischenrundung mit, die NE Art. 12 al. 1
+  // verletzt (4379.998 → 4380.00 → «ab» 4380 statt 4370). Jetzt exaktes Ganzzahl-Orakel in 1/10’000 CHF.
+  it('Ergebnis = einmalige Rundung des exakten Betrags (Ganzzahl-Orakel), nie über (gerundetem) Deckel', () => {
     fc.assert(fc.property(rappen(10_000_000_000), schritt, richtung, (r, s, d) => {
-      const x = chfVon(r);
-      const roh = auswertenTarif(basisRegel, x);
-      const rund = auswertenTarif({ ...basisRegel, ergebnisRundung: { schrittChf: s, richtung: d } } as TarifRegel, x);
-      if (!roh.deterministisch || !rund.deterministisch) throw new Error('erwartet deterministisch');
-      const q = rund.betragChf / s;
-      expect(Math.abs(q - Math.round(q))).toBeLessThan(1e-9);
-      if (d === 'ab') {
-        expect(rund.betragChf).toBeLessThanOrEqual(roh.betragChf + 1e-9);
-        expect(roh.betragChf).toBeLessThan(rund.betragChf + s);
-      } else {
-        expect(rund.betragChf).toBeGreaterThanOrEqual(roh.betragChf - 1e-9);
-        expect(rund.betragChf).toBeLessThan(roh.betragChf + s);
-      }
+      const rund = auswertenTarif({ ...basisRegel, ergebnisRundung: { schrittChf: s, richtung: d } } as TarifRegel, chfVon(r));
+      if (!rund.deterministisch) throw new Error('erwartet deterministisch');
+      const roh = Math.min(r * 13, 300_000 * 10_000); // Rappen × 13 % = 1/10’000 CHF, exakt
+      const m = s * 10_000;
+      const q = Math.floor(roh / m);
+      expect(rund.betragChf).toBe((d === 'auf' && roh % m !== 0 ? q + 1 : q) * s);
       if (300_000 % s === 0) expect(rund.betragChf).toBeLessThanOrEqual(300_000);
     }));
   });

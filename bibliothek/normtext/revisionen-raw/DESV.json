@@ -1,6 +1,6 @@
 {
   "sr": "232.121",
-  "korpusStand": "2025-07-01",
+  "korpusStand": "2026-11-16",
   "bBindings": [
     {
       "sr": {
@@ -1005,6 +1005,42 @@
         "type": "literal",
         "value": "Ordinanza sulla protezione del design (Ordinanza sul design, ODes)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "232.121"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/647"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-16"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-16"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung über den Schutz von Design (Designverordnung, DesV). Berichtigung (Betrifft nur den französischen Text)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance sur la protection des designs (Ordonnance sur les designs, ODes). Erratum"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza sulla protezione del design (Ordinanza sul design, ODes). Correzione (Concerne soltanto il testo francese)"
+      },
+      "rectifies": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2002/183"
+      }
     }
   ],
   "aStaende": [
@@ -1020,6 +1056,7 @@
     "2022-01-01",
     "2025-04-07",
     "2025-07-01",
+    "2026-11-16",
     "2027-01-01"
   ],
   "belegteOcs": [],
@@ -1028,6 +1065,11 @@
       "fremdeSr": "232.121",
       "zielOc": "https://fedlex.data.admin.ch/eli/oc/2016/775",
       "zielFundstelle": "AS 2016 4833"
+    },
+    "https://fedlex.data.admin.ch/eli/oc/2026/647": {
+      "fremdeSr": "232.121",
+      "zielOc": "https://fedlex.data.admin.ch/eli/oc/2002/183",
+      "zielFundstelle": "AS 2002 1122"
     }
   },
   "kontext": {
@@ -1124,6 +1166,12 @@
         "typ": 1,
         "datum": "2027-01-01",
         "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/647",
+        "typ": 6,
+        "datum": "2026-11-16",
+        "fassung": "2026-11-16"
       }
     ],
     "ocStamm": {

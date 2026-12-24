@@ -857,6 +857,38 @@
         "type": "literal",
         "value": "Legge federale sull’imposta preventiva (LIP) (Strumenti «Too big to fail»)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "642.21"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/748"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2025-12-19"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Bundesgesetz über die Verrechnungssteuer (Verrechnungssteuergesetz, VStG)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Loi fédérale sur l’impôt anticipé (LIA)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Legge federale sull’imposta preventiva (LIP)"
+      }
     }
   ],
   "aStaende": [
@@ -893,7 +925,8 @@
     "2023-01-01",
     "2023-02-01",
     "2024-01-01",
-    "2025-01-01"
+    "2025-01-01",
+    "2027-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {},
@@ -1213,6 +1246,12 @@
         "typ": 1,
         "datum": "2025-01-01",
         "fassung": "2025-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/748",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {

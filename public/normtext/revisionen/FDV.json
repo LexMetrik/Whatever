@@ -1,9 +1,24 @@
 {
   "erlassKey": "FDV",
   "sr": "784.101.1",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2026-12-18",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/777",
+      "dateDocument": "2026-12-18",
+      "roFundstelle": "AS 2026 777",
+      "titelDe": "Verordnung über Fernmeldedienste (FDV). Berichtigung (Betrifft nur den italienischen Text)",
+      "titelFr": "Ordonnance sur les services de télécommunication (OST). Erratum (ne concerne que le texte italien)",
+      "titelIt": "Ordinanza sui servizi di telecomunicazione (OST). Correzione",
+      "wirkungen": [
+        "berichtigung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/777/de",
+      "sha": "9b110eb70ae05935fe34e19b5fd9f0913ae6e7d138d86a4098061c13c10e6081"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-07-01",
@@ -456,5 +471,5 @@
       "sha": "caa5754e8f551cf438f80d6dd88550276532612b48258cab7d7f880373391980"
     }
   ],
-  "sha": "499f907e563b9994945df14f9f92e8cd601043560455b8bf2e8c17b0997cd5c0"
+  "sha": "4e986878248f1311a35d76dbb1ec12b8f3c366eb03a713a638c85c751c70b1e8"
 }

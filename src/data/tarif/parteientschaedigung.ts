@@ -12,6 +12,21 @@ import type { SockelProzentBand } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
 
+/** Grundlage des interpolierten Richtpunkts je Kanton (RV-21): Norm und
+ *  Tarifhinweis (nur gezeigt, wo ein Richtpunkt steht) und, wo der Tarif eine Bandgrenze offen lässt, die Annahme im
+ *  betroffenen Band (§8: keine Norm, als Annahme ausgewiesen).
+ *  TG: § 5 Abs. 1 beginnt mit «bis Fr. 2'000», ohne untere Streitwertgrenze. */
+export const RICHTPUNKT_GRUNDLAGE: Partial<Record<KantonCode, { norm: string; hinweis: string; annahme?: { bisStreitwertChf: number; text: string } }>> = {
+  TG: {
+    norm: '§ 5 Abs. 2 AnwT (RB 176.31)',
+    hinweis: 'Grundhonorar innerhalb des Rahmens nach dem Streitwert interpoliert (§ 5 Abs. 2, vorbehältlich § 2 Abs. 2).',
+    annahme: {
+      bisStreitwertChf: 2000,
+      text: 'Annahme: Im Band bis CHF 2’000 wird ab Streitwert 0 interpoliert; § 5 Abs. 1 AnwT (RB 176.31) nennt für dieses Band keine untere Streitwertgrenze.',
+    },
+  },
+};
+
 // ZH-Skala der Anwaltsgebühr (AnwGebV § 4) — von ZG übernommen (autonome Zuger
 // Tabelle, § 3 V. über die Anwaltskosten, betragsgleich). GE führt eine EIGENE,
 // rechtlich autonome Staffel (GE_STAFFEL, RTFMC Art. 85) — §4: verschiedene
@@ -341,21 +356,26 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   TG: {
-    kanton: 'TG', erlassName: 'Honorartarif (HonTV)', erlassNr: 'RB 176.31',
+    // RV-21: § 5 Abs. 2 «Das Grundhonorar wird vorbehältlich § 2 Abs. 2 innerhalb des
+    // Honorarrahmens nach dem Streitwert interpoliert» → Richtpunkt je Band. Das offene
+    // oberste Band («60'000 bis 3 % des Streitwerts») hat keine obere Streitwertgrenze,
+    // eine Interpolation ist dort nicht bestimmbar (kein Richtpunkt, §8).
+    // Verifiziert am Volltext (LexWork rechtsbuch.tg.ch/api, Fassung 1.1.2025, Abruf 24.12.2026).
+    kanton: 'TG', erlassName: 'Anwaltstarif in Zivil- und Strafsachen (AnwT)', erlassNr: 'RB 176.31',
     artikel: '§ 5', stand: '1.1.2025', kriterien: ['Streitwert', 'notwendiger Zeitaufwand (nicht vermögensrechtlich)', 'Bedeutung der Sache für die Parteien', 'Schwierigkeit (tatsächlich/rechtlich)'],
-    kriterienNorm: '§ 2 HonTV',
+    kriterienNorm: '§ 2 AnwT',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.rechtsbuch.tg.ch/app/de/texts_of_law/176.31',
-    hinweis: 'Rahmen je Band; >2 Mio: oberer Rahmen nach Tarif. Schlichtung im Grundhonorar inbegriffen (§ 5 Abs. 4).',
+    hinweis: 'Rahmen je Band; >2 Mio: CHF 60 000 bis 3 % des Streitwerts (§ 5 Abs. 1). Schlichtung im Grundhonorar inbegriffen (§ 5 Abs. 4), vorbehältlich Zuschlag für die Teilnahme an der Schlichtungsverhandlung (§ 7 Abs. 1 Ziff. 1).',
     regel: { typ: 'staffel_rahmen', baender: [
-      { grenzeChf: 2000, minChf: 200, maxChf: 1000 },
-      { grenzeChf: 5000, minChf: 1000, maxChf: 2000 },
-      { grenzeChf: 10000, minChf: 2000, maxChf: 3000 },
-      { grenzeChf: 30000, minChf: 3000, maxChf: 5000 },
-      { grenzeChf: 100000, minChf: 5000, maxChf: 10000 },
-      { grenzeChf: 500000, minChf: 10000, maxChf: 30000 },
-      { grenzeChf: 2000000, minChf: 30000, maxChf: 60000 },
-      { grenzeChf: INF, minChf: 60000, maxChf: null, hinweis: 'über 2 Mio: oberer Rahmen nach Tarif' },
+      { grenzeChf: 2000, minChf: 200, maxChf: 1000, vonGrenzeChf: 0, interpoliert: true },
+      { grenzeChf: 5000, minChf: 1000, maxChf: 2000, interpoliert: true },
+      { grenzeChf: 10000, minChf: 2000, maxChf: 3000, interpoliert: true },
+      { grenzeChf: 30000, minChf: 3000, maxChf: 5000, interpoliert: true },
+      { grenzeChf: 100000, minChf: 5000, maxChf: 10000, interpoliert: true },
+      { grenzeChf: 500000, minChf: 10000, maxChf: 30000, interpoliert: true },
+      { grenzeChf: 2000000, minChf: 30000, maxChf: 60000, interpoliert: true },
+      { grenzeChf: INF, minChf: 60000, maxProzent: 3 },
     ] },
   },
   TI: {

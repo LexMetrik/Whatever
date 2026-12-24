@@ -4517,6 +4517,42 @@
         "type": "literal",
         "value": "Ordinanza sull’organizzazione del Governo e dell’Amministrazione (OLOGA)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "172.010.1"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/556"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-10-20"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Bundespersonalverordnung (BPV). Berichtigung (Betrifft nur den französischen Text)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance sur le personnel de la Confédération (OPers). Erratum"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza sul personale federale (OPers). Correzione (Concerne soltanto il testo francese)"
+      },
+      "rectifies": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/101"
+      }
     }
   ],
   "aStaende": [
@@ -4611,6 +4647,11 @@
       "fremdeSr": "172.211.1",
       "zielOc": "https://fedlex.data.admin.ch/eli/oc/2020/990",
       "zielFundstelle": "AS 2020 5899"
+    },
+    "https://fedlex.data.admin.ch/eli/oc/2026/556": {
+      "fremdeSr": "172.220.111.3",
+      "zielOc": "https://fedlex.data.admin.ch/eli/oc/2026/101",
+      "zielFundstelle": "AS 2026 101"
     }
   },
   "kontext": {
@@ -5858,6 +5899,18 @@
         "typ": 1,
         "datum": "2026-03-01",
         "fassung": "2026-03-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/556",
+        "typ": 6,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/690",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {
@@ -6525,6 +6578,13 @@
         "titelDe": "Verordnung vom 28. Januar 2026 über die Kommission für historisch belastetes Kulturerbe (VKHBK)",
         "titelFr": "Ordonnance du 28 janvier 2026 sur la Commission pour le patrimoine culturel au passé problématique (OCPCP)",
         "titelIt": "Ordinanza del 28 gennaio 2026 sulla Commissione per il patrimonio culturale storicamente problematico (OCPSP)"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/690": {
+        "dateForce": "2027-01-01",
+        "dateDoc": "2026-11-18",
+        "titelDe": "Bundespersonalverordnung (BPV)",
+        "titelFr": "Ordonnance sur le personnel de la Confédération (OPers)",
+        "titelIt": "Ordinanza sul personale federale (OPers)"
       }
     }
   }

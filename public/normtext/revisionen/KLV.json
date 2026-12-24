@@ -1,7 +1,7 @@
 {
   "erlassKey": "KLV",
   "sr": "832.112.31",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -23,6 +23,26 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/337/de",
       "sha": "db8ba6161586bf40bc74b8a67c4e28b1d54a70b8a1e670f32f9b61d495451cd3"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2028-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/790",
+      "dateDocument": "2026-11-27",
+      "roFundstelle": "AS 2026 790",
+      "titelDe": "Verordnung des EDI über Leistungen in der obligatorischen Krankenpflegeversicherung (Krankenpflege-Leistungsverordnung, KLV)",
+      "titelFr": "Ordonnance du DFI sur les prestations dans l’assurance obligatoire des soins en cas de maladie (Ordonnance sur les prestations de l’assurance des soins, OPAS)",
+      "titelIt": "Ordinanza del DFI sulle prestazioni dell’assicurazione obbligatoria delle cure medico-sanitarie (Ordinanza sulle prestazioni, OPre)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "verlaengerung"
+      ],
+      "etappen": [
+        "2027-01-01",
+        "2028-01-01"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/790/de",
+      "sha": "381ad1da2b81938e89b552b8583a9e7944d6f116aa9b4484cdce962fffe3a241"
     },
     {
       "art": "aenderung",
@@ -168,6 +188,27 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/348/de",
       "sha": "d79bf439c758a178421e0fb50221f73bc6e3e7fb7938a25e74d8995bfad7802f"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/790",
+      "dateDocument": "2026-11-27",
+      "roFundstelle": "AS 2026 790",
+      "titelDe": "Verordnung des EDI über Leistungen in der obligatorischen Krankenpflegeversicherung (Krankenpflege-Leistungsverordnung, KLV)",
+      "titelFr": "Ordonnance du DFI sur les prestations dans l’assurance obligatoire des soins en cas de maladie (Ordonnance sur les prestations de l’assurance des soins, OPAS)",
+      "titelIt": "Ordinanza del DFI sulle prestazioni dell’assicurazione obbligatoria delle cure medico-sanitarie (Ordinanza sulle prestazioni, OPre)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung",
+        "verlaengerung"
+      ],
+      "etappen": [
+        "2027-01-01",
+        "2028-01-01"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/790/de",
+      "sha": "d7b2f4feafae6985face0e9a00935ed4017f096079d73dbdc97d33753850911a"
     },
     {
       "art": "aenderung",
@@ -3807,5 +3848,5 @@
       "sha": "ed9ac31cf89df6e2f980dbb90ce327861d3a6e2c3298491d99f84aa4ccb11759"
     }
   ],
-  "sha": "7dd8c7184a99fffe56a70b34fc7ab8ddc263a71c8b350de401eb655d8eebb787"
+  "sha": "6895448592957829cb1548d5ff26f65c2184f30d112dca16aedcd33bb1f8b486"
 }

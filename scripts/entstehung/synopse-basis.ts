@@ -17,7 +17,7 @@ export function tokenAusEId(eId: string): string | null {
  * Kette braucht, und nichts weiter.
  *
  * WARUM NICHT DIE GANZEN `ArtikelFassung`-Karten AUFHEBEN: der Runner hält bisher genau
- * EINEN Stand im Speicher (`vorher`), weil ein einzelner Stand bis 9,7 MB rohes XML wiegt
+ * EINEN Stand im Speicher (`nachher`), weil ein einzelner Stand bis 9,7 MB rohes XML wiegt
  * (R2 §2) und ein Erlass bis 29 Stände führt. Die Erkennung braucht davon nur die
  * eId-Menge und je eId eine Prüfsumme — gemessen wenige KB je Erlass statt Hunderten MB.
  */

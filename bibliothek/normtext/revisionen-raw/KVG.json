@@ -3805,6 +3805,38 @@
       },
       "oc": {
         "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/724"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-25"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung über eine Teilinkraftsetzung der Änderung vom 21. März 2025 des Bundesgesetzes über die Krankenversicherung"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance portant mise en vigueur partielle de la modification du 21 mars 2025 de la loi fédérale sur l’assurance-maladie"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza su un’entrata in vigore parziale della modifica del 21 marzo 2025 della legge federale sull’assicurazione malattie"
+      }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "832.10"
+      },
+      "oc": {
+        "type": "uri",
         "value": "https://fedlex.data.admin.ch/eli/oc/28/353_351_341"
       },
       "dateForce": {
@@ -3999,6 +4031,7 @@
     "2025-07-01",
     "2026-01-01",
     "2026-07-01",
+    "2027-01-01",
     "2028-01-01",
     "2032-01-01",
     "2032-07-01"
@@ -4645,6 +4678,28 @@
         "typ": 1,
         "datum": "2026-07-01",
         "fassung": "2026-07-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/294",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/294",
+        "typ": 1,
+        "datum": "2028-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/294",
+        "typ": 1,
+        "datum": "2032-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/724",
+        "typ": 5,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {

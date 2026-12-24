@@ -148,6 +148,25 @@ const ARTIKEL_RE = /<article\b[^>]*\beId="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g;
 const PARAGRAPH_RE = /<paragraph\b[^>]*>([\s\S]*?)<\/paragraph>/g;
 
 /**
+ * Auslassungszeichen, das eine ältere Generation als Überschrift einer sonst LEEREN
+ * Unterteilung führt, die jüngere als gewöhnlichen Absatz (BetmKV Art. 87, Stand
+ * 1.8.2022 → 23.1.2023: amtlich steht «…» in beiden Fassungen). Ohne diese Regel
+ * erscheint «…» als Zusatz. ENG: nur genau «…», samt Fussnote; jede andere
+ * Unterteilungs-Überschrift bleibt wie bisher (gemessen 24.12.2026 über 1173 Stände:
+ * BetmKV Art. 87 und PartG Art. 37).
+ *
+ * Ein `<paragraph>` entsteht nur, wo der Artikel schon eines führt: sonst läse
+ * `zerlegeBloecke` allein das neue und verlöre den übrigen Text des Artikels (§1).
+ */
+const LEERE_UNTERTEILUNG_RE = /<subdivision\b[^>]*>\s*<heading\b[^>]*>((?:(?!<\/heading>)[\s\S])*)<\/heading>\s*<\/subdivision>/g;
+function auslassungAlsAbsatz(inner: string): string {
+  const absatz = /<paragraph\b/.test(inner) ? '<paragraph><content><p>…</p></content></paragraph>' : '<p>…</p>';
+  return inner.replace(LEERE_UNTERTEILUNG_RE, (ganz: string, titel: string) => (
+    reinerText(titel) === '…' ? absatz : ganz
+  ));
+}
+
+/**
  * REIN: AKN-XML → Artikel je eId. Erfasst werden ALLE `<article eId=…>` des Dokuments,
  * auch die in `<attachment>`/`<doc name="annex">` (Anhänge sind eigene Dokument-Wurzeln;
  * ein Zähl-Tor allein auf `<body>` übersähe sie — Skill `scraping-swiss-official-sources`).
@@ -160,7 +179,7 @@ export function extrahiereArtikel(xml: string): Map<string, ArtikelFassung> {
   let m: RegExpExecArray | null;
   while ((m = ARTIKEL_RE.exec(xml)) !== null) {
     const eId = m[1];
-    const inner = m[2];
+    const inner = auslassungAlsAbsatz(m[2]);
     if (out.has(eId)) continue; // Doppel-eId (Mantel-Anhang): erster Treffer gewinnt, nie raten.
     out.set(eId, {
       eId,

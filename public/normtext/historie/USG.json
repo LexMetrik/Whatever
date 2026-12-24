@@ -1,9 +1,9 @@
 {
  "erlass": "USG",
  "abdeckung": {
-  "fussnoten": 210,
-  "ereignis": 187,
-  "referenz": 21,
+  "fussnoten": 213,
+  "ereignis": 188,
+  "referenz": 23,
   "unparsed": 2
  },
  "ueberschriftEreignisse": [
@@ -4491,6 +4491,24 @@
       {
        "label": "BBl 2023 239",
        "url": "https://fedlex.data.admin.ch/eli/fga/2023/239"
+      }
+     ],
+     "absatz": null,
+     "item": null
+    }
+   ]
+  },
+  "65_b": {
+   "giltSeit": "2026-12-01",
+   "ereignisse": [
+    {
+     "typ": "eingefuegt",
+     "datum": "2026-12-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "BBl 2025 3443",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2025/3443"
       }
      ],
      "absatz": null,
