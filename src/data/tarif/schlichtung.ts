@@ -158,7 +158,7 @@ export const SCHLICHTUNG: Record<KantonCode, KantonalerTarif> = {
     kanton: 'SG', erlassName: 'Gerichtskostenverordnung (GKV)', erlassNr: 'sGS 941.12',
     artikel: 'Art. 8', stand: '1.7.2026', verifiziert: 'doppelt',
     quelleUrl: 'https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/941.12',
-    hinweis: 'Klagebewilligung CHF 200–1000; Urteilsvorschlag/Entscheid 300–1000; Einigung/Säumnis/Rückzug 100–600.',
+    hinweis: 'Klagebewilligung 200–1000, Urteilsvorschlag oder Entscheid 300–1000, Einigung, Säumnis der klagenden Partei oder Rückzug 100–600; ausgewiesen ist der Gesamtrahmen.',
     regel: { typ: 'rahmen', vonChf: 100, bisChf: 1000 },
   },
   GR: {

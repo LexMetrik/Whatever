@@ -16,6 +16,7 @@ import { MODIFIKATOREN, type Faktor } from '../data/tarif/modifikatoren';
 import { EIGENE_TARIFE, mitHinweis, vermerkText } from '../data/tarif/verfahrensart-tarife';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
 import { SCHLICHTUNG } from '../data/tarif/schlichtung';
+import { HANDELSGERICHT_TARIF } from '../data/tarif/hinweistexte';
 import { PARTEIENTSCHAEDIGUNG, RICHTPUNKT_GRUNDLAGE } from '../data/tarif/parteientschaedigung';
 import { KANTONE, MWST_NORMALSATZ_PROZENT, type KantonCode, type KantonalerTarif } from '../data/tarif/typen';
 import {
@@ -239,7 +240,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const schlichtungTarif = nv ? SCHLICHTUNG_NV[e.kanton] : SCHLICHTUNG[e.kanton];
   const peZusatz = eigenPe ? undefined : eigen?.honorarBasis?.[gegenstand];
   const peBasis = nv ? PARTEIENTSCHAEDIGUNG_NV[e.kanton] : PARTEIENTSCHAEDIGUNG[e.kanton];
-  const peTarif = eigenPe ?? (peZusatz?.hinweis ? mitHinweis(peBasis, peZusatz.hinweis) : peBasis);
+  const peTarif = eigenPe ?? (peZusatz ? mitHinweis(peBasis, peZusatz.hinweis) : peBasis);
 
   // Gerichtskosten (Art. 95 II): im Entscheidverfahren die Entscheidgebühr
   // (lit. b) nach kantonalem Tarif; im Schlichtungsverfahren die Pauschale für
@@ -282,7 +283,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   }
   if (e.instanz === 'handelsgericht') {
     hinweise.push(HANDELSGERICHT_KANTONE.includes(e.kanton)
-      ? `Handelsgericht ${e.kanton}: einzige kantonale Instanz für handelsrechtliche Streitigkeiten (Art. 6 ZPO; Voraussetzungen Abs. 2). Die klagende Partei kann die Klage direkt beim Gericht einreichen (Art. 199 Abs. 3 ZPO, Fassung seit 1.1.2025) — ein Schlichtungsverfahren ist nicht erforderlich (nicht mehr Art. 198 lit. f, der seit 1.1.2025 die Art.-7-Instanzen betrifft). Weiterzug direkt mit Beschwerde in Zivilsachen ans Bundesgericht (Art. 75 Abs. 2 lit. b BGG). Es gilt der ordentliche erstinstanzliche Tarif.`
+      ? `Handelsgericht ${e.kanton}: einzige kantonale Instanz für handelsrechtliche Streitigkeiten (Art. 6 ZPO; Voraussetzungen Abs. 2). Die klagende Partei kann die Klage direkt beim Gericht einreichen (Art. 199 Abs. 3 ZPO, Fassung seit 1.1.2025) — ein Schlichtungsverfahren ist nicht erforderlich (nicht mehr Art. 198 lit. f, der seit 1.1.2025 die Art.-7-Instanzen betrifft). Weiterzug direkt mit Beschwerde in Zivilsachen ans Bundesgericht (Art. 75 Abs. 2 lit. b BGG). ${HANDELSGERICHT_TARIF[e.kanton] ?? 'Es gilt der ordentliche erstinstanzliche Tarif.'}`
       : `Der Kanton ${e.kanton} führt kein Handelsgericht (nur ZH/BE/AG/SG, Art. 6 ZPO); angezeigt ist zum Vergleich der ordentliche erstinstanzliche Tarif.`);
   }
 
@@ -317,11 +318,11 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
       if (!eigenGk && !gerichtskosten.kostenlos && gerichtskosten.ergebnis) {
         gerichtskosten = { ...gerichtskosten, ergebnis: skaliereErgebnis(gerichtskosten.ergebnis, fak.gkMin, fak.gkMax, `${label}: Faktor ${fak.gkMin}–${fak.gkMax} (${mod.artikel}${caveat})`) };
       }
-      if (!eigenPe && !peZusatz?.ohneFaktor && !parteientschaedigung.kostenlos && parteientschaedigung.ergebnis) {
+      if (!eigenPe && !parteientschaedigung.kostenlos && parteientschaedigung.ergebnis) {
         parteientschaedigung = { ...parteientschaedigung, ergebnis: skaliereErgebnis(parteientschaedigung.ergebnis, fak.peMin, fak.peMax, `${label}: Faktor ${fak.peMin}–${fak.peMax} (${mod.artikel}${caveat})`) };
       }
       if (!eigenGk) hinweise.push(`Modifikator «${label}»: Faktor auf den erstinstanzlichen Basistarif (${mod.artikel})${caveat}.`);
-      else if (!eigenPe && !peZusatz?.ohneFaktor) hinweise.push(`Parteientschädigung, ${label}: Faktor ${fak.peMin}–${fak.peMax} auf den erstinstanzlichen Basistarif (${mod.artikel})${caveat}.`);
+      else if (peZusatz?.anteilNorm) hinweise.push(`Parteientschädigung, ${label}: ${Math.round(fak.peMin * 100)}–${Math.round(fak.peMax * 100)} % des Honorars, das der Tarif für die erste Instanz vorsieht (${peZusatz.anteilNorm}, ${peBasis.erlassNr})${caveat}.`);
     }
   }
 

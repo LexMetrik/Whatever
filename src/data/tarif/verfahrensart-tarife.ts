@@ -24,7 +24,7 @@
 //        1.1.2024: Art. 9–26; Zuständigkeit EG ZPO GS 270.000: Art. 4, 6, 7, 9
 //  · AR  Gebührenordnung bGS 233.3, Fassung 1.12.2017: Art. 14–20; Anwaltstarif bGS
 //        145.53, Fassung 1.1.2019: Art. 9–20; Zuständigkeit JG bGS 145.31: Art. 14, 24, 25
-// Künftige Fassung nur beim Honorar GR (HV BR 310.250, ab 1.1.2027; hier nicht eingebaut).
+// Künftige Fassung nur beim Honorar GR (HV BR 310.250, ab 1.1.2027: 250–320 je Stunde; im Hinweis genannt).
 // Erlass, Quelle, Stand und Bemessungskriterien kommen aus dem Basistarif (§5);
 // Prozent-Tarife werden aus dem Rahmen gerechnet, auf den die Norm verweist.
 // Abnahme David offen (§7): nichts trägt 'geprüft'.
@@ -34,7 +34,7 @@ import type { KantonCode, KantonalerTarif } from './typen';
 import { GERICHTSKOSTEN } from './gerichtskosten';
 import { PARTEIENTSCHAEDIGUNG } from './parteientschaedigung';
 import { GERICHTSKOSTEN_NV, PARTEIENTSCHAEDIGUNG_NV } from './nicht-vermoegensrechtlich';
-import { AI_HOECHSTRAHMEN, BE_SCHEIDUNG, GR_FAMILIE, erhoehungAR, erhoehungNachStreitwert, zahlText } from './hinweistexte';
+import { AI_HOECHSTRAHMEN, BE_ERHOEHUNG, BE_SCHEIDUNG, GR_FAMILIE, SZ_GEBUEHR_ZUSCHLAG, SZ_HONORAR_ZUSCHLAG, erhoehungAR, erhoehungNachStreitwert, zahlText } from './hinweistexte';
 
 const INF = Infinity;
 
@@ -51,8 +51,8 @@ type Vermerk = string | ((streitwertCHF: number) => string | undefined);
 export const vermerkText = (v: Vermerk | undefined, streitwertCHF: number): string | undefined =>
   (typeof v === 'function' ? v(streitwertCHF) : v);
 /** Zusatz zum Hinweis des Basistarifs, wo die Norm nur einen Prozentsatz darauf nennt
- *  (Faktor aus modifikatoren.ts). `ohneFaktor`: der Prozentsatz gilt hier nicht. */
-export interface BasisZusatz { hinweis?: string; ohneFaktor?: true }
+ *  (Faktor aus modifikatoren.ts). `anteilNorm`: Artikel, der den Prozentsatz trägt; fehlt er, gilt hier keiner. */
+export interface BasisZusatz { hinweis: string; anteilNorm?: string }
 /** Fehlt ein Posten, gilt dafür der Basistarif (× Faktor aus modifikatoren.ts). */
 export interface EigenerTarif {
   gerichtskosten?: TarifPaar;
@@ -401,7 +401,7 @@ const paar = (v: KantonalerTarif, nv: KantonalerTarif, artikel: string, regel: R
 });
 const satz = (...teile: (string | false)[]): string => teile.filter(Boolean).join(' ');
 
-const SCHKG_ERSTE = 'In betreibungsrechtlichen Summarsachen (Art. 251 ZPO) gilt statt dieses Rahmens der Bundestarif (Art. 48 GebV SchKG).';
+const SCHKG_ERSTE = 'In betreibungsrechtlichen Summarsachen (Art. 251 ZPO) gilt statt dieses Rahmens der Bundestarif (Art. 48 ff. GebV SchKG).';
 const SCHKG_RECHTSMITTEL = 'Wird eine betreibungsrechtliche Summarsache (Art. 251 ZPO) weitergezogen, gilt statt dieses Rahmens der Bundestarif: höchstens das Anderthalbfache der für die Vorinstanz zulässigen Gebühr (Art. 61 Abs. 1 GebV SchKG).';
 /** Hinweis, wo für Berufung und Beschwerde verschiedene Ansätze gelten: beide einzeln und wann sie gelten. */
 const beideRechtsmittel = (nv: boolean, berufung: string, beschwerde: string, ...weitere: (string | false)[]): string => satz(
@@ -412,11 +412,11 @@ const huelleVermerk = (kanton: KantonCode, posten: string, norm: string): string
   `${kanton}, ${posten} im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen von Berufung und Beschwerde zusammen (${norm}).`;
 
 // ─── Schwyz: GebO (SRSZ 173.111), GebT (SRSZ 280.411) ───────────────────────
-const SZ_BEMESSUNG = 'Bemessen nach Bedeutung der Sache und Zeitaufwand, höchstens 180 je Stunde (§ 3 Abs. 2).';
-const SZ_EINZELRICHTER = 'Der Einzelrichter entscheidet alle vereinfachten und summarischen Verfahren (§ 31 Abs. 2 lit. c und d JG, SRSZ 231.110).';
+const SZ_BEMESSUNG = `Bemessen nach Bedeutung der Sache und Zeitaufwand, höchstens 180 je Stunde (§ 3 Abs. 2). ${SZ_GEBUEHR_ZUSCHLAG}`;
+const SZ_EINZELRICHTER = 'Vor dem Bezirksgericht entscheidet der Einzelrichter alle vereinfachten und summarischen Verfahren (§ 31 Abs. 2 lit. c und d JG, SRSZ 231.110).';
 const SZ_EINZEL_RAHMEN = rahmen(100, 50000); // § 33 Ziff. 4
 const szGkErste = (vf: 'vereinfacht' | 'summarisch') => paar(GERICHTSKOSTEN.SZ, GERICHTSKOSTEN_NV.SZ, '§ 33 Ziff. 4 (Einzelrichter)', SZ_EINZEL_RAHMEN,
-  () => satz(SZ_EINZELRICHTER, SZ_BEMESSUNG, vf === 'summarisch' && 'Nichtstreitige Erbschaftsangelegenheiten: 100–5000 (§ 33 Ziff. 4a).', vf === 'summarisch' && SCHKG_ERSTE));
+  () => satz(SZ_EINZELRICHTER, vf === 'summarisch' && 'Ist das Kantonsgericht einzige kantonale Instanz (Art. 5 ZPO), gelten die Ansätze des Bezirksgerichts (§ 34).', SZ_BEMESSUNG, vf === 'summarisch' && 'Nichtstreitige Erbschaftsangelegenheiten: 100–5000 (§ 33 Ziff. 4a).', vf === 'summarisch' && SCHKG_ERSTE));
 const szGkRechtsmittel = (vf: Verfahren) => paar(GERICHTSKOSTEN.SZ, GERICHTSKOSTEN_NV.SZ, '§ 34 Ziff. 7 (Kantonsgericht)', rahmen(500, 100000), // § 34 Ziff. 7
   () => satz('Gleicher Rahmen für Berufung und Beschwerde; Verfügungen des Präsidenten 100–10 000 (§ 34 Ziff. 8).', SZ_BEMESSUNG, vf === 'summarisch' && SCHKG_RECHTSMITTEL));
 
@@ -435,8 +435,9 @@ const szPeRechtsmittel = (vf: Verfahren): TarifPaar => {
         : `20–60 % der Ansätze vor erster Instanz (§ 11), je nach Streitwert: ${rahmenText(SZ_BERUFUNG.v)}`,
       `${rahmenText(SZ_BESCHWERDE)} (§ 12)`),
     nv ? 'Sind in Ehesachen zugleich güterrechtliche Ansprüche über 100 000 streitig, gelten die Ansätze nach Streitwert; für die übrigen Streitigkeiten ohne bestimmten Streitwert wird die Vergütung frei bestimmt (§ 9).'
-      : `Für das Honorar zählt der vor der Berufungsinstanz noch in Frage kommende Streitwert (§ 11). Unter 2000 nennt der Tarif für die Berufung keine Untergrenze. Ehe- und Vaterschaftssachen, unabhängig vom Streitwert: Berufung ${rahmenText(SZ_BERUFUNG.nv)} (20–60 % von § 9 Abs. 1).`,
+      : `Für das Honorar zählt der vor der Berufungsinstanz noch in Frage kommende Streitwert (§ 11). Unter 2000 nennt der Tarif für die Berufung keine Untergrenze. Ehe- und Vaterschaftssachen: Berufung ${rahmenText(SZ_BERUFUNG.nv)} (20–60 % von § 9 Abs. 1); sind in Ehesachen zugleich güterrechtliche Ansprüche über 100 000 streitig, gelten auch dort die Ansätze nach Streitwert.`,
     vf === 'summarisch' && 'Für die Berufung verweist § 11 nur auf die §§ 8 und 9, nicht auf den Ansatz für das summarische Verfahren (§ 10); ginge man von diesem aus, wären es 60–2880.',
+    SZ_HONORAR_ZUSCHLAG,
   );
   return {
     vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.SZ, '§ 11 (i.V.m. § 8), § 12', huelle(SZ_BERUFUNG.v, { typ: 'staffel_rahmen', baender: [{ grenzeChf: INF, minChf: SZ_BESCHWERDE.vonChf, maxChf: SZ_BESCHWERDE.bisChf }] }), hinweis(false)),
@@ -450,7 +451,7 @@ const SZ_TARIFE: EigeneTarife = {
     vereinfacht: { gerichtskosten: szGkErste('vereinfacht') }, // Honorar: § 8 und § 9 gelten für alle Zivilprozesse erster Instanz
     summarisch: {
       gerichtskosten: szGkErste('summarisch'),
-      parteientschaedigung: paar(PARTEIENTSCHAEDIGUNG.SZ, PARTEIENTSCHAEDIGUNG_NV.SZ, '§ 10', rahmen(300, 4800), () => 'Ein Rahmen für alle summarischen Verfahren, unabhängig vom Streitwert.'),
+      parteientschaedigung: paar(PARTEIENTSCHAEDIGUNG.SZ, PARTEIENTSCHAEDIGUNG_NV.SZ, '§ 10', rahmen(300, 4800), () => `Ein Rahmen für alle summarischen Verfahren, unabhängig vom Streitwert. ${SZ_HONORAR_ZUSCHLAG}`),
     },
   },
   rechtsmittel: { ordentlich: szRechtsmittel('ordentlich'), vereinfacht: szRechtsmittel('vereinfacht'), summarisch: szRechtsmittel('summarisch') },
@@ -461,7 +462,7 @@ const SZ_TARIFE: EigeneTarife = {
 // nach Instanz: Basistarif. VGZ Art. 4 Abs. 1/2: Einzelgericht 1000–8000, Kollegium
 // 3000–8000, zusammen also der Rahmen von Abs. 1.
 const GR_VEREINFACHT = 'In der Regel entscheidet die Einzelrichterin oder der Einzelrichter (Art. 5 Abs. 2 lit. b EGzZPO, BR 320.100): 1000–8000 (Art. 4 Abs. 1). Entscheiden drei Richterinnen oder Richter, gilt 3000–8000 (Art. 4 Abs. 2). Das ist so, wenn eine Partei es in der ersten Rechtsschrift beantragt, der Streitwert 10 000 übersteigt und die Eingabe nicht offensichtlich unzulässig oder unbegründet ist (Art. 5 Abs. 3 EGzZPO) oder wenn der Vorsitz es anordnet (Art. 70 Abs. 4 GOG, BR 173.000). In besonders aufwendigen Verfahren bis 16 000 (Art. 4 Abs. 3).';
-const GR_SUMMARISCH = `Zuständig ist die Einzelrichterin oder der Einzelrichter (Art. 5 Abs. 2 lit. a EGzZPO, BR 320.100). In besonders aufwendigen Verfahren bis 10 000 (Art. 5 Abs. 2). ${SCHKG_ERSTE}`;
+const GR_SUMMARISCH = `Zuständig ist die Einzelrichterin oder der Einzelrichter (Art. 5 Abs. 2 lit. a EGzZPO, BR 320.100). In besonders aufwendigen Verfahren bis 10 000 (Art. 5 Abs. 2). Verfahren wegen Widerhandlungen gegen gerichtliche Verbote: 100–1000 (Art. 6 Abs. 4). ${SCHKG_ERSTE}`;
 const grGk = (artikel: string, regel: Rahmenregel, hinweis: (nv: boolean) => string, vermerk?: Vermerk) => paar(GERICHTSKOSTEN.GR, GERICHTSKOSTEN_NV.GR, artikel, regel, hinweis, vermerk);
 const GR_BERUFUNG = rahmen(1000, 30000); // Art. 11 Abs. 1; Abs. 2 einzelrichterlich 1000–15 000
 const GR_BESCHWERDE = rahmen(500, 8000); // Art. 12 Abs. 1; Abs. 2 einzelrichterlich 500–4000
@@ -500,9 +501,9 @@ const beGkRechtsmittel = (vf: Verfahren): TarifPaar => ({
     huelle(BE_BERUFUNG, { typ: 'staffel_rahmen', baender: [{ grenzeChf: INF, minChf: BE_BESCHWERDE.vonChf, maxChf: BE_BESCHWERDE.bisChf }] }),
     beideRechtsmittel(false, `je nach Streitwert ${rahmenText(BE_BERUFUNG)}; die erste Stufe beginnt bei 10 000 (Art. 44 Abs. 1)`, `${rahmenText(BE_BESCHWERDE)}, unabhängig vom Streitwert (Art. 46 Abs. 1)`,
       'Den gemeinsamen Grenzbetrag nennt der Tarif bei beiden Stufen; ausgewiesen ist dort die höhere. Ist der Streitwert nicht schätzbar, gilt für die Berufung 1000–40 000 (Art. 44 Abs. 1 lit. g). In miet- und arbeitsrechtlichen Streitigkeiten kann die Mindestgebühr der Berufung unterschritten werden, wenn der Streitwert nach Art. 92 Abs. 2 ZPO ermittelt wurde (Art. 44 Abs. 2).',
-      'Ob für die Berufungsgebühr der ursprüngliche oder der noch streitige Betrag zählt, sagt Art. 44 nicht.', vf === 'summarisch' && SCHKG_RECHTSMITTEL)),
+      'Ob für die Berufungsgebühr der ursprüngliche oder der noch streitige Betrag zählt, sagt Art. 44 nicht.', BE_ERHOEHUNG, vf === 'summarisch' && SCHKG_RECHTSMITTEL)),
   nichtVermoegensrechtlich: tarif(GERICHTSKOSTEN_NV.BE, 'Art. 45 (Berufung), Art. 46 (Beschwerde)', huelle(BE_BERUFUNG_NV, BE_BESCHWERDE),
-    beideRechtsmittel(true, `${rahmenText(BE_BERUFUNG_NV)} (Art. 45)`, `${rahmenText(BE_BESCHWERDE)} (Art. 46 Abs. 1)`, vf === 'summarisch' && SCHKG_RECHTSMITTEL)),
+    beideRechtsmittel(true, `${rahmenText(BE_BERUFUNG_NV)} (Art. 45)`, `${rahmenText(BE_BESCHWERDE)} (Art. 46 Abs. 1)`, BE_ERHOEHUNG, vf === 'summarisch' && SCHKG_RECHTSMITTEL)),
   vermerk: huelleVermerk('BE', 'Gerichtskosten', 'Art. 44–46 VKD'),
 });
 /** Art. 7 PKV: bis zu 50 % des Honorars nach Art. 5 (bei summarischer Vorinstanz nach dessen Abs. 3). */
@@ -510,8 +511,8 @@ const bePeRechtsmittel = (vf: Verfahren): TarifPaar => {
   const summ = vf === 'summarisch';
   const honorar = (t: KantonalerTarif) => anteil(summ ? anteil(rahmenregel(t), 30, 60) : rahmenregel(t), 0, 50);
   const hinweis = satz(
-    'Bis zu 50 % des Honorars vor erster Instanz, soweit die bisherige Anwältin oder der bisherige Anwalt das Verfahren führt; in Beschwerdeverfahren mit geringem Aufwand bis zu 20 % (Art. 7). Nur diesen Fall regelt Art. 7. Keine Untergrenze im Tarif.',
-    summ && 'Ausgegangen wird vom Honorar für das summarische Verfahren, 30–60 % der Ansätze (Art. 5 Abs. 3).');
+    'Bis zu 50 % des Honorars, das der Tarif für das erstinstanzliche Verfahren vorsieht (Art. 5), soweit die bisherige Anwältin oder der bisherige Anwalt das Verfahren führt; in Beschwerdeverfahren mit geringem Aufwand bis zu 20 % (Art. 7). Nur diesen Fall regelt Art. 7. Keine Untergrenze im Tarif.',
+    summ && 'Ausgegangen wird vom Honorar für das summarische Verfahren, 30–60 % der Ansätze (Art. 5 Abs. 3). Das ist eine Auslegung: Art. 7 verweist auf Art. 5, ohne einen Absatz zu nennen. Ginge man auch hier von den vollen Ansätzen aus, wären es bis zu 50 % statt bis zu 30 % davon.');
   const norm = (abs: string) => `Art. 7 (i.V.m. Art. 5 Abs. ${summ ? `${abs} und 3` : abs})`;
   return {
     vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.BE, norm('1'), honorar(PARTEIENTSCHAEDIGUNG.BE), hinweis),
@@ -522,19 +523,19 @@ const bePeRechtsmittel = (vf: Verfahren): TarifPaar => {
 const beRechtsmittel = (vf: Verfahren): EigenerTarif => ({ gerichtskosten: beGkRechtsmittel(vf), parteientschaedigung: bePeRechtsmittel(vf) });
 /** Art. 5 Abs. 1 PKV: über 2 Millionen «bis zu 3,8 %». */
 const beHonorarVermerk = (sw: number) => (sw > 2000000 ? 'BE, Parteientschädigung über 2 000 000 Streitwert: Der Tarif nennt nur eine Obergrenze (Art. 5 PKV), darum beginnt der Rahmen bei 0.' : undefined);
-const BE_HONORAR_SUMMARISCH: BasisZusatz = { hinweis: 'Im summarischen Verfahren 30–60 % dieser Ansätze (Art. 5 Abs. 3).' };
+const BE_HONORAR_SUMMARISCH: BasisZusatz = { anteilNorm: 'Art. 5 Abs. 3', hinweis: 'Im summarischen Verfahren 30–60 % dieser Ansätze (Art. 5 Abs. 3).' };
 const BE_TARIFE: EigeneTarife = {
   erstinstanz: {
     ordentlich: { vermerkParteientschaedigung: beHonorarVermerk },
     vereinfacht: {
       gerichtskosten: {
-        vermoegensrechtlich: tarif(GERICHTSKOSTEN.BE, 'Art. 38 (über 30 000 Art. 36)', GERICHTSKOSTEN.BE.regel, `Art. 38 nennt Ansätze bis 30 000 Streitwert. Für das vereinfachte Verfahren bei höherem Streitwert (Art. 243 Abs. 2 ZPO) nennt der Tarif keinen eigenen Ansatz; ausgewiesen ist dort der Tarif des ordentlichen Verfahrens (Art. 36). ${BE_SCHEIDUNG}`),
-        nichtVermoegensrechtlich: tarif(GERICHTSKOSTEN_NV.BE, 'Art. 39', rahmen(200, 7500), BE_SCHEIDUNG),
+        vermoegensrechtlich: tarif(GERICHTSKOSTEN.BE, 'Art. 38 (über 30 000 Art. 36)', GERICHTSKOSTEN.BE.regel, `Art. 38 nennt Ansätze bis 30 000 Streitwert. Für das vereinfachte Verfahren bei höherem Streitwert (Art. 243 Abs. 2 ZPO) nennt der Tarif keinen eigenen Ansatz; ausgewiesen ist dort der Tarif des ordentlichen Verfahrens (Art. 36). ${BE_SCHEIDUNG} ${BE_ERHOEHUNG}`),
+        nichtVermoegensrechtlich: tarif(GERICHTSKOSTEN_NV.BE, 'Art. 39', rahmen(200, 7500), `${BE_SCHEIDUNG} ${BE_ERHOEHUNG}`),
       },
       vermerkParteientschaedigung: beHonorarVermerk,
     },
     summarisch: {
-      gerichtskosten: paar(GERICHTSKOSTEN.BE, GERICHTSKOSTEN_NV.BE, 'Art. 40', rahmen(100, 20000), () => `Ein Rahmen für alle summarischen Verfahren, unabhängig vom Streitwert. ${SCHKG_ERSTE}`),
+      gerichtskosten: paar(GERICHTSKOSTEN.BE, GERICHTSKOSTEN_NV.BE, 'Art. 40', rahmen(100, 20000), () => `Ein Rahmen für alle summarischen Verfahren, unabhängig vom Streitwert. ${BE_ERHOEHUNG} ${SCHKG_ERSTE}`),
       honorarBasis: { vermoegensrechtlich: BE_HONORAR_SUMMARISCH, nichtVermoegensrechtlich: BE_HONORAR_SUMMARISCH },
       vermerkParteientschaedigung: beHonorarVermerk,
     },
@@ -548,15 +549,15 @@ const BE_TARIFE: EigeneTarife = {
 // Streitwert gilt Zeitaufwand: dort kein Faktor.
 interface HonorarNormen { summarisch: string; prozentSummarisch: string; rechtsmittel: string; streitwert: string; doppelt: string; familie: string; zusatz?: string }
 const honorarSummarisch = (n: HonorarNormen): EigenerTarif['honorarBasis'] => ({
-  vermoegensrechtlich: { hinweis: satz(`Im summarischen Verfahren ${n.prozentSummarisch} des mittleren Honorars (${n.summarisch}).`, n.zusatz ?? false) },
-  nichtVermoegensrechtlich: { ohneFaktor: true, hinweis: `Die Herabsetzung auf ${n.prozentSummarisch} im summarischen Verfahren (${n.summarisch}) steht im Tarif beim Honorar nach Streitwert; für das Honorar nach Zeitaufwand nennt er keine.` },
+  vermoegensrechtlich: { anteilNorm: n.summarisch, hinweis: satz(`Im summarischen Verfahren ${n.prozentSummarisch} des mittleren Honorars (${n.summarisch}).`, n.zusatz ?? false) },
+  nichtVermoegensrechtlich: { hinweis: `Die Herabsetzung auf ${n.prozentSummarisch} im summarischen Verfahren (${n.summarisch}) steht im Tarif beim Honorar nach Streitwert; für das Honorar nach Zeitaufwand nennt er keine.` },
 });
 const honorarRechtsmittel = (n: HonorarNormen, vf: Verfahren): EigenerTarif['honorarBasis'] => {
   const saetze = `20–50 % im schriftlichen Verfahren, 40–75 % mit mündlicher Verhandlung (${n.rechtsmittel})`;
   return {
-    vermoegensrechtlich: { hinweis: satz(`Im Rechtsmittelverfahren ${saetze}; das gilt auch für die Pauschale ${n.familie}.`, n.streitwert,
+    vermoegensrechtlich: { anteilNorm: n.rechtsmittel, hinweis: satz(`Im Rechtsmittelverfahren ${saetze}; das gilt auch für die Pauschale ${n.familie}.`, n.streitwert,
       vf === 'summarisch' && `Ob nach einem summarischen Verfahren vom bereits herabgesetzten Honorar auszugehen ist (${n.prozentSummarisch}, ${n.summarisch}), sagt der Tarif nicht; dann wären es zusammen ${n.doppelt} des mittleren Honorars.`) },
-    nichtVermoegensrechtlich: { ohneFaktor: true, hinweis: `Im Rechtsmittelverfahren wird ebenfalls nach Zeitaufwand bemessen. Prozentsätze gelten nur für die Pauschale ${n.familie}: ${saetze}.` },
+    nichtVermoegensrechtlich: { hinweis: `Im Rechtsmittelverfahren wird ebenfalls nach Zeitaufwand bemessen. Prozentsätze gelten nur für die Pauschale ${n.familie}: ${saetze}.` },
   };
 };
 
@@ -608,13 +609,15 @@ const aiErhoehung = (hoechst: number) => `${erhoehungNachStreitwert('Art. 15', h
 const aiRechtsmittel = (vf: Verfahren): EigenerTarif => ({
   gerichtskosten: vf === 'ordentlich'
     ? aiGk('Art. 13 lit. a (Kantonsgericht als Kollegialgericht)', rahmen(800, 8000), (nv) => satz('Gleicher Rahmen für Berufung und Beschwerde: Gegen Entscheide des Bezirksgerichts entscheidet das Kantonsgericht als Kollegialgericht (Art. 9 Abs. 1 Ziff. 2 EG ZPO, GS 270.000). Richtet sich das Rechtsmittel gegen einen Entscheid des Bezirksgerichtspräsidenten, entscheidet der Kantonsgerichtspräsident (Art. 7 Abs. 1 Ziff. 2 EG ZPO): 300–5000 (Art. 12 lit. a).', !nv && aiErhoehung(8000)), AI_ERHOEHUNG)
-    : aiGk('Art. 12 lit. a (Kantonsgerichtspräsident)', rahmen(300, 5000), (nv) => satz('Gleicher Rahmen für Berufung und Beschwerde: Gegen Entscheide des Bezirksgerichtspräsidenten entscheidet der Kantonsgerichtspräsident (Art. 7 Abs. 1 Ziff. 2 EG ZPO, GS 270.000).', !nv && aiErhoehung(5000), vf === 'summarisch' && SCHKG_RECHTSMITTEL), AI_ERHOEHUNG),
+    : aiGk('Art. 12 lit. a (Kantonsgerichtspräsident)', rahmen(300, 5000), (nv) => satz('Gleicher Rahmen für Berufung und Beschwerde: Gegen Entscheide des Bezirksgerichtspräsidenten entscheidet der Kantonsgerichtspräsident (Art. 7 Abs. 1 Ziff. 2 EG ZPO, GS 270.000).', vf === 'vereinfacht' && 'Hat in einer streitigen Scheidung das Bezirksgericht als Kollegialgericht entschieden, gilt 800–8000 (Art. 13 lit. a).', !nv && aiErhoehung(5000), vf === 'summarisch' && SCHKG_RECHTSMITTEL), AI_ERHOEHUNG),
   honorarBasis: honorarRechtsmittel(AI_HONORAR, vf),
 });
+/** EG ZPO (Fassung 1.6.2021) ist älter als die ZPO-Revision vom 1.1.2025; gleiche offene Frage wie RV-110 (OW). */
+const AI_SCHEIDUNG = 'Wer eine streitige Scheidung entscheidet, ist offen: Für sie gilt seit 1.1.2025 das vereinfachte Verfahren (Art. 288 Abs. 2, 291 Abs. 3 ZPO), was für den Bezirksgerichtspräsidenten spricht; das EG ZPO nennt ihn ausdrücklich aber nur für Scheidungen auf gemeinsames Begehren (Art. 4 Abs. 1 Ziff. 3 EG ZPO). Entscheidet das Bezirksgericht als Kollegialgericht, gilt 500–6000 (Art. 11 lit. a).';
 const AI_TARIFE: EigeneTarife = {
   erstinstanz: {
     ordentlich: { vermerkGerichtskosten: AI_ERHOEHUNG },
-    vereinfacht: { gerichtskosten: aiGk('Art. 10 lit. a (Bezirksgerichtspräsident)', rahmen(300, 5000), (nv) => satz('Der Bezirksgerichtspräsident entscheidet im vereinfachten Verfahren (Art. 4 Abs. 1 Ziff. 2 EG ZPO, GS 270.000).', !nv && aiErhoehung(5000)), AI_ERHOEHUNG) },
+    vereinfacht: { gerichtskosten: aiGk('Art. 10 lit. a (Bezirksgerichtspräsident)', rahmen(300, 5000), (nv) => satz('Der Bezirksgerichtspräsident entscheidet im vereinfachten Verfahren (Art. 4 Abs. 1 Ziff. 2 EG ZPO, GS 270.000).', AI_SCHEIDUNG, !nv && aiErhoehung(5000)), AI_ERHOEHUNG) },
     summarisch: {
       gerichtskosten: aiGk('Art. 10 lit. b (Bezirksgerichtspräsident)', rahmen(200, 3000), (nv) => satz('Der Bezirksgerichtspräsident entscheidet im summarischen Verfahren (Art. 4 Abs. 1 Ziff. 1 EG ZPO, GS 270.000).', !nv && summarErhoehung('Art. 15'), SCHKG_ERSTE)),
       honorarBasis: honorarSummarisch(AI_HONORAR),
@@ -628,20 +631,22 @@ const AI_TARIFE: EigeneTarife = {
 // summarischen Verfahren. Art. 25 Abs. 1 lit. a: gegen seine Entscheide ist der
 // Einzelrichter des Obergerichts Berufungs- und Beschwerdeinstanz; Art. 24 Abs. 1 lit. b:
 // sonst das Obergericht. Art. 20 Gebührenordnung erhöht alle Ansätze der Art. 14–19.
-const AR_HONORAR: HonorarNormen = { summarisch: 'Art. 10 Abs. 1', prozentSummarisch: '10–50 %', rechtsmittel: 'Art. 20', streitwert: '', doppelt: '2–37,5 %', familie: 'in Ehe- und Verwandtschaftssachen und im Bereich des Kindes- und Erwachsenenschutzes', zusatz: 'In Betreibungs- und Konkurssachen bleibt die GebV SchKG vorbehalten (Art. 10 Abs. 2).' };
+// Tarif Art. 10 Abs. 2 behält Art. 68 Abs. 1 GebV SchKG vor; die Verordnung (SR 281.35, Fassung 1.1.2026) endet mit Art. 63a.
+const AR_HONORAR: HonorarNormen = { summarisch: 'Art. 10 Abs. 1', prozentSummarisch: '10–50 %', rechtsmittel: 'Art. 20', streitwert: '', doppelt: '2–37,5 %', familie: 'in Ehe- und Verwandtschaftssachen und im Bereich des Kindes- und Erwachsenenschutzes', zusatz: 'Der Vorbehalt in Art. 10 Abs. 2 nennt eine Bestimmung der GebV SchKG, die in deren geltender Fassung nicht mehr steht.' };
 const arGk = (artikel: string, regel: Rahmenregel, hinweis: (nv: boolean) => string, vermerk?: Vermerk) => paar(GERICHTSKOSTEN.AR, GERICHTSKOSTEN_NV.AR, artikel, regel, hinweis, vermerk);
 const AR_ERHOEHUNG = erhoehungVermerk('AR', 'Art. 20 Gebührenordnung');
 const arErhoehung = (nv: boolean, hoechst: number) => (nv ? 'In besonders aufwendigen Fällen kann die Gebühr vervierfacht werden (Art. 20 Abs. 2).' : erhoehungAR(hoechst));
+const AR_SCHEIDUNG_SUMMARISCH = ', etwa bei vorsorglichen Massnahmen im Scheidungsverfahren (Art. 276 ZPO)';
 const arErste = (vf: 'vereinfacht' | 'summarisch') => arGk('Art. 14 Abs. 1 (Einzelrichter)', rahmen(30, 1500), (nv) => satz(
   'Die Einzelrichterin oder der Einzelrichter des Kantonsgerichts entscheidet alle vereinfachten und summarischen Verfahren (Art. 14 Abs. 1 lit. a und c JG, bGS 145.31).',
-  vf === 'vereinfacht' && 'In Scheidungssachen: 500–6000 (Art. 14 Abs. 2).', arErhoehung(nv, 1500), vf === 'summarisch' && SCHKG_ERSTE), AR_ERHOEHUNG);
+  `In Scheidungssachen${vf === 'summarisch' ? AR_SCHEIDUNG_SUMMARISCH : ''}: 500–6000 (Art. 14 Abs. 2).`, arErhoehung(nv, 1500), vf === 'summarisch' && SCHKG_ERSTE), AR_ERHOEHUNG);
 const arRechtsmittel = (vf: Verfahren): EigenerTarif => ({
   gerichtskosten: vf === 'ordentlich'
     ? arGk('Art. 19 lit. a und b (Obergericht)', huelle(rahmen(100, 3000), rahmen(200, 5000)), (nv) => satz('Gleiche Ansätze für Berufung und Beschwerde: 200–5000 für ein Urteil oder einen Vorentscheid (Art. 19 lit. b), 100–3000 für einen Beschluss (Art. 19 lit. a). Ausgewiesen ist der Rahmen beider zusammen, denn die Form des Entscheids steht nicht im Voraus fest. Gegen Entscheide der Einzelrichterin oder des Einzelrichters des Kantonsgerichts entscheidet die Einzelrichterin oder der Einzelrichter des Obergerichts (Art. 25 Abs. 1 lit. a JG, bGS 145.31): 30–2000, in Scheidungssachen 500–6000 (Art. 16).', arErhoehung(nv, 5000)),
       (sw) => satz('AR, Gerichtskosten im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen von Urteil und Beschluss zusammen (Art. 19 Gebührenordnung).', AR_ERHOEHUNG(sw) ?? false))
     : arGk('Art. 16 Abs. 1 (Einzelrichter des Obergerichts)', rahmen(30, 2000), (nv) => satz(
       'Gleicher Rahmen für Berufung und Beschwerde: Gegen Entscheide der Einzelrichterin oder des Einzelrichters des Kantonsgerichts entscheidet die Einzelrichterin oder der Einzelrichter des Obergerichts (Art. 25 Abs. 1 lit. a JG, bGS 145.31).',
-      vf === 'vereinfacht' && 'In Scheidungssachen: 500–6000 (Art. 16 Abs. 2).', arErhoehung(nv, 2000), vf === 'summarisch' && SCHKG_RECHTSMITTEL), AR_ERHOEHUNG),
+      `In Scheidungssachen${vf === 'summarisch' ? AR_SCHEIDUNG_SUMMARISCH : ''}: 500–6000 (Art. 16 Abs. 2).`, arErhoehung(nv, 2000), vf === 'summarisch' && SCHKG_RECHTSMITTEL), AR_ERHOEHUNG),
   honorarBasis: honorarRechtsmittel(AR_HONORAR, vf),
 });
 const AR_TARIFE: EigeneTarife = {
