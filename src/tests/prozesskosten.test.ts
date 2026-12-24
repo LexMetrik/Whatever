@@ -509,3 +509,129 @@ describe('Datenschicht-Integrität & interkantonaler Vergleich', () => {
     }
   });
 });
+
+// ─── RV-21 · Staffeln ZG, SH, TI, NE (Gerichtskosten) und TG (Parteientschädigung) ───
+// Erwartungswerte von Hand aus dem amtlichen Wortlaut gerechnet (Abruf 24.12.2026),
+// je Bandgrenze ± 1 Franken. Zeile: [Streitwert, von, bis].
+describe('RV-21 Tarifstaffeln an den Bandgrenzen ± 1', () => {
+  type Zeile = [number, number, number];
+  const rahmen = (p: PostenErgebnis): [number | undefined, number | undefined] => {
+    const e = p.ergebnis;
+    if (p.kostenlos || !e || e.deterministisch) throw new Error('kein Rahmen');
+    return [e.vonChf, e.bisChf];
+  };
+  const entscheid = (kanton: 'ZG' | 'SH' | 'TI' | 'NE' | 'TG', streitwertCHF: number) =>
+    berechneProzesskosten({ kanton, streitwertCHF, phase: 'entscheid', materie: 'allgemein' });
+
+  // KoV OG ZG (BGS 161.7) § 11 Abs. 1, Fassung 1.7.2026: Frankenrahmen, «jedoch höchstens % des Streitwerts»
+  const ZG: Zeile[] = [
+    [999, 100, 200], [1000, 100, 200],                       // bis 1000: kein Prozentsatz
+    [1001, 220, 220], [1500, 220, 330], [2999, 220, 540], [3000, 220, 540],          // 22 %
+    [3001, 540, 540], [4000, 540, 720], [5000, 540, 800],                            // 18 %
+    [5001, 800, 800], [8000, 800, 1280], [9999, 800, 1400], [10000, 800, 1400],      // 16 %
+    [10001, 1400, 1400], [15000, 1400, 2100], [20000, 1400, 2400],                   // 14 %
+    [20001, 2400, 2400], [30000, 2400, 3600], [49999, 2400, 4000], [50000, 2400, 4000], // 12 %
+    [50001, 4000, 4000], [60000, 4000, 4800], [100000, 4000, 6000],                  // 8 %
+    [100001, 6000, 6000], [120000, 6000, 7200], [200000, 6000, 10000],               // 6 %
+    [200001, 10000, 10000], [300000, 10000, 15000], [500000, 10000, 17500],          // 5 %
+    [500001, 17500, 17500], [600000, 17500, 21000], [1000000, 17500, 25000],         // 3,5 %
+    [1000001, 25000, 25000], [2000000, 25000, 50000], [5000000, 25000, 60000],       // 2,5 %
+    [5000001, 60000, 60000], [10000000, 60000, 120000],                              // 1,2 %
+  ];
+  // JG SH (SHR 173.200) Art. 83 Abs. 1 lit. a–f, Fassung 1.5.2026: lit. f «Fr. 10'000.00 bis 5% des Streitwerts»
+  const SH: Zeile[] = [
+    [1999, 100, 1000], [2000, 100, 1000], [2001, 200, 10000], [30000, 200, 10000], [30001, 500, 25000],
+    [100000, 500, 25000], [100001, 1000, 50000], [500000, 1000, 50000], [500001, 2000, 100000],
+    [1999999, 2000, 100000], [2000000, 2000, 100000], [2000001, 10000, 100000], [2000100, 10000, 100005], [5000000, 10000, 250000],
+  ];
+  // LTG TI (RL 178.200) Art. 7 cpv. 1: «oltre 10'000'000: 75'000 a 1% del valore»
+  const TI: Zeile[] = [
+    [30000, 500, 4000], [30001, 2500, 5000], [50000, 2500, 5000], [50001, 3000, 8000], [100000, 3000, 8000],
+    [100001, 5000, 12000], [200000, 5000, 12000], [200001, 8000, 20000], [500000, 8000, 20000], [500001, 15000, 40000],
+    [1000000, 15000, 40000], [1000001, 25000, 60000], [2000000, 25000, 60000], [2000001, 35000, 80000],
+    [5000000, 35000, 80000], [5000001, 55000, 100000], [9999999, 55000, 100000], [10000000, 55000, 100000],
+    [10000001, 75000, 100000], [10000100, 75000, 100001], [20000000, 75000, 200000],
+  ];
+  it.each([['ZG', ZG], ['SH', SH], ['TI', TI]] as const)('Gerichtskosten %s: Rahmen nach Norm', (kanton, zeilen) => {
+    for (const [sw, von, bis] of zeilen) expect(rahmen(entscheid(kanton, sw).gerichtskosten), `${kanton} ${sw}`).toEqual([von, bis]);
+  });
+
+  it('NE: Entscheidgebühr auf den nächsttieferen Zehner abgerundet (Art. 12 al. 1 LTFrais, RSN 164.1)', () => {
+    const NE: [number, number][] = [
+      [2000, 500], [2001, 900], [5000, 900], [5001, 1000], [8000, 1000], [8001, 1200], [10000, 1200],
+      [10001, 1300],     // 13 % = 1300.13
+      [12000, 1560],     // 13 % = 1560 (bereits Zehner)
+      [12345, 1600],     // 13 % = 1604.85
+      [29999, 3890],     // 13 % = 3899.87 → ab, nicht nächster Zehner
+      [30000, 3900],
+      [30001, 4000],     // 4000 + 0.03
+      [30333, 4000],     // 4000 + 9.99
+      [30334, 4010],     // 4000 + 10.02
+      [100000, 6100],    // 4000 + 2100
+      [100001, 6500], [250000, 11000], [999999, 33490], // 6500 + 26 999.97 = 33 499.97
+      [1000000, 33500],  // 6500 + 27 000
+      [1000001, 40000],  // 4 % = 40 000.04
+      [7499999, 299990], // 4 % = 299 999.96
+      [7500000, 300000], [7500001, 300000], [20000000, 300000], // Höchstbetrag 300 000
+    ];
+    for (const [sw, soll] of NE) expect(betrag(entscheid('NE', sw).gerichtskosten), `NE ${sw}`).toBe(soll);
+  });
+
+  it('NE: auch bei Rappen-Streitwerten ab-, nie aufgerundet (Art. 12 al. 1 LTFrais «arrondi à la dizaine inférieure»)', () => {
+    // Rohbetrag knapp unter dem Zehner: eine Zwischenrundung auf Rappen ergäbe den oberen Zehner.
+    const NE: [number, number][] = [
+      [10692.28, 1380],     // 13 % = 1389.9964
+      [13769.2, 1780],      // 13 % = 1789.996
+      [29999.99, 3890],     // 13 % = 3899.9987
+      [30333.32, 4000],     // 4000 + 9.9996
+      [42666.6, 4370],      // 4000 + 379.998
+      [99999.99, 6090],     // 4000 + 2099.9997
+      [100333.33, 6500],    // 6500 + 9.9999
+      [1000249.9, 40000],   // 4 % = 40 009.996
+      [7499999.99, 299990], // 4 % = 299 999.9996
+      // Gegenprobe: genau auf oder knapp über dem Zehner
+      [10692.31, 1390],     // 13 % = 1390.0003
+      [42666.67, 4380],     // 4000 + 380.0001
+    ];
+    for (const [sw, soll] of NE) expect(betrag(entscheid('NE', sw).gerichtskosten), `NE ${sw}`).toBe(soll);
+  });
+
+  it('NE: Rechenweg im Bericht ist nachrechenbar: Zwischenwerte ungerundet, bei Rappen und ganzen Franken (H7, A2)', () => {
+    const weg = (sw: number) => prozesskostenBericht(entscheid('NE', sw)).rechenweg[0].zwischenergebnis.replace(/’/g, "'");
+    expect(weg(42666.6)).toBe("CHF 4'370 (Sockel CHF 4'000; 3 % auf CHF 12'666.60 (Überschuss über CHF 30'000) = CHF 379.998; Ergebnis auf CHF 10 abgerundet: 4'370.)");
+    expect(weg(7499999.99)).toContain("4 % auf CHF 7'499'999.99 = CHF 299'999.9996; Ergebnis auf CHF 10 abgerundet: 299'990.");
+    expect(weg(42666)).toBe("CHF 4'370 (Sockel CHF 4'000; 3 % auf CHF 12'666 (Überschuss über CHF 30'000) = CHF 379.98; Ergebnis auf CHF 10 abgerundet: 4'370.)");
+    expect(weg(29999)).toBe("CHF 3'890 (13 % auf CHF 29'999 = CHF 3'899.87; Ergebnis auf CHF 10 abgerundet: 3'890.)");
+    expect(weg(12000)).toBe("CHF 1'560 (13 % auf CHF 12'000 = CHF 1'560; Ergebnis auf CHF 10 abgerundet: 1'560.)");
+  });
+
+  it('TG: Parteientschädigung mit Richtpunkt nach Streitwert, über 2 Mio bis 3 % (§ 5 Abs. 1/2, RB 176.31, Fassung 1.1.2025)', () => {
+    // [Streitwert, von, bis, Richtpunkt] — Richtpunkt = von + (SW − unten)/(oben − unten) × (bis − von)
+    const TG: [number, number, number, number | undefined][] = [
+      [0, 200, 1000, 200], [1000, 200, 1000, 600], [2000, 200, 1000, 1000],
+      [2001, 1000, 2000, 1000.33], [5000, 1000, 2000, 2000],
+      [5001, 2000, 3000, 2000.2], [10000, 2000, 3000, 3000],
+      [10001, 3000, 5000, 3000.1], [20000, 3000, 5000, 4000], [30000, 3000, 5000, 5000],
+      [30001, 5000, 10000, 5000.07], [50000, 5000, 10000, 6428.57], [100000, 5000, 10000, 10000],
+      [100001, 10000, 30000, 10000.05], [250000, 10000, 30000, 17500], [500000, 10000, 30000, 30000],
+      [500001, 30000, 60000, 30000.02], [1000000, 30000, 60000, 40000], [1999999, 30000, 60000, 59999.98], [2000000, 30000, 60000, 60000],
+      [2000001, 60000, 60000, undefined], [2000100, 60000, 60003, undefined], [4000000, 60000, 120000, undefined],
+    ];
+    for (const [sw, von, bis, richt] of TG) {
+      const e = entscheid('TG', sw).parteientschaedigung.ergebnis;
+      if (!e || e.deterministisch) throw new Error('kein Rahmen');
+      expect([e.vonChf, e.bisChf, e.richtpunktChf], `TG ${sw}`).toEqual([von, bis, richt]);
+    }
+  });
+
+  it('Hinweistexte nennen die Obergrenze statt «oberer Rahmen nach Tarif»', () => {
+    for (const t of [GERICHTSKOSTEN.SH, GERICHTSKOSTEN.TI, PARTEIENTSCHAEDIGUNG.TG]) expect(t.hinweis, t.kanton).not.toContain('oberer Rahmen nach Tarif');
+    expect(GERICHTSKOSTEN.SH.hinweis).toContain('5 % des Streitwerts');
+    expect(GERICHTSKOSTEN.TI.hinweis).toContain('1 % des Streitwerts');
+    expect(PARTEIENTSCHAEDIGUNG.TG.hinweis).toContain('3 % des Streitwerts');
+  });
+
+  it('TG: Hinweis nennt den Vorbehalt zur Schlichtung (§ 5 Abs. 4 i.V.m. § 7 Abs. 1 Ziff. 1 AnwT, H8)', () => {
+    expect(PARTEIENTSCHAEDIGUNG.TG.hinweis).toContain('Schlichtung im Grundhonorar inbegriffen (§ 5 Abs. 4), vorbehältlich Zuschlag für die Teilnahme an der Schlichtungsverhandlung (§ 7 Abs. 1 Ziff. 1).');
+  });
+});
