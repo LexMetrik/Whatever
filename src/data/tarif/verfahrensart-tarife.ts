@@ -134,7 +134,7 @@ const rahmenText = (r: Rahmenregel): string => r.typ === 'rahmen'
     const vor = r.baender[i - 1]?.grenzeChf;
     const wo = b.grenzeChf === INF ? (vor !== undefined && vor % 1 !== 0 ? `ab ${zahlText(Math.ceil(vor))}` : 'darüber')
       : b.grenzeChf % 1 !== 0 ? `unter ${zahlText(Math.ceil(b.grenzeChf))}`
-      : vor !== undefined && vor % 1 !== 0 ? `genau ${zahlText(b.grenzeChf)}` : `bis ${zahlText(b.grenzeChf)}`;
+      : vor !== undefined && vor % 1 !== 0 && Math.ceil(vor) === b.grenzeChf ? `genau ${zahlText(b.grenzeChf)}` : `bis ${zahlText(b.grenzeChf)}`;
     if (b.minProzent != null) return `${wo}: ${komma(b.minProzent)} bis ${komma(b.maxProzent as number)} % des Streitwerts`;
     return `${wo}: ${zahlText(b.minChf as number)}${b.maxProzent != null ? ` bis ${komma(b.maxProzent)} % des Streitwerts` : `–${zahlText(b.maxChf as number)}`}`;
   }).join('; ');
@@ -424,7 +424,7 @@ const szGkRechtsmittel = (vf: Verfahren) => paar(GERICHTSKOSTEN.SZ, GERICHTSKOST
  *  Unter 2000 nennt § 8 Abs. 1 keine Untergrenze. § 11 verweist auch dann auf die
  *  §§ 8 und 9, wenn die Vorinstanz im summarischen Verfahren (§ 10) entschieden hat. */
 const SZ_BERUFUNG = {
-  v: anteil({ typ: 'staffel_rahmen', baender: (rahmenregel(PARTEIENTSCHAEDIGUNG.SZ) as Extract<Rahmenregel, { typ: 'staffel_rahmen' }>).baender.map(({ hinweis: _, ...b }) => ({ ...b, ...(b.minChf === null ? { minChf: 0 } : {}) })) }, 20, 60),
+  v: anteil({ typ: 'staffel_rahmen', baender: (rahmenregel(PARTEIENTSCHAEDIGUNG.SZ) as Extract<Rahmenregel, { typ: 'staffel_rahmen' }>).baender.map((b) => ({ ...b, hinweis: undefined, ...(b.minChf === null ? { minChf: 0 } : {}) })) }, 20, 60),
   nv: anteil(rahmenregel(PARTEIENTSCHAEDIGUNG_NV.SZ), 20, 60),
 };
 const SZ_BESCHWERDE = rahmen(180, 2400);
