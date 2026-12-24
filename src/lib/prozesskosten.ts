@@ -322,7 +322,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
         parteientschaedigung = { ...parteientschaedigung, ergebnis: skaliereErgebnis(parteientschaedigung.ergebnis, fak.peMin, fak.peMax, `${label}: Faktor ${fak.peMin}–${fak.peMax} (${mod.artikel}${caveat})`) };
       }
       if (!eigenGk) hinweise.push(`Modifikator «${label}»: Faktor auf den erstinstanzlichen Basistarif (${mod.artikel})${caveat}.`);
-      else if (peZusatz?.anteilNorm) hinweise.push(`Parteientschädigung, ${label}: ${Math.round(fak.peMin * 100)}–${Math.round(fak.peMax * 100)} % des Honorars, das der Tarif für die erste Instanz vorsieht (${peZusatz.anteilNorm}, ${peBasis.erlassNr})${caveat}.`);
+      else if (peZusatz?.anteilNorm) hinweise.push(`Parteientschädigung, ${label}: ${Math.round(fak.peMin * 100)}–${Math.round(fak.peMax * 100)} % ${peZusatz.anteilVon ?? 'des Honorars, das der Tarif für die erste Instanz vorsieht'} (${peZusatz.anteilNorm}, ${peBasis.erlassNr})${caveat}.`);
     }
   }
 

@@ -25,10 +25,10 @@ export const GR_FAMILIE = 'Besondere eherechtliche Verfahren, Kinderbelange in f
 const GR_GERICHT = `Rahmen ohne Streitwertstufen; in besonders aufwendigen Verfahren bis 100 000 (Art. 3 Abs. 2). ${GR_FAMILIE}`;
 export const BE_SCHEIDUNG = 'Scheidungsverfahren und Verfahren, auf die deren Bestimmungen sinngemäss anwendbar sind: 600–12 000 (Art. 41).';
 /** BE Art. 6 Abs. 1 VKD: gilt für jeden Rahmen des Dekrets. */
-export const BE_ERHOEHUNG = 'In besonders umfangreichen und zeitraubenden Geschäften, bei querulatorischer Prozessführung und bei sehr hohem Streitwert kann die Gebühr bis zum Doppelten des Höchstansatzes betragen (Art. 6 Abs. 1).';
+export const BE_ERHOEHUNG = 'In besonders umfangreichen und zeitraubenden Geschäften, bei querulatorischer Prozessführung, bei sehr hohem Streitwert und bei Verwendung der englischen Sprache in internationalen handelsrechtlichen Streitigkeiten (Art. 6 Abs. 4 lit. c ZPO) kann die Gebühr bis zum Doppelten des Höchstansatzes betragen (Art. 6 Abs. 1 VKD).';
 /** SZ § 3 Abs. 3 GebO und § 16 GebT: gelten für jeden Rahmen des Erlasses. */
 export const SZ_GEBUEHR_ZUSCHLAG = 'Erfordert eine Amtshandlung so grossen Aufwand, dass der Höchstansatz dazu in einem offensichtlichen Missverhältnis steht, darf er ausnahmsweise um bis zu 50 % überschritten werden (§ 3 Abs. 3).';
-export const SZ_HONORAR_ZUSCHLAG = 'Beansprucht das Verfahren aussergewöhnlich viel Arbeit, dürfen die Höchstansätze um bis zu 100 % überschritten werden (§ 16 Abs. 1); bei einem offenbaren Missverhältnis dürfen die Mindestansätze unterschritten werden (§ 16 Abs. 2).';
+export const SZ_HONORAR_ZUSCHLAG = 'Beansprucht das Verfahren aussergewöhnlich viel Arbeit oder muss die Anwältin oder der Anwalt an besonders zeitraubenden Beweiserhebungen oder vor einer Instanz an mehreren Verhandlungen teilnehmen, dürfen die Höchstansätze um bis zu 100 % überschritten werden (§ 16 Abs. 1); bei einem offenbaren Missverhältnis dürfen die Mindestansätze unterschritten werden (§ 16 Abs. 2).';
 const SZ_GERICHT = `Rahmen ohne Streitwertstufen, bemessen nach Bedeutung der Sache und Zeitaufwand, höchstens 180 je Stunde (§ 3 Abs. 2). 100–100 000 gilt vor dem Bezirksgericht (§ 33 Ziff. 6). Entscheidet der Einzelrichter, gilt 100–50 000 (§ 33 Ziff. 4); er ist zuständig für Familien- und Partnerschaftssachen, für Miet-, Arbeits- und Konsumentensachen sowie für vereinfachte und summarische Verfahren (§ 31 Abs. 2 JG, SRSZ 231.110). ${SZ_GEBUEHR_ZUSCHLAG}`;
 
 /** Gerichtskosten erster Instanz: v = nach Streitwert, nv = ohne Vermögensinteresse. */
