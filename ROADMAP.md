@@ -98,7 +98,7 @@ Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
 E0
 - 24.12.: PR B vor Bot-Lauf 4.1.2027: Fassungen 1.1.2027, Aufhebung PatV/VGV, V-08; 15.1. asylv3/vev/vzae blockiert — Skill korpus-werkstatt
 - 24.12.: check:verfall rot: Referenzzins (1.12.), Formularpflicht BE (1.11.) fachlich prüfen — mietvertrag.ts, parameter-verfall.md
-- 24.12.: GR Honorarverordnung ab 1.1.2027 nachführen, fällig 1.1.2027 — FB RV-120
+- 24.12.: GR Honorarverordnung 1.1.2027 nachführen (fällig, FB RV-120); BE GSOG 1.1.2027, SG GerG 1.6.2027 ungelesen; SZ Justizgesetz Blatt-Stand «1.2.2027» klären
 E1·A
 - 15.10. Korpus-Nachzug UR RB 9.2311, GL art_7.1 als Kantons-Snapshots (BEKANNTE_LUECKEN, check-vollstaendigkeit.ts) — Korpus-Werkstatt
 - David 7.10.: Messlauf Phase 1 strukturgleich + schneller (1 PR, 6–10 h, kein Tor; Zählung wie segmente-logik.ts; Tempo mit Fedlex-Arm, gleiche Drossel, n ≥ 5)
