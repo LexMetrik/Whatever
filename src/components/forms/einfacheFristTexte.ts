@@ -48,6 +48,11 @@ export type EinfacheFristMeldung = {
   beruehrt: EinfacheFristFeld[];
 };
 
+// RV-104: Wechselbetreibung ausgenommen — Wortlaut wie das Regime-Label 'schkg_wechsel' in
+// lib/schkgFristen.ts (dort nicht exportiert; der Gleichlaut ist in fristen-hinweise-rv104.test.tsx geprüft).
+// EINE Quelle (§5) für Radio-Liste, Auswahlfeld (Startseite) und Kalendereintrag.
+export const SCHKG_WECHSEL_ZUSATZ = 'gilt nicht in der Wechselbetreibung (keine Betreibungsferien, Art. 56 Abs. 1 Ziff. 2 SchKG)';
+
 export const FERIEN_OPTIONEN: { code: Ferien; label: string; sub: string }[] = [
   // Bug-Check §9 (fachliche Lupe, MITTEL): Samstag-Verschiebung folgt dem
   // Fristengesetz (SR 173.110.3, eidg. Recht) — bei reinen Vertragsfristen
@@ -57,9 +62,7 @@ export const FERIEN_OPTIONEN: { code: Ferien; label: string; sub: string }[] = [
   { code: 'zpo', label: 'Gerichtsferien (ZPO)', sub: 'Stillstand nach Art. 145 ZPO – Annahme: ordentliches Verfahren, gesetzliche Frist' },
   // Bug-Check §9 (fachliche Lupe, MITTEL): präzise Art.-63-Kurzform —
   // dritter TAG NACH Ferienende, Sa/So/Feiertage nicht mitgezählt.
-  // RV-104: Wechselbetreibung ausgenommen — Wortlaut wie das Regime-Label 'schkg_wechsel' in
-  // lib/schkgFristen.ts (dort nicht exportiert; der Gleichlaut ist in fristen-hinweise-rv104.test.tsx geprüft).
-  { code: 'schkg', label: 'Betreibungsferien (SchKG)', sub: 'Art. 56/63 SchKG – Fristende in den Ferien → Verlängerung bis zum 3. Tag nach Ferienende (Sa/So/Feiertage zählen nicht); gilt nicht in der Wechselbetreibung (keine Betreibungsferien, Art. 56 Abs. 1 Ziff. 2 SchKG)' },
+  { code: 'schkg', label: 'Betreibungsferien (SchKG)', sub: `Art. 56/63 SchKG – Fristende in den Ferien → Verlängerung bis zum 3. Tag nach Ferienende (Sa/So/Feiertage zählen nicht); ${SCHKG_WECHSEL_ZUSATZ}` },
   // Verwaltungs-/BGG-Stillstand (13.6.2026): gleiche drei Perioden wie die ZPO,
   // ABER nur für nach Tagen bestimmte Fristen (Wochen/Monate/Jahre stehen nicht
   // still) – die Engine legt das offen.

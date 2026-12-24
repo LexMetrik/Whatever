@@ -386,9 +386,10 @@ const BEDINGT_BESCHREIBUNG: Record<BedingteArt, string> = {
     + 'Art. 10a, LI-CPP Art. 9a, LPA Art. 33 Abs. 3), für BGG/VwVG anerkannt (BGer 9C_396/2018 E. 2.3; '
     + 'BVGer D-837/2025)',
   so_1_mai:
-    'der 1. Mai im Kanton SO: ganztags Feiertag nur für Fristen nach der ZPO (EG ZPO SO § 22 Abs. 2, '
+    'der 1. Mai im Kanton SO: ganztags Feiertag für Fristen nach der ZPO (EG ZPO SO § 22 Abs. 2, '
     + 'BGS 221.2), der StPO (EG StPO SO § 10bis, BGS 321.3) und im kantonalen Verwaltungsverfahren (VRG SO '
-    + '§ 9 Abs. 1, BGS 124.11); allgemein ist er erst ab 12.00 Uhr Ruhetag (Ruhetagsgesetz SO § 2 Abs. 1 lit. b, BGS 512.41)',
+    + '§ 9 Abs. 1, BGS 124.11); für andere Fristen sagen diese Bestimmungen es nicht ausdrücklich. Allgemein ist '
+    + 'er erst ab 12.00 Uhr Ruhetag (Ruhetagsgesetz SO § 2 Abs. 1 lit. b, BGS 512.41)',
   gl_berchtoldstag:
     'der Berchtoldstag im Kanton Glarus. Das Ruhetagsgesetz GL (GS IX B/21/1 Art. 2 Abs. 1) nennt ihn nicht '
     + 'als Feiertag; die Personalverordnung GL (GS II A/6/2 Art. 19 Abs. 2 lit. a) führt ihn nur als '
@@ -404,9 +405,10 @@ const BEDINGT_BESCHREIBUNG: Record<BedingteArt, string> = {
     + 'als Feiertag anerkannt (BGer 6B_730/2013 E. 1.2)',
   so_bucheggberg:
     'im Kanton SO ein Feiertag nach Ruhetagsgesetz SO § 2 Abs. 1 lit. b (BGS 512.41), jedoch «mit Ausnahme '
-    + 'Bezirk Bucheggberg»; kantonsweit gilt er nur für Fristen nach ZPO und StPO (EG ZPO SO § 22 Abs. 2, '
-    + 'EG StPO SO § 10bis). Liegt der massgebende Wohnsitz oder Sitz im Bezirk Bucheggberg, zählt er '
-    + 'möglicherweise nicht',
+    + 'Bezirk Bucheggberg»; ohne diese Ausnahme ist er Feiertag für Fristen nach der ZPO (EG ZPO SO § 22 Abs. 2, '
+    + 'BGS 221.2), der StPO (EG StPO SO § 10bis, BGS 321.3) und im kantonalen Verwaltungsverfahren (VRG SO '
+    + '§ 9 Abs. 1, BGS 124.11); für andere Fristen sagen diese Bestimmungen es nicht ausdrücklich. Liegt der massgebende '
+    + 'Wohnsitz oder Sitz im Bezirk Bucheggberg, zählt er sonst möglicherweise nicht',
 };
 
 const NE_SCHLIESSTAGE_AB = new Date(2015, 3, 1);   // LI-CPC Art. 10a / LI-CPP Art. 9a in Kraft

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BeruehrtRahmen, Checkbox, EckdatenKachel, FehlerBox, Field, inputCls } from '../vorlagen/ui';
 import { NormText } from '../NormText';
 import { ErgebnisBlock } from '../ErgebnisBlock';
@@ -71,11 +71,15 @@ const DISCLAIMER_STPO =
 // Mechanik-Presets seit FE-3 in lib/allgemeineFrist.ts (MECHANIK_PRESETS) —
 // der Preset-Index des Tagerechners listet sie von dort (§5).
 
-export function AllgemeineFristForm({ live }: {
+export function AllgemeineFristForm({ live, onStpo, ausStpo = false }: {
   /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die oben
    *  BERÜHRTEN Felder überschreiben die geteilten Felder hier, damit der
    *  Rechenweg automatisch mitrechnet. */
   live?: EinfacheFristMeldung;
+  /** RV-104: meldet dem Tagerechner, ob das Formular im StPO-Modus steht … */
+  onStpo?: (stpo: boolean) => void;
+  /** … und kommt nach einer Preset-Wahl über die Suche (Neu-Montage) zurück: davor galt die StPO. */
+  ausStpo?: boolean;
 } = {}) {
   const pk = usePaneKlasse();
   const [tab, setTab] = useState<'frist' | 'rueckwaerts' | 'zwischen'>('frist');
@@ -122,7 +126,11 @@ export function AllgemeineFristForm({ live }: {
   // RV-103: StPO-Modus (Art. 90 Abs. 2 StPO) — Anzeige-Weiche; gerechnet wird in lib/allgemeineFrist.ts.
   const stpo = form.kontext === 'stpo';
   // RV-104: ein Familienrecht-Preset hat den StPO-Modus verlassen — Hinweis, bis das Regime neu gewählt wird.
-  const [famAusStpo, setFamAusStpo] = useState(false);
+  const [famAusStpo, setFamAusStpo] = useState(ausStpo && famAusLink !== null);
+  useEffect(() => {
+    onStpo?.(stpo);
+    return () => onStpo?.(false);
+  }, [onStpo, stpo]);
   const waehleRegime = (r: Regime) => {
     setFamAusStpo(false);
     setForm((f) => r === 'stpo'
