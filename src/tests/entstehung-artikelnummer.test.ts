@@ -25,6 +25,14 @@ describe('Paarung nach Artikelnummer (BankG Art. 1a/1b/1bis)', () => {
     expect(d.nurAlt).toEqual([]);
     expect(d.nurNeu).toEqual([]);
   });
+
+  it('trägt der Zielstand die Nummer doppelt, wird nichts umgeschrieben (konstruiert)', () => {
+    const doppelt = extrahiereArtikel(
+      art('art_1_a', '1a', BANK) + art('art_1_b', '1b', FINTECH) + art('art_1_bis', '1<i>bis</i>', '…')
+      + art('art_1_b_2', '1b', 'zweiter Träger der Nummer'),
+    );
+    expect(gleicheKennungenAn(stand2024, doppelt)).toBe(stand2024);
+  });
 });
 
 describe('Nummern-Wächter (check:entstehung)', () => {
@@ -52,5 +60,13 @@ describe('Auslassungszeichen in leerer Unterteilung (BetmKV Art. 87)', () => {
     );
     const neu = extrahiereArtikel(`${kopf}<paragraph><content>${satz}<p>…${fn}</p></content></paragraph></article>`);
     expect(diffStaende(alt, neu).geaendert).toEqual([]);
+  });
+
+  it('ohne <paragraph> im Artikel bleibt der übrige Text neben «…» erhalten (konstruiert)', () => {
+    const a = extrahiereArtikel(
+      '<article eId="art_1"><num>Art. 1</num><subdivision><content><p>Erster Satz.</p></content></subdivision>'
+      + '<subdivision><heading>…</heading></subdivision></article>',
+    );
+    expect(a.get('art_1')!.bloecke).toEqual([['', '', 'Erster Satz. …']]);
   });
 });

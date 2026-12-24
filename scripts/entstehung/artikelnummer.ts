@@ -31,8 +31,9 @@ function schluessel(a: ArtikelFassung): string {
  * betroffenen Artikel von `alt` die Kennung, unter der `neu` DIESELBE Nummer führt.
  * Ohne Nummern-Konflikt bleibt `alt` unverändert.
  *
- * ALLES ODER NICHTS: fehlt eine der Nummern in `neu` oder fiele eine Kennung doppelt an,
- * wird nichts umgeschrieben (nie raten, §1) — dann meldet `nummernKonflikte` den Fall.
+ * ALLES ODER NICHTS: führt `neu` eine der Nummern gar nicht oder mehrfach oder fiele eine
+ * Kennung doppelt an, wird nichts umgeschrieben (nie raten, §1) — dann meldet
+ * `nummernKonflikte` den Fall.
  */
 export function gleicheKennungenAn(
   alt: Map<string, ArtikelFassung>,
@@ -43,8 +44,10 @@ export function gleicheKennungenAn(
     return n && artikelNummer(a.label) && artikelNummer(n.label) && schluessel(a) !== schluessel(n);
   });
   if (konflikt.length === 0) return alt;
-  const eIdZuNummer = new Map([...neu.values()].map((n) => [schluessel(n), n.eId]));
-  const ziel = new Map(konflikt.map((a) => [a.eId, eIdZuNummer.get(schluessel(a))]));
+  const ziel = new Map(konflikt.map((a) => {
+    const treffer = [...neu.values()].filter((n) => schluessel(n) === schluessel(a));
+    return [a.eId, treffer.length === 1 ? treffer[0].eId : undefined];
+  }));
   const out = new Map<string, ArtikelFassung>();
   for (const a of alt.values()) {
     const eId = ziel.has(a.eId) ? ziel.get(a.eId) : a.eId;

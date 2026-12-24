@@ -154,11 +154,15 @@ const PARAGRAPH_RE = /<paragraph\b[^>]*>([\s\S]*?)<\/paragraph>/g;
  * erscheint «…» als Zusatz. ENG: nur genau «…», samt Fussnote; jede andere
  * Unterteilungs-Überschrift bleibt wie bisher (gemessen 24.12.2026 über 1173 Stände:
  * BetmKV Art. 87 und PartG Art. 37).
+ *
+ * Ein `<paragraph>` entsteht nur, wo der Artikel schon eines führt: sonst läse
+ * `zerlegeBloecke` allein das neue und verlöre den übrigen Text des Artikels (§1).
  */
 const LEERE_UNTERTEILUNG_RE = /<subdivision\b[^>]*>\s*<heading\b[^>]*>((?:(?!<\/heading>)[\s\S])*)<\/heading>\s*<\/subdivision>/g;
 function auslassungAlsAbsatz(inner: string): string {
+  const absatz = /<paragraph\b/.test(inner) ? '<paragraph><content><p>…</p></content></paragraph>' : '<p>…</p>';
   return inner.replace(LEERE_UNTERTEILUNG_RE, (ganz: string, titel: string) => (
-    reinerText(titel) === '…' ? '<paragraph><content><p>…</p></content></paragraph>' : ganz
+    reinerText(titel) === '…' ? absatz : ganz
   ));
 }
 
