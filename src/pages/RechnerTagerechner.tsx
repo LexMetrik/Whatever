@@ -128,12 +128,18 @@ export function RechnerTagerechner() {
   // eine explizite Remount-Nonce, die nur die Preset-Wahl erhöht.
   const [presetQuery, setPresetQuery] = useState('');
   const [presetNonce, setPresetNonce] = useState(0);
+  // RV-104: ein Familienrecht-Preset aus der Suche montiert das Formular neu — es muss trotzdem
+  // ankündigen, dass es den StPO-Modus verlassen hat (nur Anzeige; Eingaben und Link unberührt).
+  const stpoUnten = useRef(false);
+  const meldeStpo = useCallback((s: boolean) => { stpoUnten.current = s; }, []);
+  const [presetAusStpo, setPresetAusStpo] = useState(false);
   const treffer = presetSuche(presetQuery);
   const abzweigungen = presetQuery.trim() === '' ? []
     : REGIME_ABZWEIGUNGEN.filter((a) => sucheTrifft(a.karte, presetQuery));
   const waehlePreset = (e: PresetIndexEintrag) => {
     setPresetQuery('');
     setVerfahren(e.regime);
+    setPresetAusStpo(stpoUnten.current);
     // Preset gewinnt: ohne dieses Leeren würde der Render-Sync der frisch
     // aus der Preset-URL hydratisierten Form sofort die ALTEN Live-Werte
     // darüberschreiben (letzterLive startet beim Remount undefined —
@@ -326,7 +332,7 @@ export function RechnerTagerechner() {
             (sonst rechnete etwa die ZPO-Form mit «Keine Ferien»-Eingaben —
             §1: zwei rechtlich verschiedene Regimes nie stillschweigend
             gleich behandeln). */}
-        {verfahren === 'allgemein' && <AllgemeineFristForm key={presetNonce} live={live?.ferien === 'keine' || live?.ferien === 'stpo' ? live : undefined} />}
+        {verfahren === 'allgemein' && <AllgemeineFristForm key={presetNonce} onStpo={meldeStpo} ausStpo={presetAusStpo} live={live?.ferien === 'keine' || live?.ferien === 'stpo' ? live : undefined} />}
         {/* WARNHINWEIS: eingebettete ZPO-/SchKG-Rechner tragen zusätzlich die
             Fehler ihres eigenen Werkzeugs (Rahmen vereinigen sich). */}
         {verfahren === 'zpo' && <BekannteFehlerRahmen werkzeug="zpo-fristen"><ZpoFristenForm key={presetNonce} live={live?.ferien === 'zpo' ? live : undefined} /></BekannteFehlerRahmen>}
