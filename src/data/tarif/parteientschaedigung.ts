@@ -119,11 +119,13 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     // Kriterien-Anker korrigiert (QS-GP 2.7.2026): die Bemessung der ANWALTS-
     // entschädigung richtet sich nach Art. 19 Abs. 1 GGebV (RB 2.3231), nicht nach
     // Art. 3 GGebV (das die GERICHTsgebühr betrifft = Aufwand der Gerichtsbehörde).
+    // Artikel-Anker korrigiert (Re-Verifikation 21.6.2026): die Zivilstaffel steht in
+    // Art. 28 Abs. 1 lit. a–f GGebR, nicht in Art. 30 (Strafverfahren).
     artikel: 'Art. 28 Abs. 1 (i.V.m. Art. 29, Art. 34)', stand: '1.10.2023', kriterien: ['Zeitaufwand', 'Bedeutung der Sache für die Partei (persönlich/wirtschaftlich)', 'Schwierigkeit der Sache', 'Umfang und Art der Bemühungen'],
     kriterienNorm: 'Art. 19 Abs. 1 GGebV (RB 2.3231) i.V.m. Art. 2 GGebR',
     verifiziert: 'recherche',
     quelleUrl: 'https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232',
-    hinweis: 'Rahmen je Band; >500 000: 1,5–4 % des Streitwerts. Anker korrigiert (Audit/Re-Verifikation 21.6.): Zivilstaffel steht in Art. 28 Abs. 1 lit. a–f GGebR (nicht Art. 30 = Strafverfahren); Werte wortgetreu bestätigt. Rechtsmittel Art. 29 (bis 60 %), Zeitaufwand Art. 34.',
+    hinweis: 'Rahmen je Band; über 500 000: 1,5–4 % des Streitwerts (Art. 28 Abs. 1 lit. f). Im Rechtsmittelverfahren bis zu 60 % (Art. 29); Stundenansatz bei Bemessung nach Zeitaufwand: in der Regel CHF 260 (Art. 34).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 5000, minChf: 500, maxChf: 2500 },
       { grenzeChf: 20000, minChf: 1000, maxChf: 6000 },

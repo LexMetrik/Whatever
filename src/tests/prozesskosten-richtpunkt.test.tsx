@@ -102,4 +102,14 @@ describe('RV-22 Rechtsmittel im Formular', () => {
     expect(rm).toContain('Nur die Beschwerde steht offen');
     expect(karte('?kt=OW&sw=50000&ph=entscheid&vf=summarisch')).not.toContain('Verfahrensart der Vorinstanz');
   });
+
+  it('kein Tarifhinweis auf der Karte zu einem Posten, der nicht ausgewiesen ist (Art. 113/114 ZPO)', () => {
+    expect(karte('?kt=LU&sw=50000&ph=entscheid')).toContain('Honorar = 75–150 %');
+    const schlichtung = karte('?kt=LU&sw=50000&ph=schlichtung');
+    expect(schlichtung).toContain('im Schlichtungsverfahren keine Parteientschädigung');
+    expect(schlichtung).not.toContain('Honorar = 75–150 %');
+    const frei = karte('?kt=OW&sw=20000&ph=entscheid&in=rechtsmittel&vf=vereinfacht&ma=arbeit');
+    expect(frei).toContain('Art. 114 lit. c ZPO');
+    expect(frei).not.toContain('Ausgewiesen ist der Rahmen von Berufung und Beschwerde');
+  });
 });
