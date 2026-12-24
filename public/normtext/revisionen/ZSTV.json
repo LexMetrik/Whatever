@@ -1,9 +1,26 @@
 {
   "erlassKey": "ZSTV",
   "sr": "211.112.2",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/742",
+      "dateDocument": "2026-11-25",
+      "roFundstelle": "AS 2026 742",
+      "titelDe": "Zivilstandsverordnung (ZStV)",
+      "titelFr": "Ordonnance sur l’état civil (OEC)",
+      "titelIt": "Ordinanza sullo stato civile (OSC)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung",
+        "aufhebung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/742/de",
+      "sha": "89b364c69905b4d5d09e95cd74038f1b27b0d026e0b71358ce2e67fb1cd30462"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2025-06-01",
@@ -575,5 +592,5 @@
       "sha": "690881f9793bd6c5d3c31eef12ac819c38fdb662397240bb7f5ba3e9c2874d19"
     }
   ],
-  "sha": "76ada6f253feb0266e096034570c66cdff0c950259d5566400cd3983bc1a127e"
+  "sha": "afb424e77320af47ad3b94908b03dd0ad5ce2047e9d197cb8e12655ff4b60863"
 }

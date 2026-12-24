@@ -1,7 +1,7 @@
 {
   "erlassKey": "BVV_2",
   "sr": "831.441.1",
-  "abgerufen": "2026-10-19",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -39,6 +39,22 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/547/de",
       "sha": "dc4847866c01235c9c86afcdb53b3e04fd6e93037a1d15b531dd40d5da1ece2c"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/615",
+      "dateDocument": "2026-11-04",
+      "roFundstelle": "AS 2026 615",
+      "titelDe": "Verordnung über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVV 2)",
+      "titelFr": "Ordonnance sur la prévoyance professionnelle vieillesse, survivants et invalidité (OPP 2)",
+      "titelIt": "Ordinanza sulla previdenza professionale per la vecchiaia, i superstiti e l’invalidità (OPP 2)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/615/de",
+      "sha": "225035cd2a1a3bf36e16c42087241745e079a883b74e19cfa663aab81ab7a3e3"
     },
     {
       "art": "aenderung",
@@ -1198,5 +1214,5 @@
       "sha": "469fa21645f174c70ae5eb1efdbecf70692763c0f306e69e5578b3f2a656c9fd"
     }
   ],
-  "sha": "427b9d465331af912a63f6b207b51343992017db67b1b6a473a89b7ce69eb204"
+  "sha": "9d782b9a2b37804442f11f78dd489bfa293638321309d2faa9516f546fdc7877"
 }

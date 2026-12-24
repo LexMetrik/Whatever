@@ -1,9 +1,25 @@
 {
   "erlassKey": "VSTG",
   "sr": "642.21",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/748",
+      "dateDocument": "2025-12-19",
+      "roFundstelle": "AS 2026 748",
+      "titelDe": "Bundesgesetz über die Verrechnungssteuer (Verrechnungssteuergesetz, VStG)",
+      "titelFr": "Loi fédérale sur l’impôt anticipé (LIA)",
+      "titelIt": "Legge federale sull’imposta preventiva (LIP)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/748/de",
+      "sha": "87edfec57c6c7f0f11916b1a8a450e8a56abb420f7d60ea3ffe16d49b84cd0b4"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2025-01-01",
@@ -757,5 +773,5 @@
       "sha": "6e3c3969968488086dac1385876165e3322d3dbc839397e269472864b65b37f4"
     }
   ],
-  "sha": "f6e70666a22783f11dee60fa4ffd455e269b1951b4ef1a693a392b5db23dab4e"
+  "sha": "b55a325f48264525b11bae9d8320d85adaa162b1e41251036f329d9476128b58"
 }

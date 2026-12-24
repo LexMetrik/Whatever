@@ -1,6 +1,6 @@
 {
   "sr": "832.102",
-  "korpusStand": "2026-08-01",
+  "korpusStand": "2026-10-22",
   "bBindings": [
     {
       "sr": {
@@ -6333,6 +6333,74 @@
         "type": "literal",
         "value": "Ordinanza sull’assicurazione malattie (OAMal)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "832.102"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/560"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-10-22"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-10-22"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung über die Krankenversicherung (KVV). Berichtigung (Betrifft nur den italienischen Text)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance sur l’assurance-maladie (OAMal). Erratum (Ne concerne que le texte italien)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza sull’assicurazione malattie (OAMal). Correzione"
+      },
+      "rectifies": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2021/439"
+      }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "832.102"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/725"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-25"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung über die Krankenversicherung (KVV)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance sur l’assurance-maladie (OAMal)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza sull’assicurazione malattie (OAMal)"
+      }
     }
   ],
   "aStaende": [
@@ -6416,11 +6484,18 @@
     "2026-01-01",
     "2026-07-01",
     "2026-08-01",
+    "2026-10-22",
     "2027-01-01",
     "2032-07-01"
   ],
   "belegteOcs": [],
-  "rectifiesInfoProOc": {},
+  "rectifiesInfoProOc": {
+    "https://fedlex.data.admin.ch/eli/oc/2026/560": {
+      "fremdeSr": "832.102",
+      "zielOc": "https://fedlex.data.admin.ch/eli/oc/2021/439",
+      "zielFundstelle": "AS 2021 439"
+    }
+  },
   "kontext": {
     "abstractEli": "cc/1995/3867_3867_3867",
     "basicAct": "https://fedlex.data.admin.ch/eli/oc/1995/3867_3867_3867",
@@ -7215,7 +7290,8 @@
       {
         "oc": "https://fedlex.data.admin.ch/eli/oc/2023/570",
         "typ": 1,
-        "datum": "2027-01-01"
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       },
       {
         "oc": "https://fedlex.data.admin.ch/eli/oc/2023/570",
@@ -7317,6 +7393,18 @@
         "typ": 1,
         "datum": "2026-08-01",
         "fassung": "2026-08-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/560",
+        "typ": 6,
+        "datum": "2026-10-22",
+        "fassung": "2026-10-22"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/725",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {

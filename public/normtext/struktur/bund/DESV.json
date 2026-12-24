@@ -1,11 +1,11 @@
 {
- "erzeugt": "2026-09-14",
- "stand": "2025-07-01",
- "fassungsToken": "20250701",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-11-16",
+ "fassungsToken": "20261116",
  "kopf": {
   "srNummer": "232.121",
   "titel": "Verordnung über den Schutz von Design",
-  "erlassdatum": "vom 8. März 2002 (Stand am 1. Juli 2025)",
+  "erlassdatum": "vom 8. März 2002 (Stand am 16. November 2026)",
   "praeambel": [
    {
     "rolle": "autor",
@@ -32,7 +32,8 @@
     "links": [
      {
       "label": "SR <b>232.12</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/2002/226"
+      "url": "https://fedlex.data.admin.ch/eli/cc/2002/226",
+      "rs": "232.12"
      }
     ],
     "absatz": null,
@@ -45,7 +46,8 @@
     "links": [
      {
       "label": "SR <b>172.010.31</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/1995/5050_5050_5050"
+      "url": "https://fedlex.data.admin.ch/eli/cc/1995/5050_5050_5050",
+      "rs": "172.010.31"
      }
     ],
     "absatz": null,
@@ -420,7 +422,8 @@
      "links": [
       {
        "label": "SR <b>0.232.01</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/45/243_255_253"
+       "url": "https://fedlex.data.admin.ch/eli/cc/45/243_255_253",
+       "rs": "0.232.01"
       }
      ],
      "absatz": "1",
@@ -889,6 +892,24 @@
    "fussnoten": [
     {
      "nr": "33",
+     "text": "Die Berichtigung vom 16. Nov. 2026 betrifft nur den französischen Text (AS <b>2026</b> 647).",
+     "links": [
+      {
+       "label": "AS <b>2026</b> 647",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/647"
+      }
+     ],
+     "absatz": "4",
+     "item": null,
+     "pos": {
+      "b": 3,
+      "o": 129,
+      "l": 129
+     },
+     "kl": "A"
+    },
+    {
+     "nr": "34",
      "text": "Fassung gemäss Ziff. I der V vom 2. Dez. 2016, in Kraft seit 1. Jan. 2017 (AS <b>2016</b> 4833).",
      "links": [
       {
@@ -925,7 +946,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "34",
+     "nr": "35",
      "text": "Aufgehoben durch Ziff. I der V vom 3. Dez. 2004, mit Wirkung seit 1. Jan. 2005 (AS <b>2004</b> 5023).",
      "links": [
       {
@@ -943,7 +964,7 @@
      "kl": "A"
     },
     {
-     "nr": "35",
+     "nr": "36",
      "text": "Fassung gemäss Ziff. I der V vom 2. Dez. 2016, in Kraft seit 1. Jan. 2017 (AS <b>2016</b> 4833).",
      "links": [
       {
@@ -980,7 +1001,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "36",
+     "nr": "37",
      "text": "Fassung gemäss Ziff. I der V vom 2. Dez. 2016, in Kraft seit 1. Jan. 2017 (AS <b>2016</b> 4833).",
      "links": [
       {
@@ -993,7 +1014,7 @@
      "kl": "A"
     },
     {
-     "nr": "37",
+     "nr": "38",
      "text": "Fassung gemäss Ziff. I der V vom 2. Dez. 2016, in Kraft seit 1. Jan. 2017 (AS <b>2016</b> 4833).",
      "links": [
       {
@@ -1006,7 +1027,7 @@
      "kl": "A"
     },
     {
-     "nr": "38",
+     "nr": "39",
      "text": "Aufgehoben durch Ziff. I der V vom 3. Dez. 2004, mit Wirkung seit 1. Jan. 2005 (AS <b>2004</b> 5023).",
      "links": [
       {
@@ -1043,7 +1064,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "39",
+     "nr": "40",
      "text": "Fassung gemäss Ziff. I der V vom 2. Dez. 2016, in Kraft seit 1. Jan. 2017 (AS <b>2016</b> 4833).",
      "links": [
       {
@@ -1061,7 +1082,7 @@
      "kl": "A"
     },
     {
-     "nr": "40",
+     "nr": "41",
      "text": "Aufgehoben durch Ziff. I der V vom 18. Okt. 2006, mit Wirkung seit 1. Jan. 2007 (AS <b>2006</b> 4481).",
      "links": [
       {
@@ -1098,7 +1119,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "41",
+     "nr": "42",
      "text": "Fassung gemäss Ziff. I der V vom 11. Mai 2011, in Kraft seit 1 Juli 2011 (AS <b>2011 </b>2245).",
      "links": [
       {
@@ -1130,7 +1151,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "42",
+     "nr": "43",
      "text": "Eingefügt durch Ziff. I der V vom 2. Dez. 2016, in Kraft seit 1. Jan. 2017 (AS <b>2016</b> 4833).",
      "links": [
       {
@@ -1167,7 +1188,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "43",
+     "nr": "44",
      "text": "Fassung gemäss Ziff. I der V vom 2. Dez. 2016, in Kraft seit 1. Jan. 2017 (AS <b>2016</b> 4833).",
      "links": [
       {
@@ -1216,7 +1237,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "44",
+     "nr": "45",
      "text": "Fassung gemäss Ziff. I der V vom 2. Dez. 2016, in Kraft seit 1. Jan. 2017 (AS <b>2016</b> 4833).",
      "links": [
       {
@@ -1251,7 +1272,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "45",
+     "nr": "46",
      "text": "Aufgehoben durch Ziff. I der V vom 3. Dez. 2004, mit Wirkung seit 1. Jan. 2005 (AS <b>2004</b> 5023).",
      "links": [
       {
@@ -1269,7 +1290,7 @@
      "kl": "A"
     },
     {
-     "nr": "46",
+     "nr": "47",
      "text": "Aufgehoben durch Ziff. I der V vom 18. Okt. 2006, mit Wirkung seit 1. Jan. 2007 (AS <b>2006</b> 4481).",
      "links": [
       {
@@ -1304,7 +1325,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "47",
+     "nr": "48",
      "text": "Aufgehoben durch Ziff. I der V vom 18. Okt. 2006, mit Wirkung seit 1. Jan. 2007 (AS <b>2006</b> 4481).",
      "links": [
       {
@@ -1334,7 +1355,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "48",
+     "nr": "49",
      "text": "Fassung gemäss Ziff. I der V vom 2. Dez. 2016, in Kraft seit 1. Jan. 2017 (AS <b>2016</b> 4833).",
      "links": [
       {
@@ -1373,7 +1394,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "49",
+     "nr": "50",
      "text": "Fassung gemäss Ziff. I der V vom 3. Dez. 2004, in Kraft seit 1. Jan. 2005 (AS <b>2004</b> 5023).",
      "links": [
       {
@@ -1400,7 +1421,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "50",
+     "nr": "51",
      "text": "Fassung gemäss Ziff. I 4 der V vom 14. Mai 2025 über die Einführung eines vereinfachten Verfahrens zur Vernichtung von Kleinsendungen im Immaterialgüterrecht, in Kraft seit 1. Juli 2025 (AS <b>2025</b> 376).",
      "links": [
       {
@@ -1452,12 +1473,13 @@
    ],
    "fussnoten": [
     {
-     "nr": "51",
+     "nr": "52",
      "text": "SR <b>631.035</b>",
      "links": [
       {
        "label": "SR <b>631.035</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/255"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/255",
+       "rs": "631.035"
       }
      ],
      "absatz": "1",
@@ -1470,12 +1492,13 @@
      "kl": "V"
     },
     {
-     "nr": "52",
+     "nr": "53",
      "text": "SR <b>232.148</b>",
      "links": [
       {
        "label": "SR <b>232.148</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2016/777"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2016/777",
+       "rs": "232.148"
       }
      ],
      "absatz": "2",
@@ -1502,7 +1525,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "53",
+     "nr": "54",
      "text": "[BS <b>2</b> 881; AS <b>1956 </b>806;<b>1962</b> 460; <b>1968</b> 603; <b>1972</b> 2447; <b>1977</b> 1994; <b>1978</b> 20; <b>1995</b> 1789, 5161]",
      "links": [
       {
@@ -1701,7 +1724,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "54",
+     "nr": "55",
      "text": "Eingefügt durch Ziff. I der V vom 18. Okt. 2006 (AS <b>2006</b> 4481). Aufgehoben durch Ziff. I der V vom 14. März 2008, mit Wirkung seit 1. Juli 2008 (AS <b>2008</b> 1895).",
      "links": [
       {

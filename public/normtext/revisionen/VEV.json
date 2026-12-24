@@ -1,9 +1,25 @@
 {
   "erlassKey": "VEV",
   "sr": "142.204",
-  "abgerufen": "2026-10-01",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-15",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/791",
+      "dateDocument": "2026-12-04",
+      "roFundstelle": "AS 2026 791",
+      "titelDe": "Verordnung vom 4. Dezember 2026 über das Eurodac-System",
+      "titelFr": "Ordonnance du 4 décembre 2026 sur le système Eurodac",
+      "titelIt": "Ordinanza del 4 dicembre 2026 sul sistema Eurodac",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/791/de",
+      "sha": "42a54deec9f1f123a2849900ffac85f95c83ec69a91ac74a3425c7602486aba0"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-10-01",
@@ -517,5 +533,5 @@
       "sha": "80112956b53388b341206ee5f2ea4eca47708267a3cee6dda51335210716c224"
     }
   ],
-  "sha": "ac17dbf29eab20d76da8cc5ac19da4ae7d6d1752ca34349db4cf4e5a42af0355"
+  "sha": "c81983267356ba25e4fe2aaa6d9767f9e65c57fe7927e491e70c6fcd67f3ad0a"
 }

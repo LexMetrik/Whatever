@@ -1,7 +1,7 @@
 {
   "erlassKey": "RPV",
   "sr": "700.1",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -13,12 +13,11 @@
       "titelDe": "Verordnung über das Bundesinventar der schützenswerten Ortsbilder der Schweiz (VISOS)",
       "titelFr": "Ordonnance concernant l’Inventaire fédéral des sites construits à protéger en Suisse (OISOS)",
       "titelIt": "Ordinanza riguardante l’inventario federale degli insediamenti svizzeri da proteggere (OISOS)",
-      "nichtKonsolidiert": true,
       "wirkungen": [
         "aenderung"
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/488/de",
-      "sha": "a7f31eed0b66e7fcaca69aa442795094ee7241edee25cbb4dae555086c622755"
+      "sha": "c073119f9f81b74f26af20bcdba47ab1dc0ef7c7949bd282ee73953131531b3b"
     },
     {
       "art": "aenderung",
@@ -375,5 +374,5 @@
       "sha": "f8421ef5c595a2cca841a601a1b0ea07a9e83c17918ba77e72107fb67f593b45"
     }
   ],
-  "sha": "df810a1491beda53b0cbdb35f3e2a143df0a91a6567eeae9887f6bde03acca55"
+  "sha": "365a2c76a07cdb012c6ea57f82018544d8952bdc84bf34773ed0cc9efcebc37c"
 }

@@ -4969,6 +4969,38 @@
         "type": "literal",
         "value": "Ordinanza sulla previdenza professionale per la vecchiaia, i superstiti e l’invalidità (OPP 2)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "831.441.1"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/615"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-04"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVV 2)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance sur la prévoyance professionnelle vieillesse, survivants et invalidité (OPP 2)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza sulla previdenza professionale per la vecchiaia, i superstiti e l’invalidità (OPP 2)"
+      }
     }
   ],
   "aStaende": [
@@ -5521,7 +5553,14 @@
       {
         "oc": "https://fedlex.data.admin.ch/eli/oc/2026/547",
         "typ": 1,
-        "datum": "2027-01-01"
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/615",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {

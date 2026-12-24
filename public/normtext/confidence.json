@@ -1,10 +1,10 @@
 {
-  "erzeugt": "2026-10-19",
+  "erzeugt": "2026-12-24",
   "schwelle": 0.95,
   "korpus": {
     "quelle": "daten-manifest.json#normtext.db.artikel.sha",
-    "sha": "3f87dea43350c04608a839260d5cfcbd8f1c3757f9b519160359685b2dda7f1f",
-    "dateiSha": "9840474d016cc1f5141f0f2f01bf06baba4ff89f77412b0a5c69f27b01b74009",
+    "sha": "c3969759a951cb34223221e30568b4566fc80551447cd222f74419e7c6e7b349",
+    "dateiSha": "43e74851d676d783871a21064d3c1abdf940eb0b0145cd9518023e52cb0c7bd5",
     "erlasseDateien": 1570
   },
   "zusammenfassung": {
@@ -103,7 +103,7 @@
       "datei": "bund/ARGV2.json",
       "ebene": "bund",
       "key": "ARGV2",
-      "artikelTotal": 74,
+      "artikelTotal": 75,
       "score": 1,
       "vetos": 0,
       "flags": []
@@ -1750,7 +1750,7 @@
       "datei": "bund/USG.json",
       "ebene": "bund",
       "key": "USG",
-      "artikelTotal": 144,
+      "artikelTotal": 145,
       "score": 1,
       "vetos": 0,
       "flags": []
@@ -1865,7 +1865,7 @@
       "datei": "bund/VGG.json",
       "ebene": "bund",
       "key": "VGG",
-      "artikelTotal": 59,
+      "artikelTotal": 60,
       "score": 1,
       "vetos": 0,
       "flags": []

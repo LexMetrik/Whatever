@@ -3029,6 +3029,38 @@
         "type": "literal",
         "value": "Ordinanza 1 sull’asilo relativa a questioni procedurali (Ordinanza 1 sull’asilo, OAsi 1)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "142.311"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/649"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-10-26"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Asylverordnung 1 über Verfahrensfragen (Asylverordnung 1, AsylV 1)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance 1 sur l’asile relative à la procédure (Ordonnance 1 sur l’asile, OA 1)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza 1 sull’asilo relativa a questioni procedurali (Ordinanza 1 sull’asilo, OAsi 1)"
+      }
     }
   ],
   "aStaende": [
@@ -3049,6 +3081,7 @@
     "2015-07-01",
     "2015-09-29",
     "2017-03-01",
+    "2018-06-08",
     "2019-03-01",
     "2019-10-01",
     "2019-11-01",
@@ -3067,7 +3100,8 @@
     "2025-04-01",
     "2026-01-01",
     "2026-06-01",
-    "2026-06-12"
+    "2026-06-12",
+    "2027-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {
@@ -3244,16 +3278,16 @@
         "fassung": "2017-03-01"
       },
       {
-        "oc": "https://fedlex.data.admin.ch/eli/oc/2018/323",
-        "typ": 2,
-        "datum": "2018-06-08",
-        "fassung": "2021-01-01"
-      },
-      {
         "oc": "https://fedlex.data.admin.ch/eli/oc/2018/439",
         "typ": 1,
         "datum": "2019-03-01",
         "fassung": "2019-03-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2018/439",
+        "typ": 2,
+        "datum": "2018-06-08",
+        "fassung": "2021-01-01"
       },
       {
         "oc": "https://fedlex.data.admin.ch/eli/oc/2018/439",
@@ -3380,6 +3414,12 @@
         "typ": 1,
         "datum": "2026-06-12",
         "fassung": "2026-06-12"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/649",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       }
     ],
     "ocStamm": {
@@ -3438,14 +3478,6 @@
         "titelDe": "Verordnung über die Einführung der Landesverweisung",
         "titelFr": "Ordonnance sur la mise en uvre de l'expulsion pénale",
         "titelIt": "Ordinanza sull'attuazione dell'espulsione giudiziaria"
-      },
-      "https://fedlex.data.admin.ch/eli/oc/2018/323": {
-        "dateForce": "2018-07-01",
-        "dateDoc": "2018-05-23",
-        "roId": "RO 2018 2285",
-        "titelDe": "Verordnung über die Arbeitsvermittlung und den Personalverleih (Arbeitsvermittlungsverordnung, AVV)",
-        "titelFr": "Ordonnance sur le service de l'emploi et la location de services (Ordonnance sur le service de l'emploi, OSE)",
-        "titelIt": "Ordinanza sul collocamento e il personale a prestito (Ordinanza sul collocamento, OC)"
       },
       "https://fedlex.data.admin.ch/eli/oc/2019/555": {
         "dateForce": "2019-11-01",

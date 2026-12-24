@@ -27,8 +27,10 @@ const zitate = (html: string): string[] =>
 const sichtbar = (html: string): string =>
   html.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
-describe('Korpus: genau die 18 verlorenen Zeilen stehen jetzt als marke-lose Haupttext-Items', () => {
-  it('18 Items mit marke "" in genau 7 Artikeln, keines im Anhang, jedes mit Text', () => {
+// 24.12.2026 (E0-FEDLEX-REPIN): 18 → 16. ArGV 1 Art. 30 Abs. 3 Bst. a (cc/2000/243, 20240901) führt Fedlex seit
+// html-6 als echte Unterliste <dt>1.</dt>/<dt>2.</dt> — die zwei Zeilen tragen jetzt ihre amtliche Marke.
+describe('Korpus: genau die 16 verlorenen Zeilen stehen jetzt als marke-lose Haupttext-Items', () => {
+  it('16 Items mit marke "" in genau 6 Artikeln, keines im Anhang, jedes mit Text', () => {
     const treffer: string[] = [];
     let anhang = 0;
     for (const f of readdirSync('public/normtext/bund').sort()) {
@@ -44,10 +46,9 @@ describe('Korpus: genau die 18 verlorenen Zeilen stehen jetzt als marke-lose Hau
         }
       }
     }
-    expect(treffer).toHaveLength(18);
+    expect(treffer).toHaveLength(16);
     expect(anhang).toBe(0);
     expect([...new Set(treffer)].sort()).toEqual([
-      'bund/ARGV1/art_30',
       'bund/EBG/art_6',
       'bund/ERV/art_51',
       'bund/ERV/art_52',
@@ -77,10 +78,12 @@ describe('Renderer: Text an seiner Stelle, kein Zitierknopf, keine erfundene Mar
     });
   }
 
-  it('ARGV1 art_30 Abs. 3: Zitate der markierten Punkte unverändert («Abs. 3 lit. a» / «lit. b»), keines für die Zeilen', () => {
+  it('ARGV1 art_30 Abs. 3: Zitate der Buchstaben unverändert, die Ziffern 1/2 zitieren unter lit. a', () => {
     const z = zitate(rendern(eintrag('ARGV1', 'bund/ARGV1/art_30'), 'ARGV1'));
     expect(z).toContain('Art. 30 Abs. 3 lit. a ARGV1');
     expect(z).toContain('Art. 30 Abs. 3 lit. b ARGV1');
+    expect(z).toContain('Art. 30 Abs. 3 lit. a Ziff. 1 ARGV1');
+    expect(z).toContain('Art. 30 Abs. 3 lit. a Ziff. 2 ARGV1');
     expect(z.filter((x) => /fünf|sechs|lit\.\s+ARGV1|lit\.\s*$/.test(x))).toEqual([]);
   });
 
@@ -100,7 +103,7 @@ describe('Zitat-Bilanz: die marke-lose Zeile verändert kein Zitat eines markier
   it('je Block mit marke-losen Items: Segmente der markierten Items = Segmente der Liste OHNE die Zeilen', () => {
     let geprueft = 0;
     for (const [k, id] of [
-      ['ARGV1', 'bund/ARGV1/art_30'], ['ERV', 'bund/ERV/art_51'], ['ERV', 'bund/ERV/art_52'], ['MSTP', 'bund/MSTP/art_119'],
+      ['ERV', 'bund/ERV/art_51'], ['ERV', 'bund/ERV/art_52'], ['MSTP', 'bund/MSTP/art_119'],
       ['EBG', 'bund/EBG/art_6'], ['PATV', 'bund/PATV/art_97'], ['VBB', 'bund/VBB/art_10'],
     ] as const) {
       for (const b of eintrag(k, id).bloecke) {

@@ -1,6 +1,6 @@
 {
  "zaehler":{"1":[12,0],"2":[4,0],"3":[13,0],"4":[5,0],"5":[1,0],"7":[17,0],"8":[4,0],"9":[16,0],"10":[2,0],"11":[7,0],"12":[15,0],"13":[7,0],"14":[11,0],"15":[4,0],"17":[4,0],"18":[1,0],"20":[9,0],"21":[4,0],"23":[8,0],"24":[8,0],"25":[2,0],"28":[3,0],"29":[4,0],"32":[3,0],"33":[1,0],"37":[1,0],"39":[1,0],"42":[2,0],"46":[6,0],"47":[1,0],"48":[5,0],"49":[1,0],"50":[4,0],"51":[4,0],"52":[2,0],"53":[5,0],"56":[4,0],"57":[1,0],"58":[2,0],"60":[1,0],"63":[1,0],"68":[1,0],"72":[6,0],"73":[26,0],"78":[3,0],"157":[1,0],"24a":[1,0],"28ter":[1,0],"29a":[1,0],"33a":[1,0],"33b":[1,0],"4b":[3,0],"53a":[1,0],"72s":[1,0],"7b":[1,0],"7c":[1,0],"7d":[1,0]},
- "erzeugt": "2026-10-05",
+ "erzeugt": "2026-12-24",
  "stand": "2025-01-01",
  "fassungsToken": "20250101",
  "kopf": {
@@ -54,7 +54,8 @@
     "links": [
      {
       "label": "SR <b>101</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/1999/404"
+      "url": "https://fedlex.data.admin.ch/eli/cc/1999/404",
+      "rs": "101"
      }
     ],
     "absatz": null,
@@ -480,7 +481,8 @@
      "links": [
       {
        "label": "SR <b>642.21</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1966/371_385_384"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1966/371_385_384",
+       "rs": "642.21"
       }
      ],
      "absatz": "1bis",
@@ -516,7 +518,7 @@
     },
     {
      "nr": "24",
-     "text": "Eingefügt durch Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; <i>BBl <b>1999</b> 4</i>).",
+     "text": "Eingefügt durch Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; BBl <b>1999</b> 4).",
      "links": [
       {
        "label": "AS <b>1999</b> 2374",
@@ -538,7 +540,8 @@
      "links": [
       {
        "label": "SR <b>221.229.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/24/719_735_717"
+       "url": "https://fedlex.data.admin.ch/eli/cc/24/719_735_717",
+       "rs": "221.229.1"
       }
      ],
      "absatz": "2",
@@ -557,7 +560,8 @@
      "links": [
       {
        "label": "SR <b>961.01</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2005/734"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2005/734",
+       "rs": "961.01"
       }
      ],
      "absatz": "2",
@@ -599,7 +603,8 @@
      "links": [
       {
        "label": "SR <b>951.31</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2006/822"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2006/822",
+       "rs": "951.31"
       }
      ],
      "absatz": "3",
@@ -635,7 +640,7 @@
     },
     {
      "nr": "30",
-     "text": "Fassung gemäss Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; <i>BBl <b>1999</b> 4</i>).",
+     "text": "Fassung gemäss Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; BBl <b>1999</b> 4).",
      "links": [
       {
        "label": "AS <b>1999</b> 2374",
@@ -711,7 +716,8 @@
      "links": [
       {
        "label": "SR <b>935.51</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2018/795"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2018/795",
+       "rs": "935.51"
       }
      ],
      "absatz": "4",
@@ -810,7 +816,8 @@
      "links": [
       {
        "label": "SR <b>837.2</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2021/373"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2021/373",
+       "rs": "837.2"
       }
      ],
      "absatz": "4",
@@ -849,7 +856,7 @@
    "fussnoten": [
     {
      "nr": "49",
-     "text": "Fassung gemäss Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; <i>BBl <b>1999</b> 4</i>).",
+     "text": "Fassung gemäss Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; BBl <b>1999</b> 4).",
      "links": [
       {
        "label": "AS <b>1999</b> 2374",
@@ -1191,7 +1198,8 @@
      "links": [
       {
        "label": "SR <b>151.3</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2003/667"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2003/667",
+       "rs": "151.3"
       }
      ],
      "absatz": "2",
@@ -1252,7 +1260,8 @@
      "links": [
       {
        "label": "SR <b>161.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1978/688_688_688"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1978/688_688_688",
+       "rs": "161.1"
       }
      ],
      "absatz": "2",
@@ -1279,7 +1288,8 @@
       },
       {
        "label": "SR<b> 171.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2003/510"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2003/510",
+       "rs": "171.10"
       }
      ],
      "absatz": "2",
@@ -1423,7 +1433,7 @@
    "fussnoten": [
     {
      "nr": "75",
-     "text": "Eingefügt durch Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; <i>BBl <b>1999</b> 4</i>).",
+     "text": "Eingefügt durch Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; BBl <b>1999</b> 4).",
      "links": [
       {
        "label": "AS <b>1999</b> 2374",
@@ -1470,7 +1480,7 @@
     },
     {
      "nr": "78",
-     "text": "Eingefügt durch Ziff. II des BG vom 22. Dez. 1999 über die Unzulässigkeit steuerlicher Abzüge von Bestechungsgeldern (AS <b>2000 </b>2147; BBl <b>1997</b> II 1037, I<i>V 1336</i>). Fassung gemäss Ziff. I 2 des BG vom 19. Juni 2020 über die steuerliche Behandlung finanzieller Sanktionen, in Kraft seit 1. Jan. 2022 (AS <b>2020</b> 5121; BBl <b>2016</b> 8503).",
+     "text": "Eingefügt durch Ziff. II des BG vom 22. Dez. 1999 über die Unzulässigkeit steuerlicher Abzüge von Bestechungsgeldern (AS <b>2000 </b>2147; BBl <b>1997</b> II 1037, IV 1336). Fassung gemäss Ziff. I 2 des BG vom 19. Juni 2020 über die steuerliche Behandlung finanzieller Sanktionen, in Kraft seit 1. Jan. 2022 (AS <b>2020</b> 5121; BBl <b>2016</b> 8503).",
      "links": [
       {
        "label": "AS <b>2000 </b>2147",
@@ -1616,7 +1626,8 @@
      "links": [
       {
        "label": "SR <b>822.41</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/71"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/71",
+       "rs": "822.41"
       }
      ],
      "absatz": "4",
@@ -1656,7 +1667,8 @@
      "links": [
       {
        "label": "SR<b> 171.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2003/510"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2003/510",
+       "rs": "171.10"
       }
      ],
      "absatz": "5",
@@ -1713,7 +1725,8 @@
      "links": [
       {
        "label": "SR <b>700</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1979/1573_1573_1573"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1979/1573_1573_1573",
+       "rs": "700"
       }
      ],
      "absatz": "2",
@@ -1749,7 +1762,8 @@
      "links": [
       {
        "label": "SR <b>210</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/24/233_245_233"
+       "url": "https://fedlex.data.admin.ch/eli/cc/24/233_245_233",
+       "rs": "210"
       }
      ],
      "absatz": "3",
@@ -2073,7 +2087,8 @@
      "links": [
       {
        "label": "SR <b>951.31</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2006/822"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2006/822",
+       "rs": "951.31"
       }
      ],
      "absatz": "1",
@@ -2260,7 +2275,8 @@
      "links": [
       {
        "label": "SR <b>192.12</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/860"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/860",
+       "rs": "192.12"
       }
      ],
      "absatz": "1",
@@ -2691,7 +2707,7 @@
     },
     {
      "nr": "135",
-     "text": "Eingefügt durch Ziff. II des BG vom 22. Dez. 1999 über die Unzulässigkeit steuerlicher Abzüge von Bestechungsgeldern (AS <b>2000</b> 2147; BBl <b>1997</b> II 1037, I<i>V 1336</i>). Fassung gemäss Ziff. I 2 des BG vom 19. Juni 2020 über die steuerliche Behandlung finanzieller Sanktionen, in Kraft seit 1. Jan. 2022 (AS <b>2020</b> 5121; BBl <b>2016</b> 8503).",
+     "text": "Eingefügt durch Ziff. II des BG vom 22. Dez. 1999 über die Unzulässigkeit steuerlicher Abzüge von Bestechungsgeldern (AS <b>2000</b> 2147; BBl <b>1997</b> II 1037, IV 1336). Fassung gemäss Ziff. I 2 des BG vom 19. Juni 2020 über die steuerliche Behandlung finanzieller Sanktionen, in Kraft seit 1. Jan. 2022 (AS <b>2020</b> 5121; BBl <b>2016</b> 8503).",
      "links": [
       {
        "label": "AS <b>2000</b> 2147",
@@ -2998,7 +3014,8 @@
      "links": [
       {
        "label": "SR <b>952.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/51/117_121_129"
+       "url": "https://fedlex.data.admin.ch/eli/cc/51/117_121_129",
+       "rs": "952.0"
       }
      ],
      "absatz": "1quater",
@@ -3302,7 +3319,8 @@
      "links": [
       {
        "label": "SR <b>831.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843"
+       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843",
+       "rs": "831.10"
       }
      ],
      "absatz": "4",
@@ -3357,7 +3375,8 @@
      "links": [
       {
        "label": "SR <b>831.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843"
+       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843",
+       "rs": "831.10"
       }
      ],
      "absatz": "4",
@@ -3497,7 +3516,7 @@
     },
     {
      "nr": "172",
-     "text": "Fassung gemäss Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; <i>BBl <b>1999</b> 4</i>).",
+     "text": "Fassung gemäss Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; BBl <b>1999</b> 4).",
      "links": [
       {
        "label": "AS <b>1999</b> 2374",
@@ -3548,7 +3567,8 @@
      "links": [
       {
        "label": "SR <b>171.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2003/510"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2003/510",
+       "rs": "171.10"
       }
      ],
      "absatz": "1",
@@ -3584,7 +3604,8 @@
      "links": [
       {
        "label": "SR <b>831.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843"
+       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843",
+       "rs": "831.10"
       }
      ],
      "absatz": "1",
@@ -3923,7 +3944,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "3",
@@ -4437,11 +4459,12 @@
    "fussnoten": [
     {
      "nr": "206",
-     "text": "Ab 1. Jan. 2007 sind die angedrohten Strafen und die Verjährungsfristen in Anwendung von Art. 333 Abs. 2-6 des Strafgesetzbuches (SR <b>311.0</b>) in der Fassung des BG vom 13. Dez. 2002 (AS <b>2006</b> 3459; <i>BBl <b>1999</b> 1979</i>) zu interpretieren beziehungsweise umzurechnen.",
+     "text": "Ab 1. Jan. 2007 sind die angedrohten Strafen und die Verjährungsfristen in Anwendung von Art. 333 Abs. 2-6 des Strafgesetzbuches (SR <b>311.0</b>) in der Fassung des BG vom 13. Dez. 2002 (AS <b>2006</b> 3459; BBl <b>1999</b> 1979) zu interpretieren beziehungsweise umzurechnen.",
      "links": [
       {
        "label": "SR <b>311.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/54/757_781_799"
+       "url": "https://fedlex.data.admin.ch/eli/cc/54/757_781_799",
+       "rs": "311.0"
       },
       {
        "label": "AS <b>2006</b> 3459",
@@ -4814,7 +4837,8 @@
      "links": [
       {
        "label": "SR <b>311.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/54/757_781_799"
+       "url": "https://fedlex.data.admin.ch/eli/cc/54/757_781_799",
+       "rs": "311.0"
       }
      ],
      "absatz": "3",
@@ -5037,7 +5061,8 @@
      "links": [
       {
        "label": "SR <b>173.110</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2006/218"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2006/218",
+       "rs": "173.110"
       }
      ],
      "absatz": "1",
@@ -5302,7 +5327,8 @@
      "links": [
       {
        "label": "SR <b>281.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/11/529_488_529"
+       "url": "https://fedlex.data.admin.ch/eli/cc/11/529_488_529",
+       "rs": "281.1"
       }
      ],
      "absatz": null,
@@ -5472,7 +5498,8 @@
      "links": [
       {
        "label": "SR <b>0.232.142.2</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/849"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/849",
+       "rs": "0.232.142.2"
       }
      ],
      "absatz": "1",
@@ -5491,7 +5518,8 @@
      "links": [
       {
        "label": "SR <b>232.14</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1955/871_893_899"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1955/871_893_899",
+       "rs": "232.14"
       }
      ],
      "absatz": "1",
@@ -5510,7 +5538,8 @@
      "links": [
       {
        "label": "SR <b>231.2</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1993/1828_1828_1828"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1993/1828_1828_1828",
+       "rs": "231.2"
       }
      ],
      "absatz": "2",
@@ -5529,7 +5558,8 @@
      "links": [
       {
        "label": "SR <b>232.16</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1977/862_862_862"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1977/862_862_862",
+       "rs": "232.16"
       }
      ],
      "absatz": "2",
@@ -5548,7 +5578,8 @@
      "links": [
       {
        "label": "SR <b>812.21</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2001/422"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2001/422",
+       "rs": "812.21"
       }
      ],
      "absatz": "2",
@@ -5567,7 +5598,8 @@
      "links": [
       {
        "label": "SR <b>910.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1998/3033_3033_3033"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1998/3033_3033_3033",
+       "rs": "910.1"
       }
      ],
      "absatz": "2",
@@ -5766,7 +5798,8 @@
      "links": [
       {
        "label": "SR <b>420.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2013/786"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2013/786",
+       "rs": "420.1"
       }
      ],
      "absatz": "2",
@@ -6256,7 +6289,8 @@
      "links": [
       {
        "label": "SR <b>192.12</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/860"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/860",
+       "rs": "192.12"
       }
      ],
      "absatz": null,
@@ -6449,7 +6483,8 @@
      "links": [
       {
        "label": "SR <b>221.301</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2004/320"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2004/320",
+       "rs": "221.301"
       }
      ],
      "absatz": "2",
@@ -6517,7 +6552,8 @@
      "links": [
       {
        "label": "SR <b>173.110</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2006/218"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2006/218",
+       "rs": "173.110"
       }
      ],
      "absatz": "2",
@@ -6645,7 +6681,7 @@
    "fussnoten": [
     {
      "nr": "233",
-     "text": "Eingefügt durch Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998 (AS <b>1999</b> 2374; <i>BBl <b>1999</b> 4</i>). Aufgehoben durch Ziff. I 4 des BG vom 18. Juni 2021 über elektronische Verfahren im Steuerbereich, mit Wirkung seit 1. Jan. 2022 (AS <b>2021</b> 673; BBl <b>2020</b> 4705).",
+     "text": "Eingefügt durch Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998 (AS <b>1999</b> 2374; BBl <b>1999</b> 4). Aufgehoben durch Ziff. I 4 des BG vom 18. Juni 2021 über elektronische Verfahren im Steuerbereich, mit Wirkung seit 1. Jan. 2022 (AS <b>2021</b> 673; BBl <b>2020</b> 4705).",
      "links": [
       {
        "label": "AS <b>1999</b> 2374",
@@ -7440,7 +7476,8 @@
      "links": [
       {
        "label": "SR <b>642.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184",
+       "rs": "642.11"
       }
      ],
      "absatz": "2",
@@ -7620,7 +7657,8 @@
      "links": [
       {
        "label": "SR <b>642.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184",
+       "rs": "642.11"
       }
      ],
      "absatz": "2",
@@ -7779,7 +7817,7 @@
    "fussnoten": [
     {
      "nr": "269",
-     "text": "Eingefügt durch Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; <i>BBl <b>1999</b> 4</i>).",
+     "text": "Eingefügt durch Ziff. I 6 des BG vom 19. März 1999 über das Stabilisierungsprogramm 1998, in Kraft seit 1. Jan. 2001 (AS <b>1999</b> 2374; BBl <b>1999</b> 4).",
      "links": [
       {
        "label": "AS <b>1999</b> 2374",
@@ -7968,7 +8006,8 @@
      "links": [
       {
        "label": "SR <b>642.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184",
+       "rs": "642.11"
       }
      ],
      "absatz": null,
@@ -8222,7 +8261,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "6",

@@ -1,7 +1,7 @@
 {
   "erlassKey": "BPV",
   "sr": "172.220.111.3",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -76,6 +76,23 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/324/de",
       "sha": "182e0b36118308456711e380ea2f54797b60ce2e9e260052193b36c692b4359e"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/690",
+      "dateDocument": "2026-11-18",
+      "roFundstelle": "AS 2026 690",
+      "titelDe": "Bundespersonalverordnung (BPV)",
+      "titelFr": "Ordonnance sur le personnel de la Confédération (OPers)",
+      "titelIt": "Ordinanza sul personale federale (OPers)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung",
+        "aufhebung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/690/de",
+      "sha": "994ff9d8e81ba55184025b734353a5b148a670da0e1b0edbd4547e0395b818e6"
     },
     {
       "art": "aenderung",
@@ -1097,5 +1114,5 @@
       "sha": "1b18a429c544303ec97ee78f6850e4d7f588f6f405da495771a86ec3530540d3"
     }
   ],
-  "sha": "676f77bacba60b59bb6aed679519331e18525ecabbdbf0e553f116aa7b0cc2d9"
+  "sha": "a45e857f0b067450c1a72fe3b3d5713ff0963277771866edf7384848f1c8e5a2"
 }

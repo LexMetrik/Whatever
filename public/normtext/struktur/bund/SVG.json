@@ -1,6 +1,6 @@
 {
  "zaehler":{"1":[1,0],"3":[11,0],"5":[1,0],"6":[1,0],"8":[1,0],"10":[3,0],"13":[1,0],"14":[3,0],"16":[13,0],"17":[3,0],"24":[1,0],"25":[1,0],"26":[5,0],"27":[18,0],"29":[3,0],"30":[1,0],"31":[13,0],"32":[10,0],"33":[7,0],"34":[7,0],"35":[4,0],"36":[3,0],"37":[4,0],"38":[1,0],"39":[3,0],"42":[3,0],"43":[1,0],"44":[5,0],"49":[2,0],"51":[5,0],"55":[6,0],"57":[1,0],"58":[5,0],"62":[2,0],"63":[3,0],"65":[2,0],"68":[1,0],"89":[1,0],"90":[67,0],"91":[12,0],"92":[7,0],"93":[3,0],"94":[11,0],"95":[16,0],"96":[5,0],"97":[13,0],"99":[3,0],"100":[11,0],"102":[5,0],"106":[3,0],"15a":[5,0],"15b":[3,0],"15d":[7,0],"16a":[5,0],"16b":[5,0],"16c":[8,0],"16d":[4,0],"17a":[1,0],"6a":[2,0],"89c":[1,0],"89g":[1,0],"91a":[5,0]},
- "erzeugt": "2026-10-01",
+ "erzeugt": "2026-12-24",
  "stand": "2026-07-01",
  "fassungsToken": "20260701",
  "kopf": {
@@ -96,7 +96,7 @@
     {
      "ebene": 1,
      "label": "I. Titel: Allgemeine Bestimmungen",
-     "eId": "tit_1"
+     "eId": "tit_I"
     }
    ],
    "marginalie": [
@@ -207,7 +207,7 @@
     {
      "ebene": 1,
      "label": "I. Titel: Allgemeine Bestimmungen",
-     "eId": "tit_1"
+     "eId": "tit_I"
     }
    ],
    "marginalie": [
@@ -321,7 +321,7 @@
     },
     {
      "nr": "14",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001 (AS <b>2002</b> 2767; <i>BBl <b>1999</b> 4462</i>). Fassung gemäss Anhang Ziff. 73 des Verwaltungsgerichtsgesetzes vom 17. Juni 2005, in Kraft seit 1. Jan. 2007 (AS <b>2006</b> 2197; BBl <b>2001</b> 4202).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001 (AS <b>2002</b> 2767; BBl <b>1999</b> 4462). Fassung gemäss Anhang Ziff. 73 des Verwaltungsgerichtsgesetzes vom 17. Juni 2005, in Kraft seit 1. Jan. 2007 (AS <b>2006</b> 2197; BBl <b>2001</b> 4202).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -374,7 +374,7 @@
     {
      "ebene": 1,
      "label": "I. Titel: Allgemeine Bestimmungen",
-     "eId": "tit_1"
+     "eId": "tit_I"
     }
    ],
    "marginalie": [
@@ -510,7 +510,7 @@
     {
      "ebene": 1,
      "label": "I. Titel: Allgemeine Bestimmungen",
-     "eId": "tit_1"
+     "eId": "tit_I"
     }
    ],
    "marginalie": [
@@ -522,7 +522,7 @@
     {
      "ebene": 1,
      "label": "I. Titel: Allgemeine Bestimmungen",
-     "eId": "tit_1"
+     "eId": "tit_I"
     }
    ],
    "marginalie": [
@@ -534,7 +534,7 @@
     {
      "ebene": 1,
      "label": "I. Titel: Allgemeine Bestimmungen",
-     "eId": "tit_1"
+     "eId": "tit_I"
     }
    ],
    "marginalie": [
@@ -569,12 +569,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -586,12 +586,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -627,12 +627,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -772,7 +772,7 @@
     },
     {
      "nr": "33",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. April 2003 (AS <b>2002</b> 2767; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. April 2003 (AS <b>2002</b> 2767; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -795,12 +795,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -809,7 +809,7 @@
    "fussnoten": [
     {
      "nr": "34",
-     "text": "Aufgehoben durch Ziff. I des BG vom 14. Dez. 2001, mit Wirkung seit 1. Dez. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 2; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Aufgehoben durch Ziff. I des BG vom 14. Dez. 2001, mit Wirkung seit 1. Dez. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 2; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -836,12 +836,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -918,12 +918,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -932,7 +932,7 @@
    "fussnoten": [
     {
      "nr": "38",
-     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Febr. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 1; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Febr. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 1; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -954,12 +954,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -968,7 +968,7 @@
    "fussnoten": [
     {
      "nr": "39",
-     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Febr. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 1; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Febr. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 1; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -995,12 +995,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -1031,12 +1031,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -1199,12 +1199,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -1276,7 +1276,7 @@
     },
     {
      "nr": "63",
-     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004</b> 2849; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004</b> 2849; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -1298,7 +1298,7 @@
     },
     {
      "nr": "64",
-     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. April 2003 (AS <b>2002</b> 2767; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. April 2003 (AS <b>2002</b> 2767; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -1365,12 +1365,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -1379,7 +1379,7 @@
    "fussnoten": [
     {
      "nr": "82",
-     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; <i>BBl <b>1999 </b>4462</i>).",
+     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; BBl <b>1999 </b>4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -1423,12 +1423,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Motorlose Fahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_2"
+     "eId": "tit_II/chap_2"
     }
    ],
    "marginalie": [
@@ -1494,12 +1494,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Motorlose Fahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_2"
+     "eId": "tit_II/chap_2"
     }
    ],
    "marginalie": [
@@ -1583,12 +1583,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Motorlose Fahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_2"
+     "eId": "tit_II/chap_2"
     }
    ],
    "marginalie": [
@@ -1619,12 +1619,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Motorlose Fahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_2"
+     "eId": "tit_II/chap_2"
     }
    ],
    "marginalie": [
@@ -1655,12 +1655,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_2/chap_3"
+     "eId": "tit_II/chap_3"
     }
    ],
    "marginalie": [
@@ -1669,7 +1669,7 @@
    "fussnoten": [
     {
      "nr": "91",
-     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. April 2003, mit Ausnahme des zweiten Satzteils des dritten Satzes in Kraft seit 1. Febr. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 1; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. April 2003, mit Ausnahme des zweiten Satzteils des dritten Satzes in Kraft seit 1. Febr. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 1; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -1696,12 +1696,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_2/chap_3"
+     "eId": "tit_II/chap_3"
     }
    ],
    "marginalie": [
@@ -1713,12 +1713,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_2/chap_3"
+     "eId": "tit_II/chap_3"
     }
    ],
    "marginalie": [
@@ -1749,12 +1749,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_2/chap_3"
+     "eId": "tit_II/chap_3"
     }
    ],
    "marginalie": [
@@ -1872,7 +1872,7 @@
     },
     {
      "nr": "98",
-     "text": "Eingefügt durch Ziff. I des BG vom 6. Okt. 1989 (AS <b>1991</b> 71; BBl <b>1986</b> III 209). Aufgehoben durch Ziff. I des BG vom 14. Dez. 2001, mit Wirkung seit 1. Dez. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 2; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Eingefügt durch Ziff. I des BG vom 6. Okt. 1989 (AS <b>1991</b> 71; BBl <b>1986</b> III 209). Aufgehoben durch Ziff. I des BG vom 14. Dez. 2001, mit Wirkung seit 1. Dez. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 2; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>1991</b> 71",
@@ -1929,7 +1929,7 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     }
    ],
    "marginalie": [
@@ -1941,12 +1941,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "1. Abschnitt: Regeln für alle Strassenbenützer",
-     "eId": "tit_3/lvl_u1/chap_1"
+     "eId": "tit_III/lvl_u1/chap_1"
     }
    ],
    "marginalie": [
@@ -1982,12 +1982,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "1. Abschnitt: Regeln für alle Strassenbenützer",
-     "eId": "tit_3/lvl_u1/chap_1"
+     "eId": "tit_III/lvl_u1/chap_1"
     }
    ],
    "marginalie": [
@@ -1999,17 +1999,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "I. Allgemeine Fahrregeln",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_I"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_I"
     }
    ],
    "marginalie": [
@@ -2021,17 +2021,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "I. Allgemeine Fahrregeln",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_I"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_I"
     }
    ],
    "marginalie": [
@@ -2116,17 +2116,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "I. Allgemeine Fahrregeln",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_I"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_I"
     }
    ],
    "marginalie": [
@@ -2135,7 +2135,7 @@
    "fussnoten": [
     {
      "nr": "105",
-     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; <i>BBl <b>1999 </b>4462</i>).",
+     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; BBl <b>1999 </b>4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -2255,17 +2255,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "I. Allgemeine Fahrregeln",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_I"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_I"
     }
    ],
    "marginalie": [
@@ -2300,7 +2300,7 @@
     },
     {
      "nr": "111",
-     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 2767; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 2767; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -2318,7 +2318,7 @@
     },
     {
      "nr": "112",
-     "text": "Aufgehoben durch Ziff. I des BG vom 14. Dez. 2001, mit Wirkung seit 1. Dez. 2005 (AS <b>2002</b> 2767; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Aufgehoben durch Ziff. I des BG vom 14. Dez. 2001, mit Wirkung seit 1. Dez. 2005 (AS <b>2002</b> 2767; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -2367,17 +2367,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "I. Allgemeine Fahrregeln",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_I"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_I"
     }
    ],
    "marginalie": [
@@ -2443,17 +2443,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "II. Einzelne Verkehrsvorgänge",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_II"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_II"
     }
    ],
    "marginalie": [
@@ -2465,17 +2465,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "II. Einzelne Verkehrsvorgänge",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_II"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_II"
     }
    ],
    "marginalie": [
@@ -2487,17 +2487,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "II. Einzelne Verkehrsvorgänge",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_II"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_II"
     }
    ],
    "marginalie": [
@@ -2509,17 +2509,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "II. Einzelne Verkehrsvorgänge",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_II"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_II"
     }
    ],
    "marginalie": [
@@ -2531,17 +2531,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "II. Einzelne Verkehrsvorgänge",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_II"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_II"
     }
    ],
    "marginalie": [
@@ -2553,17 +2553,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "III. Sicherungsvorkehren",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_III"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_III"
     }
    ],
    "marginalie": [
@@ -2575,17 +2575,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "III. Sicherungsvorkehren",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_III"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_III"
     }
    ],
    "marginalie": [
@@ -2597,17 +2597,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "III. Sicherungsvorkehren",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_III"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_III"
     }
    ],
    "marginalie": [
@@ -2699,17 +2699,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "III. Sicherungsvorkehren",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_III"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_III"
     }
    ],
    "marginalie": [
@@ -2721,17 +2721,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "IV. Regeln für besondere Strassenverhältnisse",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_IV"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_IV"
     }
    ],
    "marginalie": [
@@ -2743,17 +2743,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "IV. Regeln für besondere Strassenverhältnisse",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_IV"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_IV"
     }
    ],
    "marginalie": [
@@ -2765,17 +2765,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "IV. Regeln für besondere Strassenverhältnisse",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_IV"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_IV"
     }
    ],
    "marginalie": [
@@ -2787,17 +2787,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "V. Besondere Fahrzeugarten",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_V"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_V"
     }
    ],
    "marginalie": [
@@ -2863,17 +2863,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "V. Besondere Fahrzeugarten",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_V"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_V"
     }
    ],
    "marginalie": [
@@ -2885,17 +2885,17 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "2. Abschnitt: Regeln für den Fahrverkehr",
-     "eId": "tit_3/lvl_u1/chap_2"
+     "eId": "tit_III/lvl_u1/chap_2"
     },
     {
      "ebene": 4,
      "label": "V. Besondere Fahrzeugarten",
-     "eId": "tit_3/lvl_u1/chap_2/lvl_V"
+     "eId": "tit_III/lvl_u1/chap_2/lvl_V"
     }
    ],
    "marginalie": [
@@ -2907,12 +2907,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "3. Abschnitt: Regeln für den übrigen Verkehr",
-     "eId": "tit_3/lvl_u1/chap_3"
+     "eId": "tit_III/lvl_u1/chap_3"
     }
    ],
    "marginalie": [
@@ -2952,12 +2952,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "3. Abschnitt: Regeln für den übrigen Verkehr",
-     "eId": "tit_3/lvl_u1/chap_3"
+     "eId": "tit_III/lvl_u1/chap_3"
     }
    ],
    "marginalie": [
@@ -2969,12 +2969,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "4. Abschnitt: Verhalten bei Unfällen",
-     "eId": "tit_3/lvl_u1/chap_4"
+     "eId": "tit_III/lvl_u1/chap_4"
     }
    ],
    "marginalie": []
@@ -2984,12 +2984,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "5. Abschnitt: Sportliche Veranstaltungen, Versuchsfahrten",
-     "eId": "tit_3/lvl_u1/chap_5"
+     "eId": "tit_III/lvl_u1/chap_5"
     }
    ],
    "marginalie": [
@@ -3055,12 +3055,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "5. Abschnitt: Sportliche Veranstaltungen, Versuchsfahrten",
-     "eId": "tit_3/lvl_u1/chap_5"
+     "eId": "tit_III/lvl_u1/chap_5"
     }
    ],
    "marginalie": [
@@ -3072,12 +3072,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "6. Abschnitt: Durchführungsbestimmungen",
-     "eId": "tit_3/lvl_u1/chap_6"
+     "eId": "tit_III/lvl_u1/chap_6"
     }
    ],
    "marginalie": [
@@ -3108,12 +3108,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "6. Abschnitt: Durchführungsbestimmungen",
-     "eId": "tit_3/lvl_u1/chap_6"
+     "eId": "tit_III/lvl_u1/chap_6"
     }
    ],
    "marginalie": [
@@ -3122,7 +3122,7 @@
    "fussnoten": [
     {
      "nr": "127",
-     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; <i>BBl <b>1999 </b>4462</i>).",
+     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; BBl <b>1999 </b>4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -3325,12 +3325,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "6. Abschnitt: Durchführungsbestimmungen",
-     "eId": "tit_3/lvl_u1/chap_6"
+     "eId": "tit_III/lvl_u1/chap_6"
     }
    ],
    "marginalie": [
@@ -3387,12 +3387,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "6. Abschnitt: Durchführungsbestimmungen",
-     "eId": "tit_3/lvl_u1/chap_6"
+     "eId": "tit_III/lvl_u1/chap_6"
     }
    ],
    "marginalie": [
@@ -3498,12 +3498,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Haftpflicht",
-     "eId": "tit_4/chap_1"
+     "eId": "tit_IV/chap_1"
     }
    ],
    "marginalie": [
@@ -3515,12 +3515,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Haftpflicht",
-     "eId": "tit_4/chap_1"
+     "eId": "tit_IV/chap_1"
     }
    ],
    "marginalie": [
@@ -3638,12 +3638,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Haftpflicht",
-     "eId": "tit_4/chap_1"
+     "eId": "tit_IV/chap_1"
     }
    ],
    "marginalie": [
@@ -3678,12 +3678,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Haftpflicht",
-     "eId": "tit_4/chap_1"
+     "eId": "tit_IV/chap_1"
     }
    ],
    "marginalie": [
@@ -3749,12 +3749,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Haftpflicht",
-     "eId": "tit_4/chap_1"
+     "eId": "tit_IV/chap_1"
     }
    ],
    "marginalie": [
@@ -3787,12 +3787,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Versicherung",
-     "eId": "tit_4/chap_2"
+     "eId": "tit_IV/chap_2"
     }
    ],
    "marginalie": [
@@ -3862,12 +3862,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Versicherung",
-     "eId": "tit_4/chap_2"
+     "eId": "tit_IV/chap_2"
     }
    ],
    "marginalie": [
@@ -3902,12 +3902,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Versicherung",
-     "eId": "tit_4/chap_2"
+     "eId": "tit_IV/chap_2"
     }
    ],
    "marginalie": [
@@ -3984,12 +3984,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Versicherung",
-     "eId": "tit_4/chap_2"
+     "eId": "tit_IV/chap_2"
     }
    ],
    "marginalie": [
@@ -4001,12 +4001,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Versicherung",
-     "eId": "tit_4/chap_2"
+     "eId": "tit_IV/chap_2"
     }
    ],
    "marginalie": [
@@ -4015,7 +4015,7 @@
    "fussnoten": [
     {
      "nr": "165",
-     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. März 2004 (AS <b>2002</b> 2767, <b>2004</b> 647; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Fassung gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. März 2004 (AS <b>2002</b> 2767, <b>2004</b> 647; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -4037,7 +4037,7 @@
     },
     {
      "nr": "166",
-     "text": "Aufgehoben durch Ziff. I des BG vom 14. Dez. 2001, mit Wirkung seit 1. März 2004 (AS <b>2002</b> 2767, <b>2004</b> 647; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Aufgehoben durch Ziff. I des BG vom 14. Dez. 2001, mit Wirkung seit 1. März 2004 (AS <b>2002</b> 2767, <b>2004</b> 647; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -4064,12 +4064,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Versicherung",
-     "eId": "tit_4/chap_2"
+     "eId": "tit_IV/chap_2"
     }
    ],
    "marginalie": [
@@ -4109,12 +4109,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -4164,12 +4164,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -4224,12 +4224,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -4264,12 +4264,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -4335,12 +4335,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -4402,12 +4402,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -4438,12 +4438,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -4478,12 +4478,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -4534,12 +4534,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -4627,12 +4627,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -4663,12 +4663,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -4699,12 +4699,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "4. Abschnitt: Verhältnis zu andern Versicherungen",
-     "eId": "tit_4/chap_4"
+     "eId": "tit_IV/chap_4"
     }
    ],
    "marginalie": [
@@ -4713,7 +4713,7 @@
    "fussnoten": [
     {
      "nr": "202",
-     "text": "Fassung gemäss Anhang Ziff. 4 des BG vom 6. Okt. 2000 über den Allgemeinen Teil des Sozialversicherungsrechts, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3371; BBl <b>1991</b> II 185 <i>910</i>, <b>1994</b> V 921, <i><b>1999</b> 4523</i>).",
+     "text": "Fassung gemäss Anhang Ziff. 4 des BG vom 6. Okt. 2000 über den Allgemeinen Teil des Sozialversicherungsrechts, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3371; BBl <b>1991</b> II 185 910, <b>1994</b> V 921, <b>1999</b> 4523).",
      "links": [
       {
        "label": "AS <b>2002</b> 3371",
@@ -4759,12 +4759,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "4. Abschnitt: Verhältnis zu andern Versicherungen",
-     "eId": "tit_4/chap_4"
+     "eId": "tit_IV/chap_4"
     }
    ],
    "marginalie": [
@@ -4815,12 +4815,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "5. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_4/chap_5"
+     "eId": "tit_IV/chap_5"
     }
    ],
    "marginalie": [
@@ -4855,12 +4855,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "5. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_4/chap_5"
+     "eId": "tit_IV/chap_5"
     }
    ],
    "marginalie": [
@@ -4910,12 +4910,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "5. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_4/chap_5"
+     "eId": "tit_IV/chap_5"
     }
    ],
    "marginalie": [
@@ -4924,7 +4924,7 @@
    "fussnoten": [
     {
      "nr": "209",
-     "text": "Aufgehoben durch Anhang Ziff. 17 des Gerichtsstandsgesetzes vom 24. März 2000, mit Wirkung seit 1. Jan. 2001 (AS <b>2000 </b>2355; <i>BBl <b>1999</b> 2829</i>).",
+     "text": "Aufgehoben durch Anhang Ziff. 17 des Gerichtsstandsgesetzes vom 24. März 2000, mit Wirkung seit 1. Jan. 2001 (AS <b>2000 </b>2355; BBl <b>1999</b> 2829).",
      "links": [
       {
        "label": "AS <b>2000 </b>2355",
@@ -4942,12 +4942,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "5. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_4/chap_5"
+     "eId": "tit_IV/chap_5"
     }
    ],
    "marginalie": [
@@ -4978,12 +4978,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "5. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_4/chap_5"
+     "eId": "tit_IV/chap_5"
     }
    ],
    "marginalie": [
@@ -5014,12 +5014,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "5. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_4/chap_5"
+     "eId": "tit_IV/chap_5"
     }
    ],
    "marginalie": [
@@ -5031,12 +5031,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "5. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_4/chap_5"
+     "eId": "tit_IV/chap_5"
     }
    ],
    "marginalie": [
@@ -5048,12 +5048,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "5. Abschnitt: Gemeinsame Bestimmungen",
-     "eId": "tit_4/chap_5"
+     "eId": "tit_IV/chap_5"
     }
    ],
    "marginalie": [
@@ -5111,7 +5111,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5247,7 +5247,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5299,7 +5299,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5330,7 +5330,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5361,7 +5361,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5411,7 +5411,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5468,7 +5468,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5521,7 +5521,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5588,7 +5588,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5619,7 +5619,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5668,7 +5668,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5677,7 +5677,7 @@
    "fussnoten": [
     {
      "nr": "265",
-     "text": "Fassung des zweiten Satzes durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; <i>BBl <b>1999 </b>4462</i>).",
+     "text": "Fassung des zweiten Satzes durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; BBl <b>1999 </b>4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -5801,7 +5801,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5813,7 +5813,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5867,7 +5867,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -5879,7 +5879,7 @@
     {
      "ebene": 1,
      "label": "VI. Titel: Ausführungs- und Schlussbestimmungen",
-     "eId": "tit_6"
+     "eId": "tit_VI"
     }
    ],
    "marginalie": [
@@ -5910,7 +5910,7 @@
     {
      "ebene": 1,
      "label": "VI. Titel: Ausführungs- und Schlussbestimmungen",
-     "eId": "tit_6"
+     "eId": "tit_VI"
     }
    ],
    "marginalie": [
@@ -5972,7 +5972,7 @@
     {
      "ebene": 1,
      "label": "VI. Titel: Ausführungs- und Schlussbestimmungen",
-     "eId": "tit_6"
+     "eId": "tit_VI"
     }
    ],
    "marginalie": [
@@ -5981,7 +5981,7 @@
    "fussnoten": [
     {
      "nr": "277",
-     "text": "Fassung des zweiten Satzes gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. April 2003 (AS <b>2002</b> 2767; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Fassung des zweiten Satzes gemäss Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. April 2003 (AS <b>2002</b> 2767; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -6021,7 +6021,7 @@
     },
     {
      "nr": "279",
-     "text": "Zweiter und dritter Satz aufgehoben durch Ziff. I des BG vom 14. Dez. 2001, mit Wirkung seit 1. April 2003 (AS <b>2002</b> 2767; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Zweiter und dritter Satz aufgehoben durch Ziff. I des BG vom 14. Dez. 2001, mit Wirkung seit 1. April 2003 (AS <b>2002</b> 2767; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -6148,7 +6148,7 @@
     {
      "ebene": 1,
      "label": "VI. Titel: Ausführungs- und Schlussbestimmungen",
-     "eId": "tit_6"
+     "eId": "tit_VI"
     }
    ],
    "marginalie": [
@@ -6157,7 +6157,7 @@
    "fussnoten": [
     {
      "nr": "293",
-     "text": "[BS <b>7</b> 595 614; AS <b>1948</b> 531; <i><b>1949</b> II 1491 </i>Art. 4; <b>1960</b> 1157 Art. 28 Abs. 1 Ziff. 1, 1308 Art. 4 Abs. 6; <b>1962</b> 1364 Art. 99 Abs. 3]",
+     "text": "[BS <b>7</b> 595 614; AS <b>1948</b> 531; <b>1949</b> II 1491 Art. 4; <b>1960</b> 1157 Art. 28 Abs. 1 Ziff. 1, 1308 Art. 4 Abs. 6; <b>1962</b> 1364 Art. 99 Abs. 3]",
      "links": [
       {
        "label": "AS <b>1948</b> 531",
@@ -6192,7 +6192,7 @@
     {
      "ebene": 1,
      "label": "VI. Titel: Ausführungs- und Schlussbestimmungen",
-     "eId": "tit_6"
+     "eId": "tit_VI"
     }
    ],
    "marginalie": [
@@ -6230,7 +6230,7 @@
     },
     {
      "nr": "295",
-     "text": "Ziff. 4 des BRB vom 25. Aug. 1959 (<i>AS <b>1959</b> 715</i>).",
+     "text": "Ziff. 4 des BRB vom 25. Aug. 1959 (AS <b>1959</b> 715).",
      "links": [],
      "absatz": null,
      "item": null,
@@ -6310,7 +6310,7 @@
     {
      "ebene": 1,
      "label": "VI. Titel: Ausführungs- und Schlussbestimmungen",
-     "eId": "tit_6"
+     "eId": "tit_VI"
     }
    ],
    "marginalie": [
@@ -6357,7 +6357,7 @@
     {
      "ebene": 1,
      "label": "VI. Titel: Ausführungs- und Schlussbestimmungen",
-     "eId": "tit_6"
+     "eId": "tit_VI"
     }
    ],
    "marginalie": [
@@ -6366,7 +6366,7 @@
    "fussnoten": [
     {
      "nr": "274",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001 (AS <b>2002</b> 2767; <i>BBl <b>1999</b> 4462</i>). Aufgehoben durch Ziff. I des BG vom 15. Juni 2012, mit Wirkung seit 1. Jan. 2019 (AS <b>2012</b> 6291, <b>2018</b> 4985; BBl <b>2010</b> 8447).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001 (AS <b>2002</b> 2767; BBl <b>1999</b> 4462). Aufgehoben durch Ziff. I des BG vom 15. Juni 2012, mit Wirkung seit 1. Jan. 2019 (AS <b>2012</b> 6291, <b>2018</b> 4985; BBl <b>2010</b> 8447).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -6396,7 +6396,7 @@
     {
      "ebene": 1,
      "label": "VI. Titel: Ausführungs- und Schlussbestimmungen",
-     "eId": "tit_6"
+     "eId": "tit_VI"
     }
    ],
    "marginalie": [
@@ -6598,12 +6598,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -6634,12 +6634,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -6648,7 +6648,7 @@
    "fussnoten": [
     {
      "nr": "49",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Dez. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 2; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Dez. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 2; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -6759,12 +6759,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -6795,12 +6795,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -6831,12 +6831,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -6921,12 +6921,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -6957,12 +6957,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -6971,7 +6971,7 @@
    "fussnoten": [
     {
      "nr": "67",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; <i>BBl <b>1999 </b>4462</i>).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; BBl <b>1999 </b>4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -7035,12 +7035,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -7049,7 +7049,7 @@
    "fussnoten": [
     {
      "nr": "70",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; <i>BBl <b>1999 </b>4462</i>).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; BBl <b>1999 </b>4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -7121,12 +7121,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -7135,7 +7135,7 @@
    "fussnoten": [
     {
      "nr": "74",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; <i>BBl <b>1999 </b>4462</i>).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; BBl <b>1999 </b>4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -7211,12 +7211,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -7273,12 +7273,12 @@
     {
      "ebene": 1,
      "label": "II. Titel: Fahrzeuge und Fahrzeugführer",
-     "eId": "tit_2"
+     "eId": "tit_II"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Motorfahrzeuge und ihre Führer",
-     "eId": "tit_2/chap_1"
+     "eId": "tit_II/chap_1"
     }
    ],
    "marginalie": [
@@ -7287,7 +7287,7 @@
    "fussnoten": [
     {
      "nr": "80",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; <i>BBl <b>1999 </b>4462</i>).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2005 (AS <b>2002</b> 2767, <b>2004 </b>2849; BBl <b>1999 </b>4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -7332,7 +7332,7 @@
     {
      "ebene": 1,
      "label": "IIa. Titel: Fahrzeuge mit einem Automatisierungssystem",
-     "eId": "tit_2_a"
+     "eId": "tit_II_a"
     }
    ],
    "marginalie": [
@@ -7368,7 +7368,7 @@
     {
      "ebene": 1,
      "label": "IIa. Titel: Fahrzeuge mit einem Automatisierungssystem",
-     "eId": "tit_2_a"
+     "eId": "tit_II_a"
     }
    ],
    "marginalie": [
@@ -7380,7 +7380,7 @@
     {
      "ebene": 1,
      "label": "IIa. Titel: Fahrzeuge mit einem Automatisierungssystem",
-     "eId": "tit_2_a"
+     "eId": "tit_II_a"
     }
    ],
    "marginalie": [
@@ -7392,7 +7392,7 @@
     {
      "ebene": 1,
      "label": "IIa. Titel: Fahrzeuge mit einem Automatisierungssystem",
-     "eId": "tit_2_a"
+     "eId": "tit_II_a"
     }
    ],
    "marginalie": [
@@ -7404,7 +7404,7 @@
     {
      "ebene": 1,
      "label": "IIa. Titel: Fahrzeuge mit einem Automatisierungssystem",
-     "eId": "tit_2_a"
+     "eId": "tit_II_a"
     }
    ],
    "marginalie": [
@@ -7416,7 +7416,7 @@
     {
      "ebene": 1,
      "label": "IIa. Titel: Fahrzeuge mit einem Automatisierungssystem",
-     "eId": "tit_2_a"
+     "eId": "tit_II_a"
     }
    ],
    "marginalie": [
@@ -7428,7 +7428,7 @@
     {
      "ebene": 1,
      "label": "IIa. Titel: Fahrzeuge mit einem Automatisierungssystem",
-     "eId": "tit_2_a"
+     "eId": "tit_II_a"
     }
    ],
    "marginalie": [
@@ -7440,7 +7440,7 @@
     {
      "ebene": 1,
      "label": "IIa. Titel: Fahrzeuge mit einem Automatisierungssystem",
-     "eId": "tit_2_a"
+     "eId": "tit_II_a"
     }
    ],
    "marginalie": [
@@ -7452,7 +7452,7 @@
     {
      "ebene": 1,
      "label": "I. Titel: Allgemeine Bestimmungen",
-     "eId": "tit_1"
+     "eId": "tit_I"
     }
    ],
    "marginalie": [
@@ -7461,7 +7461,7 @@
    "fussnoten": [
     {
      "nr": "16",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Febr. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 1; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Febr. 2005 (AS <b>2002</b> 2767, <b>2004</b> 5053 Art. 1 Abs. 1; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -7483,12 +7483,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "6. Abschnitt: Durchführungsbestimmungen",
-     "eId": "tit_3/lvl_u1/chap_6"
+     "eId": "tit_III/lvl_u1/chap_6"
     }
    ],
    "marginalie": [
@@ -7547,12 +7547,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "6. Abschnitt: Durchführungsbestimmungen",
-     "eId": "tit_3/lvl_u1/chap_6"
+     "eId": "tit_III/lvl_u1/chap_6"
     }
    ],
    "marginalie": [
@@ -7605,12 +7605,12 @@
     {
      "ebene": 1,
      "label": "III. Titel: Verkehrsregeln",
-     "eId": "tit_3"
+     "eId": "tit_III"
     },
     {
      "ebene": 3,
      "label": "6. Abschnitt: Durchführungsbestimmungen",
-     "eId": "tit_3/lvl_u1/chap_6"
+     "eId": "tit_III/lvl_u1/chap_6"
     }
    ],
    "marginalie": [
@@ -7649,7 +7649,7 @@
     {
      "ebene": 1,
      "label": "IIIa. Titel: Verkehrsmanagement",
-     "eId": "tit_3_a"
+     "eId": "tit_III_a"
     }
    ],
    "marginalie": [
@@ -7695,7 +7695,7 @@
     },
     {
      "nr": "144",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 2767; <i>BBl <b>1999</b> 4462</i>).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 2767; BBl <b>1999</b> 4462).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -7732,7 +7732,7 @@
     {
      "ebene": 1,
      "label": "IIIa. Titel: Verkehrsmanagement",
-     "eId": "tit_3_a"
+     "eId": "tit_III_a"
     }
    ],
    "marginalie": [
@@ -7763,12 +7763,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Versicherung",
-     "eId": "tit_4/chap_2"
+     "eId": "tit_IV/chap_2"
     }
    ],
    "marginalie": [
@@ -7803,7 +7803,7 @@
     {
      "ebene": 1,
      "label": "I. Titel: Allgemeine Bestimmungen",
-     "eId": "tit_1"
+     "eId": "tit_I"
     }
    ],
    "marginalie": [
@@ -7878,12 +7878,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -8021,12 +8021,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -8101,12 +8101,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -8137,12 +8137,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -8173,12 +8173,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -8209,12 +8209,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -8245,12 +8245,12 @@
     {
      "ebene": 1,
      "label": "IV. Titel: Haftpflicht und Versicherung",
-     "eId": "tit_4"
+     "eId": "tit_IV"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Besondere Fälle",
-     "eId": "tit_4/chap_3"
+     "eId": "tit_IV/chap_3"
     }
    ],
    "marginalie": [
@@ -8303,12 +8303,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Informationssystem Verkehrszulassung",
-     "eId": "tit_4_a/chap_1"
+     "eId": "tit_IV_a/chap_1"
     }
    ],
    "marginalie": [
@@ -8361,12 +8361,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Informationssystem Verkehrszulassung",
-     "eId": "tit_4_a/chap_1"
+     "eId": "tit_IV_a/chap_1"
     }
    ],
    "marginalie": [
@@ -8471,12 +8471,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Informationssystem Verkehrszulassung",
-     "eId": "tit_4_a/chap_1"
+     "eId": "tit_IV_a/chap_1"
     }
    ],
    "marginalie": [
@@ -8488,12 +8488,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Informationssystem Verkehrszulassung",
-     "eId": "tit_4_a/chap_1"
+     "eId": "tit_IV_a/chap_1"
     }
    ],
    "marginalie": [
@@ -8710,12 +8710,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Informationssystem Verkehrszulassung",
-     "eId": "tit_4_a/chap_1"
+     "eId": "tit_IV_a/chap_1"
     }
    ],
    "marginalie": [
@@ -8831,12 +8831,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Informationssystem Verkehrszulassung",
-     "eId": "tit_4_a/chap_1"
+     "eId": "tit_IV_a/chap_1"
     }
    ],
    "marginalie": [
@@ -8848,12 +8848,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Informationssystem Verkehrszulassung",
-     "eId": "tit_4_a/chap_1"
+     "eId": "tit_IV_a/chap_1"
     }
    ],
    "marginalie": [
@@ -8865,12 +8865,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "1. Abschnitt: Informationssystem Verkehrszulassung",
-     "eId": "tit_4_a/chap_1"
+     "eId": "tit_IV_a/chap_1"
     }
    ],
    "marginalie": [
@@ -8882,12 +8882,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Informationssystem Strassenverkehrsunfälle",
-     "eId": "tit_4_a/chap_2"
+     "eId": "tit_IV_a/chap_2"
     }
    ],
    "marginalie": [
@@ -8899,12 +8899,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Informationssystem Strassenverkehrsunfälle",
-     "eId": "tit_4_a/chap_2"
+     "eId": "tit_IV_a/chap_2"
     }
    ],
    "marginalie": [
@@ -8916,12 +8916,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Informationssystem Strassenverkehrsunfälle",
-     "eId": "tit_4_a/chap_2"
+     "eId": "tit_IV_a/chap_2"
     }
    ],
    "marginalie": [
@@ -8933,12 +8933,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Informationssystem Strassenverkehrsunfälle",
-     "eId": "tit_4_a/chap_2"
+     "eId": "tit_IV_a/chap_2"
     }
    ],
    "marginalie": [
@@ -8950,12 +8950,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Informationssystem Strassenverkehrsunfälle",
-     "eId": "tit_4_a/chap_2"
+     "eId": "tit_IV_a/chap_2"
     }
    ],
    "marginalie": [
@@ -8967,12 +8967,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "2. Abschnitt: Informationssystem Strassenverkehrsunfälle",
-     "eId": "tit_4_a/chap_2"
+     "eId": "tit_IV_a/chap_2"
     }
    ],
    "marginalie": [
@@ -8984,12 +8984,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Informationssystem Strassenverkehrskontrollen",
-     "eId": "tit_4_a/chap_3"
+     "eId": "tit_IV_a/chap_3"
     }
    ],
    "marginalie": [
@@ -9021,12 +9021,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Informationssystem Strassenverkehrskontrollen",
-     "eId": "tit_4_a/chap_3"
+     "eId": "tit_IV_a/chap_3"
     }
    ],
    "marginalie": [
@@ -9060,12 +9060,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Informationssystem Strassenverkehrskontrollen",
-     "eId": "tit_4_a/chap_3"
+     "eId": "tit_IV_a/chap_3"
     }
    ],
    "marginalie": [
@@ -9077,12 +9077,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Informationssystem Strassenverkehrskontrollen",
-     "eId": "tit_4_a/chap_3"
+     "eId": "tit_IV_a/chap_3"
     }
    ],
    "marginalie": [
@@ -9094,12 +9094,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Informationssystem Strassenverkehrskontrollen",
-     "eId": "tit_4_a/chap_3"
+     "eId": "tit_IV_a/chap_3"
     }
    ],
    "marginalie": [
@@ -9111,12 +9111,12 @@
     {
      "ebene": 1,
      "label": "IVa. Titel: Informationssysteme",
-     "eId": "tit_4_a"
+     "eId": "tit_IV_a"
     },
     {
      "ebene": 2,
      "label": "3. Abschnitt: Informationssystem Strassenverkehrskontrollen",
-     "eId": "tit_4_a/chap_3"
+     "eId": "tit_IV_a/chap_3"
     }
    ],
    "marginalie": [
@@ -9128,7 +9128,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -9159,7 +9159,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [
@@ -9168,7 +9168,7 @@
    "fussnoten": [
     {
      "nr": "247",
-     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001 (AS <b>2002</b> 2767; <i>BBl <b>1999 </b>4462</i>). Fassung gemäss Ziff. I des BG vom 15. Juni 2012, in Kraft seit 1. Jan. 2013 (AS <b>2012</b> 6291; BBl <b>2010</b> 8447).",
+     "text": "Eingefügt durch Ziff. I des BG vom 14. Dez. 2001 (AS <b>2002</b> 2767; BBl <b>1999 </b>4462). Fassung gemäss Ziff. I des BG vom 15. Juni 2012, in Kraft seit 1. Jan. 2013 (AS <b>2012</b> 6291; BBl <b>2010</b> 8447).",
      "links": [
       {
        "label": "AS <b>2002</b> 2767",
@@ -9194,7 +9194,7 @@
     {
      "ebene": 1,
      "label": "V. Titel: Strafbestimmungen",
-     "eId": "tit_5"
+     "eId": "tit_V"
     }
    ],
    "marginalie": [

@@ -1,6 +1,6 @@
 {
  "zaehler":{"23":[1,0],"41":[1,0],"46":[1,0],"85":[1,0]},
- "erzeugt": "2026-10-01",
+ "erzeugt": "2026-12-24",
  "stand": "2023-01-23",
  "fassungsToken": "20230123",
  "kopf": {
@@ -32,7 +32,8 @@
     "links": [
      {
       "label": "SR <b>812.121</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/1952/241_241_245"
+      "url": "https://fedlex.data.admin.ch/eli/cc/1952/241_241_245",
+      "rs": "812.121"
      }
     ],
     "absatz": null,
@@ -112,7 +113,8 @@
      "links": [
       {
        "label": "SR <b>0.812.121.03</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2006/76"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2006/76",
+       "rs": "0.812.121.03"
       }
      ],
      "absatz": "5",
@@ -421,7 +423,8 @@
      "links": [
       {
        "label": "SR <b>812.121.6</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2011/364"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2011/364",
+       "rs": "812.121.6"
       }
      ],
      "absatz": "3",
@@ -774,7 +777,8 @@
      "links": [
       {
        "label": "SR <b>812.21</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2001/422"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2001/422",
+       "rs": "812.21"
       }
      ],
      "absatz": "1",
@@ -842,7 +846,8 @@
      "links": [
       {
        "label": "SR <b>812.21</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2001/422"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2001/422",
+       "rs": "812.21"
       }
      ],
      "absatz": "1",
@@ -1199,7 +1204,8 @@
      "links": [
       {
        "label": "SR <b>170.512.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2015/670"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2015/670",
+       "rs": "170.512.1"
       },
       {
        "label": "AS <b>2021</b> 589",
@@ -1468,7 +1474,8 @@
      "links": [
       {
        "label": "SR <b>812.21</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2001/422"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2001/422",
+       "rs": "812.21"
       }
      ],
      "absatz": "2",
@@ -1835,7 +1842,8 @@
      "links": [
       {
        "label": "SR <b>0.812.121</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2005/48"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2005/48",
+       "rs": "0.812.121"
       }
      ],
      "absatz": "3",
@@ -1975,7 +1983,8 @@
      "links": [
       {
        "label": "SR <b>0.812.121</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2005/48"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2005/48",
+       "rs": "0.812.121"
       }
      ],
      "absatz": "2",
@@ -2152,7 +2161,8 @@
      "links": [
       {
        "label": "SR <b>0.812.121</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2005/48"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2005/48",
+       "rs": "0.812.121"
       }
      ],
      "absatz": "3",
@@ -2171,7 +2181,8 @@
      "links": [
       {
        "label": "SR <b>0.120</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2003/160"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2003/160",
+       "rs": "0.120"
       }
      ],
      "absatz": "3",
@@ -2207,7 +2218,8 @@
      "links": [
       {
        "label": "SR <b>812.214.5</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2018/593"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2018/593",
+       "rs": "812.214.5"
       }
      ],
      "absatz": "1",
@@ -2243,7 +2255,8 @@
      "links": [
       {
        "label": "SR <b>812.121.6</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2011/364"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2011/364",
+       "rs": "812.121.6"
       }
      ],
      "absatz": "3",
@@ -2323,7 +2336,8 @@
      "links": [
       {
        "label": "SR<b> 311.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/54/757_781_799"
+       "url": "https://fedlex.data.admin.ch/eli/cc/54/757_781_799",
+       "rs": "311.0"
       }
      ],
      "absatz": "2",
@@ -2562,6 +2576,12 @@
      ],
      "absatz": null,
      "item": null,
+     "absatzIndex": 1,
+     "pos": {
+      "b": 1,
+      "o": 1,
+      "l": 1
+     },
      "kl": "A"
     }
    ]

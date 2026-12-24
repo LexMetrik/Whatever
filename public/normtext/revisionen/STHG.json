@@ -1,9 +1,26 @@
 {
   "erlassKey": "STHG",
   "sr": "642.14",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2032-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/737",
+      "dateDocument": "2025-06-20",
+      "roFundstelle": "AS 2026 737",
+      "titelDe": "Bundesgesetz vom 20. Juni 2025 über die Individualbesteuerung",
+      "titelFr": "Loi fédérale du 20 juin 2025 sur l’imposition individuelle",
+      "titelIt": "Legge federale del 20 giugno 2025 sull’imposizione individuale",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung",
+        "aufhebung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/737/de",
+      "sha": "f464f571ea3798086592585806f4bd0ba7ac9f93cebc8890e0a6271141bbf6a2"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2029-01-01",
@@ -19,6 +36,22 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/213/de",
       "sha": "c3684396a94b68ca985c0c3256acc1490c5451cc0fc017d0e0224aa5f8a5cb78"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2029-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/663",
+      "dateDocument": "2025-09-26",
+      "roFundstelle": "AS 2026 663",
+      "titelDe": "Bundesgesetz über die Zustellung von Sendungen an Wochenenden und Feiertagen",
+      "titelFr": "Loi fédérale sur les notifications d’actes le week-end et les jours fériés",
+      "titelIt": "Legge federale sulla notificazione della posta nei fine settimana e nei giorni festivi",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/663/de",
+      "sha": "c1b09a9b1bf008922e0919d332b110245df902964532b2430b01bd61293cb0a7"
     },
     {
       "art": "aenderung",
@@ -1235,5 +1268,5 @@
       "sha": "d77c6e550f8039b4920f263256298dc5954d3df6077f18bcdd2654200bf9b4e3"
     }
   ],
-  "sha": "4b30ff77aec5038dc7abbf44ed0346dcfd5cd9db34d5c0d64908f6e9374cb4b5"
+  "sha": "800baa2895352b8f554e864cda5c0929395f50ebd74be33e19c9f72f77e4d206"
 }

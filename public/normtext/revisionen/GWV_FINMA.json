@@ -1,9 +1,25 @@
 {
   "erlassKey": "GWV_FINMA",
   "sr": "955.033.0",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/618",
+      "dateDocument": "2026-10-29",
+      "roFundstelle": "AS 2026 618",
+      "titelDe": "Verordnung der Eidgenössischen Finanzmarktaufsicht über die Bekämpfung von Geldwäscherei und Terrorismusfinanzierung im Finanzsektor (Geldwäschereiverordnung-FINMA, GwV-FINMA)",
+      "titelFr": "Ordonnance de l’Autorité fédérale de surveillance des marchés financiers sur la lutte contre le blanchiment d’argent et le financement du terrorisme dans le secteur financier (Ordonnance de la FINMA sur le blanchiment d’argent, OBA-FINMA)",
+      "titelIt": "Ordinanza dell’Autorità federale di vigilanza sui mercati finanziari sulla lotta contro il riciclaggio di denaro e il finanziamento del terrorismo nel settore finanziario (Ordinanza FINMA sul riciclaggio di denaro, ORD-FINMA)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/618/de",
+      "sha": "8e2ed588e193be8fe3d95b4751a7f93289204a615c1b9c73432edfc37076560c"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2023-01-01",
@@ -97,5 +113,5 @@
       "sha": "ae2c251ff79605393b2a37b00393a319e526d4ff563e32736885138a47017494"
     }
   ],
-  "sha": "5814f9576ae58f46df054a860fe13f56029137239fc92defc41396fe450123db"
+  "sha": "668cd462e4ce5d9e734b3e5660986059f9f44ddad6089073719c3b4f329c1899"
 }

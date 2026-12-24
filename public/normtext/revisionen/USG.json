@@ -1,9 +1,24 @@
 {
   "erlassKey": "USG",
   "sr": "814.01",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2026-12-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/688",
+      "dateDocument": "2026-06-19",
+      "roFundstelle": "AS 2026 688",
+      "titelDe": "Bundesgesetz über den Umweltschutz (Umweltschutzgesetz, USG)",
+      "titelFr": "Loi fédérale sur la protection de l’environnement (Loi sur la protection de l’environnement, LPE)",
+      "titelIt": "Legge federale sulla protezione dell’ambiente (Legge sulla protezione dell’ambiente, LPAmb)",
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/688/de",
+      "sha": "773064f38a658d78b93322a036904b2974847ff0dfe48f9dace971596e48c3e3"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-08-01",
@@ -867,5 +882,5 @@
       "sha": "a22514f69bf61125bc291c91569f6fd4a0215ca3a135ab2823eebd1dad2e48d3"
     }
   ],
-  "sha": "02e011fce3174d9eeadf7ad5b3d6170e12734ff62603b8d744efcd428f72488e"
+  "sha": "24fa77c93d5204f7fa2ba0cccb8295fb7ece77f6282db0001a5a660ffb0206f2"
 }

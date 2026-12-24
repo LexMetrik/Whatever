@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-01",
+ "erzeugt": "2026-12-24",
  "stand": "2023-06-01",
  "fassungsToken": "20230601",
  "kopf": {
@@ -30,7 +30,8 @@
     "links": [
      {
       "label": "SR <b>173.32</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/2006/352"
+      "url": "https://fedlex.data.admin.ch/eli/cc/2006/352",
+      "rs": "173.32"
      }
     ],
     "absatz": null,
@@ -389,7 +390,8 @@
      "links": [
       {
        "label": "SR <b>173.320.4</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2008/323"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2008/323",
+       "rs": "173.320.4"
       }
      ],
      "absatz": "1",
@@ -664,7 +666,8 @@
      "links": [
       {
        "label": "SR <b>121</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2017/494"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2017/494",
+       "rs": "121"
       }
      ],
      "absatz": "1",
@@ -1212,7 +1215,8 @@
      "links": [
       {
        "label": "SR <b>171.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2003/510"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2003/510",
+       "rs": "171.10"
       }
      ],
      "absatz": null,
@@ -1350,7 +1354,8 @@
      "links": [
       {
        "label": "SR <b>151.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1996/1498_1498_1498"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1996/1498_1498_1498",
+       "rs": "151.1"
       }
      ],
      "absatz": "1",
@@ -1368,7 +1373,8 @@
      "links": [
       {
        "label": "SR <b>172.327.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2005/124"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2005/124",
+       "rs": "172.327.1"
       }
      ],
      "absatz": "7",
@@ -1445,7 +1451,8 @@
      "links": [
       {
        "label": "SR <b>172.021</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1969/737_757_755"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1969/737_757_755",
+       "rs": "172.021"
       }
      ],
      "absatz": "2",

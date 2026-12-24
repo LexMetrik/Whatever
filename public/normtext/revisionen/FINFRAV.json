@@ -1,9 +1,25 @@
 {
   "erlassKey": "FINFRAV",
   "sr": "958.11",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/551",
+      "dateDocument": "2026-10-02",
+      "roFundstelle": "AS 2026 551",
+      "titelDe": "Verordnung vom 2. Oktober 2026 über die Aufsicht und Transparenz in den Energiegrosshandelsmärkten (VATE)",
+      "titelFr": "Ordonnance du 2 octobre 2026 sur la surveillance et la transparence des marchés de gros de l’énergie (OSTE)",
+      "titelIt": "Ordinanza del 2 ottobre 2026 sulla vigilanza e la trasparenza nei mercati dell’energia all’ingrosso (OVTE)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/551/de",
+      "sha": "4c63afbbf8398fff4dea724ed0af6a0552bad6a073d01b2aa8eaeb0d3357debc"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2025-01-01",
@@ -216,5 +232,5 @@
       "sha": "330658d750d3524e7f5f2d787e00136c152b9e29f13b3f7116e017d569685f06"
     }
   ],
-  "sha": "6aae8fc8cbdd4c3efd683c3987d1bf6f539edcdaa5e20475157630b0ccb2806f"
+  "sha": "11a1a7a898584e2e9e6bdcbb2bc4f0b1b42950e202eeb4f14feeaee06235048b"
 }

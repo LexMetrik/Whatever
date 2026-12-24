@@ -56,6 +56,7 @@ import {
   serialisiereShard as serialisiereSynopse, shaShard as shaSynopse, QUELLLUECKE_STAENDE_MAX,
 } from './synopse.ts';
 import { geltendeBloecke, leerDiffVerletzungen, phantomVerletzungen } from '../../src/lib/entstehung/synopse-diff.ts';
+import { nummernKonflikte } from './artikelnummer.ts';
 import { SYNOPSE_REGISTER_PFAD, type SynopseRegister } from './synopse-register.ts';
 import { ENTWURF_DIR, type EntwurfShard } from '../../src/lib/entstehung/synopse-entwurf.ts';
 import { serialisiereEntwurfShard, shaEntwurfShard } from './synopse-entwurf.ts';
@@ -465,8 +466,18 @@ for (const [name, pfad, max, gzip] of DECKEL) {
       // «nichts» IMMER einen Unterschied (jeder Wortlaut ≠ leer), nie fälschlich «gleich».
       const normtextPfad = `public/normtext/bund/${key}.json`;
       const snap = existsSync(normtextPfad)
-        ? (JSON.parse(readFileSync(normtextPfad, 'utf8')) as { eintraege: { artikel: string; bloecke: unknown }[] })
+        ? (JSON.parse(readFileSync(normtextPfad, 'utf8')) as { eintraege: { artikel: string; artikelLabel?: string; bloecke: unknown }[] })
         : null;
+      // NUMMERN-WÄCHTER (Gegenprüfung PR #1462, 24.12.2026): dieselbe Kennung, zwei
+      // Artikelnummern ⇒ der Leser stellt zwei verschiedene Artikel gegenüber (§1).
+      const labelJeToken = new Map(snap?.eintraege.map((e) => [e.artikel, e.artikelLabel]));
+      for (const k of nummernKonflikte(shard, (token) => labelJeToken.get(token))) {
+        fehler.push(
+          `Synopse ${f}: Kennung ${k.eId} trägt verschiedene Artikelnummern (${k.nummern.join(' / ')}) — `
+          + 'der Leser stellt damit zwei verschiedene Artikel gegenüber (§1). Der Generator muss die '
+          + 'Stände nach Artikelnummer paaren (scripts/entstehung/artikelnummer.ts).',
+        );
+      }
       const geltendCache = new Map<string, SynopseBlock[]>();
       const geltendFuerToken = (token: string): SynopseBlock[] => {
         const cached = geltendCache.get(token);
