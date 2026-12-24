@@ -223,7 +223,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
           </Field>
         )}
         {verfahrenRelevant && (
-          <Field label="Verfahrensart" hint="Modifikator auf den Basistarif (summarisch/vereinfacht)">
+          <Field label="Verfahrensart" hint="je nach Kanton eigener Tarif oder Faktor auf den ordentlichen Tarif">
             <select value={verfahren} onChange={(e) => setVerfahren(e.target.value as Verfahrensart)} className={inputCls} aria-label="Verfahrensart">
               {VERFAHRENSARTEN.map((v) => <option key={v.wert} value={v.wert}>{v.label}</option>)}
             </select>

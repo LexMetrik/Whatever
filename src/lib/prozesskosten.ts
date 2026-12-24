@@ -13,6 +13,7 @@ import type { Berechnungsergebnis, Rechenschritt, Normverweis } from '../types/l
 import { chfBedingt, chfGanz } from './format';
 import { auswertenTarif, skaliereErgebnis, type TarifErgebnis } from './tarif/staffel';
 import { MODIFIKATOREN, type Faktor } from '../data/tarif/modifikatoren';
+import { EIGENE_TARIFE } from '../data/tarif/verfahrensart-tarife';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
 import { SCHLICHTUNG } from '../data/tarif/schlichtung';
 import { PARTEIENTSCHAEDIGUNG, RICHTPUNKT_GRUNDLAGE } from '../data/tarif/parteientschaedigung';
@@ -88,7 +89,7 @@ export interface ProzesskostenEingabe {
   materie: Materie;
   /** Default 'erstinstanz' (additiv; bestehende Aufrufe unverändert). */
   instanz?: Instanz;
-  /** Default 'ordentlich' (Modifikator auf den Basistarif). */
+  /** Default 'ordentlich' (sonst eigener kantonaler Tarif oder Faktor auf den Basistarif). */
   verfahren?: Verfahrensart;
   /** true = nicht vermögensrechtliche Streitigkeit (kein Streitwert): eigener
    *  kantonaler Gebührenrahmen, Festsetzung nach Bedeutung/Aufwand (Ermessen). */
@@ -223,9 +224,17 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   }
 
   const nv = e.nichtVermoegensrechtlich === true;
-  const gkTarif = nv ? GERICHTSKOSTEN_NV[e.kanton] : GERICHTSKOSTEN[e.kanton];
+  // Eigener kantonaler Tarif für Verfahrensart/Rechtsmittel (RV-22) ersetzt den
+  // Faktor. Handelsgericht und Schlichtung: Basistarif wie unten beschrieben.
+  const eigen = e.phase === 'entscheid' && e.instanz !== 'handelsgericht'
+    ? EIGENE_TARIFE[e.kanton]?.[e.instanz === 'rechtsmittel' ? 'rechtsmittel' : 'erstinstanz'][e.verfahren ?? 'ordentlich']
+    : undefined;
+  const gegenstand = nv ? 'nichtVermoegensrechtlich' : 'vermoegensrechtlich';
+  const eigenGk = eigen?.gerichtskosten?.[gegenstand];
+  const eigenPe = eigen?.parteientschaedigung?.[gegenstand];
+  const gkTarif = eigenGk ?? (nv ? GERICHTSKOSTEN_NV[e.kanton] : GERICHTSKOSTEN[e.kanton]);
   const schlichtungTarif = nv ? SCHLICHTUNG_NV[e.kanton] : SCHLICHTUNG[e.kanton];
-  const peTarif = nv ? PARTEIENTSCHAEDIGUNG_NV[e.kanton] : PARTEIENTSCHAEDIGUNG[e.kanton];
+  const peTarif = eigenPe ?? (nv ? PARTEIENTSCHAEDIGUNG_NV[e.kanton] : PARTEIENTSCHAEDIGUNG[e.kanton]);
 
   // Gerichtskosten (Art. 95 II): im Entscheidverfahren die Entscheidgebühr
   // (lit. b) nach kantonalem Tarif; im Schlichtungsverfahren die Pauschale für
@@ -272,10 +281,16 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
       : `Der Kanton ${e.kanton} führt kein Handelsgericht (nur ZH/BE/AG/SG, Art. 6 ZPO); angezeigt ist zum Vergleich der ordentliche erstinstanzliche Tarif.`);
   }
 
+  if (eigenGk || eigenPe) {
+    const vf = e.verfahren === 'summarisch' ? 'summarisches Verfahren' : e.verfahren === 'vereinfacht' ? 'vereinfachtes Verfahren' : 'ordentliches Verfahren';
+    const teile = [eigenGk && `Gerichtskosten ${eigenGk.artikel}`, eigenPe && `Parteientschädigung ${eigenPe.artikel}`].filter(Boolean).join('; ');
+    hinweise.push(`${e.instanz === 'rechtsmittel' ? `Rechtsmittelinstanz (Vorinstanz: ${vf})` : `Vor erster Instanz, ${vf}`}: eigener Tarif des Kantons ${e.kanton} (${(eigenGk ?? eigenPe)!.erlassNr}): ${teile}; nicht abschliessend verifiziert.`);
+  }
+
   // Verfahrensart-/Instanz-Modifikator (Entscheidphase, kantonale Instanz):
   // Faktor-Spanne auf den Basistarif (Rechtsmittel hat Vorrang vor Verfahrensart).
   // Das Handelsgericht führt das ordentliche Verfahren als einzige Instanz —
-  // kein Modifikator (Basistarif).
+  // kein Modifikator (Basistarif). Ein Posten mit eigenem Tarif (oben) bleibt ohne Faktor.
   if (e.phase === 'entscheid' && e.instanz !== 'handelsgericht') {
     const mod = MODIFIKATOREN[e.kanton];
     let fak: Faktor | null = null; let label = '';
@@ -284,10 +299,10 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     else if (e.verfahren === 'vereinfacht') { fak = mod.vereinfacht; label = 'vereinfachtes Verfahren'; }
     if (fak && !(fak.gkMin === 1 && fak.gkMax === 1 && fak.peMin === 1 && fak.peMax === 1)) {
       const caveat = mod.verifiziert === 'recherche' ? ', nicht abschliessend verifiziert' : '';
-      if (!gerichtskosten.kostenlos && gerichtskosten.ergebnis) {
+      if (!eigenGk && !gerichtskosten.kostenlos && gerichtskosten.ergebnis) {
         gerichtskosten = { ...gerichtskosten, ergebnis: skaliereErgebnis(gerichtskosten.ergebnis, fak.gkMin, fak.gkMax, `${label}: Faktor ${fak.gkMin}–${fak.gkMax} (${mod.artikel}${caveat})`) };
       }
-      if (!parteientschaedigung.kostenlos && parteientschaedigung.ergebnis) {
+      if (!eigenPe && !parteientschaedigung.kostenlos && parteientschaedigung.ergebnis) {
         parteientschaedigung = { ...parteientschaedigung, ergebnis: skaliereErgebnis(parteientschaedigung.ergebnis, fak.peMin, fak.peMax, `${label}: Faktor ${fak.peMin}–${fak.peMax} (${mod.artikel}${caveat})`) };
       }
       hinweise.push(`Modifikator «${label}»: Faktor auf den erstinstanzlichen Basistarif (${mod.artikel})${caveat}.`);

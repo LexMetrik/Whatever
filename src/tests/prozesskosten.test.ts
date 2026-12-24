@@ -635,3 +635,119 @@ describe('RV-21 Tarifstaffeln an den Bandgrenzen ± 1', () => {
     expect(PARTEIENTSCHAEDIGUNG.TG.hinweis).toContain('Schlichtung im Grundhonorar inbegriffen (§ 5 Abs. 4), vorbehältlich Zuschlag für die Teilnahme an der Schlichtungsverhandlung (§ 7 Abs. 1 Ziff. 1).');
   });
 });
+
+// ─── RV-22 Teil a · eigene Tarife je Verfahrensart und Rechtsmittel (LU, UR, OW) ───
+// Soll-Werte von Hand aus dem amtlichen Wortlaut (Abruf 24.12.2026), je Bandgrenze ± 1.
+// Zeile: [Streitwert oder 'nv' (ohne Vermögensinteresse), von, bis].
+describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
+  type Zeile = [number | 'nv', number, number];
+  type Fall = { vf: 'ordentlich' | 'vereinfacht' | 'summarisch'; instanz?: 'rechtsmittel' };
+  const rechne = (kanton: 'LU' | 'UR' | 'OW', sw: number | 'nv', f: Fall) => berechneProzesskosten({
+    kanton, streitwertCHF: sw === 'nv' ? 0 : sw, nichtVermoegensrechtlich: sw === 'nv',
+    phase: 'entscheid', materie: 'allgemein', verfahren: f.vf, instanz: f.instanz,
+  });
+  const pruefe = (kanton: 'LU' | 'UR' | 'OW', posten: 'gerichtskosten' | 'parteientschaedigung', f: Fall, zeilen: Zeile[]) => {
+    for (const [sw, von, bis] of zeilen) {
+      const e = rechne(kanton, sw, f)[posten].ergebnis;
+      if (!e || e.deterministisch) throw new Error('kein Rahmen');
+      expect([e.vonChf, e.bisChf], `${kanton} ${posten} ${f.instanz ?? 'erste Instanz'} ${f.vf} ${sw}`).toEqual([von, bis]);
+    }
+  };
+
+  // JusKV LU (SRL 265), Fassung 1.1.2026
+  it('LU vereinfacht: § 6; Honorar 75–150 % davon (§ 31 Abs. 1)', () => {
+    pruefe('LU', 'gerichtskosten', { vf: 'vereinfacht' }, [
+      ['nv', 500, 5000], [30000, 500, 3000], [30001, 1000, 3500], [50000, 1000, 3500], [50001, 2000, 5000], [100000, 2000, 5000],
+      [100001, 2500, 8000], [200000, 2500, 8000], [200001, 3000, 10000], [300000, 3000, 10000], [20000000, 3000, 10000],
+    ]);
+    pruefe('LU', 'parteientschaedigung', { vf: 'vereinfacht' }, [
+      ['nv', 375, 7500], [30000, 375, 4500], [30001, 750, 5250], [50001, 1500, 7500], [100001, 1875, 12000], [300000, 2250, 15000],
+    ]);
+  });
+  it('LU summarisch: § 7; Honorar 75–150 % davon', () => {
+    pruefe('LU', 'gerichtskosten', { vf: 'summarisch' }, [['nv', 300, 4000], [100000, 300, 5000], [100001, 2000, 10000], [300000, 2000, 10000]]);
+    pruefe('LU', 'parteientschaedigung', { vf: 'summarisch' }, [['nv', 225, 6000], [100000, 225, 7500], [100001, 1500, 15000], [300000, 1500, 15000]]);
+  });
+  it('LU Rechtsmittel: Rahmen der Vorinstanz (§§ 9/10); Honorar 50–120 % davon (§ 31 Abs. 2)', () => {
+    const o: Fall = { vf: 'ordentlich', instanz: 'rechtsmittel' };
+    pruefe('LU', 'gerichtskosten', o, [['nv', 1000, 12000], [300000, 7500, 25000], [20000000, 200000, 500000]]);
+    // über 10 Mio: 0,5 × 1 % bis 1,2 × 2,5 % = 0,5–3 %
+    pruefe('LU', 'parteientschaedigung', o, [['nv', 500, 14400], [50000, 750, 6000], [50001, 1250, 9600], [300000, 3750, 30000], [20000000, 100000, 600000]]);
+    pruefe('LU', 'gerichtskosten', { vf: 'vereinfacht', instanz: 'rechtsmittel' }, [['nv', 500, 5000], [30000, 500, 3000], [300000, 3000, 10000]]);
+    pruefe('LU', 'parteientschaedigung', { vf: 'vereinfacht', instanz: 'rechtsmittel' }, [['nv', 250, 6000], [30000, 250, 3600], [300000, 1500, 12000]]);
+    pruefe('LU', 'gerichtskosten', { vf: 'summarisch', instanz: 'rechtsmittel' }, [[100000, 300, 5000], [100001, 2000, 10000]]);
+    pruefe('LU', 'parteientschaedigung', { vf: 'summarisch', instanz: 'rechtsmittel' }, [[100000, 150, 6000], [100001, 1000, 12000]]);
+  });
+
+  // GGebR UR (RB 2.3232), Fassung 1.10.2023
+  it('UR vereinfacht: Art. 6; Honorar unverändert Art. 28 Abs. 1/2', () => {
+    pruefe('UR', 'gerichtskosten', { vf: 'vereinfacht' }, [
+      ['nv', 200, 5000], [9999, 300, 2500], [9999.99, 300, 2500],
+      [10000, 300, 5000], // lit. a «weniger als», lit. b «über»: Lücke, Rahmen beider Stufen
+      [10001, 1000, 5000], [20000, 1000, 5000], [30000, 1000, 5000], [30001, 3000, 10000], [50000, 3000, 10000], [2000000, 3000, 10000],
+    ]);
+    pruefe('UR', 'parteientschaedigung', { vf: 'vereinfacht' }, [['nv', 500, 15000], [20000, 1000, 6000], [20001, 3000, 10000]]);
+  });
+  it('UR summarisch: Art. 7 (200–20 000); Honorar höchstens 50 % des Maximalansatzes, ohne Untergrenze (Art. 28 Abs. 4)', () => {
+    pruefe('UR', 'gerichtskosten', { vf: 'summarisch' }, [['nv', 200, 20000], [0, 200, 20000], [2000000, 200, 20000]]);
+    pruefe('UR', 'parteientschaedigung', { vf: 'summarisch' }, [
+      ['nv', 0, 7500], [5000, 0, 1250], [5001, 0, 3000], [20000, 0, 3000], [20001, 0, 5000], [50001, 0, 7500], [100001, 0, 15000], [500000, 0, 15000],
+      [2000000, 0, 40000], // 50 % von 4 %
+    ]);
+    const r = rechne('UR', 2000000, { vf: 'summarisch' });
+    expect(r.parteientschaedigung.quelle.hinweis).toContain('keine Untergrenze im Tarif');
+    expect(berechneKostenrisiko(r.gerichtskosten, r.parteientschaedigung, 0).nettoBelastung).toEqual({ vonChf: 200, bisChf: 100000 }); // 20'000 + 2 × 40'000
+  });
+  it('UR Rechtsmittel: Rahmen der Vorinstanz (Art. 9); Honorar bis zu 60 % der Ansätze (Art. 29 Abs. 1)', () => {
+    pruefe('UR', 'gerichtskosten', { vf: 'ordentlich', instanz: 'rechtsmittel' }, [['nv', 200, 10000], [30001, 2000, 12000], [300000, 4000, 30000], [2000000, 20000, 80000]]);
+    pruefe('UR', 'parteientschaedigung', { vf: 'ordentlich', instanz: 'rechtsmittel' }, [['nv', 0, 9000], [300000, 0, 18000], [2000000, 0, 48000]]); // 60 % von 4 %
+    pruefe('UR', 'gerichtskosten', { vf: 'vereinfacht', instanz: 'rechtsmittel' }, [['nv', 200, 5000], [50000, 3000, 10000]]);
+    pruefe('UR', 'gerichtskosten', { vf: 'summarisch', instanz: 'rechtsmittel' }, [['nv', 200, 20000], [50000, 200, 20000]]);
+    pruefe('UR', 'parteientschaedigung', { vf: 'summarisch', instanz: 'rechtsmittel' }, [['nv', 0, 4500], [50000, 0, 3000]]); // 60 % von 50 %
+  });
+
+  // GebOR OW (GDB 134.15), Fassung 1.3.2015; Zuständigkeit GOG (GDB 134.1) Art. 34 Abs. 1 lit. a/b
+  it('OW vereinfacht und summarisch: Präsidiumstarif Art. 9', () => {
+    const zeilen: Zeile[] = [
+      ['nv', 100, 5000], [30000, 100, 3000], [30001, 200, 3500], [50000, 200, 3500], [50001, 300, 4000], [99999, 300, 4000],
+      [100000, 300, 7500], // lit. c «bis 100 000» und lit. d «100 000 bis 300 000»: Rahmen beider Stufen
+      [100001, 500, 7500], [300000, 500, 7500], [300001, 1000, 7500], [1000000, 1000, 25000], // 2,5 %
+    ];
+    pruefe('OW', 'gerichtskosten', { vf: 'vereinfacht' }, zeilen);
+    pruefe('OW', 'gerichtskosten', { vf: 'summarisch' }, zeilen);
+  });
+  it('OW Honorar: Art. 35 Abs. 1 Ziff. 6 bis 3,5 %; summarisch Art. 35a (400–5000)', () => {
+    const o: Zeile[] = [[500000, 6000, 17500], [500001, 10000, 17500], [1000000, 10000, 35000]];
+    pruefe('OW', 'parteientschaedigung', { vf: 'ordentlich' }, o);
+    pruefe('OW', 'parteientschaedigung', { vf: 'vereinfacht' }, o);
+    pruefe('OW', 'parteientschaedigung', { vf: 'summarisch' }, [['nv', 400, 5000], [1000, 400, 5000], [1000000, 400, 5000]]);
+    expect(rechne('OW', 1000000, { vf: 'summarisch' }).parteientschaedigung.quelle.hinweis).toContain('höchstens 15 000');
+  });
+  it('OW Rechtsmittel: Beschwerde unter 10 000, sonst Berufung 70–100 % (Art. 14); Honorar 20–100 %, mindestens 500 (Art. 36)', () => {
+    const o: Fall = { vf: 'ordentlich', instanz: 'rechtsmittel' };
+    pruefe('OW', 'gerichtskosten', o, [['nv', 560, 10000], [9999, 300, 3000], [10000, 70, 3000], [30001, 1050, 5000], [1000000, 2100, 30000]]);
+    pruefe('OW', 'parteientschaedigung', o, [['nv', 500, 10000], [30000, 500, 7000], [50001, 600, 11000], [1000000, 2000, 35000]]);
+    pruefe('OW', 'gerichtskosten', { vf: 'vereinfacht', instanz: 'rechtsmittel' }, [['nv', 70, 5000], [9999, 300, 3000], [50000, 140, 3500], [1000000, 700, 25000]]);
+    pruefe('OW', 'parteientschaedigung', { vf: 'summarisch', instanz: 'rechtsmittel' }, [['nv', 500, 5000], [1000000, 500, 5000]]);
+    expect(rechne('OW', 1000000, o).gerichtskosten.quelle.hinweis).toContain('darüber 2500 bis 2,5 % des Streitwerts');
+  });
+
+  it('Karte und Bericht nennen Norm und eigenen Tarif, nie einen Faktor; Kantone ohne eigenen Tarif weiter mit Faktor', () => {
+    for (const kanton of ['LU', 'UR', 'OW'] as const) for (const vf of ['vereinfacht', 'summarisch'] as const) for (const instanz of [undefined, 'rechtsmittel'] as const) for (const sw of [50000, 'nv'] as const) {
+      const r = rechne(kanton, sw, { vf, instanz });
+      expect(JSON.stringify(prozesskostenBericht(r)), `${kanton} ${vf} ${instanz}`).not.toMatch(/Faktor|Modifikator/);
+      expect(r.hinweise.some((h) => h.includes(`eigener Tarif des Kantons ${kanton}`) && h.includes(r.gerichtskosten.quelle.artikel))).toBe(true);
+    }
+    expect(prozesskostenBericht(rechne('LU', 300000, { vf: 'vereinfacht' })).rechenweg[0].beschreibung).toContain('(SRL Nr. 265), § 6 Abs. 2, Stand 1.1.2026');
+    const zh = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', verfahren: 'summarisch' });
+    expect(zh.hinweise.join(' ')).toContain('Modifikator «summarisches Verfahren»: Faktor');
+  });
+
+  it('kein eigener Tarif am Handelsgericht-Vergleich und in der Schlichtung', () => {
+    const basis = berechneProzesskosten({ kanton: 'LU', streitwertCHF: 300000, phase: 'entscheid', materie: 'allgemein' });
+    const hg = berechneProzesskosten({ kanton: 'LU', streitwertCHF: 300000, phase: 'entscheid', materie: 'allgemein', instanz: 'handelsgericht', verfahren: 'vereinfacht' });
+    expect(hg.gerichtskosten).toEqual(basis.gerichtskosten);
+    const s = berechneProzesskosten({ kanton: 'LU', streitwertCHF: 300000, phase: 'schlichtung', materie: 'allgemein', verfahren: 'vereinfacht' });
+    expect(s.gerichtskosten.quelle.artikel).toBe('§ 4');
+  });
+});
