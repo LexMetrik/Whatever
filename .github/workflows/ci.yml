@@ -694,7 +694,9 @@ jobs:
       && needs.diff.outputs.art != 'doku'
       && needs.diff.outputs.art != 'code-fern'
       && needs.diff.outputs.push_diaet != 'true'
-    runs-on: ubuntu-latest
+    # ubuntu-24.04 fest: Playwright 1.60 kennt ubuntu-26.04 (heute = ubuntu-latest) nicht,
+    # die Browser-Installation scheiterte in jedem Lauf (merge_group 51624618842, 24.12.2026).
+    runs-on: ubuntu-24.04
     # Anlass/Belege: git 3fd5db8f9:archiv/ci-yml-kommentare.md#ci-042
     timeout-minutes: 28
     env:

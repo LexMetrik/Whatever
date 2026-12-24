@@ -58,7 +58,9 @@ concurrency:
 jobs:
   lighthouse:
     name: Lighthouse-Budget (4× CPU + langsames 4G)
-    runs-on: ubuntu-latest
+    # ubuntu-24.04 fest: Playwright 1.60 kennt ubuntu-26.04 (heute = ubuntu-latest) nicht,
+    # die Browser-Installation scheiterte in jedem Lauf (merge_group 51624618842, 24.12.2026).
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: read
@@ -125,7 +127,9 @@ jobs:
 
   e2e-nacht:
     name: Browser-Nacht (nie-rote Specs ohne Rechen-/Rechtstext-Prüfung)
-    runs-on: ubuntu-latest
+    # ubuntu-24.04 fest: Playwright 1.60 kennt ubuntu-26.04 (heute = ubuntu-latest) nicht,
+    # die Browser-Installation scheiterte in jedem Lauf (merge_group 51624618842, 24.12.2026).
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions:
       contents: read
