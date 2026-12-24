@@ -915,8 +915,17 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
     const vergleich = (instanz: 'erstinstanz' | 'rechtsmittel', vf: 'ordentlich' | 'summarisch', materie: 'allgemein' | 'gleichstellung' = 'allgemein') => rahmenVermerke(vergleichAlleKantone(50000, 'entscheid', materie, instanz, vf));
     expect(vergleich('erstinstanz', 'ordentlich')).toEqual([]);
     expect(vergleich('erstinstanz', 'summarisch')).toEqual([UR_SUMM]);
-    expect(vergleich('rechtsmittel', 'ordentlich')).toEqual([UR_RM, OW]);
-    expect(vergleich('rechtsmittel', 'ordentlich', 'gleichstellung')).toEqual([UR_RM]); // Art. 114 lit. a ZPO: keine Gerichtskosten
+    // DEKLARIERTE ÄNDERUNG (RV-22 Teil b, 24.12.2026, §6.3): BE, SZ, AR, SG und GR haben seither eigene Rechtsmittel-Tarife
+    // mit Vermerk; die Vermerke UR und OW bleiben wortgleich.
+    const zusammen = (kt: string, posten: string, norm: string) => `${kt}, ${posten} im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen von Berufung und Beschwerde zusammen (${norm}).`;
+    const BE_PE = 'BE, Parteientschädigung im Rechtsmittelverfahren: Der Tarif nennt nur eine Obergrenze (Art. 7 PKV), darum beginnt der Rahmen bei 0.';
+    const SZ_PE = zusammen('SZ', 'Parteientschädigung', '§§ 11 und 12 GebT');
+    expect(vergleich('rechtsmittel', 'ordentlich')).toEqual([
+      zusammen('BE', 'Gerichtskosten', 'Art. 44–46 VKD'), BE_PE, UR_RM, SZ_PE, OW,
+      'AR, Gerichtskosten im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen von Urteil und Beschluss zusammen (Art. 19 Gebührenordnung).',
+      zusammen('SG', 'Gerichtskosten', 'Art. 10 GKV'), zusammen('GR', 'Gerichtskosten', 'Art. 11 und 12 VGZ'),
+    ]);
+    expect(vergleich('rechtsmittel', 'ordentlich', 'gleichstellung')).toEqual([BE_PE, UR_RM, SZ_PE]); // Art. 114 lit. a ZPO: keine Gerichtskosten
     const zug = (kanton: 'LU' | 'UR' | 'OW') => berechneInstanzenzug(kanton, 50000, 'allgemein', 'summarisch', { schlichtung: true, erstinstanz: true, rechtsmittel: true, bundesgericht: true });
     expect(zug('LU').hinweise).toHaveLength(2);
     expect(zug('OW').hinweise).toContain(OW);
@@ -935,5 +944,343 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
       const e = { kanton, streitwertCHF: 300000, phase: 'schlichtung', materie: 'allgemein' } as const;
       expect(berechneProzesskosten({ ...e, instanz, verfahren }), `${kanton} ${instanz} ${verfahren}`).toEqual(berechneProzesskosten(e));
     }
+  });
+});
+
+// ─── RV-22 Teil b · SZ, GR, BE, SG, AI, AR ─────────────────────────────────────
+// Soll-Werte von Hand aus dem amtlichen Wortlaut (Abruf 24.12.2026), je Bandgrenze ± 1.
+// Zeile: [Streitwert oder 'nv' (ohne Vermögensinteresse), von, bis].
+describe('RV-22 eigene Tarife je Verfahrensart: SZ, GR, BE, SG, AI, AR', () => {
+  const SECHS = ['SZ', 'GR', 'BE', 'SG', 'AI', 'AR'] as const;
+  const ARTEN = ['ordentlich', 'vereinfacht', 'summarisch'] as const;
+  type Kt = (typeof SECHS)[number];
+  type Vf = (typeof ARTEN)[number];
+  type Posten = 'gerichtskosten' | 'parteientschaedigung';
+  type Sw = number | 'nv';
+  const rechne = (kanton: Kt, vf: Vf, rm: boolean, sw: Sw, instanz: 'erstinstanz' | 'rechtsmittel' | 'handelsgericht' = rm ? 'rechtsmittel' : 'erstinstanz') => berechneProzesskosten({
+    kanton, streitwertCHF: sw === 'nv' ? 0 : sw, nichtVermoegensrechtlich: sw === 'nv', phase: 'entscheid', materie: 'allgemein', verfahren: vf, instanz,
+  });
+  const grenzen = (p: PostenErgebnis): [number | undefined, number | undefined] => {
+    const e = p.ergebnis!;
+    return e.deterministisch ? [e.betragChf, e.betragChf] : [e.vonChf, e.bisChf];
+  };
+  const pruefe = (kanton: Kt, posten: Posten, vfs: readonly Vf[], rm: boolean, zeilen: [Sw, number, number][]) => {
+    for (const vf of vfs) for (const [sw, von, bis] of zeilen) {
+      expect(grenzen(rechne(kanton, vf, rm, sw)[posten]), `${kanton} ${posten} ${rm ? 'Rechtsmittel' : 'erste Instanz'} ${vf} ${sw}`).toEqual([von, bis]);
+    }
+  };
+  /** Rahmen ohne Streitwertstufen: derselbe an allen Streitwerten und ohne Vermögensinteresse. */
+  const fest = (kanton: Kt, posten: Posten, vfs: readonly Vf[], rm: boolean, von: number, bis: number) =>
+    pruefe(kanton, posten, vfs, rm, ([0, 9999, 10000, 30000, 30001, 50000, 50001, 100001, 250001, 1000000, 20000000, 'nv'] as Sw[]).map((sw) => [sw, von, bis]));
+  const hinweis = (kanton: Kt, posten: Posten, vf: Vf, rm: boolean, sw: Sw = 50000) => rechne(kanton, vf, rm, sw)[posten].quelle.hinweis!;
+  const GK = 'gerichtskosten'; const PE = 'parteientschaedigung';
+
+  // SZ: GebO SRSZ 173.111 §§ 33, 34; GebT SRSZ 280.411 §§ 8–12; JG SRSZ 231.110 § 31 Abs. 2
+  it('SZ Gerichtskosten: Einzelrichter 100–50 000 (§ 33 Ziff. 4), Kantonsgericht 500–100 000 (§ 34 Ziff. 7)', () => {
+    fest('SZ', GK, ['ordentlich'], false, 100, 100000); // § 33 Ziff. 6, unverändert
+    fest('SZ', GK, ['vereinfacht', 'summarisch'], false, 100, 50000);
+    fest('SZ', GK, ARTEN, true, 500, 100000);
+  });
+  it('SZ Honorar: summarisch 300–4800 (§ 10); Rechtsmittel 20–60 % von §§ 8/9 (§ 11) und Beschwerde 180–2400 (§ 12) zusammen', () => {
+    fest('SZ', PE, ['summarisch'], false, 300, 4800);
+    pruefe('SZ', PE, ['ordentlich', 'vereinfacht'], false, [[2000, 440, 1650], [4000, 440, 1650], [4001, 500, 2000], [50000, 1650, 6600], [1000000, 5500, 39600], ['nv', 1000, 10000]]);
+    expect(grenzen(rechne('SZ', 'ordentlich', false, 1999).parteientschaedigung)).toEqual([undefined, 1500]); // § 8 Abs. 1: Zeitaufwand, höchstens 1500
+    pruefe('SZ', PE, ARTEN, true, [
+      ['nv', 180, 6000], // 60 % von 10 000
+      [0, 0, 2400], [1999, 0, 2400], // Berufung 0–900 (60 % von 1500, ohne Untergrenze)
+      [2000, 88, 2400], [4000, 88, 2400], // 20 % von 440 liegt unter 180
+      [4001, 100, 2400], [10000, 100, 2400], // 20 % von 500; 60 % von 2000 = 1200
+      [10001, 180, 2400], [20000, 180, 2400], // 220–1980
+      [20001, 180, 3960], [50000, 180, 3960], [50001, 180, 5550], [100000, 180, 5550], [100001, 180, 23760], [1000000, 180, 23760],
+      [2000000, 180, 42000], // 60 % von 3,5 % = 2,1 %
+    ]);
+    // Der Satz zum Band unter 2000 («höchstens CHF 1500», § 8 Abs. 1) gilt nur vor erster Instanz.
+    expect(JSON.stringify(rechne('SZ', 'ordentlich', true, 1000).parteientschaedigung.ergebnis)).not.toContain('1500');
+  });
+  it('SZ Hinweise: Zuständigkeit, beide Rechtsmittel mit Ansätzen, Ehesachen, summarische Vorinstanz', () => {
+    for (const vf of ['vereinfacht', 'summarisch'] as const) expect(hinweis('SZ', GK, vf, false)).toMatch(/Vor dem Bezirksgericht entscheidet der Einzelrichter alle vereinfachten und summarischen Verfahren \(§ 31 Abs\. 2 lit\. c und d JG, SRSZ 231\.110\)\..*Bemessen nach Bedeutung der Sache und Zeitaufwand, höchstens 180 je Stunde \(§ 3 Abs\. 2\)\./);
+    for (const vf of ARTEN) expect(hinweis('SZ', GK, vf, false).includes('Ist das Kantonsgericht einzige kantonale Instanz (Art. 5 ZPO), gelten die Ansätze des Bezirksgerichts (§ 34).'), vf).toBe(vf === 'summarisch'); // Art. 243 Abs. 3 ZPO: dort nie vereinfacht
+    for (const vf of ARTEN) for (const rm of [false, true]) for (const sw of [50000, 'nv'] as const) {
+      expect(hinweis('SZ', GK, vf, rm, sw), `${vf} ${rm} ${sw}`).toContain('ausnahmsweise um bis zu 50 % überschritten werden (§ 3 Abs. 3)');
+      expect(hinweis('SZ', PE, vf, rm, sw), `${vf} ${rm} ${sw}`).toContain('oder muss die Anwältin oder der Anwalt an besonders zeitraubenden Beweiserhebungen oder vor einer Instanz an mehreren Verhandlungen teilnehmen, dürfen die Höchstansätze um bis zu 100 % überschritten werden (§ 16 Abs. 1)');
+    }
+    expect(hinweis('SZ', GK, 'summarisch', false)).toContain('Nichtstreitige Erbschaftsangelegenheiten: 100–5000 (§ 33 Ziff. 4a).');
+    expect(hinweis('SZ', GK, 'ordentlich', false)).toContain('Entscheidet der Einzelrichter, gilt 100–50 000 (§ 33 Ziff. 4); er ist zuständig für Familien- und Partnerschaftssachen, für Miet-, Arbeits- und Konsumentensachen sowie');
+    expect(hinweis('SZ', GK, 'ordentlich', true)).toContain('Gleicher Rahmen für Berufung und Beschwerde; Verfügungen des Präsidenten 100–10 000 (§ 34 Ziff. 8).');
+    const pe = hinweis('SZ', PE, 'summarisch', true);
+    expect(pe).toContain('(§ 11), je nach Streitwert: unter 2000: 0–900; bis 4000: 88–990; bis 10 000: 100–1200; bis 20 000: 220–1980; bis 50 000: 330–3960; bis 100 000: 660–5550; bis 1 000 000: 1100–23 760; darüber: 0,2 bis 2,1 % des Streitwerts. Beschwerde: 180–2400 (§ 12).');
+    expect(pe).toContain('zählt der vor der Berufungsinstanz noch in Frage kommende Streitwert (§ 11). Unter 2000 nennt der Tarif für die Berufung keine Untergrenze. Ehe- und Vaterschaftssachen: Berufung 200–6000 (20–60 % von § 9 Abs. 1); sind in Ehesachen zugleich güterrechtliche Ansprüche über 100 000 streitig, gelten auch dort die Ansätze nach Streitwert.');
+    expect(pe).toContain('nicht auf den Ansatz für das summarische Verfahren (§ 10); ginge man von diesem aus, wären es 60–2880.');
+    expect(hinweis('SZ', PE, 'ordentlich', true)).not.toContain('§ 10)');
+    expect(hinweis('SZ', PE, 'ordentlich', true, 'nv')).toMatch(/Berufung: 200–6000 in Ehe- und Vaterschaftssachen.*Beschwerde: 180–2400.*für die übrigen Streitigkeiten ohne bestimmten Streitwert wird die Vergütung frei bestimmt \(§ 9\)/);
+    expect(hinweis('SZ', PE, 'ordentlich', false, 'nv')).toMatch(/^1000–10 000 gilt für Ehe- und Vaterschaftssachen; .* über 100 000 streitig, gelten die Ansätze nach Streitwert \(§ 9 Abs\. 1\)\. Für die übrigen .* frei bestimmt \(§ 9 Abs\. 2\)/);
+  });
+
+  // GR: VGZ BR 320.210 Art. 3–6, 11, 12; EGzZPO BR 320.100 Art. 5, 7
+  it('GR Gerichtskosten: Art. 4 vereinfacht, Art. 5 summarisch, Art. 11/12 Rechtsmittel zusammen; Honorar nach Aufwand', () => {
+    fest('GR', GK, ['ordentlich'], false, 3000, 30000); // Art. 3 Abs. 1, unverändert
+    fest('GR', GK, ['vereinfacht'], false, 1000, 8000);
+    fest('GR', GK, ['summarisch'], false, 100, 5000);
+    fest('GR', GK, ARTEN, true, 500, 30000); // Berufung 1000–30 000, Beschwerde 500–8000
+    for (const vf of ARTEN) for (const rm of [false, true]) expect(postenText(rechne('GR', vf, rm, 50000).parteientschaedigung)).toBe('nach Aufwand'); // HV Art. 2/3
+  });
+  it('GR Hinweise: wer entscheidet, Beträge je Besetzung, Familienverfahren, besonderer Aufwand', () => {
+    const v = hinweis('GR', GK, 'vereinfacht', false);
+    expect(v).toContain('entscheidet die Einzelrichterin oder der Einzelrichter (Art. 5 Abs. 2 lit. b EGzZPO, BR 320.100): 1000–8000 (Art. 4 Abs. 1). Entscheiden drei Richterinnen oder Richter, gilt 3000–8000 (Art. 4 Abs. 2).');
+    expect(v).toContain('in der ersten Rechtsschrift beantragt, der Streitwert 10 000 übersteigt und die Eingabe nicht offensichtlich unzulässig oder unbegründet ist (Art. 5 Abs. 3 EGzZPO) oder wenn der Vorsitz es anordnet (Art. 70 Abs. 4 GOG');
+    expect(v).toContain('bis 16 000 (Art. 4 Abs. 3)');
+    for (const t of [v, hinweis('GR', GK, 'ordentlich', false)]) expect(t).toContain('ausgenommen summarische: 1000–5000 vor der Einzelrichterin oder dem Einzelrichter, 3000–8000 vor dem Kollegialgericht (Art. 6 Abs. 1 und 2)');
+    expect(hinweis('GR', GK, 'summarisch', false)).toContain('In besonders aufwendigen Verfahren bis 10 000 (Art. 5 Abs. 2). Verfahren wegen Widerhandlungen gegen gerichtliche Verbote: 100–1000 (Art. 6 Abs. 4).');
+    // Art. 2 Abs. 2 VGZ i.V.m. Art. 212 Abs. 1 ZPO: Entscheid und Vorschlag mit eigener Gebühr nur vermögensrechtlich
+    expect(SCHLICHTUNG_NV.GR.hinweis).toContain('(Art. 2 Abs. 2) gibt es nur bei vermögensrechtlichen Streitigkeiten.');
+    expect(SCHLICHTUNG_NV.GR.hinweis).not.toContain('300–3000');
+    for (const vf of ARTEN) {
+      const h = hinweis('GR', GK, vf, true);
+      expect(h).toContain('Berufung: 1000–30 000, wenn das Obergericht als Kollegialgericht entscheidet, 1000–15 000 bei einzelrichterlicher Kompetenz (Art. 11). Beschwerde: 500–8000 als Kollegialgericht, 500–4000 bei einzelrichterlicher Kompetenz (Art. 12).');
+      expect(h).toMatch(/Einzelrichterlich entscheidet das Obergericht über Beschwerden, über Berufungen gegen Entscheide im summarischen Verfahren und über Rechtsmittel, die offensichtlich .*\(Art\. 7 Abs\. 2 EGzZPO.*beantragt, der Streitwert 10 000 übersteigt und kein offensichtlicher Fall vorliegt \(Art\. 7 Abs\. 3 EGzZPO\).*bis 100 000 \(Art\. 13\)/);
+      expect(hinweis('GR', PE, vf, false)).toMatch(/nach Ermessen fest\. Es geht vom Betrag aus, .* in Rechnung stellt, .*\(Art\. 2\)\. Als üblich gelten 210–270 je Stunde bis 31\.12\.2026 und 250–320 je Stunde ab 1\.1\.2027 \(Art\. 3 Abs\. 1\), .* höchstens 2 % \(Art\. 3 Abs\. 2\)\. Die Verordnung unterscheidet nicht nach Verfahrensart oder Instanz\.$/);
+      expect(rechne('GR', vf, false, 50000).parteientschaedigung.quelle.kriterien).toContain('üblicher Stundenansatz (210–270 Fr., ab 1.1.2027 250–320 Fr.)');
+    }
+  });
+
+  // BE: VKD BSG 161.12 Art. 36–41, 44–46; PKV BSG 168.811 Art. 5, 7
+  it('BE Gerichtskosten erste Instanz: Art. 38/39 vereinfacht, Art. 40 summarisch', () => {
+    pruefe('BE', GK, ['ordentlich', 'vereinfacht'], false, [
+      [9999, 300, 2500], [10000, 900, 7500], // Art. 38 lit. a «weniger als 10'000», lit. b «10'000 bis 30'000»
+      [30000, 900, 7500], [30001, 1000, 20000], [100000, 1000, 20000], [100001, 4000, 36000], [500001, 8000, 60000], [1000001, 12000, 120000], [2000000, 12000, 120000], [3000000, 15000, 210000],
+    ]);
+    pruefe('BE', GK, ['ordentlich'], false, [['nv', 200, 10000]]); // Art. 37
+    pruefe('BE', GK, ['vereinfacht'], false, [['nv', 200, 7500]]); // Art. 39
+    fest('BE', GK, ['summarisch'], false, 100, 20000); // Art. 40
+  });
+  it('BE Gerichtskosten Rechtsmittel: Berufung Art. 44/45 und Beschwerde 300–7500 (Art. 46) zusammen', () => {
+    pruefe('BE', GK, ARTEN, true, [
+      ['nv', 200, 12000], // Art. 45: 200–12 000
+      [5000, 300, 7500], [10000, 300, 7500], [29999, 300, 7500], [30000, 300, 20000], [30001, 300, 20000], [50000, 300, 20000], [99999, 300, 20000],
+      [100000, 300, 40000], [100001, 300, 40000], [499999, 300, 40000], [500000, 300, 60000], [500001, 300, 60000], [999999, 300, 60000],
+      [1000000, 300, 120000], [1000001, 300, 120000], [1999999, 300, 120000], [2000000, 300, 140000], [3000000, 300, 210000], // 7 %
+    ]);
+  });
+  it('BE Honorar: Art. 5; summarisch 30–60 % (Abs. 3); Rechtsmittel bis zu 50 % (Art. 7), ohne Untergrenze', () => {
+    pruefe('BE', PE, ['ordentlich', 'vereinfacht'], false, [
+      [7999, 100, 3000], [8000, 1500, 7900], // «unter 8 000», «von 8 000 bis 20 000»
+      [20000, 1500, 7900], [20001, 3200, 15700], [2000000, 38500, 78700], [2000001, 0, 76000], [3000000, 0, 114000], ['nv', 400, 11800], // «bis zu 3,8%»
+    ]);
+    pruefe('BE', PE, ['summarisch'], false, [[7999, 30, 1800], [8000, 450, 4740], [50000, 960, 9420], [3000000, 0, 68400], ['nv', 120, 7080]]);
+    pruefe('BE', PE, ['ordentlich', 'vereinfacht'], true, [[7999, 0, 1500], [8000, 0, 3950], [50000, 0, 7850], [2000000, 0, 39350], [3000000, 0, 57000], ['nv', 0, 5900]]);
+    pruefe('BE', PE, ['summarisch'], true, [[8000, 0, 2370], [50000, 0, 4710], [3000000, 0, 34200], ['nv', 0, 3540]]); // 50 % von 60 %
+    const r = rechne('BE', 'ordentlich', true, 50000);
+    expect(berechneKostenrisiko(r.gerichtskosten, r.parteientschaedigung, 0).nettoBelastung).toEqual({ vonChf: 300, bisChf: 35700 }); // 20 000 + 2 × 7850
+  });
+  it('BE Hinweise: Reichweite von Art. 38, Scheidung, Berufungsstufen, bisherige Vertretung, geringer Aufwand', () => {
+    expect(hinweis('BE', GK, 'vereinfacht', false)).toContain('Art. 38 nennt Ansätze bis 30 000 Streitwert. Für das vereinfachte Verfahren bei höherem Streitwert (Art. 243 Abs. 2 ZPO) nennt der Tarif keinen eigenen Ansatz; ausgewiesen ist dort der Tarif des ordentlichen Verfahrens (Art. 36).');
+    for (const vf of ['ordentlich', 'vereinfacht'] as const) for (const sw of [50000, 'nv'] as const) expect(hinweis('BE', GK, vf, false, sw)).toContain('sinngemäss anwendbar sind: 600–12 000 (Art. 41).');
+    const o = hinweis('BE', GK, 'ordentlich', false);
+    expect(o).toContain('Bis 30 000 Streitwert gilt der Tarif des vereinfachten Verfahrens (Art. 38), darüber der des ordentlichen (Art. 36); über 2 000 000 sind es 0,5–7 % des Streitwerts. Ab 100 000 nennt der Tarif den gemeinsamen Grenzbetrag bei beiden Stufen; ausgewiesen ist dort die tiefere. Ist der Streitwert nicht schätzbar, gilt 1000–40 000 (Art. 36 Abs. 1 lit. f).');
+    for (const vf of ARTEN) {
+      const h = hinweis('BE', GK, vf, true);
+      expect(h).toContain('unter 30 000: 900–7500; unter 100 000: 1500–20 000; unter 500 000: 6000–40 000; unter 1 000 000: 8000–60 000; unter 2 000 000: 12 000–120 000; ab 2 000 000: 0,5 bis 7 % des Streitwerts; die erste Stufe beginnt bei 10 000 (Art. 44 Abs. 1). Beschwerde: 300–7500, unabhängig vom Streitwert (Art. 46 Abs. 1).');
+      expect(h).toContain('nicht schätzbar, gilt für die Berufung 1000–40 000 (Art. 44 Abs. 1 lit. g)');
+      expect(h).toContain('Mindestgebühr der Berufung unterschritten werden, wenn der Streitwert nach Art. 92 Abs. 2 ZPO ermittelt wurde (Art. 44 Abs. 2). Ob für die Berufungsgebühr der ursprüngliche oder der noch streitige Betrag zählt, sagt Art. 44 nicht.');
+      expect(hinweis('BE', GK, vf, true, 'nv')).toContain('Berufung: 200–12 000 (Art. 45). Beschwerde: 300–7500 (Art. 46 Abs. 1).');
+      expect(hinweis('BE', PE, vf, true)).toContain('Bis zu 50 % des Honorars, das der Tarif für das erstinstanzliche Verfahren vorsieht (Art. 5), soweit die bisherige Anwältin oder der bisherige Anwalt das Verfahren führt; in Beschwerdeverfahren mit geringem Aufwand bis zu 20 % (Art. 7). Nur diesen Fall regelt Art. 7. Keine Untergrenze im Tarif.');
+      expect(hinweis('BE', PE, vf, true).includes('30–60 % der Ansätze (Art. 5 Abs. 3)')).toBe(vf === 'summarisch');
+      expect(hinweis('BE', PE, vf, true).includes('Das ist eine Auslegung: Art. 7 verweist auf Art. 5, ohne einen Absatz zu nennen. Ginge man auch hier von den vollen Ansätzen aus, wären es bis zu 50 % statt bis zu 30 % davon.')).toBe(vf === 'summarisch');
+      for (const rm of [false, true]) for (const sw of [50000, 'nv'] as const) expect(hinweis('BE', GK, vf, rm, sw), `${vf} ${rm} ${sw}`).toContain('bei sehr hohem Streitwert und bei Verwendung der englischen Sprache in internationalen handelsrechtlichen Streitigkeiten (Art. 6 Abs. 4 lit. c ZPO) kann die Gebühr bis zum Doppelten des Höchstansatzes betragen (Art. 6 Abs. 1 VKD).');
+    }
+    expect(hinweis('BE', PE, 'ordentlich', false)).toContain('Über 2 000 000 Streitwert bis zu 3,8 % des Streitwerts; eine Untergrenze nennt der Tarif dort nicht');
+    expect(hinweis('BE', PE, 'summarisch', false)).toContain('Im summarischen Verfahren 30–60 % dieser Ansätze (Art. 5 Abs. 3).');
+  });
+
+  // SG: GKV sGS 941.12 Art. 10/11; EG-ZPO sGS 961.2 Art. 6, 7, 15, 16. AI: GGV GS 173.810 Art. 10–13, 15; EG ZPO GS 270.000
+  // Art. 4, 7, 9. AR: Gebührenordnung bGS 233.3 Art. 14–20; JG bGS 145.31 Art. 14, 24, 25.
+  it('SG, AI, AR Gerichtskosten: Ansatz der Behörde, die bei der Verfahrensart entscheidet', () => {
+    fest('SG', GK, ['ordentlich'], false, 500, 6000); // Ziff. 121, unverändert
+    fest('SG', GK, ['vereinfacht'], false, 500, 5000); // Ziff. 111
+    fest('SG', GK, ['summarisch'], false, 200, 3000); // Ziff. 112
+    fest('SG', GK, ['ordentlich', 'vereinfacht'], true, 300, 8000); // Kammer 800–8000 (Ziff. 221), Einzelrichter 300–5000 (Ziff. 211)
+    fest('SG', GK, ['summarisch'], true, 300, 5000); // beide Rechtsmittel Einzelrichter
+    fest('AI', GK, ['ordentlich'], false, 500, 6000); // Art. 11 lit. a, unverändert
+    fest('AI', GK, ['vereinfacht'], false, 300, 5000); // Art. 10 lit. a
+    fest('AI', GK, ['summarisch'], false, 200, 3000); // Art. 10 lit. b
+    fest('AI', GK, ['ordentlich'], true, 800, 8000); // Art. 13 lit. a
+    fest('AI', GK, ['vereinfacht', 'summarisch'], true, 300, 5000); // Art. 12 lit. a
+    fest('AR', GK, ['ordentlich'], false, 100, 5000); // Art. 17 lit. b, unverändert
+    fest('AR', GK, ['vereinfacht', 'summarisch'], false, 30, 1500); // Art. 14 Abs. 1
+    fest('AR', GK, ['ordentlich'], true, 100, 5000); // Beschluss 100–3000, Urteil 200–5000 (Art. 19)
+    fest('AR', GK, ['vereinfacht', 'summarisch'], true, 30, 2000); // Art. 16 Abs. 1
+  });
+  it('SG, AI, AR Honorar: Prozentsätze nur auf das Honorar nach Streitwert, ohne Streitwert Zeitaufwand ohne Faktor', () => {
+    // SG 50 000: 3500 + 9 % = 8000; AI/AR 50 000: 1850 + 12,3 % = 8000
+    for (const k of ['SG', 'AI', 'AR'] as const) {
+      pruefe(k, PE, ['ordentlich', 'vereinfacht'], false, [[50000, 8000, 8000]]);
+      pruefe(k, PE, ['summarisch'], false, [[50000, 800, k === 'SG' ? 4800 : 4000]]);
+      pruefe(k, PE, ARTEN, true, [[50000, 1600, 6000]]); // 20 % schriftlich bis 75 % mündlich
+      for (const vf of ARTEN) for (const rm of [false, true]) {
+        const r = rechne(k, vf, rm, 'nv');
+        expect(postenText(r.parteientschaedigung)).toBe('nach Aufwand');
+        expect(JSON.stringify(prozesskostenBericht(r)), `${k} ${vf} ${rm}`).not.toMatch(/Faktor|Modifikator/);
+        expect(r.hinweise.some((h) => h.startsWith('Parteientschädigung, '))).toBe(false);
+        // In Prozent, je Fall nur der Artikel, der gilt (Summarverfahren oder Rechtsmittel)
+        const e = rechne(k, vf, rm, 50000);
+        expect(JSON.stringify(prozesskostenBericht(e)), `${k} ${vf} ${rm}`).not.toMatch(/Faktor|Modifikator/);
+        const norm = { SG: ['Art. 16, sGS 963.75', 'Art. 26 Abs. 1, sGS 963.75'], AI: ['Art. 11, GS 177.410', 'Art. 26, GS 177.410'], AR: ['Art. 10 Abs. 1, bGS 145.53', 'Art. 20, bGS 145.53'] }[k][rm ? 1 : 0];
+        expect(e.hinweise.filter((h) => h.startsWith('Parteientschädigung, '))).toEqual(!rm && vf !== 'summarisch' ? []
+          : [`Parteientschädigung, ${rm ? 'Rechtsmittelinstanz: 20–75' : `summarisches Verfahren: ${k === 'SG' ? '10–60' : '10–50'}`} % ${rm ? 'des Honorars, das der Tarif für die erste Instanz vorsieht' : 'des mittleren Honorars'} (${norm}), nicht abschliessend verifiziert.`]);
+      }
+    }
+  });
+  it('BE Honorar summarisch: Satz in Prozent mit Art. 5 Abs. 3 PKV, mit und ohne Streitwert', () => {
+    for (const sw of [50000, 'nv'] as const) expect(rechne('BE', 'summarisch', false, sw).hinweise).toContain('Parteientschädigung, summarisches Verfahren: 30–60 % des Honorars nach Art. 5 Abs. 1 und 2 (Art. 5 Abs. 3, BSG 168.811), nicht abschliessend verifiziert.');
+  });
+  it('Handelsgericht BE und SG: eigene Ansätze genannt, ausgewiesen bleibt der ordentliche Tarif (RV-111); ZH und AG wie bisher', () => {
+    const h = (kanton: 'BE' | 'SG' | 'ZH' | 'AG') => berechneProzesskosten({ kanton, streitwertCHF: 80000, phase: 'entscheid', materie: 'allgemein', instanz: 'handelsgericht' }).hinweise.join(' ');
+    expect(h('SG')).toMatch(/Gerichtskosten 1000–15 000, nach Streitwert erhöht \(Art\. 10 Ziff\. 321 und Art\. 11 GKV, .*um 20 % höheres mittleres Honorar \(Art\. 15 HonO, .*Ausgewiesen ist hier trotzdem der ordentliche/);
+    expect(h('BE')).toMatch(/eigene Gerichtskosten je nach Streitwert \(Art\. 42 VKD, .*Ausgewiesen ist hier trotzdem der ordentliche/);
+    for (const k of ['BE', 'SG', 'ZH', 'AG'] as const) expect(h(k).includes('Es gilt der ordentliche erstinstanzliche Tarif.'), k).toBe(k === 'ZH' || k === 'AG');
+  });
+  it('SG Schlichtung: 100–600 nur bei Säumnis der klagenden Partei (Art. 8 Ziff. 3 GKV), mit und ohne Streitwert', () => {
+    for (const t of [SCHLICHTUNG.SG, SCHLICHTUNG_NV.SG]) expect(t.hinweis).toContain('Einigung, Säumnis der klagenden Partei oder Rückzug 100–600');
+  });
+  it('SG, AI, AR Hinweise: Zuständigkeit, andere Besetzung mit Betrag, Scheidung, Honorar im Rechtsmittelverfahren', () => {
+    const sv = hinweis('SG', GK, 'vereinfacht', false);
+    expect(sv).toContain('entscheidet im vereinfachten Verfahren (Art. 6 Abs. 1 lit. b EG-ZPO, sGS 961.2). Ist in Ehesachen oder bei eingetragener Partnerschaft das Kreisgericht als Kollegialgericht zuständig (Art. 7 Abs. 2 EG-ZPO), gilt 500–6000 (Art. 10 Ziff. 121).');
+    expect(hinweis('SG', GK, 'summarisch', false)).toMatch(/\(Art\. 6 Abs\. 1 lit\. a EG-ZPO.*Familienrichter \(Art\. 7 Abs\. 1 lit\. b EG-ZPO\)\. Im Zuständigkeitsbereich des Handelsgerichts .*: 300–3000 \(Art\. 10 Ziff\. 312\)/);
+    expect(hinweis('SG', GK, 'ordentlich', true)).toMatch(/Berufung: 800–8000, es entscheidet eine Kammer .*\(Art\. 10 Ziff\. 221; Art\. 16 Abs\. 1 EG-ZPO.*Beschwerde: 300–5000, es entscheidet die Einzelrichterin .*\(Art\. 10 Ziff\. 211; Art\. 15 Abs\. 1 lit\. b EG-ZPO\)/);
+    expect(hinweis('SG', GK, 'summarisch', true)).toContain('über Berufungen gegen Entscheide im summarischen Verfahren und über Beschwerden (Art. 15 Abs. 1 EG-ZPO, sGS 961.2); für beide gilt derselbe Rahmen.');
+    expect(hinweis('AI', GK, 'vereinfacht', false)).toContain('(Art. 4 Abs. 1 Ziff. 2 EG ZPO, GS 270.000)');
+    expect(hinweis('AI', GK, 'summarisch', false)).toContain('(Art. 4 Abs. 1 Ziff. 1 EG ZPO, GS 270.000)');
+    expect(hinweis('AI', GK, 'ordentlich', true)).toContain('entscheidet der Kantonsgerichtspräsident (Art. 7 Abs. 1 Ziff. 2 EG ZPO): 300–5000 (Art. 12 lit. a).');
+    expect(hinweis('AI', GK, 'vereinfacht', true)).toContain('Gegen Entscheide des Bezirksgerichtspräsidenten entscheidet der Kantonsgerichtspräsident (Art. 7 Abs. 1 Ziff. 2 EG ZPO, GS 270.000).');
+    expect(hinweis('AR', GK, 'vereinfacht', false)).toMatch(/alle vereinfachten und summarischen Verfahren \(Art\. 14 Abs\. 1 lit\. a und c JG, bGS 145\.31\)\. In Scheidungssachen: 500–6000 \(Art\. 14 Abs\. 2\)/);
+    expect(hinweis('AR', GK, 'vereinfacht', true)).toMatch(/\(Art\. 25 Abs\. 1 lit\. a JG, bGS 145\.31\)\. In Scheidungssachen: 500–6000 \(Art\. 16 Abs\. 2\)/);
+    expect(hinweis('AR', GK, 'ordentlich', true)).toMatch(/200–5000 für ein Urteil oder einen Vorentscheid \(Art\. 19 lit\. b\), 100–3000 für einen Beschluss \(Art\. 19 lit\. a\).*30–2000, in Scheidungssachen 500–6000 \(Art\. 16\)/);
+    // Art. 14 Abs. 2 und 16 Abs. 2 GebO unterscheiden nicht nach Verfahrensart: auch summarisch
+    for (const sw of [50000, 'nv'] as const) for (const [rm, art] of [[false, 14], [true, 16]] as const) expect(hinweis('AR', GK, 'summarisch', rm, sw)).toContain(`In Scheidungssachen: 500–6000 (Art. ${art} Abs. 2). Ob dazu auch vorsorgliche Massnahmen im Scheidungsverfahren (Art. 276 ZPO) zählen, sagt die Gebührenordnung nicht.`);
+    expect(hinweis('AR', PE, 'summarisch', false)).toContain('Art. 10 Abs. 2 behält Art. 68 Abs. 1 der Gebührenverordnung zum Bundesgesetz über Schuldbetreibung und Konkurs vor; deren geltende Fassung enthält diese Bestimmung nicht mehr.');
+    for (const vf of ARTEN) for (const sw of [50000, 'nv'] as const) {
+      expect(hinweis('AI', GK, vf, false, sw).includes('Wer über eine Scheidungsklage entscheidet, ist offen:'), vf).toBe(vf === 'vereinfacht');
+      expect(hinweis('AI', GK, vf, true, sw).includes('Hat über eine Scheidungsklage das Bezirksgericht als Kollegialgericht entschieden, gilt 800–8000 (Art. 13 lit. a).'), vf).toBe(vf === 'vereinfacht');
+    }
+    expect(hinweis('AI', GK, 'vereinfacht', false)).toMatch(/vereinfachte Verfahren \(Art\. 291 Abs\. 3 ZPO\).*nur für Scheidungen auf gemeinsames Begehren \(Art\. 4 Abs\. 1 Ziff\. 3 EG ZPO\)\. .* gilt 500–6000 \(Art\. 11 lit\. a\)/);
+    const familie = { SG: /1500–10 000 für Ehescheidung.*1000–7500 für Vaterschaft/, AI: /1500–10 000 für Ehescheidung.*1000–7500 für Vaterschaft/, AR: /Ehe- und Verwandtschaftssachen .* 1200–6500/ };
+    const zusammen = { SG: '2–45 %', AI: '2–37,5 %', AR: '2–37,5 %' };
+    for (const k of ['SG', 'AI', 'AR'] as const) {
+      for (const vf of ARTEN) for (const rm of [false, true]) for (const sw of [50000, 'nv'] as const) expect(hinweis(k, PE, vf, rm, sw)).toMatch(familie[k]);
+      for (const vf of ARTEN) for (const sw of [50000, 'nv'] as const) expect(hinweis(k, PE, vf, true, sw)).toContain('20–50 % im schriftlichen Verfahren, 40–75 % mit mündlicher Verhandlung');
+      expect(hinweis(k, PE, 'summarisch', true)).toContain(`dann wären es zusammen ${zusammen[k]} des mittleren Honorars`);
+      expect(hinweis(k, PE, 'ordentlich', true)).not.toContain('dann wären es zusammen');
+      expect(hinweis(k, PE, 'summarisch', false)).toContain(`Im summarischen Verfahren ${k === 'SG' ? '10–60' : '10–50'} % des mittleren Honorars`);
+      expect(hinweis(k, PE, 'summarisch', false, 'nv')).toContain('für das Honorar nach Zeitaufwand nennt er keine');
+    }
+    for (const k of ['SG', 'AI'] as const) expect(hinweis(k, PE, 'ordentlich', true)).toContain('Als Streitwert zählt der Umfang der Anfechtung');
+  });
+  it('SG, AI, AR: Erhöhung nach Streitwert mit Beträgen offengelegt, als nicht eingerechnet, nur mit Streitwert (Art. 11 GKV, Art. 15 GGV, Art. 20 GebO)', () => {
+    const text = (h: string) => /über 50 000 auf (?:höchstens 200 %|das Doppelte) \(Obergrenze ([\d ]+)\), über 100 000 auf (?:höchstens 300 %|das Dreifache) \(Obergrenze ([\d ]+)\), für je weitere 250 000 um .*Im ausgewiesenen Rahmen ist das nicht eingerechnet\./.exec(h)?.slice(1).map((x) => Number(x.replace(' ', '')));
+    // Höchstansatz ×2 und ×3
+    const soll: [Kt, Vf, boolean, number][] = [['SG', 'ordentlich', false, 6000], ['SG', 'vereinfacht', false, 5000], ['SG', 'ordentlich', true, 8000], ['SG', 'summarisch', true, 5000],
+      ['AI', 'ordentlich', false, 6000], ['AI', 'vereinfacht', false, 5000], ['AI', 'ordentlich', true, 8000], ['AI', 'vereinfacht', true, 5000],
+      ['AR', 'ordentlich', false, 5000], ['AR', 'vereinfacht', false, 1500], ['AR', 'summarisch', false, 1500], ['AR', 'ordentlich', true, 5000], ['AR', 'summarisch', true, 2000]];
+    for (const [k, vf, rm, h] of soll) {
+      expect(text(hinweis(k, GK, vf, rm)), `${k} ${vf} ${rm}`).toEqual([2 * h, 3 * h]);
+      expect(hinweis(k, GK, vf, rm, 'nv')).not.toContain('Nach Streitwert');
+      if (k === 'AI') expect(hinweis(k, GK, vf, rm)).toContain('Höchstrahmen 90 000; bei Streitwerten über 1 000 000 oder in besonders aufwendigen Fällen 360 000');
+    }
+    for (const k of ['SG', 'AI'] as const) {
+      expect(hinweis(k, GK, 'summarisch', false)).toMatch(/auch für Summarentscheide gilt, sagt der Tarif nicht ausdrücklich; .* über 50 000 bei 6000, über 100 000 bei 9000 und stiege für je weitere 250 000 um 3000/);
+      expect(hinweis(k, GK, 'summarisch', false, 'nv')).not.toMatch(/Summarentscheide gilt|250 000/); // ohne Streitwert keine Erhöhung
+    }
+    for (const k of ['SG', 'AI', 'AR'] as const) for (const vf of ARTEN) for (const rm of [false, true]) {
+      const hat = (sw: Sw) => /Über 50 000 Streitwert kann die Obergrenze steigen \(Art\. (11 GKV|15 GGV|20 Gebührenordnung)\); das ist nicht eingerechnet/.test(rechne(k, vf, rm, sw).gerichtskosten.vermerk ?? '');
+      expect([hat(50000), hat(50001), hat('nv')], `${k} ${vf} ${rm}`).toEqual([false, !(vf === 'summarisch' && !rm && k !== 'AR'), false]);
+    }
+  });
+
+  it('Rechtsmittel mit zwei Rahmen: wann Berufung und wann Beschwerde (Art. 308, 309, 319 ZPO); betreibungsrechtliche Summarsachen nach Bundestarif', () => {
+    const faelle: [Kt, Posten, readonly Vf[]][] = [['SZ', PE, ARTEN], ['GR', GK, ARTEN], ['BE', GK, ARTEN], ['SG', GK, ['ordentlich', 'vereinfacht']]];
+    for (const [k, posten, vfs] of faelle) for (const vf of vfs) for (const sw of [50000, 'nv'] as const) {
+      const h = hinweis(k, posten, vf, true, sw);
+      expect(h, `${k} ${vf} ${sw}`).toMatch(/^Ausgewiesen ist der Rahmen von Berufung und Beschwerde zusammen.*Nur die Beschwerde steht offen .*Art\. 309 ZPO.*Art\. 319 lit\. b ZPO/);
+      expect(h.includes('zuletzt aufrechterhaltenen Rechtsbegehren vor erster Instanz mindestens 10 000 betrugen (Art. 308 Abs. 2 ZPO)')).toBe(sw !== 'nv');
+      expect(rechne(k, vf, true, sw)[posten].vermerk).toContain('von Berufung und Beschwerde zusammen');
+    }
+    for (const k of SECHS) for (const vf of ARTEN) for (const sw of [50000, 'nv'] as const) {
+      expect(hinweis(k, GK, vf, false, sw).includes('(Art. 251 ZPO) gilt statt dieses Rahmens der Bundestarif (Art. 48 ff. GebV SchKG)'), `${k} ${vf}`).toBe(vf === 'summarisch');
+      expect(hinweis(k, GK, vf, true, sw).includes('höchstens das Anderthalbfache der für die Vorinstanz zulässigen Gebühr (Art. 61 Abs. 1 GebV SchKG)'), `${k} ${vf}`).toBe(vf === 'summarisch');
+    }
+  });
+  it('Vermerk, wo der Rahmen bei 0 beginnt: BE Honorar über 2 Millionen, SZ Berufung unter 2000', () => {
+    const v = (k: Kt, vf: Vf, rm: boolean, sw: Sw) => rechne(k, vf, rm, sw).parteientschaedigung.vermerk;
+    for (const vf of ARTEN) {
+      expect(v('BE', vf, false, 2000000)).toBeUndefined();
+      expect(v('BE', vf, false, 2000001)).toBe('BE, Parteientschädigung über 2 000 000 Streitwert: Der Tarif nennt nur eine Obergrenze (Art. 5 PKV), darum beginnt der Rahmen bei 0.');
+      expect(v('SZ', vf, true, 1999)).toContain('Unter 2000 Streitwert nennt der Tarif für die Berufung keine Untergrenze, darum beginnt der Rahmen bei 0.');
+      for (const sw of [2000, 'nv'] as const) expect(v('SZ', vf, true, sw)).not.toContain('bei 0');
+    }
+  });
+
+  const alle = () => SECHS.flatMap((kanton) => (['schlichtung', 'entscheid'] as const).flatMap((phase) => (['erstinstanz', 'rechtsmittel', 'handelsgericht'] as const).flatMap((instanz) => ARTEN.flatMap((verfahren) =>
+    [false, true].flatMap((nv) => (['allgemein', 'arbeit', 'gleichstellung', 'miete_pacht'] as const).map((materie) =>
+      berechneProzesskosten({ kanton, phase, instanz, verfahren, materie, nichtVermoegensrechtlich: nv, streitwertCHF: nv ? 0 : 20000 })))))));
+  it('Karte und Bericht: derselbe Tarifhinweis, je ausgewiesenem Posten genau einer; kein Hinweis oder Vermerk zu Kostenlosem (Art. 113/114 ZPO)', () => {
+    let ohne = 0;
+    for (const r of alle()) {
+      const { warnungen } = prozesskostenBericht(r);
+      for (const [titel, p] of [['Gerichtskosten', r.gerichtskosten], ['Parteientschädigung', r.parteientschaedigung]] as const) {
+        expect(warnungen.filter((w) => w.startsWith(`Tarif ${titel}:`)), `${r.kanton} ${titel}`).toEqual(p.kostenlos ? [] : [`Tarif ${titel}: ${p.quelle.hinweis}`]);
+        if (!p.kostenlos) continue;
+        ohne++;
+        expect(p.vermerk).toBeUndefined();
+        expect(r.hinweise.some((h) => h.includes('eigener Tarif des Kantons') && h.includes(titel))).toBe(false);
+      }
+    }
+    expect(ohne).toBeGreaterThan(200);
+    const bger = berechneProzesskosten({ kanton: 'SZ', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', instanz: 'bundesgericht' });
+    expect(prozesskostenBericht(bger).warnungen.some((w) => w.startsWith('Tarif '))).toBe(false);
+  });
+  it('kein interner Vermerk und keine Kürzel in den Tarifhinweisen der sechs Kantone', () => {
+    const intern = /Audit|Re-Verifikation|korrigiert|n\.-verm\.|Abgeleitet:|wortgetreu|QS-GP|Verfallskandidat|bestätigt|→|±|>\d|\bMio max\b/;
+    expect('Nächstliegender n.-verm.-Posten').toMatch(intern); // Gegenprobe: das Muster greift
+    for (const r of alle()) for (const p of [r.gerichtskosten, r.parteientschaedigung]) expect(`${p.quelle.hinweis} ${p.vermerk ?? ''}`).not.toMatch(intern);
+    for (const tabelle of [GERICHTSKOSTEN, GERICHTSKOSTEN_NV, PARTEIENTSCHAEDIGUNG, PARTEIENTSCHAEDIGUNG_NV, SCHLICHTUNG, SCHLICHTUNG_NV]) for (const k of SECHS) expect(tabelle[k].hinweis, k).not.toMatch(intern);
+  });
+  it('Erlass je Posten im Satz zum eigenen Tarif, wo Gebühr und Honorar in zwei Erlassen stehen', () => {
+    const satz = (k: Kt, vf: Vf, rm: boolean) => rechne(k, vf, rm, 50000).hinweise.find((h) => h.includes('eigener Tarif des Kantons'));
+    expect(satz('SZ', 'summarisch', false)).toBe('Vor erster Instanz, summarisches Verfahren: eigener Tarif des Kantons SZ: Gerichtskosten § 33 Ziff. 4 (Einzelrichter), SRSZ 173.111; Parteientschädigung § 10, SRSZ 280.411; nicht abschliessend verifiziert.');
+    expect(satz('GR', 'vereinfacht', false)).toBe('Vor erster Instanz, vereinfachtes Verfahren: eigener Tarif des Kantons GR (BR 320.210): Gerichtskosten Art. 4; nicht abschliessend verifiziert.');
+    const frei = berechneProzesskosten({ kanton: 'SZ', streitwertCHF: 50000, phase: 'entscheid', materie: 'gleichstellung', verfahren: 'summarisch' });
+    expect(frei.hinweise.find((h) => h.includes('eigener Tarif'))).toContain('Kantons SZ (SRSZ 280.411): Parteientschädigung § 10;');
+  });
+
+  it('Unter- und Obergrenzen steigen mit dem Streitwert (Raster); Ausnahmen nur, wo der Tarif selbst fällt', () => {
+    const raster = [0, 1999, 2000, 4000, 4001, 5000, 5001, 7999, 8000, 9999, 10000, 10001, 20000, 20001, 29999, 30000, 30001, 50000, 50001, 99999, 100000, 100001, 300000, 300001, 499999, 500000, 500001, 600001, 999999, 1000000, 1000001, 1140000, 1999999, 2000000, 2000001, 2080000, 2400000, 5000000, 20000000];
+    // Einzeltest unten. [Kanton, Posten, Seite, von (ausschliesslich), bis (ausschliesslich)]
+    const ausnahmen: [Kt, Posten, 0 | 1, number, number][] = [
+      ['SZ', PE, 1, 1000000, 1140000], ['BE', PE, 1, 2000000, 2080000], ['BE', PE, 0, 2000000, Infinity], ['BE', GK, 0, 2000000, 2400000],
+      ['SZ', PE, 0, -1, 2000], // § 8 Abs. 1 GebT: unter 2000 keine Untergrenze (nicht beziffert)
+    ];
+    for (const k of SECHS) for (const rm of [false, true]) for (const vf of ARTEN) for (const posten of [GK, PE] as const) {
+      if (k === 'GR' && posten === PE) continue; // nach Aufwand
+      for (const seite of [0, 1] as const) {
+        const w = raster.filter((sw) => !ausnahmen.some(([ak, ap, as, von, bis]) => ak === k && ap === posten && as === seite && sw > von && sw < bis)).map((sw) => grenzen(rechne(k, vf, rm, sw)[posten])[seite]!);
+        expect(w.every(Number.isFinite), `${k} ${posten} ${vf} ${rm}`).toBe(true);
+        expect(w, `${k} ${posten} ${vf} ${rm} ${seite}`).toEqual([...w].sort((a, b) => a - b));
+      }
+    }
+  });
+  it('Ausnahmen: wo der Tarif an der Stufengrenze fällt (§ 8 GebT SZ; Art. 36 VKD und Art. 5 PKV BE)', () => {
+    pruefe('SZ', PE, ['ordentlich'], false, [[1000000, 5500, 39600], [1100000, 11000, 38500], [1140000, 11400, 39900]]); // 3,5 % von 1,1 Mio.
+    pruefe('SZ', PE, ['ordentlich'], true, [[1000000, 180, 23760], [1100000, 180, 23100], [1140000, 180, 23940]]); // 2,1 %
+    pruefe('BE', PE, ['ordentlich'], false, [[2000000, 38500, 78700], [2050000, 0, 77900], [2080000, 0, 79040]]); // 3,8 %
+    pruefe('BE', GK, ['ordentlich', 'vereinfacht'], false, [[2000000, 12000, 120000], [2200000, 11000, 154000], [2400000, 12000, 168000]]); // 0,5–7 %
+  });
+  it('ohne Vermögensinteresse wirkt der Streitwert nicht; Schlichtung und Handelsgericht ohne eigenen Verfahrenstarif', () => {
+    for (const kanton of SECHS) for (const verfahren of ARTEN) for (const instanz of ['erstinstanz', 'rechtsmittel'] as const) {
+      const e = { kanton, materie: 'allgemein', instanz, verfahren } as const;
+      const [a, b] = [0, 5000000].map((streitwertCHF) => berechneProzesskosten({ ...e, streitwertCHF, nichtVermoegensrechtlich: true, phase: 'entscheid' }));
+      expect([a.gerichtskosten, a.parteientschaedigung], `${kanton} ${instanz} ${verfahren}`).toEqual([b.gerichtskosten, b.parteientschaedigung]);
+      expect(berechneProzesskosten({ ...e, streitwertCHF: 300000, phase: 'schlichtung' })).toEqual(berechneProzesskosten({ kanton, streitwertCHF: 300000, phase: 'schlichtung', materie: 'allgemein' }));
+    }
+    for (const kanton of ['BE', 'SG'] as const) for (const vf of ARTEN) expect(grenzen(rechne(kanton, vf, false, 300000, 'handelsgericht').gerichtskosten)).toEqual(grenzen(rechne(kanton, 'ordentlich', false, 300000).gerichtskosten));
   });
 });
