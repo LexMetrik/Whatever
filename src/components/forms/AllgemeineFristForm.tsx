@@ -71,12 +71,64 @@ const DISCLAIMER_STPO =
 // Mechanik-Presets seit FE-3 in lib/allgemeineFrist.ts (MECHANIK_PRESETS) —
 // der Preset-Index des Tagerechners listet sie von dort (§5).
 
-export function AllgemeineFristForm({ live, onStpo, ausStpo = false, onPreset, regimeStand }: {
+/** Womit ein Voll-Formular gerade rechnet. `regime`: Name des Regimes; `dauer` als Text, wenn das Preset
+ *  zwei Fristen rechnet; `endeISO` fehlt, solange nichts gerechnet wird. */
+export type HierGerechnet = {
+  regime: string; start: string; dauer: { laenge: number; einheit: Einheit } | string; kanton: Kanton; endeISO?: string;
+};
+
+const EINZAHL: Record<Einheit, string> = { tage: 'Tag', wochen: 'Woche', monate: 'Monat', jahre: 'Jahr' };
+
+/** RV-104: Was hier anders gerechnet wird als im einfachen Rechner oben, steht sichtbar da — aus dem Vergleich der
+ *  Werte, nicht aus der Bedienfolge abgeleitet (so kann keine Folge still abweichen). Alle drei Reiter. */
+export function AbweichungVonOben({ live, obenLeer, vorweg, hier, stattKanton, endeObenISO, schluss }: {
+  live: EinfacheFristMeldung;
+  /** Oben steht gerade kein Ergebnis (z. B. leere Dauer): `live` ist dann die letzte GÜLTIGE Eingabe, kein Vergleichswert. */
+  obenLeer: boolean;
+  vorweg: string[];
+  hier: Pick<HierGerechnet, 'start' | 'dauer' | 'kanton' | 'endeISO'>;
+  stattKanton?: string;
+  /** Fristende oben; verglichen nur, wenn sonst nichts abweicht (weitere Angaben des Formulars, z. B. Hemmung). */
+  endeObenISO?: string;
+  schluss?: string;
+}) {
+  if (obenLeer) {
+    return (
+      <p className="lc-notice text-body-s">
+        Im einfachen Rechner oben ist die Eingabe unvollständig oder ungültig; dort wird nichts gerechnet. Hier gilt,
+        was in diesem Formular steht.
+      </p>
+    );
+  }
+  const datum = (iso: string) => iso.split('-').reverse().join('.') || 'leer';
+  const text = (d: HierGerechnet['dauer']) => (typeof d === 'string' ? d
+    : `${d.laenge} ${d.laenge === 1 ? EINZAHL[d.einheit] : EINHEITEN.find((e) => e.code === d.einheit)?.label}`);
+  const { werte } = live;
+  const teile = [...vorweg];
+  if (hier.start !== werte.start) teile.push(`Datum oben ${datum(werte.start)}, hier ${datum(hier.start)}`);
+  if (text(hier.dauer) !== text(werte)) teile.push(`Dauer oben ${text(werte)}, hier ${text(hier.dauer)}`);
+  if (stattKanton) teile.push(stattKanton);
+  else if (hier.kanton !== werte.kanton) teile.push(`Kanton oben ${werte.kanton}, hier ${hier.kanton}`);
+  if (teile.length === 0 && endeObenISO && hier.endeISO && hier.endeISO !== endeObenISO) {
+    teile.push(`Fristende oben ${datum(endeObenISO)}, hier ${datum(hier.endeISO)} wegen weiterer Angaben in diesem Formular`);
+  }
+  if (teile.length === 0) return null;
+  return (
+    <p className="lc-notice text-body-s">
+      Abweichend vom einfachen Rechner oben: {teile.join('; ')}. {schluss
+        ?? 'Hier gilt die gewählte Voreinstellung bzw. was in diesem Formular steht.'}
+    </p>
+  );
+}
+
+export function AllgemeineFristForm({ live, obenLeer = false, onStpo, ausStpo = false, onPreset, regimeStand }: {
   /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die oben
    *  BERÜHRTEN Felder überschreiben die geteilten Felder hier, damit der
    *  Rechenweg automatisch mitrechnet. `regimeNr` zählt die Regime-Wahlen
    *  oben (RV-104); ohne sie zählt der Wert von `ferien`. */
   live?: EinfacheFristMeldung & { regimeNr?: number };
+  /** Oben steht gerade kein Ergebnis (`live` ist dann überholt). */
+  obenLeer?: boolean;
   /** RV-104: meldet dem Tagerechner, ob das Formular im StPO-Modus steht bzw. ihn durch ein Preset verlassen hat … */
   onStpo?: (stpo: boolean, verlassen: boolean) => void;
   /** … und kommt nach einer Preset-Wahl über die Suche (Neu-Montage) zurück: davor galt die StPO. */
@@ -217,23 +269,12 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false, onPreset, r
     if (geaendert) setForm(n);
   }
 
-  // RV-104: Was hier anders gerechnet wird als oben, steht sichtbar da — aus dem Vergleich der Werte,
-  // nicht aus der Bedienfolge abgeleitet (so kann keine Folge still abweichen).
-  const datum = (iso: string) => iso.split('-').reverse().join('.');
-  const dauerText = (w: { laenge: number; einheit: Einheit }) => `${w.laenge} ${EINHEITEN.find((e) => e.code === w.einheit)?.label}`;
-  const abweichungen: string[] = [];
-  if (live) {
-    const { werte, ferien } = live;
-    if (ferien !== (stpo ? 'stpo' : 'keine')) {
-      abweichungen.push(`oben «${FERIEN_OPTIONEN.find((o) => o.code === ferien)!.label}», hier ${frist.norm}`);
-    }
-    if (form.fristart === 'vertraglich') abweichungen.push('hier Vertragsfrist (Samstag verschiebt nicht)');
-    if (form.start !== werte.start) abweichungen.push(`Datum oben ${datum(werte.start)}, hier ${datum(form.start) || 'leer'}`);
-    if (form.laenge !== werte.laenge || form.einheit !== werte.einheit) abweichungen.push(`Dauer oben ${dauerText(werte)}, hier ${dauerText(form)}`);
-    if (!form.feiertageVerschieben) {
-      abweichungen.push(form.wochenendeVerschieben ? 'hier ohne Verschiebung bei Feiertagen' : 'hier ohne Verschiebung auf den nächsten Werktag');
-    } else if (form.kanton !== werte.kanton) abweichungen.push(`Kanton oben ${werte.kanton}, hier ${form.kanton}`);
+  // RV-104: Regime-Teil des Abweichungs-Hinweises (Werte vergleicht AbweichungVonOben).
+  const vorweg: string[] = [];
+  if (live && live.ferien !== (stpo ? 'stpo' : 'keine')) {
+    vorweg.push(`oben «${FERIEN_OPTIONEN.find((o) => o.code === live.ferien)!.label}», hier ${frist.norm}`);
   }
+  if (form.fristart === 'vertraglich') vorweg.push('hier Vertragsfrist (Samstag verschiebt nicht)');
 
   // P1.3 Validierung (sichtbare Meldungen statt stillem Verhalten)
   const fehler: string[] = [];
@@ -389,14 +430,14 @@ export function AllgemeineFristForm({ live, onStpo, ausStpo = false, onPreset, r
                 ? 'Die gewählte Voreinstellung rechnet nicht nach der StPO.'
                 : 'Eine frühere Voreinstellung hat die Fristart «Strafprozessuale Frist (StPO)» verlassen.'}{' '}
               Für eine Frist im Strafverfahren unter «Fristart» wieder «Strafprozessuale Frist (StPO)» wählen.
-              {live?.ferien === 'stpo' && ' Der einfache Rechner oben rechnet weiter nach der StPO.'}
+              {live?.ferien === 'stpo' && !obenLeer && ' Der einfache Rechner oben rechnet weiter nach der StPO.'}
             </p>
           )}
-          {abweichungen.length > 0 && (
-            <p className="lc-notice text-body-s">
-              Abweichend vom einfachen Rechner oben: {abweichungen.join('; ')}. Hier gilt die gewählte Voreinstellung
-              bzw. was in diesem Formular steht.
-            </p>
+          {live && (
+            <AbweichungVonOben live={live} obenLeer={obenLeer} vorweg={vorweg}
+              hier={{ start: form.start, dauer: form, kanton: form.kanton }}
+              stattKanton={form.feiertageVerschieben ? undefined
+                : form.wochenendeVerschieben ? 'hier ohne Verschiebung bei Feiertagen' : 'hier ohne Verschiebung auf den nächsten Werktag'} />
           )}
           {famHinweis && (
             <p className="lc-notice text-body-s">{famHinweis}</p>

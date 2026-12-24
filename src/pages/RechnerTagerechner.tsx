@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { EinfacheFristForm } from '../components/forms/EinfacheFristForm';
 import { FristKalenderKompakt, type FristMarkierung } from '../components/forms/FristKalenderKompakt';
 import { EINHEITEN, FERIEN_OPTIONEN, type EinfacheFristMeldung, type Ferien } from '../components/forms/einfacheFristTexte';
-import { AllgemeineFristForm } from '../components/forms/AllgemeineFristForm';
+import { AbweichungVonOben, AllgemeineFristForm, type HierGerechnet } from '../components/forms/AllgemeineFristForm';
 import { ZpoFristenForm } from '../components/forms/ZpoFristenForm';
 import { SchkgFristenForm } from '../components/forms/SchkgFristenForm';
 import { RechnerKopf } from '../components/layout/RechnerKopf';
@@ -54,6 +54,11 @@ const FERIEN_VERFAHREN: Partial<Record<Ferien, Verfahren>> = {
   keine: 'allgemein', stpo: 'allgemein', zpo: 'zpo', schkg: 'schkg',
 };
 
+/** Formular unten, das genau so rechnet wie die Ferien-Wahl oben (Name wie im Hinweis `vergleich`). */
+const REGIME_WIE_OBEN: Partial<Record<Ferien, string>> = {
+  zpo: 'Zivilprozess (ZPO)', schkg: 'Betreibung (SchKG)', bgg: 'Bundesgericht (BGG)',
+};
+
 const DAUER = ['laenge', 'einheit'] as const;
 
 // FE-4: Abzweigungs-Treffer — die Preset-Suche prüft deterministisch auch
@@ -89,7 +94,7 @@ export function RechnerTagerechner() {
   // `live` ist immer die letzte Meldung von oben (das Allgemein-Formular vergleicht damit seine Werte und
   // legt Abweichungen offen). `alt` = Meldung, die schon vor einer Preset- oder Tab-Wahl galt: ZPO-/SchKG-
   // Formular bekommen sie nicht nochmals.
-  const [live, setLive] = useState<(EinfacheFristMeldung & { regimeNr: number }) | null>(null);
+  const [live, setLive] = useState<(EinfacheFristMeldung & { regimeNr: number; voll: EinfacheFristMeldung }) | null>(null);
   const [alt, setAlt] = useState<typeof live>(null);
   // RV-104: Als Regime-Wechsel zählt NUR eine andere Ferien-Wahl oben. `regimeNr` zählt diese Wahlen;
   // `regimeStand` hält fest, welche davon bei einer Preset- oder Tab-Wahl unten schon galt — das neu
@@ -99,9 +104,12 @@ export function RechnerTagerechner() {
   // («3» ohne «Tage» würde mit der Einheit des Presets zu «3 Monate»). `dauerSeitPreset`: Der einfache
   // Rechner meldet erst ab der Ferien-Wahl; was davor geschah, zeigen die Eingabe-Ereignisse selbst
   // (`merkeDauer`). `null` = noch kein Preset gewählt.
+  // `voll` = dieselbe Meldung für das ZPO-/SchKG-Formular: dort gilt alles je oben Geänderte, Länge und Einheit
+  // gemeinsam. Nur ein über die Suche gewähltes Preset MIT eigener Länge (`vorlage`) schützt seine Dauer, bis sie
+  // oben neu gewählt wird; eines ohne Länge («richterlich») setzt nur «Tage» und würde aus «3 Monate» «3 Tage» machen.
   const bruecke = useRef({
     letzte: null as EinfacheFristMeldung | null, regimeNr: 0, beruehrt: new Set<EinfacheFristMeldung['beruehrt'][number]>(),
-    dauerSeitPreset: null as boolean | null,
+    dauerSeitPreset: null as boolean | null, vorlage: false,
   });
   const [regimeStand, setRegimeStand] = useState(0);
   const presetGewinnt = useCallback(() => {
@@ -130,9 +138,16 @@ export function RechnerTagerechner() {
     (['start', 'kanton'] as const).forEach((k) => { if (neu(k)) b.beruehrt.add(k); });
     if (DAUER.some(neu) && (letzte || b.dauerSeitPreset !== false)) DAUER.forEach((k) => b.beruehrt.add(k));
     b.letzte = m;
-    setLive({ ...m, beruehrt: [...b.beruehrt], regimeNr: b.regimeNr });
     const v = FERIEN_VERFAHREN[m.ferien]; // VwVG/BGG: unten kein Formular, der Reiter bleibt (Hinweis unten)
-    if (v && regimeNeu && v !== verfahrenRef.current) {
+    const wechselt = v && regimeNeu && v !== verfahrenRef.current;
+    if (wechselt) b.vorlage = false;
+    const ohneDauer = m.beruehrt.filter((k) => k !== 'laenge' && k !== 'einheit');
+    const dauerOben = b.vorlage ? DAUER.some((k) => b.beruehrt.has(k)) : ohneDauer.length < m.beruehrt.length;
+    setLive({
+      ...m, beruehrt: [...b.beruehrt], regimeNr: b.regimeNr,
+      voll: { ...m, beruehrt: dauerOben ? [...ohneDauer, ...DAUER] : ohneDauer },
+    });
+    if (wechselt) {
       setVerfahren(v);
       navigate({ search: '', hash: v === 'allgemein' ? '' : `#${v}` }, { replace: true });
     }
@@ -145,6 +160,7 @@ export function RechnerTagerechner() {
     // Manuelle Wahl gewinnt: alte Live-Werte dürfen ein danach (re)gemountetes
     // Formular nicht mehr überschreiben (Stomp-Loch, Bug-Check 1.9.2026).
     setAlt(live);
+    bruecke.current.vorlage = false;
     setRegimeStand(bruecke.current.regimeNr);
     setPresetAusStpo(false);
     // Such-Parameter gehören zum bisherigen Tab — beim manuellen Wechsel
@@ -192,10 +208,21 @@ export function RechnerTagerechner() {
     setLive(ohneDauer);
     setAlt(ohneDauer);
     presetGewinnt();
+    bruecke.current.vorlage = new URLSearchParams(e.query).has('l');
     setRegimeStand(bruecke.current.regimeNr);
     setPresetNonce((n) => n + 1);
     navigate({ search: stpoBleibt ? `${e.query}&r=s` : e.query, hash: e.hash }, { replace: true });
   };
+
+  // Hinweis im ZPO-/SchKG-Reiter; das Formular meldet, wonach es tatsächlich rechnet (das Allgemein-Formular
+  // vergleicht selbst).
+  const obenLeer = fristErgebnis === null;
+  const vergleich = (hier: HierGerechnet) => live && (
+    <AbweichungVonOben live={live} obenLeer={obenLeer} hier={hier} endeObenISO={fristErgebnis?.markierung.endeISO}
+      vorweg={hier.regime === REGIME_WIE_OBEN[live.ferien] ? []
+        : [`oben gewählt «${FERIEN_OPTIONEN.find((o) => o.code === live.ferien)!.label}», hier gerechnet «${hier.regime}»`]}
+      schluss={live.ferien === verfahren ? undefined : 'Datum, Dauer und Kanton von oben werden hier nicht übernommen.'} />
+  );
 
   return (
     <BekannteFehlerRahmen werkzeug="tagerechner">
@@ -380,19 +407,12 @@ export function RechnerTagerechner() {
             wie die Prefill-Brücken); Teilen-Klicks remounten nicht. */}
         {/* Live-Brücke: die ZPO-/SchKG-Form erreicht `live` nur im eigenen Regime
             (§1: zwei rechtlich verschiedene Regimes nie stillschweigend gleich
-            behandeln); das Allgemein-Formular legt Abweichungen selbst offen. */}
-        {live && verfahren !== 'allgemein' && live.ferien !== verfahren && (
-          <p className="lc-notice text-body-s mt-3">
-            Abweichend vom einfachen Rechner oben: oben gewählt
-            «{FERIEN_OPTIONEN.find((o) => o.code === live.ferien)!.label}», hier gerechnet
-            «{VERFAHREN.find((x) => x.code === verfahren)!.label}». Datum, Dauer und Kanton von oben werden hier nicht übernommen.
-          </p>
-        )}
-        {verfahren === 'allgemein' && <AllgemeineFristForm key={presetNonce} onStpo={meldeStpo} ausStpo={presetAusStpo} onPreset={presetGewinnt} regimeStand={regimeStand} live={live ?? undefined} />}
+            behandeln); alle drei legen Abweichungen offen. */}
+        {verfahren === 'allgemein' && <AllgemeineFristForm key={presetNonce} onStpo={meldeStpo} ausStpo={presetAusStpo} onPreset={presetGewinnt} regimeStand={regimeStand} live={live ?? undefined} obenLeer={obenLeer} />}
         {/* WARNHINWEIS: eingebettete ZPO-/SchKG-Rechner tragen zusätzlich die
             Fehler ihres eigenen Werkzeugs (Rahmen vereinigen sich). */}
-        {verfahren === 'zpo' && <BekannteFehlerRahmen werkzeug="zpo-fristen"><ZpoFristenForm key={presetNonce} live={live !== alt && live?.ferien === 'zpo' ? live : undefined} /></BekannteFehlerRahmen>}
-        {verfahren === 'schkg' && <BekannteFehlerRahmen werkzeug="schkg-fristen"><SchkgFristenForm key={presetNonce} live={live !== alt && live?.ferien === 'schkg' ? live : undefined} /></BekannteFehlerRahmen>}
+        {verfahren === 'zpo' && <BekannteFehlerRahmen werkzeug="zpo-fristen"><ZpoFristenForm key={presetNonce} live={live !== alt && live?.ferien === 'zpo' ? live.voll : undefined} vergleich={vergleich} /></BekannteFehlerRahmen>}
+        {verfahren === 'schkg' && <BekannteFehlerRahmen werkzeug="schkg-fristen"><SchkgFristenForm key={presetNonce} live={live !== alt && live?.ferien === 'schkg' ? live.voll : undefined} vergleich={vergleich} /></BekannteFehlerRahmen>}
       </Card>
     </div>
     </BekannteFehlerRahmen>

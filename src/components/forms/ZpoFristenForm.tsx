@@ -2,7 +2,7 @@ import { KANTONE } from '../../lib/kantone';
 import { BeruehrtRahmen, Checkbox, EckdatenKachel, FehlerBox, Field, GruppenTitel, inputCls } from '../vorlagen/ui';
 import { ErgebnisBlock } from '../ErgebnisBlock';
 import { Tabs } from '../ui/Tabs';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Kanton } from '../../types/legal';
 import type { ZpoInput, ZpoEinheit, ZpoVerfahren, ZpoFristnatur, ZpoZustellart, ZpoModus, ZpoErgebnis } from '../../types/zpo';
@@ -24,6 +24,7 @@ import { PHASEN, PRESETS, MATERIELL_WARNUNG, type ZpoPhase, type ZpoPreset } fro
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import type { EinfacheFristMeldung } from './einfacheFristTexte';
+import type { HierGerechnet } from './AllgemeineFristForm';
 
 
 const EINHEITEN: { code: ZpoEinheit; label: string }[] = [
@@ -76,11 +77,14 @@ const DEFAULTS: ZpoInput = {
 };
 
 
-export function ZpoFristenForm({ live }: {
+export function ZpoFristenForm({ live, vergleich }: {
   /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die oben
    *  BERÜHRTEN Felder überschreiben die geteilten Felder hier, damit der
    *  Rechenweg automatisch mitrechnet. */
   live?: EinfacheFristMeldung;
+  /** Tagerechner: Hinweis auf Abweichungen vom einfachen Rechner oben. Nur dieses Formular weiss, wonach es rechnet
+   *  (BGG-Preset, Verfahrensart). */
+  vergleich?: (hier: HierGerechnet) => ReactNode;
 } = {}) {
   const pk = usePaneKlasse();
   // Permalink einmalig lesen (lazy, validiert) — speist die Initialwerte.
@@ -262,6 +266,10 @@ export function ZpoFristenForm({ live }: {
         </div>
       ) : (
       <>
+      {vergleich?.({
+        regime: bggPreset ? 'Bundesgericht (BGG)' : `Zivilprozess (ZPO)${aktVerfahren.stillstand ? '' : `, ${aktVerfahren.label}`}`,
+        start: form.ereignis, dauer: form, kanton: form.kanton, endeISO: (bggErgebnis ?? ergebnis)?.diesAdQuemISO,
+      })}
       {/* Frist-Preset */}
       <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4 items-end', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4 items-end')}>
         <Field label="Frist-Vorlage" hint="Setzt Länge, Verfahren, Stillstand und Erstreckbarkeit automatisch">

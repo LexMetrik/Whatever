@@ -2,7 +2,7 @@ import { KANTONE } from '../../lib/kantone';
 import { BeruehrtRahmen, Checkbox, EckdatenKachel, FehlerBox, Field, GruppenTitel, inputCls } from '../vorlagen/ui';
 import { ErgebnisBlock } from '../ErgebnisBlock';
 import { Tabs } from '../ui/Tabs';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { parseISO } from 'date-fns';
 import { formatDatum } from '../../lib/datumsUtils';
 import type { Kanton } from '../../types/legal';
@@ -26,6 +26,7 @@ import { FristenKalender } from '../FristenKalender';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import type { EinfacheFristMeldung } from './einfacheFristTexte';
+import type { HierGerechnet } from './AllgemeineFristForm';
 
 
 const EINHEITEN: { code: SchkgEinheit; label: string }[] = [
@@ -81,11 +82,14 @@ const DEFAULTS: FormState = {
 // Spec seit FE-3 in lib/rechnerPermalinks.ts (eine Spec, zwei Nutzer: die
 // Form liest/teilt, der Preset-Index des Tagerechners baut dieselben Links).
 
-export function SchkgFristenForm({ live }: {
+export function SchkgFristenForm({ live, vergleich }: {
   /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die oben
    *  BERÜHRTEN Felder überschreiben die geteilten Felder hier, damit der
    *  Rechenweg automatisch mitrechnet. */
   live?: EinfacheFristMeldung;
+  /** Tagerechner: Hinweis auf Abweichungen vom einfachen Rechner oben. Nur dieses Formular kennt sein
+   *  Stillstand-Regime und die zwei Fristen eines «frühestens/spätestens»-Presets. */
+  vergleich?: (hier: HierGerechnet) => ReactNode;
 } = {}) {
   const ausLink = usePermalinkFelder(SCHKG_LINK_SPEC);
   const [form, setForm] = useState<FormState>(() => ({
@@ -274,6 +278,12 @@ export function SchkgFristenForm({ live }: {
         <GruppenTitel>Verfahrensphase wählen</GruppenTitel>
         <Tabs items={PHASEN_SCHKG.map((p) => ({ code: p.code, label: p.label }))} value={phase} onChange={wechslePhase} mode="pressed" ariaLabel="Verfahrensphase" />
       </div>
+
+      {!istInfo && vergleich?.({
+        regime: `Betreibung (SchKG)${effektivesRegime === 'schkg_betreibungsferien' ? '' : `, ${MODI.find((m) => m.code === effektivesRegime)?.label}`}`,
+        start: form.ereignis, dauer: istDual ? 'zwei Fristen der Vorlage (frühestens/spätestens)' : form,
+        kanton: form.kanton, endeISO: ausgaben[0]?.ergebnis.diesAdQuemISO,
+      })}
 
       {/* Frist-Preset — PRIMÄRWEG (UX B11): die Vorlage setzt alle Parameter;
           die manuellen Felder darunter sind der Kontroll-/Sonderfall-Weg. */}
