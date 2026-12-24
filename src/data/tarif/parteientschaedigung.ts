@@ -125,7 +125,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 19 Abs. 1 GGebV (RB 2.3231) i.V.m. Art. 2 GGebR',
     verifiziert: 'recherche',
     quelleUrl: 'https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232',
-    hinweis: 'Rahmen je Band; über 500 000: 1,5–4 % des Streitwerts (Art. 28 Abs. 1 lit. f). Im Rechtsmittelverfahren bis zu 60 % (Art. 29); Stundenansatz bei Bemessung nach Zeitaufwand: in der Regel CHF 260 (Art. 34).',
+    hinweis: 'Rahmen je Band; über 500 000: 1,5–4 % des Streitwerts (Art. 28 Abs. 1 lit. f). Im Rechtsmittelverfahren mit der bisherigen Anwältin oder dem bisherigen Anwalt bis zu 60 % (Art. 29 Abs. 1); Stundenansatz bei Bemessung nach Zeitaufwand: in der Regel CHF 260 (Art. 34).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 5000, minChf: 500, maxChf: 2500 },
       { grenzeChf: 20000, minChf: 1000, maxChf: 6000 },

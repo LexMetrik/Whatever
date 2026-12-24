@@ -866,9 +866,14 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
       const gk = hinweis('LU', sw, { vf, instanz }) ?? '';
       const pe = hinweis('LU', sw, { vf, instanz }, 'parteientschaedigung');
       if (vf === 'summarisch') { expect(gk + pe).not.toContain('§ 8'); continue; }
-      expect(gk).toContain('Scheidungsverfahren 1000–10 000 (§ 8 Abs. 1); selbständige Klagen über Unterhalt und andere Kinderbelange 500–5000 (§ 8 Abs. 3). Bei güterrechtlichen Ansprüchen über 100 000');
-      expect(pe).toContain(instanz ? 'Scheidungsverfahren 500–12 000 (50–120 %' : 'Scheidungsverfahren 750–15 000 (75–150 %');
+      expect(gk).toContain('Scheidungsverfahren sowie Auflösung und Ungültigkeit der eingetragenen Partnerschaft 1000–10 000 (§ 8 Abs. 1); selbständige Klagen über Unterhalt und andere Kinderbelange 500–5000 (§ 8 Abs. 3). Werden bei der Scheidung güterrechtliche oder bei der eingetragenen Partnerschaft vermögensrechtliche Ansprüche über 100 000 geltend gemacht, gelten die Ansätze von § 5 Abs. 2 lit. c–h (§ 8 Abs. 2).');
+      expect(pe).toContain(instanz ? 'Scheidungsverfahren sowie Auflösung und Ungültigkeit der eingetragenen Partnerschaft 500–12 000 (50–120 %' : 'Scheidungsverfahren sowie Auflösung und Ungültigkeit der eingetragenen Partnerschaft 750–15 000 (75–150 %');
       expect(pe).toContain(instanz ? 'Kinderbelange 250–6000 (50–120 %' : 'Kinderbelange 375–7500 (75–150 %');
+    }
+  });
+  it('UR: 60 % im Rechtsmittelverfahren nur mit der bisherigen Vertretung (Art. 29 Abs. 1)', () => {
+    for (const vf of ['ordentlich', 'vereinfacht'] as const) {
+      expect(hinweis('UR', 50000, { vf }, 'parteientschaedigung')).toContain('Im Rechtsmittelverfahren mit der bisherigen Anwältin oder dem bisherigen Anwalt bis zu 60 % (Art. 29 Abs. 1)');
     }
   });
   it('UR Familienrecht: Art. 8 und Art. 28 Abs. 3 auf jeder Karte, je einmal', () => {
@@ -906,7 +911,7 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
   it('Kantonsvergleich und Instanzenzug: Vermerk, wo der Rahmen allein missverstanden würde (OW Art. 14, UR Art. 28 Abs. 4 und 29)', () => {
     const OW = 'OW, Gerichtskosten im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen von Berufung und Beschwerde zusammen (Art. 14 GebOR).';
     const UR_RM = 'UR, Parteientschädigung im Rechtsmittelverfahren: Der Tarif nennt nur eine Obergrenze (Art. 29 GGebR), darum beginnt der Rahmen bei 0.';
-    const UR_SUMM = 'UR, Parteientschädigung im summarischen Verfahren: Der Tarif nennt nur eine Obergrenze (Art. 28 Abs. 4 GGebR), darum beginnt der Rahmen bei 0.';
+    const UR_SUMM = 'UR, Parteientschädigung im summarischen Verfahren: In familienrechtlichen Verfahren gilt 1000–10 000 (Art. 28 Abs. 3 GGebR). Für die übrigen nennt der Tarif nur eine Obergrenze (Art. 28 Abs. 4 GGebR), darum beginnt der Rahmen bei 0.';
     const vergleich = (instanz: 'erstinstanz' | 'rechtsmittel', vf: 'ordentlich' | 'summarisch', materie: 'allgemein' | 'gleichstellung' = 'allgemein') => rahmenVermerke(vergleichAlleKantone(50000, 'entscheid', materie, instanz, vf));
     expect(vergleich('erstinstanz', 'ordentlich')).toEqual([]);
     expect(vergleich('erstinstanz', 'summarisch')).toEqual([UR_SUMM]);

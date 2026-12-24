@@ -147,7 +147,7 @@ const luFamilie = (prozent?: [number, number]): string => {
   const ansatz = (vonChf: number, bisChf: number, abs: number) => prozent
     ? `${rahmenText(anteil(rahmen(vonChf, bisChf), ...prozent))} (${prozent[0]}–${prozent[1]} % der Gebühr nach § 8 Abs. ${abs})`
     : `${rahmenText(rahmen(vonChf, bisChf))} (§ 8 Abs. ${abs})`;
-  return `Familienrechtliche Klagen, unabhängig vom Streitwert: Scheidungsverfahren ${ansatz(1000, 10000, 1)}; selbständige Klagen über Unterhalt und andere Kinderbelange ${ansatz(500, 5000, 3)}. Bei güterrechtlichen Ansprüchen über 100 000 im Scheidungsverfahren ${prozent ? 'gilt dieser Anteil an den Ansätzen' : 'gelten die Ansätze'} von § 5 Abs. 2 lit. c–h (§ 8 Abs. 2).`;
+  return `Familienrechtliche Klagen, unabhängig vom Streitwert: Scheidungsverfahren sowie Auflösung und Ungültigkeit der eingetragenen Partnerschaft ${ansatz(1000, 10000, 1)}; selbständige Klagen über Unterhalt und andere Kinderbelange ${ansatz(500, 5000, 3)}. Werden bei der Scheidung güterrechtliche oder bei der eingetragenen Partnerschaft vermögensrechtliche Ansprüche über 100 000 geltend gemacht, ${prozent ? 'gilt dieser Anteil an den Ansätzen' : 'gelten die Ansätze'} von § 5 Abs. 2 lit. c–h (§ 8 Abs. 2).`;
 };
 const luOrdentlich: EigenerTarif = {
   gerichtskosten: { vermoegensrechtlich: mitHinweis(GERICHTSKOSTEN.LU, luFamilie()), nichtVermoegensrechtlich: mitHinweis(GERICHTSKOSTEN_NV.LU, luFamilie()) },
@@ -374,7 +374,7 @@ export const EIGENE_TARIFE: Partial<Record<KantonCode, EigeneTarife>> = {
         parteientschaedigung: {
           vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.UR, 'Art. 28 Abs. 4 (i.V.m. Abs. 1)', urPe.summarisch.v, `Maximal 50 % des Maximalansatzes nach Abs. 1; keine Untergrenze im Tarif. ${UR_FAMILIE_PE}`),
           nichtVermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG_NV.UR, 'Art. 28 Abs. 4 (i.V.m. Abs. 2)', urPe.summarisch.nv, `Maximal 50 % des Maximalansatzes nach Abs. 2; keine Untergrenze im Tarif. ${UR_FAMILIE_PE}`),
-          vermerk: 'UR, Parteientschädigung im summarischen Verfahren: Der Tarif nennt nur eine Obergrenze (Art. 28 Abs. 4 GGebR), darum beginnt der Rahmen bei 0.',
+          vermerk: 'UR, Parteientschädigung im summarischen Verfahren: In familienrechtlichen Verfahren gilt 1000–10 000 (Art. 28 Abs. 3 GGebR). Für die übrigen nennt der Tarif nur eine Obergrenze (Art. 28 Abs. 4 GGebR), darum beginnt der Rahmen bei 0.',
         },
       },
     },
