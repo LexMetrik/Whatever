@@ -961,10 +961,10 @@
     "BANKG": {
       "eli": "cc/51/117_121_129",
       "abgerufen": "2026-12-24",
-      "shardSha": "8f565cb964d1f92d766de19f08b8de85ea75b44614aedbbd9b67b1ec087b18cf",
-      "bytes": 40258,
+      "shardSha": "41d5edcb63ad23921188e234ca1841366e86f18c2bf271ad2a253ae14d557b17",
+      "bytes": 31959,
       "schritte": 3,
-      "altBloecke": 32,
+      "altBloecke": 28,
       "staende": [
         {
           "datum": "2021-08-01",
@@ -986,7 +986,8 @@
           "sha": "7f1c17e0f2bbf754ce629109fd696b8449c8922df7250b4c4bb376ee877ea584",
           "xmlUrl": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/51/117_121_129/20261001/de/xml/fedlex-data-admin-ch-eli-cc-51-117_121_129-20261001-de-xml.xml"
         }
-      ]
+      ],
+      "parserAenderung": "Paarung nach Artikelnummer bei wechselnder Kennung (BankG Art. 1a/1b/1bis) und «…» in leerer Unterteilung als Absatz gelesen (BetmKV Art. 87), 24.12.2026 (E0-FEDLEX-REPIN)"
     },
     "BANKV": {
       "eli": "cc/2014/273",
@@ -1163,10 +1164,10 @@
     "BETMKV": {
       "eli": "cc/2011/362",
       "abgerufen": "2026-12-24",
-      "shardSha": "d9e90ef229f94f25f8dbf98a9800e9638eed144553ac5b7f1f6dba1d6c480ea3",
-      "bytes": 51764,
+      "shardSha": "2aec0189f3a9cf0e0adcb848a03df1c81bf9c66f5e09744e5d4479142f67c57a",
+      "bytes": 51471,
       "schritte": 2,
-      "altBloecke": 53,
+      "altBloecke": 52,
       "staende": [
         {
           "datum": "2022-01-01",
@@ -1183,7 +1184,8 @@
           "sha": "81933e0c82167b301edbeacf9e366ad7d90d410d51b51c4ad4c8a10550b4515e",
           "xmlUrl": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2011/362/20230123/de/xml/fedlex-data-admin-ch-eli-cc-2011-362-20230123-de-xml-10.xml"
         }
-      ]
+      ],
+      "parserAenderung": "Paarung nach Artikelnummer bei wechselnder Kennung (BankG Art. 1a/1b/1bis) und «…» in leerer Unterteilung als Absatz gelesen (BetmKV Art. 87), 24.12.2026 (E0-FEDLEX-REPIN)"
     },
     "BEWG": {
       "eli": "cc/1984/1148_1148_1148",
