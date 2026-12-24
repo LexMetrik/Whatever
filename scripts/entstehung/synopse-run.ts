@@ -180,7 +180,7 @@ for (const e of erlasse) {
   for (let i = liste.length - 1; i >= 0; i -= 1) {
     const xml = await holeXml(liste[i].xmlUrl);
     const roh = extrahiereArtikel(xml);
-    const artikel = nachher ? gleicheKennungenAn(roh, nachher) : roh;
+    const artikel: Map<string, ArtikelFassung> = nachher ? gleicheKennungenAn(roh, nachher) : roh;
     profile.unshift(standProfil(artikel, xml));
     staende.unshift({
       datum: liste[i].datum,
