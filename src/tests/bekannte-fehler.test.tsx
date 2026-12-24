@@ -57,6 +57,12 @@ describe('WARNHINWEIS · Datendatei', () => {
     expect(probleme).toEqual([]);
   });
 
+  it('RV-22: nennt die offenen Kantone und dass die übrigen ausser LU, UR und OW ungeprüft sind', () => {
+    const { text } = BEKANNTE_FEHLER.prozesskosten.find((e) => e.fb === 'RV-22')!;
+    expect(text).toMatch(/^SZ, SG, AI, AR, GR und BE: .*Faktor statt nach dem eigenen kantonalen Tarif/);
+    expect(text).toContain('Die übrigen Kantone ausser LU, UR und OW sind darauf noch nicht nachgeprüft.');
+  });
+
   it('jede Karten-id ist auf einer Seite verdrahtet (BekannteFehlerRahmen)', () => {
     const quellen = alleQuellen()
       .map((p) => ({ p: rel(p), q: liesOhneKommentare(p) }))

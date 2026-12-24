@@ -119,11 +119,13 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     // Kriterien-Anker korrigiert (QS-GP 2.7.2026): die Bemessung der ANWALTS-
     // entschädigung richtet sich nach Art. 19 Abs. 1 GGebV (RB 2.3231), nicht nach
     // Art. 3 GGebV (das die GERICHTsgebühr betrifft = Aufwand der Gerichtsbehörde).
+    // Artikel-Anker korrigiert (Re-Verifikation 21.6.2026): die Zivilstaffel steht in
+    // Art. 28 Abs. 1 lit. a–f GGebR, nicht in Art. 30 (Strafverfahren).
     artikel: 'Art. 28 Abs. 1 (i.V.m. Art. 29, Art. 34)', stand: '1.10.2023', kriterien: ['Zeitaufwand', 'Bedeutung der Sache für die Partei (persönlich/wirtschaftlich)', 'Schwierigkeit der Sache', 'Umfang und Art der Bemühungen'],
     kriterienNorm: 'Art. 19 Abs. 1 GGebV (RB 2.3231) i.V.m. Art. 2 GGebR',
     verifiziert: 'recherche',
     quelleUrl: 'https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232',
-    hinweis: 'Rahmen je Band; >500 000: 1,5–4 % des Streitwerts. Anker korrigiert (Audit/Re-Verifikation 21.6.): Zivilstaffel steht in Art. 28 Abs. 1 lit. a–f GGebR (nicht Art. 30 = Strafverfahren); Werte wortgetreu bestätigt. Rechtsmittel Art. 29 (bis 60 %), Zeitaufwand Art. 34.',
+    hinweis: 'Rahmen je Band; über 500 000: 1,5–4 % des Streitwerts (Art. 28 Abs. 1 lit. f). Im Rechtsmittelverfahren mit der bisherigen Anwältin oder dem bisherigen Anwalt bis zu 60 % (Art. 29 Abs. 1); Stundenansatz bei Bemessung nach Zeitaufwand: in der Regel CHF 260 (Art. 34).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 5000, minChf: 500, maxChf: 2500 },
       { grenzeChf: 20000, minChf: 1000, maxChf: 6000 },
@@ -157,14 +159,14 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 32 GebOR (Zuschläge Art. 41)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://gdb.ow.ch/app/de/texts_of_law/134.15',
-    hinweis: 'Rahmen je Band; über 500 000 oberer Rahmen nach Tarif (Höchstwert nicht abschliessend erhoben). Summarisch Art. 35a (CHF 400–5000/15 000).',
+    hinweis: 'Rahmen je Band; über 500 000: 10 000 bis 3,5 % des Streitwerts (Art. 35 Abs. 1 Ziff. 6).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 30000, minChf: 500, maxChf: 7000 },
       { grenzeChf: 50000, minChf: 1000, maxChf: 9000 },
       { grenzeChf: 100000, minChf: 3000, maxChf: 11000 },
       { grenzeChf: 200000, minChf: 5000, maxChf: 13500 },
       { grenzeChf: 500000, minChf: 6000, maxChf: 17500 },
-      { grenzeChf: INF, minChf: 10000, maxChf: null, hinweis: 'über 500 000: oberer Rahmen nach Tarif' },
+      { grenzeChf: INF, minChf: 10000, maxProzent: 3.5 }, // Art. 35 Abs. 1 Ziff. 6 (RV-22)
     ] },
   },
   NW: {

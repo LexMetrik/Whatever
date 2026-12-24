@@ -62,10 +62,11 @@ const EINS = f(1, 1, 1, 1);
 export const MODIFIKATOREN: Record<KantonCode, KantonModifikatoren> = {
   ZH: { vereinfacht: EINS, summarisch: f(0.5, 0.75, 0.2, 0.6667), rechtsmittel: f(0.33, 1, 0.2, 1), artikel: 'GebV OG § 8/§ 12; AnwGebV § 9/§ 13', verifiziert: 'recherche' },
   BE: { vereinfacht: EINS, summarisch: f(0.1, 1, 0.3, 0.6), rechtsmittel: f(1, 1, 0.2, 0.5), artikel: 'VKD (BSG 161.12) — Berufung/Beschwerde eigene Taxpunkt-Bänder (kein Zuschlag); PKV (BSG 168.811) Art. 5 Abs. 3 (summ. 30–60%) / Art. 7 (RM bis 50%, Beschwerde bis 20%)', verifiziert: 'recherche' },
-  LU: { vereinfacht: f(0.3, 0.6, 0.75, 1.5), summarisch: f(0.2, 0.5, 0.75, 1.5), rechtsmittel: f(1, 1, 0.5, 1.2), artikel: 'JusKV (SRL 265) §§ 4–8, § 31', verifiziert: 'recherche' },
-  UR: { vereinfacht: f(0.5, 0.83, 1, 1), summarisch: f(1, 1, 0.1, 0.5), rechtsmittel: f(1, 1, 0.2, 0.6), artikel: 'GGebR (RB 2.3232) Art. 5–6, 28 ff.', verifiziert: 'recherche' },
+  // LU, UR, OW: eigene Tarife statt Faktoren, siehe verfahrensart-tarife.ts (RV-22, 24.12.2026).
+  LU: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'JusKV (SRL 265) §§ 6, 7, 9, 10, 31', verifiziert: 'recherche' },
+  UR: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GGebR (RB 2.3232) Art. 6, 7, 9, 28, 29', verifiziert: 'recherche' },
   SZ: { vereinfacht: EINS, summarisch: f(1, 1, 0.2, 0.6), rechtsmittel: f(1, 1, 0.2, 0.6), artikel: 'GebO (SRSZ 173.111); GebT (SRSZ 280.411)', verifiziert: 'recherche' },
-  OW: { vereinfacht: EINS, summarisch: f(1, 1, 0.5, 0.8), rechtsmittel: f(0.7, 1, 0.2, 1), artikel: 'GebOR (GDB 134.15) Art. 14/35a/36', verifiziert: 'recherche' },
+  OW: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GebOR (GDB 134.15) Art. 9, 14, 35, 35a, 36', verifiziert: 'recherche' },
   NW: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: f(0.667, 0.667, 0.2, 0.6), artikel: 'PKoG (NG 261.2)', verifiziert: 'recherche' },
   GL: { vereinfacht: EINS, summarisch: f(0, 0.5, 1, 1), rechtsmittel: EINS, artikel: 'ZSPKoV (GS III A/5) Art. 3 III («höchstens ½»); EG ZPO Art. 20', verifiziert: 'recherche' },
   ZG: { vereinfacht: EINS, summarisch: f(0.333, 0.75, 0.2, 0.5), rechtsmittel: f(1, 1, 0.333, 1), artikel: 'KoV OG (BGS 161.7); V. Anwaltskosten (BGS 163.4)', verifiziert: 'recherche' },

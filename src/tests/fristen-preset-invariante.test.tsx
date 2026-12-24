@@ -333,7 +333,7 @@ describe('Benannte Folgen, Reiter ZPO und SchKG', () => {
     await suche(d, 'Doppelaufruf-Begehren – 10 Tage');
     await setze(vorlage(d), 'pfandverwertung_faust');
     await oben.kanton(d, 'NE');
-    // frühestens 1 Monat: 7.4.2026 liegt in den Betreibungsferien → 15.4. (Art. 63 SchKG); spätestens 1 Jahr.
+    // Art. 154 Abs. 1 SchKG: frühestens ein Monat; Soll aus der Engine zur Wartefrist der Vorlage.
     const e = berechneSchkgFrist({ ereignis: HEUTE, laenge: 1, einheit: 'monate', modus: 'schkg_betreibungsferien', fristnatur: 'wartefrist', kanton: 'NE', ausloeser: 'Zustellung Zahlungsbefehl (Bedenkfrist Art. 152 SchKG)' });
     expect(endeVoll(d).datum).toBe(deutsch(e.diesAdQuemISO));
     expect(hinweis(d)).toBe('Abweichend vom einfachen Rechner oben: Dauer oben 5 Tage, hier zwei Fristen der Vorlage (frühestens/spätestens). ');
