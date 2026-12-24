@@ -577,6 +577,25 @@ describe('RV-21 Tarifstaffeln an den Bandgrenzen ± 1', () => {
     for (const [sw, soll] of NE) expect(betrag(entscheid('NE', sw).gerichtskosten), `NE ${sw}`).toBe(soll);
   });
 
+  it('NE: auch bei Rappen-Streitwerten ab-, nie aufgerundet (Art. 12 al. 1 LTFrais «arrondi à la dizaine inférieure»)', () => {
+    // Rohbetrag knapp unter dem Zehner: eine Zwischenrundung auf Rappen ergäbe den oberen Zehner.
+    const NE: [number, number][] = [
+      [10692.28, 1380],     // 13 % = 1389.9964
+      [13769.2, 1780],      // 13 % = 1789.996
+      [29999.99, 3890],     // 13 % = 3899.9987
+      [30333.32, 4000],     // 4000 + 9.9996
+      [42666.6, 4370],      // 4000 + 379.998
+      [99999.99, 6090],     // 4000 + 2099.9997
+      [100333.33, 6500],    // 6500 + 9.9999
+      [1000249.9, 40000],   // 4 % = 40 009.996
+      [7499999.99, 299990], // 4 % = 299 999.9996
+      // Gegenprobe: genau auf oder knapp über dem Zehner
+      [10692.31, 1390],     // 13 % = 1390.0003
+      [42666.67, 4380],     // 4000 + 380.0001
+    ];
+    for (const [sw, soll] of NE) expect(betrag(entscheid('NE', sw).gerichtskosten), `NE ${sw}`).toBe(soll);
+  });
+
   it('TG: Parteientschädigung mit Richtpunkt nach Streitwert, über 2 Mio bis 3 % (§ 5 Abs. 1/2, RB 176.31, Fassung 1.1.2025)', () => {
     // [Streitwert, von, bis, Richtpunkt] — Richtpunkt = von + (SW − unten)/(oben − unten) × (bis − von)
     const TG: [number, number, number, number | undefined][] = [

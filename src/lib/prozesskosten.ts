@@ -10,12 +10,12 @@
 // Grundlage/Verifikation: bibliothek/recherche/prozesskosten-zpo-95-96.md.
 
 import type { Berechnungsergebnis, Rechenschritt, Normverweis } from '../types/legal';
-import { chfGanz } from './format';
+import { chfBedingt, chfGanz } from './format';
 import { auswertenTarif, skaliereErgebnis, type TarifErgebnis } from './tarif/staffel';
 import { MODIFIKATOREN, type Faktor } from '../data/tarif/modifikatoren';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
 import { SCHLICHTUNG } from '../data/tarif/schlichtung';
-import { PARTEIENTSCHAEDIGUNG } from '../data/tarif/parteientschaedigung';
+import { PARTEIENTSCHAEDIGUNG, RICHTPUNKT_GRUNDLAGE } from '../data/tarif/parteientschaedigung';
 import { KANTONE, MWST_NORMALSATZ_PROZENT, type KantonCode, type KantonalerTarif } from '../data/tarif/typen';
 import {
   BGER_GERICHTSKOSTEN, BGER_GERICHTSKOSTEN_REDUZIERT, BGER_GERICHTSKOSTEN_OHNE_VERMOEGEN,
@@ -110,6 +110,8 @@ interface TarifQuelle {
   kriterien?: string[];
   /** Bezeichnung der Bemessungsnorm, aus der `kriterien` stammen. */
   kriterienNorm?: string;
+  /** Norm des interpolierten Richtpunkts (nur Tarife mit `interpoliert`). */
+  richtpunktNorm?: string;
 }
 
 export interface PostenErgebnis {
@@ -242,6 +244,11 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     ? { kostenlos: true, kostenlosGrund: 'Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung', quelle: quelle(peTarif) }
     : { kostenlos: false, ergebnis: auswertenTarif(peTarif.regel, e.streitwertCHF), quelle: quelle(peTarif) };
 
+  const richtpunktGrundlage = nv ? undefined : RICHTPUNKT_GRUNDLAGE[e.kanton];
+  if (richtpunktGrundlage) {
+    parteientschaedigung = { ...parteientschaedigung, quelle: { ...parteientschaedigung.quelle, richtpunktNorm: richtpunktGrundlage.norm } };
+  }
+
   const hinweise = [
     'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).',
     'Kostenvorschuss in der Regel bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 ZPO).',
@@ -299,6 +306,9 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   if (istSpanne(gerichtskosten) || istSpanne(parteientschaedigung)) {
     hinweise.push('Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif.');
   }
+
+  const annahme = richtpunktGrundlage?.annahme;
+  if (annahme && richtpunktText(parteientschaedigung) && e.streitwertCHF <= annahme.bisStreitwertChf) hinweise.push(annahme.text);
 
   return { kanton: e.kanton, streitwertCHF: e.streitwertCHF, phase: e.phase, materie: e.materie, gerichtskosten, parteientschaedigung, hinweise };
 }
@@ -639,7 +649,7 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
       ? ` (${p.ergebnis.schritte.join('; ')})` : '';
     const zwischen = p.kostenlos ? `keine Kosten — ${p.kostenlosGrund ?? ''}`
       : p.schlichtungspauschale ? 'Schlichtungspauschale (separater kantonaler Tarif, hier nicht beziffert)'
-      : `${postenText(p)}${detail}`;
+      : [`${postenText(p)}${detail}`, richtpunktText(p)].filter(Boolean).join('; ');
     return {
       beschreibung: `${titel}: ${p.quelle.erlassName} (${p.quelle.erlassNr}), ${p.quelle.artikel}, Stand ${p.quelle.stand}${p.quelle.verifiziert === 'recherche' ? ' — nicht abgenommen' : ''}`,
       zwischenergebnis: zwischen,
@@ -772,6 +782,15 @@ export function vergleichAlleKantone(
   instanz?: Instanz, verfahren?: Verfahrensart, nichtVermoegensrechtlich?: boolean,
 ): ProzesskostenErgebnis[] {
   return KANTONE.map((kanton) => berechneProzesskosten({ kanton, streitwertCHF, phase, materie, instanz, verfahren, nichtVermoegensrechtlich }));
+}
+
+/** Anzeige-Hilfe: interpolierter Richtpunkt innerhalb des Rahmens mit Norm, für
+ *  Karte und Bericht dieselbe Zeile (§5). `null`, wenn der Posten keinen trägt
+ *  (kein interpolierender Tarif, offenes Band oder skalierter Rahmen). */
+export function richtpunktText(p: PostenErgebnis): string | null {
+  const e = p.ergebnis;
+  if (p.kostenlos || !e || e.deterministisch || e.richtpunktChf === undefined) return null;
+  return `Richtpunkt nach Streitwert: ${chfBedingt(e.richtpunktChf)}${p.quelle.richtpunktNorm ? ` (${p.quelle.richtpunktNorm})` : ''}`;
 }
 
 /** Anzeige-Hilfe: ein PostenErgebnis als kurzer Text (Betrag, Spanne oder

@@ -12,6 +12,20 @@ import type { SockelProzentBand } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
 
+/** Grundlage des interpolierten Richtpunkts je Kanton (RV-21): Norm für die
+ *  Anzeige und, wo der Tarif eine Bandgrenze offen lässt, die Annahme im
+ *  betroffenen Band (§8: keine Norm, als Annahme ausgewiesen).
+ *  TG: § 5 Abs. 1 beginnt mit «bis Fr. 2'000», ohne untere Streitwertgrenze. */
+export const RICHTPUNKT_GRUNDLAGE: Partial<Record<KantonCode, { norm: string; annahme?: { bisStreitwertChf: number; text: string } }>> = {
+  TG: {
+    norm: '§ 5 Abs. 2 RB 176.31',
+    annahme: {
+      bisStreitwertChf: 2000,
+      text: 'Annahme: Im Band bis CHF 2’000 wird ab Streitwert 0 interpoliert; § 5 Abs. 1 RB 176.31 (TG) nennt für dieses Band keine untere Streitwertgrenze.',
+    },
+  },
+};
+
 // ZH-Skala der Anwaltsgebühr (AnwGebV § 4) — von ZG übernommen (autonome Zuger
 // Tabelle, § 3 V. über die Anwaltskosten, betragsgleich). GE führt eine EIGENE,
 // rechtlich autonome Staffel (GE_STAFFEL, RTFMC Art. 85) — §4: verschiedene
