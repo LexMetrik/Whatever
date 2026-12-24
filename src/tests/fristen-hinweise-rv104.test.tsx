@@ -23,6 +23,8 @@ import { berechneSchkgFrist } from '../lib/schkgFristen';
 
 const ics = vi.hoisted(() => [] as string[]);
 vi.mock('../components/icsDownload', () => ({ ladeIcs: (_name: string, inhalt: string) => { ics.push(inhalt); } }));
+const pdf = vi.hoisted(() => ({ letzte: null as unknown }));
+vi.mock('../components/PdfExport', () => ({ PdfExportButton: ({ config }: { config: unknown }) => { pdf.letzte = config; return null; } }));
 
 describe('RV-104 · SO 1. Mai: der Hinweis nennt alle drei Verfahrenserlasse', () => {
   it('SO 21.4.2026 + 10 Tage (Standard-Kontext): Ende bleibt 01.05.2026, Hinweis mit ZPO, StPO und VRG', () => {
@@ -182,6 +184,15 @@ const RUECK = 'Rückwärts wird nach Art. 77 OR gezählt, nicht nach Art. 90 StP
 const WECHSEL = 'Umgestellt auf Art. 77/78 OR';
 const KESB = 'KESB-Beschwerde – 30 Tage';
 
+describe('PDF-Bericht «Allgemein»: Einzahl der Dauer', () => {
+  it('«1 Monat» statt «1 Monate»; Mehrzahl unverändert', async () => {
+    for (const [l, e, soll] of [[1, 'monate', '1 Monat'], [1, 'tage', '1 Tag'], [30, 'tage', '30 Tage']] as const) {
+      await zeige(`?s=2026-03-27&l=${l}&e=${e}&w=1&f=1&k=NE`);
+      expect(pdf.letzte).toMatchObject({ inputs: { 'Fristlänge': soll }, hero: { kontext: `${soll} ab 27.03.2026` } });
+    }
+  });
+});
+
 describe('RV-104 · Rückwärts-Tab im StPO-Modus', () => {
   it('nennt die Zählung nach OR; Ergebnis gleich wie im Standard-Modus (30.6.2026 − 20 Tage → 09.06.2026)', async () => {
     for (const [q, sichtbar] of [[NE_Q + '&r=s', true], [NE_Q, false]] as const) {
@@ -333,20 +344,19 @@ describe('RV-104 Nachzug · das über ein Preset gewählte Regime bleibt, bis da
       expect(ende(d), weg).toBe(OR_ENDE);
     }
   });
-  it('oben ein anderes Feld (Länge 31 Tage) geändert: der Wert kommt an, das Regime bleibt OR', async () => {
+  it('oben die Länge (31 Tage) geändert: das Preset behält 30 Tage und OR, beide Abweichungen stehen da', async () => {
     for (const [weg, waehle] of wege) {
       const d = await seite();
       await oben.kanton(d, 'NE');
       await oben.regime(d, 'stpo');
       await waehle(d, KESB);
-      // 31 Tage ab 7.3.2026 = Di 7.4.2026, in beiden Regimes Werktag — das Regime belegt hier der Titel.
       await oben.laenge(d, 31);
-      expect(ende(d), weg).toBe('07.04.2026');
-      expect(unten(d), weg).toContain(OR_TITEL);
+      expect(ende(d), weg).toBe(OR_ENDE);
+      expect(unten(d), weg).toContain('oben «Strafverfahren (StPO)», hier Art. 77/78 OR; Dauer oben 31 Tage, hier 30 Tage');
       expect(unten(d), weg).toContain(WECHSEL);
     }
   });
-  it('bewusster Regime-Wechsel oben (StPO → Zwischenwahl → StPO) gilt weiterhin: 07.04.2026 nach Art. 90 StPO, Hinweis weg', async () => {
+  it('Regime-Wechsel oben im selben Reiter ändert das Preset nicht (weiter OR, mit Hinweis); über den Reiter ZPO fällt es weg', async () => {
     for (const zwischen of ['keine', 'vwvg', 'zpo'] as const) {
       for (const [weg, waehle] of wege) {
         const d = await seite();
@@ -355,10 +365,16 @@ describe('RV-104 Nachzug · das über ein Preset gewählte Regime bleibt, bis da
         await waehle(d, KESB);
         await oben.regime(d, zwischen);
         await oben.regime(d, 'stpo');
-        expect(unten(d), `${weg} ${zwischen}`).toContain(STPO_TITEL);
-        expect(unten(d), `${weg} ${zwischen}`).not.toContain(WECHSEL);
-        // Über «zpo» wird das Formular neu montiert (Länge von oben: 10 Tage → 17.03.2026).
-        expect(ende(d), `${weg} ${zwischen}`).toBe(zwischen === 'zpo' ? '17.03.2026' : STPO_ENDE);
+        const neu = zwischen === 'zpo'; // Formular neu geöffnet: StPO und 10 Tage wie oben
+        expect(unten(d), `${weg} ${zwischen}`).toContain(neu ? STPO_TITEL : OR_TITEL);
+        expect(unten(d).includes(WECHSEL), `${weg} ${zwischen}`).toBe(!neu);
+        expect(ende(d), `${weg} ${zwischen}`).toBe(neu ? '17.03.2026' : OR_ENDE);
+        // Der im Hinweis genannte Weg: Fristart unten auf StPO, die 30 Tage des Presets bleiben.
+        if (!neu) {
+          await wert(d.querySelector('option[value="vertraglich"]')!.parentElement!, 'stpo');
+          expect(ende(d), `${weg} ${zwischen}`).toBe(STPO_ENDE);
+          expect(unten(d), `${weg} ${zwischen}`).not.toContain(WECHSEL);
+        }
       }
     }
   });
@@ -371,14 +387,14 @@ describe('RV-104 Nachzug · das über ein Preset gewählte Regime bleibt, bis da
     expect(unten(d)).toContain(OR_TITEL);
     expect(unten(d)).toContain('Art. 450b Abs. 1 ZGB: Start = Mitteilung des Entscheids');
   });
-  it('Tab von Hand auf «Allgemein (Vertrag/OR)» gestellt: Kanton oben schaltet unten nicht auf StPO', async () => {
+  it('Tab von Hand gewechselt und zurück: unten gilt wieder die StPO wie oben, auch nach einer Kantonsänderung', async () => {
     const d = await seite();
     await oben.regime(d, 'stpo');
     await klick(d, 'Zivilprozess (ZPO)');
     await klick(d, 'Allgemein (Vertrag/OR)');
     await oben.kanton(d, 'NE');
-    expect(unten(d)).toContain(OR_TITEL);
-    expect(unten(d)).not.toContain(STPO_TITEL);
+    expect(unten(d)).toContain(STPO_TITEL);
+    expect(unten(d)).not.toContain(OR_TITEL);
   });
   it('zweites Familien-Preset (Suche nach Suche, Suche nach Chip, Chip nach Suche): der Hinweis bleibt', async () => {
     const ZWEITES = 'Vaterschaftsklage der Mutter – 1 Jahr';
@@ -414,15 +430,15 @@ describe('RV-104 Nachzug · das über ein Preset gewählte Regime bleibt, bis da
     expect(unten(d)).toContain(WECHSEL);
     await klick(d, 'Zivilprozess (ZPO)');
     await klick(d, 'Allgemein (Vertrag/OR)');
-    expect(unten(d)).toContain(OR_TITEL);
+    expect(unten(d)).toContain(STPO_TITEL);
     expect(unten(d)).not.toContain(WECHSEL);
   });
-  it('StPO-Formular ist nicht mehr offen (Tab ZPO): das Familien-Preset kündigt keinen Wechsel an', async () => {
+  it('oben StPO, Tab ZPO offen: auch von dort kündigt das Familien-Preset an, dass es nicht nach der StPO rechnet', async () => {
     const d = await seite();
     await oben.regime(d, 'stpo');
     await klick(d, 'Zivilprozess (ZPO)');
     await suche(d, KESB);
     expect(unten(d)).toContain(OR_TITEL);
-    expect(unten(d)).not.toContain(WECHSEL);
+    expect(unten(d)).toContain(WECHSEL);
   });
 });

@@ -148,7 +148,7 @@ describe('Benannte Folgen, Reiter «Allgemein»', () => {
         ['oben nur die Einheit', '10 Monate', async (d) => { await oben.regime(d, 'keine'); await waehle(d, KESB); await oben.einheit(d, 'monate'); }],
         ['B3: Einheit bei ungültigem Datum, Preset, Datum korrigiert', '10 Monate', async (d) => {
           await oben.regime(d, 'keine');
-          await setze(d.querySelector('input[placeholder="TT.MM.JJJJ"]')!, '');
+          await oben.start(d, '2026-02-31');
           await oben.einheit(d, 'monate');
           await waehle(d, KESB);
           expect(unten(d)).toContain(LEER);
@@ -653,7 +653,10 @@ describe('Invariante über Zufallsfolgen', () => {
       const waehle = (v: Vorlage) => {
         z.vorlage = v;
         if (v.dauer || v.doppel) delete z.eigen.dauer;
-        else if (z.eigen.dauer && !v.info) z.eigen.dauer = { ...z.eigen.dauer, einheit: 'tage' };
+        else if (!v.info) { // ohne eigene Länge setzt sie im Feld unten nur «Tage» (wie im Einzelrechner)
+          z.beispiel = { ...z.beispiel, einheit: 'tage' };
+          if (z.eigen.dauer) z.eigen.dauer = { ...z.eigen.dauer, einheit: 'tage' };
+        }
         if (v.dauer && v.reiter !== 'allgemein') z.beispiel = v.dauer;
         if (v.reiter !== 'allgemein') Object.assign(z, Object.fromEntries((['verfahren', 'modus', 'fristnatur', 'ausloeser'] as const).filter((k) => v[k]).map((k) => [k, v[k]])));
       };
@@ -681,7 +684,7 @@ describe('Invariante über Zufallsfolgen', () => {
           'ungueltig', 'reiter', 'eigenDauer', 'eigenEinheit', 'eigenStart', 'eigenKanton', 'eigenRegime'] as const);
         const formular = z.phase !== 'materiell' && !z.vorlage?.info;
         if (art === 'regime') {
-          const x = aus(['keine', 'stpo', 'zpo', 'schkg', 'vwvg', 'bgg'] as const);
+          const x = aus(['keine', 'stpo', 'zpo', 'schkg', 'schkg', 'vwvg', 'bgg'] as const);
           spur.push(`oben ${x}`);
           await oben.regime(d, x);
           z.ferien = x;
@@ -699,7 +702,7 @@ describe('Invariante über Zufallsfolgen', () => {
           waehle(v);
         } else if (art === 'vorlage') {
           const wahl = vorlage(d);
-          const angebot = VORLAGEN.filter((x) => x.reiter === z.reiter && x !== z.vorlage
+          const angebot = VORLAGEN.filter((x) => x.reiter === z.reiter && x.key !== z.vorlage?.key
             && (x.reiter === 'allgemein' ? knopf(d, x.label) : wahl?.querySelector(`option[value="${x.key}"]`)));
           if (angebot.length === 0) continue;
           const v = aus(angebot);
@@ -738,9 +741,9 @@ describe('Invariante über Zufallsfolgen', () => {
           await oben.start(d, z.oben.start); melde();
         } else if (art === 'ungueltig') {
           const feld = aus(['start', 'laenge'] as const);
-          spur.push(`oben ${feld} leer`);
+          spur.push(`oben ${feld} ungültig`);
           z.oben[feld] = null as never;
-          await setze(feld === 'start' ? d.querySelector('input[placeholder="TT.MM.JJJJ"]')! : d.querySelectorAll('input[type="number"]')[0], '');
+          await (feld === 'start' ? oben.start(d, '2026-02-31') : setze(d.querySelectorAll('input[type="number"]')[0], ''));
         } else if (art === 'reiter') {
           const x = aus((['allgemein', 'zpo', 'schkg'] as const).filter((y) => y !== z.reiter));
           spur.push(`Reiter ${x}`);
