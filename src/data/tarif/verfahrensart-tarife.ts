@@ -235,7 +235,7 @@ const owRechtsmittel = (vf: 'ordentlich' | 'vereinfacht' | 'summarisch'): Eigene
         { grenzeChf: 9999.99, minChf: 300, maxChf: 3000, hinweis: 'Beschwerde (Art. 14 Abs. 1 Ziff. 1 lit. b GebOR); Festsetzung im Ermessen der Behörde.' },
         ...berufung.baender,
       ] }, 'Ab Streitwert 10 000 ausgewiesen: Berufung, 70–100 % des Tarifs der Vorinstanz (Ziff. 2). Darunter ist nur die Beschwerde möglich (Art. 308 Abs. 2 ZPO). '
-        + 'Beschwerde (Ziff. 1): bis 30 000 300–3000; bis 50 000 1000–4000; bis 100 000 1500–5000; bis 300 000 2000–7500; darüber 2500 bis 2,5 % des Streitwerts.'),
+        + 'Beschwerde (Ziff. 1): bis 30 000: 300–3000; bis 50 000: 1000–4000; bis 100 000: 1500–5000; bis 300 000: 2000–7500; darüber: 2500 bis 2,5 % des Streitwerts.'),
       nichtVermoegensrechtlich: tarif(GERICHTSKOSTEN_NV.OW, `Art. 14 Abs. 1 (i.V.m. ${vorinstanz})`, anteil(gkNv, 70, 100),
         'Ausgewiesen: Berufung, 70–100 % des Tarifs der Vorinstanz (Ziff. 2). Beschwerde (Ziff. 1 lit. a): 200–5000.'),
     },

@@ -729,7 +729,7 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
     pruefe('OW', 'parteientschaedigung', o, [['nv', 500, 10000], [30000, 500, 7000], [50001, 600, 11000], [1000000, 2000, 35000]]);
     pruefe('OW', 'gerichtskosten', { vf: 'vereinfacht', instanz: 'rechtsmittel' }, [['nv', 70, 5000], [9999, 300, 3000], [50000, 140, 3500], [1000000, 700, 25000]]);
     pruefe('OW', 'parteientschaedigung', { vf: 'summarisch', instanz: 'rechtsmittel' }, [['nv', 500, 5000], [1000000, 500, 5000]]);
-    expect(rechne('OW', 1000000, o).gerichtskosten.quelle.hinweis).toContain('darüber 2500 bis 2,5 % des Streitwerts');
+    expect(rechne('OW', 1000000, o).gerichtskosten.quelle.hinweis).toContain('darüber: 2500 bis 2,5 % des Streitwerts');
   });
 
   it('Karte und Bericht nennen Norm und eigenen Tarif, nie einen Faktor; Kantone ohne eigenen Tarif weiter mit Faktor', () => {
