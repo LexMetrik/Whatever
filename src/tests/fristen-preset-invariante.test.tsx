@@ -1,12 +1,10 @@
 // @vitest-environment node
 // ─── RECHTSLOGIK · FB RV-104, Umbau zu #1465: Zustand abgeleitet statt gemerkt ──────────────────────────
 //
-// Was unten gilt, folgt aus dem sichtbaren Stand (nicht aus der Bedienfolge):
-//  - Dauer (Länge und Einheit immer gemeinsam): eigene Eingabe unten → Frist-Vorlage mit eigener Länge → oben;
-//  - Regime unter «Allgemein»: eigene Fristart → Vorlage, soweit sie eines festlegt → Ferien-Wahl oben;
-//  - Datum und Kanton: eigene Eingabe unten → oben.
-// Einzige Abhängigkeit von der Reihenfolge: Eine eigene Eingabe unten gilt, bis DASSELBE Feld oben geändert wird
-// (die Dauer nicht, solange eine Vorlage mit eigener Länge gewählt ist).
+// Harte Regel: Eine Frist-Vorlage ist genau dann als gewählt sichtbar, wenn unten genau mit ihrer Dauer und ihrem Regime
+// gerechnet wird (soweit sie sie festlegt). Von oben ändert sie nichts; wer unten etwas ändert, das sie festlegt, löst sie,
+// die Werte bleiben als eigene Eingaben stehen. Eine eigene Eingabe unten gilt, bis DASSELBE Feld oben geändert wird.
+// Ausnahme «Beschwerde ans Bundesgericht»: bleibt auch bei anderer Länge gewählt (sonst fiele sie still auf die ZPO).
 // Dazu: unten gleich wie oben ODER sichtbarer Hinweis, der genau die Abweichungen nennt.
 // Die Folgen laufen auf der echten Seite (linkedom). Solange oben nichts gemeldet ist (keine Ferien-Wahl), gelten unten
 // die Beispielwerte des Formulars.
@@ -23,6 +21,7 @@ import { berechneSchkgFrist } from '../lib/schkgFristen';
 import { berechneBggVwvgFrist } from '../lib/bggVwvgFristen';
 import { PHASEN, PRESETS as ZPO_PRESETS } from '../lib/zpoPresets';
 import { PHASEN_SCHKG, PRESETS_SCHKG } from '../lib/schkgPresets';
+import { PRESET_INDEX } from '../lib/presetIndex';
 import type { ZpoFristnatur, ZpoVerfahren } from '../types/zpo';
 import type { SchkgEinheit, SchkgFristnatur, SchkgModus } from '../types/schkg';
 import { FERIEN_OPTIONEN, type Ferien } from '../components/forms/einfacheFristTexte';
@@ -38,7 +37,7 @@ afterEach(async () => { await raeume(); vi.useRealTimers(); vi.unstubAllGlobals(
 
 /** Router wie im Browser: `navigate` ändert window.location sofort (MemoryRouter tut das nicht). */
 function Browser({ children }: { children: ReactNode }) {
-  const [ort, setOrt] = useState({ pathname: '/rechner/tagerechner', search: '', hash: '' });
+  const [ort, setOrt] = useState(() => ({ pathname: '/rechner/tagerechner', search: window.location.search, hash: window.location.hash }));
   const [navigator] = useState(() => {
     const gehe = (to: unknown) => {
       const neu = { ...(to as typeof ort) };
@@ -51,12 +50,12 @@ function Browser({ children }: { children: ReactNode }) {
 }
 const HEUTE = '2026-03-07';
 const deutsch = (iso: string) => iso.split('-').reverse().join('.');
-async function seite(): Promise<Dom> {
+async function seite(search = '', hash = ''): Promise<Dom> {
   await raeume();
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(2026, 2, 7, 10, 0, 0));
   const { document } = parseHTML('<!doctype html><html><body><div id="app"></div></body></html>');
-  const ort = { search: '', hash: '', pathname: '/rechner/tagerechner', origin: 'https://lexmetrik.test' };
+  const ort = { search, hash, pathname: '/rechner/tagerechner', origin: 'https://lexmetrik.test' };
   vi.stubGlobal('window', { document, location: ort });
   vi.stubGlobal('document', document);
   vi.stubGlobal('location', ort);
@@ -98,7 +97,7 @@ const unten = (d: Dom) => {
   return t.slice(t.indexOf('Mit Vorauswahl'));
 };
 const ende = (d: Dom) => /Fristende \(dies ad quem\)\s*(\d\d\.\d\d\.\d{4}) · 24\.00 Uhr/.exec(unten(d))?.[1];
-const hinweis = (d: Dom) => /Abweichend vom einfachen Rechner oben:.*?(?=Hier gilt die gewählte Frist-Vorlage bzw\. was in diesem Formular steht\.)/.exec(unten(d))?.[0];
+const hinweis = (d: Dom) => /Abweichend vom einfachen Rechner oben:.*?(?=Hier gilt, was in diesem Formular steht\.)/.exec(unten(d))?.[0];
 const LEER = 'Im einfachen Rechner oben ist die Eingabe unvollständig oder ungültig; dort wird nichts gerechnet.';
 /** Felder unten: Datum ist in allen Reitern das letzte, Zahl/Einheit/Kanton das zweite der Seite. */
 const feldUnten = {
@@ -447,7 +446,7 @@ describe('Benannte Folgen, Reiter ZPO und SchKG', () => {
       expect(hinweis(d), ferien).toBeUndefined();
     }
   });
-  it('eigene Dauer unten und Vorlage: die Vorlage ersetzt sie; danach von Hand geändert gilt sie auch über die Abwahl hinaus', async () => {
+  it('eigene Dauer unten und Vorlage: die Vorlage ersetzt sie; danach von Hand geändert ist die Vorlage gelöst, oben geändert gilt oben', async () => {
     for (const [ferien, label] of [['zpo', BERUFUNG], ['schkg', 'Rechtsvorschlag – 10 Tage']] as const) {
       const p = [...ZPO_PRESETS, ...PRESETS_SCHKG].find((x) => x.label === label)!;
       const laenge = (d: Dom) => Number(props(feldUnten.laenge(d)).value);
@@ -462,10 +461,12 @@ describe('Benannte Folgen, Reiter ZPO und SchKG', () => {
       expect(hinweis(d), ferien).toBeUndefined();
       await setze(vorlage(d), p.key);
       await setze(feldUnten.laenge(d), '25');
+      expect(props(vorlage(d)).value, ferien).toBe('');
+      expect(unten(d), ferien).not.toContain(p.hinweis);
+      expect(hinweis(d), ferien).toContain('Dauer oben 8 Tage, hier 25 Tage');
       await oben.laenge(d, 45);
-      expect(hinweis(d), ferien).toContain('Dauer oben 45 Tage, hier 25 Tage');
-      await setze(vorlage(d), '');
-      expect(hinweis(d), ferien).toContain('Dauer oben 45 Tage, hier 25 Tage');
+      expect(laenge(d), ferien).toBe(45);
+      expect(hinweis(d), ferien).toBeUndefined();
     }
   });
   it('gleiche Werte, weitere Angaben unten: nur das abweichende Fristende steht da (SchKG Ferienzustellung, ZPO ohne Gerichtshinweis)', async () => {
@@ -476,7 +477,7 @@ describe('Benannte Folgen, Reiter ZPO und SchKG', () => {
     const [o, u] = [berechneSchkgFrist(w), berechneSchkgFrist({ ...w, ausloeser: 'Zustellung Zahlungsbefehl' })].map((x) => deutsch(x.diesAdQuemISO));
     expect(o).not.toBe(u);
     expect(endeVoll(d).datum).toBe(u);
-    expect(hinweis(d)).toContain(`Fristende oben ${o}, hier ${u} wegen weiterer Angaben`);
+    expect(hinweis(d)).toContain(`Fristende oben ${o}, hier ${u} (hier zusätzlich berücksichtigt: Auslöser «Zustellung Zahlungsbefehl»). `);
     // ZPO: Mindermeinung (Beginn am Folgetag) bei 1 Monat: 7.3. → 8.4. statt 7.4., je plus 15 Tage Stillstand.
     const z = await seite();
     await oben.laenge(z, 1);
@@ -488,7 +489,7 @@ describe('Benannte Folgen, Reiter ZPO und SchKG', () => {
     const e = { ereignis: HEUTE, laenge: 1, einheit: 'monate', kanton: 'ZH', verfahren: 'ordentlich', fristnatur: 'gesetzlich' } as const;
     const [bg, mm] = (['bundesgericht', 'mindermeinung'] as const).map((modus) => deutsch(berechneFrist({ ...e, modus }).diesAdQuemISO));
     expect(bg).not.toBe(mm);
-    expect(hinweis(z)).toContain(`Fristende oben ${bg}, hier ${mm} wegen weiterer Angaben`);
+    expect(hinweis(z)).toContain(`Fristende oben ${bg}, hier ${mm} (hier zusätzlich berücksichtigt: Berechnungsmodus «Mindermeinung»). `);
   });
   it('oben Wochen, Reiter SchKG (kennt keine Wochen): dieselbe Dauer in Tagen, der Hinweis nennt beides', async () => {
     const d = await seite();
@@ -519,7 +520,348 @@ describe('Benannte Folgen, Reiter ZPO und SchKG', () => {
   });
 });
 
+// Soll-Daten von Hand, nicht aus dem Code: Ereignistag zählt nicht (Art. 77 Abs. 1 Ziff. 1 OR, Art. 90 Abs. 1 StPO,
+// Art. 142 Abs. 1 ZPO). Ostern 2026: 5.4.; Ostermontag 6.4. (NE: Feiertag nur nach Art. 90 Abs. 2 StPO i.V.m. LI-CPP Art. 9a).
+describe('Vierte Gegenprüfung · Vorlage gewählt ⇔ genau sie wird gerechnet', () => {
+  const EG = 'Kündigung einfache Gesellschaft – 6 Monate';
+  const VORSORGLICH = 'KESB-Beschwerde gegen vorsorgliche Massnahmen – 10 Tage';
+  const gedrueckt = (d: Dom, label: string) => knopf(d, label)!.getAttribute('aria-pressed') === 'true';
+  const fristart = (d: Dom) => mitOption(d, 'vertraglich')[0];
+  const haken = (d: Dom, i: 0 | 1) => {
+    const e = [...d.querySelectorAll('input[type="checkbox"]')].at(i - 2)!;
+    return act(async () => { props(e).onChange!({ target: { checked: !props(e).checked } } as never); });
+  };
+  it('F1 · einfache Gesellschaft, Zugang 1.2.2026: 1.8. mit Chip; nach Handänderung ist der Chip weg und oben StPO gilt (3.8.)', async () => {
+    // Art. 546 Abs. 1 OR: 6 Monate → Sa 1.8.2026, Wirkungstermin ohne Verschiebung. Nach Art. 90 Abs. 2 StPO: Sa → Mo 3.8.2026.
+    const start = async () => {
+      const d = await seite();
+      await oben.start(d, '2026-02-01');
+      await oben.regime(d, 'keine');
+      await klick(d, EG);
+      expect(ende(d)).toBe('01.08.2026');
+      return d;
+    };
+    const ohne = await start();
+    await oben.regime(ohne, 'stpo');
+    expect([gedrueckt(ohne, EG), ende(ohne)]).toEqual([true, '01.08.2026']);
+    for (const [name, hand] of [
+      ['Vertragsfrist', (d: Dom) => setze(fristart(d), 'vertraglich')],
+      ['Haken ein und aus', async (d: Dom) => { await haken(d, 0); await haken(d, 0); }],
+    ] as const) {
+      const d = await start();
+      await hand(d);
+      expect(gedrueckt(d, EG), name).toBe(false);
+      expect(ende(d), name).toBe('01.08.2026');
+      expect(hinweis(d), name).toContain('hier ohne Verschiebung auf den nächsten Werktag');
+      await oben.regime(d, 'stpo');
+      expect([gedrueckt(d, EG), ende(d)], name).toEqual([false, '03.08.2026']);
+      expect(hinweis(d), name).toBe('Abweichend vom einfachen Rechner oben: Dauer oben 10 Tage, hier 6 Monate. ');
+      await klick(d, EG); // ein Klick stellt die Vorlage ganz wieder her
+      expect([gedrueckt(d, EG), ende(d)], name).toEqual([true, '01.08.2026']);
+    }
+  });
+  it('F1 · oben StPO, Chip, Fristart StPO (so rät die Notiz), oben Keine Ferien: Chip weg, 6 Monate nach Art. 78 OR (3.8.2026)', async () => {
+    const d = await seite();
+    await oben.start(d, '2026-02-01');
+    await oben.regime(d, 'stpo');
+    await klick(d, EG);
+    await setze(fristart(d), 'stpo');
+    expect([gedrueckt(d, EG), ende(d)]).toEqual([false, '03.08.2026']);
+    expect(unten(d)).not.toContain(WECHSEL);
+    await oben.regime(d, 'keine');
+    expect([gedrueckt(d, EG), ende(d)]).toEqual([false, '03.08.2026']);
+    expect(hinweis(d)).toBe('Abweichend vom einfachen Rechner oben: Dauer oben 10 Tage, hier 6 Monate. ');
+  });
+  it('F1 · KESB vorsorglich, NE, 27.3.2026: 6.4. (OR) mit Chip, auch wenn oben StPO; Fristart hin und zurück löst ihn, dann wie oben 7.4.', async () => {
+    // 27.3. + 10 Tage = Mo 6.4.2026 (Ostermontag): Art. 78 OR in NE kein Feiertag → 6.4.; Art. 90 Abs. 2 StPO → Di 7.4.
+    for (const hand of [false, true]) {
+      const d = await seite();
+      await oben.start(d, '2026-03-27');
+      await oben.kanton(d, 'NE');
+      await oben.regime(d, 'keine');
+      await klick(d, VORSORGLICH);
+      if (hand) { await setze(fristart(d), 'vertraglich'); await setze(fristart(d), 'gesetzlich'); }
+      expect(ende(d)).toBe('06.04.2026');
+      await oben.regime(d, 'stpo');
+      expect([gedrueckt(d, VORSORGLICH), ende(d)]).toEqual(hand ? [false, '07.04.2026'] : [true, '06.04.2026']);
+      expect(hinweis(d)).toBe(hand ? undefined : 'Abweichend vom einfachen Rechner oben: oben «Strafverfahren (StPO)», hier Art. 77/78 OR. ');
+    }
+  });
+  it('F2 · KESB, NE, Länge 29 und zurück auf 30, oben StPO: kein Chip, StPO wie oben (7.4.2026), keine Vorlagen-Notiz', async () => {
+    // 7.3. + 30 Tage = Mo 6.4.2026 (Ostermontag) → Art. 90 Abs. 2 StPO, NE: Di 7.4.
+    const d = await seite();
+    await oben.kanton(d, 'NE');
+    await oben.regime(d, 'keine');
+    await klick(d, KESB);
+    await setze(feldUnten.laenge(d), '29');
+    expect(gedrueckt(d, KESB)).toBe(false);
+    expect(unten(d)).not.toContain('Art. 450b Abs. 1 ZGB: Start');
+    await setze(feldUnten.laenge(d), '30');
+    expect([gedrueckt(d, KESB), ende(d)]).toEqual([false, '06.04.2026']);
+    await oben.regime(d, 'stpo');
+    expect([gedrueckt(d, KESB), ende(d)]).toEqual([false, '07.04.2026']);
+    expect(unten(d)).not.toContain(WECHSEL);
+    expect(hinweis(d)).toBe('Abweichend vom einfachen Rechner oben: Dauer oben 10 Tage, hier 30 Tage. ');
+  });
+  it('F2 · KESB, Länge 45, oben Länge 20: unten 20 Tage wie oben (27.3.2026), kein Hinweis', async () => {
+    const d = await seite();
+    await oben.regime(d, 'keine');
+    await klick(d, KESB);
+    await setze(feldUnten.laenge(d), '45');
+    expect(ende(d)).toBe('21.04.2026'); // 24 Tage im März, 21 im April
+    await oben.laenge(d, 20);
+    expect(ende(d)).toBe('27.03.2026');
+    expect(hinweis(d)).toBeUndefined();
+  });
+  it('F2 · oben StPO, KESB, Länge 29: das Regime der Vorlage bleibt als eigene Fristart stehen, bis oben neu gewählt wird', async () => {
+    // 7.3. + 29 Tage = So 5.4.; Mo 6.4. ist in NE nur nach StPO Feiertag → OR: 6.4., StPO: 7.4.
+    const d = await seite();
+    await oben.kanton(d, 'NE');
+    await oben.regime(d, 'stpo');
+    await klick(d, KESB);
+    await setze(feldUnten.laenge(d), '29');
+    expect([gedrueckt(d, KESB), ende(d)]).toEqual([false, '06.04.2026']);
+    expect(unten(d)).not.toContain(WECHSEL);
+    expect(hinweis(d)).toBe('Abweichend vom einfachen Rechner oben: oben «Strafverfahren (StPO)», hier Art. 77/78 OR; Dauer oben 10 Tage, hier 29 Tage. ');
+    await oben.regime(d, 'keine');
+    await oben.regime(d, 'stpo');
+    expect(ende(d)).toBe('07.04.2026');
+  });
+  it('F2 · oben StPO, «Monatsfrist» (legt StPO/OR nicht fest) von Hand geändert: das Regime folgt weiter der Wahl oben', async () => {
+    const d = await seite();
+    await oben.regime(d, 'stpo');
+    await klick(d, MONAT);
+    await setze(feldUnten.laenge(d), '2');
+    expect(props(fristart(d)).value).toBe('stpo');
+    await oben.regime(d, 'vwvg');
+    expect(props(fristart(d)).value).toBe('gesetzlich');
+  });
+  it('F3 · unten vor der Ferien-Wahl nur die Einheit «Monate»: die Länge kommt von oben (10 Monate), nie der Beispielwert 30', async () => {
+    // 7.3.2026 + 10 Monate = Do 7.1.2027. ZPO: Stillstand 29.3.–12.4. (15), 15.7.–15.8. (32), 18.12.–2.1. (16) = 63 Tage
+    // (Art. 145 Abs. 1 ZPO; BGer 5A_691/2023) → Do 11.3.2027. SchKG: 7.1.2027 liegt nach den Betreibungsferien (Art. 56 Abs. 1 Ziff. 2).
+    for (const [ferien, reiter, soll] of [['keine', null, '07.01.2027'], ['zpo', 'Zivilprozess (ZPO)', '11.03.2027'], ['schkg', 'Betreibung (SchKG)', '07.01.2027']] as const) {
+      const d = await seite();
+      if (reiter) await klick(d, reiter);
+      await setze(feldUnten.einheit(d), 'monate');
+      await oben.regime(d, ferien);
+      expect(endeVoll(d).datum, ferien).toBe(soll);
+      expect(hinweis(d), ferien).toBe('Abweichend vom einfachen Rechner oben: Dauer oben 10 Tage, hier 10 Monate. ');
+    }
+    // Eine selbst eingegebene Länge bleibt; ebenso die Länge einer gelösten Vorlage (30 Monate ab 7.3.2026 = Do 7.9.2028).
+    for (const [reiter, vorbereiten] of [
+      ['allgemein', (d) => klick(d, KESB)], ['allgemein', async (d) => { await setze(feldUnten.laenge(d), '7'); await setze(feldUnten.laenge(d), '30'); }],
+      ['zpo', (d) => setze(vorlage(d), 'berufung')], ['schkg', (d) => setze(feldUnten.laenge(d), '30')],
+    ] as [Reiter, (d: Dom) => Promise<void>][]) {
+      const d = await seite();
+      if (reiter !== 'allgemein') await klick(d, REITER[reiter]);
+      await vorbereiten(d);
+      await setze(feldUnten.einheit(d), 'monate');
+      await oben.regime(d, reiter === 'allgemein' ? 'keine' : reiter);
+      expect(hinweis(d), reiter).toContain('Dauer oben 10 Tage, hier 30 Monate');
+      if (reiter === 'allgemein') expect(ende(d)).toBe('07.09.2028');
+    }
+  });
+  it('F3 · KESB, Haken Feiertage weg, Chip nochmals: ganz wiederhergestellt; Datum 23.12.2025 → Mo 5.1.2026', async () => {
+    // KESB vorsorglich 10 Tage ab 23.12.2025 = Fr 2.1.2026: Berchtoldstag (ZH, Art. 78 OR) → Sa, So → Mo 5.1.2026.
+    const d = await seite();
+    await oben.regime(d, 'keine');
+    await klick(d, VORSORGLICH);
+    await haken(d, 1);
+    expect(gedrueckt(d, VORSORGLICH)).toBe(false);
+    await klick(d, VORSORGLICH);
+    expect(gedrueckt(d, VORSORGLICH)).toBe(true);
+    await oben.start(d, '2025-12-23');
+    expect(ende(d)).toBe('05.01.2026');
+  });
+  it('Familienrecht-Vorlage nach «Vertragsfrist»: gesetzliche Frist, Samstag verschiebt (Art. 445 Abs. 3 ZGB, SR 173.110.3)', async () => {
+    // 11.3.2026 + 10 Tage = Sa 21.3. → Mo 23.3.2026.
+    const d = await seite();
+    await oben.start(d, '2026-03-11');
+    await oben.regime(d, 'keine');
+    await setze(fristart(d), 'vertraglich');
+    expect(ende(d)).toBe('21.03.2026');
+    await klick(d, VORSORGLICH);
+    expect(ende(d)).toBe('23.03.2026');
+    expect(props(fristart(d)).value).toBe('gesetzlich');
+    expect(hinweis(d)).toBeUndefined();
+  });
+  it('ZPO/SchKG · jede Handänderung an einem Feld der Vorlage löst sie; ihre übrigen Werte bleiben als eigene stehen', async () => {
+    const felder: [Reiter, string, (d: Dom) => Element, string][] = [
+      ['zpo', BERUFUNG, feldUnten.laenge, '25'], ['zpo', BERUFUNG, feldUnten.einheit, 'monate'],
+      ['zpo', BERUFUNG, (d) => mitOption(d, 'rechtsmittel_summarisch')[0], 'vereinfacht'], ['zpo', BERUFUNG, (d) => mitOption(d, 'gerichtlich')[0], 'gerichtlich'],
+      ['schkg', 'Rechtsvorschlag – 10 Tage', feldUnten.laenge, '25'], ['schkg', 'Rechtsvorschlag – 10 Tage', feldUnten.einheit, 'monate'],
+      ['schkg', 'Rechtsvorschlag – 10 Tage', (d) => mitOption(d, 'zpo_stillstand')[0], 'kein'], ['schkg', 'Rechtsvorschlag – 10 Tage', (d) => mitOption(d, 'ordnungsfrist')[0], 'wartefrist'],
+    ];
+    for (const [reiter, label, feld, x] of felder) {
+      const d = await seite();
+      await oben.laenge(d, 8);
+      await oben.regime(d, reiter as Ferien);
+      await suche(d, label);
+      const dauer = () => [Number(props(feldUnten.laenge(d)).value), props(feldUnten.einheit(d)).value];
+      const soll = dauer();
+      await setze(feld(d), x);
+      expect(props(vorlage(d)).value, `${label} ${x}`).toBe('');
+      if (x === '25') soll[0] = 25;
+      if (x === 'monate') soll[1] = 'monate';
+      expect(dauer(), `${label} ${x}`).toEqual(soll);
+      expect(props(feld(d)).value === x || Number(props(feld(d)).value) === Number(x), `${label} ${x}`).toBe(true);
+    }
+  });
+  it('ZPO · Vorlage ohne eigene Länge («Klageantwort»): Dauer eingeben löst sie nicht, die Verfahrensart schon', async () => {
+    const d = await seite();
+    await oben.regime(d, 'zpo');
+    await suche(d, 'Klageantwort (ordentlich) – richterlich');
+    await setze(feldUnten.laenge(d), '20');
+    await setze(feldUnten.einheit(d), 'wochen');
+    expect(props(vorlage(d)).value).toBe('klageantwort');
+    await setze(mitOption(d, 'rechtsmittel_summarisch')[0], 'summarisch');
+    expect(props(vorlage(d)).value).toBe('');
+    expect(hinweis(d)).toContain('Dauer oben 10 Tage, hier 20 Wochen');
+  });
+  it('ZPO · BGG-Vorlage bleibt bei anderer Länge gewählt und nach BGG gerechnet; oben Dauer geändert gelten wieder ihre 30 Tage', async () => {
+    // SO, 17.3.2026, 31 Tage: 11 bis 28.3., Stillstand 29.3.–12.4. (Art. 46 BGG), 20 ab 13.4. → Sa 2.5. → Mo 4.5.; 30 Tage → Fr 1.5.
+    // (der 1. Mai ist in SO nur für die ZPO, StPO und das VRG ganztägig Feiertag).
+    const d = await seite();
+    await oben.start(d, '2026-03-17');
+    await oben.kanton(d, 'SO');
+    await oben.regime(d, 'zpo');
+    await suche(d, BGER);
+    await setze(feldUnten.laenge(d), '31');
+    expect([props(vorlage(d)).value, endeVoll(d)]).toEqual(['schied_bger', { datum: '04.05.2026', bgg: true }]);
+    await setze(mitOption(d, 'rechtsmittel_summarisch')[0], 'vereinfacht');
+    expect(endeVoll(d).bgg).toBe(true);
+    await oben.laenge(d, 12);
+    expect(endeVoll(d)).toEqual({ datum: '01.05.2026', bgg: true });
+  });
+  it('SchKG · Doppelfrist-Vorlage, Stillstand von Hand: Vorlage gelöst, ihre Verwirkungsfrist (1 Jahr) bleibt als eigene Dauer', async () => {
+    const d = await seite();
+    await oben.regime(d, 'schkg');
+    await suche(d, 'Pfandverwertung Faustpfand – frühestens 1 Monat / spätestens 1 Jahr');
+    await setze(mitOption(d, 'zpo_stillstand')[0], 'kein');
+    expect(props(vorlage(d)).value).toBe('');
+    expect(endeVoll(d).datum).toBe('08.03.2027'); // 7.3.2027 ist ein Sonntag
+    expect(props(mitOption(d, 'ordnungsfrist')[0]).value).toBe('verwirkung');
+    expect(hinweis(d)).toContain('Dauer oben 10 Tage, hier 1 Jahr. ');
+  });
+  it('SchKG · eigene Schalter der Vorlage (Betreibungshandlung, Override) lösen sie nicht; ein gelöster Override bleibt im Regime-Feld', async () => {
+    const d = await seite();
+    await oben.regime(d, 'schkg');
+    const bh = PRESETS_SCHKG.find((p) => p.modusBeiBetreibungshandlung === 'schkg_betreibungsferien')!;
+    await suche(d, bh.label);
+    const schalter = [...d.querySelectorAll('label')].find((l) => l.textContent!.includes('Angefochten ist eine Betreibungshandlung'))!.querySelector('input')!;
+    await act(async () => { props(schalter).onChange!({ target: { checked: true } } as never); });
+    expect([props(vorlage(d)).value, props(mitOption(d, 'zpo_stillstand')[0]).value]).toEqual([bh.key, 'schkg_betreibungsferien']);
+    await suche(d, 'Nachträglicher Rechtsvorschlag – 10 Tage');
+    await setze(mitOption(d, 'zpo_stillstand')[1], 'zpo_stillstand');
+    expect(props(vorlage(d)).value).not.toBe('');
+    await setze(feldUnten.laenge(d), '9');
+    expect([props(vorlage(d)).value, props(mitOption(d, 'zpo_stillstand')[0]).value]).toEqual(['', 'zpo_stillstand']);
+  });
+  it('SchKG · Info-Vorlage (keine Frist): das Regime-Feld löst sie nicht, es wird weiter nichts gerechnet', async () => {
+    const d = await seite();
+    await oben.regime(d, 'schkg');
+    await suche(d, PRESETS_SCHKG.find((p) => p.infoOnly)!.label);
+    await setze(mitOption(d, 'zpo_stillstand')[0], 'kein');
+    expect(props(vorlage(d)).value).not.toBe('');
+    expect(endeVoll(d).datum).toBeUndefined();
+  });
+  it('Werte aus einem Link gelten als eigene: die Ferien-Wahl oben überschreibt sie nicht, dasselbe Feld oben schon', async () => {
+    for (const [reiter, search, ferien] of [
+      ['allgemein', '?s=2026-02-02&l=25&e=tage&w=1&f=1&k=GL', 'keine'],
+      ['zpo', '?e=2026-02-02&l=25&u=tage&k=GL', 'zpo'], ['schkg', '?e=2026-02-02&l=25&u=tage&k=GL', 'schkg'],
+    ] as const) {
+      const d = await seite(search, reiter === 'allgemein' ? '' : `#${reiter}`);
+      const felder = () => [wert(feldUnten.start(d)), Number(wert(feldUnten.laenge(d))), wert(feldUnten.kanton(d))];
+      expect(felder(), reiter).toEqual(['02.02.2026', 25, 'GL']);
+      await oben.regime(d, ferien);
+      expect(felder(), reiter).toEqual(['02.02.2026', 25, 'GL']);
+      expect(hinweis(d), reiter).toBe('Abweichend vom einfachen Rechner oben: Datum oben 07.03.2026, hier 02.02.2026; Dauer oben 10 Tage, hier 25 Tage; Kanton oben ZH, hier GL. ');
+      await oben.start(d, '2026-03-10');
+      await oben.laenge(d, 12);
+      await oben.kanton(d, 'NE');
+      expect(felder(), reiter).toEqual(['10.03.2026', 12, 'NE']);
+    }
+  });
+  it('Link «2 Monate»: Länge UND Einheit bleiben, auch wenn oben nur die Ferien-Wahl dazukommt', async () => {
+    for (const [reiter, search, ferien] of [['allgemein', '?s=2026-02-02&l=2&e=monate&w=1&f=1&k=ZH', 'keine'], ['zpo', '?l=2&u=monate', 'zpo'], ['schkg', '?l=2&u=monate', 'schkg']] as const) {
+      const d = await seite(search, reiter === 'allgemein' ? '' : `#${reiter}`);
+      await oben.regime(d, ferien);
+      expect(hinweis(d), reiter).toContain('Dauer oben 10 Tage, hier 2 Monate');
+    }
+  });
+  it('eigene Dauer, dann Vorlage und Abwahl: wieder die Dauer von oben', async () => {
+    const d = await seite();
+    await oben.regime(d, 'keine');
+    await setze(feldUnten.laenge(d), '7');
+    await klick(d, KESB);
+    await klick(d, KESB);
+    expect(ende(d)).toBe('17.03.2026');
+    expect(hinweis(d)).toBeUndefined();
+  });
+  it('unten «StPO», oben neu «Keine Ferien»: die Wahl ist weg, eine Vorlage aus der Suche kündigt keine Umstellung an', async () => {
+    const d = await seite();
+    await oben.regime(d, 'keine');
+    await setze(fristart(d), 'stpo');
+    await oben.regime(d, 'vwvg');
+    await oben.regime(d, 'keine');
+    await suche(d, KESB);
+    expect(unten(d)).not.toContain(WECHSEL);
+  });
+  it('gleiche Werte, anderes Ende: der Hinweis nennt, was hier zusätzlich berücksichtigt ist (Zustellart, Rechtsstillstand, Hemmung)', async () => {
+    // Art. 142 Abs. 1bis ZPO: Zustellung mit gewöhnlicher Post am Sa 7.3. gilt am Mo 9.3. → 10 Tage: 19.3. statt 17.3.
+    const z = await seite();
+    await oben.regime(z, 'zpo');
+    await klickEl(z, [...z.querySelectorAll('button')].find((b) => b.textContent!.startsWith('Optionale Funktionen'))!);
+    await setze(mitOption(z, 'mindermeinung')[0], 'mindermeinung'); // wirkt bei Tagen nicht und wird nicht genannt
+    await setze(mitOption(z, 'gewoehnliche_post')[0], 'gewoehnliche_post');
+    expect(hinweis(z)).toBe('Abweichend vom einfachen Rechner oben: Fristende oben 17.03.2026, hier 19.03.2026 (hier zusätzlich berücksichtigt: Zustellart «Gewöhnliche Post»). ');
+    for (const [schalter, grund] of [['Schuldnerbezogener Rechtsstillstand', 'Rechtsstillstand (Art. 57–62 SchKG)'], ['Hemmung der Verwirkungsfrist', 'Hemmung']] as const) {
+      const d = await seite();
+      await oben.regime(d, 'schkg');
+      const e = [...d.querySelectorAll('label')].find((l) => l.textContent!.startsWith(schalter))!.querySelector('input')!;
+      await act(async () => { props(e).onChange!({ target: { checked: true } } as never); });
+      const [von, bis] = [...d.querySelectorAll('input[placeholder="TT.MM.JJJJ"]')].slice(-2);
+      await setze(von, '10.03.2026');
+      await setze(bis, '20.03.2026');
+      expect(hinweis(d), grund).toMatch(/Fristende oben 17\.03\.2026, hier /);
+      expect(hinweis(d), grund).toContain(`(hier zusätzlich berücksichtigt: ${grund})`);
+    }
+  });
+  it('Link mit abweichender Dauer oder Einheit zu einer SchKG-Vorlage: die Vorlage gilt nicht als gewählt', async () => {
+    const e = PRESET_INDEX.find((x) => x.key === 'schkg:rechtsvorschlag')!;
+    const treu = await seite(e.query, '#schkg');
+    expect(wert(vorlage(treu))).toBe('rechtsvorschlag');
+    expect(wert(vorlage(await seite(e.query.replace('u=tage', 'u=monate'), '#schkg')))).toBe('');
+    const bh = PRESET_INDEX.find((x) => x.key === `schkg:${PRESETS_SCHKG.find((p) => p.modusBeiBetreibungshandlung === 'schkg_betreibungsferien')!.key}`)!;
+    expect(wert(vorlage(await seite(bh.query.replace('m=kein', 'm=schkg_betreibungsferien'), '#schkg')))).toBe(bh.key.slice(6)); // Schalter «ja»
+    const d = await seite(e.query.replace('l=10', 'l=25'), '#schkg');
+    expect(wert(vorlage(d))).toBe('');
+    await oben.regime(d, 'schkg');
+    expect(hinweis(d)).toContain('Dauer oben 10 Tage, hier 25 Tage');
+  });
+  it('RV-115 · unten 31.02. getippt, oben Datum geändert: das Feld zeigt das neue Datum, ohne Fehlertext', async () => {
+    for (const ferien of ['keine', 'zpo', 'schkg'] as const) {
+      const d = await seite();
+      await oben.regime(d, ferien);
+      await setze(feldUnten.start(d), '31.02.2026');
+      expect(unten(d), ferien).toContain('Dieses Datum gibt es nicht');
+      expect(endeVoll(d).datum, ferien).toBeUndefined();
+      expect(hinweis(d), ferien).toBe('Abweichend vom einfachen Rechner oben: Datum oben 07.03.2026, hier kein gültiges Datum. ');
+      await oben.kanton(d, 'NE'); // ein anderes Feld oben lässt die Eingabe stehen
+      expect(wert(feldUnten.start(d)), ferien).toBe('31.02.2026');
+      await oben.start(d, '2026-03-10');
+      expect(wert(feldUnten.start(d)), ferien).toBe('10.03.2026');
+      expect(unten(d), ferien).not.toContain('Dieses Datum gibt es nicht');
+      expect(hinweis(d), ferien).toBeUndefined();
+    }
+  });
+});
+
 // ── Zufallsfolgen ───────────────────────────────────────────────────────────────────────────────────────
+//
+// Geprüft wird, was die Seite ZEIGT (Felder, gewählte Vorlage, Fristende, Hinweis), gegen die Vorlagen-Tabelle, die Engines
+// und die Eingaben oben. Der Test führt keinen eigenen Zustand «hier selbst gesetzt» und keine Vorlage mit; er vergleicht
+// nur die Anzeige vor und nach einem Schritt.
 const SEED = 20261224;
 const FOLGEN = 170;
 const SCHRITTE = 10;
@@ -535,293 +877,346 @@ function zufall(seed: number) {
 }
 type Reiter = 'allgemein' | 'zpo' | 'schkg';
 const REITER: Record<Reiter, string> = { allgemein: 'Allgemein (Vertrag/OR)', zpo: 'Zivilprozess (ZPO)', schkg: 'Betreibung (SchKG)' };
-type Regime = { stpo: boolean; vertraglich: boolean; verschiebt: boolean };
+type AllgRegime = { stpo: boolean; vertraglich: boolean; wochenende: boolean; feiertage: boolean };
 type Vorlage = {
   reiter: Reiter; key: string; label: string; phase?: string;
-  /** Nur mit eigener Länge; `doppel`: die Vorlage rechnet zwei Fristen (hier die erste). */
-  dauer: Dauer | null; doppel?: Dauer; info?: boolean;
-  /** «Allgemein»: was die Vorlage am Regime festlegt. */
-  regime: Partial<Regime>;
-  /** ZPO/SchKG: Felder, die sie setzt. */
-  verfahren?: ZpoVerfahren; modus?: SchkgModus; fristnatur?: string; ausloeser?: string; bgg?: boolean;
+  dauer?: Dauer; doppel?: { frueh: Dauer; spaet: Dauer }; info?: boolean; bgg?: boolean;
+  /** Was die Vorlage am Regime festlegt; `modi`: SchKG samt Schalter «Betreibungshandlung». */
+  allg?: Partial<AllgRegime>; verfahren?: ZpoVerfahren; modi?: SchkgModus[]; fristnatur?: string;
 };
+const OR = { stpo: false, vertraglich: false };
+const MIT = { wochenende: true, feiertage: true };
+const OHNE = { wochenende: false, feiertage: false };
 const VORLAGEN: Vorlage[] = [
-  ...([[KESB, 30, 'tage'], [VATER, 1, 'jahre']] as const).map(([label, laenge, einheit]) =>
-    ({ reiter: 'allgemein' as const, key: label, label, dauer: { laenge, einheit }, regime: { stpo: false, verschiebt: true } })),
-  { reiter: 'allgemein', key: 'eg', label: 'Kündigung einfache Gesellschaft – 6 Monate', dauer: { laenge: 6, einheit: 'monate' }, regime: { stpo: false, verschiebt: false } },
-  { reiter: 'allgemein', key: 'mf', label: MONAT, dauer: { laenge: 1, einheit: 'monate' }, regime: { vertraglich: false, verschiebt: true } },
-  { reiter: 'allgemein', key: 'tf', label: 'Tagesfrist (Kalendertage)', dauer: null, regime: { verschiebt: true } },
-  { reiter: 'allgemein', key: 'kt', label: 'Kalendertage ohne Verschiebung', dauer: null, regime: { stpo: false, verschiebt: false } },
-  ...ZPO_PRESETS.map((p) => ({
-    reiter: 'zpo' as const, key: p.key, label: p.label, phase: p.phase, dauer: p.laenge ? { laenge: p.laenge, einheit: p.einheit } : null, regime: {},
+  { reiter: 'allgemein', key: KESB, label: KESB, dauer: { laenge: 30, einheit: 'tage' }, allg: { ...OR, ...MIT } },
+  { reiter: 'allgemein', key: VATER, label: VATER, dauer: { laenge: 1, einheit: 'jahre' }, allg: { ...OR, ...MIT } },
+  { reiter: 'allgemein', key: 'eg', label: 'Kündigung einfache Gesellschaft – 6 Monate', dauer: { laenge: 6, einheit: 'monate' }, allg: { ...OR, ...OHNE } },
+  { reiter: 'allgemein', key: 'mf', label: MONAT, dauer: { laenge: 1, einheit: 'monate' }, allg: { vertraglich: false, ...MIT } },
+  { reiter: 'allgemein', key: 'tf', label: 'Tagesfrist (Kalendertage)', allg: MIT },
+  { reiter: 'allgemein', key: 'kt', label: 'Kalendertage ohne Verschiebung', allg: { stpo: false, ...OHNE } },
+  ...ZPO_PRESETS.map((p): Vorlage => ({
+    reiter: 'zpo', key: p.key, label: p.label, phase: p.phase, ...(p.laenge ? { dauer: { laenge: p.laenge, einheit: p.einheit } } : {}),
     verfahren: p.verfahren, fristnatur: p.fristnatur, bgg: p.engine === 'bgg',
   })),
-  ...PRESETS_SCHKG.map((p) => ({
-    reiter: 'schkg' as const, key: p.key, label: p.label, phase: p.phase, dauer: p.laenge ? { laenge: p.laenge, einheit: p.einheit! } : null, regime: {},
-    doppel: p.wartefrist, info: !!p.infoOnly, modus: p.modus, fristnatur: p.fristnatur, ausloeser: p.ausloeser,
+  ...PRESETS_SCHKG.map((p): Vorlage => ({
+    reiter: 'schkg', key: p.key, label: p.label, phase: p.phase, ...(p.laenge ? { dauer: { laenge: p.laenge, einheit: p.einheit! } } : {}),
+    ...(p.wartefrist ? { doppel: { frueh: p.wartefrist, spaet: p.verwirkung! } } : {}), info: !!p.infoOnly,
+    modi: [p.modus, ...(p.modusBeiBetreibungshandlung ? [p.modusBeiBetreibungshandlung] : [])], fristnatur: p.fristnatur,
   })),
 ];
 type Werte = Dauer & { start: string; kanton: Kanton };
-/** Der sichtbare Stand der Seite. */
-type Stand = {
-  oben: { start: string | null; laenge: number | null; einheit: Einheit; kanton: Kanton }; ferien: Ferien | null;
-  /** Letzter gültiger Stand oben mit Ferien-Wahl (nur er kommt unten an) und die bis dahin je geänderten Felder. */
-  gueltig: (Werte & { ferien: Ferien }) | null; geaendert: Set<keyof Werte>;
-  reiter: Reiter; phase: string; vorlage: Vorlage | null;
-  /** Unten von Hand gesetzt. */
-  eigen: { start?: string; kanton?: Kanton; dauer?: Dauer; regime?: Regime };
-  /** Dauerfeld unten, solange weder eigene Eingabe noch Vorlage noch oben etwas vorgeben. */
-  beispiel: Dauer;
-  verfahren: ZpoVerfahren; modus: SchkgModus; fristnatur: string; ausloeser: string;
-};
-const BEISPIEL: Record<Reiter, { start: string; dauer: Dauer; fristnatur: string; phase: string }> = {
-  allgemein: { start: '2026-06-05', dauer: { laenge: 30, einheit: 'tage' }, fristnatur: 'gesetzlich', phase: '' },
-  zpo: { start: '2025-01-15', dauer: { laenge: 30, einheit: 'tage' }, fristnatur: 'gesetzlich', phase: 'rechtsmittel' },
-  schkg: { start: '2025-07-15', dauer: { laenge: 10, einheit: 'tage' }, fristnatur: 'frist', phase: 'einleitung' },
-};
-const WIE_OBEN: Regime = { stpo: false, vertraglich: false, verschiebt: true };
-/** DIE Soll-Funktion: sichtbarer Stand → was unten gilt. */
-function soll(z: Stand) {
-  const g = z.gueltig;
-  const oben = g && (z.reiter === 'schkg' && g.einheit === 'wochen' ? { laenge: g.laenge * 7, einheit: 'tage' as const } : { laenge: g.laenge, einheit: g.einheit });
-  const ohneVorlage = z.eigen.regime ?? { ...WIE_OBEN, stpo: g?.ferien === 'stpo' };
-  return {
-    start: z.eigen.start ?? g?.start ?? BEISPIEL[z.reiter].start,
-    kanton: z.eigen.kanton ?? g?.kanton ?? ('ZH' as Kanton),
-    dauer: z.vorlage?.doppel ?? z.eigen.dauer ?? z.vorlage?.dauer ?? oben ?? z.beispiel,
-    regime: { ...ohneVorlage, ...(z.vorlage?.regime.stpo === false && ohneVorlage.stpo ? { vertraglich: false } : {}), ...z.vorlage?.regime },
-    stpoVerlassen: ohneVorlage.stpo && z.vorlage?.regime.stpo === false,
-  };
-}
+type Oben = Werte & { ferien: Ferien };
 const iso = (t: unknown) => String(t).split('.').reverse().join('-');
 const wert = (e: Element) => props(e).value;
 const EINZAHL: Record<Einheit, string> = { tage: 'Tag', wochen: 'Woche', monate: 'Monat', jahre: 'Jahr' };
 const MEHRZAHL: Record<Einheit, string> = { tage: 'Tage', wochen: 'Wochen', monate: 'Monate', jahre: 'Jahre' };
 const text = (d: Dauer) => `${d.laenge} ${(d.laenge === 1 ? EINZAHL : MEHRZAHL)[d.einheit]}`;
+const verschiebeHaken = (d: Dom) => [...d.querySelectorAll('input[type="checkbox"]')].slice(-2);
+
+/** Was unten auf dem Schirm steht. */
+type Bild = {
+  reiter: Reiter; vorlage: Vorlage | null; formular: boolean; start?: string; dauer?: Dauer; kanton?: Kanton;
+  allg?: AllgRegime; verfahren?: ZpoVerfahren; modus?: SchkgModus; override?: string; fristnatur?: string; ausloeser?: string;
+};
+function lies(d: Dom): Bild {
+  const reiter = (Object.keys(REITER) as Reiter[]).find((r) => knopf(d, REITER[r])!.getAttribute('aria-selected') === 'true')!;
+  const eigene = VORLAGEN.filter((v) => v.reiter === reiter);
+  if (reiter === 'allgemein') {
+    const gewaehlt = [...d.querySelectorAll('button.lc-chip[aria-pressed="true"]')].map((b) => b.textContent);
+    expect(gewaehlt.length, 'höchstens eine Vorlage').toBeLessThan(2);
+    const [w, f] = verschiebeHaken(d).map((e) => !!props(e).checked);
+    const art = wert(mitOption(d, 'vertraglich')[0]);
+    const vorlageHier = eigene.find((v) => v.label === gewaehlt[0]) ?? null;
+    if (gewaehlt.length) expect(vorlageHier, gewaehlt[0]!).not.toBeNull();
+    return {
+      reiter, formular: true, vorlage: vorlageHier, start: startUnten(d), dauer: dauerUnten(d),
+      kanton: feldUnten.kanton(d) && (wert(feldUnten.kanton(d)) as Kanton),
+      allg: { stpo: art === 'stpo', vertraglich: art === 'vertraglich', wochenende: w, feiertage: f },
+    };
+  }
+  if (!vorlage(d)) return { reiter, formular: false, vorlage: null }; // Phase «Materielle Frist»
+  const v = eigene.find((x) => x.key === wert(vorlage(d))) ?? null;
+  const basis = { reiter, formular: true, vorlage: v, start: startUnten(d), kanton: wert(feldUnten.kanton(d)) as Kanton };
+  if (reiter === 'zpo') {
+    return { ...basis, dauer: dauerUnten(d), verfahren: wert(mitOption(d, 'rechtsmittel_summarisch')[0]) as ZpoVerfahren, fristnatur: String(wert(mitOption(d, 'gerichtlich')[0])) };
+  }
+  const [modus, override] = mitOption(d, 'zpo_stillstand');
+  const natur = mitOption(d, 'ordnungsfrist')[0];
+  return {
+    ...basis, ...(v?.doppel || v?.info ? {} : { dauer: dauerUnten(d), fristnatur: String(wert(natur)) }),
+    modus: wert(modus) as SchkgModus, override: override ? String(wert(override)) : '', ausloeser: ausloeserUnten(d),
+  };
+}
+const startUnten = (d: Dom) => { const e = feldUnten.start(d); return e.getAttribute('aria-invalid') === 'true' ? '' : iso(wert(e)); };
+const dauerUnten = (d: Dom): Dauer => ({ laenge: Number(wert(feldUnten.laenge(d))), einheit: wert(feldUnten.einheit(d)) as Einheit });
+/** Der Auslöser steht als Hinweis unter dem Datumsfeld. */
+const ausloeserUnten = (d: Dom) => {
+  const feld = [...d.querySelectorAll('label, span, p, div')].filter((e) => e.textContent!.startsWith('Auslösendes Ereignis (Datum)') && e.querySelector('input'));
+  return feld.at(-1)!.textContent!.replace('Auslösendes Ereignis (Datum)', '').replace('Dieses Datum gibt es nicht – bitte prüfen.', '').trim();
+};
+
 /** Was der einfache Rechner oben rechnet. */
-function endeOben(g: Werte & { ferien: Ferien }): string {
+function endeOben(g: Oben): string {
   const w = { ereignis: g.start, laenge: g.laenge, einheit: g.einheit, kanton: g.kanton };
   if (g.ferien === 'zpo') return berechneFrist({ ...w, verfahren: 'ordentlich', fristnatur: 'gesetzlich' }).diesAdQuemISO;
   if (g.ferien === 'schkg') return berechneSchkgFrist({ ...w, einheit: w.einheit as SchkgEinheit, modus: 'schkg_betreibungsferien', fristnatur: 'frist' }).diesAdQuemISO;
   if (g.ferien === 'bgg' || g.ferien === 'vwvg') return berechneBggVwvgFrist({ regime: g.ferien, ...w }).diesAdQuemISO;
   return berechneAllgemeineFrist({ ...g, wochenendeVerschieben: true, feiertageVerschieben: true, ...(g.ferien === 'stpo' ? { kontext: 'stpo' as const } : {}) }).endDatumISO;
 }
-function pruefe(d: Dom, z: Stand, spur: string) {
-  const s = soll(z);
+/** Fristende zu Datum und Kanton laut Formular und zu Dauer/Regime: bei gewählter Vorlage aus der TABELLE, sonst laut Formular. */
+function rechne(b: Bild, handBgg: boolean) {
+  const v = b.vorlage;
+  const dauer = v?.doppel?.frueh ?? (v?.dauer && !(v.bgg && handBgg) ? v.dauer : b.dauer!);
+  const w = { ereignis: b.start!, ...dauer, kanton: b.kanton ?? ('ZH' as Kanton) };
+  if (b.reiter === 'allgemein') {
+    const r = { ...b.allg!, ...v?.allg };
+    const name = r.stpo ? 'Art. 90 StPO' : 'Art. 77/78 OR';
+    return { dauer, name, ende: () => berechneAllgemeineFrist({ start: b.start!, ...dauer, kanton: w.kanton, wochenendeVerschieben: r.wochenende, feiertageVerschieben: r.feiertage,
+      fristart: r.vertraglich ? 'vertraglich' : 'gesetzlich', kontext: r.stpo ? 'stpo' : 'allgemein' }).endDatumISO };
+  }
+  if (v?.bgg) return { dauer, name: 'Bundesgericht (BGG)', ende: () => berechneBggVwvgFrist({ regime: 'bgg', ...w }).diesAdQuemISO };
+  if (b.reiter === 'zpo') {
+    const verfahren = v?.verfahren ?? b.verfahren!;
+    const zusatz = ({ schlichtung: ', Schlichtungsverfahren', summarisch: ', Summarisches Verfahren', rechtsmittel_summarisch: ', Rechtsmittel gegen summarischen Entscheid' } as Record<string, string>)[verfahren] ?? '';
+    return { dauer, name: `Zivilprozess (ZPO)${zusatz}`, ende: () => berechneFrist({ ...w, verfahren, fristnatur: (v?.fristnatur ?? b.fristnatur) as ZpoFristnatur }).diesAdQuemISO };
+  }
+  if (v) expect(v.modi, 'Regime-Feld zeigt das Regime der Vorlage').toContain(b.modus);
+  const modus = (b.override || b.modus) as SchkgModus;
+  const zusatz = { schkg_betreibungsferien: '', kein: ', Kein Stillstand', zpo_stillstand: ', ZPO-Stillstand (gerichtliche Klage, Art. 56 Abs. 2 SchKG)',
+    schkg_wechsel: ', Wechselbetreibung – keine Betreibungsferien, Rechtsstillstand (Art. 56 Ziff. 3/63)' }[modus];
+  return { dauer, name: `Betreibung (SchKG)${zusatz}`, ende: () => berechneSchkgFrist({ ...w, einheit: w.einheit as SchkgEinheit, modus, ausloeser: b.ausloeser,
+    fristnatur: (v?.doppel ? 'wartefrist' : v?.fristnatur ?? b.fristnatur) as SchkgFristnatur }).diesAdQuemISO };
+}
+/** Zusicherungen an EIN Bild: Chip-Regel, Fristende, Hinweis. `oben`: letzte gültige Eingabe; `leer`: oben gerade ungültig. */
+function pruefe(d: Dom, b: Bild, oben: Oben | null, leer: boolean, handBgg: boolean, spur: string) {
   const t = unten(d);
   const h = hinweis(d);
-  const nichtsGerechnet = z.vorlage?.info || z.phase === 'materiell';
-  const leer = z.gueltig !== null && (z.oben.start === null || z.oben.laenge === null);
-  expect(t.includes(LEER), `${spur}: Hinweis bei ungültiger Eingabe oben`).toBe(leer && !nichtsGerechnet);
-  if (nichtsGerechnet) { expect({ h, datum: endeVoll(d).datum }, spur).toEqual({}); return; }
-
-  // 1. Die Felder unten zeigen genau das Soll.
-  if (!z.vorlage?.doppel) expect({ laenge: Number(wert(feldUnten.laenge(d))), einheit: wert(feldUnten.einheit(d)) }, `${spur}: Dauer`).toEqual(s.dauer);
-  expect(iso(wert(feldUnten.start(d))), `${spur}: Datum`).toBe(s.start);
-  if (s.regime.verschiebt) expect(wert(feldUnten.kanton(d)), `${spur}: Kanton`).toBe(s.kanton);
-  const w = { ereignis: s.start, ...s.dauer, kanton: s.kanton };
-
-  // 2. Das Fristende unten ist das der Engine zu diesem Soll.
-  let hier: string; const abweichend: string[] = [];
-  const g = z.gueltig;
-  const name = FERIEN_OPTIONEN.find((o) => o.code === g?.ferien)?.label;
-  if (z.reiter === 'allgemein') {
-    const { stpo, vertraglich, verschiebt } = s.regime;
-    expect(wert(mitOption(d, 'vertraglich')[0]), `${spur}: Fristart`).toBe(stpo ? 'stpo' : vertraglich ? 'vertraglich' : 'gesetzlich');
-    hier = berechneAllgemeineFrist({ ...s, ...s.dauer, wochenendeVerschieben: verschiebt, feiertageVerschieben: verschiebt,
-      fristart: vertraglich ? 'vertraglich' : 'gesetzlich', kontext: stpo ? 'stpo' : 'allgemein' }).endDatumISO;
-    expect(t.includes(WECHSEL), `${spur}: StPO verlassen`).toBe(s.stpoVerlassen);
-    if (g && g.ferien !== (stpo ? 'stpo' : 'keine')) abweichend.push(`oben «${name}», hier ${stpo ? 'Art. 90 StPO' : 'Art. 77/78 OR'}`);
-    if (vertraglich) abweichend.push('hier Vertragsfrist (Samstag verschiebt nicht)');
-  } else {
-    let regime: string;
-    if (z.vorlage?.bgg) { hier = berechneBggVwvgFrist({ regime: 'bgg', ...w }).diesAdQuemISO; regime = 'Bundesgericht (BGG)'; }
-    else if (z.reiter === 'zpo') {
-      hier = berechneFrist({ ...w, verfahren: z.verfahren, fristnatur: z.fristnatur as ZpoFristnatur }).diesAdQuemISO;
-      const v = mitOption(d, 'rechtsmittel_summarisch')[0];
-      expect(wert(v), `${spur}: Verfahrensart`).toBe(z.verfahren);
-      regime = `Zivilprozess (ZPO)${['schlichtung', 'summarisch', 'rechtsmittel_summarisch'].includes(z.verfahren) ? `, ${v.querySelector(`option[value="${z.verfahren}"]`)!.textContent}` : ''}`;
-    } else {
-      hier = berechneSchkgFrist({ ...w, einheit: w.einheit as SchkgEinheit, modus: z.modus, ausloeser: z.ausloeser,
-        fristnatur: (z.vorlage?.doppel ? 'wartefrist' : z.fristnatur) as SchkgFristnatur }).diesAdQuemISO;
-      const v = mitOption(d, 'zpo_stillstand')[0];
-      expect(wert(v), `${spur}: Stillstand-Regime`).toBe(z.modus);
-      regime = `Betreibung (SchKG)${z.modus === 'schkg_betreibungsferien' ? '' : `, ${v.querySelector(`option[value="${z.modus}"]`)!.textContent}`}`;
-    }
-    expect(endeVoll(d).bgg, `${spur}: BGG`).toBe(!!z.vorlage?.bgg);
-    if (g && regime !== { zpo: 'Zivilprozess (ZPO)', schkg: 'Betreibung (SchKG)', bgg: 'Bundesgericht (BGG)' }[g.ferien as string]) {
-      abweichend.push(`oben gewählt «${name}», hier gerechnet «${regime}»`);
-    }
+  const nichts = !b.formular || b.vorlage?.info;
+  expect(t.includes(LEER), `${spur}: Hinweis bei ungültiger Eingabe oben`).toBe(!!oben && leer && !nichts);
+  if (nichts) { expect({ h, datum: endeVoll(d).datum }, spur).toEqual({}); return; }
+  const hier = rechne(b, handBgg);
+  // 1. Vorlage gewählt ⇒ die Felder zeigen ihre Dauer und ihr Regime; gerechnet wird genau das.
+  if (b.dauer) expect(b.dauer, `${spur}: Dauerfeld`).toEqual(hier.dauer);
+  if (b.vorlage?.allg) expect(b.allg, `${spur}: Regime der Vorlage`).toMatchObject(b.vorlage.allg);
+  if (b.vorlage?.verfahren && !b.vorlage.bgg) expect([b.verfahren, b.fristnatur], `${spur}: Verfahren der Vorlage`).toEqual([b.vorlage.verfahren, b.vorlage.fristnatur]);
+  if (!b.vorlage) expect(t, `${spur}: keine Vorlage behauptet`).not.toMatch(/gewählte Frist-Vorlage|Umgestellt auf|der Vorlage \(/);
+  const rechnet = b.start !== '' && hier.dauer.laenge > 0;
+  const ende = rechnet ? hier.ende() : undefined;
+  expect(endeVoll(d), `${spur}: Fristende`).toEqual({ datum: ende && deutsch(ende), bgg: rechnet && !!b.vorlage?.bgg });
+  // 2. Unten wie oben, oder der Hinweis nennt jede Abweichung.
+  if (!oben || leer) { expect(h, spur).toBeUndefined(); return; }
+  const teile: string[] = [];
+  const name = FERIEN_OPTIONEN.find((o) => o.code === oben.ferien)!.label;
+  if (b.reiter === 'allgemein') {
+    if (hier.name !== { keine: 'Art. 77/78 OR', stpo: 'Art. 90 StPO' }[oben.ferien as string]) teile.push(`oben «${name}», hier ${hier.name}`);
+    if (b.allg!.vertraglich) teile.push('hier Vertragsfrist (Samstag verschiebt nicht)');
+  } else if (hier.name !== { zpo: 'Zivilprozess (ZPO)', schkg: 'Betreibung (SchKG)', bgg: 'Bundesgericht (BGG)' }[oben.ferien as string]) {
+    teile.push(`oben gewählt «${name}», hier gerechnet «${hier.name}»`);
   }
-  expect(z.reiter === 'allgemein' ? ende(d) : endeVoll(d).datum, `${spur}: Fristende`).toBe(deutsch(hier));
-
-  // 3. Der Hinweis nennt genau die Abweichungen von oben; ohne Hinweis dasselbe Fristende wie oben.
-  if (!g || leer) { expect(h, spur).toBeUndefined(); return; }
-  if (s.start !== g.start) abweichend.push(`Datum oben ${deutsch(g.start)}, hier ${deutsch(s.start)}`);
-  const dauerHier = z.vorlage?.doppel ? 'zwei Fristen der Vorlage (frühestens/spätestens)' : text(s.dauer);
-  if (dauerHier !== text(g)) abweichend.push(`Dauer oben ${text(g)}, hier ${dauerHier}`);
-  if (!s.regime.verschiebt) abweichend.push('hier ohne Verschiebung auf den nächsten Werktag');
-  else if (s.kanton !== g.kanton) abweichend.push(`Kanton oben ${g.kanton}, hier ${s.kanton}`);
-  const o = endeOben(g);
-  if (abweichend.length === 0 && o !== hier) abweichend.push(`Fristende oben ${deutsch(o)}, hier ${deutsch(hier)} wegen weiterer Angaben in diesem Formular`);
-  expect(h, spur).toBe(abweichend.length ? `Abweichend vom einfachen Rechner oben: ${abweichend.join('; ')}. ` : undefined);
+  if (b.start !== oben.start) teile.push(`Datum oben ${deutsch(oben.start)}, hier ${b.start ? deutsch(b.start!) : 'kein gültiges Datum'}`);
+  const dauer = b.vorlage?.doppel ? 'zwei Fristen der Vorlage (frühestens/spätestens)' : hier.dauer.laenge > 0 ? text(hier.dauer) : 'keine gültige Dauer';
+  if (dauer !== text(oben)) teile.push(`Dauer oben ${text(oben)}, hier ${dauer}`);
+  if (b.allg && !b.allg.feiertage) teile.push(`hier ohne Verschiebung ${b.allg.wochenende ? 'bei Feiertagen' : 'auf den nächsten Werktag'}`);
+  else if (b.kanton !== oben.kanton) teile.push(`Kanton oben ${oben.kanton}, hier ${b.kanton}`);
+  const o = endeOben(oben);
+  if (teile.length === 0 && o !== ende) {
+    const zusatz = [...(b.fristnatur === 'wartefrist' ? ['Rechtsnatur «Wartefrist (frühestens)»'] : []),
+      ...(b.reiter === 'schkg' && betreibungsferien(oben.start) ? [`Auslöser «${b.ausloeser}»`] : [])];
+    expect(zusatz.length, `${spur}: Grund genannt`).toBeGreaterThan(0);
+    teile.push(`Fristende oben ${deutsch(o)}, hier ${deutsch(ende!)} (hier zusätzlich berücksichtigt: ${zusatz.join(', ')})`);
+  }
+  expect(h, spur).toBe(teile.length ? `Abweichend vom einfachen Rechner oben: ${teile.join('; ')}. ` : undefined);
 }
+/** Art. 56 Abs. 1 Ziff. 2 SchKG für die Daten der Folgen: 7 Tage vor/nach Ostern (5.4.2026), 15.–31.7., 18.12.–1.1. */
+const betreibungsferien = (s: string) => (s >= '2026-03-29' && s <= '2026-04-12') || (s >= '2026-07-15' && s <= '2026-07-31') || (s >= '2025-12-18' && s <= '2026-01-01');
+/** Die Dauer von oben, wie der Reiter sie führt (SchKG ohne Wochen). */
+const dauerVonOben = (reiter: Reiter, o: Dauer): Dauer => (reiter === 'schkg' && o.einheit === 'wochen' ? { laenge: 7 * o.laenge, einheit: 'tage' } : { laenge: o.laenge, einheit: o.einheit });
 
 describe('Invariante über Zufallsfolgen', () => {
-  it(`${FOLGEN} Folgen zu ${SCHRITTE} Schritten (Seed ${SEED}): unten gilt das Soll, der Hinweis nennt jede Abweichung`, async () => {
+  it(`${FOLGEN} Folgen zu ${SCHRITTE} Schritten (Seed ${SEED}): Vorlage gewählt ⇔ genau sie gerechnet; sonst wie oben oder mit Hinweis`, async () => {
     const r = zufall(SEED);
     const aus = <T,>(a: readonly T[]) => a[Math.floor(r() * a.length)];
     const zaehler: Record<string, number> = {};
-    const zaehle = (art: string) => { zaehler[art] = (zaehler[art] ?? 0) + 1; };
     for (let f = 0; f < FOLGEN; f++) {
       const d = await seite();
-      const z: Stand = {
-        oben: { start: HEUTE, laenge: 10, einheit: 'tage', kanton: 'ZH' }, ferien: null, gueltig: null, geaendert: new Set(),
-        reiter: 'allgemein', phase: '', vorlage: null, eigen: {}, beispiel: BEISPIEL.allgemein.dauer,
-        verfahren: 'ordentlich', modus: 'schkg_betreibungsferien', fristnatur: 'gesetzlich', ausloeser: 'Zustellung Zahlungsbefehl',
-      };
+      const ein = { start: HEUTE as string | null, laenge: 10 as number | null, einheit: 'tage' as Einheit, kanton: 'ZH' as Kanton, ferien: null as Ferien | null };
+      let gueltig: Oben | null = null;
+      /** Unten seit dem Öffnen des Reiters nichts bedient: dann gilt dort genau, was oben steht. */
+      let unberuehrt = true;
+      let handBgg = false;
       const spur: string[] = [];
-      const oeffne = (reiter: Reiter) => {
-        const { dauer, fristnatur, phase } = BEISPIEL[reiter];
-        Object.assign(z, { reiter, phase, vorlage: null, eigen: {}, beispiel: dauer, fristnatur, verfahren: 'ordentlich', modus: 'schkg_betreibungsferien', ausloeser: 'Zustellung Zahlungsbefehl' });
-      };
-      const waehle = (v: Vorlage) => {
-        z.vorlage = v;
-        if (v.dauer) delete z.eigen.dauer;
-        else if (!v.info && !v.doppel) { // ohne eigene Länge setzt sie im Feld unten nur «Tage» (wie im Einzelrechner)
-          z.beispiel = { ...z.beispiel, einheit: 'tage' };
-          if (z.eigen.dauer) z.eigen.dauer = { ...z.eigen.dauer, einheit: 'tage' };
-        }
-        if (v.dauer && v.reiter !== 'allgemein') z.beispiel = v.dauer;
-        if (v.reiter !== 'allgemein') Object.assign(z, Object.fromEntries((['verfahren', 'modus', 'fristnatur', 'ausloeser'] as const).filter((k) => v[k]).map((k) => [k, v[k]])));
-      };
-      /** Oben hat sich etwas geändert: nur ein gültiger Stand mit Ferien-Wahl kommt unten an. */
-      const melde = () => {
-        const { start, laenge } = z.oben;
-        if (start === null || laenge === null) return;
-        const neu: Werte = { ...z.oben, start, laenge };
-        const vorher = z.gueltig ?? { start: HEUTE, laenge: 10, einheit: 'tage', kanton: 'ZH' } as Werte;
-        const felder = (['start', 'laenge', 'einheit', 'kanton'] as const).filter((k) => neu[k] !== vorher[k]);
-        felder.forEach((k) => z.geaendert.add(k));
-        if (z.ferien === null) return;
-        const anders = z.gueltig ? new Set(felder) : z.geaendert;
-        const wechsel = z.ferien !== z.gueltig?.ferien;
-        z.gueltig = { ...neu, ferien: z.ferien };
-        const ziel = ({ keine: 'allgemein', stpo: 'allgemein', zpo: 'zpo', schkg: 'schkg' } as Partial<Record<Ferien, Reiter>>)[z.ferien];
-        if (wechsel && ziel && ziel !== z.reiter) { oeffne(ziel); return; }
-        if (anders.has('start')) delete z.eigen.start;
-        if (anders.has('kanton')) delete z.eigen.kanton;
-        if ((anders.has('laenge') || anders.has('einheit')) && !z.vorlage?.dauer) delete z.eigen.dauer;
-        if (wechsel && z.eigen.regime && (z.eigen.regime.stpo ? z.ferien === 'keine' : z.ferien === 'stpo')) delete z.eigen.regime;
-      };
       for (let n = 0; n < SCHRITTE; n++) {
-        const art = aus(['regime', 'regime', 'suche', 'suche', 'suche', 'vorlage', 'vorlage', 'vorlage', 'abwahl', 'phase', 'laenge', 'einheit', 'kanton', 'start',
-          'ungueltig', 'reiter', 'eigenDauer', 'eigenEinheit', 'eigenStart', 'eigenKanton', 'eigenRegime'] as const);
-        const formular = z.phase !== 'materiell' && !z.vorlage?.info;
+        const vor = lies(d);
+        const art = aus(['regime', 'regime', 'suche', 'suche', 'vorlage', 'vorlage', 'vorlage', 'abwahl', 'phase', 'laenge', 'einheit', 'kanton', 'start', 'ungueltig', 'reiter',
+          'eigenDauer', 'eigenDauer', 'eigenEinheit', 'eigenStart', 'eigenKanton', 'eigenRegime', 'eigenRegime', 'eigenHaken', 'eigenNatur'] as const);
+        const rechnet = vor.formular && !vor.vorlage?.info;
+        const obenVor: Oben | null = gueltig;
+        let hand: (Partial<Bild> & { loest: boolean }) | null = null;
+        let gewaehlt: Vorlage | null = null;
         if (art === 'regime') {
-          const x = aus(['keine', 'stpo', 'zpo', 'schkg', 'schkg', 'vwvg', 'bgg'] as const);
-          spur.push(`oben ${x}`);
-          await oben.regime(d, x);
-          z.ferien = x;
-          if (x === 'schkg' && z.oben.einheit === 'wochen') { z.oben.einheit = 'tage'; zaehle('umstellung'); }
-          melde();
-        } else if (art === 'suche') {
-          const reiter = aus(['allgemein', 'zpo', 'schkg'] as const);
-          const v = aus(VORLAGEN.filter((x) => x.reiter === reiter));
-          spur.push(`Suche ${v.label}`);
-          await suche(d, v.label);
-          const stpo = z.reiter === 'allgemein' && z.eigen.regime?.stpo;
-          oeffne(v.reiter);
-          if (stpo && v.reiter === 'allgemein') z.eigen.regime = { ...WIE_OBEN, stpo: true };
-          z.phase = v.phase ?? '';
-          waehle(v);
-        } else if (art === 'vorlage') {
-          const wahl = vorlage(d);
-          const angebot = VORLAGEN.filter((x) => x.reiter === z.reiter && x.key !== z.vorlage?.key
-            && (x.reiter === 'allgemein' ? knopf(d, x.label) : wahl?.querySelector(`option[value="${x.key}"]`)));
-          if (angebot.length === 0) continue;
-          const v = aus(angebot);
-          spur.push(`Vorlage ${v.label}`);
-          await (v.reiter === 'allgemein' ? klick(d, v.label) : setze(wahl, v.key));
-          waehle(v);
-        } else if (art === 'abwahl') {
-          if (!z.vorlage || (z.reiter === 'allgemein' && !knopf(d, z.vorlage.label))) continue; // im StPO-Modus nicht angeboten
-          spur.push('Vorlage weg');
-          if (z.reiter !== 'allgemein') { await setze(vorlage(d), ''); z.vorlage = null; } else {
-            await klick(d, z.vorlage.label);
-            if (z.vorlage.dauer && z.eigen.dauer) waehle(VORLAGEN.find((v) => v.key === z.vorlage!.key)!); // stellt sie wieder her
-            else z.vorlage = null;
-          }
-        } else if (art === 'phase') {
-          if (z.reiter === 'allgemein') continue;
-          const p = aus((z.reiter === 'zpo' ? PHASEN : PHASEN_SCHKG).filter((x) => x.code !== z.phase));
-          spur.push(`Phase ${p.label}`);
-          await klick(d, p.label);
-          z.phase = p.code; z.vorlage = null;
+          ein.ferien = aus(['keine', 'stpo', 'zpo', 'schkg', 'schkg', 'vwvg', 'bgg'] as const);
+          if (ein.ferien === 'schkg' && ein.einheit === 'wochen') { ein.einheit = 'tage'; zaehler.umstellung = (zaehler.umstellung ?? 0) + 1; }
+          spur.push(`oben ${ein.ferien}`);
+          await oben.regime(d, ein.ferien);
         } else if (art === 'laenge') {
-          z.oben.laenge = aus([1, 3, 20, 30, 45].filter((x) => x !== z.oben.laenge));
-          spur.push(`oben Länge ${z.oben.laenge}`);
-          await oben.laenge(d, z.oben.laenge); melde();
+          ein.laenge = aus([1, 3, 20, 30, 45].filter((x) => x !== ein.laenge));
+          spur.push(`oben Länge ${ein.laenge}`);
+          await oben.laenge(d, ein.laenge);
         } else if (art === 'einheit') {
-          z.oben.einheit = aus((['tage', 'wochen', 'wochen', 'monate'] as const).filter((e) => e !== z.oben.einheit && !(e === 'wochen' && z.ferien === 'schkg')));
-          spur.push(`oben Einheit ${z.oben.einheit}`);
-          await oben.einheit(d, z.oben.einheit); melde();
+          ein.einheit = aus((['tage', 'wochen', 'wochen', 'monate'] as const).filter((e) => e !== ein.einheit && !(e === 'wochen' && ein.ferien === 'schkg')));
+          spur.push(`oben ${ein.einheit}`);
+          await oben.einheit(d, ein.einheit);
         } else if (art === 'kanton') {
-          z.oben.kanton = aus((['ZH', 'NE', 'SO', 'GL'] as const).filter((k) => k !== z.oben.kanton));
-          spur.push(`oben ${z.oben.kanton}`);
-          await oben.kanton(d, z.oben.kanton); melde();
+          ein.kanton = aus((['ZH', 'NE', 'SO', 'GL'] as const).filter((k) => k !== ein.kanton));
+          spur.push(`oben ${ein.kanton}`);
+          await oben.kanton(d, ein.kanton);
         } else if (art === 'start') {
-          z.oben.start = aus(['2026-03-07', '2026-03-17', '2026-04-21', '2025-12-23', '2026-05-25'].filter((x) => x !== z.oben.start));
-          spur.push(`oben ${z.oben.start}`);
-          await oben.start(d, z.oben.start); melde();
+          ein.start = aus(['2026-02-01', '2026-03-07', '2026-03-17', '2026-03-27', '2026-04-21', '2025-12-23', '2026-05-25'].filter((x) => x !== ein.start));
+          spur.push(`oben ${ein.start}`);
+          await oben.start(d, ein.start);
         } else if (art === 'ungueltig') {
           const feld = aus(['start', 'laenge'] as const);
           spur.push(`oben ${feld} ungültig`);
-          z.oben[feld] = null as never;
+          ein[feld] = null;
           await (feld === 'start' ? oben.start(d, '2026-02-31') : setze(d.querySelectorAll('input[type="number"]')[0], ''));
         } else if (art === 'reiter') {
-          const x = aus((['allgemein', 'zpo', 'schkg'] as const).filter((y) => y !== z.reiter));
+          const x = aus((['allgemein', 'zpo', 'schkg'] as const).filter((y) => y !== vor.reiter));
           spur.push(`Reiter ${x}`);
           await klick(d, REITER[x]);
-          oeffne(x);
-        } else if (!formular) continue;
+          unberuehrt = true;
+        } else if (art === 'suche') {
+          const reiter = aus(['allgemein', 'zpo', 'schkg'] as const);
+          gewaehlt = aus(VORLAGEN.filter((x) => x.reiter === reiter));
+          spur.push(`Suche ${gewaehlt.label}`);
+          await suche(d, gewaehlt.label);
+        } else if (art === 'vorlage') {
+          const wahl = vorlage(d);
+          const angebot = VORLAGEN.filter((x) => x.reiter === vor.reiter && x.key !== vor.vorlage?.key
+            && (x.reiter === 'allgemein' ? knopf(d, x.label) : wahl?.querySelector(`option[value="${x.key}"]`)));
+          if (angebot.length === 0) continue;
+          gewaehlt = aus(angebot);
+          spur.push(`Vorlage ${gewaehlt.label}`);
+          await (gewaehlt.reiter === 'allgemein' ? klick(d, gewaehlt.label) : setze(wahl, gewaehlt.key));
+        } else if (art === 'abwahl') {
+          if (!vor.vorlage) continue;
+          spur.push('Vorlage weg');
+          await (vor.reiter === 'allgemein' ? klick(d, vor.vorlage.label) : setze(vorlage(d), ''));
+          expect(lies(d).vorlage, spur.join(' → ')).toBeNull();
+        } else if (art === 'phase') {
+          if (vor.reiter === 'allgemein') continue;
+          const p = aus<{ label: string }>(vor.reiter === 'zpo' ? PHASEN : PHASEN_SCHKG);
+          if (knopf(d, p.label)!.getAttribute('aria-pressed') === 'true') continue;
+          spur.push(`Phase ${p.label}`);
+          await klick(d, p.label);
+          expect(lies(d).vorlage, spur.join(' → ')).toBeNull();
+          unberuehrt = false;
+        } else if (!rechnet) continue;
         else if (art === 'eigenDauer' || art === 'eigenEinheit') {
-          if (z.vorlage?.doppel) continue;
-          const dauer = soll(z).dauer;
-          z.eigen.dauer = art === 'eigenDauer' ? { ...dauer, laenge: aus([7, 25]) } : { ...dauer, einheit: aus(['tage', 'monate'] as const) };
-          z.beispiel = z.eigen.dauer;
-          spur.push(`unten ${text(z.eigen.dauer)}`);
-          await (art === 'eigenDauer' ? setze(feldUnten.laenge(d), String(z.eigen.dauer.laenge)) : setze(feldUnten.einheit(d), z.eigen.dauer.einheit));
+          if (!vor.dauer) continue;
+          const dauer = art === 'eigenDauer' ? { ...vor.dauer, laenge: aus([7, 10, 25, 30].filter((x) => x !== vor.dauer!.laenge)) }
+            : { ...vor.dauer, einheit: aus((['tage', 'monate'] as const).filter((x) => x !== vor.dauer!.einheit)) };
+          hand = { dauer, loest: !!vor.vorlage?.dauer };
+          spur.push(`unten ${text(dauer)}`);
+          await (art === 'eigenDauer' ? setze(feldUnten.laenge(d), String(dauer.laenge)) : setze(feldUnten.einheit(d), dauer.einheit));
         } else if (art === 'eigenStart') {
-          z.eigen.start = aus(['2026-03-11', '2026-07-03']);
-          spur.push(`unten ${z.eigen.start}`);
-          await setze(feldUnten.start(d), deutsch(z.eigen.start));
+          const start = aus(['2026-03-11', '2026-07-03', ''].filter((x) => x !== vor.start));
+          hand = { start, loest: false };
+          spur.push(`unten ${start || '31.02.'}`);
+          await setze(feldUnten.start(d), start ? deutsch(start) : '31.02.2026');
         } else if (art === 'eigenKanton') {
-          if (!soll(z).regime.verschiebt) continue; // Feld ausgeblendet
-          z.eigen.kanton = aus(['NE', 'SO', 'BE'] as const);
-          spur.push(`unten ${z.eigen.kanton}`);
-          await setze(feldUnten.kanton(d), z.eigen.kanton);
-        } else if (z.reiter === 'zpo') {
-          z.verfahren = aus(['ordentlich', 'rechtsmittel_summarisch', 'schlichtung'] as const);
-          spur.push(`unten ${z.verfahren}`);
-          await setze(mitOption(d, 'rechtsmittel_summarisch')[0], z.verfahren);
-        } else if (z.reiter === 'schkg') {
-          z.modus = aus(['schkg_betreibungsferien', 'zpo_stillstand', 'kein', 'schkg_wechsel'] as const);
-          spur.push(`unten ${z.modus}`);
-          await setze(mitOption(d, 'zpo_stillstand')[0], z.modus);
+          if (!vor.kanton) continue;
+          const kanton = aus((['NE', 'SO', 'BE'] as const).filter((x) => x !== vor.kanton));
+          hand = { kanton, loest: false };
+          spur.push(`unten ${kanton}`);
+          await setze(feldUnten.kanton(d), kanton);
+        } else if (art === 'eigenHaken') {
+          if (!vor.allg || vor.allg.stpo) continue;
+          const i = aus([0, 1] as const);
+          const allg = { ...vor.allg };
+          if (i === 0) { allg.wochenende = !allg.wochenende; allg.feiertage &&= allg.wochenende; } else { allg.feiertage = !allg.feiertage; allg.wochenende ||= allg.feiertage; }
+          hand = { allg, loest: !!vor.vorlage };
+          spur.push(`unten Haken ${i}`);
+          await act(async () => { const e = verschiebeHaken(d)[i]; props(e).onChange!({ target: { checked: !props(e).checked } } as never); });
+        } else if (art === 'eigenNatur') {
+          if (vor.reiter === 'allgemein' || !vor.fristnatur) continue;
+          const fristnatur = aus((vor.reiter === 'zpo' ? ['gesetzlich', 'gerichtlich'] : ['frist', 'verwirkung', 'wartefrist']).filter((x) => x !== vor.fristnatur));
+          hand = { fristnatur, loest: !!vor.vorlage };
+          spur.push(`unten ${fristnatur}`);
+          await setze(mitOption(d, vor.reiter === 'zpo' ? 'gerichtlich' : 'ordnungsfrist')[0], fristnatur);
+        } else if (vor.reiter === 'zpo') {
+          const verfahren = aus((['ordentlich', 'vereinfacht', 'rechtsmittel_summarisch', 'schlichtung'] as const).filter((x) => x !== vor.verfahren));
+          hand = { verfahren, loest: !!vor.vorlage };
+          spur.push(`unten ${verfahren}`);
+          await setze(mitOption(d, 'rechtsmittel_summarisch')[0], verfahren);
+        } else if (vor.reiter === 'schkg') {
+          const modus = aus((['schkg_betreibungsferien', 'zpo_stillstand', 'kein', 'schkg_wechsel'] as const).filter((x) => x !== vor.modus));
+          hand = { modus, loest: !!vor.vorlage && !vor.vorlage.modi!.includes(modus), ...(vor.vorlage?.doppel ? { dauer: vor.vorlage.doppel.spaet, fristnatur: 'verwirkung' } : {}) };
+          spur.push(`unten ${modus}`);
+          await setze(mitOption(d, 'zpo_stillstand')[0], modus);
         } else {
-          const x = aus(['stpo', 'vertraglich', 'gesetzlich'] as const);
-          z.eigen.regime = { stpo: x === 'stpo', vertraglich: x === 'vertraglich', verschiebt: x === 'stpo' || soll(z).regime.verschiebt };
-          if (z.vorlage) z.vorlage = { ...z.vorlage, regime: {} };
+          const jetzt = vor.allg!.stpo ? 'stpo' : vor.allg!.vertraglich ? 'vertraglich' : 'gesetzlich';
+          const x = aus((['stpo', 'vertraglich', 'gesetzlich'] as const).filter((y) => y !== jetzt));
+          const allg = { ...vor.allg!, stpo: x === 'stpo', vertraglich: x === 'vertraglich', ...(x === 'stpo' ? MIT : {}) };
+          hand = { allg, loest: Object.entries(vor.vorlage?.allg ?? {}).some(([k, y]) => allg[k as keyof AllgRegime] !== y) };
           spur.push(`unten Fristart ${x}`);
           await setze(mitOption(d, 'vertraglich')[0], x);
         }
-        zaehle(art); // nur wirklich gespielte Schritte
-        pruefe(d, z, `Folge ${f}: ${spur.join(' → ')}`);
+        zaehler[art] = (zaehler[art] ?? 0) + 1;
+
+        // Nur eine gültige Eingabe mit Ferien-Wahl kommt unten an.
+        const leer = ein.start === null || ein.laenge === null;
+        if (['regime', 'laenge', 'einheit', 'kanton', 'start'].includes(art) && !leer && ein.ferien !== null) gueltig = { ...ein, start: ein.start!, laenge: ein.laenge!, ferien: ein.ferien };
+        const nach = lies(d);
+        const ort = `Folge ${f}: ${spur.join(' → ')}`;
+        if (gewaehlt) {
+          unberuehrt = false; handBgg = false;
+          expect(nach.vorlage?.key, `${ort}: Vorlage gewählt`).toBe(gewaehlt.key);
+        } else if (hand) {
+          unberuehrt = false;
+          // Handänderung: genau dieses Feld ändert; legt die Vorlage es fest, ist sie gelöst (BGG-Vorlage: bleibt).
+          const { loest, ...neu } = hand;
+          const bgg = !!vor.vorlage?.bgg;
+          if (bgg && neu.dauer) handBgg = true;
+          expect(nach.vorlage?.key, `${ort}: Vorlage nach Handänderung`).toBe(loest && !bgg ? undefined : vor.vorlage?.key);
+          const soll: Partial<Bild> = { start: vor.start, ...(vor.dauer ? { dauer: vor.dauer } : {}), ...(vor.allg ? { allg: vor.allg } : {}),
+            ...(vor.verfahren ? { verfahren: vor.verfahren } : {}), ...(vor.modus ? { modus: (loest && vor.override ? vor.override : vor.modus) as SchkgModus } : {}),
+            ...(vor.fristnatur ? { fristnatur: vor.fristnatur } : {}), ...neu };
+          expect(nach, `${ort}: übrige Werte bleiben stehen`).toMatchObject(soll);
+          if (nach.kanton && vor.kanton) expect(nach.kanton, `${ort}: Kanton`).toBe(neu.kanton ?? vor.kanton);
+        } else if (gueltig !== obenVor && gueltig) {
+          const ziel = ({ keine: 'allgemein', stpo: 'allgemein', zpo: 'zpo', schkg: 'schkg' } as Partial<Record<Ferien, Reiter>>)[gueltig.ferien];
+          if (gueltig.ferien !== obenVor?.ferien && ziel) {
+            expect(nach.reiter, `${ort}: Reiter`).toBe(ziel);
+            if (ziel !== vor.reiter) unberuehrt = true;
+          } else expect(nach.reiter, `${ort}: Reiter`).toBe(vor.reiter);
+          if (nach.reiter === vor.reiter) {
+            // Von oben ändert sich nie die gewählte Vorlage; ein oben geändertes Feld gilt unten, ein anderes bleibt.
+            expect(nach.vorlage?.key, `${ort}: Vorlage bleibt`).toBe(vor.vorlage?.key);
+            if (obenVor && nach.formular) {
+              const g: Oben = gueltig;
+              expect(nach.start, `${ort}: Datum`).toBe(g.start !== obenVor.start ? g.start : vor.start);
+              if (nach.kanton && vor.kanton) expect(nach.kanton, `${ort}: Kanton`).toBe(g.kanton !== obenVor.kanton ? g.kanton : vor.kanton);
+              const dauerNeu = g.laenge !== obenVor.laenge || g.einheit !== obenVor.einheit;
+              if (dauerNeu) handBgg = false;
+              if (nach.dauer) expect(nach.dauer, `${ort}: Dauer`).toEqual(dauerNeu ? nach.vorlage?.dauer ?? dauerVonOben(nach.reiter, g) : vor.dauer);
+              expect([nach.verfahren, nach.modus, nach.fristnatur], ort).toEqual([vor.verfahren, vor.modus, vor.fristnatur]);
+              if (nach.allg && g.ferien !== obenVor.ferien && nach.vorlage?.allg?.stpo === undefined) {
+                if (g.ferien === 'stpo') expect(nach.allg, `${ort}: StPO wie oben`).toMatchObject({ stpo: true, vertraglich: false, ...MIT });
+                if (g.ferien === 'keine') expect(nach.allg.stpo, `${ort}: OR wie oben`).toBe(false);
+              }
+            }
+          }
+        }
+        if (unberuehrt && gueltig && nach.formular) {
+          const g: Oben = gueltig;
+          expect(nach, `${ort}: unberührt = wie oben`).toMatchObject({ vorlage: null, start: g.start, kanton: g.kanton, dauer: dauerVonOben(nach.reiter, g),
+            ...(nach.allg ? { allg: { stpo: g.ferien === 'stpo', vertraglich: false, ...MIT } } : {}) });
+        }
+        pruefe(d, nach, gueltig, leer, handBgg, ort);
       }
     }
     // Jede Bedienart kommt wirklich vor (ein leerer Lauf könnte nicht scheitern).
-    for (const art of ['regime', 'suche', 'vorlage', 'phase', 'laenge', 'einheit', 'kanton', 'start', 'ungueltig', 'reiter', 'eigenDauer', 'eigenEinheit', 'eigenStart', 'eigenKanton', 'eigenRegime']) expect(zaehler[art], art).toBeGreaterThan(20);
-    for (const art of ['abwahl', 'umstellung']) expect(zaehler[art], art).toBeGreaterThan(3);
+    for (const art of ['regime', 'suche', 'vorlage', 'abwahl', 'phase', 'laenge', 'einheit', 'kanton', 'start', 'ungueltig', 'reiter', 'eigenDauer', 'eigenEinheit', 'eigenStart', 'eigenKanton', 'eigenRegime', 'eigenHaken', 'eigenNatur']) expect(zaehler[art], art).toBeGreaterThan(8);
+    expect(zaehler.umstellung).toBeGreaterThan(3);
   }, 60_000);
 });

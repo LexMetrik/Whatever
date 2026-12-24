@@ -8,6 +8,7 @@ import { formatDatum } from '../../lib/datumsUtils';
 import type { Kanton } from '../../types/legal';
 import type { SchkgInput, SchkgModus, SchkgFristnatur, SchkgEinheit, SchkgErgebnis } from '../../types/schkg';
 import { berechneSchkgFrist } from '../../lib/schkgFristen';
+import { schkgFerienzustellungHinweis } from '../../lib/fristenSchnellrechner';
 import { HEMMUNG_REGELN, PHASEN_SCHKG, PRESETS_SCHKG, SCHKG_DISCLAIMER, type SchkgPhase, type SchkgPreset } from '../../lib/schkgPresets';
 import { rechtsprechung, VERIFIKATION } from '../../data/verifikation';
 import type { PdfDocConfig } from '../../lib/pdf/pdfModel';
@@ -107,7 +108,13 @@ export function SchkgFristenForm({ live, vergleich }: {
     (ausLink.phase as SchkgPhase | undefined)
       ?? PRESETS_SCHKG.find((x) => x.key === ausLink.presetKey)?.phase
       ?? 'einleitung');
-  const [aktiv, setAktiv] = useState<SchkgPreset | null>(() => PRESETS_SCHKG.find((x) => x.key === ausLink.presetKey) ?? null);
+  const [aktiv, setAktiv] = useState<SchkgPreset | null>(() => {
+    const p = PRESETS_SCHKG.find((x) => x.key === ausLink.presetKey) ?? null;
+    // Tagerechner: Ein Link mit abweichender Dauer, Regime oder Rechtsnatur ist nicht mehr diese Vorlage (wie im ZPO-Formular).
+    const passt = !vergleich || p?.laenge == null || (ausLink.laenge === p.laenge && ausLink.einheit === p.einheit
+      && ausLink.fristnatur === p.fristnatur && (ausLink.modus === p.modus || ausLink.modus === p.modusBeiBetreibungshandlung));
+    return passt ? p : null;
+  });
   const [override, setOverride] = useState<SchkgModus | ''>((ausLink.override as SchkgModus | undefined) ?? '');
   const [hemmung, setHemmung] = useState<{ an: boolean; von: string; bis: string; von2: string; bis2: string }>({
     an: ausLink.hemmungAn ?? false, von: ausLink.hemmungVon ?? '', bis: ausLink.hemmungBis ?? '',
@@ -115,10 +122,10 @@ export function SchkgFristenForm({ live, vergleich }: {
   });
   const [rechtsstillstand, setRechtsstillstand] = useState<{ an: boolean; von: string; bis: string }>({ an: ausLink.rsAn ?? false, von: ausLink.rsVon ?? '', bis: ausLink.rsBis ?? '' });
 
-  const vorlageMitDauer = aktiv?.laenge != null;
+  const vorlageDauer = aktiv?.laenge != null ? { laenge: aktiv.laenge, einheit: aktiv.einheit! } : null;
   // RV-104: Was hier von Hand oder per Link gesetzt ist, gilt, bis DASSELBE Feld oben geändert wird (Sync während
-  // des Renderns, Muster «adjusting state»); alles andere kommt von oben. Eine Frist-Vorlage mit eigener Dauer
-  // behält sie, was immer oben geschieht. Ohne `live` (Einzelrechner) gelten allein die eigenen Felder.
+  // des Renderns, Muster «adjusting state»; Länge und Einheit sind EIN Feld, die Dauer); alles andere kommt von oben,
+  // die Dauer einer gewählten Frist-Vorlage von dieser. Ohne `live` (Einzelrechner) gelten allein die eigenen Felder.
   const [eigen, setEigen] = useState({ ereignis: !!ausLink.ereignis, kanton: !!ausLink.kanton, dauer: ausLink.laenge != null && !aktiv });
   const [letzterLive, setLetzterLive] = useState(live);
   if (live && live !== letzterLive) {
@@ -126,7 +133,7 @@ export function SchkgFristenForm({ live, vergleich }: {
     const neu = (...k: EinfacheFristMeldung['beruehrt']) => k.some((x) => live.beruehrt.includes(x));
     setEigen({
       ereignis: eigen.ereignis && !neu('start'), kanton: eigen.kanton && !neu('kanton'),
-      dauer: eigen.dauer && (vorlageMitDauer || !neu('laenge', 'einheit')),
+      dauer: eigen.dauer && !neu('laenge', 'einheit'),
     });
   }
   const form: FormState = live ? {
@@ -134,16 +141,11 @@ export function SchkgFristenForm({ live, vergleich }: {
     ...(eigen.ereignis ? {} : { ereignis: live.werte.start }),
     ...(eigen.kanton ? {} : { kanton: live.werte.kanton }),
     // Das SchKG-Formular führt keine Wochen: dieselbe Dauer in Kalendertagen, der Hinweis nennt beides.
-    ...(eigen.dauer || vorlageMitDauer ? {} : live.werte.einheit === 'wochen'
-      ? { laenge: 7 * live.werte.laenge, einheit: 'tage' } : { laenge: live.werte.laenge, einheit: live.werte.einheit }),
+    ...(eigen.dauer ? {} : vorlageDauer ?? (live.werte.einheit === 'wochen'
+      ? { laenge: 7 * live.werte.laenge, einheit: 'tage' } : { laenge: live.werte.laenge, einheit: live.werte.einheit })),
   } : felder;
 
   const pk = usePaneKlasse();
-  const set = <K extends keyof FormState>(k: K, v: FormState[K]) => {
-    const dauer = k === 'laenge' || k === 'einheit';
-    setFelder((f) => ({ ...f, ...(dauer ? { laenge: form.laenge, einheit: form.einheit } : {}), [k]: v }));
-    if (dauer || k === 'ereignis' || k === 'kanton') setEigen((e) => ({ ...e, [dauer ? 'dauer' : k]: true }));
-  };
   const presetsDerPhase = PRESETS_SCHKG.filter((p) => p.phase === phase);
 
   const ladePreset = (p: SchkgPreset) => {
@@ -235,6 +237,22 @@ export function SchkgFristenForm({ live, vergleich }: {
   const bhModus = aktiv?.modusBeiBetreibungshandlung;
   const bhJa = bhModus !== undefined && form.modus === bhModus;
 
+  const set = <K extends keyof FormState>(k: K, v: FormState[K]) => {
+    const dauer = k === 'laenge' || k === 'einheit';
+    // Im Tagerechner ist eine Vorlage nur gewählt, solange genau sie gerechnet wird: Wer hier etwas ändert, das sie
+    // festlegt, löst sie; ihre Werte bleiben als eigene Eingaben stehen, auch ein gewählter Override und von zwei
+    // Fristen die Verwirkungsfrist (spätestens). Eine Info-Vorlage rechnet nichts; der Schalter `bhModus` gehört ihr.
+    const loest = !!vergleich && !!aktiv && !istInfo && (dauer ? !!vorlageDauer
+      : k === 'fristnatur' || (k === 'modus' && v !== aktiv.modus && v !== bhModus));
+    const dauerEigen = dauer || (loest && (istDual || !!vorlageDauer));
+    setFelder((f) => ({
+      ...f, ...(dauerEigen ? { laenge: form.laenge, einheit: form.einheit } : {}),
+      ...(loest ? { modus: effektivesRegime, ...(istDual ? aktiv.verwirkung : {}) } : {}), [k]: v,
+    }));
+    if (dauerEigen || k === 'ereignis' || k === 'kanton') setEigen((e) => ({ ...e, [dauerEigen ? 'dauer' : k]: true }));
+    if (loest) setAktiv(null);
+  };
+
   const eingaben: Record<string, string> = {
     'Auslösendes Ereignis': form.ereignis,
     'Auslöser': form.ausloeser,
@@ -281,6 +299,12 @@ export function SchkgFristenForm({ live, vergleich }: {
         regime: `Betreibung (SchKG)${effektivesRegime === 'schkg_betreibungsferien' ? '' : `, ${MODI.find((m) => m.code === effektivesRegime)?.label}`}`,
         start: form.ereignis, dauer: istDual ? 'zwei Fristen der Vorlage (frühestens/spätestens)' : form,
         kanton: form.kanton, endeISO: ausgaben[0]?.ergebnis.diesAdQuemISO,
+        zusaetzlich: [
+          ...(rechtsstillstand.an ? ['Rechtsstillstand (Art. 57–62 SchKG)'] : []),
+          ...(hemmungAktiv ? ['Hemmung'] : []),
+          ...(form.fristnatur === 'wartefrist' ? ['Rechtsnatur «Wartefrist (frühestens)»'] : []),
+          ...(schkgFerienzustellungHinweis(form.ereignis) ? [`Auslöser «${form.ausloeser}»`] : []),
+        ],
       })}
 
       {/* Frist-Preset — PRIMÄRWEG (UX B11): die Vorlage setzt alle Parameter;

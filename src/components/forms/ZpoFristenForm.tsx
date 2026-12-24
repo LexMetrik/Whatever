@@ -129,37 +129,51 @@ export function ZpoFristenForm({ live, vergleich }: {
   });
 
   const aktPreset = PRESETS.find((p) => p.key === presetKey);
-  const vorlageMitDauer = aktPreset?.laenge != null;
+  const bggPreset = aktPreset?.engine === 'bgg';
+  const vorlageDauer = aktPreset?.laenge != null ? { laenge: aktPreset.laenge, einheit: aktPreset.einheit } : null;
   // RV-104: Was hier von Hand oder per Link gesetzt ist, gilt, bis DASSELBE Feld oben geändert wird (Sync während
-  // des Renderns, Muster «adjusting state»); alles andere kommt von oben. Eine Frist-Vorlage mit eigener Dauer
-  // behält sie, was immer oben geschieht. Ohne `live` (Einzelrechner) gelten allein die eigenen Felder.
-  const [eigen, setEigen] = useState({ ereignis: !!ausLink.ereignis, kanton: !!ausLink.kanton, dauer: ausLink.laenge != null && !linkPreset });
+  // des Renderns, Muster «adjusting state»; Länge und Einheit sind EIN Feld, die Dauer); alles andere kommt von oben,
+  // die Dauer einer gewählten Frist-Vorlage von dieser. Ohne `live` (Einzelrechner) gelten allein die eigenen Felder.
+  const linkDauer = ausLink.laenge != null && !linkPreset;
+  const [eigen, setEigen] = useState({ ereignis: !!ausLink.ereignis, kanton: !!ausLink.kanton, laenge: linkDauer, einheit: linkDauer });
   const [letzterLive, setLetzterLive] = useState(live);
   if (live && live !== letzterLive) {
     setLetzterLive(live);
     const neu = (...k: EinfacheFristMeldung['beruehrt']) => k.some((x) => live.beruehrt.includes(x));
     setEigen({
       ereignis: eigen.ereignis && !neu('start'), kanton: eigen.kanton && !neu('kanton'),
-      dauer: eigen.dauer && (vorlageMitDauer || !neu('laenge', 'einheit')),
+      laenge: eigen.laenge && !neu('laenge', 'einheit'), einheit: eigen.einheit && !neu('laenge', 'einheit'),
     });
   }
   const form: ZpoInput = live ? {
     ...felder,
     ...(eigen.ereignis ? {} : { ereignis: live.werte.start }),
     ...(eigen.kanton ? {} : { kanton: live.werte.kanton }),
-    ...(eigen.dauer || vorlageMitDauer ? {} : { laenge: live.werte.laenge, einheit: live.werte.einheit }),
+    ...(eigen.laenge ? {} : { laenge: (vorlageDauer ?? live.werte).laenge }),
+    ...(eigen.einheit ? {} : { einheit: (vorlageDauer ?? live.werte).einheit }),
   } : felder;
 
   const set = <K extends keyof ZpoInput>(k: K, v: ZpoInput[K]) => {
     const dauer = k === 'laenge' || k === 'einheit';
-    setFelder((f) => ({ ...f, ...(dauer ? { laenge: form.laenge, einheit: form.einheit } : {}), [k]: v }));
-    if (dauer || k === 'ereignis' || k === 'kanton') setEigen((e) => ({ ...e, [dauer ? 'dauer' : k]: true }));
+    // Im Tagerechner ist eine Vorlage nur gewählt, solange genau sie gerechnet wird: Wer hier etwas ändert, das sie
+    // festlegt, löst sie; ihre Werte bleiben als eigene Eingaben stehen. Ausnahme BGG-Vorlage: Kein Feld dieses
+    // Formulars trägt das BGG, gelöst fiele die Frist auf die ZPO zurück (RL-07/F1-01, siehe `bggPreset`).
+    const loest = !!vergleich && !!aktPreset && !bggPreset && (dauer ? !!vorlageDauer : k === 'verfahren' || k === 'fristnatur');
+    const dauerEigen = dauer || (loest && !!vorlageDauer);
+    setFelder((f) => ({ ...f, ...(dauerEigen ? { laenge: form.laenge, einheit: form.einheit } : {}), [k]: v }));
+    if (dauerEigen) {
+      // Nur die Einheit geändert, bevor oben etwas gilt: Die Länge ist weiter der Beispielwert und kommt noch von oben.
+      setEigen((e) => ({ ...e, einheit: true, laenge: e.laenge || k === 'laenge' || !!live || !!vorlageDauer }));
+    } else if (k === 'ereignis' || k === 'kanton') setEigen((e) => ({ ...e, [k]: true }));
+    if (loest) setPresetKey('');
   };
+  // Im Tagerechner steht der Hinweis der Vorlage nur, solange sie gewählt ist.
+  const hinweisText = vergleich ? aktPreset?.hinweis : presetHinweis;
   const presetsDerPhase = PRESETS.filter((p) => p.phase === phase);
   const ladePreset = (p: ZpoPreset) => {
     setPresetKey(p.key);
     setPresetHinweis(p.hinweis ?? null);
-    if (p.laenge != null) setEigen((e) => ({ ...e, dauer: false }));
+    if (p.laenge != null) setEigen((e) => ({ ...e, laenge: false, einheit: false }));
     setFelder((f) => ({ ...f, einheit: p.einheit, verfahren: p.verfahren, fristnatur: p.fristnatur, ...(p.laenge != null ? { laenge: p.laenge } : {}) }));
     setErstreckungAn(false);
   };
@@ -176,8 +190,7 @@ export function ZpoFristenForm({ live, vergleich }: {
   // ZPO-Engine bleibt unberührt (§1/§4: getrennte Regeln). Massgeblich ist das
   // GEWÄHLTE Preset (nicht nur `presetPasst`): auch mit geänderter Länge bleibt
   // es eine BGG-Frist; ein Phasen-/Presetwechsel setzt presetKey zurück und
-  // damit auf die ZPO-Rechnung.
-  const bggPreset = aktPreset?.engine === 'bgg';
+  // damit auf die ZPO-Rechnung (`bggPreset` oben).
   // RL-20/F1-04: Presets ohne Art.-145-Abs.-3-Hinweisregel (Arrestprosekution)
   // — nur solange die Verfahrensart des Presets gewählt ist.
   const hinweispflichtEntfaellt = aktPreset?.hinweispflichtEntfaellt === true && form.verfahren === aktPreset.verfahren;
@@ -266,6 +279,10 @@ export function ZpoFristenForm({ live, vergleich }: {
       {vergleich?.({
         regime: bggPreset ? 'Bundesgericht (BGG)' : `Zivilprozess (ZPO)${aktVerfahren.stillstand ? '' : `, ${aktVerfahren.label}`}`,
         start: form.ereignis, dauer: form, kanton: form.kanton, endeISO: (bggErgebnis ?? ergebnis)?.diesAdQuemISO,
+        zusaetzlich: [
+          ...(form.zustellart === 'gewoehnliche_post' ? ['Zustellart «Gewöhnliche Post»'] : []),
+          ...(form.modus === 'mindermeinung' && !istTagesfrist ? ['Berechnungsmodus «Mindermeinung»'] : []),
+        ],
       })}
       {/* Frist-Preset */}
       <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4 items-end', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4 items-end')}>
@@ -275,8 +292,8 @@ export function ZpoFristenForm({ live, vergleich }: {
             {presetsDerPhase.map((p) => <option key={p.key} value={p.key}>{p.label} · {p.norm}</option>)}
           </select>
         </Field>
-        {presetHinweis && (
-          <div className="lc-notice"><p className="text-body-s text-ink-600">{presetHinweis}</p></div>
+        {hinweisText && (
+          <div className="lc-notice"><p className="text-body-s text-ink-600">{hinweisText}</p></div>
         )}
       </div>
 

@@ -51,7 +51,9 @@ export function DatumsFeld({ value, onChange, className = 'lc-input', wrapperCla
   const fehlerId = useId();
   if (value !== letzterWert) {
     setLetzterWert(value);
-    if (!ungueltig) setText(value ? isoZuAnzeige(value) : '');
+    // Ein neues Datum von aussen ersetzt auch einen ungültigen Text (FB RV-115): Das Feld zeigt, womit gerechnet wird.
+    if (value || !ungueltig) setText(value ? isoZuAnzeige(value) : '');
+    if (value) setUngueltig(false);
   }
 
   // Schliessen bei Klick ausserhalb / Escape
