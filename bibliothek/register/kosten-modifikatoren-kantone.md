@@ -52,6 +52,7 @@ Format: **vereinfacht** GK/PE · **summarisch** GK/PE · **Rechtsmittel** GK/PE 
 
 **Ergänzung 24.12.2026 (RV-22):** LU, UR und OW rechnen nicht mehr mit diesen Faktoren, sondern mit
 eigenen Tarifen nach Norm (`src/data/tarif/verfahrensart-tarife.ts`); ihre Zeilen oben sind überholt.
+Teil b, gleicher Tag: ebenso SZ, SG, AI, AR, GR und BE; dort bleiben nur die Honorar-Faktoren SG, AI, AR und BE summarisch.
 
 ## Pass 4 (16.6.2026) — Befunde am amtlichen Wortlaut
 

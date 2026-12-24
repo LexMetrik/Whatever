@@ -151,14 +151,14 @@ export const SCHLICHTUNG: Record<KantonCode, KantonalerTarif> = {
     kanton: 'AI', erlassName: 'Verordnung über die Gebühren der Gerichte (GGV)', erlassNr: 'GS 173.810',
     artikel: 'Art. 7', stand: '1.1.2024', verifiziert: 'doppelt',
     quelleUrl: 'https://ai.clex.ch/app/de/texts_of_law/173.810',
-    hinweis: 'Verfahrensabhängig (Art. 7 GGV): Erteilung Klagebewilligung 200–1000 · Urteilsvorschlag/Entscheid 300–1000 · Einigung/Rückzug/Säumnis 100–600 (lit. b–d; lit. a aufgehoben) → Gesamtrahmen 100–1000. Re-Verifikation 21.6. und erneut 15.10.2026 (RL-36) am Volltext der LexWork-API (Version in Kraft seit 1.1.2024, nicht aufgehoben): amtlich bestätigt; der pauschale 50–500-Rahmen war falsch.',
+    hinweis: 'Klagebewilligung 200–1000, Urteilsvorschlag oder Entscheid 300–1000, Einigung, Rückzug oder Säumnis 100–600; ausgewiesen ist der Gesamtrahmen (Art. 7).',
     regel: { typ: 'rahmen', vonChf: 100, bisChf: 1000 },
   },
   SG: {
     kanton: 'SG', erlassName: 'Gerichtskostenverordnung (GKV)', erlassNr: 'sGS 941.12',
     artikel: 'Art. 8', stand: '1.7.2026', verifiziert: 'doppelt',
     quelleUrl: 'https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/941.12',
-    hinweis: 'Klagebewilligung CHF 200–1000; Urteilsvorschlag/Entscheid 300–1000; Einigung/Säumnis/Rückzug 100–600.',
+    hinweis: 'Klagebewilligung 200–1000, Urteilsvorschlag oder Entscheid 300–1000, Einigung, Säumnis der klagenden Partei oder Rückzug 100–600; ausgewiesen ist der Gesamtrahmen.',
     regel: { typ: 'rahmen', vonChf: 100, bisChf: 1000 },
   },
   GR: {

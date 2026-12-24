@@ -57,10 +57,12 @@ describe('WARNHINWEIS · Datendatei', () => {
     expect(probleme).toEqual([]);
   });
 
-  it('RV-22: nennt die offenen Kantone und dass die übrigen ausser LU, UR und OW ungeprüft sind', () => {
+  // DEKLARIERTE ÄNDERUNG (RV-22 Teil b, 24.12.2026, §6.3): SZ, SG, AI, AR, GR und BE haben eigene Tarife; offen bleiben die übrigen Kantone.
+  it('RV-22: nennt die nachgeprüften Kantone, dass die übrigen ungeprüft sind, und die Handelsgerichte BE und SG', () => {
     const { text } = BEKANNTE_FEHLER.prozesskosten.find((e) => e.fb === 'RV-22')!;
-    expect(text).toMatch(/^SZ, SG, AI, AR, GR und BE: .*Faktor statt nach dem eigenen kantonalen Tarif/);
-    expect(text).toContain('Die übrigen Kantone ausser LU, UR und OW sind darauf noch nicht nachgeprüft.');
+    expect(text).toContain('Nur BE, LU, UR, SZ, OW, AR, AI, SG und GR sind auf eigene kantonale Tarife nachgeprüft.');
+    expect(text).toContain('In den übrigen Kantonen wird, wo der Rechner abweicht, ein Faktor auf den ordentlichen Tarif gerechnet; ob das stimmt, ist noch nicht nachgeprüft.');
+    expect(text).toContain('Für die Handelsgerichte BE und SG zeigt der Rechner den ordentlichen Tarif statt des eigenen.');
   });
 
   it('jede Karten-id ist auf einer Seite verdrahtet (BekannteFehlerRahmen)', () => {
