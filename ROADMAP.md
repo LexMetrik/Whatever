@@ -126,7 +126,7 @@ E3·W
 - Go David 7.10.: Leser-Logik (162 .ts unter src/pages|components, ~22k Zeilen) nach src/lib/leser, danach Lint-Grenze — §3
 - 7.10./10.10.: §5 vs. Ist (ingest.ts liest public/*.json in die DB, STRUKTUR legt es offen); Einzelentscheide (300 MB) als Release-Artefakt; wartet auf David: scripts/archiv/ (9 Skripte) löschen
 - 24.12.: wartet auf Davids Ja: Dependabot (83 Lücken; #1346, #1441, #1444, #1452, #1453, #1456, #1458, #1463, #1464), Bot-PRs #1431, #1432, #1435–#1438, #1445–#1447, #1450
-- 24.12.: Routinen aus; Playwright ≥1.61, dann Pin ubuntu-24.04 lösen; Alarme #1424, #1425, #1428, #1439, #1440 sichten — ci.yml
+- 24.12.: Routinen aus; Playwright ≥1.61, dann Pin ubuntu-24.04 lösen; Alarme #1424, #1425, #1428, #1439, #1440 sichten; materialien-nachzug-Dispatch 403 — ci.yml
 - 24.12.: Zweig knoepfe/bauschritt-form: Hub-Knöpfe-Satz in Skill bauschritt nachtragen, Zweig löschen — .claude/skills/bauschritt
 E4
 - David 21.9./7.10.: Impressum/Datenschutz erst vor Live-Gang (FB S-01); Staatsverträge SR 0.* (3186, 28 gepinnt) verlinken bis dahin auf Fedlex; Vercel Hobby nur nicht-kommerziell (vercel.com/docs/limits/fair-use-guidelines) ⇒ Planwahl vor Live-Gang
