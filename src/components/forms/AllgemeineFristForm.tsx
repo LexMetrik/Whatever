@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BeruehrtRahmen, Checkbox, EckdatenKachel, FehlerBox, Field, inputCls } from '../vorlagen/ui';
 import { NormText } from '../NormText';
 import { ErgebnisBlock } from '../ErgebnisBlock';
@@ -71,11 +71,15 @@ const DISCLAIMER_STPO =
 // Mechanik-Presets seit FE-3 in lib/allgemeineFrist.ts (MECHANIK_PRESETS) —
 // der Preset-Index des Tagerechners listet sie von dort (§5).
 
-export function AllgemeineFristForm({ live }: {
+export function AllgemeineFristForm({ live, onStpo, ausStpo = false }: {
   /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die oben
    *  BERÜHRTEN Felder überschreiben die geteilten Felder hier, damit der
    *  Rechenweg automatisch mitrechnet. */
   live?: EinfacheFristMeldung;
+  /** RV-104: meldet dem Tagerechner, ob das Formular im StPO-Modus steht … */
+  onStpo?: (stpo: boolean) => void;
+  /** … und kommt nach einer Preset-Wahl über die Suche (Neu-Montage) zurück: davor galt die StPO. */
+  ausStpo?: boolean;
 } = {}) {
   const pk = usePaneKlasse();
   const [tab, setTab] = useState<'frist' | 'rueckwaerts' | 'zwischen'>('frist');
@@ -121,9 +125,18 @@ export function AllgemeineFristForm({ live }: {
   const set = <K extends keyof State>(k: K, v: State[K]) => setForm((f) => ({ ...f, [k]: v }));
   // RV-103: StPO-Modus (Art. 90 Abs. 2 StPO) — Anzeige-Weiche; gerechnet wird in lib/allgemeineFrist.ts.
   const stpo = form.kontext === 'stpo';
-  const waehleRegime = (r: Regime) => setForm((f) => r === 'stpo'
-    ? { ...f, fristart: 'gesetzlich', kontext: 'stpo', wochenendeVerschieben: true, feiertageVerschieben: true }
-    : { ...f, fristart: r, kontext: 'allgemein' });
+  // RV-104: ein Familienrecht-Preset hat den StPO-Modus verlassen — Hinweis, bis das Regime neu gewählt wird.
+  const [famAusStpo, setFamAusStpo] = useState(ausStpo && famAusLink !== null);
+  useEffect(() => {
+    onStpo?.(stpo);
+    return () => onStpo?.(false);
+  }, [onStpo, stpo]);
+  const waehleRegime = (r: Regime) => {
+    setFamAusStpo(false);
+    setForm((f) => r === 'stpo'
+      ? { ...f, fristart: 'gesetzlich', kontext: 'stpo', wochenendeVerschieben: true, feiertageVerschieben: true }
+      : { ...f, fristart: r, kontext: 'allgemein' });
+  };
   // Art. 142 Abs. 1bis ZPO (Gerichtsort) ist auf Strafverfahren nicht übertragbar: «A-Post Plus» entfällt dort.
   const zustellWahl: ZustellArt | '' = stpo && zustellArt === 'apostplus' ? '' : zustellArt;
   const frist = stpo
@@ -164,6 +177,7 @@ export function AllgemeineFristForm({ live }: {
     let geaendert = false;
     if (live.ferien !== letztesFerien) {
       setLetztesFerien(live.ferien);
+      setFamAusStpo(false);
       const kontextNeu = live.ferien === 'stpo' ? 'stpo' : 'allgemein';
       if (kontextNeu === 'stpo') {
         // Art. 90 Abs. 2 StPO zwingend: gesetzliche Frist, beide Verschiebungen an.
@@ -324,10 +338,18 @@ export function AllgemeineFristForm({ live }: {
             <span className="lc-overline lc-overline-soft">Familienrecht &amp; Status:</span>
             {FAM_STATUS_PRESETS.map((p) => (
               <button type="button" key={p.label}
-                onClick={() => { setForm((f) => ({ ...f, ...famPresetPatch(p), kontext: 'allgemein' })); setFamPreset(p); }}
+                onClick={() => { setForm((f) => ({ ...f, ...famPresetPatch(p), kontext: 'allgemein' })); setFamPreset(p); if (stpo) setFamAusStpo(true); }}
                 title={`${p.norm} — ${p.info}`} className="lc-chip lc-hover-akzent">{p.label}</button>
             ))}
           </div>
+          {famAusStpo && (
+            <p className="lc-notice text-body-s">
+              Umgestellt auf Art. 77/78 OR: Die Voreinstellungen unter «Familienrecht &amp; Status» sind keine
+              strafprozessualen Fristen. Für eine Frist im Strafverfahren unter «Fristart» wieder
+              «Strafprozessuale Frist (StPO)» wählen.
+              {live?.ferien === 'stpo' && ' Der einfache Rechner oben rechnet weiter nach der StPO.'}
+            </p>
+          )}
           {famHinweis && (
             <p className="lc-notice text-body-s">{famHinweis}</p>
           )}
@@ -450,6 +472,12 @@ export function AllgemeineFristForm({ live }: {
             Art. 700 Abs. 1 OR). Keine automatische Verschiebung – die Verschiebungsrichtung bei
             Wochenend-/Feiertagskollision ist höchstrichterlich ungeklärt.
           </p>
+          {stpo && (
+            <p className="lc-notice text-body-s">
+              Die gewählte Fristart «Strafprozessuale Frist (StPO)» wirkt hier nicht: Rückwärts wird nach
+              Art. 77 OR gezählt, nicht nach Art. 90 StPO.
+            </p>
+          )}
           <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
             <Field label="Stichtag / Termin" hint="bis zu dem die Frist gewahrt sein muss">
               <DatumsFeld value={rueck.stichtag} onChange={(v) => setRueck((r) => ({ ...r, stichtag: v }))} className={inputCls} />

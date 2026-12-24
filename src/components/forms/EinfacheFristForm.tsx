@@ -18,7 +18,7 @@ import { IcsExportButton } from '../IcsExportButton';
 import type { FristMarkierung } from './FristKalenderKompakt';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
-import { EINHEITEN, FERIEN_OPTIONEN, icsTitelSchnellrechner, kantonFeldLabel, type EinfacheFristEingaben, type EinfacheFristMeldung, type Ferien } from './einfacheFristTexte';
+import { EINHEITEN, FERIEN_OPTIONEN, SCHKG_WECHSEL_ZUSATZ, icsTitelSchnellrechner, kantonFeldLabel, type EinfacheFristEingaben, type EinfacheFristMeldung, type Ferien } from './einfacheFristTexte';
 
 // ─── Einfacher Fristenrechner (S-5a FAHRPLAN-STRUKTUR-UMBAU) ────────────────
 //
@@ -447,6 +447,11 @@ export function EinfacheFristForm({ minimal = false, variante = 'block', onErgeb
         </fieldset>
       )}
 
+      {/* RV-104: das Auswahlfeld zeigt nur das Label — die Ausnahme steht darum darunter. */}
+      {knapp && ferien === 'schkg' && (
+        <p className="text-xs text-ink-600">Diese Wahl {SCHKG_WECHSEL_ZUSATZ}.</p>
+      )}
+
       {!gueltig ? (
         /* R2-E/F1-3: der Leerzustand des Ergebnisplatzes ist der geteilte
            `ErgebnisPlatzhalter` (R13) statt eines losen Satzes — er reserviert
@@ -504,7 +509,7 @@ export function EinfacheFristForm({ minimal = false, variante = 'block', onErgeb
                   className="lc-btn-outline lc-btn-sm"
                   beschreibung={[
                     `Fristende: ${ende}`,
-                    `Fristenlauf: ${FERIEN_OPTIONEN.find((o) => o.code === ferien)?.label ?? ''}`,
+                    `Fristenlauf: ${FERIEN_OPTIONEN.find((o) => o.code === ferien)?.label ?? ''}${ferien === 'schkg' ? ` – ${SCHKG_WECHSEL_ZUSATZ}` : ''}`,
                     endeZusatz,
                     ...zeilen,
                   ].filter((z) => z.trim() !== '').join('\n')}
