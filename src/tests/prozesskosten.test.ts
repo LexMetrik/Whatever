@@ -596,6 +596,13 @@ describe('RV-21 Tarifstaffeln an den Bandgrenzen ± 1', () => {
     for (const [sw, soll] of NE) expect(betrag(entscheid('NE', sw).gerichtskosten), `NE ${sw}`).toBe(soll);
   });
 
+  it('NE: Rechenweg im Bericht ist bei Rappen-Streitwerten nachrechenbar, ganze Franken unverändert (H7)', () => {
+    const weg = (sw: number) => prozesskostenBericht(entscheid('NE', sw)).rechenweg[0].zwischenergebnis.replace(/’/g, "'");
+    expect(weg(42666.6)).toBe("CHF 4'370 (Sockel CHF 4'000; 3 % auf CHF 12'666.60 (Überschuss über CHF 30'000) = CHF 379.998; Ergebnis auf CHF 10 abgerundet: 4'370.)");
+    expect(weg(7499999.99)).toContain("4 % auf CHF 7'499'999.99 = CHF 299'999.9996; Ergebnis auf CHF 10 abgerundet: 299'990.");
+    expect(weg(42666)).toBe("CHF 4'370 (Sockel CHF 4'000; 3 % auf CHF 12'666 (Überschuss über CHF 30'000) = CHF 380; Ergebnis auf CHF 10 abgerundet: 4'370.)");
+  });
+
   it('TG: Parteientschädigung mit Richtpunkt nach Streitwert, über 2 Mio bis 3 % (§ 5 Abs. 1/2, RB 176.31, Fassung 1.1.2025)', () => {
     // [Streitwert, von, bis, Richtpunkt] — Richtpunkt = von + (SW − unten)/(oben − unten) × (bis − von)
     const TG: [number, number, number, number | undefined][] = [

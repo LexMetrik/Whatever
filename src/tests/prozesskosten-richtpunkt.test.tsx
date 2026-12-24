@@ -25,7 +25,7 @@ const rechne = (e: Partial<ProzesskostenEingabe>) =>
   berechneProzesskosten({ kanton: 'TG', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein', ...e });
 const bericht = (e: Partial<ProzesskostenEingabe> = {}): string => text(JSON.stringify(prozesskostenBericht(rechne(e))));
 
-const SATZ = "Richtpunkt nach Streitwert: CHF 6'428.57 (§ 5 Abs. 2 RB 176.31)";
+const SATZ = "Richtpunkt nach Streitwert, § 5 Abs. 2 AnwT (RB 176.31): CHF 6'428.57";
 
 describe('RV-21 Richtpunkt TG sichtbar', () => {
   it('unskaliert: Karte und Bericht nennen Rahmen und Richtpunkt mit Norm', () => {
@@ -37,7 +37,7 @@ describe('RV-21 Richtpunkt TG sichtbar', () => {
 
   it('Annahme zum untersten Band ist in Karte und Bericht als Annahme bezeichnet (§8)', () => {
     for (const t of [karte('?kt=TG&sw=1000&ph=entscheid'), bericht({ streitwertCHF: 1000 })]) {
-      expect(t).toContain('Richtpunkt nach Streitwert: CHF 600 (');
+      expect(t).toContain('AnwT (RB 176.31): CHF 600');
       expect(t).toContain("Annahme: Im Band bis CHF 2'000 wird ab Streitwert 0 interpoliert");
     }
     // Nur dort, wo sie wirkt: nicht in höheren Bändern, nicht beim skalierten Rahmen.
@@ -61,6 +61,25 @@ describe('RV-21 Richtpunkt TG sichtbar', () => {
     }
   });
 
+  it('Tarifhinweis sagt nur dort «interpoliert», wo ein Richtpunkt steht (H6)', () => {
+    expect(karte('?kt=TG&sw=50000&ph=entscheid')).toContain('Grundhonorar innerhalb des Rahmens nach dem Streitwert interpoliert (§ 5 Abs. 2');
+    for (const q of ['sw=50000&ph=entscheid&vf=summarisch', 'sw=50000&ph=entscheid&in=rechtsmittel', 'sw=50000&ph=schlichtung', 'sw=3000000&ph=entscheid', 'nv=1&ph=entscheid']) {
+      const t = karte(`?kt=TG&${q}`);
+      expect(t, q).toContain('RB 176.31');
+      expect(t, q).not.toContain('interpoliert');
+    }
+    expect(karte('?kt=TG&sw=3000000&ph=entscheid')).toContain('2 Mio: CHF 60 000 bis 3 % des Streitwerts (§ 5 Abs. 1)');
+  });
+
+  it('Erlassname und Bemessungsnorm TG nach amtlichem Titel (H4)', () => {
+    // Titelzeile rechtsbuch.tg.ch RB 176.31: «Anwaltstarif in Zivil- und Strafsachen (AnwT) vom 11.12.2024 (Stand 01.01.2025)»
+    for (const t of [karte('?kt=TG&sw=50000&ph=entscheid'), bericht()]) {
+      expect(t).toContain('Anwaltstarif in Zivil- und Strafsachen (AnwT) (RB 176.31)');
+      expect(t).not.toContain('HonTV');
+    }
+    expect(PARTEIENTSCHAEDIGUNG.TG.kriterienNorm).toBe('§ 2 AnwT');
+  });
+
   it('jeder Kanton mit interpolierendem Tarif hat eine Richtpunkt-Norm und umgekehrt', () => {
     const interpoliert = KANTONE.filter((k) => {
       const r = PARTEIENTSCHAEDIGUNG[k].regel;
@@ -70,7 +89,7 @@ describe('RV-21 Richtpunkt TG sichtbar', () => {
   });
 
   it('über 2 Mio (offenes Band) und in den übrigen Kantonen: kein Richtpunkt', () => {
-    expect(bericht({ streitwertCHF: 3_000_000 })).not.toContain('Richtpunkt nach Streitwert:');
+    expect(bericht({ streitwertCHF: 3_000_000 })).not.toContain('Richtpunkt nach Streitwert');
     for (const kanton of KANTONE) if (kanton !== 'TG') expect(bericht({ kanton }), kanton).not.toContain('Richtpunkt');
   });
 });

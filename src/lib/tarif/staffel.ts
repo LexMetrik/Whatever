@@ -182,6 +182,11 @@ const round2 = (x: number) => Math.round(x * 100) / 100;
 // Geteilte Formatter-Heimat (lib/format, H-9) statt Lokal-Duplikat — byte-gleich.
 const chf = chfGanz;
 
+/** Rechenweg mit Ergebnisrundung bei Rappen-Streitwert (RV-21, NE): bis zu vier
+ *  Dezimalen, sonst stünde 379.998 als 380 da und die Abrundung wäre nicht nachrechenbar. */
+const chfGenau = (n: number): string =>
+  `CHF ${n.toLocaleString('de-CH', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 4 })}`;
+
 const pruefeBasis = (basisChf: number): void => {
   if (!Number.isFinite(basisChf) || basisChf < 0) {
     throw new RangeError(`Bemessungswert muss eine Zahl ≥ 0 sein (erhalten: ${basisChf}).`);
@@ -470,7 +475,8 @@ function werteAus(regel: TarifRegel, basisChf: number, fenster?: Fenster): Tarif
 
       const schritte: string[] = [];
       if (b.sockelChf > 0) schritte.push(`Sockel ${chf(b.sockelChf)}`);
-      schritte.push(`${b.prozent} % auf ${chf(ueberschuss)}${b.abChf > 0 ? ` (Überschuss über ${chf(b.abChf)})` : ''} = ${chf((ueberschuss * b.prozent) / 100)}`);
+      const zeig = regel.ergebnisRundung && basisChf % 1 !== 0 ? chfGenau : chf;
+      schritte.push(`${b.prozent} % auf ${zeig(ueberschuss)}${b.abChf > 0 ? ` (Überschuss über ${chf(b.abChf)})` : ''} = ${zeig((ueberschuss * b.prozent) / 100)}`);
       const rohChf = b.sockelChf + (ueberschuss * b.prozent) / 100;
       const roh = round2(rohChf);
       merke(fenster, b.minChf, b.maxChf, rohChf);

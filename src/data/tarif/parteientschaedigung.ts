@@ -12,16 +12,17 @@ import type { SockelProzentBand } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
 
-/** Grundlage des interpolierten Richtpunkts je Kanton (RV-21): Norm für die
- *  Anzeige und, wo der Tarif eine Bandgrenze offen lässt, die Annahme im
+/** Grundlage des interpolierten Richtpunkts je Kanton (RV-21): Norm und
+ *  Tarifhinweis (nur gezeigt, wo ein Richtpunkt steht) und, wo der Tarif eine Bandgrenze offen lässt, die Annahme im
  *  betroffenen Band (§8: keine Norm, als Annahme ausgewiesen).
  *  TG: § 5 Abs. 1 beginnt mit «bis Fr. 2'000», ohne untere Streitwertgrenze. */
-export const RICHTPUNKT_GRUNDLAGE: Partial<Record<KantonCode, { norm: string; annahme?: { bisStreitwertChf: number; text: string } }>> = {
+export const RICHTPUNKT_GRUNDLAGE: Partial<Record<KantonCode, { norm: string; hinweis: string; annahme?: { bisStreitwertChf: number; text: string } }>> = {
   TG: {
-    norm: '§ 5 Abs. 2 RB 176.31',
+    norm: '§ 5 Abs. 2 AnwT (RB 176.31)',
+    hinweis: 'Grundhonorar innerhalb des Rahmens nach dem Streitwert interpoliert (§ 5 Abs. 2, vorbehältlich § 2 Abs. 2).',
     annahme: {
       bisStreitwertChf: 2000,
-      text: 'Annahme: Im Band bis CHF 2’000 wird ab Streitwert 0 interpoliert; § 5 Abs. 1 RB 176.31 (TG) nennt für dieses Band keine untere Streitwertgrenze.',
+      text: 'Annahme: Im Band bis CHF 2’000 wird ab Streitwert 0 interpoliert; § 5 Abs. 1 AnwT (RB 176.31) nennt für dieses Band keine untere Streitwertgrenze.',
     },
   },
 };
@@ -360,12 +361,12 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     // oberste Band («60'000 bis 3 % des Streitwerts») hat keine obere Streitwertgrenze,
     // eine Interpolation ist dort nicht bestimmbar (kein Richtpunkt, §8).
     // Verifiziert am Volltext (LexWork rechtsbuch.tg.ch/api, Fassung 1.1.2025, Abruf 24.12.2026).
-    kanton: 'TG', erlassName: 'Honorartarif (HonTV)', erlassNr: 'RB 176.31',
+    kanton: 'TG', erlassName: 'Anwaltstarif in Zivil- und Strafsachen (AnwT)', erlassNr: 'RB 176.31',
     artikel: '§ 5', stand: '1.1.2025', kriterien: ['Streitwert', 'notwendiger Zeitaufwand (nicht vermögensrechtlich)', 'Bedeutung der Sache für die Parteien', 'Schwierigkeit (tatsächlich/rechtlich)'],
-    kriterienNorm: '§ 2 HonTV',
+    kriterienNorm: '§ 2 AnwT',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.rechtsbuch.tg.ch/app/de/texts_of_law/176.31',
-    hinweis: 'Rahmen je Band, innerhalb des Rahmens nach dem Streitwert interpoliert (§ 5 Abs. 2, vorbehältlich § 2 Abs. 2); >2 Mio: CHF 60 000 bis 3 % des Streitwerts. Schlichtung im Grundhonorar inbegriffen (§ 5 Abs. 4).',
+    hinweis: 'Rahmen je Band; >2 Mio: CHF 60 000 bis 3 % des Streitwerts (§ 5 Abs. 1). Schlichtung im Grundhonorar inbegriffen (§ 5 Abs. 4).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 200, maxChf: 1000, vonGrenzeChf: 0, interpoliert: true },
       { grenzeChf: 5000, minChf: 1000, maxChf: 2000, interpoliert: true },

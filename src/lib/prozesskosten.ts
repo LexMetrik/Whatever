@@ -244,11 +244,6 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     ? { kostenlos: true, kostenlosGrund: 'Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung', quelle: quelle(peTarif) }
     : { kostenlos: false, ergebnis: auswertenTarif(peTarif.regel, e.streitwertCHF), quelle: quelle(peTarif) };
 
-  const richtpunktGrundlage = nv ? undefined : RICHTPUNKT_GRUNDLAGE[e.kanton];
-  if (richtpunktGrundlage) {
-    parteientschaedigung = { ...parteientschaedigung, quelle: { ...parteientschaedigung.quelle, richtpunktNorm: richtpunktGrundlage.norm } };
-  }
-
   const hinweise = [
     'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).',
     'Kostenvorschuss in der Regel bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 ZPO).',
@@ -307,8 +302,14 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     hinweise.push('Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif.');
   }
 
-  const annahme = richtpunktGrundlage?.annahme;
-  if (annahme && richtpunktText(parteientschaedigung) && e.streitwertCHF <= annahme.bisStreitwertChf) hinweise.push(annahme.text);
+  // RV-21: Norm, Tarifhinweis «interpoliert» und Annahme nur, wo ein Richtpunkt
+  // ausgewiesen ist (nicht skaliert, nicht Schlichtung, nicht im offenen Band).
+  const grundlage = nv ? undefined : RICHTPUNKT_GRUNDLAGE[e.kanton];
+  if (grundlage && richtpunktText(parteientschaedigung)) {
+    const q = parteientschaedigung.quelle;
+    parteientschaedigung = { ...parteientschaedigung, quelle: { ...q, richtpunktNorm: grundlage.norm, hinweis: [q.hinweis, grundlage.hinweis].filter(Boolean).join(' ') } };
+    if (grundlage.annahme && e.streitwertCHF <= grundlage.annahme.bisStreitwertChf) hinweise.push(grundlage.annahme.text);
+  }
 
   return { kanton: e.kanton, streitwertCHF: e.streitwertCHF, phase: e.phase, materie: e.materie, gerichtskosten, parteientschaedigung, hinweise };
 }
@@ -790,7 +791,7 @@ export function vergleichAlleKantone(
 export function richtpunktText(p: PostenErgebnis): string | null {
   const e = p.ergebnis;
   if (p.kostenlos || !e || e.deterministisch || e.richtpunktChf === undefined) return null;
-  return `Richtpunkt nach Streitwert: ${chfBedingt(e.richtpunktChf)}${p.quelle.richtpunktNorm ? ` (${p.quelle.richtpunktNorm})` : ''}`;
+  return `Richtpunkt nach Streitwert${p.quelle.richtpunktNorm ? `, ${p.quelle.richtpunktNorm}` : ''}: ${chfBedingt(e.richtpunktChf)}`;
 }
 
 /** Anzeige-Hilfe: ein PostenErgebnis als kurzer Text (Betrag, Spanne oder
