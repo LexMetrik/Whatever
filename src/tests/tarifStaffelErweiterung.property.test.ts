@@ -50,7 +50,9 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
   // und eine andere Regel vergleichen. Sie werden gezählt und als Liste fixiert.
   const hatOption = (r: TarifRegel): boolean => {
     const o = r as { basisRundung?: unknown; ergebnisRundung?: unknown; streitwertFaktor?: unknown };
-    return o.basisRundung !== undefined || o.ergebnisRundung !== undefined || o.streitwertFaktor !== undefined;
+    // RV-21: der Richtpunkt (`interpoliert`, TG AnwT § 5 Abs. 2) ist ebenfalls eine RL-27-Option (je Band)
+    const interpoliert = r.typ === 'staffel_rahmen' && r.baender.some((b) => b.interpoliert);
+    return interpoliert || o.basisRundung !== undefined || o.ergebnisRundung !== undefined || o.streitwertFaktor !== undefined;
   };
   const OHNE_OPTION = KORPUS.filter((r) => !hatOption(r));
   const MIT_OPTION = KORPUS.filter(hatOption);
@@ -73,6 +75,10 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
       ag, ag,
       // SZ: SRSZ 213.512 § 5 Abs. 1 Nr. 2 Schuldbrief (RL-28-Nachzug A4) + RL-29 T3 Nr. 1 NOTARIAT.SZ («bzw. Bruchteile davon»), NOTARIAT 2× wegen Alias GRUNDSTUECKKAUF_BEURKUNDUNG
       sz, sz, sz,
+      // RV-21: NE LTFrais Art. 12 al. 1 «arrondi à la dizaine inférieure» (ergebnisRundung), GERICHTSKOSTEN.NE
+      JSON.stringify({ typ: 'staffel_sockel_prozent' }),
+      // RV-21: TG AnwT § 5 Abs. 2 «nach dem Streitwert interpoliert» (Richtpunkt je Band), PARTEIENTSCHAEDIGUNG.TG
+      JSON.stringify({ typ: 'staffel_rahmen' }),
     ].sort());
   });
 

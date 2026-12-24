@@ -38,6 +38,12 @@ describe('RL-36 Teil 2 · amtliche Prüfwerte', () => {
     expect(g).not.toContain("1'500–8'000");
   });
 
+  it("ZG Gericht: Prozent-Obergrenze am unteren Bandrand ausgewiesen (§ 11 Abs. 1 KoV OG ZG 161.7)", () => {
+    expect(ZUSTAENDIGKEIT_KOSTEN.ZG.gericht.text).toBe(
+      "Streitwert 30'000–50'000: CHF 2'400–4'000 (höchstens 12 % des Streitwerts, bei CHF 30'000: CHF 3'600)"
+      + " · 50'000–100'000: CHF 4'000–6'000 (höchstens 8 % des Streitwerts, bei CHF 50'000: CHF 4'000)");
+  });
+
   it("TG nicht vermögensrechtlich: 300–20'000 (§ 11 Ziff. 2 VGG TG 638.1), nicht 300–5'000", () => {
     const n = ZUSTAENDIGKEIT_KOSTEN.TG.nichtVermoegensrechtlich!.text;
     expect(n).toContain("300–20'000");
