@@ -59,7 +59,9 @@ jobs:
           cache: npm
       - run: npx -y npm@11 ci
       - name: Lauf-Zustand der geplanten Workflows
-        run: npm run check:ci-laeufe
+        run: | # Ausgabe in eine Datei: der Zettel unten nennt daraus die roten Workflows
+          npm run check:ci-laeufe > laeufe.txt 2>&1 || { cat laeufe.txt; exit 1; }
+          cat laeufe.txt
         env:
           GH_TOKEN: ${{ github.token }}
 
@@ -186,10 +188,12 @@ jobs:
       # Alarm geht nie am Label verloren (Zweitprüfung #1237). fedlex-frische: dort
       # ist der Zettel das einzige Signal, nur die Suche wird Warnung, Anlage-Fehler = rot.
       # Seit 1.10.2026 bei offenem Zettel KEIN Wiederhol-Kommentar (#750: 25 Bot-Kommentare,
-      # kein Leser) — Leser war die Alarm-Zeile in `plan:next` (scripts/plan/lage.ts);
+      # kein Leser); seit 25.12.2026 wird stattdessen der TEXT überschrieben, damit der Zettel
+      # den heutigen Stand nennt (#1425 nannte vom 20.10. bis 24.12.2026 keinen roten Workflow).
+      # Leser war die Alarm-Zeile in `plan:next` (scripts/plan/lage.ts);
       # seit 5.10.2026 (Umstieg L1, Planwerkzeug abgebaut) die Startabfrage jeder Session
       # `gh issue list --state open --author "github-actions[bot]"` (Skill bauschritt, Station A).
-      - name: Bei Rot — sichtbaren Aufgaben-Zettel anlegen
+      - name: Bei Rot — Aufgaben-Zettel anlegen oder auf heutigen Stand bringen
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
@@ -198,10 +202,27 @@ jobs:
           set -euo pipefail
           trap 'echo "::warning::Zettel-Pflege gescheitert (Z. $LINENO), Lauf unberührt"; exit 0' ERR
           offen=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=alarm:waechter&state=open&creator=github-actions%5Bbot%5D" -q '[.[]|select(.pull_request|not)][0].number // empty')
-          [ -n "$offen" ] && { echo "Zettel #${offen} offen — kein Kommentar."; exit 0; }
+          {
+            echo "Der tägliche Wächter (.github/workflows/waechter.yml) ist rot. Stand $(date -u +'%F %H:%M') UTC. Lauf: ${RUN_URL}"
+            echo
+            if grep -qs 'check:ci-laeufe ROT' laeufe.txt; then
+              sed -n '/check:ci-laeufe ROT/,/^$/p' laeufe.txt
+            elif ! grep -qs 'check:ci-laeufe OK' laeufe.txt; then
+              echo "Wächter-Lauf ohne Ergebnis (\`check:ci-laeufe\` nicht gelaufen, abgebrochen oder ohne Urteil): ${RUN_URL}"
+            else
+              echo "\`check:ci-laeufe\` meldet keinen roten Workflow: ein anderer Schritt ist gescheitert (Einrichtung oder PR-Kontext-Nachzug K2/K11), Lauf-Log prüfen."
+            fi
+            echo
+            echo "Dieser Text wird bei jedem roten Lauf neu geschrieben; Notizen als Kommentar."
+          } > zettel.md
+          if [ -n "$offen" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$offen" -F body=@zettel.md --silent
+            echo "Zettel #${offen} auf heutigen Stand gebracht."
+            exit 0
+          fi
           nr=$(for l in "--label alarm:waechter" ""; do gh issue create $l \
             --title "🔴 Wächter rot seit $(date +%F) — geplante Läufe/PR-Kontexte prüfen" \
-            --body "Der tägliche Wächter (geplante Läufe, .github/workflows/waechter.yml) ist fehlgeschlagen — mindestens ein geplanter Workflow ist laut \`check:ci-laeufe\` nicht in Ordnung, ODER der PR-Kontext-Nachzug (K2/K11) ist an einer anderen Stelle als der bekannten, tolerierten Branch-Schutz-403-Lücke gescheitert. Lauf-Log prüfen. Lauf: ${RUN_URL}" \
+            --body-file zettel.md \
             && break; done | grep -oE '[0-9]+$')
           echo "Zettel #${nr} angelegt (erstmals rot)."
 
