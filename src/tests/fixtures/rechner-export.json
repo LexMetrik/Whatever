@@ -255,7 +255,7 @@
   "/rechner/verjaehrung": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Verjährung (Art. 127 ff. OR)\",\"fileBase\":\"Verjaehrung\",\"domain\":\"verjaehrung\",\"sha\":\"8429d21d04d845bf\"}",
+      "PDF {\"title\":\"Verjährung (Art. 127 ff. OR)\",\"fileBase\":\"Verjaehrung\",\"domain\":\"verjaehrung\",\"sha\":\"6428cb73aeed4063\"}",
       "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Nicht verjährt: Die Verjährung tritt mit unbenütztem Ablauf des 01.03.2034 ein.\",\"dateiName\":\"Verjaehrung.ics\",\"endISO\":\"2034-03-01\",\"query\":\"?re=ordentlich&br=2024-03-01&s=2026-03-01&k=ZH&st=0&va=0\",\"titel\":\"Verjährungseintritt – Ordentliche Forderung\"}",
       "Teilen {\"query\":\"?re=ordentlich&br=2024-03-01&s=2026-03-01&k=ZH&st=0&va=0\"}"
     ],

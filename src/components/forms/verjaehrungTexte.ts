@@ -15,9 +15,9 @@ export const VERJ_DISCLAIMER =
   'keine Rechtsberatung. Der Kenntniszeitpunkt (Art. 60/67 OR) ist eine Tatfrage und wird als Eingabe übernommen. ' +
   'Nicht abgebildet: strafrechtliche Längerfrist (Art. 60 Abs. 2 OR i.V.m. StGB), Spezialgesetze (z. B. SVG, VG, PrHG) ' +
   'sowie die Wirkung unter Mitverpflichteten (Art. 136 OR). ' +
-  'Übergangsrecht bei Fristbeginn vor dem 1.1.2020 (Art. 49 SchlT ZGB): abgebildet nur für Art. 60, 67 und 128a OR, durch ' +
-  'Vergleich mit der Frist nach bisherigem Recht. Diese ist ohne Unterbrechung und Stillstand gerechnet; kommt es darauf ' +
-  'oder auf eine nicht geklärte Frage an, lautet das Ergebnis «Unsicher». Die Verjährung ist Einrede (Art. 142 OR); der konkrete Fall ist fachlich zu prüfen.';
+  'Bei Fristbeginn vor dem 1.1.2020 ist das Übergangsrecht (Art. 49 SchlT ZGB) gerechnet, samt Unterbrechung und Stillstand; ' +
+  'wo eine Frage nicht geklärt ist, gilt das frühere Ende, und das Ergebnis nennt das andere. «Unsicher» lautet es nur, wenn ' +
+  'die strafrechtliche Längerfrist des bisherigen Rechts entscheidet. Die Verjährung ist Einrede (Art. 142 OR); der konkrete Fall ist fachlich zu prüfen.';
 
 // UI-Texte und Reihenfolge lokal; die Fristzahlen kommen aus dem Engine-REGIME (§5: eine Quelle).
 export const REGIMES: { code: VerjaehrungRegime; label: string; hint: string }[] = [

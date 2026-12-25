@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, type MutableRefObject } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { holeLeserAnsicht } from '../leserOptionen';
 import { einzelSprungAdresse, tokenAusHash } from './einzelModus';
@@ -110,6 +110,8 @@ export function erzeugeSprungZeitplan(uhr: ZeitplanUhr): {
   return { plane, abbrechen };
 }
 
+const UEBERNAHME = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+
 const BROWSER_UHR: ZeitplanUhr = {
   rahmen: (fn) => window.requestAnimationFrame(fn),
   rahmenAbbruch: (id) => window.cancelAnimationFrame(id),
@@ -118,15 +120,36 @@ const BROWSER_UHR: ZeitplanUhr = {
 };
 
 /**
- * Der Zeitplan des Artikel-Sprungs, an die Lebenszeit der Fläche gebunden: ein neuer Sprung
- * verwirft den laufenden (PE-B10-B03), und beim Abbau läuft nichts mehr gegen ein abgehängtes
- * Element. Was bei den zwei Schritten passiert (Scroll, Lock lösen), sagt der Aufrufer.
+ * Der EINE Zeitplan aller Artikel- und Fundstellen-Sprünge einer Fläche, an ihre Lebenszeit
+ * gebunden: ein neuer Sprung verwirft den laufenden (PE-B10-B03), und beim Abbau läuft nichts
+ * mehr gegen ein abgehängtes Element. `scrolle` läuft zweimal (Sprung und Korrektur), danach
+ * gibt der Plan den Scroll-Spy frei.
+ *
+ * Fundstellen-Sprung seit 25.12.2026 (Zettel #1403): er lief am Plan vorbei. Wer weniger als
+ * 0,5 s nach einem Artikel-Sprung eine Fundstelle anwählte, wurde vom Korrektur-Scroll des
+ * ersten Sprungs dorthin zurückgezogen (OR «Kündigung», Landkarte: Art. 349 → Art. 322a).
+ *
+ * `nachschau`: der Aufrufer hat schon gescrollt, der Plan sieht nur nach. Sobald der Leser selbst
+ * etwas tut (dieselben vier Ereignisse wie beim Tieflink, `../inhalt-hooks-tieflink`), gehört ihm
+ * der Scroll. Am Scrollstand ist das nicht zu erkennen: die Scroll-Verankerung des Browsers bewegt
+ * ihn auch (BGFA «Disziplin»: 6357 → 6154 px, und die Stelle stand trotzdem hinter dem Kopf).
  */
-export function useSprungZeitplan(): (erst: () => void, danach: () => void) => void {
+export function useSprungZeitplan(
+  jumpLockRef: MutableRefObject<boolean>, loeseSpyNachlauf: () => void,
+): (scrolle: () => void, nachschau?: boolean) => void {
+  const gesten = useRef(0);
+  useEffect(() => {
+    const geste = () => { gesten.current += 1; };
+    // `capture`: vor dem Handler, der den Sprung auslöst — seine eigene Geste zählt nicht als Übernahme.
+    for (const ev of UEBERNAHME) window.addEventListener(ev, geste, { capture: true, passive: true });
+    return () => { for (const ev of UEBERNAHME) window.removeEventListener(ev, geste, { capture: true }); };
+  }, []);
   const zeitplanRef = useRef<ReturnType<typeof erzeugeSprungZeitplan> | null>(null);
   useEffect(() => () => zeitplanRef.current?.abbrechen(), []);
-  return useCallback((erst: () => void, danach: () => void) => {
+  return useCallback((scrolle: () => void, nachschau = false) => {
+    const stand = gesten.current;
+    const lauf = () => { if (!nachschau || gesten.current === stand) scrolle(); };
     zeitplanRef.current ??= erzeugeSprungZeitplan(BROWSER_UHR);
-    zeitplanRef.current.plane(erst, danach);
-  }, []);
+    zeitplanRef.current.plane(lauf, () => { lauf(); jumpLockRef.current = false; loeseSpyNachlauf(); });
+  }, [jumpLockRef, loeseSpyNachlauf]);
 }
