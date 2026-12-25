@@ -7,14 +7,8 @@
 //      so dastehen. «Zuletzt gewählt» braucht es, weil mehrere Vorlagen dieselben Werte vorgeben (viermal «1 Jahr»).
 //  IV  Der Knopf und das Öffnen eines Reiters übernehmen genau die Werte, die oben stehen, ohne Vorlage.
 // Die Folgen laufen auf der echten Seite (linkedom); der Test liest nur die Anzeige und die Vorlagen-Tabellen.
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, useState, type ReactNode } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
-import { Router } from 'react-router-dom';
-import { parseHTML } from 'linkedom';
-import { RechnerTagerechner } from '../pages/RechnerTagerechner';
-import { LocaleProvider } from '../components/locale';
-import { MECHANIK_PRESETS, berechneAllgemeineFrist, type Einheit } from '../lib/allgemeineFrist';
+import { describe, expect, it } from 'vitest';
+import { berechneAllgemeineFrist, type Einheit } from '../lib/allgemeineFrist';
 import { berechneFrist } from '../lib/zpoFristen';
 import { berechneSchkgFrist } from '../lib/schkgFristen';
 import { berechneBggVwvgFrist } from '../lib/bggVwvgFristen';
@@ -26,116 +20,9 @@ import type { ZpoFristnatur, ZpoVerfahren } from '../types/zpo';
 import type { SchkgEinheit, SchkgFristnatur, SchkgModus } from '../types/schkg';
 import { type Ferien } from '../components/forms/einfacheFristTexte';
 import type { Kanton } from '../types/legal';
-
-type Dom = Document & { defaultView: Window & typeof globalThis };
-let root: Root | null = null;
-async function raeume() {
-  if (root) { const r = root; root = null; await act(async () => r.unmount()); }
-}
-afterEach(async () => { await raeume(); vi.useRealTimers(); vi.unstubAllGlobals(); });
-
-/** Router wie im Browser: `navigate` ändert window.location sofort (MemoryRouter tut das nicht). */
-function Browser({ children }: { children: ReactNode }) {
-  const [ort, setOrt] = useState(() => ({ pathname: '/rechner/tagerechner', search: window.location.search, hash: window.location.hash }));
-  const [navigator] = useState(() => {
-    const gehe = (to: unknown) => {
-      const neu = { ...(to as typeof ort) };
-      Object.assign(window.location, { search: neu.search, hash: neu.hash });
-      setOrt(neu);
-    };
-    return { createHref: () => '', go: () => {}, push: gehe, replace: gehe };
-  });
-  return <Router location={ort} navigator={navigator}>{children}</Router>;
-}
-const HEUTE = '2026-03-07';
-const deutsch = (iso: string) => iso.split('-').reverse().join('.');
-async function seite(search = '', hash = ''): Promise<Dom> {
-  await raeume();
-  vi.useFakeTimers({ toFake: ['Date'] });
-  vi.setSystemTime(new Date(2026, 2, 7, 10, 0, 0));
-  const { document } = parseHTML('<!doctype html><html><body><div id="app"></div></body></html>');
-  const ort = { search, hash, pathname: '/rechner/tagerechner', origin: 'https://lexmetrik.test' };
-  vi.stubGlobal('window', { document, location: ort });
-  vi.stubGlobal('document', document);
-  vi.stubGlobal('location', ort);
-  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  root = createRoot(document.getElementById('app') as unknown as HTMLElement);
-  await act(async () => { root!.render(<LocaleProvider><Browser><RechnerTagerechner /></Browser></LocaleProvider>); });
-  return document as unknown as Dom;
-}
-
-type Props = { value?: unknown; checked?: boolean; type?: string; onChange?: (e: unknown) => void };
-const props = (e: Element): Props => {
-  const k = Object.keys(e).find((x) => x.startsWith('__reactProps'));
-  return k ? (e as unknown as Record<string, Props>)[k] : {};
-};
-/** React erkennt «input»-Ereignisse nur, wenn beim Laden ein DOM da ist (hier: node). Darum der onChange-Handler direkt. */
-const setze = (e: Element, value: string) => act(async () => { props(e).onChange!({ target: { value } }); });
-const klickEl = (d: Dom, e: Element) => act(async () => { e.dispatchEvent(new d.defaultView.Event('click', { bubbles: true })); });
-const knopf = (d: Dom, t: string) => [...d.querySelectorAll('button')].find((x) => x.textContent?.trim() === t);
-const klick = (d: Dom, t: string) => klickEl(d, knopf(d, t)!);
-const mitOption = (d: Dom, wert: string) => [...d.querySelectorAll(`select option[value="${wert}"]`)].map((o) => o.parentElement!);
-const oben = {
-  regime: async (d: Dom, code: Ferien) => {
-    const radio = d.querySelector(`input[name="einfache-frist-ferien"][value="${code}"]`) as HTMLInputElement;
-    radio.checked = true;
-    await klickEl(d, radio);
-  },
-  start: (d: Dom, iso: string) => setze(d.querySelector('input[placeholder="TT.MM.JJJJ"]')!, iso.split('-').reverse().join('.')),
-  laenge: (d: Dom, n: number) => setze(d.querySelectorAll('input[type="number"]')[0], String(n)),
-  einheit: (d: Dom, e: Einheit) => setze(mitOption(d, 'monate')[0], e),
-  kanton: (d: Dom, k: Kanton) => setze(mitOption(d, 'NE')[0], k),
-};
-async function suche(d: Dom, label: string) {
-  await setze(d.getElementById('preset-suche')!, label);
-  await klickEl(d, [...d.querySelectorAll('li button')].find((b) => b.textContent!.startsWith(label))!);
-}
-const wege = [['Chip', klick], ['Suche', suche]] as const;
-const wert = (e: Element) => props(e).value;
-const UEBERNEHMEN = 'Werte von oben übernehmen';
-const uebernimm = (d: Dom) => klick(d, UEBERNEHMEN);
-/** Alle Bedienelemente der unteren Karte (nach dem Suchfeld). */
-const elementeUnten = (d: Dom) => {
-  const alle = [...d.querySelectorAll('input, select, button')];
-  return alle.slice(alle.indexOf(d.getElementById('preset-suche')!) + 1);
-};
-const unten = (d: Dom) => {
-  const t = d.getElementById('app')!.textContent!.replace(/\s+/g, ' ');
-  return t.slice(t.indexOf('Mit Vorauswahl'));
-};
-/** Alles, was unten zu sehen ist: Text, Feldwerte, gedrückte Knöpfe, offener Reiter. */
-const bild = (d: Dom) => JSON.stringify([unten(d), elementeUnten(d).map((e) => [
-  wert(e) ?? null, props(e).checked ?? null, e.getAttribute('aria-pressed'), e.getAttribute('aria-selected')])]);
-/** Alle Fristenden unten («frühestens/spätestens» sind zwei). */
-const enden = (d: Dom) => [...unten(d).matchAll(/Fristende (?:\(dies ad quem\)|nach BGG \(Art\. 44–46 BGG\))\D*?(\d\d\.\d\d\.\d{4}) · 24\.00 Uhr/g)].map((m) => m[1]);
-const ende = (d: Dom) => enden(d)[0];
-const daten = (d: Dom) => elementeUnten(d).filter((e) => e.getAttribute('placeholder') === 'TT.MM.JJJJ');
-const wahlMit = (d: Dom, option: string) => elementeUnten(d).filter((e) => e.querySelector(`option[value="${option}"]`));
-const haken = (d: Dom, text: string) => elementeUnten(d).find((e) => e.getAttribute('type') === 'checkbox' && e.closest('label')!.textContent!.includes(text)) ?? null;
-const hake = (e: Element, checked: boolean) => act(async () => { props(e).onChange!({ target: { checked } } as never); });
-const feld = {
-  // «Allgemein»: vor dem Startdatum steht noch das Datum des Zustell-Helfers.
-  start: (d: Dom) => daten(d)[reiter(d) === 'allgemein' ? 1 : 0],
-  laenge: (d: Dom) => elementeUnten(d).find((e) => e.getAttribute('type') === 'number')!,
-  einheit: (d: Dom) => wahlMit(d, 'monate')[0],
-  kanton: (d: Dom) => wahlMit(d, 'NE')[0],
-  fristart: (d: Dom) => wahlMit(d, 'vertraglich')[0],
-  verfahren: (d: Dom) => wahlMit(d, 'rechtsmittel_summarisch')[0],
-  natur: (d: Dom) => wahlMit(d, reiter(d) === 'zpo' ? 'gerichtlich' : 'ordnungsfrist')[0],
-  modus: (d: Dom) => wahlMit(d, 'zpo_stillstand')[0],
-  override: (d: Dom) => wahlMit(d, 'zpo_stillstand')[1],
-  vorlage: (d: Dom) => elementeUnten(d).find((e) => e.tagName === 'SELECT' && e.textContent!.startsWith('– Vorlage wählen'))!,
-};
-type Reiter = 'allgemein' | 'zpo' | 'schkg';
-const REITER: Record<Reiter, string> = { allgemein: 'Allgemein (Vertrag/OR)', zpo: 'Zivilprozess (ZPO)', schkg: 'Betreibung (SchKG)' };
-const reiter = (d: Dom) => (Object.keys(REITER) as Reiter[]).find((r) => knopf(d, REITER[r])!.getAttribute('aria-selected') === 'true')!;
-const gedrueckt = (d: Dom, label: string) => knopf(d, label)!.getAttribute('aria-pressed') === 'true';
-const dauer = (d: Dom) => [Number(wert(feld.laenge(d))), wert(feld.einheit(d))];
-const ohneAenderung = async (d: Dom, tun: () => Promise<void>, spur?: string) => {
-  const vorher = bild(d);
-  await tun();
-  expect(bild(d), spur).toBe(vorher);
-};
+import {
+  type Dom, HEUTE, deutsch, seite, props, setze, klickEl, knopf, klick, oben, suche, wege, wert, uebernimm, elementeUnten, unten, enden, ende, daten, haken, hake, feld, REITER, reiter, gedrueckt, dauer, ohneAenderung, iso, dauerOderNichts, HEMMUNG_LABEL, hemmungsFeld, hemmungAn, gezeigt,
+} from './fristenSeite.helfer';
 
 const TAGE = 'Tagesfrist (Kalendertage)';
 const PUR = 'Kalendertage ohne Verschiebung';
@@ -193,6 +80,31 @@ describe('Übernahme von oben: beim Öffnen und mit dem Knopf, sonst nie', () =>
       expect([reiter(d), ...dauer(d)], String(ferien)).toEqual(['zpo', 12, 'tage']);
     }
   });
+  it('BGG/VwVG oben: Das Formular sagt, dass das Regime nicht mitkommt; ebenso beim Reiterwechsel, nie sonst', async () => {
+    // SO, 17.3.2026, 30 Tage: oben BGG 01.05., im ZPO-Formular 04.05. (1. Mai: SO kennt ihn nur nach ZPO/StPO/VRG).
+    const d = await seite();
+    const satz = () => d.querySelector('p[role="status"]')?.textContent ?? '';
+    await klick(d, REITER.zpo);
+    await oben.start(d, '2026-03-17');
+    await oben.laenge(d, 30);
+    await oben.kanton(d, 'SO');
+    await oben.regime(d, 'bgg');
+    expect(satz()).toBe('');
+    await uebernimm(d);
+    expect(ende(d)).toBe('04.05.2026');
+    expect(satz()).toBe('Fristenregime «BGG-Stillstand (Bundesgericht)» von oben nicht übernommen: Dieses Formular beginnt mit den Regeln nach ZPO, '
+      + 'das Fristende kann abweichen. Der Kanton zählt hier als Gerichtsort, oben als Wohnsitz/Sitz der Partei oder ihrer Vertretung.');
+    await oben.regime(d, 'vwvg');
+    await klick(d, REITER.allgemein);
+    expect(satz()).toContain('«Verwaltungs-Stillstand (VwVG)» von oben nicht übernommen: Dieses Formular beginnt mit den Regeln nach Art. 77/78 OR');
+    await suche(d, BGER); // das Regime kommt von der Vorlage
+    expect(satz()).toBe('');
+    await oben.regime(d, 'zpo');
+    await uebernimm(d);
+    expect([reiter(d), satz()]).toEqual(['zpo', '']);
+    await klick(d, REITER.schkg);
+    expect(satz()).toContain('«Gerichtsferien (ZPO)» von oben nicht übernommen: Dieses Formular beginnt mit den Regeln nach SchKG');
+  });
   it('der Knopf beginnt neu: eigene Eingaben und Vorlage sind weg', async () => {
     const d = await seite();
     await klick(d, EG);
@@ -220,7 +132,18 @@ describe('Übernahme von oben: beim Öffnen und mit dem Knopf, sonst nie', () =>
     await klick(d, REITER.schkg);
     expect([...dauer(d), ende(d)]).toEqual([14, 'tage', '23.03.2026']); // 21.3.2026 ist ein Samstag
   });
-  it('RV-115 · unten 31.02. getippt, von oben übernommen: das Feld zeigt das Datum von oben, ohne Fehlertext', async () => {
+  it('RV-115 · 31.02. getippt, dann im selben Formular ein Datum übernommen: Das Feld zeigt dieses Datum, ohne Fehlertext', async () => {
+    // Zustellversuch Mo 9.3.2026 + 7 Tage = 16.3. (Art. 138 Abs. 3 lit. a ZPO); das Formular bleibt dabei stehen.
+    const d = await seite();
+    await klick(d, REITER.zpo);
+    await klickEl(d, elementeUnten(d).find((e) => e.textContent!.startsWith('Optionale Funktionen'))!);
+    await setze(daten(d)[1], '09.03.2026');
+    await setze(feld.start(d), '31.02.2026');
+    expect([unten(d).includes('Dieses Datum gibt es nicht'), wert(feld.start(d))]).toEqual([true, '31.02.2026']);
+    await klick(d, '→ als Ereignis übernehmen');
+    expect([unten(d).includes('Dieses Datum gibt es nicht'), wert(feld.start(d)), ende(d)]).toEqual([false, '16.03.2026', '26.03.2026']);
+  });
+  it('unten 31.02. getippt, von oben übernommen: Das neue Formular zeigt das Datum von oben', async () => {
     for (const r of ['allgemein', 'zpo', 'schkg'] as const) {
       const d = await seite();
       if (r !== 'allgemein') await klick(d, REITER[r]);
@@ -364,6 +287,13 @@ describe('Vorlagen ZPO', () => {
     await setze(feld.verfahren(d), 'ordentlich');
     expect(stand()).toEqual(['', 'ordentlich', '04.05.2026']);
   });
+  it('Phasenwechsel wählt die Vorlage ab, die Werte bleiben', async () => {
+    const d = await seite();
+    await klick(d, REITER.zpo);
+    await suche(d, BERUFUNG);
+    await klick(d, 'Schlichtung');
+    expect([wert(feld.vorlage(d)), ...dauer(d), ende(d)]).toEqual(['', 30, 'tage', '21.04.2026']);
+  });
   it('RV-106 · Berufung behält 30 Tage → 21.04.2026, was immer oben geschieht', async () => {
     // Stillstand 29.3.–12.4. (Art. 145 Abs. 1 lit. a ZPO): 21 Tage bis 28.3., 9 ab 13.4.
     for (const [weg, waehle] of [['Auswahl', (d: Dom) => setze(feld.vorlage(d), 'berufung')], ['Suche', (d: Dom) => suche(d, BERUFUNG)]] as const) {
@@ -444,15 +374,48 @@ describe('Vorlagen SchKG', () => {
     await ohneAenderung(d, async () => { await oben.einheit(d, 'wochen'); await oben.laenge(d, 5); await oben.kanton(d, 'NE'); await oben.regime(d, 'schkg'); });
     expect([wert(feld.vorlage(d)), ende(d)]).toEqual(['konkursbegehren_verwirkung', '07.06.2027']);
   });
-  it('Doppelfrist: Regime von Hand geändert → Verwirkungsfrist (1 Jahr) in den Feldern; zurück → wieder beide Fristen', async () => {
+  it('Doppelfrist: Ein anderes Regime lässt beide Fristen stehen (Art. 116 und 154 SchKG geben sie ohne Rücksicht darauf vor)', async () => {
+    // «Frühestens» = Tag nach Ablauf: Di 7.4. → Mi 8.4.2026.
     const d = await seite();
     await klick(d, REITER.schkg);
-    await suche(d, FAUST);
-    expect(enden(d)).toHaveLength(2);
-    await setze(feld.modus(d), 'kein');
-    expect([wert(feld.vorlage(d)), ...dauer(d), wert(feld.natur(d)), enden(d)]).toEqual(['', 1, 'jahre', 'verwirkung', ['08.03.2027']]); // 7.3.2027 = So
-    await setze(feld.modus(d), 'schkg_betreibungsferien');
-    expect([wert(feld.vorlage(d)), enden(d).length]).toEqual(['pfandverwertung_faust', 2]);
+    for (const [label, key] of [[FAUST, 'pfandverwertung_faust'], ['Verwertungsbegehren bewegliche Sachen – frühestens 1 Monat / spätestens 1 Jahr', 'verwertung_beweglich']]) {
+      await suche(d, label);
+      expect([wert(feld.vorlage(d)), enden(d)]).toEqual([key, ['08.04.2026', '08.03.2027']]); // 7.3.2027 = So
+      await setze(feld.modus(d), 'kein');
+      expect([wert(feld.vorlage(d)), wert(feld.modus(d)), enden(d)]).toEqual([key, 'kein', ['08.04.2026', '08.03.2027']]);
+    }
+  });
+  it('Doppelfrist: Die Hemmung wirkt bei Art. 88 SchKG nur auf die Jahresfrist («diese Frist»), bei Art. 154 auf beide («diese Fristen»)', async () => {
+    // Stillstand 16.–25.3.2026 (10 Tage). Art. 88: 20 Tage laufen Fr 27.3. ab (ungehemmt), frühestens Mo 30.3.; 1 Jahr =
+    // 7.3.2027 + 10. Art. 154: 1 Monat läuft Fr 17.4. ab (7.4. + 10), frühestens Mo 20.4.; 1 Jahr ebenso 17.3.2027.
+    for (const [key, soll] of [['fortsetzungsbegehren', ['30.03.2026', '17.03.2027']], ['pfandverwertung_faust', ['20.04.2026', '17.03.2027']]] as const) {
+      const d = await seite();
+      await klick(d, REITER.schkg);
+      await suche(d, PRESETS_SCHKG.find((p) => p.key === key)!.label);
+      await setze(feld.modus(d), 'kein');
+      await hake(hemmungsFeld(d)!, true);
+      await setze(daten(d)[1], '16.03.2026');
+      await setze(daten(d)[2], '25.03.2026');
+      expect(enden(d), key).toEqual(soll);
+    }
+  });
+  it('Abwahl ohne Eingaben zur Hemmung: Die Regel fällt auf Art. 88/166 SchKG zurück', async () => {
+    const d = await seite();
+    await klick(d, REITER.schkg);
+    for (const ab of [() => setze(feld.vorlage(d), ''), () => klick(d, 'Arrest')]) {
+      await suche(d, 'Konkursbegehren Wechselbetreibung – 1 Monat');
+      expect(haken(d, HEMMUNG_LABEL[2])).not.toBeNull();
+      await ab();
+      expect([!!haken(d, HEMMUNG_LABEL[0]), !!haken(d, HEMMUNG_LABEL[2])]).toEqual([true, false]);
+    }
+  });
+  it('Link kann keine Hemmung einschalten, die seine Vorlage nicht kennt; auch nicht, wenn die Dauer abweicht', async () => {
+    // Art. 116 Abs. 2 SchKG (15 bzw. 16 Monate) kennt keinen Stillstand.
+    const q = PRESET_INDEX.find((x) => x.key === 'schkg:verwertung_lohn')!.query;
+    for (const [l, soll] of [[15, '07.06.2027'], [16, '07.07.2027']] as const) {
+      const d = await seite(`${q.replace('l=15', `l=${l}`)}&e=2026-03-07&ha=1&hv=2026-03-10&hb=2026-03-20`, '#schkg');
+      expect([hemmungAn(d), enden(d)], String(l)).toEqual([false, [soll]]);
+    }
   });
   it('Override und «Betreibungshandlung» sind das Regime-Feld: Vorlage bleibt gewählt; nach anderer Länge oder Abwahl gilt das Regime weiter', async () => {
     const d = await seite();
@@ -523,7 +486,6 @@ function zufall(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-const iso = (e: Element | undefined) => String(e ? wert(e) : '').split('.').reverse().join('-');
 /** Angaben der Vorlagen aus den Tabellen, je Reiter als Vergleich mit den sichtbaren Feldern. */
 function vorgabeSteht(d: Dom, key: string): boolean {
   const [l, e] = dauerOderNichts(d);
@@ -543,25 +505,11 @@ function vorgabeSteht(d: Dom, key: string): boolean {
   const p = PRESETS_SCHKG.find((x) => x.key === key)!;
   if (p.infoOnly) return true;
   const m = wert(feld.modus(d));
-  const regime = m === p.modus || !!p.modusUmstritten || m === p.modusBeiBetreibungshandlung;
+  const regime = m === p.modus || !!p.modusUmstritten || !!p.wartefrist || m === p.modusBeiBetreibungshandlung;
   const hemmungFrei = !!p.hemmungMoeglich || !hemmungAn(d);
   if (l === undefined) return regime; // gewählte Doppelfrist: Dauer und Natur stehen nicht als Felder da
   const { laenge, einheit } = p.verwirkung ?? p;
   return regime && hemmungFrei && l === laenge && e === einheit && wert(feld.natur(d)) === p.fristnatur;
-}
-function dauerOderNichts(d: Dom): [number | undefined, unknown] {
-  const l = feld.laenge(d);
-  return l ? [Number(wert(l)), wert(feld.einheit(d))] : [undefined, undefined];
-}
-const HEMMUNG_LABEL = ['Hemmung der Verwirkungsfrist', 'Stillstand während des gerichtlichen', 'Stillstand im Rechtsvorschlags-'] as const;
-const hemmungsFeld = (d: Dom) => HEMMUNG_LABEL.map((l) => haken(d, l)).find(Boolean) ?? null;
-const hemmungAn = (d: Dom) => { const h = hemmungsFeld(d); return !!h && !!props(h).checked; };
-/** Zuletzt gewählte Vorlage laut Anzeige. */
-function gezeigt(d: Dom): string {
-  if (reiter(d) !== 'allgemein') return String(wert(feld.vorlage(d)));
-  const chips = [...MECHANIK_PRESETS, ...FAM_STATUS_PRESETS].filter((p) => knopf(d, p.label) && gedrueckt(d, p.label));
-  expect(chips.length).toBeLessThanOrEqual(1);
-  return chips[0]?.key ?? '';
 }
 /** Fristenden aus der Engine, nur mit dem gerechnet, was unten sichtbar ist. */
 function soll(d: Dom): string[] {

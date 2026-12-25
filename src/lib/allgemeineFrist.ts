@@ -653,7 +653,8 @@ export function fristQueryKodieren(f: AllgFristInput): string {
   const p = new URLSearchParams();
   p.set('s', f.start); p.set('l', String(f.laenge)); p.set('e', f.einheit);
   if (f.wochenendeVerschieben) p.set('w', '1');
-  if (f.feiertageVerschieben) { p.set('f', '1'); if (f.kanton) p.set('k', f.kanton); }
+  if (f.feiertageVerschieben) p.set('f', '1');
+  if (f.kanton) p.set('k', f.kanton); // auch ohne Feiertage: Das Feld steht da (Kalenderansicht, Zustell-Hinweis)
   // RL-24/F1-02: nur die Vertragsfrist wird kodiert — gesetzliche Links bleiben byte-gleich.
   // RV-103: r=s = StPO-Kontext (Art. 90 Abs. 2 StPO); derselbe Parameter wie r=v, weil ein
   // Parameter den Widerspruch stpo+vertraglich (Engine-Throw) gar nicht ausdrücken kann.

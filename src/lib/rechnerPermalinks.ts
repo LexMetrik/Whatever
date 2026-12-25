@@ -1,7 +1,7 @@
 import { permalinkKodieren, istISO, istKanton, einerVon, type PermalinkSpec } from './permalink';
 import type { SperrfristenInput } from '../types/legal';
 import { istGueltigeArbeitstage } from './kuendigungsfristProbezeit';
-import { PRESETS as ZPO_PRESETS } from './zpoPresets';
+import { PHASEN as ZPO_PHASEN, PRESETS as ZPO_PRESETS } from './zpoPresets';
 import { PHASEN_SCHKG, PRESETS_SCHKG } from './schkgPresets';
 
 // ─── Geteilte Rechner-Permalink-Specs (FAHRPLAN-PRAXIS 1.3/2.1) ─────────────
@@ -18,14 +18,14 @@ export type ZpoLink = {
   kanton: string; fristnatur: string; zustellart?: string; modus?: string;
   gerichtshinweisStillstand?: boolean;
   erstreckungAn?: boolean; erstreckungLaenge?: number; erstreckungEinheit?: string;
-  presetKey?: string;
+  presetKey?: string; phase?: string;
 };
 
 export const ZPO_LINK_SPEC: PermalinkSpec<ZpoLink & Record<string, unknown>> = {
   ereignis: { p: 'e', typ: 'str', gueltig: istISO },
   einheit: { p: 'u', typ: 'str', gueltig: einerVon('tage', 'wochen', 'monate', 'jahre') },
   laenge: { p: 'l', typ: 'num', gueltig: (n) => Number.isInteger(n) && n > 0 },
-  verfahren: { p: 'v', typ: 'str', gueltig: einerVon('ordentlich', 'vereinfacht', 'familienrecht', 'klagefrist_klagebewilligung', 'schlichtung', 'summarisch', 'rechtsmittel_summarisch') },
+  verfahren: { p: 'v', typ: 'str', gueltig: einerVon('ordentlich', 'vereinfacht', 'familienrecht', 'klagefrist_klagebewilligung', 'schlichtung', 'summarisch', 'rechtsmittel_summarisch', 'bgg') },
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
   fristnatur: { p: 'n', typ: 'str', gueltig: einerVon('gesetzlich', 'gerichtlich') },
   zustellart: { p: 'z', typ: 'str', gueltig: einerVon('empfangsbestaetigung', 'gewoehnliche_post') },
@@ -34,11 +34,9 @@ export const ZPO_LINK_SPEC: PermalinkSpec<ZpoLink & Record<string, unknown>> = {
   erstreckungAn: { p: 'ea', typ: 'bool' },
   erstreckungLaenge: { p: 'el', typ: 'num', gueltig: (n) => Number.isInteger(n) && n > 0 },
   erstreckungEinheit: { p: 'eu', typ: 'str', gueltig: einerVon('tage', 'wochen') },
-  // FE-3 (FAHRPLAN-FRISTEN-EINHEIT): Preset-Index-Links tragen den Preset-
-  // Schlüssel, damit die Form Phase + Hinweis wiederherstellt. Nur DEKODIERT
-  // additiv — der Teilen-Knopf der Form kodiert ihn weiterhin nicht
-  // (bestehende Link-/ICS-Byte-Stände bleiben unberührt).
+  // Gewählte Vorlage und Phase: Neuladen und geteilter Link zeigen denselben Stand.
   presetKey: { p: 'p', typ: 'str', gueltig: einerVon(...ZPO_PRESETS.map((x) => x.key)) },
+  phase: { p: 'ph', typ: 'str', gueltig: einerVon(...ZPO_PHASEN.map((x) => x.code)) },
 };
 
 /** Vorbefüllter Link in den ZPO-Fristenrechner (Brücke 2.1a). */
@@ -54,7 +52,7 @@ export type SchkgLink = {
   ereignis: string; einheit: string; laenge: number; modus: string; fristnatur: string;
   kanton: string; ausloeser?: string; phase?: string; presetKey?: string; override?: string;
   hemmungAn?: boolean; hemmungVon?: string; hemmungBis?: string;
-  hemmung2Von?: string; hemmung2Bis?: string;
+  hemmung2Von?: string; hemmung2Bis?: string; hemmungNorm?: string;
   rsAn?: boolean; rsVon?: string; rsBis?: string;
 };
 
@@ -81,9 +79,27 @@ export const SCHKG_LINK_SPEC: PermalinkSpec<SchkgLink & Record<string, unknown>>
   // kodiert, wenn gesetzt — bestehende Links bleiben byte-gleich.
   hemmung2Von: { p: 'h2v', typ: 'str', gueltig: istISO },
   hemmung2Bis: { p: 'h2b', typ: 'str', gueltig: istISO },
+  // Sichtbare Hemmungs-Regel, wenn nicht Art. 88/166 SchKG. Ohne `hn` gilt die Regel der Vorlage (`p`), nie eine aus
+  // h2v/h2b erschlossene: Links von vor dem 25.12.2026 tragen dort auch verborgene Zeiträume.
+  hemmungNorm: { p: 'hn', typ: 'str', gueltig: einerVon('art154', 'art188') },
   rsAn: { p: 'ra', typ: 'bool' },
   rsVon: { p: 'rv', typ: 'str', gueltig: istISO },
   rsBis: { p: 'rb', typ: 'str', gueltig: istISO },
+};
+
+// ── Allgemeiner Fristenrechner: Reiter «Rückwärts» und «Tage zwischen» ──────
+// Der Reiter «Fristende» kodiert über fristQueryKodieren (lib/allgemeineFrist.ts).
+
+export const ALLG_HILFE_LINK_SPEC: PermalinkSpec<Record<string, unknown>> = {
+  tab: { p: 't', typ: 'str', gueltig: einerVon('rueckwaerts', 'zwischen') },
+  stichtag: { p: 'st', typ: 'str', gueltig: istISO },
+  laenge: { p: 'sl', typ: 'num', gueltig: (n) => Number.isInteger(n) && n > 0 },
+  einheit: { p: 'su', typ: 'str', gueltig: einerVon('tage', 'wochen', 'monate', 'jahre') },
+  verschiebung: { p: 'sv', typ: 'str', gueltig: einerVon('keine', 'vorverlegen') },
+  kanton: { p: 'k', typ: 'str', gueltig: istKanton },
+  regime: { p: 'r', typ: 'str', gueltig: einerVon('s') }, // «Rückwärts» nennt die gewählte Fristart StPO
+  von: { p: 'zv', typ: 'str', gueltig: istISO },
+  bis: { p: 'zb', typ: 'str', gueltig: istISO },
 };
 
 // ── Kündigungs-/Sperrfristen-Rechner ────────────────────────────────────────

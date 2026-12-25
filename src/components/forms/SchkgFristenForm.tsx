@@ -16,11 +16,12 @@ import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { DatumsFeld } from '../DatumsFeld';
 import { sansAmp } from '../typografie';
 import { ErgebnisExport } from '../ErgebnisExport';
+import { LinkTeilenButton } from '../LinkTeilenButton';
 import { BegruendungSlot } from '../BegruendungSlot';
 import { fristbeginnZusatz } from '../../lib/begruendung';
 import { permalinkKodieren } from '../../lib/permalink';
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
-import { SCHKG_LINK_SPEC } from '../../lib/rechnerPermalinks';
+import { SCHKG_LINK_SPEC, type SchkgLink } from '../../lib/rechnerPermalinks';
 import { IcsExportButton } from '../IcsExportButton';
 import { FristenKalender } from '../FristenKalender';
 import { getStandardKanton } from '../../lib/einstellungen';
@@ -93,8 +94,9 @@ const vorgabe = (p: SchkgPreset): Partial<FormState> => (p.infoOnly ? {} : {
 const geladen = (p: SchkgPreset): Partial<FormState> => ({
   modus: p.modus, fristnatur: p.fristnatur, ...vorgabe(p), ausloeser: p.ausloeser, hemmungNorm: p.hemmungNorm,
 });
-/** Zwei Vorlagen-Arten lassen das Regime offen: umstrittene Summarsache («Override») und «Betreibungshandlung ja/nein». */
-const regimePasst = (p: SchkgPreset, modus: SchkgModus) => p.modusUmstritten || modus === p.modusBeiBetreibungshandlung;
+/** Drei Vorlagen-Arten lassen das Regime offen: umstrittene Summarsache («Override»), «Betreibungshandlung ja/nein» und
+ *  «frühestens/spätestens» (Art. 88, 116 und 154 SchKG geben beide Fristen vor, gleich welcher Stillstand gilt). */
+const regimePasst = (p: SchkgPreset, modus: SchkgModus) => p.modusUmstritten || p.wartefrist || modus === p.modusBeiBetreibungshandlung;
 
 export function SchkgFristenForm({ oben, wahl }: {
   /** Tagerechner: Eingaben des einfachen Rechners. Nur beim Öffnen gelesen, danach wirkt oben nichts mehr. */
@@ -104,24 +106,24 @@ export function SchkgFristenForm({ oben, wahl }: {
 } = {}) {
   const ausLink = usePermalinkFelder(SCHKG_LINK_SPEC);
   const linkPreset = PRESETS_SCHKG.find((x) => x.key === ausLink.presetKey);
+  // Vorlage mit zwei Fristen: Ältere Links tragen daneben eine nie sichtbare Dauer und Natur.
+  const linkDauer = !linkPreset?.verwirkung;
   const [form, setForm] = useState<FormState>(() => ({
     ...DEFAULTS,
     kanton: getStandardKanton(), // Standard-Kanton (Einstellungen); Permalink unten geht vor
     // Dieses Formular führt keine Wochen: dieselbe Dauer in Kalendertagen.
     ...(oben ? { ereignis: oben.start, kanton: oben.kanton,
       ...(oben.einheit === 'wochen' ? { laenge: 7 * oben.laenge, einheit: 'tage' } : { laenge: oben.laenge, einheit: oben.einheit }) } : {}),
-    ...(linkPreset ? vorgabe(linkPreset) : {}),
+    ...(linkPreset ? geladen(linkPreset) : {}),
     ...(ausLink.ereignis ? { ereignis: ausLink.ereignis } : {}),
-    // Vorlage mit zwei Fristen: ältere Links tragen daneben eine bedeutungslose Dauer.
-    ...(ausLink.einheit && !linkPreset?.verwirkung ? { einheit: ausLink.einheit as FormState['einheit'] } : {}),
-    ...(ausLink.laenge != null && !linkPreset?.verwirkung ? { laenge: ausLink.laenge } : {}),
+    ...(ausLink.einheit && linkDauer ? { einheit: ausLink.einheit as FormState['einheit'] } : {}),
+    ...(ausLink.laenge != null && linkDauer ? { laenge: ausLink.laenge } : {}),
     ...(ausLink.modus ? { modus: ausLink.modus as FormState['modus'] } : {}),
     ...(ausLink.override && linkPreset?.modusUmstritten ? { modus: ausLink.override as FormState['modus'] } : {}),
-    ...(ausLink.fristnatur ? { fristnatur: ausLink.fristnatur as FormState['fristnatur'] } : {}),
+    ...(ausLink.fristnatur && linkDauer ? { fristnatur: ausLink.fristnatur as FormState['fristnatur'] } : {}),
     ...(ausLink.kanton ? { kanton: ausLink.kanton as FormState['kanton'] } : {}),
-    ...(ausLink.ausloeser != null ? { ausloeser: ausLink.ausloeser } : {}),
-    // Nur Art. 188 Abs. 2 SchKG kennt einen zweiten Zeitraum.
-    hemmungNorm: linkPreset?.hemmungNorm ?? (ausLink.hemmung2Von || ausLink.hemmung2Bis ? 'art188' : undefined),
+    ...(ausLink.ausloeser ? { ausloeser: ausLink.ausloeser } : {}),
+    ...(ausLink.hemmungNorm ? { hemmungNorm: ausLink.hemmungNorm as FormState['hemmungNorm'] } : {}),
   }));
   const [phase, setPhase] = useState<SchkgPhase>(() => (ausLink.phase as SchkgPhase | undefined) ?? linkPreset?.phase ?? 'einleitung');
   const [presetKey, setPresetKey] = useState(linkPreset?.key ?? '');
@@ -170,7 +172,12 @@ export function SchkgFristenForm({ oben, wahl }: {
   // Presets mit `hemmungMoeglich` (oder ohne Preset, manueller Weg).
   const hemmungErlaubt = !aktiv || !!aktiv.hemmungMoeglich;
   const hemmungRegel = HEMMUNG_REGELN[form.hemmungNorm ?? 'standard'];
-  const zweiterZeitraum = hemmung.an && hemmungRegel.zeitraum2 !== undefined;
+  const hemmungAn = hemmungErlaubt && hemmung.an;
+  /** Die Hemmung, wie sie dasteht. Engine und Link lesen nur dies, nie einen zugeklappten Wert. */
+  const hemmungSichtbar: Pick<SchkgInput, 'hemmungVon' | 'hemmungBis' | 'hemmung2Von' | 'hemmung2Bis'> = hemmungAn ? {
+    hemmungVon: hemmung.von || undefined, hemmungBis: hemmung.bis || undefined,
+    ...(hemmungRegel.zeitraum2 ? { hemmung2Von: hemmung.von2 || undefined, hemmung2Bis: hemmung.bis2 || undefined } : {}),
+  } : {};
 
   const basis = (einheit: SchkgEinheit, laenge: number, fristnatur: SchkgFristnatur, mitHemmung: boolean): SchkgInput => ({
     ereignis: form.ereignis,
@@ -181,10 +188,7 @@ export function SchkgFristenForm({ oben, wahl }: {
     kanton: form.kanton,
     ausloeser: form.ausloeser,
     modusOverride: override,
-    hemmungVon: mitHemmung && hemmung.an ? hemmung.von : undefined,
-    hemmungBis: mitHemmung && hemmung.an ? hemmung.bis : undefined,
-    hemmung2Von: mitHemmung && zweiterZeitraum && hemmung.von2 ? hemmung.von2 : undefined,
-    hemmung2Bis: mitHemmung && zweiterZeitraum && hemmung.bis2 ? hemmung.bis2 : undefined,
+    ...(mitHemmung ? hemmungSichtbar : {}),
     hemmungNorm: form.hemmungNorm,
     rechtsstillstandVon: rechtsstillstand.an ? rechtsstillstand.von : undefined,
     rechtsstillstandBis: rechtsstillstand.an ? rechtsstillstand.bis : undefined,
@@ -195,8 +199,8 @@ export function SchkgFristenForm({ oben, wahl }: {
 
   const fehler: string[] = [];
   if (!form.ereignis) fehler.push('Bitte ein auslösendes Ereignis (Datum) angeben.');
-  if (hemmung.an && !istInfo && (!hemmung.von || !hemmung.bis)) fehler.push('Hemmung: Start- und Enddatum des hemmenden Verfahrens angeben.');
-  if (zweiterZeitraum && !istInfo && !hemmung.von2 !== !hemmung.bis2) fehler.push('Hemmung, 2. Zeitraum: Start- und Enddatum angeben oder beide leer lassen.');
+  if (hemmungAn && (!hemmung.von || !hemmung.bis)) fehler.push('Hemmung: Start- und Enddatum des hemmenden Verfahrens angeben.');
+  if (!hemmungSichtbar.hemmung2Von !== !hemmungSichtbar.hemmung2Bis) fehler.push('Hemmung, 2. Zeitraum: Start- und Enddatum angeben oder beide leer lassen.');
   if (rechtsstillstand.an && (!rechtsstillstand.von || !rechtsstillstand.bis)) fehler.push('Rechtsstillstand: Start- und Enddatum angeben.');
 
   // Berechnung
@@ -207,8 +211,11 @@ export function SchkgFristenForm({ oben, wahl }: {
       if (istDual && aktiv) {
         // RL-19 / F2-06: Art. 154 Abs. 1 SchKG — «diese Fristen» stehen still,
         // auch die frühestens-Frist (HEMMUNG_REGELN.auchWartefrist).
-        ausgaben.push({ titel: 'Wartefrist (frühestens)', natur: 'wartefrist', ergebnis: berechneSchkgFrist(basis(aktiv.wartefrist!.einheit, aktiv.wartefrist!.laenge, 'wartefrist', hemmungRegel.auchWartefrist)) });
-        ausgaben.push({ titel: 'Verwirkungsfrist (spätestens)', natur: 'verwirkung', ergebnis: berechneSchkgFrist(basis(aktiv.verwirkung!.einheit, aktiv.verwirkung!.laenge, 'verwirkung', true)) });
+        // EIN push: Scheitert eine der beiden, steht neben der Fehlermeldung nicht die andere allein da.
+        ausgaben.push(
+          { titel: 'Wartefrist (frühestens)', natur: 'wartefrist', ergebnis: berechneSchkgFrist(basis(aktiv.wartefrist!.einheit, aktiv.wartefrist!.laenge, 'wartefrist', hemmungRegel.auchWartefrist)) },
+          { titel: 'Verwirkungsfrist (spätestens)', natur: 'verwirkung', ergebnis: berechneSchkgFrist(basis(aktiv.verwirkung!.einheit, aktiv.verwirkung!.laenge, 'verwirkung', true)) },
+        );
       } else {
         ausgaben.push({ titel: 'SchKG-Fristberechnung', natur: form.fristnatur, ergebnis: berechneSchkgFrist(basis(form.einheit, form.laenge, form.fristnatur, true)) });
       }
@@ -237,13 +244,13 @@ export function SchkgFristenForm({ oben, wahl }: {
 
   // FAHRPLAN-PRAXIS 1.2: Mandats-Referenz für den PDF-Kopf (optional).
   const [aktenzeichen, setAktenzeichen] = useState('');
-  // EINE Quelle für Teilen-Link UND .ics-Rücklinks (§5; Bug-Check 7.6.2026 N-2).
+  // EINE Quelle für Teilen-Link UND .ics-Rücklinks (§5; Bug-Check 7.6.2026 N-2): genau das, was dasteht.
   const schkgQuery = () => permalinkKodieren(SCHKG_LINK_SPEC, {
-    ...form, modus: override ? aktiv!.modus : form.modus, phase, presetKey: aktiv?.key, override,
-    hemmungAn: hemmung.an, hemmungVon: hemmung.von || undefined, hemmungBis: hemmung.bis || undefined,
-    hemmung2Von: hemmung.von2 || undefined, hemmung2Bis: hemmung.bis2 || undefined,
-    rsAn: rechtsstillstand.an, rsVon: rechtsstillstand.von || undefined, rsBis: rechtsstillstand.bis || undefined,
-  });
+    ...form, ...(istDual || istInfo ? { einheit: undefined, laenge: undefined, fristnatur: undefined } : {}),
+    modus: override ? aktiv!.modus : form.modus, phase, presetKey: aktiv?.key, override,
+    ...hemmungSichtbar, hemmungAn, hemmungNorm: hemmungErlaubt ? form.hemmungNorm : undefined,
+    rsAn: rechtsstillstand.an, ...(rechtsstillstand.an ? { rsVon: rechtsstillstand.von, rsBis: rechtsstillstand.bis } : {}),
+  } as SchkgLink & Record<string, unknown>);
 
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
@@ -362,7 +369,7 @@ export function SchkgFristenForm({ oben, wahl }: {
         <div className="space-y-2">
           <Checkbox checked={hemmung.an} onChange={(v) => setHemmung((s) => ({ ...s, an: v }))}
             label={hemmungRegel.label} />
-          {hemmung.an && (
+          {hemmungAn && (
             <div className="flex flex-wrap gap-2 items-center pl-6">
               <span className="text-body-s text-ink-500">{hemmungRegel.zeitraum1}</span>
               <DatumsFeld value={hemmung.von} onChange={(v) => setHemmung((s) => ({ ...s, von: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
@@ -370,7 +377,7 @@ export function SchkgFristenForm({ oben, wahl }: {
               <DatumsFeld value={hemmung.bis} onChange={(v) => setHemmung((s) => ({ ...s, bis: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
             </div>
           )}
-          {hemmung.an && hemmungRegel.zeitraum2 && (
+          {hemmungAn && hemmungRegel.zeitraum2 && (
             <div className="flex flex-wrap gap-2 items-center pl-6">
               <span className="text-body-s text-ink-500">{hemmungRegel.zeitraum2}</span>
               <DatumsFeld value={hemmung.von2} onChange={(v) => setHemmung((s) => ({ ...s, von2: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
@@ -406,6 +413,7 @@ export function SchkgFristenForm({ oben, wahl }: {
           <p className="text-body-s text-danger-700">{aktiv.hinweis}</p>
         </div>
       )}
+      {istInfo && fehler.length === 0 && <LinkTeilenButton query={schkgQuery} />}
 
       <FehlerBox fehler={fehler} />
 

@@ -16,11 +16,15 @@ import { ErgebnisAnzeige } from '../ErgebnisAnzeige';
 import { FristenKalender } from '../FristenKalender';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
+import { LinkTeilenButton } from '../LinkTeilenButton';
 import { BegruendungSlot } from '../BegruendungSlot';
 import { fristbeginnZusatz } from '../../lib/begruendung';
 import { IcsExportButton } from '../IcsExportButton';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { KANTONE } from '../../lib/kantone';
+import { permalinkKodieren } from '../../lib/permalink';
+import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
+import { ALLG_HILFE_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import type { PresetIndexEintrag } from '../../lib/presetIndex';
@@ -44,6 +48,7 @@ const EINHEITEN: { code: Einheit; label: string }[] = [
   { code: 'jahre', label: 'Jahre' },
 ];
 
+type Rueck = { stichtag: string; laenge: number; einheit: Einheit; verschiebung: RueckVerschiebung };
 type State = Omit<AllgFristInput, 'kanton'> & { kanton: Kanton };
 
 const DEFAULTS: State = {
@@ -98,7 +103,8 @@ export function AllgemeineFristForm({ oben, wahl }: {
   wahl?: PresetIndexEintrag;
 } = {}) {
   const pk = usePaneKlasse();
-  const [tab, setTab] = useState<'frist' | 'rueckwaerts' | 'zwischen'>('frist');
+  const hilfe = usePermalinkFelder(ALLG_HILFE_LINK_SPEC) as { tab?: 'rueckwaerts' | 'zwischen'; regime?: 's'; kanton?: Kanton; von?: string; bis?: string } & Partial<Rueck>;
+  const [tab, setTab] = useState<'frist' | 'rueckwaerts' | 'zwischen'>(hilfe.tab ?? 'frist');
   // Preset-Index-Links: Fach-Preset (fp=) oder genau die Query eines Mechanik-Presets — dieselbe Wirkung wie der Chip.
   const [linkVorlage] = useState(() => {
     try {
@@ -113,7 +119,8 @@ export function AllgemeineFristForm({ oben, wahl }: {
     const basis: State = {
       ...DEFAULTS, kanton: getStandardKanton(),
       ...(oben ? { start: oben.start, laenge: oben.laenge, einheit: oben.einheit, kanton: oben.kanton } : {}),
-      ...(oben?.ferien === 'stpo' ? REGIME_STPO : {}),
+      ...(oben?.ferien === 'stpo' || (hilfe.tab && hilfe.regime) ? REGIME_STPO : {}),
+      ...(hilfe.tab && hilfe.kanton ? { kanton: hilfe.kanton } : {}),
     };
     try { return { ...basis, ...(fristQueryLesen(window.location.search) as Partial<State> | null), ...linkVorlage?.felder }; } catch { return basis; }
   });
@@ -129,18 +136,20 @@ export function AllgemeineFristForm({ oben, wahl }: {
     const v = VORLAGEN.find((x) => wahl?.key === `allgemein:${x.key}`);
     if (v) { ladeVorlage(v); setTab('frist'); }
   }
-  const [von, setVon] = useState('2026-06-05');
-  const [bis, setBis] = useState('2026-07-05');
+  const [von, setVon] = useState(hilfe.von ?? '2026-06-05');
+  const [bis, setBis] = useState(hilfe.bis ?? '2026-07-05');
   // P1.1 Rückwärtsmodus
-  const [rueck, setRueck] = useState<{ stichtag: string; laenge: number; einheit: Einheit; verschiebung: RueckVerschiebung }>({
-    stichtag: '2026-06-30', laenge: 20, einheit: 'tage', verschiebung: 'keine',
+  const [rueck, setRueck] = useState<Rueck>({
+    stichtag: hilfe.stichtag ?? '2026-06-30', laenge: hilfe.laenge ?? 20,
+    einheit: hilfe.einheit ?? 'tage', verschiebung: hilfe.verschiebung ?? 'keine',
   });
   // P1.2 Zustell-Helfer (rein informativ)
   const [zustellArt, setZustellArt] = useState<ZustellArt | ''>('');
   const [zustellDatum, setZustellDatum] = useState('');
 
   // RV-103: StPO-Modus (Art. 90 Abs. 2 StPO) — Anzeige-Weiche; gerechnet wird in lib/allgemeineFrist.ts.
-  const stpo = form.kontext === 'stpo';
+  // Nur im Reiter «Fristende»: Rückwärts wird nach OR gezählt.
+  const stpo = tab === 'frist' && form.kontext === 'stpo';
   const waehleRegime = (r: Regime) => aendere(r === 'stpo' ? REGIME_STPO : { fristart: r, kontext: 'allgemein' });
   // Art. 142 Abs. 1bis ZPO (Gerichtsort) ist auf Strafverfahren nicht übertragbar: «A-Post Plus» entfällt dort.
   const zustellWahl: ZustellArt | '' = stpo && zustellArt === 'apostplus' ? '' : zustellArt;
@@ -181,6 +190,10 @@ export function AllgemeineFristForm({ oben, wahl }: {
 
   // FAHRPLAN-PRAXIS 1.2: Mandats-Referenz für den PDF-Kopf (optional).
   const [aktenzeichen, setAktenzeichen] = useState('');
+  // EINE Quelle für Teilen-Link, Adresse und .ics-Rücklink (§5): genau das, was im offenen Reiter dasteht.
+  const allgQuery = () => (tab === 'frist'
+    ? `?${fristQueryKodieren(form)}${vorlage ? `&fp=${vorlage.key}` : ''}`
+    : permalinkKodieren(ALLG_HILFE_LINK_SPEC, tab === 'rueckwaerts' ? { tab, ...rueck, kanton: form.kanton, regime: form.kontext === 'stpo' ? 's' : undefined } : { tab, von, bis }));
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
     title: stpo ? 'Strafprozessuale Frist' : 'Allgemeine Frist',
@@ -356,13 +369,13 @@ export function AllgemeineFristForm({ oben, wahl }: {
                     : 'zusätzlich gesetzliche Feiertage (kantonal)'} />
               </div>
             </Field>
-            {form.feiertageVerschieben && (
-              <Field label={`Kanton (${stpo ? KANTON_ANKNUEPFUNG.stpo : 'Erfüllungsort'})`} hint="Feiertage nach EJPD-Verzeichnis, Stand 2011; regionale Besonderheiten im Einzelfall prüfen">
-                <select className={inputCls + ' sm:max-w-[9rem]'} value={form.kanton} onChange={(e) => aendere({ kanton: e.target.value as Kanton })}>
-                  {KANTONE.map((k) => <option key={k} value={k}>{k}</option>)}
-                </select>
-              </Field>
-            )}
+            <Field label={`Kanton (${stpo ? KANTON_ANKNUEPFUNG.stpo : 'Erfüllungsort'})`} hint={form.feiertageVerschieben
+              ? 'Feiertage nach EJPD-Verzeichnis, Stand 2011; regionale Besonderheiten im Einzelfall prüfen'
+              : 'verschiebt das Fristende hier nicht; gilt für die Kalenderansicht und den Zustell-Hinweis'}>
+              <select className={inputCls + ' sm:max-w-[9rem]'} value={form.kanton} onChange={(e) => aendere({ kanton: e.target.value as Kanton })}>
+                {KANTONE.map((k) => <option key={k} value={k}>{k}</option>)}
+              </select>
+            </Field>
           </div>
 
           {ergebnis && (
@@ -391,7 +404,7 @@ export function AllgemeineFristForm({ oben, wahl }: {
                   Beginn entfällt der Satz ersatzlos. */}
               <BegruendungSlot ergebnis={ergebnis} zusatz={fristbeginnZusatz(ergebnis.resultat.fristbeginnISO, ergebnis.normverweise[0]?.artikel)} />
               <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
-                query={() => `?${fristQueryKodieren(form)}`}
+                query={allgQuery}
                 ics={[{ endISO: ergebnis.resultat.endDatumISO,
                   titel: `Fristende – ${form.laenge} ${EINHEITEN.find((e) => e.code === form.einheit)?.label}${stpo ? ' (StPO)' : ''}`,
                   beschreibung: `Fristende: ${ergebnis.ergebnis} (${frist.norm}).` }]} />
@@ -414,7 +427,7 @@ export function AllgemeineFristForm({ oben, wahl }: {
             Art. 700 Abs. 1 OR). Keine automatische Verschiebung – die Verschiebungsrichtung bei
             Wochenend-/Feiertagskollision ist höchstrichterlich ungeklärt.
           </p>
-          {stpo && (
+          {form.kontext === 'stpo' && (
             <p className="lc-notice text-body-s">
               Die gewählte Fristart «Strafprozessuale Frist (StPO)» wirkt hier nicht: Rückwärts wird nach
               Art. 77 OR gezählt, nicht nach Art. 90 StPO.
@@ -443,13 +456,11 @@ export function AllgemeineFristForm({ oben, wahl }: {
                 <option value="vorverlegen">Vorverlegen auf den vorangehenden Werktag (Option, mit Vorbehalt)</option>
               </select>
             </Field>
-            {rueck.verschiebung === 'vorverlegen' && (
-              <Field label="Kanton (Feiertage)">
-                <select className={inputCls + ' sm:max-w-[9rem]'} value={form.kanton} onChange={(e) => aendere({ kanton: e.target.value as Kanton })}>
-                  {KANTONE.map((k) => <option key={k} value={k}>{k}</option>)}
-                </select>
-              </Field>
-            )}
+            <Field label="Kanton (Feiertage)" hint={rueck.verschiebung === 'keine' ? 'verschiebt hier nichts; gilt für die Kalenderansicht' : undefined}>
+              <select className={inputCls + ' sm:max-w-[9rem]'} value={form.kanton} onChange={(e) => aendere({ kanton: e.target.value as Kanton })}>
+                {KANTONE.map((k) => <option key={k} value={k}>{k}</option>)}
+              </select>
+            </Field>
           </div>
           {rueckErgebnis && (
             <ErgebnisBlock id="lc-ergebnis-allgemein">
@@ -474,8 +485,9 @@ export function AllgemeineFristForm({ oben, wahl }: {
               />
               <div className="flex flex-wrap items-center gap-3">
                 <IcsExportButton endISO={rueckErgebnis.resultat.endDatumISO} titel="Spätester Handlungstag"
-                  aktenzeichen={aktenzeichen}
+                  aktenzeichen={aktenzeichen} query={allgQuery}
                   beschreibung={`Spätester Handlungstag: ${rueckErgebnis.ergebnis} (Rückwärtsfrist, Art. 77/78 OR).`} />
+                <LinkTeilenButton query={allgQuery} />
               </div>
             </ErgebnisBlock>
           )}
@@ -507,6 +519,7 @@ export function AllgemeineFristForm({ oben, wahl }: {
               </div>
             </div>
           )}
+          {zwischen && <LinkTeilenButton query={allgQuery} />}
         </div>
       )}
     </div>
