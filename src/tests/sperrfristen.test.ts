@@ -453,7 +453,11 @@ describe('SHK-Abgleich-Fix 10.6.2026 (B2): BGE 133 III 517, zweite Konstellation
     });
     // DEKLARIERTE ÄNDERUNG (RV-179, 25.12.2026, §6.3): vorher «ok» mit Warnung.
     expect(r.status).toBe('nichtig');
-    expect(r.offeneRechtsfragen?.length).toBe(1);
+    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): vorher eine Frage. Neu auch die Anrechnung: Gerechnet 60 Tage ab 1.6. bis
+    // 30.7.; vor dem Zugang stand keine Frist still, zählt nur das, laufen 90 Tage bis 29.8. (BGE 133 III 517 E. 3.3).
+    expect(r.fruehesteNeueKuendigungISO).toBe('2026-07-31');
+    expect(r.offeneRechtsfragen?.length).toBe(2);
+    expect(r.offeneRechtsfragen?.[1]).toMatch(/^Anrechnung beim Dienstjahreswechsel.*nichtig und frühestens am 30\.08\.2026 zu wiederholen\.$/);
   });
 });
 
