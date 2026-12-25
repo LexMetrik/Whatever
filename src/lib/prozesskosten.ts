@@ -209,12 +209,12 @@ function vollerVorschuss(phase: Verfahrensphase, instanz: Instanz | undefined, v
 
 /** Vorschuss-Satz der Hinweisliste, je Verfahren (Art. 98 ZPO). */
 function vorschussHinweis(kostenlos: boolean, phase: Verfahrensphase, instanz: Instanz | undefined, verfahren: Verfahrensart, kanton: KantonCode): string {
-  if (kostenlos) return 'Kein Kostenvorschuss, weil keine Gerichtskosten anfallen (Art. 98 ZPO).';
+  if (kostenlos) return `Kein Kostenvorschuss, weil keine Gerichtskosten anfallen (${phase === 'schlichtung' ? 'Art. 113 Abs. 2' : 'Art. 114'} ZPO; Vorbehalt Art. 115 ZPO).`;
   const voll = vollerVorschuss(phase, instanz, verfahren);
   if (voll?.lit === 'c') return 'Kostenvorschuss im summarischen Verfahren bis zur Höhe der gesamten mutmasslichen Gerichtskosten, bei vorsorglichen Massnahmen und familienrechtlichen Streitigkeiten nach Art. 271, 276, 302 und 305 ZPO höchstens bis zur Hälfte (Art. 98 Abs. 2 lit. c ZPO).';
   if (voll) return `Kostenvorschuss im ${voll.name} bis zur Höhe der gesamten mutmasslichen Gerichtskosten (Art. 98 Abs. 2 lit. ${voll.lit} ZPO).`;
-  if (instanz === 'handelsgericht' && HANDELSGERICHT_KANTONE.includes(kanton)) return 'Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten; bis zur vollen Höhe, wenn die Parteien dem Handelsgericht nach Art. 6 Abs. 4 lit. c ZPO zugestimmt haben (Art. 98 Abs. 2 lit. a ZPO).';
-  return 'Kostenvorschuss in der Regel bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 ZPO).';
+  if (instanz === 'handelsgericht' && HANDELSGERICHT_KANTONE.includes(kanton)) return 'Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten; volle Höhe nur in internationalen Fällen nach Art. 6 Abs. 4 lit. c ZPO, wenn der Kanton dies vorsieht, der Streitwert mindestens CHF 100 000 beträgt, eine Partei im Ausland ist und beide Parteien zustimmen (Art. 98 Abs. 2 lit. a ZPO).';
+  return 'Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).';
 }
 
 /** Prozesskosten für EINEN Kanton (Art. 95 ZPO: Gerichtskosten + Parteientschädigung). */
@@ -247,7 +247,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
         reduziert ? 'Reduzierter Ansatz nach Art. 65 Abs. 4 BGG (CHF 200–1000, streitwertunabhängig; lex specialis, gilt auch ohne Vermögensinteresse).'
           : nv ? 'Streitigkeit ohne Vermögensinteresse: Gerichtsgebühr nach Art. 65 Abs. 3 lit. a BGG (CHF 200–5000), streitwertunabhängig; die Parteientschädigung setzt das Gericht nach Ermessen fest.'
           : 'Gerichtsgebühr nach Streitwert (Art. 65 Abs. 3 lit. b BGG); Überschreitung bis zum Doppelten möglich (Abs. 5).',
-        ...(e.materie === 'behindertengleichstellung' ? ['Der reduzierte Ansatz gilt bei Behindertengleichstellung nur für Streitigkeiten nach Art. 7 und 8 BehiG (Art. 65 Abs. 4 lit. d BGG); sonst gilt der ordentliche Rahmen (Art. 65 Abs. 3 BGG).'] : []),
+        ...(e.materie === 'behindertengleichstellung' ? ['Der reduzierte Ansatz gilt bei Behindertengleichstellung nur für Streitigkeiten nach Art. 7 und 8 BehiG (Art. 65 Abs. 4 lit. d BGG); sonst gilt Art. 65 Abs. 3 BGG, ausser ein anderer Fall von Abs. 4 liegt vor (z. B. Arbeitsverhältnis bis CHF 30 000, lit. c).'] : []),
         'Kostenvorschuss in Höhe der mutmasslichen Gerichtskosten (Art. 62 BGG); unentgeltliche Rechtspflege Art. 64 BGG.',
       ],
     };
@@ -581,15 +581,22 @@ export interface Sicherheitsleistung {
   hinweise: string[];
 }
 
-/** Materien, die unter Art. 243 Abs. 2 ZPO fallen (Miete/Pacht nur teilweise, lit. c).
- *  Datenschutz fehlt: dort ist die Sicherheit immer ausgeschlossen (Art. 99 Abs. 3 lit. d). */
-const VEREINFACHT_OHNE_STREITWERTGRENZE: readonly Materie[] = ['gleichstellung', 'gewaltschutz', 'miete_pacht', 'mitwirkung', 'zusatzversicherung_kvg'];
+/** Materien, die ganz unter Art. 243 Abs. 2 ZPO fallen, mit dem Buchstaben. Miete/Pacht nur
+ *  teilweise (lit. c, unten). Datenschutz: immer ausgeschlossen (Art. 99 Abs. 3 lit. d). */
+const VEREINFACHT_OHNE_STREITWERTGRENZE: Partial<Record<Materie, string>> = {
+  gleichstellung: 'a', gewaltschutz: 'b', mitwirkung: 'e', zusatzversicherung_kvg: 'f',
+};
+/** Die vier Fälle von Art. 243 Abs. 2 lit. c ZPO. */
+const MIETE_ABS2 = 'die Hinterlegung von Miet- und Pachtzinsen, den Schutz vor missbräuchlichen Miet- und Pachtzinsen, den Kündigungsschutz oder die Erstreckung';
+/** Abgrenzung bis CHF 30 000 (beide Entscheide am 25.12.2026 gelesen): beide betrafen Abs.-1-Forderungen
+ *  aus Miete; ein Entscheid zu einem Abs.-2-Fall liegt nicht vor. Darum als Lesart ausgewiesen (§8). */
+const ABGRENZUNG_BIS_GRENZE = 'Bis CHF 30 000 ist der Wortlaut nicht eindeutig; zwei kantonale Entscheide in Mietsachen grenzen so ab (Kantonsgericht St. Gallen BE.2017.42 vom 9.4.2018, Mietgericht Zürich MJ220072 vom 9.2.2023), ein Urteil des Bundesgerichts dazu ist nicht bekannt.';
 
 /** `pe` muss aus `berechneProzesskosten` mit derselben Verfahrensart stammen (trägt `vereinfachtUeberGrenze`). */
 export function berechneSicherheitsleistung(
   pe: PostenErgebnis, phase: Verfahrensphase, verfahren: Verfahrensart, materie: Materie, nichtVermoegensrechtlich: boolean,
 ): Sicherheitsleistung {
-  const abs2 = VEREINFACHT_OHNE_STREITWERTGRENZE.includes(materie);
+  const abs2Lit = VEREINFACHT_OHNE_STREITWERTGRENZE[materie];
   const ausschluss = phase === 'schlichtung'
     ? 'Im Schlichtungsverfahren wird keine Parteientschädigung gesprochen (Art. 113 Abs. 1 ZPO) — keine Sicherheitsleistung.'
     : materie === 'datenschutz'
@@ -598,12 +605,14 @@ export function berechneSicherheitsleistung(
         ? 'Keine Sicherheit im summarischen Verfahren (Art. 99 Abs. 3 lit. c ZPO) — Ausnahme: Rechtsschutz in klaren Fällen (Art. 257 ZPO).'
         : (verfahren === 'vereinfacht' && nichtVermoegensrechtlich)
           ? 'Keine Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a ZPO); Ausnahme nur für vermögensrechtliche Streitigkeiten nach Art. 243 Abs. 1 ZPO.'
-          : (verfahren === 'vereinfacht' && abs2 && pe.vereinfachtUeberGrenze)
-            ? 'Keine Sicherheit im vereinfachten Verfahren bei einem Streitwert über CHF 30 000 (Art. 99 Abs. 3 lit. a ZPO); die Ausnahme gilt nur für Streitigkeiten nach Art. 243 Abs. 1 ZPO.'
-            : undefined;
+          : (verfahren === 'vereinfacht' && abs2Lit)
+            ? `Keine Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a ZPO); ausgenommen sind nur Streitigkeiten, die allein wegen des Streitwerts vereinfacht geführt werden (Art. 243 Abs. 1 ZPO), hier gilt Art. 243 Abs. 2 lit. ${abs2Lit} ZPO.${pe.vereinfachtUeberGrenze ? '' : ` ${ABGRENZUNG_BIS_GRENZE}`}`
+            : (verfahren === 'vereinfacht' && materie === 'miete_pacht' && pe.vereinfachtUeberGrenze)
+              ? `Keine Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a ZPO); über CHF 30 000 gilt es nur, wenn der Streit ${MIETE_ABS2} betrifft (Art. 243 Abs. 2 lit. c ZPO). Andere Forderungen aus Miete und Pacht laufen über CHF 30 000 im ordentlichen Verfahren; dort kann Sicherheit verlangt werden.`
+              : undefined;
   const moeglich = ausschluss === undefined;
   const vorbehalt = !moeglich || verfahren !== 'vereinfacht' ? undefined
-    : abs2 ? 'Fällt die Streitigkeit unter Art. 243 Abs. 2 ZPO, lässt der Wortlaut von Art. 99 Abs. 3 lit. a ZPO offen, ob bei einem Streitwert bis CHF 30 000 Sicherheit verlangt werden kann.'
+    : materie === 'miete_pacht' ? `Keine Sicherheit ist zu leisten, wenn der Streit ${MIETE_ABS2} betrifft (Art. 99 Abs. 3 lit. a, Art. 243 Abs. 2 lit. c ZPO). ${ABGRENZUNG_BIS_GRENZE}`
     : pe.vereinfachtUeberGrenze ? 'Über CHF 30 000 gilt in dieser Sache das ordentliche statt des vereinfachten Verfahrens (Art. 243 ZPO); auch dort kann Sicherheit verlangt werden.'
     : undefined;
   const hinweise = moeglich ? [

@@ -173,11 +173,11 @@ export function berechneBetreibungskosten(input: GebvEingabe): GebvErgebnis {
     const es = input.entscheidSummarsache;
     const rahmen = rahmenEntscheidSummarsache(es.streitwertCHF); // prüft auch die Eingabe
     const beschreibung = 'Gerichtlicher Entscheid in betreibungsrechtlicher Summarsache (Art. 48)';
-    if (es.anspruchArt114) {
-      entscheidText = ' Für den Entscheid wird keine Gebühr erhoben (Art. 48 Abs. 3 GebV SchKG).';
+    if (es.anspruchArt114) { // Abs. 3 («Keine Entscheidgebühr wird erhoben») geht auch der Obergrenze von Abs. 2 vor
+      entscheidText = ' Für den Entscheid über die Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO wird keine Gebühr erhoben (Art. 48 Abs. 3 GebV SchKG).';
       rechenweg.push({
         beschreibung,
-        zwischenergebnis: 'Anspruch aus einer Streitigkeit nach Art. 114 ZPO → keine Entscheidgebühr.',
+        zwischenergebnis: 'Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO → keine Entscheidgebühr.',
         normen: [N('Art. 48 Abs. 3 GebV SchKG'), N('Art. 114 ZPO')],
       });
     } else if (es.exequatur) {
@@ -192,7 +192,7 @@ export function berechneBetreibungskosten(input: GebvEingabe): GebvErgebnis {
       bandbreite = rahmen;
       entscheidText = ` Zusätzlich Entscheidgebühr im Rahmen ${chfBedingt(rahmen.vonCHF)}–${chfBedingt(rahmen.bisCHF)} (Art. 48 GebV SchKG).`;
       warnungen.push(
-        'Keine Entscheidgebühr wird erhoben, wenn es um einen Anspruch aus einer Streitigkeit nach Art. 114 ZPO geht, z. B. Lohn bis zu einem Streitwert von CHF 30 000 (Art. 48 Abs. 3 GebV SchKG).',
+        'Keine Entscheidgebühr wird erhoben, wenn es um die Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO geht, z. B. Lohn bis zu einem Streitwert von CHF 30 000 (Art. 48 Abs. 3 GebV SchKG).',
         'Für den Entscheid über die Vollstreckbarkeit eines ausländischen Entscheids nach Art. 271 Abs. 3 SchKG beträgt die Gebühr höchstens CHF 1 000 (Art. 48 Abs. 2 GebV SchKG).',
       );
       rechenweg.push({

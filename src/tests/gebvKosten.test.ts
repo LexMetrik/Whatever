@@ -77,6 +77,12 @@ describe('berechneBetreibungskosten: Posten-Summen + §2-Schnitt', () => {
     expect(e.totalPunktwerteCHF).toBe(0);
     expect(e.ergebnis).toContain('keine Gebühr erhoben (Art. 48 Abs. 3 GebV SchKG)');
   });
+  it('Art. 48 Abs. 3 geht Abs. 2 vor: Exequatur für einen Anspruch nach Art. 114 ZPO ohne Gebühr', () => {
+    const e = berechneBetreibungskosten({ forderungCHF: 8_000, entscheidSummarsache: { streitwertCHF: 8_000, anspruchArt114: true, exequatur: true } });
+    expect(e.bandbreite).toBeUndefined();
+    expect(e.ergebnis).toContain('Art. 48 Abs. 3 GebV SchKG');
+    expect(e.ergebnis).not.toContain('höchstens');
+  });
   it('Art. 48 Abs. 2: Exequatur höchstens 1 000, auch bei kleinem und grossem Streitwert', () => {
     for (const streitwertCHF of [500, 50_000, 2_000_000]) {
       const e = berechneBetreibungskosten({ forderungCHF: 1, entscheidSummarsache: { streitwertCHF, exequatur: true } });
@@ -87,7 +93,7 @@ describe('berechneBetreibungskosten: Posten-Summen + §2-Schnitt', () => {
   it('ohne Angabe: Rahmen nach Abs. 1, Hinweise auf Abs. 2 und 3', () => {
     const e = berechneBetreibungskosten({ forderungCHF: 8_000, entscheidSummarsache: { streitwertCHF: 8_000 } });
     expect(e.bandbreite).toEqual({ vonCHF: 50, bisCHF: 300 });
-    expect(e.warnungen.join(' ')).toContain('Art. 48 Abs. 3 GebV SchKG');
+    expect(e.warnungen.join(' ')).toMatch(/um die Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art\. 114 ZPO.*Art\. 48 Abs\. 3 GebV SchKG/);
     expect(e.warnungen.join(' ')).toContain('Art. 48 Abs. 2 GebV SchKG');
   });
 
