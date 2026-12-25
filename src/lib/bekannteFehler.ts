@@ -40,9 +40,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     STAFFEL,
     { fb: 'RV-82', text: '«Weitere Geschäftsarten» FR, VD, VS, JU, NE nicht abgebildet.' },
   ],
-  prozesskosten: [
-    STAFFEL,
-  ],
   streitwert: [
     { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
   ],
@@ -70,15 +67,9 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-29', text: 'Weitere offene Befunde der Erbteilung aus der Rechtslogik-Prüfung.' },
     { fb: 'RV-38', text: 'Überschuldeter Nachlass: negative Erb- und Pflichtteile ohne Warnung und ohne Hinweis auf die Ausschlagung (Art. 566 ZGB).' },
   ],
-  gewaehrleistung: [
-    { fb: 'RV-77', text: 'Verjährung bei Plänen (Art. 371 Abs. 2 OR, lit. b; 5 Jahre) ist nicht abgebildet.' },
-  ],
   // Der Rechner zeigt den Eintrag nur bei betroffenen Eingaben (VerjaehrungForm, `rv182`).
   verjaehrung: [
     { fb: 'RV-182', text: 'Fristbeginn vor dem 1.1.2020 mit Unterbrechung oder Stillstand: Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet und kann deshalb zu früh sein; das Ende mit ihnen fehlt (Art. 49 SchlT ZGB).' },
-  ],
-  'verjaehrung-board': [
-    { fb: 'RV-77', text: 'Gewährleistung: Verjährung bei Plänen (Art. 371 Abs. 2 OR, lit. b; 5 Jahre) ist nicht abgebildet.' },
   ],
 };
 

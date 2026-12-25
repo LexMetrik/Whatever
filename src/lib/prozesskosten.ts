@@ -126,6 +126,8 @@ export interface PostenErgebnis {
   kostenlos: boolean;
   /** Norm + Materie, wenn kostenlos (Art. 113/114 ZPO). */
   kostenlosGrund?: string;
+  /** true = die Parteientschädigung ist ausgeschlossen (Art. 113 Abs. 1 ZPO, GL, BS); der eigene Anwalt bleibt geschuldet, sein Betrag ist offen. */
+  eigenerAnwaltOffen?: true;
   /** true = Schlichtungspauschale (Art. 95 II lit. a ZPO): eigener, meist
    *  reduzierter Tarif (nicht die Entscheidgebühr) — hier nicht beziffert. */
   schlichtungspauschale?: boolean;
@@ -383,8 +385,8 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const glArbeit = e.phase === 'entscheid' && e.kanton === 'GL' && e.materie === 'arbeit' && !nv && e.streitwertCHF <= 30000;
   const bsMiete = e.phase === 'entscheid' && e.kanton === 'BS' && e.materie === 'miete_pacht' && e.instanz !== 'handelsgericht' && verfahren !== 'summarisch';
   let parteientschaedigung: PostenErgebnis = e.phase === 'schlichtung'
-    ? { kostenlos: true, kostenlosGrund: 'Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung', quelle: quelle(peTarif) }
-    : glArbeit || bsMiete || eigen?.kostenlos?.parteientschaedigung ? { kostenlos: true, kostenlosGrund: glArbeit ? GL_ARBEIT : bsMiete ? BS_MIETE : eigen!.kostenlos!.parteientschaedigung, quelle: quelle(peTarif) }
+    ? { kostenlos: true, eigenerAnwaltOffen: true, kostenlosGrund: 'Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung', quelle: quelle(peTarif) }
+    : glArbeit || bsMiete || eigen?.kostenlos?.parteientschaedigung ? { kostenlos: true, eigenerAnwaltOffen: true, kostenlosGrund: glArbeit ? GL_ARBEIT : bsMiete ? BS_MIETE : eigen!.kostenlos!.parteientschaedigung, quelle: quelle(peTarif) }
     : { kostenlos: false, ergebnis: auswertenTarif(peTarif.regel, e.streitwertCHF), quelle: quelle(peTarif) };
 
   // Was im Rahmen schon steckt, darf der Standardsatz nicht verneinen (§8).
@@ -521,9 +523,10 @@ const postenSpanne = (p: PostenErgebnis): Spanne | null => {
   return null; // formel_extern / nur einseitig offene Spanne → nicht rechenbar
 };
 
-const skaliere = (s: Spanne, f: number): Spanne =>
-  f >= 0 ? { vonChf: Math.round(s.vonChf * f), bisChf: Math.round(s.bisChf * f) }
-         : { vonChf: Math.round(s.bisChf * f), bisChf: Math.round(s.vonChf * f) };
+const skaliere = (s: Spanne, f: number): Spanne => {
+  const [von, bis] = f >= 0 ? [s.vonChf, s.bisChf] : [s.bisChf, s.vonChf];
+  return { vonChf: Math.round(von * f) + 0, bisChf: Math.round(bis * f) + 0 }; // «+ 0»: aus −0 wird 0
+};
 
 /** Kostenrisiko aus Gerichtskosten- und Parteientschädigungs-Posten bei
  *  gegebener Obsiegensquote (0..1). gk/pe stammen aus berechneProzesskosten.
@@ -558,11 +561,15 @@ export function berechneKostenrisiko(gk: PostenErgebnis, pe: PostenErgebnis, obs
   // VS: Rahmen über 1 Mio und im Rechtsmittelverfahren weiter als der Ansatz im Einzelfall (Art. 32, 35 LTar).
   // TG: Rahmen weiter als der Anteil am interpolierten Grundhonorar (§ 5 Abs. 2 AnwT); GL: Art. 20 Abs. 3 EG ZPO.
   // Romandie und TI: Beträge für Wohn- und Geschäftsräume, Arbeitsgericht, Berufung und Beschwerde.
-  if (([
+  if (pe.eigenerAnwaltOffen || ([
     'VS', 'TG', 'GL', 'FR', 'TI', 'VD', 'NE', 'GE', 'JU',
   ] as const).some((k) => PARTEIENTSCHAEDIGUNG[k].erlassNr === pe.quelle.erlassNr)) hinweise.push(...[gk.vermerk, pe.vermerk].filter((v) => v !== undefined));
   if (!gkS || !peS) {
     return { obsiegensquote: q, berechenbar: false, unentgeltlich, hinweise: [...hinweise, 'Für diese Konstellation (z. B. Schlichtungspauschale oder aufwandbasierter Anwaltstarif) ist das Kostenrisiko nicht beziffert.'] };
+  }
+  // Ohne Parteientschädigung trägt jede Seite ihren Anwalt selbst: eine Netto-Belastung ohne ihn wäre zu tief.
+  if (pe.eigenerAnwaltOffen && !unentgeltlich) {
+    return { obsiegensquote: q, berechenbar: false, unentgeltlich, hinweise: [...hinweise, `Nicht beziffert, weil die eigenen Anwaltskosten offen sind: Sie tragen sie unabhängig vom Ausgang selbst. Dazu kommt Ihr Anteil an den Gerichtskosten, bei ${Math.round(q * 100)} % Obsiegen ${spanneAlsText(skaliere(gkS, 1 - q))}.`] };
   }
   // Bei UR trägt die Partei die eigenen Gerichtskosten nicht (Art. 118 I lit. b)
   // und der eigene Rechtsbeistand wird vom Kanton entschädigt; es bleibt das
@@ -960,6 +967,7 @@ export function berechneInstanzenzug(
   const hinweise = [
     'Kumulative Maximalbetrachtung über den Instanzenzug: Gerichtskosten fallen je Stufe an, die Parteientschädigung schuldet die jeweils unterliegende Partei (Unterliegen auf jeder Stufe).',
     `Bei (teilweisem) Obsiegen verschiebt sich die Verteilung nach Art. 106 ff. ZPO${wahl.bundesgericht ? ', vor Bundesgericht nach Art. 66 und 68 BGG' : ''}; die effektive Belastung liegt dann tiefer.`,
+    'Die eigenen Anwaltskosten sind in dieser Summe nicht enthalten; sie kommen auf jeder Stufe dazu.',
   ];
   hinweise.push(...rahmenVermerke(instanzen.flatMap((v) => v.liste).map((s) => s.ergebnis)));
   if (summen.some((s) => s.unbeziffert)) hinweise.push('Mindestens eine Stufe ist nicht beziffert (Schlichtungspauschale oder aufwandbasierter Tarif) — die Summe ist insoweit eine Untergrenze.');

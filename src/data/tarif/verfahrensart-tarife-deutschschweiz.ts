@@ -275,7 +275,7 @@ const BS_TARIFE: EigeneTarife = {
 // ─── Basel-Landschaft: GebT (SGS 170.31), Tarifordnung (SGS 178.112) ────────
 const BL_FAMILIE = 'Ehescheidung, Ehetrennung, Eheungültigkeit und Auflösung eingetragener Partnerschaften: 200–15 000 (§ 8 Abs. 1 lit. i).';
 const BL_SUMMARISCH = rahmen(100, 5000); // § 8 Abs. 1 lit. a und b
-const BL_ANDERE_SUMMARISCHE = 'Eheschutz: 200–3000 (§ 8 Abs. 1 lit. h). Gerichtliches Verbot: 100–1000 (lit. d). Vollstreckung von Entscheiden und öffentlichen Urkunden: 100–1000 (§ 8 Abs. 2 lit. i). Kraftloserklärung: 100–3000 (§ 8 Abs. 2 lit. e).';
+const BL_ANDERE_SUMMARISCHE = 'Eheschutz: 200–3000 (§ 8 Abs. 1 lit. h). Gerichtliches Verbot: 100–1000 (lit. d). Vollstreckung von Entscheiden und öffentlichen Urkunden: 100–1000 (§ 8 Abs. 2 lit. i). Kraftloserklärung: 100–3000 (§ 8 Abs. 2 lit. e). Andere summarische Endentscheide mit Streitwert können unter die Ansätze nach Streitwert fallen (§ 8 Abs. 1 lit. f) und dann höher liegen.';
 const BL_ZEIT_SUMMARISCH = 'Bei vorsorglichen Massnahmen, provisorischen Handwerkerpfandrechten und vorsorglichen Gutachten gilt stattdessen Zeitaufwand, 200–350 je Stunde (§ 2 Abs. 1 und § 3 Abs. 1). Zeitaufwand gilt auch in betreibungsrechtlichen Verfahren wie Rechtsöffnung und Konkurseröffnung; dort ist ein Zuschlag von bis zu 2,5 % des Streitwerts möglich (§ 5).';
 const BL_BESCHWERDE = rahmen(200, 10000); // § 9 Abs. 2 lit. a
 const blRechtsmittel = (vf: Verfahren): EigenerTarif => {

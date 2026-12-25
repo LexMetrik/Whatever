@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 106 | 24 | 0 | 130 |
+| 5 Rechner und Vorlagen | 104 | 25 | 0 | 129 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **249** | **112** | **37** | **398** |
+| **gesamt** | **247** | **113** | **37** | **397** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (130 Zeilen)
+## 5 · Rechner und Vorlagen (129 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -242,7 +242,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-15 | R | Dublette zu RL-55: Gebühr CHF 420 gegen Ziff. 1.3 GebV-HReg prüfen | HReg-Gebühr | ja | – | 2026-09-23-q-9-vs1-05-satzbau-gebuehr-chf-420-vs-ziff-1-3-gebv-hreg-rl |
 | RV-16 | R | Vermutete Praxisänderung (R2-09) nicht belegt | R2-09 | unklar | – | 2026-09-23-r2-09-praxisaenderung-vermutet-nur-posten |
 | RV-17 | R | UR-Verbandstarif: 23 Einträge rechnen weiter, obwohl «nicht mehr rechnen» entschieden (W-14); Ort (Posten): notariat-grundbuch.ts:28-32 | UR Grundstückkauf 2625 statt 2500 | erledigt RECHTSLOGIK (#1379) | – | 2026-09-23-rl-26-ur-verbandstarif-abschalten-entschieden-alle-23-eintra |
-| RV-18 | R | Tarif-Primitiv Staffel mit Deckel/Rundung (Voraussetzung für RL-28/29/30; Rundung/Deckel heute falsch); Ort (Posten): src/lib/tarif/staffel.ts:90-118 | B2-01..B5-01 | ja | – | 2026-09-23-rl-27-tarif-primitiv-staffel-mit-deckel-und-rundung |
+| RV-18 | R | Staffeltarife mit Höchstbetrag oder Rundung: Primitiv steht (#1380), Prozesskosten behoben; offen beim Notariat RV-96 und RV-97 | src/data/tarif/grundbuch.ts, beurkundung.ts | ja | – | 2026-09-23-rl-27-tarif-primitiv-staffel-mit-deckel-und-rundung |
 | RV-19 | R | Grundpfand-Pauschalsätze in 14 Kantonen falsch; Ort (Posten): notariat-grundbuch.ts:140-170, notariatGrundbuch.ts:96-108, grundbuch.ts:46 … | VD 100k 650 / 1 Mio 4175 | erledigt 15.10.2026 (RL-28 Teil 2/3, #1398; Teil 1 #1385): Romandie/TI (FR, GE, VS, VD, NE, TI, JU) als Beurkundung + Eintrag nach Norm, BE/ZG/SO/BL/AR/AI an der Norm geprüft (Regeln unverändert), Pfandsteuer GE 1,365 % und VS (Fixband 20, Aufrundung, Befreiung) als eigene Quelle und eigener Posten; Teil 1 gelandet: AG, BS, LU, OW, NW, GL, SH, SZ, TG, GR, ZH, SG; UR nur Eintragsteil (RL-26). Rest-Offenlegungen: TI Art. 6 LTN Lesart A kodiert, Lesart B (1 Mio −250) offen; JU ‰-Satz in Franken gelesen (Gegenlesart Punkte +50 bei 1 Mio), JU-Punktwert 2026 ohne Arrêté 1.05; AG-Minimum 200/300 wartet auf David; FR Art. 2 ch. 11 lit. e (30 Fr.) und NE Ziff. 45 (100 Fr.) nicht im Posten; VD/NE/TI Aktualität nach 2021/2015 nicht am amtlichen Portal prüfbar; ZG-Eintrag ohne Normminimum (Untergrenze 410 ist Annahme); Anzeige des Steuerpostens im Formular folgt mit RL-33 Teil 2 | – | 2026-09-23-rl-28-grundpfand-kombiposten |
 | RV-23 | R | VS-Parteientschädigung über 1 Mio bis 8200 zu hoch, 41200 falsch; Ort (Posten): parteientschaedigung.ts:401 | VS LTar Art. 32 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-23-rl-32-vs-parteientschaedigung |
 | RV-24 | R | MWST auf Notariatsgebühren: erledigt RECHTSLOGIK (Teil 1 #1388; Teil 2 erledigt 15.10.2026 RL-33 Teil 2, #1399: Hinweis je Kanton in beiden Formularen sichtbar, Hinweistexte nach `MWST_BEHANDLUNG`); Rest-Vermerk W-16 BS/VD/JU (Tarif schweigt, Betrag nach Bundesrecht) wartet auf David, offengelegt im Hinweis | ZH AG-Gründung 500 +40.50 | ja | wartet-auf: David (BS/VD/JU) | 2026-09-23-rl-33-mwst-notariate |
@@ -295,7 +295,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-74 | R | Vorlage Kündigung durch Arbeitnehmer erfasst keine Sperrereignisse: verlängerte Probezeit zeigt ordentliche statt 7-Tage-Frist; Altentwürfe ohne Arbeitstage-Warnung | localStorage AG-Vorlage | ja | – | 2026-09-25-vorlage-kuendigung-durch-arbeitnehmer-erfasst-keine-sperrere |
 | RV-75 | R | VwVG-Regime ohne Stillstandsnähe-Warnung (David-Frage oder Recherche-Posten) | Art. 20 Abs. 3 / 22a VwVG | ja | ja (wartet auf David) | 2026-09-25-vwvg-regime-art-20-abs-3-22a-vwvg-stillstandsnaehe-warnung-f |
 | RV-76 | R | Werkvertrag: Disclaimer/PDF-Banner und «gilt als genehmigt» nennen Normen unvollständig | Art. 367 Abs. 1bis, 370 Abs. 4 OR | ja | – | 2026-09-25-werkvertrag-normzitate-unvollstaendig-disclaimer-pdf-banner |
-| RV-77 | R | Werkvertrag-Vorlage nennt 2 J. statt 5 J. für Pläne; Gewährleistungs-Rechner kennt lit. b nicht | Art. 371 Abs. 2 OR | ja | – | 2026-09-25-werkvertrag-plaene-lit-b-verjaehren-5-j-vorlage-nennt-2-j |
 | RV-78 | R | Zuständigkeit: Adressen kantonaler Jugendstrafbehörden fehlen | JStPO | ja | – | 2026-09-25-zustaendigkeit-adressen-kantonaler-jugendstrafbehoerden-fehl |
 | RV-79 | R | Zuständigkeit Z1-04: Zwischenentscheide Status «zulässig» trotz Art. 92/93 BGG (Frage «offen?») | Z1-04 | ja | – | 2026-09-25-zustaendigkeit-z1-04-zwischenentscheide-status-zulaessig-tro |
 | RV-80 | R | S3d-a: verzugszins.ts:227-234 Zwischenrundung ±5 Rp (BEFUNDLISTE Z. 532, S3d) — verwandt RL-57 (round2), aber die Stelle ist dort nicht benannt | Verzugszins | erledigt RECHTSLOGIK (PR folgt) | – | kein Posten; Projektordner pruefung-rechtslogik-2026-09-23/BEFUNDLISTE · Nachtrag 10.10.: seit 5.10. Posten 2026-10-05-verzugszins-zwischenrundung-s3d-a |
@@ -335,7 +334,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-122 | R | ZH Fristende 2.1.2026: Code 05.01., blinder Prüfer 02.01. (BJ-Feiertagsliste lit. b); Soll: amtlich klären | ZH-Ruhetage | zu prüfen | – | Session 24.12.2026 |
 | RV-123 | N | Fristen-Texte: Bucheggberg nennt § 10bis/RTG auch vor 1.3.2015 bzw. 1.9.2014 und «Wohnsitz oder Sitz» bei OR; zweite Vorlage löscht den Hinweis; Link r=s&fp= wechselt ohne Hinweis nach OR | zpoFeiertage.ts, RechnerTagerechner.tsx | ja (zu prüfen) | – | Session 24.12.2026 |
 | RV-124 | R | Staffel: Grenze «höchstens %» wird gerundet (ZG 1 503: 331 statt 330.66); NE-Rechenweg bei Rappenbruchteilen weicht vom Ergebnis ab; Soll: nicht vor dem Deckel runden | src/lib/tarif/staffel.ts | ja | – | Session 24.12.2026 |
-| RV-125 | R | SO Gerichtskosten über 1 Mio zu tief (2 Mio: 50 000 statt bis 70 000, GT § 145 Abs. 2); neue GT-Fassung 1.1.2027 | gerichtskosten.ts SO | zu prüfen | – | Recherche 24.12.2026 |
 | RV-127 | R | BGer-Klagetarif (RL-30 Teil S3-f) steht weder im Diff #1459 noch hier; Soll: Bedarf klären | RL-30 | zu prüfen | – | GP 24.12.2026 |
 | RV-128 | N | Prozesskosten: Zuschläge ungenannt (BE Art. 9 PKV, SG Art. 8 Abs. 2 GKV, GR Art. 2 Abs. 3 VGZ); Handelsgericht-Satz auch in der Schlichtung; PDF trägt Tarifhinweise nur für neun Kantone; BE-Honorar über 2 Mio (Untergrenze 0) rückt im Kantonsvergleich nach vorn | prozesskosten.ts, ProzesskostenForm.tsx | ja | – | Session 24.12.2026 |
 | RV-129 | N | Register weicht ab: TG «Honorartarif» statt «Anwaltstarif», TG über 2 Mio «60000+ ⚠»; kosten-modifikatoren «deckungsgleich» trotz Abweichung BE/TG | bibliothek/register/*tarife*, kosten-modifikatoren-kantone.md | ja | – | Session 24.12.2026 |
@@ -354,6 +352,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-182 | R | Verjährung, Übergangsrecht (Art. 49 SchlT ZGB): Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet; das Ende mit ihnen fehlt. Ergebnis lautet «Unsicher» und sagt es, das genannte alte Ende kann zu früh sein. Dazu behauptet ein Hinweissatz (Anzeige, Kopie, PDF) in solchen Fällen, eine Unterbrechungshandlung liege «nach dem Verjährungseintritt» und bleibe «wirkungslos – eine verjährte Forderung wird nicht wiederbelebt», obwohl sie vor dem Ende nach bisherigem Recht liegen kann (vertraglicher Personenschaden, 2.3.2015, Betreibung 1.2.2019; 496 von 11 793 unsicheren Rasterfällen); selten ebenso der Satz «Am Stichtag ist die Frist nach beiden Lesarten abgelaufen» | verjaehrung.ts pruefeAltrecht und Warnsatz in der Unterbrechungsschleife; vertraglicher Personenschaden, Pflichtverletzung und Kenntnis 2.3.2015, Klage 1.2.2016–3.6.2019 ohne Urteil, Stichtag 25.12.2026, ZH: 03.03.2025; mit Klage 04.06.2029 (10 Jahre ab 3.6.2019, Art. 127, 137, 138 OR) | ja | – | Gegenprüfung 2 und 3 #1483, 25.12.2026 |
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | RV-215 | N | Rechtsmittel gegen Endentscheide: Ab 10 000 oder ohne Vermögensinteresse steht nur die Berufung offen (Art. 308, 309 ZPO); der gemeinsame Rahmen enthält trotzdem die Beschwerde und ist zu weit, im Vermerk offengelegt | NW 3 Mio: 300–70 000 statt 40 000–70 000; auch BS, BL, OW, SZ, GR, BE, SG, VS | ja | – | Bau PR B, 25.12.2026 |
+| RV-217 | N | Handelsgericht: Die Verfahrensart ist ausgeblendet; summarische Entscheide der Präsidentin oder des Präsidenten (SG 300–3000, Art. 10 Ziff. 312 GKV) nennt nur der Tarifhinweis | prozesskosten.ts; SG 1 Mio: 1000–90 000 | ja | – | Gegenprüfung #1495, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)

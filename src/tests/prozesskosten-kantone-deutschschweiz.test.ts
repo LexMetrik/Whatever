@@ -7,6 +7,7 @@ import {
   type KantonCode, type Materie, type PostenErgebnis, type Verfahrensart,
 } from '../lib/prozesskosten';
 import { auswertenTarif, type TarifRegel } from '../lib/tarif/staffel';
+import { chfGanz } from '../lib/format';
 import { EIGENE_TARIFE } from '../data/tarif/verfahrensart-tarife';
 import { EIGENE_TARIFE_DEUTSCHSCHWEIZ } from '../data/tarif/verfahrensart-tarife-deutschschweiz';
 import { PARTEIENTSCHAEDIGUNG } from '../data/tarif/parteientschaedigung';
@@ -40,6 +41,12 @@ describe('BS, Mietsachen: § 2a Gesetz über die Gerichtsgebühren (SG 154.800)'
       expect(e.parteientschaedigung.kostenlos).toBe(true);
       expect(e.hinweise.join(' ')).toContain('gilt statt des ausgewiesenen Rahmens 200–500');
       expect(JSON.stringify(prozesskostenBericht(e))).toContain('Staatlichen Schlichtungsstelle für Mietstreitigkeiten');
+      const risiko = berechneKostenrisiko(e.gerichtskosten, e.parteientschaedigung, 0.5);
+      expect(risiko.berechenbar).toBe(false);
+      expect(risiko.hinweise).toContain(e.parteientschaedigung.vermerk);
+      const gk = e.gerichtskosten.ergebnis as { bisChf: number };
+      expect(risiko.hinweise.at(-1)).toContain(chfGanz(gk.bisChf / 2));
+      expect(berechneKostenrisiko(e.gerichtskosten, e.parteientschaedigung, 0.5, true).nettoBelastung).toEqual({ vonChf: 0, bisChf: 0 });
     }
     for (const inst of INSTANZEN) expect(rechne('BS', 50000, inst, 'summarisch', 'miete_pacht').parteientschaedigung.kostenlos).toBe(false);
     expect(rechne('BS', 50000, 'erstinstanz', 'ordentlich').parteientschaedigung.kostenlos).toBe(false);
@@ -106,6 +113,8 @@ describe('GL: Kostenverordnung (GS III A/5), EG ZPO (GS III C/1)', () => {
       expect(r.parteientschaedigung.kostenlosGrund).toContain('Art. 20 Abs. 3 EG ZPO');
       expect(r.hinweise.join(' ')).toContain('Die eigenen Anwaltskosten sind darum nicht beziffert.');
       expect(berechneKostenrisiko(r.gerichtskosten, r.parteientschaedigung, 0).hinweise.join(' ')).toContain('Die eigenen Anwaltskosten sind darum nicht beziffert.');
+      const risiko = berechneKostenrisiko(r.gerichtskosten, r.parteientschaedigung, 0);
+      expect([risiko.berechenbar, risiko.nettoBelastung]).toEqual([false, undefined]);
     }
     for (const r of [rechne('GL', 30001, 'erstinstanz', 'ordentlich', 'arbeit'), rechne('GL', 'nv', 'erstinstanz', 'ordentlich', 'arbeit'), rechne('GL', 30000, 'erstinstanz', 'vereinfacht'), rechne('SO', 30000, 'erstinstanz', 'vereinfacht', 'arbeit')]) {
       expect(r.parteientschaedigung.kostenlos).toBe(false);

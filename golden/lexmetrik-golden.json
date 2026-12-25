@@ -7671,6 +7671,7 @@
   },
   "parteientschaedigung": {
    "kostenlos": true,
+   "eigenerAnwaltOffen": true,
    "kostenlosGrund": "Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung",
    "quelle": {
     "erlassName": "Verordnung über die Anwaltsgebühren (AnwGebV)",
@@ -16201,7 +16202,7 @@
      {
       "bausteinId": "WV07_verjaehrung",
       "ueberschrift": "Verjährung der Mängelansprüche",
-      "text": "6. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR)."
+      "text": "6. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR). Verursachen Mängel eines Plans oder eines anderen Werks eines Architekten oder Ingenieurs die Mangelhaftigkeit des unbeweglichen Werks, für dessen Erstellung es bestimmungsgemäss als Grundlage verwendet worden ist, so verjähren die Ansprüche mit Ablauf von fünf Jahren seit der Abnahme des unbeweglichen Werks (Art. 371 Abs. 2 OR)."
      },
      {
       "bausteinId": "WV08_ruecktritt",
@@ -16457,7 +16458,7 @@
      {
       "bausteinId": "WV07_verjaehrung",
       "ueberschrift": "Verjährung der Mängelansprüche",
-      "text": "6. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR)."
+      "text": "6. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR). Verursachen Mängel eines Plans oder eines anderen Werks eines Architekten oder Ingenieurs die Mangelhaftigkeit des unbeweglichen Werks, für dessen Erstellung es bestimmungsgemäss als Grundlage verwendet worden ist, so verjähren die Ansprüche mit Ablauf von fünf Jahren seit der Abnahme des unbeweglichen Werks (Art. 371 Abs. 2 OR)."
      },
      {
       "bausteinId": "WV08_ruecktritt",
@@ -16558,7 +16559,7 @@
   "blocker": [],
   "warnungen": [],
   "hinweise": [
-   "BEWEGLICHES WERK: Mängel sind nach Ablieferung sobald tunlich zu prüfen und zu rügen (Art. 367 Abs. 1 OR); die Mängelansprüche verjähren in zwei Jahren nach der Abnahme (Art. 371 Abs. 1 OR). Wird ein bewegliches Werk bestimmungsgemäss in ein unbewegliches integriert und verursacht dessen Mangelhaftigkeit, gilt die fünfjährige Frist.",
+   "BEWEGLICHES WERK: Mängel sind nach Ablieferung sobald tunlich zu prüfen und zu rügen (Art. 367 Abs. 1 OR); die Mängelansprüche verjähren in zwei Jahren nach der Abnahme (Art. 371 Abs. 1 OR). Wird ein bewegliches Werk bestimmungsgemäss in ein unbewegliches integriert und verursacht dessen Mangelhaftigkeit, verjähren sie in fünf Jahren. Verursacht ein Plan oder ein anderes Werk eines Architekten oder Ingenieurs den Mangel des Bauwerks, verjähren sie in fünf Jahren seit der Abnahme des Bauwerks (Art. 371 Abs. 2 OR).",
    "RÜGEOBLIEGENHEIT: Unterlässt der Besteller die Prüfung und Anzeige, gilt das Werk als genehmigt (Art. 370 Abs. 2 OR); verdeckte Mängel sind sofort nach ihrer Entdeckung anzuzeigen (Art. 370 Abs. 3 OR). Die Fristen rechnet der Gewährleistungs-Rechner exakt aus.",
    "RÜCKTRITTSRECHT DES BESTELLERS: Solange das Werk unvollendet ist, kann der Besteller jederzeit vom Vertrag zurücktreten, schuldet dann aber die Vergütung der geleisteten Arbeit und die volle Schadloshaltung des Unternehmers (Art. 377 OR)."
   ]
@@ -16598,7 +16599,7 @@
      {
       "bausteinId": "WV07_verjaehrung",
       "ueberschrift": "Verjährung der Mängelansprüche",
-      "text": "5. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR)."
+      "text": "5. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR). Verursachen Mängel eines Plans oder eines anderen Werks eines Architekten oder Ingenieurs die Mangelhaftigkeit des unbeweglichen Werks, für dessen Erstellung es bestimmungsgemäss als Grundlage verwendet worden ist, so verjähren die Ansprüche mit Ablauf von fünf Jahren seit der Abnahme des unbeweglichen Werks (Art. 371 Abs. 2 OR)."
      },
      {
       "bausteinId": "WV08_ruecktritt",

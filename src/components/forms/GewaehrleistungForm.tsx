@@ -27,7 +27,7 @@ const GW_DISCLAIMER =
   'Automatisierte Orientierungsberechnung zu Gewährleistung und Mängelrüge (Art. 197 ff., 219/219a, 367 ff. OR; ' +
   'Teilrevision «Baumängel» in Kraft seit 1.1.2026) – keine Rechtsberatung. Die «sofort»-Rügefrist ist einzelfallabhängig; ' +
   'alle Tagesangaben sind Näherungen der Rechtsprechung. Nicht abgebildet: Viehkauf, Kulturgüter, Rechtsgewährleistung ' +
-  '(Eviktion), SIA-118-Detailregelungen sowie die AT-Verjährungsmechanik (Stillstand/Unterbrechung/Verzicht – dafür der ' +
+  '(Eviktion), SIA-118-Detailregelungen, SIA-Ordnungen 102/103 sowie die AT-Verjährungsmechanik (Stillstand/Unterbrechung/Verzicht – dafür der ' +
   'Verjährungsrechner). Umstritten bzw. offen: Beginn bei sukzessiver Ablieferung, Abgrenzung Werkvertrag/Kauf, Reichweite ' +
   'der «Integration» in ein Bauwerk. Der konkrete Fall ist fachlich zu prüfen.';
 
@@ -49,9 +49,10 @@ const OBJEKTE: Record<GwVertragstyp, { code: GwObjekt; label: string }[]> = {
     { code: 'integriert', label: 'In ein unbewegliches Werk integriert (Mangel des Werks verursacht)' },
   ],
   werkvertrag: [
-    { code: 'beweglich', label: 'Bewegliches Werk' },
-    { code: 'unbeweglich', label: 'Unbewegliches Werk (Baute; inkl. Architekt/Ingenieur)' },
+    { code: 'beweglich', label: 'Bewegliches Werk (auch Plan ohne Folge für ein Bauwerk)' },
+    { code: 'unbeweglich', label: 'Unbewegliches Werk (Baute)' },
     { code: 'integriert', label: 'Bewegliches Werk, in ein unbewegliches integriert' },
+    { code: 'plan', label: 'Plan von Architekt/Ingenieur (Mangel des Bauwerks verursacht)' },
   ],
   grundstueckkauf: [],
 };
@@ -61,15 +62,16 @@ const OBJEKTE: Record<GwVertragstyp, { code: GwObjekt; label: string }[]> = {
 // Permalink (FAHRPLAN-PRAXIS 1.3)
 type GwLink = {
   typ: string; vertragsdatum: string; objekt: string; uebergabe: string;
-  eigentumserwerb?: string; mangelTyp: string; entdeckung?: string; ruegeAm?: string;
+  planAblieferung?: string; eigentumserwerb?: string; mangelTyp: string; entdeckung?: string; ruegeAm?: string;
   arglist?: boolean; konsument?: boolean; gebraucht?: boolean; sia?: boolean;
   vereinbart?: string; kanton: string; stichtag: string;
 };
 const GW_LINK_SPEC: PermalinkSpec<GwLink & Record<string, unknown>> = {
   typ: { p: 'ty', typ: 'str', gueltig: einerVon('fahrniskauf', 'werkvertrag', 'grundstueckkauf') },
   vertragsdatum: { p: 'vd', typ: 'str', gueltig: istISO },
-  objekt: { p: 'ob', typ: 'str', gueltig: einerVon('beweglich', 'integriert', 'unbeweglich') },
+  objekt: { p: 'ob', typ: 'str', gueltig: einerVon('beweglich', 'integriert', 'plan', 'unbeweglich') },
   uebergabe: { p: 'ue', typ: 'str', gueltig: istISO },
+  planAblieferung: { p: 'pa', typ: 'str', gueltig: istISO },
   eigentumserwerb: { p: 'ee', typ: 'str', gueltig: istISO },
   mangelTyp: { p: 'mt', typ: 'str', gueltig: einerVon('offen', 'versteckt') },
   entdeckung: { p: 'en', typ: 'str', gueltig: istISO },
@@ -90,6 +92,7 @@ export function GewaehrleistungForm() {
   const [vertragsdatum, setVertragsdatum] = useState(ausLink.vertragsdatum ?? '2026-02-01');
   const [objekt, setObjekt] = useState<GwObjekt>((ausLink.objekt as GwObjekt | undefined) ?? 'beweglich');
   const [uebergabe, setUebergabe] = useState(ausLink.uebergabe ?? '2026-03-02');
+  const [planAblieferung, setPlanAblieferung] = useState(ausLink.planAblieferung ?? '');
   const [eigentumserwerb, setEigentumserwerb] = useState(ausLink.eigentumserwerb ?? '');
   const [mangelTyp, setMangelTyp] = useState<GwMangelTyp>((ausLink.mangelTyp as GwMangelTyp | undefined) ?? 'offen');
   const [entdeckung, setEntdeckung] = useState(ausLink.entdeckung ?? '');
@@ -104,15 +107,17 @@ export function GewaehrleistungForm() {
 
   const istGrundstueck = typ === 'grundstueckkauf';
   const istWerk = typ === 'werkvertrag';
-  const uebergabeLabel = istGrundstueck ? 'Besitzesantritt (Übergabe)' : istWerk ? 'Abnahme des Werks' : 'Ablieferung der Sache';
   const objektOptionen = OBJEKTE[typ];
   const objektEff: GwObjekt = istGrundstueck ? 'unbeweglich' : objektOptionen.some((o) => o.code === objekt) ? objekt : 'beweglich';
+  const istPlan = objektEff === 'plan';
+  const uebergabeLabel = istGrundstueck ? 'Besitzesantritt (Übergabe)' : istPlan ? 'Abnahme des Bauwerks' : istWerk ? 'Abnahme des Werks' : 'Ablieferung der Sache';
 
   const input: GewaehrleistungInput = {
     vertragstyp: typ,
     vertragsdatum,
     objekt: objektEff,
     uebergabe,
+    planAblieferung: istPlan && planAblieferung ? planAblieferung : undefined,
     eigentumserwerb: istGrundstueck && eigentumserwerb ? eigentumserwerb : undefined,
     mangelTyp,
     entdeckung: mangelTyp === 'versteckt' && entdeckung ? entdeckung : undefined,
@@ -121,7 +126,7 @@ export function GewaehrleistungForm() {
     konsumentenkauf: typ === 'fahrniskauf' ? konsument : undefined,
     gebraucht: typ === 'fahrniskauf' && konsument ? gebraucht : undefined,
     vereinbarteVerjaehrungJahre: vereinbart.trim() === '' ? undefined : Number(vereinbart),
-    sia118: istWerk ? sia : undefined,
+    sia118: istWerk && !istPlan ? sia : undefined,
     kanton,
     stichtag,
   };
@@ -133,12 +138,13 @@ export function GewaehrleistungForm() {
     'Vertragstyp': TYPEN.find((t) => t.code === typ)!.label,
     'Vertragsschluss': datumOderStrich(vertragsdatum),
     ...(istGrundstueck ? {} : { 'Objekt': objektOptionen.find((o) => o.code === objektEff)?.label ?? '' }),
+    ...(istPlan ? { 'Ablieferung des Plans': datumOderStrich(planAblieferung) } : {}),
     [uebergabeLabel]: datumOderStrich(uebergabe),
     ...(istGrundstueck && eigentumserwerb ? { 'Eigentumserwerb (Grundbuch)': datumOderStrich(eigentumserwerb) } : {}),
     'Mangel': mangelTyp === 'versteckt' ? `versteckt, entdeckt am ${datumOderStrich(entdeckung)}` : 'offen erkennbar',
     ...(arglist ? { 'Absichtliche Täuschung': 'ja' } : {}),
     ...(typ === 'fahrniskauf' && konsument ? { 'Konsumentenkauf (Art. 210 Abs. 4)': gebraucht ? 'ja, gebrauchte Sache' : 'ja' } : {}),
-    ...(istWerk && sia ? { 'SIA-Norm 118': 'vereinbart' } : {}),
+    ...(istWerk && !istPlan && sia ? { 'SIA-Norm 118': 'vereinbart' } : {}),
     ...(vereinbart ? { 'Vereinbarte Verjährungsfrist': `${vereinbart} Jahre` } : {}),
     'Stichtag': datumOderStrich(stichtag),
     'Kanton (Feiertage)': kanton,
@@ -148,7 +154,7 @@ export function GewaehrleistungForm() {
   const [aktenzeichen, setAktenzeichen] = useState('');
   // Geteilte Permalink-Closure für «Link teilen» UND Kalender-Eintrag (§5).
   const gwQuery = () => permalinkKodieren(GW_LINK_SPEC, {
-    typ, vertragsdatum, objekt, uebergabe, eigentumserwerb: eigentumserwerb || undefined,
+    typ, vertragsdatum, objekt, uebergabe, planAblieferung: planAblieferung || undefined, eigentumserwerb: eigentumserwerb || undefined,
     mangelTyp, entdeckung: entdeckung || undefined, ruegeAm: ruegeAm || undefined,
     arglist, konsument, gebraucht, sia, vereinbart: vereinbart || undefined, kanton, stichtag,
   });
@@ -184,7 +190,12 @@ export function GewaehrleistungForm() {
             </select>
           </Field>
         )}
-        <Field label={uebergabeLabel} hint={istGrundstueck ? 'löst die Prüf-/Rügeobliegenheit aus' : 'dies a quo von Rüge (offene Mängel) und Verjährung'}>
+        {istPlan && (
+          <Field label="Ablieferung des Plans" hint="dies a quo der Rüge offener Mängel">
+            <DatumsFeld value={planAblieferung} onChange={setPlanAblieferung} className={inputCls} />
+          </Field>
+        )}
+        <Field label={uebergabeLabel} hint={istGrundstueck ? 'löst die Prüf-/Rügeobliegenheit aus' : istPlan ? 'des betroffenen Teilwerks; dies a quo der Verjährung (Art. 371 Abs. 2 OR)' : 'dies a quo von Rüge (offene Mängel) und Verjährung'}>
           <DatumsFeld value={uebergabe} onChange={setUebergabe} className={inputCls} />
         </Field>
         {istGrundstueck && (
@@ -196,7 +207,7 @@ export function GewaehrleistungForm() {
 
       {/* Mangel */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label="Art des Mangels">
+        <Field label="Art des Mangels" hint={istPlan ? 'offen: bei der Prüfung des Plans erkennbar; versteckt: dabei nicht erkennbar' : undefined}>
           {/* E-2 (Design-Konsistenz 31.8.2026): war eine wortgleiche Kopie der
               Segmented-Control aus `ui/Tabs` (dieselben Zustands-Klassen).
               Jetzt der geteilte Baustein in derselben Semantik wie zuvor
@@ -220,7 +231,7 @@ export function GewaehrleistungForm() {
 
       {/* Schalter */}
       <div className="space-y-2">
-        <Checkbox checked={arglist} onChange={setArglist} label="Absichtliche Täuschung durch Verkäufer/Unternehmer (Art. 203 / 210 Abs. 6 OR)" />
+        <Checkbox checked={arglist} onChange={setArglist} label={`Absichtliche Täuschung durch Verkäufer/Unternehmer (${istWerk ? 'Art. 370 Abs. 1' : 'Art. 203'} / 210 Abs. 6 OR)`} />
         {typ === 'fahrniskauf' && (
           <>
             <Checkbox checked={konsument} onChange={setKonsument} label="Konsumentenkauf (persönlicher/familiärer Gebrauch, gewerblicher Verkäufer – Art. 210 Abs. 4 OR)" />
@@ -229,7 +240,7 @@ export function GewaehrleistungForm() {
             )}
           </>
         )}
-        {istWerk && (
+        {istWerk && !istPlan && (
           <Checkbox checked={sia} onChange={setSia} label="SIA-Norm 118 vereinbart (zweijährige Garantiefrist, 5-Jahres-Verjährung – Vertragswerk, zu prüfen)" />
         )}
       </div>
@@ -256,7 +267,7 @@ export function GewaehrleistungForm() {
                 {ergebnis.ruege.zwingend && <span className="lc-badge lc-badge-warn shrink-0">zwingend</span>}
               </div>
               {ergebnis.ruege.art === 'entfaellt' ? (
-                <p className="text-body-l font-semibold text-ink-900"><NormText text={`entfällt (Arglist, Art. 203 OR)`} /></p>
+                <p className="text-body-l font-semibold text-ink-900"><NormText text={`entfällt (Arglist, ${istWerk ? 'Art. 370 Abs. 1' : 'Art. 203'} OR)`} /></p>
               ) : ergebnis.ruege.art === 'sofort' ? (
                 <>
                   <p className="text-body-l font-semibold text-ink-900 num">«sofort» – Richtwert {datumOderStrich(ergebnis.ruege.richtwertISO)}</p>
@@ -282,7 +293,7 @@ export function GewaehrleistungForm() {
               </p>
               <p className="text-xs text-ink-500 num">ab {datumOderStrich(ergebnis.verjaehrung.beginnISO)} · am Stichtag:{' '}
                 {ergebnis.verjaehrung.verjaehrtAmStichtag
-                  ? <span className="text-danger-700 font-semibold">verjährt</span>
+                  ? <span className="text-danger-700 font-semibold">verjährt{ergebnis.verjaehrung.andereLesartEndeISO ? ' nach vorsichtiger Berechnung' : ''}</span>
                   : <span className="text-ok-text font-semibold">nicht verjährt</span>}
               </p>
               <p className="text-xs text-ink-500">

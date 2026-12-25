@@ -141,12 +141,15 @@ describe('VS erste Instanz', () => {
       expect(r.parteientschaedigung.quelle.hinweis).toContain('kommt ein Ansatz nach Streitwert dazu (Art. 34 Abs. 3).');
     }
   });
-  it('summarisch mit Streitwert: Tabelle, die Ansätze ohne Endurteil und in SchKG-Sachen auf Karte, im PDF und im Kostenrisiko', () => {
+  it('summarisch mit Streitwert: gemeinsamer Rahmen mit Endurteil, ohne Endurteil und in SchKG-Sachen (Art. 16, 18, 32–34); jeder Ansatz einzeln auf Karte, im PDF und im Kostenrisiko', () => {
     const r = rechne('VS', 20000, S);
-    expect([rahmen(r.gerichtskosten), rahmen(r.parteientschaedigung)]).toEqual([[900, 3600], [2900, 4000]]);
+    expect([rahmen(r.gerichtskosten), rahmen(r.parteientschaedigung)]).toEqual([[90, 4800], [250, 11000]]);
+    const m = rechne('VS', 1_000_000, S);
+    expect([rahmen(m.gerichtskosten), rahmen(m.parteientschaedigung)]).toEqual([[90, 60000], [250, 41200]]);
+    expect(berechneMwstParteientschaedigung(m.parteientschaedigung).betrag).toBeNull();
     const [gk, pe] = [r.gerichtskosten.vermerk!, r.parteientschaedigung.vermerk!];
-    expect(gk).toContain('mit einem Endurteil endet (Art. 16 Abs. 3 LTar); sonst gilt 90–4800 (Art. 18 LTar).');
-    expect(pe).toContain('mit einem Endurteil endet (Art. 32 Abs. 2 LTar); sonst gilt 1100–11 000 (Art. 34 LTar). In Betreibungs- und Konkurssachen gilt 250–3300 (Art. 33 LTar)');
+    expect(gk).toContain('gilt bei diesem Streitwert 900–3600 (Art. 16 LTar), sonst 90–4800 (Art. 18 LTar).');
+    expect(pe).toContain('gilt bei diesem Streitwert 2900–4000 (Art. 32 LTar), sonst 1100–11 000 (Art. 34 LTar); in Betreibungs- und Konkurssachen gilt 250–3300 (Art. 33 LTar).');
     const kostenrisiko = berechneKostenrisiko(r.gerichtskosten, r.parteientschaedigung, 0.5);
     for (const v of [gk, pe]) {
       expect(r.hinweise).toContain(v);
