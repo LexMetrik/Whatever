@@ -89,7 +89,7 @@ Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
    `RECHTSLOGIK/arbeitsrecht-eingaben-melden`); es fehlen die Vorlagen RV-06 (drei Vorlagen), RV-30, RV-31, RV-47, RV-74.
    Gelandet: notariat-grundbuch #1496 (offen RV-100…102, 261); Fristen #1465, #1489, #1483 (RV-49 VD-Hinweis wartet auf
    David, RV-64, 104, 117, 235); prozesskosten #1470, #1478, #1485, #1487, #1495 (RV-120 ab 1.1.2027, RV-132, 215, 217, 245,
-   260); Kündigung/Miete #1476 (RV-240…243); Verjährung #1491 (RV-84 Abnahme David); Gewährleistung #1488 (RV-77); Erbteilung #1490;
+   260); Kündigung/Miete #1476 (RV-240…243); Verjährung #1491 (RV-84 Abnahme David); Gewährleistung #1488; Erbteilung #1490;
    Zuständigkeit/Streitwert #1492 (RV-230, 263); Verzugszins/Teuerung #1474.
 
 *Gestrichen 7.10.:* `GILTSEIT` gebaut (#1298, #1309: ZGB 299/300 2000-01-01, 307 2013-01-01, StGB 52
