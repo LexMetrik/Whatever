@@ -110,7 +110,9 @@ describe('WARNHINWEIS · Anzeige', () => {
     expect(html).toContain(BEKANNTER_FEHLER_TITEL);
     expect(html).toContain('role="status"');
     expect(html).toContain('lc-notice-danger');
-    for (const id of ['RV-82']) expect(html).toContain(`(${id})`);
+    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): RV-82 behoben; am Notariatsrechner bleibt RV-18.
+    expect(html).toContain('(RV-18)');
+    expect(html).not.toContain('(RV-82)');
     expect(html.indexOf(BEKANNTER_FEHLER_TITEL)).toBeLessThan(html.indexOf('<p>Ergebnis</p>'));
   });
 

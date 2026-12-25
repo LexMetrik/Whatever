@@ -255,10 +255,14 @@ describe('Beurkundung — MwSt-Hinweis ZH je Geschäftsart und Bedingung (RL-33 
 });
 
 describe('RL-29 Teil 3: GE Kapitalherabsetzung (REmNot Art. 25 al. 4), SG-Praxishinweis, NE-Stand', () => {
+  // DEKLARIERTE FACHÄNDERUNG (RV-96, 25.12.2026, REmNot RSG E 6 05.03 Art. 25 al. 1 et 4, Stand 30.4.2015): zum Viertel
+  // der Staffel kommt die feste Gebühr 500–2000; der Höchstbetrag 1000 (Sanierung) begrenzt nur sie. Geprüft wird
+  // weiterhin der proportionale Teil, neu als Spanne abzüglich der festen Gebühr.
   const geKh = (w: number): number => {
     const e = berechneBeurkundung({ geschaeftsart: 'kapitalherabsetzung', kanton: 'GE', geschaeftswertCHF: w }).posten!.ergebnis;
-    if (!e.deterministisch) throw new Error('deterministisch erwartet');
-    return e.betragChf;
+    if (e.deterministisch) throw new Error('Spanne erwartet');
+    expect(e.bisChf! - e.vonChf!).toBe(1500);
+    return e.vonChf! - 500;
   };
   it('GE: Sockel = Viertel der proportionalen Staffel von al. 2 (87.50 / 162.50 / … / 2887.50), Sätze unverändert', () => {
     expect(geKh(50_000)).toBe(87.5);
@@ -282,5 +286,96 @@ describe('RL-29 Teil 3: GE Kapitalherabsetzung (REmNot Art. 25 al. 4), SG-Praxis
     expect(ne.length).toBeGreaterThan(10);
     for (const t of ne) expect(t.stand, t.artikel).not.toMatch(/^Etat au 2015/);
     expect(SONDERTARIFE.baurecht!.NE!.stand).toBe('13.5.2015');
+  });
+});
+
+// ─── RV-82 / RV-96 (25.12.2026): FR, VD, VS, JU, NE nach geltender Fassung ────
+// Stützstellen von Hand aus den Amtstexten gerechnet (nicht aus dem Code):
+// VD TNo BLV 178.11.2 (1.3.2016) · NE RSN 166.31 (13.5.2015) · VS RS 178.104 (1.1.2011) ·
+// JU RSJU 189.61 (1.1.2007) · GE REmNot RSG E 6 05.03 (30.4.2015).
+describe('Beurkundung — FR, VD, VS, JU, NE und GE nach geltendem Tarif (RV-82, RV-96)', () => {
+  type Art = (typeof GESCHAEFTSART_IDS)[number];
+  const erg = (art: Art, kanton: KantonCode, w?: number) =>
+    berechneBeurkundung({ geschaeftsart: art, kanton, geschaeftswertCHF: w }).posten!.ergebnis;
+  /** Betrag, Spanne [von, bis] oder null (nicht beziffert). */
+  const wert = (art: Art, kanton: KantonCode, w?: number) => {
+    const e = erg(art, kanton, w);
+    if (e.deterministisch) return e.betragChf;
+    return e.vonChf === undefined && e.bisChf === undefined ? null : [e.vonChf, e.bisChf];
+  };
+
+  it('VD Art. 14 al. 1: Schenkung und Verpfründung = 100 % des Grundtarifs, mindestens 300', () => {
+    for (const art of ['schenkung', 'verpfruendung'] as const) {
+      expect(wert(art, 'VD', 30_000), art).toBe(300);       // 7 ‰ = 210 → Minimum
+      expect(wert(art, 'VD', 200_000), art).toBe(1100);     // 700 + 4 ‰ × 100’000
+      expect(wert(art, 'VD', 1_000_000), art).toBe(2875);   // 700 + 800 + 500 + 500 + 375
+      expect(wert(art, 'VD', 3_000_000), art).toBe(5625);   // 2875 + 1.5 ‰ × 1.5 Mio + 1 ‰ × 0.5 Mio
+    }
+  });
+  it('VD Art. 22: Baurecht = Grundtarif + Zuschlag 100–2000', () => {
+    expect(wert('baurecht', 'VD', 30_000)).toEqual([400, 2300]);
+    expect(wert('baurecht', 'VD', 200_000)).toEqual([1200, 3100]);
+    expect(wert('baurecht', 'VD', 1_000_000)).toEqual([2975, 4875]);
+    expect(wert('baurecht', 'VD', 3_000_000)).toEqual([5725, 7625]);
+  });
+  it('VD Art. 18 al. 1 ch. 2: Vorkaufsrecht = 40 % des Grundtarifs, mindestens 120', () => {
+    expect(wert('vorkaufsrecht', 'VD', 30_000)).toBe(120);
+    expect(wert('vorkaufsrecht', 'VD', 200_000)).toBe(440);
+    expect(wert('vorkaufsrecht', 'VD', 1_000_000)).toBe(1150);
+    expect(wert('vorkaufsrecht', 'VD', 3_000_000)).toBe(2250);
+    // Jede Staffelgrenze: genau 40 % des Grundstückkaufs.
+    for (const w of [100_000, 300_000, 500_000, 750_000, 2_500_000, 10_000_000, 20_000_000, 30_000_000]) {
+      expect(wert('vorkaufsrecht', 'VD', w), String(w)).toBeCloseTo(0.4 * (wert('grundstueckkauf', 'VD', w) as number), 6);
+    }
+  });
+  it('VD Art. 25: Bürgschaft 6 Mio = 25 % von 7175 (Art. 20 al. 3)', () => {
+    expect(wert('buergschaft', 'VD', 6_000_000)).toBe(1793.75);
+  });
+
+  it('NE ch. 41, 62/65/67, 71, 76: «comme une vente immobilière» (ch. 54)', () => {
+    for (const art of ['baurecht', 'vorkaufsrecht', 'schenkung', 'verpfruendung'] as const) {
+      expect(wert(art, 'NE', 100_000), art).toBe(800);
+      expect(wert(art, 'NE', 100_001), art).toBe(1100);
+      expect(wert(art, 'NE', 1_000_000), art).toBe(2950);
+      expect(wert(art, 'NE', 9_000_000), art).toBe(10_000);
+    }
+  });
+
+  it('die acht neuen und die zwei neu unbezifferten Einträge', () => {
+    expect(wert('vorsorgeauftrag', 'NE')).toEqual([150, 2000]);
+    expect(wert('vorsorgeauftrag', 'VS')).toEqual([200, 3000]);
+    for (const [art, k, artikel] of [
+      ['vorsorgeauftrag', 'VD', 'Art. 2'], ['vorsorgeauftrag', 'JU', 'Art. 3, Art. 6 al. 1'],
+      ['schuldanerkennung', 'VS', 'Art. 6'], ['schuldanerkennung', 'NE', 'Art. 10'],
+      ['genossenschaft_gruendung', 'JU', 'Art. 3'], ['statutenaenderung', 'JU', 'Art. 3, Art. 6 al. 1'],
+      ['genossenschaft_gruendung', 'VD', 'Art. 2'], ['schuldanerkennung', 'VD', 'Art. 2'],
+    ] as const) {
+      expect(wert(art, k, 100_000), `${art} ${k}`).toBeNull();
+      expect(tarifFuer(art, k)!.tarif.artikel, `${art} ${k}`).toBe(artikel);
+    }
+  });
+
+  it('GE Art. 25: feste Gebühr 500–2000 zusätzlich zur Staffel bzw. zu ihrem Viertel', () => {
+    // Staffel al. 2 bei 1 Mio: 350 + 300 + 500 + 400 + 300 + 200 + 500 = 2550; Viertel 637.50.
+    expect(wert('kapitalerhoehung', 'GE', 1_000_000)).toEqual([3050, 4550]);
+    expect(wert('kapitalherabsetzung', 'GE', 1_000_000)).toEqual([1137.5, 2637.5]);
+    // 10 Mio: 2050 + 9500 = 11’550; Viertel 2887.50 (kein Deckel 1000).
+    expect(wert('kapitalherabsetzung', 'GE', 10_000_000)).toEqual([3387.5, 4887.5]);
+  });
+
+  it('FR, VD, VS, JU, NE: jede Geschäftsart hat einen Tarif, ein Stand je Erlass, Hinweise ohne interne Vermerke', () => {
+    const INTERN = /KORRIGIERT|KORREKTUR|BEST[ÄA]TIGT|Befund|\bbisher\b|frueher|f(ae|ä)lschlich|[Kk]odier|Chf\b|formel_extern|Datenmodell|\b(?:fuer|ueber|Gebuehr|hoechstens)\b/;
+    for (const k of ['FR', 'VD', 'VS', 'JU', 'NE'] as const) {
+      const staende = new Set<string>();
+      for (const art of GESCHAEFTSART_IDS) {
+        const t = tarifFuer(art, k)?.tarif;
+        expect(t, `${art} ${k}`).toBeDefined();
+        expect(t!.hinweis, `${art} ${k}`).toMatch(/^.{20,}[.]$/);
+        expect(t!.hinweis, `${art} ${k}`).not.toMatch(INTERN);
+        expect(t!.quelleUrl, `${art} ${k}`).not.toContain('128150');
+        staende.add(t!.stand.replace(/\b0/g, ''));
+      }
+      expect([...staende], k).toEqual([NOTARIAT[k].stand]);
+    }
   });
 });

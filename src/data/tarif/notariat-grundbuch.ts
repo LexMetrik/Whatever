@@ -127,7 +127,7 @@ export const NOTARIAT: Record<KantonCode, KantonalerTarif> = {
     { bisChf: 50000000, sockelChf: 17375, abChf: 10000000, prozent: 0.05 },
     { bisChf: INF, sockelChf: 37375, abChf: 50000000, prozent: 0 },
   ] } },
-  VD: { kanton: 'VD', erlassName: 'Tarif des notaires (TNo)', erlassNr: 'BLV 178.11.2', artikel: 'Art. 14 al. 1', stand: '1.3.2016', verifiziert: R, quelleUrl: 'https://www.lexfind.ch/tolv/210344/fr', hinweis: 'Freies Notariat, Basistarif für Handänderungen mit sofortiger Ausführung (Art. 14 al. 1) mit Minimum CHF 300; Fassung in Kraft seit 1.3.2016, die Fortgeltung über den Abrufstand vom 11.11.2021 hinaus ist am Portal des Kantons Waadt noch nicht bestätigt.', regel: { typ: 'staffel_sockel_prozent', baender: [
+  VD: { kanton: 'VD', erlassName: 'Tarif des honoraires dus aux notaires pour des opérations ministérielles (TNo)', erlassNr: 'BLV 178.11.2', artikel: 'Art. 14 al. 1', stand: '1.3.2016', verifiziert: R, quelleUrl: 'https://www.lexfind.ch/tolv/210344/fr', hinweis: 'Freies Notariat, Basistarif für Handänderungen mit sofortiger Ausführung (Art. 14 al. 1) mit Minimum CHF 300; Fassung vom 1.3.2016, laut LexFind am 25.12.2026 geltend.', regel: { typ: 'staffel_sockel_prozent', baender: [
     { bisChf: 100000, sockelChf: 0, abChf: 0, prozent: 0.7, minChf: 300 },
     { bisChf: 300000, sockelChf: 700, abChf: 100000, prozent: 0.4 },
     { bisChf: 500000, sockelChf: 1500, abChf: 300000, prozent: 0.25 },
@@ -138,7 +138,7 @@ export const NOTARIAT: Record<KantonCode, KantonalerTarif> = {
     { bisChf: 20000000, sockelChf: 12625, abChf: 10000000, prozent: 0.05 },
     { bisChf: INF, sockelChf: 17625, abChf: 20000000, prozent: 0.025 },
   ] } },
-  VS: { kanton: 'VS', erlassName: 'Tarif des émoluments des notaires', erlassNr: 'RS 178.104', artikel: 'Art. 13 al. 1', stand: '1.1.2011', verifiziert: R, quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/178.104', hinweis: 'Freies Notariat, kumulative Staffel für den Grundstückkauf (Art. 11 al. 1 let. d ch. 1) mit Minimum CHF 200 und ohne Höchstbetrag, zuzüglich Mehrwertsteuer.', regel: { typ: 'staffel_sockel_prozent', baender: [
+  VS: { kanton: 'VS', erlassName: 'Règlement fixant le tarif des émoluments et des débours des notaires', erlassNr: 'RS 178.104', artikel: 'Art. 13 al. 1', stand: '1.1.2011', verifiziert: R, quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/178.104', hinweis: 'Freies Notariat, kumulative Staffel für den Grundstückkauf (Art. 11 al. 1 let. d ch. 1) mit Minimum CHF 200 und ohne Höchstbetrag, zuzüglich Mehrwertsteuer.', regel: { typ: 'staffel_sockel_prozent', baender: [
     { bisChf: 5000, sockelChf: 200, abChf: 0, prozent: 0, minChf: 200 },
     { bisChf: 200000, sockelChf: 200, abChf: 5000, prozent: 0.5 },
     { bisChf: 500000, sockelChf: 1175, abChf: 200000, prozent: 0.4 },
@@ -171,7 +171,7 @@ export const NOTARIAT: Record<KantonCode, KantonalerTarif> = {
     { bisChf: 20000000, sockelChf: 21450, abChf: 10000000, prozent: 0.075 },
     { bisChf: INF, sockelChf: 28950, abChf: 20000000, prozent: 0.05 },
   ] } },
-  JU: { kanton: 'JU', erlassName: 'Décret fixant les émoluments des notaires', erlassNr: 'RSJU 189.61', artikel: 'Art. 9 al. 1', stand: '1.1.2005', verifiziert: R, quelleUrl: 'https://rsju.jura.ch/fr/viewdocument.html?idn=20029&id=37829&download=1', hinweis: 'Freies Notariat, degressive Staffel von 7‰ bis 0,5‰ mit Minimum CHF 200 und Höchstbetrag CHF 15’000 in Franken (Art. 9 al. 1).', regel: { typ: 'staffel_sockel_prozent', baender: [
+  JU: { kanton: 'JU', erlassName: 'Décret concernant les émoluments des notaires', erlassNr: 'RSJU 189.61', artikel: 'Art. 9 al. 1', stand: '1.1.2007', verifiziert: R, quelleUrl: 'https://rsju.jura.ch/fr/viewdocument.html?idn=20029&id=37829&download=1', hinweis: 'Freies Notariat, degressive Staffel von 7‰ bis 0,5‰ mit Minimum CHF 200 und Höchstbetrag CHF 15’000 in Franken (Art. 9 al. 1).', regel: { typ: 'staffel_sockel_prozent', baender: [
     { bisChf: 100000, sockelChf: 0, abChf: 0, prozent: 0.7, minChf: 200, maxChf: 15000 },
     { bisChf: 300000, sockelChf: 700, abChf: 100000, prozent: 0.5, maxChf: 15000 },
     { bisChf: 500000, sockelChf: 1700, abChf: 300000, prozent: 0.35, maxChf: 15000 },

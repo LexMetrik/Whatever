@@ -262,10 +262,16 @@ function AllgemeineBeurkundung({ art, startKanton, startWert, startAusgabe }: { 
   );
 }
 
+/** Umfang des Bereichs «Beurkundung (Notariat)» (§8): eine Quelle für Seite und Disclaimer/PDF (§5). */
+const UMFANG =
+  'Der Rechner deckt unter «Beurkundung (Notariat)» genau die wählbaren Geschäftsarten ab. Nicht abgedeckt sind namentlich Erbteilung, Inventar, Erbbescheinigung, ' +
+  'Begründung von Stockwerkeigentum, Änderung oder Löschung bestehender Rechte, vollstreckbare Urkunde (Art. 347 ZPO) und Kopien; dafür gilt der kantonale Tarif direkt.';
+
 const DISCLAIMER =
   'Beurkundungskosten (Notariatsgebühr) für öffentlich beurkundbare Rechtsgeschäfte nach kantonalem Tarif. ' +
   'In den meisten Kantonen gilt ein wertbasierter Tarif auf den Geschäftswert; einzelne Geschäfte tragen Sondersätze (Testament, Erbvertrag) oder feste Gebühren (Vollmacht, Vorsorgeauftrag). ' +
   'Aufwand-/Rahmentarife (freies Notariat) erscheinen als Spanne oder «nach Vereinbarung», nie als erfundener Punktwert; wo der kantonale Tarif noch nicht verifiziert vorliegt, wird das offen ausgewiesen. ' +
+  UMFANG + ' ' +
   'Grundbuch-/Handelsregistergebühren und Auslagen sind nicht enthalten; MwSt nach kantonaler Regelung (Hinweis im Ergebnis). Nicht abgenommen. Keine Rechtsberatung.';
 
 type Bereich = 'kauf' | 'beurkundung' | 'grundbuch';
@@ -307,6 +313,7 @@ export function BeurkundungForm() {
         {bereich === 'beurkundung' && (
           <div className="space-y-4">
             <GeschaeftsartWahl value={art} onChange={setArt} />
+            <p className="text-body-s text-ink-600 max-w-reading-s"><NormText text={UMFANG} /></p>
             <AllgemeineBeurkundung art={art} startKanton={(ausLink.kanton as KantonCode) ?? getStandardKanton()} startWert={ausLink.wert as number | undefined} startAusgabe={ausLink.ausgabe as number | undefined} />
           </div>
         )}
