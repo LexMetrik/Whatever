@@ -142,6 +142,13 @@ describe('RL-36 Teil 2 · Konsistenz Zuständigkeits-Anzeige = Tarifquellen, all
     for (const k of KANTONE) expect(ZUSTAENDIGKEIT_KOSTEN[k].gericht.text, k).not.toContain('unabhängig vom Streitwert');
   });
 
+  it('Gericht SG, AI, AR: Rahmen je Streitwertstufe (Obergrenze über 50 000 verdoppelt)', () => {
+    const soll = { SG: ["500–6'000", "500–12'000"], AI: ["500–6'000", "500–12'000"], AR: ["100–5'000", "100–10'000"] };
+    for (const [k, [a, b]] of Object.entries(soll)) {
+      expect(ZUSTAENDIGKEIT_KOSTEN[k as 'SG'].gericht.text, k).toBe(`Streitwert 30'000–50'000: CHF ${a} · 50'000–100'000: CHF ${b}`);
+    }
+  });
+
   it('TI Schlichtung: Verzicht bei Einigung (Art. 5 Abs. 3 LTG) bleibt im Hinweis', () => {
     expect(ZUSTAENDIGKEIT_KOSTEN.TI.schlichtung.hinweis ?? '').toContain('verzichtet');
   });
