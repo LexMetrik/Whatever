@@ -421,10 +421,10 @@ describe('RV-28: Vorschuss-Hinweis je Verfahren (Art. 98 ZPO)', () => {
   const satz = (x: Partial<ProzesskostenEingabe>) =>
     berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein', ...x }).hinweise.filter((h) => h.includes('ostenvorschuss'));
   it.each([
-    ['Schlichtung', { phase: 'schlichtung' }, 'lit. b'],
-    ['summarisch', { verfahren: 'summarisch' }, 'lit. c'],
-    ['Rechtsmittel', { instanz: 'rechtsmittel' }, 'lit. d'],
-  ] as const)('%s: gesamte Gerichtskosten (Abs. 2 %s), nicht «in der Regel bis zur Hälfte»', (_n, x, lit) => {
+    ['Schlichtung', 'lit. b', { phase: 'schlichtung' }],
+    ['summarisch', 'lit. c', { verfahren: 'summarisch' }],
+    ['Rechtsmittel', 'lit. d', { instanz: 'rechtsmittel' }],
+  ] as const)('%s: gesamte Gerichtskosten (Abs. 2 %s), nicht «in der Regel bis zur Hälfte»', (_n, lit, x) => {
     const s = satz(x);
     expect(s).toHaveLength(1);
     expect(s[0]).toContain('gesamten mutmasslichen Gerichtskosten');
