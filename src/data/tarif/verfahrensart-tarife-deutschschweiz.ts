@@ -301,7 +301,7 @@ const blRechtsmittel = (vf: Verfahren): EigenerTarif => {
         summ && BL_ZEIT_SUMMARISCH)),
       nichtVermoegensrechtlich: PARTEIENTSCHAEDIGUNG_NV.BL,
       vermerk: (sw) => (sw >= 10000 ? 'BL, Parteientschädigung im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen der Berufung (§ 10 Tarifordnung). Bei Beschwerden gilt Zeitaufwand, 200–350 je Stunde.'
-        : sw > 0 ? `BL, Parteientschädigung im Rechtsmittelverfahren: Unter 10 000 Streitwert steht nur die Beschwerde offen (Art. 308 Abs. 2 ZPO); sie wird nach Zeitaufwand entschädigt, 200–350 je Stunde. Waren vor erster Instanz zuletzt mindestens 10 000 verlangt und ist jetzt weniger strittig, gilt für die Berufung bei diesem Betrag ${rahmenBei(BL_PE_BERUFUNG, sw)} (§ 10 Tarifordnung).` : undefined),
+        : sw > 0 ? `BL, Parteientschädigung im Rechtsmittelverfahren: Unter 10 000 Streitwert steht nur die Beschwerde offen (Art. 308 Abs. 2 ZPO); sie wird nach Zeitaufwand entschädigt, 200–350 je Stunde. Waren vor erster Instanz zuletzt mindestens 10 000 verlangt und ist jetzt weniger strittig, gilt für die Berufung bei diesem Betrag ${rahmenBei(BL_PE_BERUFUNG, sw)} (§ 10 Tarifordnung)${summ ? '; bei vorsorglichen Massnahmen und in betreibungsrechtlichen Verfahren gilt auch dort Zeitaufwand (§§ 2, 3 und 5)' : ''}.` : undefined),
     },
   };
 };

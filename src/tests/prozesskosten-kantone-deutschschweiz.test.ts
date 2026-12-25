@@ -190,6 +190,7 @@ describe('BL: GebT (SGS 170.31), Tarifordnung (SGS 178.112)', () => {
       expect(berechneKostenrisiko(r.gerichtskosten, r.parteientschaedigung, 0.5).berechenbar).toBe(false);
     }
     expect(rechne('BL', 5000, 'rechtsmittel', 'vereinfacht').parteientschaedigung.vermerk).toContain('für die Berufung bei diesem Betrag 338–1500');
+    expect(rechne('BL', 5000, 'rechtsmittel', 'summarisch').parteientschaedigung.vermerk).toContain('bei vorsorglichen Massnahmen und in betreibungsrechtlichen Verfahren gilt auch dort Zeitaufwand');
     expect(rechne('BL', 5000, 'rechtsmittel', 'summarisch').gerichtskosten.vermerk).toContain('kostet die Berufung bei diesem Betrag 100–5000 (§ 9 Abs. 1 GebT)');
     expect(rechne('NW', 5000, 'rechtsmittel', 'vereinfacht').gerichtskosten.vermerk).toContain('Die Berufung steht nur offen, wenn vor erster Instanz zuletzt mindestens 10 000 verlangt waren');
   });

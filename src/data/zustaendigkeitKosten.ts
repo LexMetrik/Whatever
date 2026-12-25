@@ -384,6 +384,7 @@ const HAND: Record<Kanton, Hand> = {
     },
   },
   GE: {
+    schlichtungHinweis: 'in Arbeitssachen kostenlos (Art. 24 Abs. 1, rsGE E 3 10)',
     nv: { hinweis: "summarisch 150–10'000 (Art. 26); Arbeitsgericht 100–10'000 (Art. 68 und 18; Art. 19 Abs. 3 lit. c LaCC)" },
   },
   JU: {

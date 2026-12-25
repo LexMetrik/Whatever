@@ -280,6 +280,12 @@ export const SCHLICHTUNG_ARBEIT: Partial<Record<KantonCode, SchlichtungArbeit>> 
       { bisChf: INF, sockelChf: 1200, abChf: 500000, prozent: 0.25, maxChf: 5000 },
     ] },
   } },
+  // Art. 24 Abs. 1 LTPH (rsGE E 3 10, Fassung 1.1.2024, silgeneve.ch): «La procédure de conciliation est gratuite.»
+  GE: { kostenlos: {
+    norm: 'Art. 24 Abs. 1 des Gesetzes über das Arbeitsgericht, rsGE E 3 10',
+    grund: 'Art. 24 Abs. 1 des Gesetzes über das Arbeitsgericht (rsGE E 3 10): Die Schlichtung ist vor dem Arbeitsgericht kostenlos',
+    vermerk: (sw) => `GE, Schlichtung in Arbeitssachen: Für Sachen ausserhalb der Zuständigkeit des Arbeitsgerichts gilt der allgemeine Ansatz von ${sw > 30000 ? '200' : '100–200'} (Art. ${sw > 30000 ? '15' : '16'} RTFMC, rsGE E 1 05.10).`,
+  } },
   // Art. 39 Abs. 3 RSJU 182.34 (Fassung 1.1.2024, rsju.jura.ch): «La conciliation devant le président est exempte
   // d'émoluments et de débours. Toutefois, dans les litiges dont la valeur litigieuse dépasse 30 000 francs, le
   // président peut en percevoir […]»: lit. a besonders viel Arbeit, lit. b Verfahrensverstoss oder Mutwille.

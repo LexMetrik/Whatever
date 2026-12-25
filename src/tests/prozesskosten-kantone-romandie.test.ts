@@ -188,6 +188,14 @@ describe('GE: RTFMC (E 1 05.10), LaCC (E 1 05)', () => {
       gk(i, ORD, [['nv', 200, 50000], [10000, 200, 2000], [10001, 1000, 3000], [50000, 2000, 8000]]);
     }
   });
+  it('Schlichtung in Arbeitssachen: immer kostenlos (Art. 24 Abs. 1 LTPH), sonst Art. 15 und 16 RTFMC', () => {
+    for (const sw of [30001, 500000, 'nv'] as const) {
+      expect(kostenlos(schlichtung('GE', sw).gerichtskosten), `${sw}`).toEqual([true, expect.stringContaining('Art. 24 Abs. 1')]);
+    }
+    expect(postenText(schlichtung('GE', 50000, 'allgemein').gerichtskosten)).toBe('CHF 200');
+    const zug = berechneInstanzenzug('GE', 50000, 'arbeit', 'ordentlich', { schlichtung: true, erstinstanz: true, rechtsmittel: false, bundesgericht: false });
+    expect(zug.schlichtung).toEqual({ status: 'kostenlos', text: expect.stringContaining('Art. 24 Abs. 1') });
+  });
   it('Honorar: Anteile von Art. 85 (50 000: 7000); ohne Vermögenswert ungekürzt (Art. 86)', () => {
     pe('erstinstanz', ORD, [[50000, 7000, 7000]]);
     pe('erstinstanz', SUMM, [[50000, 1400, 4667]]); // 1/5–2/3 (Art. 88)
