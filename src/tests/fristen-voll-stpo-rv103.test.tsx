@@ -34,7 +34,7 @@ import {
 } from '../lib/allgemeineFrist';
 import { AllgemeineFristForm } from '../components/forms/AllgemeineFristForm';
 import { RechnerTagerechner } from '../pages/RechnerTagerechner';
-import { KANTON_ANKNUEPFUNG, type EinfacheFristMeldung, type Ferien } from '../components/forms/einfacheFristTexte';
+import { KANTON_ANKNUEPFUNG, type EinfacheFristEingaben, type Ferien } from '../components/forms/einfacheFristTexte';
 import { LocaleProvider } from '../components/locale';
 
 // ICS-Inhalt und PDF-Konfiguration abgreifen (Nachzug A3): der Klick auf «In Kalender (.ics)» ruft ladeIcs,
@@ -109,10 +109,10 @@ describe('RV-103 · Permalink', () => {
 
 // ── Voll-Formular (Server-Render; der Permalink wird aus window.location.search gelesen) ──
 afterEach(() => { vi.unstubAllGlobals(); });
-function form(search: string, live?: EinfacheFristMeldung): string {
+function form(search: string, oben?: EinfacheFristEingaben): string {
   vi.stubGlobal('window', { location: { search, hash: '', pathname: '/rechner/tagerechner' } });
   return renderToStaticMarkup(
-    <LocaleProvider><MemoryRouter initialEntries={['/rechner/tagerechner']}><AllgemeineFristForm live={live} /></MemoryRouter></LocaleProvider>);
+    <LocaleProvider><MemoryRouter initialEntries={['/rechner/tagerechner']}><AllgemeineFristForm oben={oben} /></MemoryRouter></LocaleProvider>);
 }
 const NE_Q = '?s=2026-03-27&l=10&e=tage&w=1&f=1&k=NE';
 const SO_Q = '?s=2026-04-21&l=10&e=tage&w=1&f=1&k=SO';
@@ -166,42 +166,36 @@ describe('RV-103 · Voll-Formular rechnet und beschriftet StPO', () => {
   });
 });
 
-describe('RV-103 · Live-Brücke (Meldung des Regimes oben)', () => {
-  const meldung = (ferien: Ferien): EinfacheFristMeldung => ({
-    ferien, werte: { start: '2026-03-27', laenge: 10, einheit: 'tage', kanton: 'NE' },
-    beruehrt: ['start', 'laenge', 'einheit', 'kanton'],
-  });
-  it('erste Meldung ferien "stpo" → Formular rechnet StPO (07.04.2026); "keine" → allgemein (06.04.2026)', () => {
-    const s = form('', meldung('stpo'));
+// Deklarierte Änderung 25.12.2026 (RV-104–106, RV-121): Das Formular übernimmt die Werte von oben nur beim Öffnen.
+describe('RV-103 · Werte von oben beim Öffnen', () => {
+  const eingaben = (ferien: Ferien, laenge = 10): EinfacheFristEingaben => ({ ferien, start: '2026-03-27', laenge, einheit: 'tage', kanton: 'NE' });
+  it('Wahl oben "stpo" → Formular rechnet StPO (07.04.2026); "keine" → allgemein (06.04.2026)', () => {
+    const s = form('', eingaben('stpo'));
     expect(s).toContain('07.04.2026 · 24.00 Uhr');
     expect(s).toContain('Strafprozessuale Frist (Art. 90 StPO)');
-    const k = form('', meldung('keine'));
+    const k = form('', eingaben('keine'));
     expect(k).toContain('06.04.2026 · 24.00 Uhr');
     expect(k).not.toContain('Art. 90 StPO');
   });
 
-  // Folge statt Schnappschuss: Regime-Wechsel keine → stpo → keine im selben Formular, dazwischen eine
-  // Hand-Wahl und eine reine Werte-Meldung.
   let root: Root | null = null;
   afterEach(async () => { if (root) { const r = root; root = null; await act(async () => r.unmount()); } });
-  it('Rückwechsel stpo → keine → allgemein; Werte-Meldung im selben Regime überschreibt eine Hand-Wahl nicht', async () => {
+  it('danach ändert oben nichts mehr: weder Regime noch Werte, auch nicht neben einer Hand-Wahl', async () => {
     const { document } = parseHTML('<!doctype html><html><body><div id="app"></div></body></html>');
     vi.stubGlobal('window', { document, location: { search: '', hash: '', pathname: '/rechner/tagerechner' } });
     vi.stubGlobal('document', document);
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-    let sende: (m: EinfacheFristMeldung) => void = () => {};
+    let sende: (e: EinfacheFristEingaben) => void = () => {};
     function Huelle() {
-      const [live, setLive] = useState<EinfacheFristMeldung | undefined>(undefined);
-      sende = setLive;
-      return <LocaleProvider><MemoryRouter><AllgemeineFristForm live={live} /></MemoryRouter></LocaleProvider>;
+      const [oben, setOben] = useState(() => eingaben('stpo'));
+      sende = setOben;
+      return <LocaleProvider><MemoryRouter><AllgemeineFristForm oben={oben} /></MemoryRouter></LocaleProvider>;
     }
     root = createRoot(document.getElementById('app') as unknown as HTMLElement);
     await act(async () => { root!.render(createElement(Huelle)); });
     const ende = () => /Fristende \(dies ad quem\)[\s\S]*?(\d\d\.\d\d\.\d{4}) · 24\.00 Uhr/.exec(document.body.innerHTML)?.[1];
-    const mit = (ferien: Ferien, laenge = 10): EinfacheFristMeldung =>
-      ({ ...meldung(ferien), werte: { ...meldung(ferien).werte, laenge } });
-
-    await act(async () => { sende(mit('stpo')); });
+    expect(ende()).toBe('07.04.2026');
+    await act(async () => { sende(eingaben('keine', 11)); });
     expect(ende()).toBe('07.04.2026');
     // Hand-Wahl unten: «Gesetzliche oder behördliche Frist» (Kontext zurück auf Standard) …
     const fristart = document.querySelector('option[value="stpo"]')!.parentElement as unknown as HTMLSelectElement;
@@ -212,15 +206,12 @@ describe('RV-103 · Live-Brücke (Meldung des Regimes oben)', () => {
       fristart.dispatchEvent(new (document.defaultView as unknown as { Event: typeof Event }).Event('change', { bubbles: true }));
     });
     expect(ende()).toBe('06.04.2026');
-    // … bleibt bei einer Werte-Meldung im selben Regime (stpo) bestehen; die Länge 11 kommt trotzdem an.
-    await act(async () => { sende(mit('stpo', 11)); });
-    expect(document.body.innerHTML).not.toContain('Art. 90 StPO');
-    expect((document.querySelector('input[type="number"]') as unknown as HTMLInputElement).value).toBe('11');
-    await act(async () => { sende(mit('keine')); }); // echter Wechsel zurück
-    expect(ende()).toBe('06.04.2026');
-    expect(document.body.innerHTML).not.toContain('Art. 90 StPO');
-    await act(async () => { sende(mit('stpo')); });
-    expect(ende()).toBe('07.04.2026');
+    for (const e of [eingaben('stpo', 11), eingaben('keine'), eingaben('stpo')]) {
+      await act(async () => { sende(e); });
+      expect(ende()).toBe('06.04.2026');
+      expect(document.body.innerHTML).not.toContain('Art. 90 StPO');
+      expect((document.querySelector('input[type="number"]') as unknown as HTMLInputElement).value).toBe('10');
+    }
   });
 });
 
@@ -396,14 +387,15 @@ describe('RV-103 Nachzug · A3: ICS-Norm und PDF-Rechtsgrundlage nennen das Regi
   });
 });
 
-// ── Seite: die Live-Brücke «Strafverfahren (StPO)» oben → Allgemein-Formular unten ──
-describe('RV-103 Nachzug · A3: Seiten-Verdrahtung des Tagerechners (Live-Brücke StPO)', () => {
+// ── Seite: «Strafverfahren (StPO)» oben, mit dem Knopf ins Allgemein-Formular unten übernommen ──
+describe('RV-103 Nachzug · A3: Seiten-Verdrahtung des Tagerechners (StPO)', () => {
   const seite = (hash = '') => <LocaleProvider><MemoryRouter initialEntries={[`/rechner/tagerechner${hash}`]}><RechnerTagerechner /></MemoryRouter></LocaleProvider>;
   async function waehleRegime(d: Dom, code: string) {
     const radio = d.querySelector(`input[name="einfache-frist-ferien"][value="${code}"]`) as unknown as HTMLInputElement;
     radio.checked = true; // linkedom: das Radio schaltet nicht selbst um; React vergleicht `checked` mit dem Tracker
     await klick(d, radio);
   }
+  const uebernimm = (d: Dom) => klick(d, knoepfe(d, 'Werte von oben übernehmen')[0]);
   async function waehleKanton(d: Dom, kanton: string) {
     const sel = d.querySelector('select option[value="NE"]')!.parentElement as unknown as HTMLSelectElement;
     sel.querySelector('option[selected]')?.removeAttribute('selected');
@@ -412,25 +404,30 @@ describe('RV-103 Nachzug · A3: Seiten-Verdrahtung des Tagerechners (Live-Brück
   }
   const unten = (d: Dom) => d.body.innerHTML.slice(d.body.innerHTML.indexOf('Mit Vorauswahl'));
 
-  it('S1/S2 · oben «Strafverfahren (StPO)» + NE: das Allgemein-Formular unten rechnet StPO (07.04.2026), «Keine Ferien» zurück → OR (06.04.2026)', async () => {
+  it('S1/S2 · oben «Strafverfahren (StPO)» + NE übernommen: das Allgemein-Formular unten rechnet StPO (07.04.2026), «Keine Ferien» übernommen → OR (06.04.2026)', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 2, 27, 10, 0, 0));
     const d = await klient(seite());
     await waehleKanton(d, 'NE');
     await waehleRegime(d, 'stpo');
+    expect(unten(d)).toContain('Allgemeine Frist (Art. 77/78 OR)');
+    await uebernimm(d);
     expect(unten(d)).toContain('Strafprozessuale Frist (Art. 90 StPO)');
     expect(unten(d)).toContain('07.04.2026 · 24.00 Uhr');
     await waehleRegime(d, 'keine');
+    await uebernimm(d);
     expect(unten(d)).toContain('Allgemeine Frist (Art. 77/78 OR)');
     expect(unten(d)).toContain('06.04.2026 · 24.00 Uhr');
     expect(unten(d)).not.toContain('Art. 90 StPO');
   });
-  it('S2 · von Tab «ZPO» (#zpo) aus schaltet die Wahl «Strafverfahren (StPO)» auf den Allgemein-Tab um', async () => {
+  it('S2 · von Tab «ZPO» (#zpo) aus schaltet erst die Übernahme von «Strafverfahren (StPO)» auf den Allgemein-Tab um', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 2, 27, 10, 0, 0));
     const d = await klient(seite('#zpo'));
     expect(unten(d)).not.toContain('Strafprozessuale Frist (Art. 90 StPO)');
     await waehleRegime(d, 'stpo');
+    expect(unten(d)).toContain('Gerichtsort (Kanton)');
+    await uebernimm(d);
     expect(unten(d)).toContain('Strafprozessuale Frist (Art. 90 StPO)');
     expect(unten(d)).not.toContain('Gerichtsferien (Art. 145 ZPO)');
   });

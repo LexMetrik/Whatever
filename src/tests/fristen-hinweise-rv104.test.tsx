@@ -8,14 +8,14 @@
 //  - Art. 56 Abs. 1 Ziff. 2 SchKG (https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_56; Fassung
 //    1.1.2026): «in der Wechselbetreibung gibt es keine Betreibungsferien».
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, useState, type ReactElement, type ReactNode } from 'react';
+import { act, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { MemoryRouter, Router } from 'react-router-dom';
+import { MemoryRouter } from 'react-router-dom';
 import { RechnerTagerechner } from '../pages/RechnerTagerechner';
 import { parseHTML } from 'linkedom';
 import { AllgemeineFristForm } from '../components/forms/AllgemeineFristForm';
 import { EinfacheFristForm } from '../components/forms/EinfacheFristForm';
-import { FERIEN_OPTIONEN, SCHKG_WECHSEL_ZUSATZ, type EinfacheFristMeldung, type Ferien } from '../components/forms/einfacheFristTexte';
+import { FERIEN_OPTIONEN, SCHKG_WECHSEL_ZUSATZ, type EinfacheFristEingaben } from '../components/forms/einfacheFristTexte';
 import { LocaleProvider } from '../components/locale';
 import { berechneAllgemeineFrist } from '../lib/allgemeineFrist';
 import { hinweisBedingteFeiertage } from '../data/zpoFeiertage';
@@ -155,13 +155,10 @@ let root: Root | null = null;
 async function raeume() {
   if (root) { const r = root; root = null; await act(async () => r.unmount()); }
 }
-afterEach(async () => { await raeume(); vi.useRealTimers(); vi.unstubAllGlobals(); });
-const meldung = (ferien: Ferien): EinfacheFristMeldung => ({
-  ferien, werte: { start: '2026-03-27', laenge: 10, einheit: 'tage', kanton: 'NE' }, beruehrt: [],
-});
-const el = (live?: EinfacheFristMeldung) =>
-  <LocaleProvider><MemoryRouter><AllgemeineFristForm live={live} /></MemoryRouter></LocaleProvider>;
-async function zeige(search: string, live?: EinfacheFristMeldung): Promise<Dom> { return zeigeElement(search, el(live)); }
+afterEach(async () => { await raeume(); vi.unstubAllGlobals(); });
+async function zeige(search: string, oben?: EinfacheFristEingaben): Promise<Dom> {
+  return zeigeElement(search, <LocaleProvider><MemoryRouter><AllgemeineFristForm oben={oben} /></MemoryRouter></LocaleProvider>);
+}
 async function zeigeElement(search: string, element: ReactElement): Promise<Dom> {
   await raeume();
   const { document } = parseHTML('<!doctype html><html><body><div id="app"></div></body></html>');
@@ -181,7 +178,7 @@ async function klick(d: Dom, beschriftung: string) {
 const text = (d: Dom) => d.getElementById('app')!.textContent!.replace(/\s+/g, ' ');
 const NE_Q = '?s=2026-03-27&l=10&e=tage&w=1&f=1&k=NE';
 const RUECK = 'Rückwärts wird nach Art. 77 OR gezählt, nicht nach Art. 90 StPO';
-const WECHSEL = 'Umgestellt auf Art. 77/78 OR';
+const NICHT_STPO = 'Diese Frist-Vorlage rechnet nach Art. 77/78 OR, nicht nach der StPO.';
 const KESB = 'KESB-Beschwerde – 30 Tage';
 
 describe('PDF-Bericht «Allgemein»: Einzahl der Dauer', () => {
@@ -204,29 +201,23 @@ describe('RV-104 · Rückwärts-Tab im StPO-Modus', () => {
   });
 });
 
-describe('RV-104 · Familienrecht-Preset im StPO-Modus kündigt den Regime-Wechsel an', () => {
-  it('Hinweis erst nach dem Klick; im Standard-Modus nie', async () => {
-    const d = await zeige(NE_Q + '&r=s');
-    expect(text(d)).not.toContain(WECHSEL);
-    await klick(d, KESB);
-    expect(text(d)).toContain(WECHSEL);
-    expect(text(d)).toContain('Allgemeine Frist (Art. 77/78 OR)');
-    expect(text(d)).not.toContain('Der einfache Rechner oben');
-    const o = await zeige(NE_Q);
-    await klick(o, KESB);
-    expect(text(o)).not.toContain(WECHSEL);
+// Deklarierte Änderung 25.12.2026: Der Satz hängt an der gewählten Vorlage, nicht mehr daran, was vorher eingestellt war.
+describe('RV-104 · Familienrecht-Preset sagt, dass es nicht nach der StPO rechnet', () => {
+  it('steht, solange die Vorlage gewählt ist, gleich aus welchem Modus und mit welcher Wahl oben', async () => {
+    const oben: EinfacheFristEingaben = { ferien: 'stpo', start: '2026-03-27', laenge: 10, einheit: 'tage', kanton: 'NE' };
+    for (const [q, o] of [[NE_Q + '&r=s', undefined], [NE_Q, undefined], ['', oben]] as const) {
+      const d = await zeige(q, o);
+      expect(text(d), q).not.toContain(NICHT_STPO);
+      await klick(d, KESB);
+      expect(text(d), q).toContain(NICHT_STPO);
+      expect(text(d), q).toContain('Allgemeine Frist (Art. 77/78 OR)');
+      await klick(d, 'Tagesfrist (Kalendertage)');
+      expect(text(d), q).not.toContain(NICHT_STPO);
+    }
   });
-  it('mit «Strafverfahren (StPO)» oben: nennt die Abweichung; ein Regime-Wechsel oben räumt den Hinweis weg', async () => {
-    const d = await zeige('', meldung('stpo'));
-    await klick(d, KESB);
-    expect(text(d)).toContain('Der einfache Rechner oben rechnet weiter nach der StPO.');
-    await act(async () => { root!.render(el(meldung('keine'))); });
-    expect(text(d)).not.toContain(WECHSEL);
-  });
-  it('der im Hinweis empfohlene Weg (Fristart unten wieder auf StPO) räumt ihn weg und rechnet nach StPO', async () => {
+  it('Fristart unten wieder auf StPO: der Satz ist weg, gerechnet wird nach StPO', async () => {
     const d = await zeige(NE_Q + '&r=s');
     await klick(d, KESB);
-    expect(text(d)).toContain(WECHSEL);
     const fristart = d.querySelector('option[value="stpo"]')!.parentElement!;
     await act(async () => {
       // linkedom: `value` hat nur einen Getter — Auswahl über das selected-Attribut (Muster RV-103).
@@ -235,7 +226,7 @@ describe('RV-104 · Familienrecht-Preset im StPO-Modus kündigt den Regime-Wechs
       fristart.dispatchEvent(new d.defaultView.Event('change', { bubbles: true }));
     });
     expect(text(d)).toContain('Strafprozessuale Frist (Art. 90 StPO)');
-    expect(text(d)).not.toContain(WECHSEL);
+    expect(text(d)).not.toContain(NICHT_STPO);
   });
 });
 
@@ -251,194 +242,14 @@ describe('RV-104 · Familienrecht-Preset über die Suche des Tagerechners', () =
     (window.location as unknown as { search: string }).search = '?fp=kesb_beschwerde';
     await act(async () => { treffer.dispatchEvent(new d.defaultView.Event('click', { bubbles: true })); });
   }
-  it('aus dem StPO-Modus: Umstellung auf OR wird angekündigt; aus dem Standard-Modus nicht', async () => {
+  it('aus dem StPO- und dem Standard-Modus: rechnet nach OR und sagt es', async () => {
     for (const [q, sichtbar] of [[NE_Q + '&r=s', true], [NE_Q, false]] as const) {
       const d = await zeigeElement(q, seite);
       expect(text(d).includes('Strafprozessuale Frist (Art. 90 StPO)'), q).toBe(sichtbar);
       await ueberSuche(d);
       expect(text(d), q).toContain('Art. 450b Abs. 1 ZGB: Start = Mitteilung des Entscheids');
       expect(text(d), q).toContain('Allgemeine Frist (Art. 77/78 OR)');
-      expect(text(d).includes(WECHSEL), q).toBe(sichtbar);
+      expect(text(d), q).toContain(NICHT_STPO);
     }
-  });
-});
-
-describe('RV-104 Nachzug · das über ein Preset gewählte Regime bleibt, bis das Regime selbst gewechselt wird', () => {
-  // Soll-Datum, von Hand aus der Norm: KESB-Beschwerde 30 Tage (Art. 450b Abs. 1 ZGB), Ereignis Sa 7.3.2026.
-  // Der Ereignistag zählt nicht (Art. 77 Abs. 1 Ziff. 1 OR; gleich Art. 90 Abs. 1 StPO): 8.–31.3. = 24 Tage,
-  // + 6 Tage → Mo 6.4.2026 = Ostermontag (Ostern 5.4.2026). Kanton NE:
-  //  - Standard-Regime (Art. 78 Abs. 1 OR, «staatlich anerkannter Feiertag»): der Ostermontag ist in NE nur
-  //    Schliesstag der Verwaltung, die Gleichstellung ist hierfür nicht belegt → Ende 06.04.2026.
-  //  - Art. 90 Abs. 2 StPO i.V.m. LI-CPP NE Art. 9a (Schliesstag = Feiertag) → Ende 07.04.2026 (einen Tag zu spät).
-  const OR_ENDE = '06.04.2026';
-  const STPO_ENDE = '07.04.2026';
-  const OR_TITEL = 'Allgemeine Frist (Art. 77/78 OR)';
-  const STPO_TITEL = 'Strafprozessuale Frist (Art. 90 StPO)';
-  const OBEN_STPO = 'Der einfache Rechner oben rechnet weiter nach der StPO.';
-  /** Router wie im Browser: `navigate` ändert window.location sofort, vor dem Neurendern (MemoryRouter tut das nicht). */
-  function Browser({ children }: { children: ReactNode }) {
-    const [ort, setOrt] = useState<{ pathname: string; search: string; hash: string }>({ pathname: '/rechner/tagerechner', search: '', hash: '' });
-    const [navigator] = useState(() => {
-      const gehe = (to: unknown) => {
-        const neu = { ...(to as typeof ort) };
-        Object.assign(window.location, { search: neu.search, hash: neu.hash });
-        setOrt(neu);
-      };
-      return { createHref: () => '', go: () => {}, push: gehe, replace: gehe };
-    });
-    return <Router location={ort} navigator={navigator}>{children}</Router>;
-  }
-  async function seite(): Promise<Dom> {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date(2026, 2, 7, 10, 0, 0));
-    return zeigeElement('', <LocaleProvider><Browser><RechnerTagerechner /></Browser></LocaleProvider>);
-  }
-  const wert = (e: Element, value: string) => {
-    const props = (e as unknown as Record<string, { onChange: (x: unknown) => void }>)[Object.keys(e).find((k) => k.startsWith('__reactProps'))!];
-    return act(async () => { props.onChange({ target: { value } }); });
-  };
-  const oben = {
-    regime: async (d: Dom, code: Ferien) => {
-      const radio = d.querySelector(`input[name="einfache-frist-ferien"][value="${code}"]`) as HTMLInputElement;
-      radio.checked = true;
-      await act(async () => { radio.dispatchEvent(new d.defaultView.Event('click', { bubbles: true })); });
-    },
-    kanton: (d: Dom, k: string) => wert(d.querySelector('select option[value="NE"]')!.parentElement!, k),
-    laenge: (d: Dom, n: number) => wert(d.querySelectorAll('input[type="number"]')[0], String(n)),
-  };
-  async function suche(d: Dom, label: string) {
-    await wert(d.getElementById('preset-suche')!, label);
-    const treffer = [...d.querySelectorAll('li button')].find((b) => b.textContent!.startsWith(label))!;
-    await act(async () => { treffer.dispatchEvent(new d.defaultView.Event('click', { bubbles: true })); });
-  }
-  const unten = (d: Dom) => { const t = text(d); return t.slice(t.indexOf('Mit Vorauswahl')); };
-  const ende = (d: Dom) => /Fristende \(dies ad quem\)\s*(\d\d\.\d\d\.\d{4}) · 24\.00 Uhr/.exec(unten(d))?.[1];
-  const wege = [['Suche', suche], ['Chip', klick]] as const;
-
-  it('oben StPO → KESB-Preset → oben Kanton NE: unten weiter 06.04.2026 nach OR (nicht 07.04.2026 nach StPO), Hinweis bleibt', async () => {
-    for (const [weg, waehle] of wege) {
-      const d = await seite();
-      await oben.regime(d, 'stpo');
-      expect(unten(d), weg).toContain(STPO_TITEL);
-      await waehle(d, KESB);
-      expect(unten(d), weg).toContain(WECHSEL);
-      await oben.kanton(d, 'NE');
-      expect(ende(d), weg).toBe(OR_ENDE);
-      expect(unten(d), weg).toContain(OR_TITEL);
-      expect(unten(d), weg).not.toContain(STPO_TITEL);
-      expect(unten(d), weg).toContain(WECHSEL);
-      expect(unten(d), weg).toContain(OBEN_STPO);
-      // zweite Änderung oben (gleiches Regime): weiterhin OR
-      await oben.kanton(d, 'ZH');
-      await oben.kanton(d, 'NE');
-      expect(ende(d), weg).toBe(OR_ENDE);
-    }
-  });
-  it('vorher oben eingegebene Länge (20) überschreibt die 30 Tage des Presets bei der Kantonsänderung nicht', async () => {
-    for (const [weg, waehle] of wege) {
-      const d = await seite();
-      await oben.laenge(d, 20);
-      await oben.regime(d, 'stpo');
-      await waehle(d, KESB);
-      await oben.kanton(d, 'NE');
-      expect(ende(d), weg).toBe(OR_ENDE);
-    }
-  });
-  it('oben die Länge (31 Tage) geändert: das Preset behält 30 Tage und OR, beide Abweichungen stehen da', async () => {
-    for (const [weg, waehle] of wege) {
-      const d = await seite();
-      await oben.kanton(d, 'NE');
-      await oben.regime(d, 'stpo');
-      await waehle(d, KESB);
-      await oben.laenge(d, 31);
-      expect(ende(d), weg).toBe(OR_ENDE);
-      expect(unten(d), weg).toContain('oben «Strafverfahren (StPO)», hier Art. 77/78 OR; Dauer oben 31 Tage, hier 30 Tage');
-      expect(unten(d), weg).toContain(WECHSEL);
-    }
-  });
-  it('Regime-Wechsel oben im selben Reiter ändert das Preset nicht (weiter OR, mit Hinweis); über den Reiter ZPO fällt es weg', async () => {
-    for (const zwischen of ['keine', 'vwvg', 'zpo'] as const) {
-      for (const [weg, waehle] of wege) {
-        const d = await seite();
-        await oben.kanton(d, 'NE');
-        await oben.regime(d, 'stpo');
-        await waehle(d, KESB);
-        await oben.regime(d, zwischen);
-        await oben.regime(d, 'stpo');
-        const neu = zwischen === 'zpo'; // Formular neu geöffnet: StPO und 10 Tage wie oben
-        expect(unten(d), `${weg} ${zwischen}`).toContain(neu ? STPO_TITEL : OR_TITEL);
-        expect(unten(d).includes(WECHSEL), `${weg} ${zwischen}`).toBe(!neu);
-        expect(ende(d), `${weg} ${zwischen}`).toBe(neu ? '17.03.2026' : OR_ENDE);
-        // Der im Hinweis genannte Weg: Fristart unten auf StPO, die 30 Tage des Presets bleiben.
-        if (!neu) {
-          await wert(d.querySelector('option[value="vertraglich"]')!.parentElement!, 'stpo');
-          expect(ende(d), `${weg} ${zwischen}`).toBe(STPO_ENDE);
-          expect(unten(d), `${weg} ${zwischen}`).not.toContain(WECHSEL);
-        }
-      }
-    }
-  });
-  it('oben ZPO → KESB-Preset → oben Kanton: der Tab bleibt «Allgemein», nicht zurück zur ZPO', async () => {
-    const d = await seite();
-    await oben.regime(d, 'zpo');
-    expect(unten(d)).not.toContain(OR_TITEL);
-    await suche(d, KESB);
-    await oben.kanton(d, 'NE');
-    expect(unten(d)).toContain(OR_TITEL);
-    expect(unten(d)).toContain('Art. 450b Abs. 1 ZGB: Start = Mitteilung des Entscheids');
-  });
-  it('Tab von Hand gewechselt und zurück: unten gilt wieder die StPO wie oben, auch nach einer Kantonsänderung', async () => {
-    const d = await seite();
-    await oben.regime(d, 'stpo');
-    await klick(d, 'Zivilprozess (ZPO)');
-    await klick(d, 'Allgemein (Vertrag/OR)');
-    await oben.kanton(d, 'NE');
-    expect(unten(d)).toContain(STPO_TITEL);
-    expect(unten(d)).not.toContain(OR_TITEL);
-  });
-  it('zweites Familien-Preset (Suche nach Suche, Suche nach Chip, Chip nach Suche): der Hinweis bleibt', async () => {
-    const ZWEITES = 'Vaterschaftsklage der Mutter – 1 Jahr';
-    for (const [erst, zweit] of [[suche, suche], [klick, suche], [suche, klick]] as const) {
-      const d = await seite();
-      await oben.regime(d, 'stpo');
-      await erst(d, KESB);
-      await zweit(d, ZWEITES);
-      expect(unten(d)).toContain('Art. 263 Abs. 1 Ziff. 1 ZGB: Start = Geburt');
-      expect(unten(d)).toContain(WECHSEL);
-    }
-  });
-  it('Mechanik-Preset über die Suche: Tagesfrist bleibt im StPO-Modus (kein Hinweis); «ohne Verschiebung» wechselt mit Hinweis', async () => {
-    const d = await seite();
-    await oben.regime(d, 'stpo');
-    await suche(d, 'Tagesfrist (Kalendertage)');
-    expect(unten(d)).toContain(STPO_TITEL);
-    expect(unten(d)).not.toContain(WECHSEL);
-    await suche(d, 'Kalendertage ohne Verschiebung');
-    expect(unten(d)).toContain(OR_TITEL);
-    expect(unten(d)).toContain(WECHSEL);
-  });
-  it('Chip ohne eigene Länge («Tagesfrist») schützt die Länge nicht: die Regime-Wahl oben füllt sie (10 Tage → 17.03.2026)', async () => {
-    const d = await seite();
-    await klick(d, 'Tagesfrist (Kalendertage)');
-    await oben.regime(d, 'keine');
-    expect(ende(d)).toBe('17.03.2026');
-  });
-  it('Hinweis gehört zum Preset: nach Tab-Wechsel von Hand (ZPO → Allgemein) steht er nicht mehr', async () => {
-    const d = await seite();
-    await oben.regime(d, 'stpo');
-    await suche(d, KESB);
-    expect(unten(d)).toContain(WECHSEL);
-    await klick(d, 'Zivilprozess (ZPO)');
-    await klick(d, 'Allgemein (Vertrag/OR)');
-    expect(unten(d)).toContain(STPO_TITEL);
-    expect(unten(d)).not.toContain(WECHSEL);
-  });
-  it('oben StPO, Tab ZPO offen: auch von dort kündigt das Familien-Preset an, dass es nicht nach der StPO rechnet', async () => {
-    const d = await seite();
-    await oben.regime(d, 'stpo');
-    await klick(d, 'Zivilprozess (ZPO)');
-    await suche(d, KESB);
-    expect(unten(d)).toContain(OR_TITEL);
-    expect(unten(d)).toContain(WECHSEL);
   });
 });
