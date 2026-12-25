@@ -81,7 +81,7 @@ describe('Reiterleiste — sichtbare Reiter + client-only Überlauf-Blatt', () =
     // Der Trigger trägt Dialog-Semantik und ist zu; die Zahl nennt ALLE Reiter.
     expect(out).toContain('aria-haspopup="dialog"');
     expect(out).toContain('aria-expanded="false"');
-    expect(out).toContain('aria-label="Alle 3 offenen Reiter"');
+    expect(out).toContain('aria-label="Alle 3 offenen Reiter, 3 offen"');
     expect(out).toContain('>3 offen<');
   });
 });
