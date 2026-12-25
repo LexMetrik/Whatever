@@ -301,6 +301,10 @@ describe('Mehrfach-Status 0 und 3: alle 12 Erlasse gelten (Endpoint-Antworten vo
     expect(w.text).toContain('[inForceStatus 0,3 widersprüchlich');
   });
 
+  it('SR 818.102: jede künftige Fassung steht trotz zweier Status-Zeilen nur einmal in der Meldung', () => {
+    expect(waechter('818.102', 'cc/2020/711', '2024-07-01', ABRUF).text).toContain('angekündigt: 2028-01-01, 2032-01-01 [');
+  });
+
   it('nach Ablauf (SR 861, Ende 2026-12-31) melden beide «nicht mehr in Kraft»', async () => {
     const r = await loeseSr('861', '2027-01-01', endpointAttrappe('861').fetchImpl);
     expect(r).toMatchObject({ ok: false, grund: expect.stringContaining('nicht mehr in Kraft') });

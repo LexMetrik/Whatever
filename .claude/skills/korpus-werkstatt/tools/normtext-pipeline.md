@@ -112,9 +112,8 @@ name | eli | konsolidierung(YYYYMMDD) | html-N | pflicht-anker(kommagetrennt) | 
 ```
 
 - **`html-N`:** Suffix-Index der Filestore-Variante. **`N=0` → Datei OHNE
-  `-N`-Suffix** (URL-Zusammensetzung im `for e in "${EINTRAEGE[@]}"`-Loop); bei
-  Misserfolg probiert der Lauf `-1 … -5` automatisch durch (der Fallback-Loop
-  «andere html-N-Varianten probieren»).
+  `-N`-Suffix** (URL-Zusammensetzung im `for e in "${EINTRAEGE[@]}"`-Loop). Kein
+  Fallback auf andere N: ein falsches N ist rot.
 - **Grössen-Schwelle 20 kB** (`groesse -lt 20000` im selben Loop): kleinere
   Antworten sind SPA-Shell/Fehlerseiten (~9 kB) ohne Anker; der kleinste echte
   Cache ist GebV-HReg mit ~30 kB.

@@ -166,7 +166,8 @@ export function parseKonsolidierungen(bindings: SparqlBinding[]): Map<string, Ko
   for (const b of bindings) {
     const eli = b.abstract.value.replace('https://fedlex.data.admin.ch/eli/', '');
     const befund = map.get(eli) ?? { daten: [], noLonger: null, status: [], endApp: null };
-    befund.daten.push(b.date.value.slice(0, 10));
+    const datum = b.date.value.slice(0, 10);
+    if (!befund.daten.includes(datum)) befund.daten.push(datum); // Mehrfach-Status vervielfacht die Zeilen
     if (b.status?.value) {
       const code = b.status.value.replace(STATUS_BASIS, '');
       if (!befund.status.includes(code)) befund.status.push(code);
