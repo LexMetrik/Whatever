@@ -3356,7 +3356,7 @@
    },
    {
     "beschreibung": "Schritt 2 – Beginn des Zinsenlaufs",
-    "zwischenergebnis": "Mahnung (Art. 102 Abs. 1 OR): der Zins läuft ab Erhalt der Mahnung (15.01.2025).",
+    "zwischenergebnis": "Mahnung, eingetroffen am 15.01.2025 (Art. 102 Abs. 1 OR): der Zins läuft ab dem Folgetag 16.01.2025.",
     "normen": [
      {
       "artikel": "Art. 102 OR",
@@ -3365,6 +3365,13 @@
      {
       "artikel": "Art. 104 Abs. 1 OR",
       "bemerkung": "5 % pro Jahr (dispositiv)"
+     }
+    ],
+    "rechtsprechung": [
+     {
+      "aktenzeichen": "BGer 4A_58/2019",
+      "aussage": "Der Verzugszins läuft ab dem Tag nach dem Eintreffen der Mahnung oder nach der Zustellung der Klage.",
+      "verifiziert": false
      }
     ]
    },
@@ -3379,7 +3386,7 @@
     ]
    },
    {
-    "beschreibung": "Periode 15.01.2025 – 20.02.2026 (401 Tage)",
+    "beschreibung": "Zins vom 16.01.2025 bis und mit 20.02.2026 (401 Tage)",
     "zwischenergebnis": "CHF 10'000.00 × 5 % × 401/365 = CHF 549.32 (tatsächliche Tage / 365 (wie Zürcher Gerichtsrechner)).",
     "normen": [
      {
@@ -3390,7 +3397,7 @@
    },
    {
     "beschreibung": "Ergebnis – Aufstellung",
-    "zwischenergebnis": "Aufgelaufener Verzugszins gesamt: CHF 549.32. Offenes Kapital: CHF 10'000.00. Total offen: CHF 10'549.32.",
+    "zwischenergebnis": "Aufgelaufener Verzugszins gesamt: CHF 549.32. Offenes Kapital: CHF 10'000.00. Total offen: CHF 10'549.32. Gerechnet wird mit ungerundeten Zwischenwerten; erst das Ergebnis wird kaufmännisch auf den Rappen gerundet (ab einem halben Rappen auf).",
     "normen": [
      {
       "artikel": "Art. 104 Abs. 1 OR",
@@ -3404,7 +3411,7 @@
    }
   ],
   "annahmen": [
-   "Erster Zinstag = Verzugsbeginn (Konvention: Anzahl Tage = Stichtag − erster Zinstag).",
+   "Erster Zinstag: 16.01.2025. Letzter Zinstag: der Stichtag bzw. der Tag der Zahlung; er zählt mit. Das Gesetz regelt die Zählung des letzten Tages nicht ausdrücklich.",
    "Geschuldeter Kapitalbetrag als Zinsbasis; aufgelaufene Zinsen werden separat geführt und nicht verzinst."
   ],
   "warnungen": [
@@ -3419,14 +3426,6 @@
    {
     "artikel": "Art. 104 Abs. 1 OR",
     "bemerkung": "5 % pro Jahr (dispositiv)"
-   },
-   {
-    "artikel": "Art. 104 Abs. 2 OR",
-    "bemerkung": "höherer vertraglicher Zins"
-   },
-   {
-    "artikel": "Art. 104 Abs. 3 OR",
-    "bemerkung": "kaufmännischer Bankdiskonto"
    },
    {
     "artikel": "Art. 102 OR",
@@ -3445,13 +3444,13 @@
     "bemerkung": "weiterer Verzugsschaden"
    }
   ],
-  "ersterZinstag": "15.01.2025",
+  "ersterZinstag": "16.01.2025",
   "stichtag": "20.02.2026",
   "methode": "act365",
   "tageTotal": 401,
   "segmente": [
    {
-    "von": "15.01.2025",
+    "von": "16.01.2025",
     "bis": "20.02.2026",
     "tage": 401,
     "kapital": 10000,
@@ -3496,7 +3495,7 @@
    },
    {
     "beschreibung": "Schritt 2 – Beginn des Zinsenlaufs",
-    "zwischenergebnis": "Mahnung (Art. 102 Abs. 1 OR): der Zins läuft ab Erhalt der Mahnung (15.01.2025).",
+    "zwischenergebnis": "Mahnung, eingetroffen am 15.01.2025 (Art. 102 Abs. 1 OR): der Zins läuft ab dem Folgetag 16.01.2025.",
     "normen": [
      {
       "artikel": "Art. 102 OR",
@@ -3505,6 +3504,13 @@
      {
       "artikel": "Art. 104 Abs. 1 OR",
       "bemerkung": "5 % pro Jahr (dispositiv)"
+     }
+    ],
+    "rechtsprechung": [
+     {
+      "aktenzeichen": "BGer 4A_58/2019",
+      "aussage": "Der Verzugszins läuft ab dem Tag nach dem Eintreffen der Mahnung oder nach der Zustellung der Klage.",
+      "verifiziert": false
      }
     ]
    },
@@ -3519,7 +3525,7 @@
     ]
    },
    {
-    "beschreibung": "Periode 15.01.2025 – 01.07.2025 (167 Tage)",
+    "beschreibung": "Zins vom 16.01.2025 bis und mit 01.07.2025 (167 Tage)",
     "zwischenergebnis": "CHF 10'000.00 × 5 % × 167/365 = CHF 228.77 (tatsächliche Tage / 365 (wie Zürcher Gerichtsrechner)).",
     "normen": [
      {
@@ -3550,7 +3556,7 @@
     ]
    },
    {
-    "beschreibung": "Periode 01.07.2025 – 20.02.2026 (234 Tage)",
+    "beschreibung": "Zins vom 02.07.2025 bis und mit 20.02.2026 (234 Tage)",
     "zwischenergebnis": "CHF 6'228.77 × 5 % × 234/365 = CHF 199.66 (tatsächliche Tage / 365 (wie Zürcher Gerichtsrechner)).",
     "normen": [
      {
@@ -3561,7 +3567,7 @@
    },
    {
     "beschreibung": "Ergebnis – Aufstellung",
-    "zwischenergebnis": "Aufgelaufener Verzugszins gesamt: CHF 428.43, davon durch Teilzahlungen getilgt CHF 228.77, offen CHF 199.66. Offenes Kapital: CHF 6'228.77. Total offen: CHF 6'428.43.",
+    "zwischenergebnis": "Aufgelaufener Verzugszins gesamt: CHF 428.43, davon durch Teilzahlungen getilgt CHF 228.77, offen CHF 199.66. Offenes Kapital: CHF 6'228.77. Total offen: CHF 6'428.43. Gerechnet wird mit ungerundeten Zwischenwerten; erst das Ergebnis wird kaufmännisch auf den Rappen gerundet (ab einem halben Rappen auf).",
     "normen": [
      {
       "artikel": "Art. 104 Abs. 1 OR",
@@ -3575,7 +3581,8 @@
    }
   ],
   "annahmen": [
-   "Erster Zinstag = Verzugsbeginn (Konvention: Anzahl Tage = Stichtag − erster Zinstag).",
+   "Erster Zinstag: 16.01.2025. Letzter Zinstag: der Stichtag bzw. der Tag der Zahlung; er zählt mit. Das Gesetz regelt die Zählung des letzten Tages nicht ausdrücklich.",
+   "Am Tag einer Teilzahlung läuft der Zins noch auf dem bisherigen Kapital, ab dem Folgetag auf dem Restkapital. Ein neuer Zinssatz gilt ab dem angegebenen Tag.",
    "Geschuldeter Kapitalbetrag als Zinsbasis; aufgelaufene Zinsen werden separat geführt und nicht verzinst."
   ],
   "warnungen": [
@@ -3590,14 +3597,6 @@
    {
     "artikel": "Art. 104 Abs. 1 OR",
     "bemerkung": "5 % pro Jahr (dispositiv)"
-   },
-   {
-    "artikel": "Art. 104 Abs. 2 OR",
-    "bemerkung": "höherer vertraglicher Zins"
-   },
-   {
-    "artikel": "Art. 104 Abs. 3 OR",
-    "bemerkung": "kaufmännischer Bankdiskonto"
    },
    {
     "artikel": "Art. 102 OR",
@@ -3616,13 +3615,13 @@
     "bemerkung": "weiterer Verzugsschaden"
    }
   ],
-  "ersterZinstag": "15.01.2025",
+  "ersterZinstag": "16.01.2025",
   "stichtag": "20.02.2026",
   "methode": "act365",
   "tageTotal": 401,
   "segmente": [
    {
-    "von": "15.01.2025",
+    "von": "16.01.2025",
     "bis": "01.07.2025",
     "tage": 167,
     "kapital": 10000,
@@ -3630,7 +3629,7 @@
     "zins": 228.77
    },
    {
-    "von": "01.07.2025",
+    "von": "02.07.2025",
     "bis": "20.02.2026",
     "tage": 234,
     "kapital": 6228.77,
@@ -13937,7 +13936,7 @@
     },
     {
      "bausteinId": "MA_verzug_mahnung",
-     "begruendung": "Verzugseintritt durch Mahnung bei fälliger Verbindlichkeit; der ausdrückliche Satz stellt klar, dass die Zahlungsfrist kein Zuwarten mit den Verzugsfolgen bedeutet (Konsistenz mit dem Verzugszins-Rechner: Zins ab Erhalt der Mahnung).",
+     "begruendung": "Verzugseintritt durch Mahnung bei fälliger Verbindlichkeit; der ausdrückliche Satz stellt klar, dass die Zahlungsfrist kein Zuwarten mit den Verzugsfolgen bedeutet (Konsistenz mit dem Verzugszins-Rechner: Zins ab dem Folgetag des Eintreffens).",
      "norm": "Art. 102 Abs. 1 OR"
     },
     {
@@ -14209,7 +14208,7 @@
     },
     {
      "bausteinId": "MA_verzug_mahnung",
-     "begruendung": "Verzugseintritt durch Mahnung bei fälliger Verbindlichkeit; der ausdrückliche Satz stellt klar, dass die Zahlungsfrist kein Zuwarten mit den Verzugsfolgen bedeutet (Konsistenz mit dem Verzugszins-Rechner: Zins ab Erhalt der Mahnung).",
+     "begruendung": "Verzugseintritt durch Mahnung bei fälliger Verbindlichkeit; der ausdrückliche Satz stellt klar, dass die Zahlungsfrist kein Zuwarten mit den Verzugsfolgen bedeutet (Konsistenz mit dem Verzugszins-Rechner: Zins ab dem Folgetag des Eintreffens).",
      "norm": "Art. 102 Abs. 1 OR"
     },
     {
@@ -23046,7 +23045,7 @@
  "absatz:miet:ordentlich": "Das Mietverhältnis endet am 30.09.2026. Der angestrebte Termin 31.03.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026. Massgebend sind Art. 266c OR, Art. 266a OR, Art. 77 OR, Art. 78 OR.",
  "absatz:verj:or127": "Nicht verjährt: Die Verjährung tritt mit unbenütztem Ablauf des 15.03.2030 ein. Massgebend sind Art. 127 OR, Art. 130 Abs. 1 OR, Art. 132 OR, Art. 78 OR, Art. 142 OR.",
  "absatz:gewaehr:neu": "Mängelrüge «sofort» – Richtwert bis 08.04.2026 (sicher: 04.04.2026, äusserstens: 12.04.2026). Verjährung der Mängelrechte: 2 Jahre, bis 01.03.2028. Massgebend sind Art. 197 OR, Art. 201 OR, Art. 210 OR, Art. 132 OR, Art. 142 OR.",
- "absatz:verzug:einfach": "Verzugszins: CHF 549.32 (5 % auf CHF 10'000.00 für 401 Tage). Total inkl. Kapital: CHF 10'549.32. Massgebend sind Art. 104 Abs. 1 OR, Art. 104 Abs. 2 OR, Art. 104 Abs. 3 OR, Art. 102 OR, Art. 85 OR, Art. 105 Abs. 3 OR u. a.",
+ "absatz:verzug:einfach": "Verzugszins: CHF 549.32 (5 % auf CHF 10'000.00 für 401 Tage). Total inkl. Kapital: CHF 10'549.32. Massgebend sind Art. 104 Abs. 1 OR, Art. 102 OR, Art. 85 OR, Art. 105 Abs. 3 OR, Art. 106 OR.",
  "absatz:lohn:bs": "Lohnfortzahlung bis und mit 15.04.2026 (3 Monate). Massgebend sind Art. 324a Abs. 1 OR, Art. 324a Abs. 2 OR, Art. 324a Abs. 3 OR, Art. 324a Abs. 4 OR, Art. 362 OR.",
  "absatz:erb:ehegatte2kinder": "Verfügbare Quote: 1/2. Ehegatte/Partner: Erbteil 1/2, Pflichtteil 1/4 · Kind 1: Erbteil 1/4, Pflichtteil 1/8 · Kind 2: Erbteil 1/4, Pflichtteil 1/8. Massgebend sind Art. 457 ZGB, Art. 462 ZGB, Art. 470 ZGB, Art. 471 ZGB, Art. 15 SchlT ZGB.",
  "absatz:bger:zivil:50k": "Beschwerde in Zivilsachen: zulässig · Frist 30 Tage mit Stillstand · I. zivilrechtliche Abteilung. Massgebend sind Art. 33 BGerR, Art. 90 BGG, Art. 74 Abs. 1 BGG, Art. 100 Abs. 1 BGG, Art. 46 BGG.",

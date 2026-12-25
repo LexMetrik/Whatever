@@ -10,10 +10,13 @@ import type { ReactElement } from 'react';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { LocaleProvider } from '../components/locale';
+import { RechnerInkassoStrecke } from '../pages/RechnerInkassoStrecke';
 import { RechnerKuendigung } from '../pages/RechnerKuendigung';
 import { RechnerMietrecht } from '../pages/RechnerMietrecht';
 import { RechnerTagerechner } from '../pages/RechnerTagerechner';
+import { RechnerTeuerung } from '../pages/RechnerTeuerung';
 import { RechnerVerjaehrung } from '../pages/RechnerVerjaehrung';
+import { RechnerVerzugszins } from '../pages/RechnerVerzugszins';
 import { describe, expect, it } from 'vitest';
 import { BEKANNTE_FEHLER, BEKANNTER_FEHLER_TITEL, bekannteFehlerFuer } from '../lib/bekannteFehler';
 import { ALLE_KARTEN } from '../lib/startseiteConfig';
@@ -141,6 +144,18 @@ describe('WARNHINWEIS · echte Seiten (Vorgabewerte tragen schon ein Ergebnis)',
     const verj = seite(RechnerVerjaehrung, '/rechner/verjaehrung');
     expect(verj).toContain('id="lc-ergebnis');
     expect(verj).not.toContain(BEKANNTER_FEHLER_TITEL);
+  });
+
+  it('Verzugszins, Inkasso-Strecke und Teuerung rechnen und tragen keinen Hinweis mehr (RV-29, RV-80 behoben)', () => {
+    for (const [C, pfad] of [
+      [RechnerVerzugszins, '/rechner/verzugszins'],
+      [RechnerInkassoStrecke, '/rechner/inkasso-strecke'],
+      [RechnerTeuerung, '/rechner/teuerung'],
+    ] as const) {
+      const html = seite(C, pfad);
+      expect(html, pfad).toContain('id="lc-ergebnis');
+      expect(html, pfad).not.toContain(BEKANNTER_FEHLER_TITEL);
+    }
   });
 });
 

@@ -65,7 +65,7 @@
     ],
     "category_name": "Verordnung des Parlaments (Dekret)",
     "original_url_de": "https://www.gesetzessammlung.bs.ch/data/152.110/de",
-    "version_active_since": "2025-12-18"
+    "version_active_since": "2026-12-17"
   },
   {
     "systematic_number": "153.260",
@@ -113,6 +113,17 @@
     "category_name": "Gesetz",
     "original_url_de": "https://www.gesetzessammlung.bs.ch/data/164.100/de",
     "version_active_since": "2026-09-01"
+  },
+  {
+    "systematic_number": "166.100",
+    "title_de": "Gesetz betreffend die Pensionskasse Basel-Stadt",
+    "keywords_de": [
+      "Pensionskassengesetz",
+      "PKG"
+    ],
+    "category_name": "Gesetz",
+    "original_url_de": "https://www.gesetzessammlung.bs.ch/data/166.100/de",
+    "version_active_since": "2016-01-01"
   },
   {
     "systematic_number": "170.100",

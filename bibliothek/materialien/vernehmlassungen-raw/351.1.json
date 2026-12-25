@@ -88,22 +88,32 @@
     },
     "status": {
       "type": "uri",
-      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/1"
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/2"
     },
     "titelDe": {
       "type": "literal",
       "xml:lang": "de",
-      "value": "Vorentwurf zum Bundesgesetz über die Änderung von Bundesgesetzen im Rahmen der Umsetzung des Schengen-Besitzstands im Bereich Datenschutz"
+      "value": "Bundesgesetz über die Änderungen von Bundesgesetzen im Rahmen der Umsetzung des Schengen-Acquis im Bereich des Datenschutzes"
     },
     "titelFr": {
       "type": "literal",
       "xml:lang": "fr",
-      "value": "Avant-projet de loi fédérale sur la modification de lois fédérales dans le cadre de l’application de l’acquis de Schengen dans le domaine de la protection des données personnelles"
+      "value": "Loi fédérale sur la modification de lois fédérales dans le cadre de l’application de l’acquis de Schengen dans le domaine de la protection des données personnelles"
     },
     "titelIt": {
       "type": "literal",
       "xml:lang": "it",
-      "value": "Progetto preliminare di una legge federale sulla modificazione di leggi federali nell'ambito dell'attuazione dell'acquis di Schengen in materia di protezione dei dati personali"
+      "value": "Legge federale sulla modificazione di leggi federali nell’ambito dell’applicazione dell’acquis di Schengen in materia di protezione dei dati personali"
+    },
+    "start": {
+      "type": "literal",
+      "datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "value": "2026-12-11"
+    },
+    "ende": {
+      "type": "literal",
+      "datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "value": "2027-04-02"
     }
   },
   {

@@ -211,8 +211,8 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
     }
   ],
   "rechtsprechungLeitentscheide": 1340,
-  "materialien": 1690,
-  "materialienGesetzgebung": 1363,
+  "materialien": 1699,
+  "materialienGesetzgebung": 1372,
   "materialienErlaeuterungen": 327,
   "materialienBehoerden": [
     {
@@ -267,21 +267,21 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
       "id": "BUND",
       "kuerzel": "Bund",
       "name": "Bund (Vernehmlassungen)",
-      "anzahl": 836
+      "anzahl": 843
     },
     {
       "id": "BS-GR",
       "kuerzel": "GR BS",
       "name": "Grosser Rat des Kantons Basel-Stadt",
-      "anzahl": 118
+      "anzahl": 120
     }
   ],
   "rechner": 23,
   "vorlagen": 26,
   "standGesetze": "2026-12-24",
   "standRechtsprechung": "2026-10-04",
-  "standMaterialien": "2026-11-01",
+  "standMaterialien": "2026-12-25",
   "juengsterGesetzStand": "2026-12-18",
   "juengsterEntscheid": "2026-10-01",
-  "juengsteMaterialie": "2026-11-01"
+  "juengsteMaterialie": "2026-12-25"
 };

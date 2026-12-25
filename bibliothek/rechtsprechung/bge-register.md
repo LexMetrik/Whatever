@@ -1,8 +1,8 @@
 # Rechtsprechungs-Register — alle zitierten Bundesgerichtsentscheide
 
-Generiert: `npx vite-node scripts/bge-register-generieren.ts` · Stand 2026-10-03
+Generiert: `npx vite-node scripts/bge-register-generieren.ts` · Stand 2026-12-25
 
-**Quelle + Stand:** SSoT ist `src/data/verifikation.ts` (93 Einträge);
+**Quelle + Stand:** SSoT ist `src/data/verifikation.ts` (94 Einträge);
 Links deterministisch aus `src/lib/bge.ts`. **URL-Schemata empirisch verifiziert**
 (§7, WebFetch 2026-06-10): BGE → ATF-Permalink der amtlichen Sammlung (bger.ch, zeigt
 den Entscheid direkt; Stichprobe BGE 139 III 78); BGer-Urteile → Suchlink der
@@ -27,7 +27,7 @@ Linkschema zweifach geprüft (Stichproben + Suite). Die Spalte Status zeigt:
 - **verifiziert** — Davids fachliche Abnahme (`verifiziert: true`). Sie wird nie
   automatisch gesetzt, auch nicht nach bestandener Quellenprüfung.
 
-## Register (93 Entscheide)
+## Register (94 Entscheide)
 
 | Aktenzeichen | Aussage (Register) | Link | Fundorte (produktiver Code) | Status |
 |---|---|---|---|---|
@@ -41,7 +41,7 @@ Linkschema zweifach geprüft (Stichproben + Suite). Die Spalte Status zeigt:
 | BGer 4A_413/2012 | Rechtsbegehren und Streitgegenstand des Schlichtungsgesuchs fixieren den Streitgegenstand und rahmen die spätere Klage. | [Suche](https://www.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=simple_query&query_words=4A_413%2F2012) | src/data/verifikation.ts · src/lib/vorlagen/schlichtungsgesuchBs.ts | zu verifizieren |
 | BGer 4A_5/2025 | Festhalten an BGE 78 II 230: kein einseitiger Verzicht des Arbeitgebers zur Befreiung von der Karenzentschädigung (Urteil vom 26.6.2025). | [Suche](https://www.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=simple_query&query_words=4A_5%2F2025) | src/data/verifikation.ts · src/lib/vorlagen/arbeitsvertrag.ts · src/pages/VorlageArbeitsvertrag.tsx | zu verifizieren |
 | BGer 4A_514/2007 | Zinsen wachsen linear auf dem Kapital; keine Zinseszinsen, auch nicht im Prozess. | [Suche](https://www.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=simple_query&query_words=4A_514%2F2007) | src/data/verifikation.ts | zu verifizieren |
-| BGer 4A_58/2019 | Tritt Verzug ohne Mahnung ein (bestimmter Verfalltag, Art. 102 Abs. 2 OR), läuft der Zins umgehend. | [Suche](https://www.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=simple_query&query_words=4A_58%2F2019) | src/data/verifikation.ts | zu verifizieren |
+| BGer 4A_58/2019 | Der Verzugszins läuft ab dem Tag nach dem Eintreffen der Mahnung oder nach der Zustellung der Klage. | [Suche](https://www.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=simple_query&query_words=4A_58%2F2019) | src/data/verifikation.ts · src/lib/verzugszins.ts | Quelle geprüft (Session 25.12.2026, E. 4.1, Urteil vom 13.1.2020) · fachliche Abnahme offen |
 | BGer 4C.250/2006 | Nebenkosten müssen im Mietvertrag selbst besonders aufgeführt sein (Art. 257a Abs. 2 OR); eine Auflistung nur in AGB genügt nicht. | [Suche](https://www.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=simple_query&query_words=4C.250%2F2006) | src/data/verifikation.ts · src/lib/vorlagen/mietvertrag.ts | zu verifizieren |
 | BGer 4C.375/2000 | Wichtiger Grund (Art. 266g OR) bejaht bei panikartigen Angstzuständen nach Einbruch (ernsthafte Krankheit); Ende unter Wahrung der gesetzlichen Frist. | [Suche](https://www.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=simple_query&query_words=4C.375%2F2000) | src/data/verifikation.ts · src/lib/bge.ts | zu verifizieren |
 | BGer 4D_25/2010 | Rüge 2–3 Kalendertage nach sicherer Kenntnis des Mangels ist sicher rechtzeitig. | [Suche](https://www.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=simple_query&query_words=4D_25%2F2010) | src/data/verifikation.ts | zu verifizieren |
@@ -112,6 +112,7 @@ Linkschema zweifach geprüft (Stichproben + Suite). Die Spalte Status zeigt:
 | BGE 143 III 21 | Schwangerschaftsbeginn (Befruchtung) als Anfangstag der Sperrfrist. | [Entscheid](https://www.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F143-III-21%3Ade&lang=de&type=show_document) | src/data/verifikation.ts · src/lib/sperrfristen.ts | zu verifizieren |
 | BGE 143 III 38 | Altrechtlich (vor 2025): für die Aberkennungsklage galten die Betreibungsferien; Auslöser ist eine Betreibungshandlung. | [Entscheid](https://www.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F143-III-38%3Ade&lang=de&type=show_document) | src/data/verifikation.ts | zu verifizieren |
 | BGE 144 III 404 | Bei der Frist zur Ablehnung des Urteilsvorschlags ist der Fristenstillstand zu berücksichtigen (Art. 145 Abs. 2 lit. a findet keine Anwendung). | [Entscheid](https://www.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F144-III-404%3Ade&lang=de&type=show_document) | src/data/verifikation.ts · src/lib/zpoPresets.ts | zu verifizieren |
+| BGE 145 III 345 | Familienrechtliche Unterhaltsbeiträge sind Renten nach Art. 105 Abs. 1 OR; der Verzugszins läuft vom Tag an, an dem das Betreibungsbegehren gestellt (Postaufgabe) wird, nicht ab Zustellung des Zahlungsbefehls. | [Entscheid](https://www.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F145-III-345%3Ade&lang=de&type=show_document) | src/data/verifikation.ts · src/lib/verzugszins.ts | Quelle geprüft (Session 25.12.2026, E. 4.4.4 und E. 4.4.5) · fachliche Abnahme offen |
 | BGE 145 III 365 | Konkurrenzverbot: Schriftformerfordernis (Art. 340 Abs. 1 OR). | [Entscheid](https://www.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F145-III-365%3Ade&lang=de&type=show_document) | src/data/verifikation.ts · src/lib/vorlagen/arbeitsvertrag.ts | zu verifizieren |
 | BGE 146 III 25 | Absolute Frist läuft ab dem schädigenden Verhalten und kann vor Erkennbarkeit des Schadens ablaufen (Asbest-Spätschäden). | [Entscheid](https://www.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F146-III-25%3Ade&lang=de&type=show_document) | src/data/verifikation.ts | zu verifizieren |
 | BGE 146 III 265 | Örtliche Zuständigkeit der Schlichtungsbehörde (Gerichtsstände, u. a. Art. 10 ff. ZPO). | [Entscheid](https://www.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F146-III-265%3Ade&lang=de&type=show_document) | src/data/verifikation.ts · src/pages/VorlageSchlichtungsgesuchBs.tsx | zu verifizieren |
@@ -125,7 +126,7 @@ Linkschema zweifach geprüft (Stichproben + Suite). Die Spalte Status zeigt:
 | BGE 81 II 56 | Prüf- und Rügeobliegenheit (Art. 201 OR) gilt analog beim Grundstückkauf und für zugesicherte Eigenschaften. | [Entscheid](https://www.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F81-II-56%3Ade&lang=de&type=show_document) | src/data/verifikation.ts | zu verifizieren |
 | BGE 98 II 191 | Massstab der sofortigen Mängelrüge; wenige Kalendertage nach Kenntnis genügen stets. | [Entscheid](https://www.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F98-II-191%3Ade&lang=de&type=show_document) | src/data/verifikation.ts | zu verifizieren |
 
-## Lücken: im Code zitiert, aber NICHT im Verifikations-Register (62)
+## Lücken: im Code zitiert, aber NICHT im Verifikations-Register (68)
 
 - **1A.122/2005** — src/lib/rechtsprechung/zitat-extraktion.ts
 - **1B_154/2007** — src/lib/strafRechtsmittel.ts
@@ -135,18 +136,22 @@ Linkschema zweifach geprüft (Stichproben + Suite). Die Spalte Status zeigt:
 - **4A_100/2020** — src/pages/entscheidLeserRegeln.ts
 - **4A_123/2020** — src/lib/rechtsprechung/zitat-extraktion.ts
 - **4A_123/2025** — src/lib/gerichtszitat.ts
+- **4D_114/2025** — src/pages/gesetz-leser/v3/PanelEntscheideKontext.ts
 - **5A_1100/2025** — src/lib/rechtsprechung/typen.ts
 - **5A_178/2024** — src/lib/suche/bgeQuery.ts
 - **5A_550/2017** — src/data/zpoFeiertage.ts
 - **6B_730/2013** — src/data/zpoFeiertage.ts · src/lib/allgemeineFrist.ts
+- **6B_927/2025** — src/pages/gesetz-leser/v3/PanelEntscheideKontext.ts
+- **7B_1049/2023** — src/pages/gesetz-leser/v3/PanelEntscheideKontext.ts
 - **7B_950/2024** — src/lib/rechtsprechung/besetzung/parser.ts
+- **7B_985/2024** — src/pages/gesetz-leser/v3/PanelEntscheideKontext.ts
 - **8C_317/2021** — src/lib/kuendigungsfrist.ts
 - **9C_396/2018** — src/data/zpoFeiertage.ts · src/lib/bgerRechtsweg.ts · src/lib/bggVwvgFristen.ts
 - **9C_84/2023** — src/pages/gesetz-leser/v3/PanelEntscheideKontext.ts
 - **BGE 100 Ia 305** — src/lib/gerichtszitat.ts
 - **BGE 104 II 265** — src/lib/gewaehrleistung.ts
 - **BGE 115 II 464** — src/lib/vorlagen/auftrag.ts
-- **BGE 121 III 284** — src/lib/schkgFristen.ts
+- **BGE 121 III 284** — src/lib/fristenSchnellrechner.ts · src/lib/schkgFristen.ts
 - **BGE 127 III 173** — src/lib/schkgFristen.ts
 - **BGE 128 III 271** — src/lib/vorlagen/arbeitsvertrag.ts
 - **BGE 131 I 24** — src/lib/rechtsprechung/rubrum.ts
@@ -156,6 +161,7 @@ Linkschema zweifach geprüft (Stichproben + Suite). Die Spalte Status zeigt:
 - **BGE 137 IV 122** — src/lib/bgerRechtsweg.ts
 - **BGE 139 II 134** — src/components/rechtsprechung/EntscheidBody.tsx
 - **BGE 140 III 86** — src/lib/rechtsprechung/ecli.ts
+- **BGE 142 V 442** — src/lib/materialien/gattung.ts
 - **BGE 144 II 486** — src/lib/rechtsprechung/abschnitte.ts · src/lib/verzahnung/entscheid-kanten.ts
 - **BGE 144 III 152** — src/lib/kuendigungsfrist.ts
 - **BGE 146 II 111** — src/lib/rechtsprechung/zitat-extraktion.ts
@@ -165,6 +171,7 @@ Linkschema zweifach geprüft (Stichproben + Suite). Die Spalte Status zeigt:
 - **BGE 147 II 454** — src/lib/rechtsprechung/besetzung/parser.ts
 - **BGE 147 III 121** — src/lib/rechtsprechung/zitat-extraktion.ts
 - **BGE 147 III 209** — src/components/verzahnung/KantenChip.tsx · src/lib/verzahnung/glossar.ts
+- **BGE 147 III 218** — src/lib/rechtsprechung/seitenmarker.ts
 - **BGE 147 III 440** — src/lib/rechtsprechung/besetzung/parser.ts
 - **BGE 148 III 57** — src/components/suche/trefferAnatomie.ts
 - **BGE 148 V 114** — src/lib/rechtsprechung/besetzung/parser.ts
