@@ -503,7 +503,8 @@ describe('Sperrfristen: zählt der erste Tag der Krankheit mit? (RV-147)', () =>
     const r = berechneSperrfristen(sperr({ probezeitMonate: 3, zugangKuendigung: '2025-09-20', sperrereignisse: [
       krank('2025-03-10', '2025-03-24'), { ...krank('2025-09-01', '2025-10-31'), gleicheUrsacheWieEreignis: 0 },
     ] }));
-    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2025-10-01' });
+    // DEKLARIERTE ÄNDERUNG (RV-241, 25.12.2026, §6.3): Erst der Rückfall löst die Sperrfrist aus, sein Anfangstag zählt nicht mit (Art. 77 OR): 30 Tage bis 1.10.
+    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2025-10-02' });
     expect((r.offeneRechtsfragen ?? []).join(' ')).toContain('Zählen sie, ist die Kündigung gültig und das Arbeitsverhältnis endet am 31.10.2025.');
   });
 

@@ -198,9 +198,10 @@ describe('Offene Fragen: gerechnet ist die vorsichtigere Lesart (Art. 336c Abs. 
   });
 
   it('Rückfall ganz in der Probezeit: kein Schutz, keine bezogenen Tage', () => {
-    // Beginn 1.3.2025, drei Monate Probezeit. 10.–14.3. und 24.–28.3. = 10 Arbeitstage; dritte Krankheit ab 1.9.: volle 30 Tage bis 30.9.
+    // Beginn 1.3.2025, drei Monate Probezeit. 10.–14.3. und 24.–28.3. = 10 Arbeitstage; dritte Krankheit ab 1.9.: volle 30 Tage bis 1.10.
+    // DEKLARIERTE ÄNDERUNG (RV-241, 25.12.2026, §6.3): Erst der Rückfall löst die Sperrfrist aus, sein Anfangstag zählt nicht mit (Art. 77 OR).
     const r = kuendigung('2025-03-01', '2025-09-20', krank(['2025-03-10', '2025-03-14'], ['2025-03-24', '2025-03-28', 0], ['2025-09-01', '2025-10-31', 0]), { probezeitMonate: 3 });
-    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2025-10-01' });
+    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2025-10-02' });
     expect(r.sperrtage!.map((s) => [s.beansprucht, s.verbleibend])).toEqual([[0, 30], [0, 30], [30, 0]]);
     expect(weg(r)).toContain('liegt ganz in der Probezeit und verbraucht keine Sperrtage. Bis zum Ende der Probezeit');
   });

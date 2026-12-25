@@ -193,6 +193,7 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KagAntworten, KagZusammenstellung
             onChange={(e) => set('vaterschaftsurlaubResttage', Math.max(0, Number(e.target.value)))} />
         </Field>
         {statusKachel(a, z)}
+        {engine?.offeneRechtsfragen?.map((w) => <div key={w} className="lc-notice-warn text-body-s"><NormText text={w} /></div>)}
         <div className="lc-notice text-body-s">{KDG_ZUGANGS_HINWEIS}</div>
       </div>
     );

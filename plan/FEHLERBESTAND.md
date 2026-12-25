@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 74 | 37 | 0 | 111 |
+| 5 Rechner und Vorlagen | 72 | 37 | 0 | 109 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **218** | **130** | **37** | **385** |
+| **gesamt** | **216** | **130** | **37** | **383** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -226,7 +226,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (108 Zeilen)
+## 5 · Rechner und Vorlagen (109 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -328,18 +328,16 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-265 | N | Katalogtext Prozesskosten nennt nur den «erstinstanzlichen Zivilprozess»; der Rechner rechnet auch Rechtsmittel, Bundesgericht und Instanzenzug | startseiteKartenBetraegeWerkzeuge.ts:82 | ja | – | Bau #1487, Session 25.12.2026 |
 | RV-266 | R | Vorlagen mit offenen R-Fehlern (RV-06, RV-30, RV-31, RV-47, RV-74) zeigen keinen Warnhinweis; `bekannteFehler.ts` nimmt Vorlagen ausdrücklich aus | bekannteFehler.ts, Kopf «AUSWAHL» | ja | – | Hinweis Filed 8.11.2026 |
 | RV-267 | N | ZPO-Fristenrechner ohne Vorlage für Art. 51, 148, 260, 260b, 270 Abs. 3 und 350 ZPO | zpoPresets.ts (kein Treffer) | ja | – | Hinweis Filed 13.11.2026 |
-| RV-256 | R | Vorlage «Kündigung durch Arbeitnehmer:in»: Probezeit 1.5 Monate still als 1 gerechnet; sehr grosse abweichende Frist wirft beim Zusammenstellen | kuendigungArbeitnehmer.ts (kanEngine, kanZusammenstellen); Beginn 1.1.2026, Zugang 10.2.2026: 31.03.2026; Frist 1000000000: «Invalid time value» | ja | – | Nebenfund RV-183, 25.12.2026 |
 | RV-257 | N | KTG-Checkliste nimmt unmögliche Zahlen an (Taggeld 9999 %, Karenzfrist −5 Tage) und meldet «Kriterien erfüllt»; über den Link auch Zahl statt ja/nein und Leistungsdauer 1e999 (rechnerPermalinks.ts:154) | lohnfortzahlung.ts, ktgIndikation; lohnfortzahlungEingaben.ts prüft sie nicht | ja | – | Nebenfund RV-184, 25.12.2026 |
-| RV-258 | N | KTG-Checkliste: «Alle relevanten Risiken abgedeckt» ist vorangehakt und zählt ohne Eingabe als «ja»; in «Kombiniert» unsichtbar und in der Checklisten-Zeile nicht genannt | LohnfortzahlungForm.tsx:248, lohnfortzahlungEingaben.ts:86 | ja | – | GP #1500 25.12.2026 |
-| RV-259 | R | Vorlage «Kündigung durch Arbeitgeber:in»: vereinbarte Probezeit 0 oder geleertes Feld rechnet als 1 Monat (7 Tage Frist); der Schritt meldet «1–3 Monate», der Export ist nicht gesperrt | kuendigungArbeitgeber.ts:84, :131; Beginn 1.1.2026, Zugang 20.1.2026, Probezeit 0: 27.01.2026 | ja | – | GP #1500 25.12.2026 |
 | RV-268 | N | PDF des Reiters Lohnfortzahlung druckt «Kriterien erfüllt», führt unter den Eingaben aber nur «KTG gleichwertig: Ja», nicht die Checklisten-Werte | LohnfortzahlungForm.tsx:93-103 | ja (aus dem Code gelesen) | – | GP #1500 25.12.2026 |
+| RV-275 | R | Eintritt 29.2., Krankheit über den 28.2.: Bei anderem Zugang als am 28.2. fehlt das Gegenergebnis, falls das Dienstjahr erst am 1.3. beginnt; die auflebende Sperrfrist endet dann einen Tag später | sperrfristen.ts, `zugangAmOffenenJahrestag`; Eintritt 29.2.2020, krank 1.1.–31.12.2021, Zugang 29.4.2021: gültig | ja | – | Nebenfund RV-243, 25.12.2026 |
+| RV-276 | R | Lohnfortzahlung, Eintritt 29.2.: Am 28.2. gilt noch das alte Dienstjahr, ohne Hinweis auf die offene Zählung | lohnfortzahlung.ts, `berechneDienstjahr`; Eintritt 29.2.2020, krank ab 28.2.2021, BS: 3 Wochen, ab 1.3.: 2 Monate | ja | – | Nebenfund RV-243, 25.12.2026 |
+| RV-277 | N | PDF-Eingaben unvollständig: «Kombiniert» ohne Probezeit, «Kündigung» ohne nicht bezogene Tage nach Art. 329g OR | KombinierteAnsicht.tsx, KuendigungSperrForm.tsx (`eingaben`) | ja | – | Nebenfund RV-243, 25.12.2026 |
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | RV-215 | N | Rechtsmittel gegen Endentscheide: Ab 10 000 oder ohne Vermögensinteresse steht nur die Berufung offen (Art. 308, 309 ZPO), darunter nur die Beschwerde; der gemeinsame Rahmen enthält beide und ist zu weit, im Vermerk offengelegt | NW 3 Mio: 300–70 000 statt 40 000–70 000; auch BS, BL, OW, SZ, GR, BE, SG, VS | ja | – | Bau PR B, 25.12.2026 |
 | RV-217 | N | Handelsgericht: Die Verfahrensart ist ausgeblendet; summarische Entscheide der Präsidentin oder des Präsidenten (SG 300–3000, Art. 10 Ziff. 312 GKV) nennt nur der Tarifhinweis | prozesskosten.ts; SG 1 Mio: 1000–90 000 | ja | – | Gegenprüfung #1495, 25.12.2026 |
 | RV-240 | R | Sperrfristen: Schliesst ein «Rückfall» lückenlos an, nennt der Hinweis die kürzere Sperrfrist als offene Lesart; für andauernde Krankheit ist die längere entschieden (BGE 133 III 517 E. 3.3). Ergebnis richtig | sperrfristen.ts; Eintritt 1.1.2024, krank 3.9.2024–1.1.2025 und 2.–11.1.2025, Zugang 11.1.2025 | ja | – | Gegenprüfung #1476, 25.12.2026 |
-| RV-241 | R | Sperrfristen, offene Zählweise: Beim Rückfall nach einer Krankheit ganz in der Probezeit zählt der erste Tag mit, beim Ersteintritt nicht (Art. 77 OR); Sperrfrist einen Tag kürzer | sperrfristen.ts; Eintritt 22.5.2020, krank 8.6.2020–21.4.2022 und ab 21.5.2022: frei ab 19. statt 20.8.2022 | ja | – | Gegenprüfung #1476, 25.12.2026 |
 | RV-242 | N | Sperrfristen: Verweist ein Rückfall ungültig und zeigt ein früherer Eintrag auf ihn, entfällt die Meldung «Bitte die Angabe prüfen»; Datum richtig | sperrfristen.ts, `zeitlicheFolge` | ja | – | Gegenprüfung #1476, 25.12.2026 |
-| RV-243 | R | Eintritt 29.2.: Am 28.2. rechnet die Kündigungsfrist noch im alten, die Sperrfrist im neuen Dienstjahr; Frist ein oder zwei Monate, welche Zählung gilt, ist offen | datumsUtils.ts, `berechneDienstjahr`; Eintritt 29.2.2020, Zugang 28.2.2021 | ja | – | Gegenprüfung #1476, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (84 Zeilen)

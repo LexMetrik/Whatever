@@ -271,9 +271,10 @@ describe('Prüflücken der fünften Gegenprüfung (Mutationen mit Wirkung)', () 
   const montags = (probezeitMonate: number) => ({ probezeitMonate, arbeitstageWoche: [1] });
 
   it('Art. 336c Abs. 1 OR: Krankheit bis genau zum letzten Tag der Probezeit verbraucht keine Sperrtage', () => {
-    // Eintritt 4.3.2021, Probezeit bis So 4.4.; krank Do 1.4.–So 4.4. (kein Montag). Rückfall ab 10.4.: volle 30 Tage bis 9.5.
+    // Eintritt 4.3.2021, Probezeit bis So 4.4.; krank Do 1.4.–So 4.4. (kein Montag). Rückfall ab 10.4.: volle 30 Tage bis 10.5.
+    // DEKLARIERTE ÄNDERUNG (RV-241, 25.12.2026, §6.3): Erst der Rückfall löst die Sperrfrist aus, sein Anfangstag zählt nicht mit (Art. 77 OR).
     const r = kuendigung('2021-03-04', '2021-04-18', krank(['2021-04-01', '2021-04-04'], ['2021-04-10', '2021-05-17', 0]), montags(1));
-    expect(kurz(r)).toBe('nichtig, neu 2021-05-10');
+    expect(kurz(r)).toBe('nichtig, neu 2021-05-11');
     // Zähler: die erfassten Tage, kein Beginn nach dem Ende.
     expect(r.sperrtage![0]).toMatchObject({ vonISO: '2021-04-01', bisISO: '2021-04-04', beansprucht: 0 });
   });
@@ -373,12 +374,13 @@ describe('Nachzug 8: Eintritt am 29. Februar, Krankheit in der Probezeit, unvoll
 
   it('Art. 336c Abs. 1 OR: eine Krankheit ganz in der verlängerten Probezeit verbraucht auch über den Jahrestag nichts', () => {
     // Eintritt 22.5.2020, krank 8.6.2020–21.4.2022, Probezeit verlängert bis 6.5.2022. Rückfall ab 21.5.2022 (2. Dienstjahr):
-    // 90 Tage, jeder zählt: Mai 11, Juni 30, Juli 31, August 18 → bis 18.8.2022.
+    // 90 Tage: Mai 10, Juni 30, Juli 31, August 19 → bis 19.8.2022.
+    // DEKLARIERTE ÄNDERUNG (RV-241, 25.12.2026, §6.3): Erst der Rückfall löst die Sperrfrist aus, sein Anfangstag zählt nicht mit (Art. 77 OR).
     const r = kuendigung('2020-05-22', '2022-05-21', krank(['2020-06-08', '2022-04-21'], ['2022-05-21', '2023-07-08', 0]));
-    expect(kurz(r)).toBe('nichtig, neu 2022-08-19');
+    expect(kurz(r)).toBe('nichtig, neu 2022-08-20');
     expect(r.sperrtage).toMatchObject([{ beansprucht: 0 }, { beansprucht: 90, kontingent: 90, verbleibend: 0 }]);
     // Zählt die Probezeit mit, sind die 90 Tage am Jahrestag bezogen: Frist 1.6.–31.7. ohne Stillstand.
-    expect(frage(r, 'Verhinderung schon in der Probezeit')).toMatch(/frühestens am 19\.08\.2022.*Zählen sie, .*endet am 31\.07\.2022\.$/);
+    expect(frage(r, 'Verhinderung schon in der Probezeit')).toMatch(/frühestens am 20\.08\.2022.*Zählen sie, .*endet am 31\.07\.2022\.$/);
   });
 
   it('Kombinierte Ansicht: «Von» ohne «Bis» gibt dieselbe Meldung wie das Rechner-Formular, die Lohnfortzahlung bleibt', () => {

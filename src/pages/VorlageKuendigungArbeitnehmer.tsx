@@ -128,6 +128,7 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KanAntworten, KanZusammenstellung
             )}
           </div>
         )}
+        {engine?.ergebnis.offeneRechtsfragen?.map((w) => <div key={w} className="lc-notice-warn text-body-s"><NormText text={w} /></div>)}
         <div className="lc-notice text-body-s">{KDG_ZUGANGS_HINWEIS}</div>
       </div>
     );
