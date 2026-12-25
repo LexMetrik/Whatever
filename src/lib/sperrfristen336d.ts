@@ -18,14 +18,15 @@ import { subFristMonate, type KuendigungsfristResultat } from './kuendigungsfris
 //
 // Bewusst getrennt von Art. 336c (§1): andere Partei, anderer Tatbestand.
 // Offen ist, ob die vier Wochen vor und nach einem Dienst von mehr als elf Tagen
-// (Art. 336c Abs. 1 lit. a) auch hier zählen: Der Wortlaut knüpft an die
-// Verhinderung an; Rechtsprechung wurde am 25.12.2026 keine gefunden. Gerechnet
-// wird nach dem Wortlaut; `mitVierWochen` liefert das Gegenergebnis.
+// (Art. 336c Abs. 1 lit. a) auch hier zählen: Abs. 1 verweist auf lit. a, knüpft
+// aber an die Verhinderung an; Rechtsprechung wurde am 25.12.2026 keine gefunden.
+// Gerechnet werden sie mit (vorsichtiger für die kündigende Person, RV-179);
+// `mitVierWochen: false` liefert das Gegenergebnis.
 
 export type Ergebnis336d = {
   nichtig: boolean;
   /** Sperrzeit je Ereignis (1-basierte Nummer wie im Formular). */
-  zeiten: { ereignis: number; von: Date; bis: Date }[];
+  zeiten: { ereignis: number; von: Date; bis: Date; vierWochen?: boolean }[];
   /** Bei Nichtigkeit: erster Tag nach der Sperrzeit. */
   neuAb?: Date;
   fristBeginn: Date;
@@ -44,7 +45,7 @@ export function rechne336d(
     const bis = parseISO(e.bis);
     const mehrAlsElfTage = isAfter(bis, addDays(von, 10));
     return [mitVierWochen && mehrAlsElfTage
-      ? { ereignis: i + 1, von: addDays(von, -28), bis: addDays(bis, 28) }
+      ? { ereignis: i + 1, von: addDays(von, -28), bis: addDays(bis, 28), vierWochen: true }
       : { ereignis: i + 1, von, bis }];
   });
   const gesperrt = (d: Date) => zeiten.some((z) => !isBefore(d, z.von) && !isAfter(d, z.bis));

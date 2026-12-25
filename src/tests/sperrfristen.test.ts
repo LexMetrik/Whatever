@@ -440,7 +440,7 @@ describe('SHK-Abgleich-Fix 10.6.2026 (B2): BGE 133 III 517, zweite Konstellation
     expect(r.beendigungISO).toBe('2026-06-30');
   });
 
-  it('Zugang IM wiederauflebenden Intervall → Warnung (offene Rechtsfrage), keine stillschweigende Gültigkeit', () => {
+  it('Zugang IM wiederauflebenden Intervall → nichtig, offene Rechtsfrage mit Gegenergebnis', () => {
     const r = berechneSperrfristen({
       vertragsbeginn: '2025-06-01',
       zugangKuendigung: '2026-06-15',        // im Wiederaufleben-Intervall 01.06.–31.07.
@@ -451,7 +451,9 @@ describe('SHK-Abgleich-Fix 10.6.2026 (B2): BGE 133 III 517, zweite Konstellation
         { typ: 'krankheit_unfall', von: '2026-04-01', bis: '2026-08-31' },
       ],
     });
-    expect(r.warnungen.some((w) => w.includes('nichtig'))).toBe(true);
+    // DEKLARIERTE ÄNDERUNG (RV-179, 25.12.2026, §6.3): vorher «ok» mit Warnung.
+    expect(r.status).toBe('nichtig');
+    expect(r.offeneRechtsfragen?.length).toBe(1);
   });
 });
 

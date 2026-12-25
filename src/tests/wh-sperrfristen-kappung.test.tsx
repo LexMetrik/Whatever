@@ -105,6 +105,8 @@ describe('Sperrfristen: Wechsel des Dienstjahrs während der Krankheit (BGE 133 
   // E. 3.3: Läuft die kürzere Sperrfrist am Jahrestag noch, gelten 90 bzw. 180 Tage ab dem ersten Tag. Ist sie
   // abgelaufen, steht die noch laufende Frist (ohne Verlängerung nach Abs. 3) ab dem Jahrestag erneut still,
   // unter Anrechnung der bezogenen Tage. Soll: tagweise Rechnung ausserhalb der Engine, erster Tag nicht gezählt.
+  // DEKLARIERTE ÄNDERUNG (RV-179, 25.12.2026, §6.3): Sechs Fälle mit Zugang in der auflebenden Sperrfrist sind neu
+  // «nichtig» statt gültig (Art. 336c Abs. 2 OR); das frühere Ergebnis steht als Gegenergebnis beim Ergebnis.
   const FAELLE: [string, string, [string, string][], string][] = [
   // 1. auf 2. Dienstjahr, nichtig, kürzere Sperrfrist am Jahrestag noch am Laufen; bis 25.12.2026 falsch gerechnet
   ['2024-08-28', '2025-08-15', [['2025-07-28', '2025-12-20']], 'nichtig, neu 2025-10-27'],
@@ -115,9 +117,9 @@ describe('Sperrfristen: Wechsel des Dienstjahrs während der Krankheit (BGE 133 
   ['2023-03-24', '2024-01-25', [['2024-03-03', '2024-03-11'], ['2024-01-11', '2024-08-13']], 'nichtig, neu 2024-02-11'],
   ['2023-02-17', '2024-02-11', [['2024-01-19', '2024-05-14']], 'nichtig, neu 2024-04-19'],
   // 1. auf 2. Dienstjahr, gültig, kürzere Sperrfrist am Jahrestag abgelaufen, ohne Stillstand; bis 25.12.2026 falsch gerechnet
-  ['2023-10-02', '2024-11-26', [['2024-06-12', '2025-03-05'], ['2024-04-22', '2025-01-24']], 'Ende 2025-01-31'],
-  ['2024-01-31', '2025-03-07', [['2024-11-03', '2025-06-07']], 'Ende 2025-05-31'],
-  ['2024-01-31', '2025-03-10', [['2024-12-10', '2025-09-01']], 'Ende 2025-05-31'],
+  ['2023-10-02', '2024-11-26', [['2024-06-12', '2025-03-05'], ['2024-04-22', '2025-01-24']], 'nichtig, neu 2024-12-01'],
+  ['2024-01-31', '2025-03-07', [['2024-11-03', '2025-06-07']], 'nichtig, neu 2025-04-01'],
+  ['2024-01-31', '2025-03-10', [['2024-12-10', '2025-09-01']], 'nichtig, neu 2025-04-01'],
   // 1. auf 2. Dienstjahr, gültig, kürzere Sperrfrist am Jahrestag abgelaufen; bis 25.12.2026 falsch gerechnet
   ['2024-10-02', '2025-07-29', [['2025-08-31', '2025-12-15']], 'Ende 2025-10-31'],
   ['2025-04-20', '2026-02-19', [['2026-03-19', '2026-10-27'], ['2026-04-04', '2026-04-13']], 'Ende 2026-06-30'],
@@ -127,7 +129,7 @@ describe('Sperrfristen: Wechsel des Dienstjahrs während der Krankheit (BGE 133 
   ['2025-06-03', '2025-11-06', [['2026-03-04', '2026-03-11'], ['2026-02-05', '2026-12-07']], 'Ende 2025-12-31'],
   // 1. auf 2. Dienstjahr, gültig, kürzere Sperrfrist am Jahrestag abgelaufen
   ['2024-09-30', '2025-05-08', [['2025-06-29', '2026-02-18']], 'Ende 2025-07-31'],
-  ['2023-05-19', '2024-05-27', [['2024-04-17', '2024-09-29']], 'Ende 2024-09-30'],
+  ['2023-05-19', '2024-05-27', [['2024-04-17', '2024-09-29']], 'nichtig, neu 2024-07-18'],
   ['2025-03-01', '2025-12-10', [['2025-12-27', '2026-03-28'], ['2026-01-28', '2026-05-05']], 'Ende 2026-05-31'],
   // 1. auf 2. Dienstjahr, gültig, kürzere Sperrfrist am Jahrestag noch am Laufen oder Kündigungsfrist vorher zu Ende; bis 25.12.2026 falsch gerechnet
   ['2024-03-01', '2025-01-15', [['2025-03-24', '2025-05-31'], ['2025-02-28', '2025-10-13']], 'Ende 2025-06-30'],
@@ -156,8 +158,8 @@ describe('Sperrfristen: Wechsel des Dienstjahrs während der Krankheit (BGE 133 
   ['2021-11-17', '2026-04-03', [['2026-07-01', '2027-04-06']], 'Ende 2026-06-30'],
   ['2019-12-01', '2024-12-29', [['2024-06-10', '2024-12-01']], 'Ende 2025-02-28'],
   // 5. auf 6. Dienstjahr, gültig, kürzere Sperrfrist am Jahrestag abgelaufen
-  ['2020-04-03', '2025-04-30', [['2024-10-10', '2025-06-24']], 'Ende 2025-08-31'],
-  ['2020-04-07', '2025-05-12', [['2024-12-21', '2025-06-29']], 'Ende 2025-08-31'],
+  ['2020-04-03', '2025-04-30', [['2024-10-10', '2025-06-24']], 'nichtig, neu 2025-06-25'],
+  ['2020-04-07', '2025-05-12', [['2024-12-21', '2025-06-29']], 'nichtig, neu 2025-06-30'],
   ['2020-05-09', '2025-04-16', [['2024-11-25', '2025-08-01']], 'Ende 2025-09-30'],
   // 5. auf 6. Dienstjahr, gültig, kürzere Sperrfrist am Jahrestag noch am Laufen oder Kündigungsfrist vorher zu Ende; bis 25.12.2026 falsch gerechnet
   ['2019-10-26', '2024-06-17', [['2024-08-30', '2024-12-14']], 'Ende 2024-12-31'],
@@ -216,8 +218,15 @@ describe('Sperrfristen: Wechsel des Dienstjahrs während der Krankheit (BGE 133 
   it('Art. 336c Abs. 2 OR: Zugang in der auflebenden Sperrfrist → beide Ergebnisse offen beim Ergebnis', () => {
     const r = kuendigung('2025-06-01', '2026-06-15', krank(['2026-04-01', '2026-08-31']));
     const frage = r.offeneRechtsfragen!.find((t) => t.startsWith('Kündigung während der am Jahrestag'))!;
-    expect(r.status).toBe('ok');
-    expect(frage).toContain('ist die Kündigung nichtig und frühestens am 31.07.2026 zu wiederholen');
+    // DEKLARIERTE ÄNDERUNG (RV-179, §6.3): gerechnet ist neu «nichtig». Krank ab 1.4.2026: 30 Tage bis 1.5., ab dem
+    // Jahrestag 1.6. noch 60 bis 30.7. Gegenlesart: 2 Monate auf 31.8., Frist ab 1.7., 30 Tage Stillstand: 30.9.2026.
+    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2026-07-31' });
+    expect(frage).toMatch(/nichtig und frühestens am 31\.07\.2026.*Steht nur eine laufende Kündigungsfrist still, .*endet am 30\.09\.2026\.$/);
+    expect(r.sperrIntervalle).toContainEqual({ von: '2026-06-01', bis: '2026-07-30', typ: 'krankheit_unfall' });
+    expect(r.sperrtage![0]).toMatchObject({ kontingent: 90, beansprucht: 90, verbleibend: 0 });
+    expect(r.rechenweg.some((s) => s.beschreibung.startsWith('C2a'))).toBe(true);
+    // Der Tag nach der auflebenden Sperrfrist und die freien Tage vor dem Jahrestag sind nicht gesperrt.
+    for (const frei of ['2026-05-31', '2026-07-31']) expect(kuendigung('2025-06-01', frei, krank(['2026-04-01', '2026-08-31'])).status).toBe('ok');
   });
 
   // Rückfall über den Jahrestag 1.3.2026 hinweg: 90 Tage des 2. Dienstjahrs, die andere Lesart steht mit Ergebnis da

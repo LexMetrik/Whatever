@@ -445,13 +445,17 @@ describe('Sperrfristen: Krankheit in der Probezeit (RV-68)', () => {
     expect(rueckfall.rechenweg.filter((x) => x.zwischenergebnis.includes('Bis zum Ende der Probezeit'))).toHaveLength(2);
   });
 
-  // Krank ab Sa 30.8. (arbeitsfrei): 30 Tage ohne ersten Tag → 29.9.; ab Probezeitende gezählt → 1.10.
+  // Krank ab Sa 30.8. (arbeitsfrei), Probezeit bis 31.8.: 30 Tage ab 1.9. → bis 30.9.; ab Krankheitsbeginn → 29.9.
+  // DEKLARIERTE ÄNDERUNG (RV-179, 25.12.2026, §6.3): gerechnet ist neu ab Ablauf der Probezeit (vorher 31.10.2025). Die
+  // frühere Gegenrechnung zählte 31 Tage (neu ab 2.10.); der Tag des Ablaufs ist nach Art. 77 OR nicht mitgezählt, der 1.9. schon.
   it('Art. 336c Abs. 1 lit. b OR: Krankheit ab dem letzten Wochenende der Probezeit → Gegenergebnis im Hinweis (RV-147)', () => {
     const r = berechneSperrfristen(sperr({
       vertragsbeginn: '2025-07-31', zugangKuendigung: '2025-09-30', sperrereignisse: [krank('2025-08-30', '2025-12-31')],
     }));
-    expect(r.beendigungISO).toBe('2025-10-31');
-    expect(r.warnungen.join(' ')).toContain('Zählen sie erst ab dann, ist die Kündigung nichtig und frühestens am 02.10.2025 zu wiederholen.');
+    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2025-10-01' });
+    expect(r.sperrtage![0]).toMatchObject({ vonISO: '2025-09-01', bisISO: '2025-09-30', beansprucht: 30, verbleibend: 0 });
+    expect(weg(r)).toContain('gezählt ab dem Tag nach Ablauf der Probezeit');
+    expect(r.offeneRechtsfragen!.join(' ')).toContain('Zählen sie, ist die Kündigung gültig und das Arbeitsverhältnis endet am 31.10.2025.');
   });
 });
 
@@ -493,13 +497,13 @@ describe('Sperrfristen: zählt der erste Tag der Krankheit mit? (RV-147)', () =>
   });
 
   // Probezeit bis 1.6. (verlängert); krank 10.–24.3. verbraucht 14 von 30 Tagen. Rückfall ab 1.9.: Rest 16 → bis 16.9.,
-  // Zugang 20.9. gültig. Zählen Tage der Probezeit nicht, bleiben 30 → bis 30.9. → nichtig, neu ab 1.10.
+  // Zugang 20.9. gültig. Zählen Tage der Probezeit nicht (gerechnet, RV-179), bleiben 30 → bis 30.9. → nichtig, neu ab 1.10.
   it('Art. 336c Abs. 1 lit. b OR: Gegenergebnis auch, wenn Krankheitstage der Probezeit das Kontingent des Rückfalls mindern', () => {
     const r = berechneSperrfristen(sperr({ probezeitMonate: 3, zugangKuendigung: '2025-09-20', sperrereignisse: [
       krank('2025-03-10', '2025-03-24'), { ...krank('2025-09-01', '2025-10-31'), gleicheUrsacheWieEreignis: 0 },
     ] }));
-    expect(r.status).toBe('ok');
-    expect((r.offeneRechtsfragen ?? []).join(' ')).toContain('Zählen sie erst ab dann, ist die Kündigung nichtig und frühestens am 01.10.2025 zu wiederholen.');
+    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2025-10-01' });
+    expect((r.offeneRechtsfragen ?? []).join(' ')).toContain('Zählen sie, ist die Kündigung gültig und das Arbeitsverhältnis endet am 31.10.2025.');
   });
 
   // Krank ab 10.2.2025 im 1. Dienstjahr: Sperre bis 12.3. bzw. (erster Tag zählt) 11.3.
@@ -554,12 +558,14 @@ describe('Kündigung durch den Arbeitnehmer: Ereignisse sind nicht bedeutungslos
     expect(an({ zugangKuendigung: '2025-03-20', sperrereignisse: [dienst('2025-03-17', '2025-03-21')] })).toMatchObject({ status: 'ok', beendigungISO: '2025-03-27' });
   });
 
-  // 7.–25.7. = 19 Tage (über elf): mit vier Wochen davor wäre der 10.6. gesperrt (ab 9.6., bis 22.8.).
+  // 7.–25.7. = 19 Tage (über elf): mit vier Wochen davor ist der 10.6. gesperrt (ab 9.6., bis 22.8.).
+  // DEKLARIERTE ÄNDERUNG (RV-179, 25.12.2026, §6.3): vorher nur die Dienstzeit gerechnet, die vier Wochen als Gegenergebnis.
   it('Art. 336d Abs. 1 OR: bei mehr als elf Tagen steht die offene Frage der vier Wochen mit Gegenergebnis', () => {
     const r = an({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-25')] });
-    expect(r).toMatchObject({ gehemmtTage: 19, beendigungISO: '2025-09-30' });
-    expect(r.warnungen.join(' ')).toContain('ist die Kündigung nichtig und frühestens am 23.08.2025 zu wiederholen');
-    expect(r.offeneRechtsfragen?.join(' ')).toContain('danach endet das Arbeitsverhältnis am 30.09.2025');
+    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2025-08-23' });
+    expect(r.ergebnis).toContain('in die Sperrfrist wegen des Dienstes eines Vorgesetzten');
+    expect(weg(r)).toContain('Sperrfrist: 09.06.2025 – 22.08.2025 (bei mehr als elf Tagen Dienst samt vier Wochen vorher und nachher');
+    expect(r.offeneRechtsfragen?.join(' ')).toMatch(/nichtig und frühestens am 23\.08\.2025.*Ist nur sie gesperrt, endet das Arbeitsverhältnis am 30\.09\.2025\./);
     // genau elf Tage: keine vier Wochen (Art. 336c Abs. 1 lit. a OR: «mehr als elf»)
     expect(an({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-17')] }).warnungen.join(' ')).not.toContain('vier Wochen');
     expect(an({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-18')] }).warnungen.join(' ')).toContain('vier Wochen');
