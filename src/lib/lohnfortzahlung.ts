@@ -72,7 +72,32 @@ function ktgIndikation(k: KtgKriterien): { ok: boolean; befunde: string[]; fehle
   return { ok, befunde, fehlend };
 }
 
-export type LohnfortzahlungErgebnis = Berechnungsergebnis & { zeitraumVonISO?: string; letzterTagISO?: string };
+/** `mitUnterbruch`: Zwischen `zeitraumVonISO` und `letzterTagISO` liegen Tage ohne Lohn (Kredit aufgebraucht, neuer erst am Jahrestag). */
+export type LohnfortzahlungErgebnis = Berechnungsergebnis & { zeitraumVonISO?: string; letzterTagISO?: string; mitUnterbruch?: true };
+
+type Zeitraum = { von: Date; bis: Date };
+/** Kredit eines Dienstjahrs. `ende`: rechnerisches Ende; `bis`: letzter bezahlter Tag, liegt für einen leeren Kredit vor `von`. */
+type Kredit = Zeitraum & { dienstjahr: number; dauer: SkalaDauer; ende: Date };
+type Lesart = LohnfortzahlungErgebnis & {
+  /** Ergebnis als Folgesatz für den Hinweis; fehlt, wo das Dienstjahr keine Rolle spielt. */
+  folge?: string;
+  /** Bezahlte Tage und Dauer des gezeigten Kredits: Daran misst sich, ob die offene Frage etwas ändert. */
+  vergleich?: string;
+};
+
+/** Bezahlte Tage der Kredite, anschliessende zusammengefasst. */
+function bezahlteZeitraeume(kredite: Kredit[]): Zeitraum[] {
+  const aus: Zeitraum[] = [];
+  for (const { von, bis } of kredite) {
+    if (isBefore(bis, von)) continue;
+    const letzter = aus.at(-1);
+    if (letzter && !isBefore(addDays(letzter.bis, 1), von)) letzter.bis = bis;
+    else aus.push({ von, bis });
+  }
+  return aus;
+}
+
+const aufzaehlung = (teile: string[]): string => teile.length < 2 ? teile.join('') : `${teile.slice(0, -1).join(', ')} und ${teile.at(-1)}`;
 
 /** Eintritt am 29.2.: Ob das neue Dienstjahr in Jahren ohne Schalttag am 28.2. oder am 1.3. beginnt, ist offen (kuendigungsfrist.ts).
  *  `bestand` ist das gerechnete Ergebnis. Es zählt einen Beginn am 28.2. zum alten Dienstjahr, lässt den Kredit des neuen
@@ -80,23 +105,24 @@ export type LohnfortzahlungErgebnis = Berechnungsergebnis & { zeitraumVonISO?: s
 type Zaehlung = 'bestand' | 'ab28Februar' | 'ab1Maerz';
 
 export function berechneLohnfortzahlung(input: LohnfortzahlungInput): LohnfortzahlungErgebnis {
-  const { folge, ...ergebnis } = rechneLohnfortzahlung(input, 'bestand');
+  const { folge, vergleich, ...ergebnis } = rechneLohnfortzahlung(input, 'bestand');
   if (!folge) return ergebnis; // hängt nicht vom Dienstjahr ab (z. B. KTG-Regime)
 
-  // §8, RV-276: Kippt die offene Frage das Ergebnis, steht das Gegenergebnis dabei. Das gerechnete bleibt.
+  // §8, RV-276: Ändert die offene Frage das Ergebnis, steht das Gegenergebnis dabei. Das gerechnete bleibt.
+  // Verglichen werden alle bezahlten Tage, nicht nur der letzte: Ist der alte Kredit vor dem Jahrestag aufgebraucht,
+  // hängt allein am 28.2. ein Lohntag. Wechselt nur die Zuordnung eines ohnehin bezahlten 28.2., gibt es keinen Hinweis.
   const vb = parseISO(input.vertragsbeginn);
   const vhb = parseISO(input.verhinderungBeginn);
   const maerzGerechnet = !input.verhinderungEnde && dienstjahrAm(vb, vhb) !== dienstjahrAm(vb, vhb, true);
   const alt = rechneLohnfortzahlung(input, maerzGerechnet ? 'ab28Februar' : 'ab1Maerz');
-  if (!alt.folge || (alt.status === ergebnis.status && alt.letzterTagISO === ergebnis.letzterTagISO)) return ergebnis;
+  if (!alt.folge || alt.vergleich === vergleich) return ergebnis;
   const frage = jahrestagFrage({
     was: 'Arbeitsverhinderung', normen: 'Art. 324a Abs. 2 OR', ab1Maerz: maerzGerechnet, gerechnet: folge, anders: alt.folge,
   });
   return { ...ergebnis, warnungen: [...ergebnis.warnungen, frage], offeneRechtsfragen: [frage] };
 }
 
-/** `folge`: Ergebnis als Folgesatz für den Hinweis; fehlt, wo das Dienstjahr keine Rolle spielt. */
-function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung): LohnfortzahlungErgebnis & { folge?: string } {
+function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung): Lesart {
   const {
     vertragsbeginn,
     verhinderungBeginn,
@@ -392,67 +418,87 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
     );
   }
 
-  // ─── Schritt 6b: Dienstjahr-übergreifend – zweiter Kredit (§2.1) ─────
+  // ─── Schritt 6b: Dienstjahr-übergreifend – ein Kredit je Dienstjahr (§2.1) ─────
+  //
+  // RV-278 (25.12.2026, deklarierte fachliche Änderung): Der Kredit erneuert sich mit JEDEM Dienstjahr, in das die
+  // Verhinderung reicht, nicht nur mit dem zweiten. BGer 4P.87/2002 vom 20.6.2002 E. 3: «il est logique que chaque année
+  // de service donne lieu à un nouveau crédit» (aus Art. 324a Abs. 2 OR hergeleitet); 4A_215/2011 vom 2.11.2011 E. 4.2:
+  // «vaut pour chaque année de service», dort für eine Verhinderung über zwei Dienstjahre (beide entscheidsuche.ch,
+  // abgerufen 25.12.2026). Vorher fehlte ab dem zweiten Jahrestag jeder weitere Kredit ohne Hinweis.
 
-  let letzterTag = erstesEnde;
-  let zweiKredite = false;
-  let zweitesEnde: Date | null = null;
-  let jahrestag: Date | null = null;
-  let ersterKreditAnzeigeEnde = erstesEnde;
+  const kredite: Kredit[] = [{ dienstjahr, dauer: effektiveDauer, von: anspruchsBeginn, ende: erstesEnde, bis: erstesEnde }];
+  const ve = verhinderungEnde ? parseISO(verhinderungEnde) : null;
+  const avEnde = input.arbeitsverhaeltnisEnde ? parseISO(input.arbeitsverhaeltnisEnde) : null;
 
-  if (verhinderungEnde) {
-    const ve = parseISO(verhinderungEnde);
-    // Bei Vertragsbeginn 29.2. fällt der Jahrestag in Jahren ohne Schalttag auf den 28.2. (jahrestagAm).
-    jahrestag = jahrestagAm(vb, dienstjahr, zaehlung === 'ab1Maerz');
+  if (ve) {
+    // Ein neuer Kredit entsteht nur, wenn Verhinderung UND Arbeitsverhältnis den Jahrestag erreichen. Vorher galt ein
+    // Arbeitsverhältnis, das zwischen dem Ende des Kredits und dem Jahrestag endete, bis zu seinem Ende als bezahlt.
+    const horizont = avEnde && isBefore(avEnde, ve) ? avEnde : ve;
+    for (let dj = dienstjahr + 1; ; dj++) {
+      // Bei Vertragsbeginn 29.2. fällt der Jahrestag in Jahren ohne Schalttag auf den 28.2. (jahrestagAm).
+      const jahrestag = jahrestagAm(vb, dj - 1, zaehlung === 'ab1Maerz');
+      const eintrag = dauerAusSkala(skala, dj);
+      if (isBefore(horizont, jahrestag) || !eintrag) break;
+      // S3f-10 (RL-25): sequenziell — ein Kredit deckt höchstens bis zum Vortag des nächsten Jahrestags.
+      const alter = kredite.at(-1)!;
+      if (!isBefore(alter.bis, jahrestag)) alter.bis = addDays(jahrestag, -1);
+      const dauer = arbeitsunfaehigkeitProzent < 100 ? skaliereSkalaDauer(eintrag.dauer, arbeitsunfaehigkeitProzent) : eintrag.dauer;
+      const ende = letzterTagLohnfortzahlung(jahrestag, dauer);
+      kredite.push({ dienstjahr: dj, dauer, von: jahrestag, ende, bis: ende });
+    }
+  }
 
-    if (!isBefore(ve, jahrestag)) {
-      // Verhinderung reicht über den Dienstjahres-Stichtag → zweiter (frischer) Kredit.
-      const skalaEintrag2 = dauerAusSkala(skala, dienstjahr + 1);
-      if (skalaEintrag2) {
-        const basisdauer2 = skalaEintrag2.dauer;
-        const effektiveDauer2 = arbeitsunfaehigkeitProzent < 100
-          ? skaliereSkalaDauer(basisdauer2, arbeitsunfaehigkeitProzent)
-          : basisdauer2;
-        zweitesEnde = letzterTagLohnfortzahlung(jahrestag, effektiveDauer2);
-        zweiKredite = true;
-        // Der spätere Endtermin bestimmt das Ende der Lohnfortzahlung (der neue Kredit
-        // lebt am Jahrestag frisch auf, auch wenn der alte aufgebraucht war).
-        letzterTag = isAfter(zweitesEnde, erstesEnde) ? zweitesEnde : erstesEnde;
-        // S3f-10 (RL-25): Anzeige sequenziell wie die Annahme unten — der 1. Kredit
-        // deckt höchstens bis zum Vortag des Jahrestags; vorher stand hier das
-        // rechnerische Ende des 1. Kredits, das den 2. Kredit überlappte (Enddatum
-        // letzterTag war und bleibt unverändert).
-        const ersterKreditGekappt = !isBefore(erstesEnde, jahrestag);
-        ersterKreditAnzeigeEnde = ersterKreditGekappt ? addDays(jahrestag, -1) : erstesEnde;
+  const mehrereKredite = kredite.length > 1;
+  const letzterKredit = kredite.at(-1)!;
+  let letzterTag = letzterKredit.bis;
+  // RV-279: Beginnt die Verhinderung am Jahrestag (Eintritt 29.2., Beginn 28.2.), ist der alte Kredit leer.
+  const OHNE_TAG = ' ohne bezahlten Tag (die Verhinderung beginnt am Jahrestag)';
+  const ersterOhneTag = mehrereKredite && !isBefore(anspruchsBeginn, kredite[1].von);
 
-        rechenweg.push({
-          beschreibung: 'Schritt 6b – Dienstjahr-übergreifende Verhinderung: zweiter Kredit (Art. 324a Abs. 2 OR)',
-          zwischenergebnis:
-            `Verhinderung reicht über den Jahrestag ${formatDatum(jahrestag)} ins ${dienstjahr + 1}. Dienstjahr. ` +
-            `Der Anspruch erneuert sich pro Dienstjahr (SHK N 53): 1. Kredit (${dienstjahr}. DJ) bis ${formatDatum(ersterKreditAnzeigeEnde)}` +
-            (ersterKreditGekappt ? ` (Vortag des Jahrestags; der am Jahrestag nicht aufgebrauchte Rest wird nicht zum neuen Kredit addiert)` : '') +
-            `, ` +
-            `2. Kredit (${dienstjahr + 1}. DJ, ${formatSkalaDauer(effektiveDauer2)}) ab ${formatDatum(jahrestag)} bis ${formatDatum(zweitesEnde)}.`,
-          normen: [N_324a_2],
-          rechtsprechung: [rechtsprechung('BGer_4A_215_2011')],
-        });
-        annahmen.push('Beide Dienstjahres-Kredite werden sequenziell entlang des Kalenders zugeteilt (erst alter Kredit bis Jahrestag, dann neuer Kredit) – nicht zu einem Topf summiert (SHK N 53).');
+  if (mehrereKredite) {
+    const letztesDJ = letzterKredit.dienstjahr;
+    const jahrestage = kredite.slice(1).map((k) => formatDatum(k.von));
+    rechenweg.push({
+      beschreibung: `Schritt 6b – Dienstjahr-übergreifende Verhinderung: ${kredite.length > 2 ? 'ein Kredit je Dienstjahr' : 'zweiter Kredit'} (Art. 324a Abs. 2 OR)`,
+      zwischenergebnis:
+        `Verhinderung reicht über ${jahrestage.length > 1 ? 'die Jahrestage' : 'den Jahrestag'} ${aufzaehlung(jahrestage)} ins ${letztesDJ}. Dienstjahr. ` +
+        `Der Anspruch erneuert sich pro Dienstjahr (SHK N 53): ` +
+        kredite.map((k, i) => {
+          const gekappt = isBefore(k.bis, k.ende);
+          return i === 0
+            ? `1. Kredit (${k.dienstjahr}. DJ)` + (ersterKreditErschoepft ? ' aufgebraucht' : ersterOhneTag
+              ? OHNE_TAG
+              : ` bis ${formatDatum(k.bis)}` + (gekappt ? ` (Vortag des Jahrestags; der am Jahrestag nicht aufgebrauchte Rest wird nicht zum neuen Kredit addiert)` : ''))
+            : `${i + 1}. Kredit (${k.dienstjahr}. DJ, ${formatSkalaDauer(k.dauer)}) ab ${formatDatum(k.von)} bis ${formatDatum(k.bis)}` + (gekappt ? ' (Vortag des Jahrestags)' : '');
+        }).join(', ') + '.',
+      normen: [N_324a_2],
+      rechtsprechung: [rechtsprechung('BGer_4A_215_2011')],
+    });
+    if (kredite.length > 2) {
+      annahmen.push(
+        'Die Kredite der Dienstjahre werden sequenziell entlang des Kalenders zugeteilt (jeder höchstens bis zum nächsten Jahrestag) – nicht zu einem Topf summiert (SHK N 53).',
+        'Neuer Kredit in jedem Dienstjahr, auch wenn die Verhinderung ohne Unterbruch andauert: BGer 4P.87/2002 vom 20. Juni 2002 E. 3 («chaque année de service»); BGer 4A_215/2011 E. 4.2 betraf zwei Dienstjahre, für jedes weitere ist gleich gerechnet.',
+      );
+      // Beleggrenzen der Skala gelten auch für die Dauer der weiteren Kredite.
+      for (const k of kredite.slice(1)) {
+        warnungen.push(...skalaHinweise(kanton, skala, k.dienstjahr).warnungen.filter((w) => !warnungen.includes(w)));
       }
+    } else {
+      annahmen.push('Beide Dienstjahres-Kredite werden sequenziell entlang des Kalenders zugeteilt (erst alter Kredit bis Jahrestag, dann neuer Kredit) – nicht zu einem Topf summiert (SHK N 53).');
     }
+  }
 
-    // Lohnfortzahlung endet spätestens mit dem Ende der Verhinderung (Lohnausfallprinzip).
-    if (isBefore(ve, letzterTag)) {
-      letzterTag = ve;
-      annahmen.push(`Lohnfortzahlung gekappt auf das Ende der Verhinderung (${formatDatum(ve)}); danach kein Lohnausfall.`);
-    }
+  // Lohnfortzahlung endet spätestens mit dem Ende der Verhinderung (Lohnausfallprinzip).
+  if (ve && isBefore(ve, letzterTag)) {
+    letzterTag = ve;
+    annahmen.push(`Lohnfortzahlung gekappt auf das Ende der Verhinderung (${formatDatum(ve)}); danach kein Lohnausfall.`);
   }
 
   // B4-Fix 10.6.2026 (SHK 324a N 55, BGE 127 III 318 — deklarierte fachliche
   // Erweiterung): Die Lohnfortzahlungspflicht endet mit der Beendigung des
   // Arbeitsverhältnisses. Vorher gab es keine Kappung aufs AV-Ende.
   let avEndeVorAnspruch: Date | null = null;
-  if (input.arbeitsverhaeltnisEnde) {
-    const avEnde = parseISO(input.arbeitsverhaeltnisEnde);
+  if (avEnde) {
     // RL-25b: endet das AV vor dem ersten bezahlten Tag (z. B. noch in der
     // Karenzfrist), entsteht kein Zeitraum — nicht «bis und mit» vor dem Beginn.
     if (isBefore(avEnde, anspruchsBeginn)) avEndeVorAnspruch = avEnde;
@@ -471,6 +517,9 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
       );
     }
   }
+
+  letzterKredit.bis = letzterTag;
+  const bezahlt = bezahlteZeitraeume(kredite);
 
   // ─── Schritt 7 (optional): Lohnbasis / Geldminimum CHF (§2.3, §2.7) ──
 
@@ -546,14 +595,14 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
   // ─── Ergebnis-Text ───────────────────────────────────────────────────
 
   const teilAufZusatz = arbeitsunfaehigkeitProzent < 100 ? `, bei ${arbeitsunfaehigkeitProzent} % AUF nach Geldminimum (gestreckt)` : '';
-  const kontingentAufgebraucht = (ersterKreditErschoepft && !zweiKredite) || avEndeVorAnspruch != null;
+  const kontingentAufgebraucht = (ersterKreditErschoepft && !mehrereKredite) || avEndeVorAnspruch != null;
   const karenzZusatz = nachKarenz
     ? `Karenzfrist: kein Lohn vor dem ${formatDatum(anspruchsBeginn)} (erster Tag des vierten Monats; Art. 324a Abs. 1 OR, BGE 131 III 623 E. 2.4). `
     : '';
   // Zeitraum der Skala-Dauer («beschränkte Zeit» i.S.v. Art. 324a Abs. 1/2 und 324b Abs. 1/2 OR).
-  const zeitraumSatz = zweiKredite && zweitesEnde && jahrestag
-    ? `über Dienstjahreswechsel: 1. Kredit (${dienstjahr}. DJ)${ersterKreditErschoepft ? ' aufgebraucht' : ` bis ${formatDatum(ersterKreditAnzeigeEnde)}`}, ` +
-      `2. Kredit (${dienstjahr + 1}. DJ) ab ${formatDatum(jahrestag)} bis und mit ${formatDatum(letzterTag)}${teilAufZusatz}`
+  const zeitraumSatz = mehrereKredite
+    ? `über Dienstjahreswechsel: 1. Kredit (${dienstjahr}. DJ)${ersterKreditErschoepft ? ' aufgebraucht' : ersterOhneTag ? OHNE_TAG : ` bis ${formatDatum(kredite[0].bis)}`}, ` +
+      kredite.slice(1).map((k, i) => `${i + 2}. Kredit (${k.dienstjahr}. DJ) ab ${formatDatum(k.von)} bis ${k === letzterKredit ? 'und mit ' : ''}${formatDatum(k.bis)}`).join(', ') + teilAufZusatz
     : `${nachKarenz ? `ab ${formatDatum(anspruchsBeginn)} ` : ''}bis und mit ${formatDatum(letzterTag)} (${formatSkalaDauer(effektiveDauer)}${teilAufZusatz})`;
 
   // RL-25b (rechtslogik-rest-05): Bei Unfall/Dienst deckt eine obligatorische
@@ -567,7 +616,7 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
       (nachKarenz
         ? `vor dem Beginn des Anspruchs am ${formatDatum(anspruchsBeginn)} (Karenzfrist; Art. 324a Abs. 1 OR, BGE 131 III 623 E. 2.4).`
         : `vor dem Beginn der Verhinderung am ${formatDatum(anspruchsBeginn)}.`) + koordHinweis;
-  } else if (ersterKreditErschoepft && !zweiKredite) {
+  } else if (ersterKreditErschoepft && !mehrereKredite) {
     kopf = `Kein Lohnfortzahlungsanspruch mehr: Das Kontingent des ${dienstjahr}. Dienstjahrs (${formatSkalaDauer(effektiveDauer)}) ist durch die bereits bezogenen ${bereitsBezogen} Tage aufgebraucht.` + koordHinweis;
   } else if (grund === 'unfall') {
     const taggeldAb = addDays(vhb, 3); // Art. 16 Abs. 2 UVG: «am dritten Tag nach dem Unfalltag»
@@ -587,10 +636,10 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
 
   const folge = kontingentAufgebraucht
     ? `ist das Kontingent des ${dienstjahr}. Dienstjahrs aufgebraucht und kein Lohn mehr geschuldet`
-    : (zweiKredite && jahrestag
-      ? `beginnt am ${formatDatum(jahrestag)} der Kredit des ${dienstjahr + 1}. Dienstjahrs`
-      : `gilt das ${dienstjahr}. Dienstjahr (${formatSkalaDauer(effektiveDauer)})`) +
-      ` und die beschränkte Zeit nach Skala reicht bis und mit ${formatDatum(letzterTag)}`;
+    : mehrereKredite
+      ? `beginnt der neue Kredit am ${aufzaehlung(kredite.slice(1).map((k) => `${formatDatum(k.von)} (${k.dienstjahr}. Dienstjahr)`))} und die beschränkte Zeit nach Skala umfasst ` +
+        aufzaehlung(bezahlt.map(({ von, bis }) => isBefore(von, bis) ? `${formatDatum(von)} bis ${formatDatum(bis)}` : `den ${formatDatum(von)}`))
+      : `gilt das ${dienstjahr}. Dienstjahr (${formatSkalaDauer(effektiveDauer)}) und die beschränkte Zeit nach Skala reicht bis und mit ${formatDatum(letzterTag)}`;
 
   const normverweise = [N_324a_1, N_324a_2, N_324a_3, N_324a_4, N_362];
   if (grund === 'unfall' || grund === 'dienst') normverweise.push(N_324b, N_324b_1, N_324b_2, N_324b_3);
@@ -604,6 +653,11 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
     normverweise,
     zeitraumVonISO: kontingentAufgebraucht ? undefined : formatISO(anspruchsBeginn),
     letzterTagISO: kontingentAufgebraucht ? undefined : formatISO(letzterTag),
+    // Nur bei Unterbruch gesetzt; auch, wenn der erste Kredit aufgebraucht ist und erst der nächste zahlt.
+    ...(!kontingentAufgebraucht && (bezahlt.length > 1 || (bezahlt.length === 1 && isAfter(bezahlt[0].von, anspruchsBeginn))) ? { mitUnterbruch: true as const } : {}),
     folge,
+    vergleich: kontingentAufgebraucht
+      ? 'kein Lohn'
+      : [formatSkalaDauer(effektiveDauer), ...bezahlt.map(({ von, bis }) => `${formatISO(von)}/${formatISO(bis)}`)].join(' '),
   };
 }

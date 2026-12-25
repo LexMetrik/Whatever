@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 71 | 38 | 0 | 109 |
+| 5 Rechner und Vorlagen | 73 | 37 | 0 | 110 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **215** | **131** | **37** | **383** |
+| **gesamt** | **217** | **130** | **37** | **384** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -226,7 +226,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (109 Zeilen)
+## 5 · Rechner und Vorlagen (110 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -331,8 +331,9 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-257 | N | KTG-Checkliste nimmt unmögliche Zahlen an (Taggeld 9999 %, Karenzfrist −5 Tage) und meldet «Kriterien erfüllt»; über den Link auch Zahl statt ja/nein und Leistungsdauer 1e999 (rechnerPermalinks.ts:154) | lohnfortzahlung.ts, ktgIndikation; lohnfortzahlungEingaben.ts prüft sie nicht | ja | – | Nebenfund RV-184, 25.12.2026 |
 | RV-268 | N | PDF des Reiters Lohnfortzahlung druckt «Kriterien erfüllt», führt unter den Eingaben aber nur «KTG gleichwertig: Ja», nicht die Checklisten-Werte | LohnfortzahlungForm.tsx:93-103 | ja (aus dem Code gelesen) | – | GP #1500 25.12.2026 |
 | RV-277 | N | PDF-Eingaben unvollständig: «Kombiniert» ohne Probezeit, «Kündigung» ohne nicht bezogene Tage nach Art. 329g OR | KombinierteAnsicht.tsx, KuendigungSperrForm.tsx (`eingaben`) | ja | – | Nebenfund RV-243, 25.12.2026 |
-| RV-278 | R | Lohnfortzahlung: Dauert die Verhinderung über zwei Jahrestage, fehlt der Kredit des dritten Dienstjahrs ohne Hinweis | lohnfortzahlung.ts, Schritt 6b; Eintritt 1.1.2020, krank 1.12.2020–31.12.2022, BS: Ende 28.2.2021, Kredit ab 1.1.2022 fehlt | ja | – | Nebenfund RV-276, 25.12.2026 |
-| RV-279 | N | Lohnfortzahlung, Eintritt 29.2., Beginn am 28.2. mit Enddatum: «1. Kredit bis 27.02.», also vor dem Beginn; Enddatum und Hinweis stimmen | lohnfortzahlung.ts, Schritt 6b; Eintritt 29.2.2020, krank 28.2.–1.6.2021 | ja | – | Nebenfund RV-276, 25.12.2026 |
+| RV-280 | R | Lohnfortzahlung über genau einen Jahrestag: Der Vorbehalt zur Skala (Fortschreibung, NW) steht nur für das erste, nicht für das zweite Dienstjahr | lohnfortzahlung.ts, Schritt 6b; BS, Eintritt 1.1.2010, krank 1.12.2020–1.6.2021: 12. DJ ohne Vorbehalt | ja | – | Nebenfund RV-278, 25.12.2026 |
+| RV-281 | R | Lohnfortzahlung ohne Ende der Verhinderung: Reicht der Kredit über den Jahrestag, fehlt der neue Kredit ohne Hinweis | lohnfortzahlung.ts, Schritt 6b; BS, Eintritt 1.1.2024, krank ab 1.12.2025: bis 31.1.2026, bei Fortdauer 28.2.2026 | ja | – | Nebenfund RV-278, 25.12.2026 |
+| RV-282 | R | Lohnfortzahlung mit Monatslohn: Das Geldminimum nennt nur den ersten Kredit, auch wenn mehrere Dienstjahre zahlen | lohnfortzahlung.ts, Schritt 7 | ja | – | Nebenfund RV-278, 25.12.2026 |
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | RV-215 | N | Rechtsmittel gegen Endentscheide: Ab 10 000 oder ohne Vermögensinteresse steht nur die Berufung offen (Art. 308, 309 ZPO), darunter nur die Beschwerde; der gemeinsame Rahmen enthält beide und ist zu weit, im Vermerk offengelegt | NW 3 Mio: 300–70 000 statt 40 000–70 000; auch BS, BL, OW, SZ, GR, BE, SG, VS | ja | – | Bau PR B, 25.12.2026 |
 | RV-217 | N | Handelsgericht: Die Verfahrensart ist ausgeblendet; summarische Entscheide der Präsidentin oder des Präsidenten (SG 300–3000, Art. 10 Ziff. 312 GKV) nennt nur der Tarifhinweis | prozesskosten.ts; SG 1 Mio: 1000–90 000 | ja | – | Gegenprüfung #1495, 25.12.2026 |

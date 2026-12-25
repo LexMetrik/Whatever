@@ -269,7 +269,7 @@ export function LohnfortzahlungForm() {
         </button>
         {erweitert && (
           <div id="lf-erweiterte-eingaben" className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Field label="Ende der Verhinderung" optional hint="§2.1 für DJ-übergreifende Verhinderung (zwei Kredite)">
+            <Field label="Ende der Verhinderung" optional hint="§2.1 für DJ-übergreifende Verhinderung (ein Kredit je Dienstjahr)">
               <DatumsFeld value={form.verhinderungEnde ?? ''} className={inputCls}
                 onChange={(_, v) => set('verhinderungEnde', v || undefined)} />
             </Field>
@@ -317,7 +317,7 @@ export function LohnfortzahlungForm() {
               kanton={form.kanton}
               stillstandAktiv={false}
               feiertage={false}
-              labels={kalenderLabels(ergebnis.zeitraumVonISO !== form.verhinderungBeginn, form.verhinderungsgrund)}
+              labels={kalenderLabels(ergebnis.zeitraumVonISO !== form.verhinderungBeginn, form.verhinderungsgrund, ergebnis.mitUnterbruch)}
             />
           )}
           <BegruendungSlot ergebnis={ergebnis} />

@@ -42,14 +42,16 @@ export function rechneLohnfortzahlung(f: LohnfortzahlungInput) {
 // RL-25b (rechtslogik-rest-01/-05): Kalender-Beschriftung. Nach Karenzfrist
 // beginnt der Zeitraum nicht mit der Verhinderung; bei Unfall/Dienst ist er
 // nur die «beschränkte Zeit» einer Differenzpflicht (Art. 324b Abs. 2 OR).
-export function kalenderLabels(nachKarenz: boolean, grund: Verhinderungsgrund | undefined) {
+// Das Band reicht vom Beginn bis zum letzten bezahlten Tag; liegen Tage ohne Lohn dazwischen, sagt es die Legende (RV-278).
+export function kalenderLabels(nachKarenz: boolean, grund: Verhinderungsgrund | undefined, mitUnterbruch = false) {
   const beginn = nachKarenz ? 'Beginn des Anspruchs (nach Karenzfrist)' : 'Beginn der Verhinderung';
   const differenz = grund === 'unfall' || grund === 'dienst';
   return {
     ereignis: beginn,
     aquo: beginn,
     adquem: differenz ? 'Ende der beschränkten Zeit' : 'Letzter bezahlter Tag',
-    band: differenz ? 'beschränkte Zeit (Differenz zu 80 %, Art. 324b Abs. 2 OR)' : 'bezahlter Zeitraum',
+    band: (differenz ? 'beschränkte Zeit (Differenz zu 80 %, Art. 324b Abs. 2 OR)' : 'bezahlter Zeitraum') +
+      (mitUnterbruch ? ', mit Unterbruch: nicht jeder Tag ist bezahlt, Kredite siehe Ergebnis' : ''),
   };
 }
 

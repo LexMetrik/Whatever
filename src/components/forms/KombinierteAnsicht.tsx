@@ -286,7 +286,7 @@ export function KombinierteAnsicht({ startwerte }: {
             kanton={form.kanton}
             stillstandAktiv={false}
             feiertage={false}
-            labels={kalenderLabels(ergebnisse.lohnfortzahlung.zeitraumVonISO !== form.verhinderungBeginn, form.verhinderungsgrund)}
+            labels={kalenderLabels(ergebnisse.lohnfortzahlung.zeitraumVonISO !== form.verhinderungBeginn, form.verhinderungsgrund, ergebnisse.lohnfortzahlung.mitUnterbruch)}
           />
         )}
         {ergebnisse.kuendigung && (
