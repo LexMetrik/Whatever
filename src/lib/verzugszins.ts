@@ -335,10 +335,13 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
   let getilgt = q(0n);
   const segmente: VzSegment[] = [];
   let bisher = vortag; // letzter bereits verzinster Tag
+  // 30E/360 zählt am 30. vor einem 31. keinen Tag. Fällt eine Periode nur auf diesen Tag, wird
+  // sie mit 0 Tagen geführt, sonst fehlten Zahlung oder Satzwechsel an ihrer Grenze im Zeitstrahl.
+  const hatZinstage = segmentTageBasis(methode, vortag, stichtag).tage > 0;
 
   for (const g of grenzen) {
     const { tage, basis } = segmentTageBasis(methode, bisher, g);
-    if (tage > 0 && kapital.z > 0n) {
+    if (hatZinstage && differenceInCalendarDays(g, bisher) > 0 && kapital.z > 0n) {
       const zins = q(kapital.z * ganzzahlig(satz, 6) * BigInt(tage), kapital.n * 100_000_000n * BigInt(basis));
       const von = fmt(addDays(bisher, 1));
       segmente.push({ von, bis: fmt(g), tage, kapital: inCHF(rund(kapital)), satz, zins: inCHF(rund(zins)) });

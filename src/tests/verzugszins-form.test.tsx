@@ -91,6 +91,35 @@ describe('Verzugszins-Formular: Satzfeld, Häkchen, Link', () => {
     expect(strahl).not.toContain('getilgt');
   });
 
+  // 30E/360: Der 30. vor einem 31. zählt keinen Zinstag, seine Periode gehört trotzdem in den Zeitstrahl.
+  const strahl30E = async (stichtag: string, rows: [string, string, number][], verzugsbeginn = '2024-12-31') => {
+    const link = permalinkKodieren(VZ_LINK_SPEC, {
+      ...DEFAULTS, methode: '30E360', verzugsbeginn, stichtag, rows: rows.map(([typ, datum, wert]) => ({ typ, datum, wert })),
+    } as VzLink);
+    const s = await oeffne((await import('../components/forms/VerzugszinsForm')).VerzugszinsForm, link);
+    return s.ziel.querySelector('[data-ansicht="verzugszins-zeitstrahl"]')?.textContent;
+  };
+
+  it('Zeitstrahl 30E/360: Volltilgung am 30. = Stichtag, Teilzahlung am 29. (D1): kein Rest, kein falsches Tilgungsdatum', async () => {
+    const strahl = await strahl30E('2025-03-30', [['teilzahlung', '2025-03-29', 1000], ['teilzahlung', '2025-03-30', 20000]]);
+    expect(strahl).toContain('Teilzahlung am 29.03.2025');
+    expect(strahl).not.toContain('getilgt');
+  });
+
+  it.each([
+    ['Volltilgung am 30.', [['teilzahlung', '2025-01-29', 1000], ['teilzahlung', '2025-01-30', 20000]], ['Teilzahlung am 29.01.2025', 'vollständig getilgt am 30.01.2025']],
+    ['zwei Zahlungen am 30.', [['teilzahlung', '2025-01-29', 1000], ['teilzahlung', '2025-01-30', 500], ['teilzahlung', '2025-01-30', 500]], ['Teilzahlung am 29.01.2025', 'Teilzahlung am 30.01.2025']],
+    ['Satzwechsel am 31.', [['teilzahlung', '2025-01-29', 1000], ['satzaenderung', '2025-01-31', 8]], ['Teilzahlung am 29.01.2025', 'Zinssatz 8 % ab 31.01.2025']],
+    ['Satz nur für den 30.', [['satzaenderung', '2025-01-30', 7], ['satzaenderung', '2025-01-31', 8]], ['Zinssatz 7 % ab 30.01.2025', 'Zinssatz 8 % ab 31.01.2025']],
+  ] as [string, [string, string, number][], string[]][])('Zeitstrahl 30E/360, Periode ohne Zinstag: %s', async (_fall, rows, texte) => {
+    const strahl = await strahl30E('2025-03-31', rows);
+    for (const t of texte) expect(strahl).toContain(t);
+  });
+
+  it('Zeitstrahl 30E/360: Zeitraum ganz ohne Zinstag (nur der 30.) zeigt keinen Strahl', async () => {
+    expect(await strahl30E('2025-01-30', [], '2025-01-29')).toBeUndefined();
+  });
+
   it('Schnellform: ohne Ergebnis kein Link in den vollen Rechner, er rechnete sonst mit Vorgabewerten', async () => {
     const s = await oeffne((await import('../components/forms/VerzugszinsSchnellForm')).VerzugszinsSchnellForm);
     const link = () => s.ziel.querySelector('a[href^="/rechner/verzugszins"]');

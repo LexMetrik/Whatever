@@ -425,6 +425,16 @@ describe('30E/360 nach ISDA 2006 Ziff. 4.16(g): erster Zinstag bis Tag nach dem 
     expect(r.tageTotal).toBe(360);
   });
 
+  it('eine Periode ohne Zinstag erscheint mit 0 Tagen und ohne Zins; Tage und Zins bleiben gleich', () => {
+    const r = lauf('2025-01-01', '2025-03-31', [{ typ: 'teilzahlung', datum: '2025-01-29', betrag: 1000 }, { typ: 'teilzahlung', datum: '2025-01-30', betrag: 2000 }]);
+    expect(r.segmente.map((s) => [s.von, s.bis, s.tage])).toEqual([
+      ['01.01.2025', '29.01.2025', 29], ['30.01.2025', '30.01.2025', 0], ['31.01.2025', '31.03.2025', 61],
+    ]);
+    expect(r.segmente[1].zins).toBe(0);
+    expect(r.tageTotal).toBe(90);
+    expect(r.rechenweg.some((x) => x.beschreibung === 'Zins vom 30.01.2025 bis und mit 30.01.2025 (0 Tage)')).toBe(true);
+  });
+
   it('die Annahme nennt Quelle, Zählweise und die nicht gerechnete Februar-Variante', () => {
     const a = lauf('2025-03-01', '2025-03-31').annahmen.join(' ');
     expect(a).toContain('ISDA 2006, Ziff. 4.16(g)');
