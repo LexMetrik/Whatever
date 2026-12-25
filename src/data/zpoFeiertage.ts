@@ -577,7 +577,7 @@ export function unsichereFeiertageSatz(
   const tage: string[] = [];
   let art: BedingteArt | null = null;
   for (const [von, bis] of bereiche) {
-    for (let t = von, g = 0; isBefore(t, bis) && g < 400; t = addDays(t, 1), g++) {
+    for (let t = von; isBefore(t, bis); t = addDays(t, 1)) {
       const a = istGezaehlterUnsichererTag(t, kanton, kontext);
       if (a) { tage.push(formatDatum(t)); art = art ?? a; }
     }

@@ -1,4 +1,4 @@
-// RV-160 (25.12.2026): Stillstand (Art. 134 OR) ohne Rundendeckel. Vorher brach
+// RV-165 (25.12.2026): Stillstand (Art. 134 OR) ohne Rundendeckel. Vorher brach
 // die Verlängerung nach 24 Runden still ab; ein Stillstand, der erst kurz vor
 // Fristende beginnt, wurde nur zum Teil angehängt (falsches «Verjährt»).
 // Norm: OR, SR 220, Fassung 1.10.2026, Art. 132 Abs. 1, 134 Abs. 1 und 2, 78:
@@ -25,7 +25,7 @@ function endeTagFuerTag(beginn: string, jahre: number, perioden: Stillstand[]): 
   return formatISO(werktagsEnde(tag, 'ZH'));
 }
 
-describe('Verjährung: Stillstand kurz vor Fristende (Art. 134 OR, RV-160)', () => {
+describe('Verjährung: Stillstand kurz vor Fristende (Art. 134 OR, RV-165)', () => {
   it('Beginn 10.1.2015, Stillstand 31.12.2024–31.12.2029: offen bis 11.1.2030, nicht verjährt per 1.10.2025', () => {
     // Von Hand: letzter Tag ohne Stillstand 10.1.2025. Bis 30.12.2024 gelaufen, es
     // fehlen 31.12.2024–10.1.2025 = 11 Tage. Fortgang nach Ablauf des 31.12.2029

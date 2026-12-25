@@ -34,11 +34,6 @@ const STAFFEL: BekannterFehler = {
   fb: 'RV-18',
   text: 'Staffeltarife mit Höchstbetrag oder Rundung werden falsch gerechnet (Deckel und Rundung).',
 };
-// Rundendeckel der gemeinsamen Fristen-Engine (nur sehr lange Fristen mit ZPO-Stillstand).
-const LANGE_ZPO_FRIST: BekannterFehler = {
-  fb: 'RV-161',
-  text: 'Nur bei sehr langen Fristen mit ZPO-Stillstand: Bei Wochen-, Monats- und Jahresfristen ab etwa 13 Jahren rechnet der Rechner nicht alle Stillstände ein; das Fristende ist zu früh. Kürzere Fristen sind nicht betroffen.',
-};
 
 export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {
   'notariat-grundbuch': [
@@ -67,12 +62,7 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-33', text: 'Bestimmung der Schlichtungsbehörde doppelt vorhanden, die beiden Fassungen weichen voneinander ab.' },
     { fb: 'RV-79', text: 'Zwischenentscheide: Rechtsmittel als «zulässig» ausgewiesen, obwohl Art. 92/93 BGG es einschränken.' },
   ],
-  'zpo-fristen': [
-    LANGE_ZPO_FRIST,
-    { fb: 'RV-162', text: 'Nur bei sehr langen Erstreckungen: Ab etwa 9 Jahren bricht die Zählung ab; das Ende ist zu früh. Kürzere Erstreckungen sind nicht betroffen.' },
-  ],
   'schkg-fristen': [
-    LANGE_ZPO_FRIST,
     { fb: 'RV-63', text: 'Monats- und Jahresfristen: die Kachel «Fristbeginn» zeigt bei Ferienzustellung den letzten Ferientag statt des Fristbeginns.' },
   ],
   mietrecht: [

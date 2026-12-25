@@ -221,18 +221,24 @@ function normalisiereStillstaende(stillstaende: Stillstand[]): { intervalle: Hem
 // verlängerten) Frist, steht sie während seiner ganzen Dauer still und läuft erst
 // nach Ablauf seines letzten Tages weiter (Abs. 2); alle Tage nach `start` werden
 // angehängt. Die Intervalle sind sortiert und disjunkt (normalisiereStillstaende):
-// ein Durchlauf genügt; er endet am ersten Stillstand nach Fristende. RV-160: vorher
+// ein Durchlauf genügt; er endet am ersten Stillstand nach Fristende. RV-165: vorher
 // Annäherung mit höchstens 24 Runden, die lange Stillstände still abschnitt.
-function mitStillstand(start: Date, ende0: Date, intervalle: HemmIntervall[]): { ende: Date; tage: number } {
+// `verlaengertAufWerktag` = andere Lesart zu RV-169, siehe berechneVerjaehrung.
+function mitStillstand(
+  start: Date, ende0: Date, intervalle: HemmIntervall[], kanton: Kanton, verlaengertAufWerktag: boolean,
+): { ende: Date; tage: number } {
   let ende = ende0;
   let gezaehlt = 0;
   for (const s of intervalle) {
-    if (isAfter(s.von, ende)) break; // Frist vorher abgelaufen
-    const a = isAfter(s.von, start) ? s.von : addDays(start, 1);
+    const nachFristende = isAfter(s.von, ende);
+    if (nachFristende && !(verlaengertAufWerktag && !isAfter(s.von, werktagsEnde(ende, kanton)))) break; // Frist vorher abgelaufen
+    // Andere Lesart: die Frist selbst ist voll abgelaufen, still steht nur der auf den
+    // Werktag verschobene letzte Tag; er fällt auf den ersten Tag nach dem Stillstand.
+    const a = nachFristende ? ende : isAfter(s.von, start) ? s.von : addDays(start, 1);
     const tage = differenceInCalendarDays(s.bis, a) + 1;
     if (tage <= 0) continue; // endet vor Fristbeginn
     gezaehlt += tage;
-    ende = addDays(ende0, gezaehlt);
+    ende = addDays(ende, tage);
   }
   return { ende, tage: gezaehlt };
 }
@@ -290,7 +296,46 @@ function pruefeAltrecht(
 
 // ─── Hauptfunktion ──────────────────────────────────────────────────────────
 
+// RV-169 (25.12.2026), offene Rechtsfrage: Fällt der letzte Tag auf Sa/So/Feiertag,
+// gilt «als letzter Tag der Frist der nächstfolgende Werktag» (Art. 78 Abs. 1 i.V.m.
+// Art. 132 Abs. 2 OR; Samstag: SR 173.110.3). Erfasst ein Stillstand (Art. 134 OR), der
+// erst nach dem rechnerischen Ende, aber spätestens an diesem Werktag beginnt, die Frist noch?
+//  - Dafür: beendigt ist die Verjährung erst, «wenn der letzte Tag unbenützt verstrichen
+//    ist» (Art. 132 Abs. 1 OR). Für Art. 45/46 BGG rechnet das Bundesgericht so: Sa 24.3.2018
+//    → Mo 26.3. = erster Ferientag → Ende am Tag nach den Ferien (BGer 4A_193/2018 E. 1;
+//    ebenso 4A_195/2016 E. 1.1, 4A_196/2016 E. 1.1).
+//  - Dagegen: die Frist ist am Wochenende «streng genommen zweifellos schon» vollendet (BGE 42 II 331
+//    S. 334, zur Klagefrist); Art. 78 OR hilft nur dem Handelnden über den Feiertag hinweg.
+// Ein Entscheid zu Art. 134 OR wurde nicht gefunden (Volltextsuche entscheidsuche.ch,
+// 25.12.2026). Gerechnet wird darum wie bisher das frühere Ende; nur wenn das Ergebnis
+// davon abhängt, nennen Ergebnis und Hinweis beide Daten (§8).
+// Fedlex SR 220, Fassung 1.10.2026: https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_134
 export function berechneVerjaehrung(input: VerjaehrungInput): VerjaehrungErgebnis {
+  const ergebnis = rechne(input, false);
+  if (!input.stillstaende?.length) return ergebnis;
+  const andere = rechne(input, true);
+  if (andere.verjaehrungISO === ergebnis.verjaehrungISO || !ergebnis.verjaehrungISO) return ergebnis;
+  const ende = fmt(parseISO(ergebnis.verjaehrungISO));
+  const anderesEnde = andere.verjaehrungISO
+    ? `endet die Frist erst am ${fmt(parseISO(andere.verjaehrungISO))}`
+    : 'steht die Verjährung wegen des hängigen Verfahrens still';
+  return {
+    ...ergebnis,
+    ergebnis: `${ergebnis.ergebnis} Nicht geklärt: Zählt ein Stillstand, der erst nach dem rechnerischen Fristende am Wochenende oder Feiertag beginnt, ${anderesEnde} (Art. 134 i.V.m. Art. 78 OR, siehe Hinweise).`,
+    warnungen: [
+      'Stillstand kurz nach dem rechnerischen Fristende: Der letzte Tag fällt auf einen Samstag, Sonntag oder Feiertag; '
+      + 'als letzter Tag gilt der nächste Werktag (Art. 78 Abs. 1 i.V.m. Art. 132 Abs. 2 OR). Der Stillstand beginnt erst '
+      + `danach, aber spätestens an diesem Werktag. Berechnet ist das frühere Ende (${ende}): Der Stillstand wirkt nicht mehr. `
+      + 'Nach der anderen Lesart ist die Verjährung erst beendigt, wenn der verschobene letzte Tag unbenützt verstrichen ist '
+      + `(Art. 132 Abs. 1 OR), und der Stillstand erfasst sie noch (Art. 134 Abs. 1 OR); dann ${anderesEnde}. So rechnet das `
+      + 'Bundesgericht bei der eigenen Beschwerdefrist und den Gerichtsferien (BGer 4A_193/2018 E. 1); ein Entscheid zu '
+      + `Art. 134 OR ist nicht bekannt. Wer die Verjährung unterbrechen will, handelt sicherheitshalber bis ${ende}.`,
+      ...ergebnis.warnungen,
+    ],
+  };
+}
+
+function rechne(input: VerjaehrungInput, verlaengertAufWerktag: boolean): VerjaehrungErgebnis {
   const R = REGIME[input.regime];
   const rechenweg: Rechenschritt[] = [];
   const annahmen: string[] = [];
@@ -372,7 +417,7 @@ export function berechneVerjaehrung(input: VerjaehrungInput): VerjaehrungErgebni
 
   for (const u of unterbrechungen) {
     const d = parseISO(u.datum);
-    const aktuellesEnde = mitStillstand(segStart, rohesEnde(segStart, segJahre), hemmungen).ende;
+    const aktuellesEnde = mitStillstand(segStart, rohesEnde(segStart, segJahre), hemmungen, input.kanton, verlaengertAufWerktag).ende;
     // Bug-Check 10.6.2026 (HOCH, deklarierte fachliche Änderung): Fällt der
     // letzte Tag auf Sa/So/Feiertag, läuft die Frist erst am nächsten
     // Werktag ab (Art. 78 i.V.m. Art. 132 Abs. 2 OR) — eine Unterbrechung
@@ -442,7 +487,7 @@ export function berechneVerjaehrung(input: VerjaehrungInput): VerjaehrungErgebni
   let gehemmtTage = 0;
   if (!offeneHemmungSeit) {
     const roh = rohesEnde(segStart, segJahre);
-    const st = mitStillstand(segStart, roh, hemmungen);
+    const st = mitStillstand(segStart, roh, hemmungen, input.kanton, verlaengertAufWerktag);
     relativEnde = st.ende;
     gehemmtTage = st.tage;
     rechenweg.push({
@@ -458,7 +503,7 @@ export function berechneVerjaehrung(input: VerjaehrungInput): VerjaehrungErgebni
   if (R.absolutJahre != null && input.beginnAbsolut) {
     const aStart = parseISO(input.beginnAbsolut);
     const roh = rohesEnde(aStart, R.absolutJahre);
-    const st = mitStillstand(aStart, roh, hemmungen);
+    const st = mitStillstand(aStart, roh, hemmungen, input.kanton, verlaengertAufWerktag);
     absolutEnde = st.ende;
     rechenweg.push({
       beschreibung: 'Absolute Frist',
