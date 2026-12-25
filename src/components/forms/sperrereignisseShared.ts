@@ -13,7 +13,22 @@ export const SPERREREIGNIS_TYPEN: { code: SperrereignisTyp; label: string }[] = 
   { code: 'militaer_zivil',    label: 'Militär / Zivildienst (lit. a)' },
   { code: 'hilfsaktion',       label: 'Hilfsaktion im Ausland (lit. d)' },
   { code: 'betreuungsurlaub',  label: 'Betreuungsurlaub (lit. cquater, Art. 329i OR, max. 6 Monate)' },
+  { code: 'dienst_vorgesetzter', label: 'Dienst des Vorgesetzten oder Arbeitgebers mit Vertretungspflicht (Art. 336d)' },
 ];
+
+// Bei Kündigung durch den Arbeitnehmer wirken nur diese Ereignisse: eigene
+// Krankheit/Dienstpflicht auf die Probezeit, der Dienst nach Art. 336d als Sperrfrist.
+const TYPEN_ARBEITNEHMER: SperrereignisTyp[] = ['krankheit_unfall', 'militaer_zivil', 'dienst_vorgesetzter'];
+
+export const HINWEIS_ARBEITNEHMER =
+  'Kündigung durch den Arbeitnehmer: Eigene Krankheit, Unfall und Dienstpflicht können die Probezeit verlängern (Art. 335b Abs. 3 OR), geben aber keine Sperrfrist. '
+  + 'Eine Sperrfrist gibt nur der Dienst eines Vorgesetzten oder des Arbeitgebers, den die kündigende Person vertreten muss (Art. 336d OR).';
+
+/** Auswahl je kündigende Partei; ein schon gewählter Typ bleibt sichtbar. */
+export function sperrereignisTypen(partei: 'arbeitgeber' | 'arbeitnehmer', gewaehlt: SperrereignisTyp) {
+  return SPERREREIGNIS_TYPEN.filter((t) => t.code === gewaehlt
+    || (partei === 'arbeitnehmer' ? TYPEN_ARBEITNEHMER.includes(t.code) : t.code !== 'dienst_vorgesetzter'));
+}
 
 // Typen mit optionalem Niederkunftsdatum (deterministische Endberechnung lit. c
 // bzw. Kappung lit. cter — siehe sperrfristen.ts).

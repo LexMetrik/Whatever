@@ -3,7 +3,11 @@ import { berechneAllgemeineFrist } from '../allgemeineFrist';
 import { formatDatum } from '../datumsUtils';
 import type { FristenspiegelErgebnis, SpiegelZeile } from './typen';
 
-// ─── Fristenspiegel A.3: Arbeitgeber-Kündigung (Art. 336b OR) ───────────────
+// ─── Fristenspiegel A.3: Kündigung des Arbeitsverhältnisses (Art. 336b OR) ──
+//
+// Gilt für die Kündigung durch BEIDE Parteien (Art. 336a Abs. 1 OR: «Die Partei,
+// die das Arbeitsverhältnis missbräuchlich kündigt»; RV-33, 25.12.2026). Datei-,
+// Typ- und Permalink-Name («agkuendigung») bleiben, damit geteilte Links laufen.
 //
 // Konzept-Dossier A.3: Beide 336b-Fristen knüpfen am ENDE der Kündigungsfrist
 // (Beendigung des Arbeitsverhältnisses) an — nicht am Zugang. Das schwierige
@@ -56,12 +60,12 @@ export function berechneAgKuendigungsSpiegel(input: AgKuendigungSpiegelInput): F
   ];
 
   return {
-    ereignisLabel: 'Arbeitgeber-Kündigung: Ende der Kündigungsfrist (Art. 336b OR)',
+    ereignisLabel: 'Kündigung des Arbeitsverhältnisses: Ende der Kündigungsfrist (Art. 336b OR)',
     ereignisDatumISO: input.beendigung,
     zeilen,
     annahmen: [
       'Anker-Datum = Ende der Kündigungsfrist / Beendigung des Arbeitsverhältnisses — im Kündigungs-/Sperrfristen-Rechner berechnen (Sperrfristen verschieben die Beendigung!).',
-      'Ordentliche Kündigung durch die Arbeitgeberin. Fristlose Kündigungen (Art. 337 ff. OR) sind NICHT Gegenstand dieses Spiegels.',
+      'Ordentliche Kündigung durch den Arbeitgeber oder den Arbeitnehmer (Art. 336a Abs. 1 OR). Fristlose Kündigungen (Art. 337 ff. OR) sind NICHT Gegenstand dieses Spiegels.',
     ],
     warnungen: [
       'Ob sich das 180-Tage-Fristende bei Sa/So/Feiertag auf den nächsten Werktag verlängert (Art. 78 OR analog), ist hier nicht unterstellt — die Frist im Zweifel VORHER wahren.',

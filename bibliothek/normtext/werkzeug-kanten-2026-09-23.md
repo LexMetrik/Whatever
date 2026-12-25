@@ -242,3 +242,5 @@ David offen.
 ## Abnahme-Status
 
 Offen — Gegenprüfung (Risikopfad) und fachliche Abnahme David.
+
+**Nachtrag 25.12.2026:** Art. 273a OR → mietrecht (Entscheid David 24.9.2026 «273a ja»; `lib/mietrecht.ts` nennt die Norm bei Familienwohnung). 273b/273c bleiben ohne Werkzeug. Fassung 1.10.2026.

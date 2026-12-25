@@ -7,7 +7,7 @@ import { datumOderStrich } from './ui/datumText';
 // bei Krankheit/Unfall zusätzlich Kontingent (30/90/180 je Dienstjahr) und
 // verbleibende Tage mit Messing-Füllbalken. Rückfälle gleicher Ursache
 // erhalten kein neues Kontingent, sondern zehren vom Rest des ursprünglichen
-// (RL-13/W-04, Lesart nicht gerichtlich bestätigt — Offenlegung in den
+// (RL-13/W-04, Lesart nicht höchstrichterlich bestätigt — Offenlegung in den
 // Hinweisen der Engine). Alle Zahlen kommen aus lib/sperrfristen.ts (§3).
 
 const TYP_LABEL: Record<string, string> = {
@@ -19,6 +19,7 @@ const TYP_LABEL: Record<string, string> = {
   mutterschaftsurlaub_verlaengert: 'Verlängerter Mutterschaftsurlaub (lit. cbis)',
   zusatzurlaub_tod_elternteil: 'Zusatzurlaub nach Tod des anderen Elternteils (lit. cter)',
   urlaub_tod_mutter: 'Urlaub nach Tod der Mutter (lit. cquinquies)',
+  dienst_vorgesetzter: 'Dienst des Vorgesetzten oder Arbeitgebers (Art. 336d OR)',
 };
 
 
@@ -85,7 +86,7 @@ export function SperrtageZaehler({ sperrtage }: { sperrtage: NonNullable<Sperrfr
         Anfangstag zählt nicht (Art. 77 OR). Das Kontingent gilt je Verhinderungsursache —
         Überlappungen mehrerer Ereignisse werden für die Hemmung bereinigt.
         {sperrtage.some((z) => z.rueckfall) && (
-          <> Rückfall: kein neues Kontingent, gezählt wird gegen den Rest des ursprünglichen —
+          <> Rückfall: kein neues Kontingent, schon bezogene Tage werden angerechnet —
           Lesart und Zählweise siehe Hinweise.</>
         )}
       </p>

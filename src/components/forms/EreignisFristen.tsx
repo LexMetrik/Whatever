@@ -52,7 +52,7 @@ const EREIGNISSE: { code: Ereignis; label: string }[] = [
   { code: 'zahlungsbefehl', label: 'Zustellung des Zahlungsbefehls' },
   { code: 'klagebewilligung', label: 'Zustellung der Klagebewilligung' },
   { code: 'vermieterkuendigung', label: 'Zugang einer Vermieter-Kündigung (Wohn-/Geschäftsräume)' },
-  { code: 'agkuendigung', label: 'Arbeitgeber-Kündigung: Ende der Kündigungsfrist (Art. 336b OR)' },
+  { code: 'agkuendigung', label: 'Kündigung des Arbeitsverhältnisses: Ende der Kündigungsfrist (Art. 336b OR)' },
   { code: 'erbgang', label: 'Kenntnis des Erbgangs / Todesfall' },
 ];
 const EREIGNIS_CODES = EREIGNISSE.map((e) => e.code);

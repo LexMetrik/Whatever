@@ -28,7 +28,9 @@ export type BerechnungsStatus =
   | 'kein_anspruch'
   | 'unzulaessig'
   | 'bedingt'      // hängt von einer nicht geklärten Voraussetzung ab
-  | 'ktg_regime';
+  | 'ktg_regime'
+  | 'unwirksam'     // Voraussetzung der Kündigung fehlt, ohne gesetzliche Nichtigkeit (BGE 121 III 156)
+  | 'gueltigkeit_offen'; // gültig oder nichtig je nach nicht erfasster Tatsache; nie ein Enddatum als Feld (BGE 137 III 208 E. 2.4/2.5)
 
 export type Berechnungsergebnis = {
   ergebnis: string;
@@ -37,6 +39,9 @@ export type Berechnungsergebnis = {
   annahmen: string[];
   warnungen: string[];
   normverweise: Normverweis[];
+  /** Auszug aus `warnungen` (gleicher Wortlaut): offene Rechtsfragen, bei denen das
+   *  Ergebnis je nach Lesart kippt. Die Anzeige stellt sie offen direkt unter das Ergebnis (§8). */
+  offeneRechtsfragen?: string[];
 };
 
 // ─── Module A: Lohnfortzahlung ────────────────────────────────────────────
@@ -117,7 +122,8 @@ export type SperrereignisTyp =
   // 18.12.2020 bzw. 17.3.2023, Wortlaute am OR-Cache (Stand 20260101) verifiziert:
   | 'mutterschaftsurlaub_verlaengert' // lit. cbis: Hospitalisierung Neugeborenes, Art. 329f Abs. 2 OR
   | 'zusatzurlaub_tod_elternteil'     // lit. cter: Urlaub der Mutter nach Tod des anderen Elternteils, Art. 329f Abs. 3 OR
-  | 'urlaub_tod_mutter';              // lit. cquinquies: Urlaub des anderen Elternteils nach Tod der Mutter, Art. 329gbis OR
+  | 'urlaub_tod_mutter'               // lit. cquinquies: Urlaub des anderen Elternteils nach Tod der Mutter, Art. 329gbis OR
+  | 'dienst_vorgesetzter';            // Art. 336d OR: Dienst des Vorgesetzten/Arbeitgebers; nur bei Kündigung durch den Arbeitnehmer
 
 export type Sperrereignis = {
   typ: SperrereignisTyp;

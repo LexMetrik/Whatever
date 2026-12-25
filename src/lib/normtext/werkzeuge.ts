@@ -155,8 +155,8 @@ export const ARTIKEL_WERKZEUGE: readonly ArtikelWerkzeugKante[] = [
     beleg: 'Art. 266–266o OR — Beendigung des Mietverhältnisses: Kündigungsfristen und -termine (Art. 266a–266f), ausserordentliche Kündigung (Art. 266g–266k), Form (Art. 266l–266o).' },
   { erlass: 'OR', von: 269, bis: 270, bisArtikel: '270e', werkzeuge: ['mietzinsanpassung'],
     beleg: 'Art. 269–270e OR — missbräuchliche Mietzinse, Mietzinserhöhung (Art. 269d), Herabsetzung und Anfechtung (Art. 270–270e).' },
-  { erlass: 'OR', von: 271, bis: 273, werkzeuge: ['mietrecht'],
-    beleg: 'Art. 271–273 OR — Anfechtbarkeit der Kündigung (Art. 271/271a), Erstreckung (Art. 272–272d), Fristen und Verfahren: Anfechtung binnen 30 Tagen (Art. 273).' },
+  { erlass: 'OR', von: 271, bis: 273, bisArtikel: '273a', werkzeuge: ['mietrecht'],
+    beleg: 'Art. 271–273a OR — Anfechtbarkeit der Kündigung (Art. 271/271a), Erstreckung (Art. 272–272d), Fristen und Verfahren: Anfechtung binnen 30 Tagen (Art. 273), auch durch den Ehegatten bei der Wohnung der Familie (Art. 273a).' },
   { erlass: 'OR', von: 319, bis: 319, werkzeuge: ['arbeitsvertrag'],
     beleg: 'Art. 319 OR — Begriff des Einzelarbeitsvertrags. Arbeitsvertrags-Vorlage.' },
   { erlass: 'OR', von: 321, bis: 321, vonArtikel: '321c', bisArtikel: '321c', werkzeuge: ['ueberstunden-zuschlag'],
@@ -313,10 +313,9 @@ export const ARTIKEL_WERKZEUGE: readonly ArtikelWerkzeugKante[] = [
 // suffix-exakt (`trifftArtikel`); die drei Kanten stehen jetzt oben. Tor:
 // src/tests/werkzeuge-buchstaben-kanten.test.ts.]
 // Bewusst ohne Werkzeug (24.9.2026, Posten «273a hängt nach #1016 an keinem
-// Werkzeug»): Art. 273a–273c OR (Wohnung der Familie, Untermiete, zwingende
-// Bestimmungen) — der Mietrecht-Rechner führt keine dieser Normen; Kante erst,
-// wenn die Engine Art. 273a selbst zitiert (Zweifelsfall im Register
-// bibliothek/normtext/werkzeug-kanten-2026-09-23.md, wartet auf David).
+// Werkzeug»): Art. 273b–273c OR (Untermiete, zwingende Bestimmungen) — der
+// Mietrecht-Rechner führt sie nicht. Art. 273a OR trägt ihn seit 25.12.2026
+// (Entscheid David 24.9.2026; die Engine zitiert die Norm, RV-41).
 
 /** Lateinische Ordnungszahl-Suffixe in amtlicher Reihenfolge (bis = 2. …). */
 const LATEIN_SUFFIXE = [
