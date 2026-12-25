@@ -85,9 +85,9 @@ Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
    Warnhinweis entfernen (Zeile in `src/lib/bekannteFehler.ts`, #1364). RL-43 berührt `historie-parse.ts`/`revisionen-extrakt.ts` ⇒ seriell zu Spur A.
    *Ort:* FB Bereich 5; `fahrplaene/FAHRPLAN-RECHTSLOGIK.md` §4 (W-01…W-22).
    *Stand 24.12.:* notariat-grundbuch Welle 2b gelandet (RV-82 Rest, RV-96…102 offen). Fristenrechner: #1420, #1460; Rest
-   (RV-49 VD-Hinweis wartet auf David, RV-104…106, RV-121) teils in #1465 geparkt. prozesskosten (25.12.): RV-21, RV-23
-   (#1459, #1470), RV-28, RV-149 (#1478, #1485) erledigt; RV-22 Teile a, b (#1466, #1467); offen: RV-170 (Instanzenzug
-   zählt Schlichtung), RV-130…134, RV-22 übrige 17 Kantone, RV-111, RV-120 (GR ab 1.1.2027).
+   (RV-49 VD-Hinweis wartet auf David, RV-104…106, RV-121) teils in #1465 geparkt. prozesskosten (25.12.): RV-21 ausser
+   Erhöhung SG/AR/AI (RV-130), RV-23 (#1459, #1470), RV-28, RV-149 (#1478, #1485) erledigt; RV-22 Teile a, b (#1466,
+   #1467); offen: RV-170 (Instanzenzug zählt Schlichtung), RV-130…134, RV-22 übrige 17 Kantone, RV-111, RV-120 (GR ab 1.1.2027).
 
 *Gestrichen 7.10.:* `GILTSEIT` gebaut (#1298, #1309: ZGB 299/300 2000-01-01, 307 2013-01-01, StGB 52
 2007-01-01, OR 631 2023-01-01, SVG 89a bewusst ohne) — nur Abnahme David offen, nicht nachfragen.
