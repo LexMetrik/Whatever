@@ -151,7 +151,7 @@ describe('(a) O-58 · ein Ziel ohne Fundstelle gibt die laufende Fundstelle frei
 // gemeinsamen Zeitplan an (der verwirft den laufenden Sprung), und die Nachschau scrollt nur, wenn die
 // Stelle weggewandert ist. Rot zu bekommen: `planeSprung?.(…)` in `inhalt-suchtreffer.tsx` streichen.
 describe('(d) der Fundstellen-Sprung läuft über den gemeinsamen Zeitplan', () => {
-  it('meldet eine Nachschau an; sie scrollt nur, wenn die Stelle nicht mehr zu sehen ist', async () => {
+  it('meldet eine Nachschau an; sie scrollt nur, wenn die Stelle ohne fremdes Scrollen weggewandert ist', async () => {
     const ziel = aufbauen();
     const { eintraege, struktur } = kunstErlass();
     const art = document.createElement('article');
@@ -166,7 +166,7 @@ describe('(d) der Fundstellen-Sprung läuft über den gemeinsamen Zeitplan', () 
     });
     vi.stubGlobal('Node', { ELEMENT_NODE: 1, TEXT_NODE: 3 });
     vi.stubGlobal('getComputedStyle', () => ({ scrollMarginTop: '100px' }));
-    Object.assign(window, { innerHeight: 900, getComputedStyle: () => ({ scrollMarginTop: '100px' }) });
+    Object.assign(window, { innerHeight: 900, scrollY: 0, getComputedStyle: () => ({ scrollMarginTop: '100px' }) });
     const plaene: (() => void)[] = [];
     const planeSprung = (f: () => void) => { plaene.push(f); };
     const holder: { api: ReturnType<typeof useSuchTreffer> | null } = { api: null };
@@ -188,6 +188,10 @@ describe('(d) der Fundstellen-Sprung läuft über den gemeinsamen Zeitplan', () 
     plaene[0]();
     expect(scrolls, 'Stelle im Bild: die Nachschau greift nicht ein').toBe(nachSprung);
     oben = -83; // gemessen: BGFA «Disziplin», 2. Fundstelle
+    Object.assign(window, { scrollY: 500 });
+    plaene[0]();
+    expect(scrolls, 'der Leser hat selbst gescrollt: nicht zurückziehen').toBe(nachSprung);
+    Object.assign(window, { scrollY: 0 });
     plaene[0]();
     expect(scrolls, 'Stelle hinter dem Kopf: die Nachschau holt sie zurück').toBeGreaterThan(nachSprung);
   });

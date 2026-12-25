@@ -411,17 +411,22 @@ export function useSuchTreffer({
       // Bei einer Stelle im Kopf rückt der KOPF an den Landepunkt (er steht über
       // seinem Artikel; dessen Oberkante läge sonst unter dem Kopf).
       const lage = kopfEl ?? art;
+      const hoehe = () => (sc ? sc.scrollTop : window.scrollY);
+      let stand = 0;
       const scrolle = () => {
         el?.scrollIntoView({ block: 'center', behavior: 'auto' });
         if (lage.getBoundingClientRect().top > landung + 1) lage.scrollIntoView({ block: 'start', behavior: 'auto' });
+        stand = hoehe();
       };
       scrolle();
       // Zettel #1393/#1403 (25.12.2026): die Lesespalte rechnet Ungemaltes mit SCHÄTZHÖHEN
       // (`content-visibility`). Malt der Browser das neue Bild, schrumpfen sie, und die Stelle
       // wandert: BGFA «Disziplin», 2. Fundstelle, 212 px → −83 px, also hinter den klebenden Kopf,
-      // und dort blieb sie. Der gemeinsame Zeitplan sieht zweimal nach und scrollt NUR, wenn die
-      // Stelle nicht mehr zu sehen ist — wer inzwischen selbst ein Stück scrollt, wird nicht gestört.
+      // und dort blieb sie, bei UNVERÄNDERTEM Scrollstand. Genau das prüft die Nachschau des
+      // gemeinsamen Zeitplans (zweimal). Hat sich der Scrollstand bewegt, hat jemand anderes
+      // gescrollt (Leser, Gliederung): dann greift sie nicht ein.
       planeSprung?.(() => {
+        if (hoehe() !== stand) return;
         const r = (ziel ?? el ?? lage).getBoundingClientRect();
         if (r.top < landung || r.bottom > (sc ? sc.getBoundingClientRect().bottom : window.innerHeight)) scrolle();
       });

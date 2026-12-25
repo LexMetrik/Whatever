@@ -47,7 +47,8 @@ test.describe('O-36 b — Köpfe zählen einmal und leuchten', () => {
           (globalThis as unknown as { CSS: { highlights: Map<string, Set<Range>> } }).CSS.highlights.get('lc-such-aktiv')?.size ?? 0),
         { message: `Schritt ${i + 1}/${zahl}: aktive Stelle`, timeout: 10_000 }).toBe(1)
         // Zettel #1393: «eine aktive Stelle» gilt ab Schritt 2 schon VOR dem Sprung, und die Stelle
-        // wandert noch, bis der Browser das neue Bild gemalt hat. Gewartet wird auf die Zusage selbst.
+        // wandert noch, bis der Browser das neue Bild gemalt hat (212 → −83 px). Darum zählt die Zusage
+        // erst, wenn die Stelle zwischen zwei Messungen STEHT: im Bild und unter dem klebenden Kopf.
         const lies = () => page.evaluate(() => {
           const hl = (globalThis as unknown as { CSS: { highlights: Map<string, Set<Range>> } }).CSS.highlights.get('lc-such-aktiv')!
           const r = [...hl][0]
@@ -57,10 +58,18 @@ test.describe('O-36 b — Köpfe zählen einmal und leuchten', () => {
           return {
             text: r.toString().toLowerCase(),
             imKopf: el.closest('[data-sek]') !== null && el.closest('article') === null,
-            sichtbar: rect.width > 0 && rect.bottom > 0 && rect.top < innerHeight,
+            oben: Math.round(rect.top),
+            sichtbar: rect.width > 0 && rect.top < innerHeight
+              && rect.top >= document.querySelector('[data-v3-kopf]')!.getBoundingClientRect().bottom - 1,
           }
         })
-        await expect.poll(async () => (await lies()).sichtbar, `Schritt ${i + 1}: die aktive Stelle liegt im Bild`).toBe(true)
+        let vorher = NaN
+        await expect.poll(async () => {
+          const { oben, sichtbar } = await lies()
+          const steht = oben === vorher
+          vorher = oben
+          return steht && sichtbar
+        }, { message: `Schritt ${i + 1}: die aktive Stelle steht im Bild`, intervals: [200] }).toBe(true)
         const info = await lies()
         expect(info.text, `Schritt ${i + 1}: die aktive Stelle ist der Suchbegriff`).toBe(begriff.toLowerCase())
         if (info.imKopf) imKopf++
