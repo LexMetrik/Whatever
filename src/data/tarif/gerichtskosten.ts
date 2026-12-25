@@ -9,6 +9,7 @@
 
 import type { KantonCode, KantonalerTarif } from './typen';
 import { GK_HINWEIS, VS_VERDOPPELUNG } from './hinweistexte';
+import { AG_ERHOEHUNG, BL_ERHOEHUNG, BS_ERHOEHUNG, NW_ERHOEHUNG, TG_ERHOEHUNG, ZG_ERHOEHUNG } from './hinweistexte-deutschschweiz';
 import type { StreitwertFaktor } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
@@ -29,7 +30,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 2 GebV OG (Erhöhung § 4 Abs. 2)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-211_11-2010_09_08-2011_01_01-087.html',
-    hinweis: 'Grundgebühr; nach § 4 Abs. 2 ohne betragliche Grenze ermässigbar oder um bis zu ⅓ (ausnahmsweise aufs Doppelte) erhöhbar (richterliches Ermessen).',
+    hinweis: 'Grundgebühr. Das Gericht kann sie nach Zeitaufwand und Schwierigkeit ermässigen, ohne dass der Tarif eine Grenze nennt, oder um bis zu einem Drittel, in Ausnahmefällen bis auf das Doppelte erhöhen (§ 4 Abs. 2). Bei wiederkehrenden Leistungen wird sie in der Regel ermässigt (§ 4 Abs. 3).',
     regel: { typ: 'staffel_sockel_prozent', baender: [
       { bisChf: 1000, sockelChf: 0, abChf: 0, prozent: 25, minChf: 150 },
       { bisChf: 5000, sockelChf: 250, abChf: 1000, prozent: 20 },
@@ -135,7 +136,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 7 Abs. 1 PKoG',
     verifiziert: 'doppelt',
     quelleUrl: 'https://gesetze.nw.ch/app/de/texts_of_law/261.2',
-    hinweis: 'Rahmen je Band; >300 000: 2–3,5 % des Streitwerts.',
+    hinweis: `Rahmen nach Streitwert, über 300 000 sind es 2–3,5 % des Streitwerts. Er gilt vor erster Instanz für alle Verfahrensarten. ${NW_ERHOEHUNG}`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 5000, minChf: 200, maxChf: 1500 },
       { grenzeChf: 10000, minChf: 600, maxChf: 2400 },
@@ -152,7 +153,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 1 Abs. 1 Zivil-/Strafprozesskostenverordnung',
     verifiziert: 'doppelt',
     quelleUrl: 'https://gesetze.gl.ch/app/de/texts_of_law/III-A.5',
-    hinweis: 'Rahmen je Band; >1 Mio: CHF 4000 bis 4 % des Streitwerts. Schlichtung CHF 100–800.',
+    hinweis: 'Rahmen nach Streitwert, über 1 000 000 sind es 4000 bis 4 % des Streitwerts. Er gilt vor jeder Instanz (Art. 3 Abs. 1).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 30000, minChf: 200, maxChf: 5000 },
       { grenzeChf: 100000, minChf: 500, maxChf: 10000 },
@@ -171,7 +172,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 3 Abs. 1 KoV OG',
     verifiziert: 'doppelt',
     quelleUrl: 'https://bgs.zg.ch/app/de/texts_of_law/161.7',
-    hinweis: 'Rahmen je Band, ab Streitwert über 1000 zusätzlich höchstens ein Prozentsatz des Streitwerts (22 % sinkend bis 2,5 %; eingerechnet); >5 Mio: CHF 60 000 bis 1,2 % des Streitwerts.',
+    hinweis: `Rahmen nach Streitwert. Über 1000 Streitwert gilt zusätzlich eine Obergrenze in Prozent des Streitwerts, die von 22 % auf 2,5 % sinkt; sie ist eingerechnet. Über 5 000 000 sind es 60 000 bis 1,2 % des Streitwerts. ${ZG_ERHOEHUNG}`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 1000, minChf: 100, maxChf: 200 },
       { grenzeChf: 3000, minChf: 220, maxProzent: 22, hoechstChf: 540 },
@@ -202,7 +203,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 3 Abs. 1 GT',
     verifiziert: 'doppelt',
     quelleUrl: 'https://bgs.so.ch/app/de/texts_of_law/615.11',
-    hinweis: 'Rahmen je Band; >1 Mio: Höchstgebühr zzgl. bis 1 % des Streitwerts (§ 145 Abs. 2).',
+    hinweis: 'Gilt für jede Instanz und jede Verfahrensart. Über 1 000 000 Streitwert kann die Höchstgebühr von 50 000 um bis zu 1 % des Streitwerts erhöht werden (§ 145 Abs. 2); das ist eingerechnet. In besonders umfangreichen und zeitraubenden Fällen und bei sehr hohem Streitwert kann die Gebühr bis zum Anderthalbfachen des Maximalansatzes erhöht werden (§ 3 Abs. 4); das ist nicht eingerechnet.',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 30000, minChf: 200, maxChf: 4000 },
       { grenzeChf: 50000, minChf: 600, maxChf: 5500 },
@@ -210,7 +211,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
       { grenzeChf: 200000, minChf: 1200, maxChf: 13000 },
       { grenzeChf: 500000, minChf: 1800, maxChf: 25000 },
       { grenzeChf: 1000000, minChf: 2500, maxChf: 50000 },
-      { grenzeChf: INF, minChf: 2500, maxChf: 50000, hinweis: 'über 1 Mio: Höchstgebühr zzgl. bis 1 % des Streitwerts' },
+      { grenzeChf: INF, minChf: 2500, maxChf: 50000, maxZuschlagProzent: 1 }, // § 145 Abs. 2
     ] },
   },
   BS: {
@@ -219,7 +220,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 2 Abs. 1 GGR',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.810',
-    hinweis: 'Grundgebühr als Rahmen je Band (§§ 15–17 modifizierbar); >5 Mio: 0,5–1,5 %, mind. CHF 60 000.',
+    hinweis: `Grundgebühr nach Streitwert, über 5 000 000 sind es 0,5–1,5 % des Streitwerts, mindestens 60 000. ${BS_ERHOEHUNG}`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 10000, minChf: 200, maxChf: 1000 },
       { grenzeChf: 30000, minChf: 1000, maxChf: 3000 },
@@ -236,7 +237,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 3 GebT',
     verifiziert: 'doppelt',
     quelleUrl: 'https://bl.clex.ch/app/de/texts_of_law/170.31',
-    hinweis: 'Rahmen je Band; Erhöhung bis aufs Doppelte bzw. bis Maximalgebühr § 52 Abs. 3 GOG möglich.',
+    hinweis: `Gilt für Endentscheide nach Streitwert. ${BL_ERHOEHUNG}`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 10000, minChf: 200, maxChf: 1500 },
       { grenzeChf: 30000, minChf: 500, maxChf: 3000 },
@@ -250,7 +251,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 81 Abs. 1 JG',
     verifiziert: 'doppelt',
     quelleUrl: 'https://rechtsbuch.sh.ch/app/de/texts_of_law/173.200',
-    hinweis: 'Rahmen je Band; nur erhoben «wenn Verfahren nicht kostenlos» (Art. 113/114 ZPO). >2 Mio: CHF 10 000 bis 5 % des Streitwerts (Art. 83 Abs. 1 lit. f).',
+    hinweis: 'Rahmen nach Streitwert, über 2 000 000 sind es 10 000 bis 5 % des Streitwerts (Art. 83 Abs. 1 lit. f). Er gilt in jeder Instanz.',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 100, maxChf: 1000 },
       { grenzeChf: 30000, minChf: 200, maxChf: 10000 },
@@ -302,7 +303,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 5 Abs. 1 GebührD',
     verifiziert: 'doppelt',
     quelleUrl: 'https://gesetzessammlungen.ag.ch/app/de/texts_of_law/662.110',
-    hinweis: 'Grundansatz = Fix + Prozent vom gesamten Streitwert; § 5 GebührD Modulation (bis aufs Doppelte des Höchstbetrags / unter Mindestbetrag).',
+    hinweis: `Grundansatz aus einem festen Betrag und einem Prozentsatz des ganzen Streitwerts. ${AG_ERHOEHUNG}`,
     regel: { typ: 'staffel_voll_prozent', baender: [
       { bisChf: 6500, fixChf: 900, prozent: 11 },
       { bisChf: 13000, fixChf: 1160, prozent: 7 },
@@ -322,7 +323,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 3 Abs. 1 VGG',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.rechtsbuch.tg.ch/app/de/texts_of_law/638.1',
-    hinweis: 'Rahmen je Band; >1 Mio: 1–3 % des Streitwerts. <30 000 Einzelrichter (§ 8).',
+    hinweis: `Tarif des Bezirksgerichts ab 30 000 Streitwert (§ 11), über 1 000 000 sind es 1–3 % des Streitwerts. Bis 30 000 ist der Ansatz der Einzelrichterin oder des Einzelrichters ausgewiesen (§ 8); entscheidet das Bezirksgericht, gilt bei genau 30 000 bereits 1000–4000. ${TG_ERHOEHUNG}`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 30000, minChf: 200, maxChf: 3000 },
       { grenzeChf: 100000, minChf: 1000, maxChf: 4000 },

@@ -49,18 +49,20 @@ export interface TarifPaar {
    *  Streitwert abhängt (ohne Vermögensinteresse: 0). */
   vermerk?: Vermerk;
 }
-type Vermerk = string | ((streitwertCHF: number) => string | undefined);
+export type Vermerk = string | ((streitwertCHF: number) => string | undefined);
 export const vermerkText = (v: Vermerk | undefined, streitwertCHF: number): string | undefined =>
   (typeof v === 'function' ? v(streitwertCHF) : v);
 /** Zusatz zum Hinweis des Basistarifs, wo die Norm nur einen Prozentsatz darauf nennt
  *  (Faktor aus modifikatoren.ts). `anteilNorm`: Artikel, der den Prozentsatz trägt; fehlt er, gilt hier keiner.
  *  `anteilVon`: wovon die Norm den Prozentsatz rechnet, im Genitiv; fehlt es, vom Honorar erster Instanz. */
 export interface BasisZusatz { hinweis: string; anteilNorm?: string; anteilVon?: string }
+export interface BasisPaar { vermoegensrechtlich: BasisZusatz; nichtVermoegensrechtlich: BasisZusatz }
 /** Fehlt ein Posten, gilt dafür der Basistarif (× Faktor aus modifikatoren.ts). */
 export interface EigenerTarif {
   gerichtskosten?: TarifPaar;
   parteientschaedigung?: TarifPaar;
-  honorarBasis?: { vermoegensrechtlich: BasisZusatz; nichtVermoegensrechtlich: BasisZusatz };
+  gerichtskostenBasis?: BasisPaar;
+  honorarBasis?: BasisPaar;
   /** Vermerke zu Posten, die beim Basistarif bleiben. */
   vermerkGerichtskosten?: Vermerk;
   vermerkParteientschaedigung?: Vermerk;
@@ -72,9 +74,9 @@ export interface EigeneTarife {
   rechtsmittel: JeVerfahren;
 }
 
-type Rahmenregel = Extract<TarifRegel, { typ: 'rahmen' | 'staffel_rahmen' }>;
+export type Rahmenregel = Extract<TarifRegel, { typ: 'rahmen' | 'staffel_rahmen' }>;
 
-const rahmenregel = (t: KantonalerTarif): Rahmenregel => {
+export const rahmenregel = (t: KantonalerTarif): Rahmenregel => {
   if (t.regel.typ !== 'rahmen' && t.regel.typ !== 'staffel_rahmen') throw new Error(`${t.kanton}: Rahmenregel erwartet, nicht ${t.regel.typ}.`);
   return t.regel;
 };
@@ -82,10 +84,11 @@ const rahmenregel = (t: KantonalerTarif): Rahmenregel => {
 /** Rahmen «von % bis % der Ansätze»: Untergrenze × von, Obergrenze × bis.
  *  `vonProzent` 0 = die Norm nennt keine Untergrenze. `mindestChf` hebt die
  *  Untergrenze an («jedenfalls nicht weniger als»). */
-function anteil(regel: Rahmenregel, vonProzent: number, bisProzent: number, mindestChf = 0): Rahmenregel {
-  const unten = (chf: number) => Math.max((chf * vonProzent) / 100, mindestChf);
-  const oben = (x: number) => (x * bisProzent) / 100;
-  if (regel.typ === 'rahmen') return { typ: 'rahmen', vonChf: unten(regel.vonChf), bisChf: oben(regel.bisChf) };
+export function anteil(regel: Rahmenregel, vonProzent: number, bisProzent: number, mindestChf = 0): Rahmenregel {
+  const unten = (chf: number) => Math.max(Math.round((chf * vonProzent) / 100), mindestChf);
+  const oben = (prozent: number) => (prozent * bisProzent) / 100;
+  const obenChf = (chf: number) => Math.round(oben(chf));
+  if (regel.typ === 'rahmen') return { typ: 'rahmen', vonChf: unten(regel.vonChf), bisChf: obenChf(regel.bisChf) };
   return {
     typ: 'staffel_rahmen',
     baender: regel.baender.map((b) => ({
@@ -93,7 +96,10 @@ function anteil(regel: Rahmenregel, vonProzent: number, bisProzent: number, mind
       ...(vonProzent === 0 ? { minChf: 0 }
         : b.minProzent != null ? { minProzent: (b.minProzent * vonProzent) / 100 }
         : { minChf: unten(b.minChf as number) }),
-      ...(b.maxProzent != null ? { maxProzent: oben(b.maxProzent) } : { maxChf: oben(b.maxChf as number) }),
+      ...(b.maxProzent != null ? { maxProzent: oben(b.maxProzent) } : { maxChf: obenChf(b.maxChf as number) }),
+      ...(b.maxZuschlagProzent !== undefined ? { maxZuschlagProzent: oben(b.maxZuschlagProzent) } : {}),
+      ...(b.mindestChf !== undefined ? { mindestChf: unten(b.mindestChf) } : {}),
+      ...(b.hoechstChf !== undefined ? { hoechstChf: obenChf(b.hoechstChf) } : {}),
       ...(b.hinweis ? { hinweis: b.hinweis } : {}),
     })),
   };
@@ -101,7 +107,7 @@ function anteil(regel: Rahmenregel, vonProzent: number, bisProzent: number, mind
 
 /** Hülle zweier Rahmen: tiefste Unter- bis höchste Obergrenze, je Band beider Staffeln.
  *  Für Fälle, in denen zwei Normen in Frage kommen und der Rechner nicht weiss, welche gilt (§8). */
-function huelle(a: Rahmenregel, b: Rahmenregel): Rahmenregel {
+export function huelle(a: Rahmenregel, b: Rahmenregel): Rahmenregel {
   if (a.typ === 'rahmen' && b.typ === 'rahmen') return rahmen(Math.min(a.vonChf, b.vonChf), Math.max(a.bisChf, b.bisChf));
   if (a.typ !== 'staffel_rahmen' || b.typ !== 'staffel_rahmen') throw new Error('Hülle: zwei Rahmen oder zwei Staffeln erwartet.');
   const grenzen = [...new Set([...a.baender, ...b.baender].map((x) => x.grenzeChf))].sort((x, y) => x - y);
@@ -129,9 +135,9 @@ function huelle(a: Rahmenregel, b: Rahmenregel): Rahmenregel {
   };
 }
 
-const komma = (p: number): string => String(p).replace('.', ',');
+const komma = (p: number): string => String(Math.round(p * 100) / 100).replace('.', ',');
 /** Rahmen als Hinweistext, aus denselben Daten wie die Rechnung (§5). */
-const rahmenText = (r: Rahmenregel): string => r.typ === 'rahmen'
+export const rahmenText = (r: Rahmenregel): string => r.typ === 'rahmen'
   ? `${zahlText(r.vonChf)}–${zahlText(r.bisChf)}`
   : r.baender.map((b, i) => {
     const vor = r.baender[i - 1]?.grenzeChf;
@@ -139,13 +145,13 @@ const rahmenText = (r: Rahmenregel): string => r.typ === 'rahmen'
       : b.grenzeChf % 1 !== 0 ? `unter ${zahlText(Math.ceil(b.grenzeChf))}`
       : vor !== undefined && vor % 1 !== 0 && Math.ceil(vor) === b.grenzeChf ? `genau ${zahlText(b.grenzeChf)}` : `bis ${zahlText(b.grenzeChf)}`;
     if (b.minProzent != null) return `${wo}: ${komma(b.minProzent)} bis ${komma(b.maxProzent as number)} % des Streitwerts`;
-    return `${wo}: ${zahlText(b.minChf as number)}${b.maxProzent != null ? ` bis ${komma(b.maxProzent)} % des Streitwerts` : `–${zahlText(b.maxChf as number)}`}`;
+    return `${wo}: ${zahlText(b.minChf as number)}${b.maxProzent != null ? ` bis ${komma(b.maxProzent)} % des Streitwerts` : `–${zahlText(b.maxChf as number)}${b.maxZuschlagProzent !== undefined ? ` plus ${komma(b.maxZuschlagProzent)} % des Streitwerts` : ''}`}`;
   }).join('; ');
 
-const tarif = (basis: KantonalerTarif, artikel: string, regel: TarifRegel, hinweis?: string): KantonalerTarif =>
+export const tarif = (basis: KantonalerTarif, artikel: string, regel: TarifRegel, hinweis?: string): KantonalerTarif =>
   ({ ...basis, artikel, regel, hinweis, verifiziert: 'recherche' });
 
-const rahmen = (vonChf: number, bisChf: number): Extract<TarifRegel, { typ: 'rahmen' }> => ({ typ: 'rahmen', vonChf, bisChf });
+export const rahmen = (vonChf: number, bisChf: number): Extract<TarifRegel, { typ: 'rahmen' }> => ({ typ: 'rahmen', vonChf, bisChf });
 
 /** Basistarif unverändert, nur mit ergänztem Hinweis. */
 export const mitHinweis = (basis: KantonalerTarif, zusatz: string): KantonalerTarif =>
@@ -394,24 +400,24 @@ const owRechtsmittel = (vf: 'ordentlich' | 'vereinfacht' | 'summarisch'): Eigene
 };
 
 // ═══ Teil b: SZ, GR, BE, SG, AI, AR ═════════════════════════════════════════
-type Verfahren = 'ordentlich' | 'vereinfacht' | 'summarisch';
+export type Verfahren = 'ordentlich' | 'vereinfacht' | 'summarisch';
 
 /** Gleicher Rahmen mit und ohne Vermögensinteresse; der Hinweis darf sich unterscheiden. */
-const paar = (v: KantonalerTarif, nv: KantonalerTarif, artikel: string, regel: Rahmenregel, hinweis: (nv: boolean) => string, vermerk?: Vermerk): TarifPaar => ({
+export const paar = (v: KantonalerTarif, nv: KantonalerTarif, artikel: string, regel: Rahmenregel, hinweis: (nv: boolean) => string, vermerk?: Vermerk): TarifPaar => ({
   vermoegensrechtlich: tarif(v, artikel, regel, hinweis(false)),
   nichtVermoegensrechtlich: tarif(nv, artikel, regel, hinweis(true)),
   ...(vermerk ? { vermerk } : {}),
 });
-const satz = (...teile: (string | false)[]): string => teile.filter(Boolean).join(' ');
+export const satz = (...teile: (string | false)[]): string => teile.filter(Boolean).join(' ');
 
-const SCHKG_ERSTE = 'In betreibungsrechtlichen Summarsachen (Art. 251 ZPO) gilt statt dieses Rahmens der Bundestarif (Art. 48 ff. GebV SchKG).';
-const SCHKG_RECHTSMITTEL = 'Wird eine betreibungsrechtliche Summarsache (Art. 251 ZPO) weitergezogen, gilt statt dieses Rahmens der Bundestarif: höchstens das Anderthalbfache der für die Vorinstanz zulässigen Gebühr (Art. 61 Abs. 1 GebV SchKG).';
+export const SCHKG_ERSTE = 'In betreibungsrechtlichen Summarsachen (Art. 251 ZPO) gilt statt dieses Rahmens der Bundestarif (Art. 48 ff. GebV SchKG).';
+export const SCHKG_RECHTSMITTEL = 'Wird eine betreibungsrechtliche Summarsache (Art. 251 ZPO) weitergezogen, gilt statt dieses Rahmens der Bundestarif: höchstens das Anderthalbfache der für die Vorinstanz zulässigen Gebühr (Art. 61 Abs. 1 GebV SchKG).';
 /** Hinweis, wo für Berufung und Beschwerde verschiedene Ansätze gelten: beide einzeln und wann sie gelten. */
-const beideRechtsmittel = (nv: boolean, berufung: string, beschwerde: string, ...weitere: (string | false)[]): string => satz(
+export const beideRechtsmittel = (nv: boolean, berufung: string, beschwerde: string, ...weitere: (string | false)[]): string => satz(
   'Ausgewiesen ist der Rahmen von Berufung und Beschwerde zusammen, denn für sie gelten verschiedene Ansätze.',
   `Berufung: ${berufung}.`, `Beschwerde: ${beschwerde}.`, ...weitere, RM_NUR_BESCHWERDE, !nv && RM_BERUFUNG_AB,
 );
-const huelleVermerk = (kanton: KantonCode, posten: string, norm: string): string =>
+export const huelleVermerk = (kanton: KantonCode, posten: string, norm: string): string =>
   `${kanton}, ${posten} im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen von Berufung und Beschwerde zusammen (${norm}).`;
 
 // ─── Schwyz: GebO (SRSZ 173.111), GebT (SRSZ 280.411) ───────────────────────
@@ -676,7 +682,7 @@ const AR_TARIFE: EigeneTarife = {
 const VS_GK_SUMMARISCH = rahmen(90, 4800); // Art. 18
 const vsGebuehr = (r: Rahmenregel) => anteil(r, 40, 100);
 const vsBerufungPe = (r: Rahmenregel) => anteil(r, 40, 40);
-const alsStaffel = (r: Extract<TarifRegel, { typ: 'rahmen' }>): Rahmenregel => ({ typ: 'staffel_rahmen', baender: [{ grenzeChf: INF, minChf: r.vonChf, maxChf: r.bisChf }] });
+export const alsStaffel = (r: Extract<TarifRegel, { typ: 'rahmen' }>): Rahmenregel => ({ typ: 'staffel_rahmen', baender: [{ grenzeChf: INF, minChf: r.vonChf, maxChf: r.bisChf }] });
 const VS_GK_BESCHWERDE = rahmen(36, 4800); // Art. 18 mit Art. 19: 40 % von 90
 const VS_PE_BESCHWERDE = rahmen(550, 8880); // Art. 35 Abs. 2 lit. a
 const VS_PE_BERUFUNG = { v: vsBerufungPe(rahmenregel(PARTEIENTSCHAEDIGUNG.VS)), nv: vsBerufungPe(rahmenregel(PARTEIENTSCHAEDIGUNG_NV.VS)) };

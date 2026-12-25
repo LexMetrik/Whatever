@@ -13,7 +13,8 @@ import type { Berechnungsergebnis, Rechenschritt, Normverweis } from '../types/l
 import { chfBedingt, chfGanz } from './format';
 import { auswertenTarif, skaliereErgebnis, type TarifErgebnis } from './tarif/staffel';
 import { MODIFIKATOREN, type Faktor } from '../data/tarif/modifikatoren';
-import { EIGENE_TARIFE, mitHinweis, vermerkText } from '../data/tarif/verfahrensart-tarife';
+import { EIGENE_TARIFE as EIGENE_TARIFE_UEBRIGE, mitHinweis, vermerkText } from '../data/tarif/verfahrensart-tarife';
+import { EIGENE_TARIFE_DEUTSCHSCHWEIZ } from '../data/tarif/verfahrensart-tarife-deutschschweiz';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
 import { SCHLICHTUNG } from '../data/tarif/schlichtung';
 import { HANDELSGERICHT_TARIF } from '../data/tarif/hinweistexte';
@@ -27,6 +28,9 @@ import { GERICHTSKOSTEN_NV, PARTEIENTSCHAEDIGUNG_NV, SCHLICHTUNG_NV } from '../d
 
 export type { KantonCode } from '../data/tarif/typen';
 export { KANTONE } from '../data/tarif/typen';
+
+/** Eigene Tarife je Verfahrensart, aus beiden Tabellen (kein Kanton steht in beiden). */
+const EIGENE_TARIFE = { ...EIGENE_TARIFE_UEBRIGE, ...EIGENE_TARIFE_DEUTSCHSCHWEIZ };
 
 export type Verfahrensphase = 'schlichtung' | 'entscheid';
 
@@ -283,6 +287,16 @@ function vorschussHinweis(kostenlos: boolean, phase: Verfahrensphase, instanz: I
   return 'Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).';
 }
 
+const GL_ARBEIT = 'Art. 20 Abs. 3 EG ZPO (GS III C/1): In arbeitsrechtlichen Streitigkeiten bis 30 000 trägt jede Partei ihre Parteikosten selbst, ausser bei mutwilliger Prozessführung';
+
+/** Anteil als Text: in Prozent, wo beide Grenzen glatt sind, sonst als Bruch (z. B. «1/5–2/3»). */
+function anteilText(von: number, bis: number): string {
+  const glatt = (x: number) => Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-9;
+  if (glatt(von) && glatt(bis)) return `${String(Math.round(von * 1000) / 10).replace('.', ',')}–${String(Math.round(bis * 1000) / 10).replace('.', ',')} %`;
+  const bruch = (x: number) => { let n = 2; while (Math.abs(x * n - Math.round(x * n)) > 1e-9) n += 1; return `${Math.round(x * n)}/${n}`; };
+  return `${bruch(von)}–${bruch(bis)}`;
+}
+
 /** Prozesskosten für EINEN Kanton (Art. 95 ZPO: Gerichtskosten + Parteientschädigung). */
 export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErgebnis {
   pruefeStreitwert(e.streitwertCHF);
@@ -329,7 +343,9 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const gegenstand = nv ? 'nichtVermoegensrechtlich' : 'vermoegensrechtlich';
   const eigenGk = eigen?.gerichtskosten?.[gegenstand];
   const eigenPe = eigen?.parteientschaedigung?.[gegenstand];
-  const gkTarif = eigenGk ?? (nv ? GERICHTSKOSTEN_NV[e.kanton] : GERICHTSKOSTEN[e.kanton]);
+  const gkZusatz = eigenGk ? undefined : eigen?.gerichtskostenBasis?.[gegenstand];
+  const gkBasis = nv ? GERICHTSKOSTEN_NV[e.kanton] : GERICHTSKOSTEN[e.kanton];
+  const gkTarif = eigenGk ?? (gkZusatz ? mitHinweis(gkBasis, gkZusatz.hinweis) : gkBasis);
   const schlichtungTarif = nv ? SCHLICHTUNG_NV[e.kanton] : SCHLICHTUNG[e.kanton];
   const peZusatz = eigenPe ? undefined : eigen?.honorarBasis?.[gegenstand];
   const peBasis = nv ? PARTEIENTSCHAEDIGUNG_NV[e.kanton] : PARTEIENTSCHAEDIGUNG[e.kanton];
@@ -348,8 +364,11 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
 
   // Parteientschädigung (Art. 95 III): im Schlichtungsverfahren wird KEINE
   // gesprochen (Art. 113 Abs. 1 ZPO); im Entscheidverfahren nach kant. Tarif.
+  // GL, Art. 20 Abs. 3 EG ZPO: in Arbeitssachen bis 30 000 trägt jede Partei ihre Parteikosten selbst.
+  const glArbeit = e.phase === 'entscheid' && e.kanton === 'GL' && e.materie === 'arbeit' && !nv && e.streitwertCHF <= 30000;
   let parteientschaedigung: PostenErgebnis = e.phase === 'schlichtung'
     ? { kostenlos: true, kostenlosGrund: 'Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung', quelle: quelle(peTarif) }
+    : glArbeit ? { kostenlos: true, kostenlosGrund: GL_ARBEIT, quelle: quelle(peTarif) }
     : { kostenlos: false, ergebnis: auswertenTarif(peTarif.regel, e.streitwertCHF), quelle: quelle(peTarif) };
 
   // Was im Rahmen schon steckt, darf der Standardsatz nicht verneinen (§8).
@@ -389,11 +408,11 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   // Nur ausgewiesene Posten nennen (Art. 114 ZPO: keine Gerichtskosten).
   const swVermerk = nv ? 0 : e.streitwertCHF;
   const vermerkGk = gkFrei.kostenlos ? undefined : vermerkText(eigen?.gerichtskosten?.vermerk ?? eigen?.vermerkGerichtskosten, swVermerk);
-  const vermerkPe = vermerkText(eigen?.parteientschaedigung?.vermerk ?? eigen?.vermerkParteientschaedigung, swVermerk);
+  const vermerkPe = glArbeit ? `GL, Parteientschädigung: ${GL_ARBEIT}. Die eigenen Anwaltskosten sind darum nicht beziffert.` : vermerkText(eigen?.parteientschaedigung?.vermerk ?? eigen?.vermerkParteientschaedigung, swVermerk);
   if (vermerkGk) gerichtskosten = { ...gerichtskosten, vermerk: vermerkGk };
   if (vermerkPe) parteientschaedigung = { ...parteientschaedigung, vermerk: vermerkPe };
-  // VS: der Vermerk nennt die Beträge zum eingegebenen Streitwert, darum auch auf der Karte.
-  if (e.kanton === 'VS') hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
+  // VS, TG: der Vermerk nennt die Beträge zum eingegebenen Streitwert, darum auch auf der Karte; GL: die eigenen Anwaltskosten.
+  if (e.kanton === 'VS' || e.kanton === 'TG' || glArbeit) hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
   // Das ordentliche Verfahren erster Instanz ist der Basistarif selbst: kein eigener Satz.
   // Stehen Gebühr und Honorar in zwei Erlassen, trägt jeder Teil seine Nummer.
   const zweiErlasse = !!eigenGk && !!eigenPe && !gkFrei.kostenlos && eigenGk.erlassNr !== eigenPe.erlassNr;
@@ -411,7 +430,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   if (e.phase === 'entscheid' && e.instanz !== 'handelsgericht') {
     const mod = MODIFIKATOREN[e.kanton];
     let fak: Faktor | null = null; let label = '';
-    if (e.instanz === 'rechtsmittel') { fak = mod.rechtsmittel; label = 'Rechtsmittelinstanz'; }
+    if (e.instanz === 'rechtsmittel') { fak = (verfahren === 'summarisch' ? mod.rechtsmittelNachSummarisch : undefined) ?? mod.rechtsmittel; label = 'Rechtsmittelinstanz'; }
     else if (e.verfahren === 'summarisch') { fak = mod.summarisch; label = 'summarisches Verfahren'; }
     else if (e.verfahren === 'vereinfacht') { fak = mod.vereinfacht; label = 'vereinfachtes Verfahren'; }
     if (fak && !(fak.gkMin === 1 && fak.gkMax === 1 && fak.peMin === 1 && fak.peMax === 1)) {
@@ -422,8 +441,9 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
       if (!eigenPe && !parteientschaedigung.kostenlos && parteientschaedigung.ergebnis) {
         parteientschaedigung = { ...parteientschaedigung, ergebnis: skaliereErgebnis(parteientschaedigung.ergebnis, fak.peMin, fak.peMax, `${label}: Faktor ${fak.peMin}–${fak.peMax} (${mod.artikel}${caveat})`) };
       }
-      if (!eigenGk) hinweise.push(`Modifikator «${label}»: Faktor auf den erstinstanzlichen Basistarif (${mod.artikel})${caveat}.`);
-      else if (peZusatz?.anteilNorm) hinweise.push(`Parteientschädigung, ${label}: ${Math.round(fak.peMin * 100)}–${Math.round(fak.peMax * 100)} % ${peZusatz.anteilVon ?? 'des Honorars, das der Tarif für die erste Instanz vorsieht'} (${peZusatz.anteilNorm}, ${peBasis.erlassNr})${caveat}.`);
+      if (!eigenGk && !gkZusatz && !peZusatz) hinweise.push(`Modifikator «${label}»: Faktor auf den erstinstanzlichen Basistarif (${mod.artikel})${caveat}.`);
+      if (gkZusatz?.anteilNorm && !gkFrei.kostenlos) hinweise.push(`Gerichtskosten, ${label}: ${anteilText(fak.gkMin, fak.gkMax)} ${gkZusatz.anteilVon} (${gkZusatz.anteilNorm}, ${gkBasis.erlassNr})${caveat}.`);
+      if (peZusatz?.anteilNorm) hinweise.push(`Parteientschädigung, ${label}: ${anteilText(fak.peMin, fak.peMax)} ${peZusatz.anteilVon ?? 'des Honorars, das der Tarif für die erste Instanz vorsieht'} (${peZusatz.anteilNorm}, ${peBasis.erlassNr})${caveat}.`);
     }
   }
 
@@ -522,7 +542,8 @@ export function berechneKostenrisiko(gk: PostenErgebnis, pe: PostenErgebnis, obs
     'Nachzahlungspflicht, sobald die Partei dazu in der Lage ist; der Anspruch des Kantons verjährt 10 Jahre nach Verfahrensabschluss (Art. 123 ZPO).',
   ]));
   // VS: Rahmen über 1 Mio und im Rechtsmittelverfahren weiter als der Ansatz im Einzelfall (Art. 32, 35 LTar).
-  if (pe.quelle.erlassNr === PARTEIENTSCHAEDIGUNG.VS.erlassNr) hinweise.push(...[gk.vermerk, pe.vermerk].filter((v) => v !== undefined));
+  // TG: Rahmen weiter als der Anteil am interpolierten Grundhonorar (§ 5 Abs. 2 AnwT); GL: Art. 20 Abs. 3 EG ZPO.
+  if ([PARTEIENTSCHAEDIGUNG.VS, PARTEIENTSCHAEDIGUNG.TG, PARTEIENTSCHAEDIGUNG.GL].some((t) => t.erlassNr === pe.quelle.erlassNr)) hinweise.push(...[gk.vermerk, pe.vermerk].filter((v) => v !== undefined));
   if (!gkS || !peS) {
     return { obsiegensquote: q, berechenbar: false, unentgeltlich, hinweise: [...hinweise, 'Für diese Konstellation (z. B. Schlichtungspauschale oder aufwandbasierter Anwaltstarif) ist das Kostenrisiko nicht beziffert.'] };
   }

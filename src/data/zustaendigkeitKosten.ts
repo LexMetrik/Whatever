@@ -279,7 +279,7 @@ const HAND: Record<Kanton, Hand> = {
     familie: { text: "Scheidung CHF 800–4'000 u. a. (eigener familienrechtlicher Abschnitt)", erlass: 'PKoG Art. 7 Abs. 3, NG 261.2' },
   },
   GL: {
-    nv: { hinweis: 'Untergrenze nur via Bemessung Art. 1; summarisch höchstens die Hälfte' },
+    nv: { hinweis: 'bemessen nach dem Interesse der Parteien und dem Zeit- und Verwaltungsaufwand (Art. 1)' },
   },
   ZG: {
     nv: { hinweis: 'periodische Leistungen bis auf die Hälfte ermässigbar' },
@@ -306,8 +306,6 @@ const HAND: Record<Kanton, Hand> = {
     familie: { text: "Eheschutz/Partnerschaftsschutz (lit. h) CHF 200–3'000 · Ehescheidung/-ungültigkeit/-trennung/Partnerschaftsauflösung (lit. i) CHF 200–15'000", erlass: 'GebT § 8 Abs. 1 lit. h/i, SGS 170.31' },
   },
   SH: {
-    schlichtungHinweis: 'Korrektur 16.6.2026: bisher zitierte ZPO SH 273.100 (1951) am 1.1.2011 mit eidg. ZPO aufgehoben; geltend ist Art. 82 Justizgesetz (Fassung 1.5.2026)',
-    gerichtHinweis: 'Tiefenerfassung 6.6.2026: Gebühren stehen im Justizgesetz (Fassung 1.5.2026) — die früher zitierte «Kostenverordnung 2003» war eine Fehlzuordnung (Luzern)',
     nv: {
       festtext: "kein eigener Bandrahmen — es wird vom tatsächlichen Streitinteresse ausgegangen, nach Ermessen bestimmt; die Vorschriften über den Streitwert gelten sinngemäss (Tarif Art. 83 sinngemäss)",
       hinweis: 'Fassung ab 1.5.2026; kein tariflicher Sonderrahmen',
@@ -354,7 +352,7 @@ const HAND: Record<Kanton, Hand> = {
   },
   AG: {
     schlichtungHinweisAusTarif: true,
-    nv: { hinweis: 'Stand 1.7.2024 (GebührD, nicht das aufgehobene VKD)' },
+    nv: { hinweis: 'Unterhalt und Vorsorgeausgleich gelten als nicht vermögensrechtlich (§ 7 Abs. 4)' },
   },
   TG: {
     nv: { hinweis: 'soweit nicht Ziff. 1 nach vermögensrechtlichen Ansprüchen anwendbar' },

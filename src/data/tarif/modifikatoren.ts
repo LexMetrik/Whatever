@@ -22,29 +22,23 @@
 //    ABGELEITET: die Gerichtsgebühren-Tarife setzen für vereinfacht/summarisch/
 //    Rechtsmittel je EIGENE absolute Frankenrahmen statt eines Multiplikators auf
 //    die ordentliche Gebühr. Echte gk-Faktoren existieren nur bei explizitem
-//    «gleicher Rahmen wie Vorinstanz» (→1.0, z. B. LU §§9/10, UR Art.9, ZG §15,
-//    AG §10, ZH §12, VS Art.16/32, NE, TI Art.13) bzw. «höchstens ½» (GL Art.3 III,
-//    SH Art.83 II, TI summ. Art.9 = 0.5). gk≈1.0 ist daher meist Modellkonvention.
+//    «gleicher Rahmen wie Vorinstanz» (→1.0, z. B. NE, TI Art.13) bzw. TI summ. Art.9 = 0.5. gk≈1.0 ist daher meist Modellkonvention.
 //  · KORRIGIERT (gegenbestätigt durch AI/SG, gleiche Ostschweizer Tarif-Familie):
 //    AR summarisch-pe 0.1–0.5 (HonO bGS 145.53 Art.10) und Rechtsmittel-pe 0.2–0.75
 //    (Art.20) — war fälschlich 1/1 (überzeichnete die Parteientschädigung).
 //  · BE Rechtsmittel-gk = 1.0 (Berufung Art. 44 VKD BSG 161.12: in den oberen
 //    Bändern deckungsgleich mit dem ordentlichen Rahmen Art. 36). Seit 24.12.2026
 //    (RV-22 Teil b) rechnen Art. 44–46 als eigener Tarif in verfahrensart-tarife.ts.
-//  · KORRIGIERT (QS-GP 2.7.2026, am Wortlaut § 13 vs § 11 VGG RB 638.1): TG
-//    Rechtsmittel-gk 1.0 → 1.3–1.5. Das Obergericht (§ 13 Ziff. 1: 100–500k =
-//    3'000–12'000; 500k–1M = 10'000–20'000; >1M = 1,5–4,5 %) liegt systematisch
-//    ~1,5× über dem Bezirksgericht (§ 11 Ziff. 1: 100–500k = 2'000–8'000; >1M =
-//    1–3 %), das den erstinstanzlichen Basistarif bildet (gerichtskosten.ts TG). Die
-//    frühere Neutralisierung auf 1.0 unterzeichnete die Berufungs-Gerichtsgebühr um
-//    ~30–50 %. PE-Faktoren unverändert (wörtlich belegt).
-//  · Bestätigt: GL/SH summ-gk «höchstens ½» (0–0.5); LU pe 75–150% (§31 Abs.1) und
+//  · Bestätigt: LU pe 75–150% (§31 Abs.1) und
 //    Rechtsmittel-pe 0.5–1.2 (§31 Abs.2); GR pe «alle 1.0» (rein aufwandbasierte HV
-//    BR 310.250, keine Multiplikatoren); SO/AR keine gk-Faktoren. Detail-Provenance:
+//    BR 310.250, keine Multiplikatoren); AR keine gk-Faktoren. Detail-Provenance:
 //    bibliothek/register/kosten-modifikatoren-kantone.md (Pass 3).
 
 // ERGÄNZUNG 25.12.2026: VS Rechtsmittel ohne Faktor. Der «Koeffizient von 60 Prozent» (Art. 19, 35 LTar)
 // ist eine Kürzung um 60 %, und die Beschwerde hat eigene Ansätze (Art. 18, 35 Abs. 2): verfahrensart-tarife.ts.
+// ERGÄNZUNG 25.12.2026 (RV-22): ZH, NW, GL, ZG, SO, BS, BL, SH, AG, TG am Wortlaut neu gelesen, Belege in
+// verfahrensart-tarife-deutschschweiz.ts. Faktoren bleiben nur, wo die Norm einen Anteil an einer Formel nennt:
+// ZH (Gebühr und Honorar), ZG und AG (Honorar). Der frühere TG-Faktor 1,3–1,5 ist durch § 13 VGG ersetzt.
 
 import type { KantonCode, Verifiziert } from './typen';
 
@@ -53,6 +47,9 @@ export interface KantonModifikatoren {
   vereinfacht: Faktor;
   summarisch: Faktor;
   rechtsmittel: Faktor;
+  /** Eigener Faktor, wenn die Vorinstanz im summarischen Verfahren entschieden hat und die Norm
+   *  auf deren Ansätze verweist (ZH, ZG, AG); fehlt er, gilt `rechtsmittel`. */
+  rechtsmittelNachSummarisch?: Faktor;
   artikel: string;
   verifiziert: Verifiziert;
 }
@@ -61,7 +58,8 @@ const f = (gkMin: number, gkMax: number, peMin: number, peMax: number): Faktor =
 const EINS = f(1, 1, 1, 1);
 
 export const MODIFIKATOREN: Record<KantonCode, KantonModifikatoren> = {
-  ZH: { vereinfacht: EINS, summarisch: f(0.5, 0.75, 0.2, 0.6667), rechtsmittel: f(0.33, 1, 0.2, 1), artikel: 'GebV OG § 8/§ 12; AnwGebV § 9/§ 13', verifiziert: 'recherche' },
+  // Brüche exakt (1/3 statt 0.333). Nach summarischer Vorinstanz: Anteil des Rechtsmittels mal Anteil des summarischen Verfahrens.
+  ZH: { vereinfacht: EINS, summarisch: f(1 / 2, 3 / 4, 1 / 5, 2 / 3), rechtsmittel: f(1, 1, 1 / 3, 2 / 3), rechtsmittelNachSummarisch: f(1 / 2, 3 / 4, 1 / 15, 4 / 9), artikel: 'GebV OG (LS 211.11) §§ 8, 12; AnwGebV (LS 215.3) §§ 9, 13 Abs. 2', verifiziert: 'recherche' },
   BE: { vereinfacht: EINS, summarisch: f(1, 1, 0.3, 0.6), rechtsmittel: EINS, artikel: 'Art. 5 Abs. 3 PKV (BSG 168.811)', verifiziert: 'recherche' },
   // SZ, SG, AI, AR, GR, BE: Gerichtskosten und teils Honorar nach eigenem Tarif, siehe
   // verfahrensart-tarife.ts (RV-22 Teil b, 24.12.2026); Faktoren hier nur noch fürs Honorar.
@@ -70,20 +68,21 @@ export const MODIFIKATOREN: Record<KantonCode, KantonModifikatoren> = {
   UR: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GGebR (RB 2.3232) Art. 6, 7, 9, 28, 29', verifiziert: 'recherche' },
   SZ: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GebO (SRSZ 173.111) §§ 33, 34; GebT (SRSZ 280.411) §§ 10–12', verifiziert: 'recherche' },
   OW: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GebOR (GDB 134.15) Art. 9, 14, 35, 35a, 36', verifiziert: 'recherche' },
-  NW: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: f(0.667, 0.667, 0.2, 0.6), artikel: 'PKoG (NG 261.2)', verifiziert: 'recherche' },
-  GL: { vereinfacht: EINS, summarisch: f(0, 0.5, 1, 1), rechtsmittel: EINS, artikel: 'ZSPKoV (GS III A/5) Art. 3 III («höchstens ½»); EG ZPO Art. 20', verifiziert: 'recherche' },
-  ZG: { vereinfacht: EINS, summarisch: f(0.333, 0.75, 0.2, 0.5), rechtsmittel: f(1, 1, 0.333, 1), artikel: 'KoV OG (BGS 161.7); V. Anwaltskosten (BGS 163.4)', verifiziert: 'recherche' },
+  // NW, GL, SO, BS, BL, SH, TG: eigene Tarife statt Faktoren, siehe verfahrensart-tarife-deutschschweiz.ts (RV-22, 25.12.2026).
+  NW: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'PKoG (NG 261.2) Art. 7, 8, 42–44', verifiziert: 'recherche' },
+  GL: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'Kostenverordnung (GS III A/5) Art. 3; EG ZPO (GS III C/1) Art. 20', verifiziert: 'recherche' },
+  ZG: { vereinfacht: EINS, summarisch: f(1, 1, 1 / 5, 1 / 2), rechtsmittel: f(1, 1, 1 / 3, 2 / 3), rechtsmittelNachSummarisch: f(1, 1, 1 / 15, 1 / 3), artikel: 'AnwT (BGS 163.4) § 6 summarisch, § 8 Rechtsmittel', verifiziert: 'recherche' },
   FR: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: f(0.2, 1, 0.5, 1), artikel: 'RJ (RSF 130.11)', verifiziert: 'recherche' },
   SO: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GT (BGS 615.11) § 145/§ 160 (keine verfahrensart-/instanzspezifischen Faktoren)', verifiziert: 'recherche' },
-  BS: { vereinfacht: f(1, 1, 0.667, 1), summarisch: f(1, 1, 0.2, 0.667), rechtsmittel: f(1, 1.5, 0.5, 0.667), artikel: 'GGR (SG 154.810); HoR (SG 291.400) § 5', verifiziert: 'recherche' },
-  BL: { vereinfacht: EINS, summarisch: f(0.5, 1, 1, 1), rechtsmittel: f(1, 1, 0.5, 1), artikel: 'GebT (SGS 170.31); Tarifordnung (SGS 178.112)', verifiziert: 'recherche' },
-  SH: { vereinfacht: EINS, summarisch: f(0, 0.5, 1, 1), rechtsmittel: EINS, artikel: 'JG (SHR 173.200) Art. 83 II («höchstens ½»)', verifiziert: 'recherche' },
+  BS: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GGR (SG 154.810) §§ 5, 10, 12, 13; HoR (SG 291.400) §§ 5, 7, 12', verifiziert: 'recherche' },
+  BL: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GebT (SGS 170.31) §§ 8, 9; Tarifordnung (SGS 178.112) §§ 2, 5, 7, 10', verifiziert: 'recherche' },
+  SH: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'JG (SHR 173.200) Art. 83, 86', verifiziert: 'recherche' },
   AR: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.5), rechtsmittel: f(1, 1, 0.2, 0.75), artikel: 'Anwaltstarif (bGS 145.53) Art. 10 summarisch, Art. 20 Rechtsmittel', verifiziert: 'recherche' },
   AI: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.5), rechtsmittel: f(1, 1, 0.2, 0.75), artikel: 'AnwHV (GS 177.410) Art. 11 summarisch, Art. 26 Rechtsmittel', verifiziert: 'recherche' },
   SG: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.6), rechtsmittel: f(1, 1, 0.2, 0.75), artikel: 'HonO (sGS 963.75) Art. 16 summarisch, Art. 26 Rechtsmittel', verifiziert: 'recherche' },
   GR: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'VGZ (BR 320.210) Art. 4, 5, 11, 12; HV (BR 310.250) ohne Unterscheidung', verifiziert: 'recherche' },
-  AG: { vereinfacht: EINS, summarisch: f(1, 1, 0.25, 1), rechtsmittel: f(1, 1, 0.5, 1), artikel: 'GebührD (SAR 662.110); AnwT (SAR 291.150) § 3', verifiziert: 'recherche' },
-  TG: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.6), rechtsmittel: f(1.3, 1.5, 0.333, 0.667), artikel: 'VGG (RB 638.1) § 13 Obergericht ~1,5× § 11 Bezirksgericht (Berufungs-Gerichtsgebühr; QS-GP 2.7.2026); AnwT (RB 176.31) § 6 (summ. 10–60%) / § 11 Abs. 2 (RM: Berufung ½ bzw. ⅔, Beschwerde ⅓–½)', verifiziert: 'recherche' },
+  AG: { vereinfacht: EINS, summarisch: f(1, 1, 0.25, 1), rechtsmittel: f(1, 1, 0.5, 1), rechtsmittelNachSummarisch: f(1, 1, 0.125, 1), artikel: 'AnwT (SAR 291.150) § 3 Abs. 2 summarisch, § 8 Rechtsmittel', verifiziert: 'recherche' },
+  TG: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'VGG (RB 638.1) §§ 8, 13; AnwT (RB 176.31) §§ 6, 11', verifiziert: 'recherche' },
   TI: { vereinfacht: EINS, summarisch: f(0.5, 0.5, 1, 1), rechtsmittel: f(1, 1, 0.3, 0.6), artikel: 'LTG (RL 178.200); Tariffa onorari (RL 178.310) Art. 11 II', verifiziert: 'recherche' },
   VD: { vereinfacht: f(0.55, 0.75, 0.5, 0.7), summarisch: f(0.15, 0.8, 0.2, 0.45), rechtsmittel: f(0.2, 0.55, 0.5, 0.5), artikel: 'TFJC (BLV 270.11.5); TDC (BLV 270.11.6)', verifiziert: 'recherche' },
   // VS Rechtsmittel: eigener Tarif, siehe verfahrensart-tarife.ts (25.12.2026); vorher Faktor 0,6 statt Kürzung um 60 %.
