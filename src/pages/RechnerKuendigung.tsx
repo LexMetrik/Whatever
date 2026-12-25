@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ThemenEinstieg } from '../components/ThemenEinstieg';
 import { Card } from '../components/ui/Card';
@@ -11,7 +11,6 @@ import { RechnerKopf } from '../components/layout/RechnerKopf';
 import { TagerechnerRueckverweis } from '../components/TagerechnerRueckverweis';
 import { EreignisFristenSektion } from '../components/forms/EreignisFristen';
 import { kuendigungAusAdresse } from '../components/forms/kuendigungEingaben';
-import { adressTeil } from '../lib/permalink';
 import { getCalculator } from '../lib/calculators';
 import { KOMBI_LINK_SPEC, KSP_LINK_SPEC, LF_LINK_SPEC } from '../lib/rechnerPermalinks';
 import { ReiterAdresse } from '../hooks/useAdresse';
@@ -56,27 +55,16 @@ export function RechnerKuendigung() {
   // folgt die Adresse dem Reiter — wie die Weiche der Zuständigkeit (`RechnerZustaendigkeit.wegWechsel`):
   // `replace` (kein History-Eintrag je Reiter-Klick), `search` trägt den Stand des verlassenen Reiters. Der Titel-Reiter bleibt gleich
   // (`splitKarte`: diese Seite folgt dem Hash nicht, Titelwahl offen).
-  const ziel = useRef<string | null>(null);
+  // `stand` ist die Adresse mit dem jetzigen Stand, auch während ihre Wartezeit noch läuft; der offene Reiter meldet sie.
+  const [stand, setStand] = useState<string | null>(null);
+  const reiterAdresse = useMemo(() => ({ fremd: fremdFuer(tab), melde: setStand }), [tab]);
   // Block 336b: Sein Datum folgt der Kündigung in der Adresse, gleich in welchem Reiter sie sich ändert. Darum rechnet
-  // die Seite das Ende, nicht der Reiter, der gerade offen ist. Übernommen wird, sobald sich eine Angabe der Kündigung
-  // ändert; beim Öffnen nur, wenn der Block keinen eigenen Stand mitbringt (RV-156). Beispielwerte zählen erst danach.
-  const [kuendigung, setKuendigung] = useState(() => {
-    const k = kuendigungAusAdresse(search);
-    return { ...k, angaben: k.angaben && !adressTeil(search, 'block') ? 'beim Öffnen' : k.angaben, runde: 0 };
-  });
-  const reiterAdresse = useMemo(() => ({
-    fremd: fremdFuer(tab),
-    melde: (z: string) => {
-      ziel.current = z;
-      setKuendigung((alt) => {
-        const neu = kuendigungAusAdresse(z);
-        return neu.angaben === alt.angaben ? alt : { ...neu, runde: alt.runde + (alt.angaben ? 1 : 0) };
-      });
-    },
-  }), [tab]);
+  // die Seite das Ende, nicht der Reiter, der gerade offen ist. Es wird nur hergeleitet, nie in den Block geschrieben:
+  // Ein eigenes Datum dort bleibt stehen (`EreignisFristen`).
+  const kuendigung = useMemo(() => kuendigungAusAdresse(stand ?? ''), [stand]);
   const tabWechsel = (t: Tab) => {
     setTab(t);
-    if (TAB_HASH[t] !== hash) navigate({ pathname, search: ziel.current ?? search, hash: TAB_HASH[t] }, { replace: true });
+    if (TAB_HASH[t] !== hash) navigate({ pathname, search: stand ?? search, hash: TAB_HASH[t] }, { replace: true });
   };
 
   // Hash-Navigation (z. B. «Verwandte Rechner»-Link von der anderen Split-Karte) —

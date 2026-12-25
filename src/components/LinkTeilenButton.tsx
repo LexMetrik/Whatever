@@ -19,11 +19,13 @@ import { useKopieren } from './useKopieren';
 // bleiben zustandslos» (ROADMAP.md Z. 68) vereinbar: gemeint ist dort das
 // Fehlen von Server-/Storage-Persistenz, nicht die Adresse.
 
-export function LinkTeilenButton({ query, teil }: {
+export function LinkTeilenButton({ query, teil, adresse: eigenerTeil }: {
   /** Liefert den aktuellen Query-String («?a=…» oder ''), z. B. () => permalinkKodieren(SPEC, form). */
   query: () => string;
   /** Teil der Seiten-Adresse, wenn auf der Seite zwei Werkzeuge stehen; der geteilte Link bleibt der eigene allein. */
   teil?: AdressTeil;
+  /** Was in der Seiten-Adresse steht, wenn es nicht dasselbe ist wie der geteilte Link (Block 336b). */
+  adresse?: string;
 }) {
   const navigate = useNavigate();
   const { pathname, hash } = useLocation();
@@ -31,7 +33,7 @@ export function LinkTeilenButton({ query, teil }: {
   const q = query();
 
   // Live-Sync (LM-205): verzögert, nur den Teil dieses Werkzeugs (hooks/useAdresse.ts).
-  const adresse = useAdresse(q, teil);
+  const adresse = useAdresse(eigenerTeil ?? q, teil);
 
   const teilen = () => {
     // Hash MITFÜHREN (Ultra-Review HOCH-1, 7.6.2026): Bei den Cluster-

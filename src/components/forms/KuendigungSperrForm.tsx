@@ -9,15 +9,15 @@ import { ErgebnisAnzeige } from '../ErgebnisAnzeige';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
-import { permalinkKodieren, permalinkLesen } from '../../lib/permalink';
+import { permalinkKodieren } from '../../lib/permalink';
 import { useAdresse } from '../../hooks/useAdresse';
-import { useStandAusAdresse } from '../../hooks/usePermalinkFelder';
+import { usePermalinkFelder, useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { KSP_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { KuendigungTimeline } from '../KuendigungTimeline';
 import { SperrtageZaehler } from '../SperrtageZaehler';
 import { SperrereignisseEditor } from './SperrereignisseEditor';
 import { ArbeitstageFeld } from './ArbeitstageFeld';
-import { KSP_VORGABE, kuendigungFehler, probezeitHinweis, sichtbareEingaben, zahlenFehler } from './kuendigungEingaben';
+import { fuerAdresse, KSP_VORGABE, kuendigungFehler, probezeitHinweis, sichtbareEingaben, zahlenFehler } from './kuendigungEingaben';
 import { arbeitstageText, STANDARD_ARBEITSTAGE } from '../../lib/kuendigungsfristProbezeit';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import { datumOderStrich } from '../ui/datumText';
@@ -34,10 +34,9 @@ const KSP_DISCLAIMER =
 // «Kündigung durch Arbeitgeber:in».
 
 export function KuendigungSperrForm() {
-  const [form, setForm] = useState<SperrfristenInput>(() => {
-    try { return { ...KSP_VORGABE, ...permalinkLesen(KSP_LINK_SPEC, window.location.search) }; }
-    catch { return KSP_VORGABE; }
-  });
+  const ausLink = usePermalinkFelder(KSP_LINK_SPEC);
+  const [form, setForm] = useState<SperrfristenInput>({ ...KSP_VORGABE, ...ausLink });
+  const [zugangErfasst, setZugangErfasst] = useState(ausLink.zugangKuendigung !== undefined);
 
   const pk = usePaneKlasse();
 
@@ -68,7 +67,7 @@ export function KuendigungSperrForm() {
   // FAHRPLAN-PRAXIS 1.2: Mandats-Referenz für den PDF-Kopf (optional).
   const [aktenzeichen, setAktenzeichen] = useState('');
   // Geteilte Permalink-Closure für «Link teilen» UND Kalender-Eintrag (§5).
-  const kspQuery = () => permalinkKodieren(KSP_LINK_SPEC, sichtbar as SperrfristenInput & Record<string, unknown>);
+  const kspQuery = () => permalinkKodieren(KSP_LINK_SPEC, fuerAdresse(sichtbar, zugangErfasst) as SperrfristenInput & Record<string, unknown>);
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
     title: 'Kündigungs- und Sperrfristen',
@@ -107,7 +106,7 @@ export function KuendigungSperrForm() {
         </Field>
 
         <Field label="Zugang der Kündigung (Empfänger)" hint="Stichtag für Dienstjahr und Sperrfrist-Prüfung">
-          <DatumsFeld value={form.zugangKuendigung} onChange={(_, v) => set('zugangKuendigung', v)} className={inputCls} />
+          <DatumsFeld value={form.zugangKuendigung} onChange={(_, v) => { set('zugangKuendigung', v); setZugangErfasst(true); }} className={inputCls} />
         </Field>
 
         <Field label="Kündigende Partei">

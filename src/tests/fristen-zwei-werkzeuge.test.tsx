@@ -116,7 +116,7 @@ describe('RV-156 · Schrittfolge der siebten Gegenprüfung', () => {
       await pruefe(d, name, 'nach Neuladen, Datum neu');
     });
   }
-  it('Kündigung: Das von Hand gesetzte Ende im Block 336b bleibt, das Formular füllt es erst beim nächsten Ändern', async () => {
+  it('Kündigung: Das von Hand gesetzte Ende im Block 336b bleibt bei jeder Änderung im Formular, bis es im Block selbst übernommen wird', async () => {
     let d = await oeffne('kuendigung');
     await setze(datum(d, 'formular', 1), '10.03.2026');
     expect(wert(datum(d, 'block'))).toBe('31.05.2026'); // Vorgabe aus dem Formular
@@ -125,10 +125,13 @@ describe('RV-156 · Schrittfolge der siebten Gegenprüfung', () => {
     d = await oeffne('kuendigung', window.location.search);
     await warte();
     expect([wert(datum(d, 'formular', 1)), wert(datum(d, 'block'))]).toEqual(['10.03.2026', '30.06.2026']);
-    await setze(datum(d, 'formular', 1), '10.04.2026');
-    expect(wert(datum(d, 'block'))).toBe('30.06.2026');
+    // Zugang 10.05.2026 ergibt 31.07.2026, nicht den Handwert: Übernähme der Block ungefragt, fiele es hier auf.
     await setze(datum(d, 'formular', 1), '10.05.2026');
+    expect(wert(datum(d, 'block'))).toBe('30.06.2026');
+    await klickEl(d, felder(d, 'block', 'button').find((b) => b.textContent === 'Ende von oben übernehmen')!);
     expect(wert(datum(d, 'block'))).toBe('31.07.2026');
+    await setze(datum(d, 'formular', 1), '10.03.2026');
+    expect(wert(datum(d, 'block'))).toBe('31.05.2026');
   });
 });
 
@@ -440,12 +443,94 @@ describe('Kündigung: Ein Reiterwechsel verliert und verändert keine Angabe', (
     expect(wert(datum(d, 'block'))).toBe('15.08.2026');
     expect(blockText(d)).toContain('Eigenes Datum; nach dem Reiter «B+C – Kündigung» endet das Arbeitsverhältnis am 31.07.2026');
   });
-  it('Block 336b: Zeigt der Rechner kein Ende mehr, verschwindet auch ein unmögliches eigenes Datum', async () => {
+  it('Block 336b: Zeigt der Rechner kein Ende mehr, bleibt auch ein unmögliches eigenes Datum mit seiner Meldung; geleert folgt der Block wieder', async () => {
     const d = await oeffne('kuendigung', BASIS);
     await setze(datum(d, 'block'), '31.02.2026');
     await tippe(datum(d, 'formular', 1), '');
     await pruefe(d, 'kuendigung', 'Zugang geleert');
+    expect([wert(datum(d, 'block')), blockText(d).includes('Dieses Datum gibt es nicht')]).toEqual(['31.02.2026', true]);
+    await tippe(datum(d, 'block'), '');
     expect([wert(datum(d, 'block')), blockText(d).includes('Dieses Datum gibt es nicht')]).toEqual(['', false]);
+    await setze(datum(d, 'formular', 1), '10.04.2026');
+    expect(blockFolgt(d, 'geleert')).toBe('31.07.2026');
+  });
+
+  // ── Auflage der elften Gegenprüfung: Ein eigenes Datum im Block 336b ändert nur, wer im Block handelt ──
+  const EIGEN = '15.08.2026';
+  const bleibt = (d: Dom, wo: string) => { expect(wert(datum(d, 'block')), wo).toBe(EIGEN); expect(blockText(d), wo).toContain(plus180(EIGEN)); expect(blockText(d), wo).toContain('Eigenes Datum'); };
+  const partei = (d: Dom, x: string) => setze(felder(d, 'formular', 'select')[0], x);
+  it('F1a: blanke Seite, eigenes Datum, auf A Vertragsbeginn 01.03.2024: 15.08.2026 bleibt; geleert ist der Block leer', async () => {
+    const d = await oeffne('kuendigung');
+    await setze(datum(d, 'block'), EIGEN);
+    await gehe(d, 'A –');
+    await setze(datum(d, 'formular'), '01.03.2024'); await warte();
+    bleibt(d, 'A');
+    expect(blockText(d)).not.toContain('30.06.2025');
+    await gehe(d, 'B+C'); await warte();
+    bleibt(d, 'B+C');
+    await tippe(datum(d, 'block'), '');
+    expect(wert(datum(d, 'block'))).toBe('');
+  });
+  it('F1b, F1c: gleiches Ende oben, anderer Vertragsbeginn, Parteiwechsel hin und zurück: 15.08.2026 bleibt', async () => {
+    const d = await oeffne('kuendigung', BASIS);
+    await setze(datum(d, 'block'), EIGEN);
+    await setze(datum(d, 'formular'), '01.02.2015'); await warte();
+    bleibt(d, 'Vertragsbeginn');
+    await partei(d, 'arbeitnehmer'); await warte();
+    bleibt(d, 'Arbeitnehmer');
+    expect(blockText(d)).not.toContain('Ende von oben übernehmen');
+    await partei(d, 'arbeitgeber'); await warte();
+    bleibt(d, 'Arbeitgeber');
+    expect(blockText(d)).toContain('endet das Arbeitsverhältnis am 31.07.2026');
+  });
+  it('F1d: Vertragsbeginn und Beispiel auf A: 15.08.2026 bleibt; der Knopf übernimmt danach 30.06.2026', async () => {
+    const d = await oeffne('kuendigung', BASIS);
+    await setze(datum(d, 'block'), EIGEN);
+    await gehe(d, 'A –');
+    await setze(datum(d, 'formular'), '01.02.2015'); await warte();
+    bleibt(d, 'Vertragsbeginn');
+    await klickEl(d, felder(d, 'formular', 'button').find((b) => b.textContent === 'Krankheit 3. DJ (BS)')!); await warte();
+    bleibt(d, 'Beispiel');
+    await klickEl(d, felder(d, 'block', 'button').find((b) => b.textContent === 'Ende von oben übernehmen')!);
+    await gehe(d, 'B+C'); await warte();
+    expect(blockFolgt(d, 'übernommen')).toBe('30.06.2026');
+    expect(blockText(d)).not.toContain('Eigenes Datum');
+    expect(window.location.search).not.toContain('ef.');
+  });
+  it('Der Beispiel-Zugang füllt den Block nie, auch nicht nach Änderung einer anderen Angabe, Reiterwechsel und Neuladen; eingegeben zählt er', async () => {
+    let d = await oeffne('kuendigung');
+    await setze(datum(d, 'formular'), '01.03.2024');
+    for (const r of ['Kombiniert', 'A –', 'B+C'] as const) { await gehe(d, r); await warte(); expect(wert(datum(d, 'block')), r).toBe(''); }
+    d = await oeffne('kuendigung', window.location.search, window.location.hash); await warte();
+    expect([wert(datum(d, 'formular')), wert(datum(d, 'formular', 1)), wert(datum(d, 'block'))]).toEqual(['01.03.2024', '15.04.2025', '']);
+    await setze(datum(d, 'formular', 1), '15.04.2025');
+    expect(blockFolgt(d, 'eingegeben')).toBe('30.06.2025');
+    d = await oeffne('kuendigung', '?vb=2024-03-01&z=unsinn&kp=arbeitgeber'); await warte();
+    expect(wert(datum(d, 'block'))).toBe('');
+  });
+  it('Geleert zeigt der Block sofort wieder das Ende von oben', async () => {
+    const d = await oeffne('kuendigung', BASIS);
+    await tippe(datum(d, 'block'), '');
+    expect(blockFolgt(d, 'leer ohne eigenes Datum')).toBe('31.07.2026');
+    await setze(datum(d, 'block'), EIGEN);
+    await tippe(datum(d, 'block'), '');
+    expect(blockFolgt(d, 'eigenes geleert')).toBe('31.07.2026');
+  });
+  it('«Link teilen» im Block und sein Kalendereintrag tragen denselben Zustand: folgend samt Kündigung, eigenes Datum als solches', async () => {
+    const teile = async (d: Dom) => { await klickEl(d, felder(d, 'block', 'button').find((b) => b.textContent === 'Link teilen')!); return new URL(geteilt.link); };
+    const d = await oeffne('kuendigung', BASIS); await warte();
+    const folgend = await teile(d);
+    expect(blockText(d)).not.toContain('(eigenes Datum)');
+    await setze(datum(d, 'block'), EIGEN);
+    const eigen = await teile(d);
+    expect(blockText(d)).toContain('Ende der Kündigungsfrist: 15.08.2026 (eigenes Datum)');
+    expect(eigen.search).toBe('?ev=agkuendigung&zu=2026-08-15');
+    let n = await oeffne('kuendigung', folgend.search, folgend.hash); await warte();
+    expect(blockFolgt(n, 'Empfänger')).toBe('31.07.2026');
+    await setze(datum(n, 'formular', 1), '10.02.2026');
+    expect(blockFolgt(n, 'folgt beim Empfänger weiter')).toBe('31.05.2026');
+    n = await oeffne('kuendigung', eigen.search, eigen.hash); await warte();
+    bleibt(n, 'Empfänger');
   });
   it('Block 336b: Die blossen Beispielwerte füllen ihn nicht', async () => {
     const d = await oeffne('kuendigung');
@@ -531,6 +616,69 @@ function zufall(seed: number) { // mulberry32
   };
 }
 const TAGE = ['07.03.2026', '17.03.2026', '23.12.2025', '10.07.2026', '20.07.2026', '01.02.2024', '31.02.2026', ''];
+
+/** Modell des Blocks 336b: Ein eigenes Datum ändert nur eine Handlung im Block; ohne eigenes gilt das Ende, das B+C zeigt,
+ *  oder nichts, solange der Zugang bloss das Beispiel ist. */
+describe('Block 336b: genau zwei Zustände', () => {
+  it(`Zufallsfolgen über alle Reiter, Beispiele, Neuladen und Links (Seed ${SEED})`, { timeout: 900_000 }, async () => {
+    const r = zufall(SEED + 2);
+    const aus = <T,>(a: readonly T[]) => a[Math.floor(r() * a.length)];
+    const REITER = ['A –', 'B+C', 'Kombiniert'];
+    const HASH = ['#lohnfortzahlung', '#kuendigung', '#kombiniert'];
+    const LINKS = ['', '', '?vb=2015-01-01&z=2026-04-10&kp=arbeitgeber&me=1', '?vb=2024-01-01&a=2026-02-01&au=100&k=ZH&kt=0', '?vb=2020-01-01&z=2025-04-15&kp=arbeitgeber', '?ev=agkuendigung&zu=2026-08-15'];
+    const gehe = (d: Dom, x: string) => klickEl(d, [...d.querySelectorAll('[role="tab"]')].find((t) => t.textContent!.startsWith(x))!);
+    const zahl = { eigen: 0, folgt: 0, leer: 0, beispiel: 0, link: 0, neu: 0, uebernommen: 0 };
+    for (let f = 0; f < FOLGEN; f++) {
+      let offen = 0, eigen = '', erfasst = false, d!: Dom;
+      const spur: string[] = [];
+      const link = async () => {
+        const l = aus(LINKS); offen = Math.floor(r() * 3);
+        spur.push(`LINK ${l}${HASH[offen]}`); zahl.link++;
+        eigen = l.startsWith('?ev') ? '15.08.2026' : ''; erfasst = l.includes('&z=');
+        d = await oeffne('kuendigung', l, HASH[offen]);
+      };
+      await link();
+      for (let s = 0; s < 14; s++) {
+        await oeffneAlles(d);
+        const w = r();
+        if (w < 0.2) { offen = Math.floor(r() * 3); spur.push(`→ ${REITER[offen]}`); await gehe(d, REITER[offen]); } else if (w < 0.3) {
+          await warte(); spur.push('NEU GELADEN'); zahl.neu++; d = await oeffne('kuendigung', window.location.search, window.location.hash);
+        } else if (w < 0.34) await link(); else if (w < 0.5) {
+          const knopf = felder(d, 'block', 'button').find((b) => b.textContent === 'Ende von oben übernehmen');
+          if (knopf && r() < 0.5) { spur.push('ÜBERNOMMEN'); zahl.uebernommen++; await klickEl(d, knopf); eigen = ''; } else {
+            eigen = aus(['15.08.2026', '30.06.2025', '31.02.2026', '']); spur.push(`BLOCK ${eigen}`); await tippe(datum(d, 'block'), eigen);
+          }
+        } else {
+          const alle = [...felder(d, 'formular'), ...felder(d, 'formular', 'button').filter((b) => /^(Krankheit 3\. DJ|Teil-AUF|DJ-übergreifend|KTG vorhanden)/.test(b.textContent!))];
+          const i = Math.floor(r() * alle.length);
+          const e = alle[i];
+          const typ = e.getAttribute('type');
+          const istDatum = e.getAttribute('placeholder') === 'TT.MM.JJJJ';
+          const x = e.tagName === 'SELECT' ? aus([...e.querySelectorAll('option')].map((o) => o.getAttribute('value') ?? ''))
+            : istDatum ? aus([...TAGE, '15.04.2025', '10.04.2026', '10.04.2026']) : aus(['', '0', '1', '2', '40', '1.5']);
+          spur.push(`${e.tagName} ${i} ${e.tagName === 'BUTTON' ? e.textContent : x}`);
+          if (e.tagName === 'BUTTON') { await klickEl(d, e); zahl.beispiel++; } else if (typ === 'checkbox' || typ === 'radio') {
+            if (!(props(e) as { disabled?: boolean }).disabled) await hake(e, !props(e).checked);
+          } else if (istDatum) { if (offen > 0 && e === datum(d, 'formular', 1)) erfasst = true; await tippe(e, x); } else await setze(e, x);
+        }
+        if (r() < 0.5) await warte();
+        const wo = `${spur.join(' | ')}\n${window.location.search}${window.location.hash}`;
+        const steht = wert(datum(d, 'block'));
+        expect(texte(block(d)).join(' ').includes('Eigenes Datum'), wo).toBe(eigen !== '');
+        if (eigen) { expect(steht, wo).toBe(eigen); zahl.eigen++; continue; }
+        if (!erfasst) { expect(steht, wo).toBe(''); zahl.leer++; continue; }
+        // Was oben steht, liest der Test in B+C ab: die Kachel, nicht die Herleitung des Blocks.
+        if (offen === 0) await gehe(d, 'B+C');
+        const vomArbeitgeber = felder(d, 'formular', 'select').some((e) => wert(e) === 'arbeitgeber');
+        const ende = vomArbeitgeber ? /"beendigungISO":"([\d-]+)"/.exec([...d.querySelectorAll('pre')].map((p) => p.textContent!).find((t) => /^\{"titel":"(B\+C – )?Kündigung &/.test(t) && !t.includes('"status":"nichtig"')) ?? '')?.[1] : undefined;
+        if (offen === 0) await gehe(d, 'A –');
+        expect(steht, wo).toBe(ende ? deutsch(ende) : '');
+        zahl[ende ? 'folgt' : 'leer']++;
+      }
+    }
+    for (const [k, n] of Object.entries(zahl)) expect(n, k).toBeGreaterThan(FOLGEN / 5);
+  });
+});
 
 describe('Zufallsfolgen über beide Werkzeuge', () => {
   for (const name of Object.keys(SEITEN)) {

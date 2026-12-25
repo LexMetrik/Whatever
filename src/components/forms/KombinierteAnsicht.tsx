@@ -19,7 +19,7 @@ import { SperrereignisseEditor } from './SperrereignisseEditor';
 import { kalenderLabels, nurInReiterA, rechneLohnfortzahlung } from './lohnfortzahlungEingaben';
 import { BekannteFehlerRahmen } from '../BekannterFehler';
 import { ArbeitstageFeld } from './ArbeitstageFeld';
-import { KSP_VORGABE, kuendigungFehler, probezeitHinweis, sichtbareEingaben, zahlenFehler } from './kuendigungEingaben';
+import { fuerAdresse, KSP_VORGABE, kuendigungFehler, probezeitHinweis, sichtbareEingaben, zahlenFehler } from './kuendigungEingaben';
 import { permalinkKodieren } from '../../lib/permalink';
 import { KOMBI_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { useAdresse } from '../../hooks/useAdresse';
@@ -48,6 +48,7 @@ export function KombinierteAnsicht({ startwerte }: {
   // Schwesterformularen (Auftrag David); DEFAULTS.kanton ist nur Fallback.
   const ausLink = usePermalinkFelder(KOMBI_LINK_SPEC);
   const [form, setForm] = useState<ArbeitsrechtInput>(() => ({ ...DEFAULTS, kanton: getStandardKanton(), ...ausLink, ...startwerte }));
+  const [zugangErfasst, setZugangErfasst] = useState(ausLink.zugangKuendigung !== undefined);
   const pk = usePaneKlasse();
 
   const set = <K extends keyof ArbeitsrechtInput>(k: K, v: ArbeitsrechtInput[K]) =>
@@ -107,7 +108,7 @@ export function KombinierteAnsicht({ startwerte }: {
         : ''),
   };
 
-  const kombiQuery = () => permalinkKodieren(KOMBI_LINK_SPEC, { ...sichtbar, ktgKriterien: teilA.sichtbar.ktgKriterien } as ArbeitsrechtInput & Record<string, unknown>);
+  const kombiQuery = () => permalinkKodieren(KOMBI_LINK_SPEC, { ...fuerAdresse(sichtbar, zugangErfasst), ktgKriterien: teilA.sichtbar.ktgKriterien } as ArbeitsrechtInput & Record<string, unknown>);
   const hatErgebnis = !!(ergebnisse.lohnfortzahlung || ergebnisse.kuendigung);
   useAdresse(hatErgebnis ? null : kombiQuery()); // sonst schreibt «Link teilen»
   const standAusAdresse = useStandAusAdresse();
@@ -140,7 +141,7 @@ export function KombinierteAnsicht({ startwerte }: {
             <DatumsFeld value={form.vertragsbeginn} onChange={(_, v) => set('vertragsbeginn', v)} className={inputCls} />
           </Field>
           <Field label={<>Zugang Kündigung <span className="text-ink-500 font-normal">(Stichtag B/C)</span></>}>
-            <DatumsFeld value={form.zugangKuendigung} onChange={(_, v) => set('zugangKuendigung', v)} className={inputCls} />
+            <DatumsFeld value={form.zugangKuendigung} onChange={(_, v) => { set('zugangKuendigung', v); setZugangErfasst(true); }} className={inputCls} />
           </Field>
           <Field label={<>Beginn Verhinderung <span className="text-ink-500 font-normal">(Stichtag A)</span></>}>
             <DatumsFeld value={form.verhinderungBeginn} onChange={(_, v) => set('verhinderungBeginn', v)} className={inputCls} />

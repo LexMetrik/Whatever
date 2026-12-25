@@ -143,7 +143,8 @@ export function DatumsFeld({ value, onChange, className = 'lc-input', wrapperCla
   // ihn korrigiert, statt beim Blur kommentarlos zu verschwinden.
   const verlassen = () => {
     if (ungueltig) return;
-    if (text.trim() === '') { if (value) onChange('', ''); return; }
+    // Bleibt der Wert trotzdem stehen (Block 336b zeigt dann das Ende von oben), steht er wieder da; sonst leert ihn der Sync oben.
+    if (text.trim() === '') { if (value) { setText(isoZuAnzeige(value)); onChange('', ''); } return; }
     setText(value ? isoZuAnzeige(value) : '');
     setUngueltig(unmoeglich(value));
   };

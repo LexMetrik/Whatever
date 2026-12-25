@@ -62,12 +62,18 @@ export function sichtbareEingaben<T extends SperrfristenInput>(f: T): T {
   };
 }
 
+/** Der Zugang aus dem Beispiel steht nicht in der Adresse, bis er erfasst ist: So rechnet der Block 336b nie mit einem
+ *  Datum, das niemand eingegeben hat, auch nicht nach Reiterwechsel oder Neuladen. */
+export const fuerAdresse = <T extends SperrfristenInput>(f: T, zugangErfasst: boolean) =>
+  ({ ...f, zugangKuendigung: zugangErfasst ? f.zugangKuendigung : undefined });
+
 /** Kündigung laut Seiten-Adresse: ihre Angaben und das Ende, das die Reiter dafür zeigen (nur Arbeitgeberkündigung, sonst
- *  `null`). Ohne Zugang (`z`) in der Adresse ist keine Kündigung erfasst: `angaben` leer. */
+ *  `null`). Ohne Zugang (`z`) in der Adresse ist keine Kündigung erfasst, der Reiter zeigt sein Beispiel: `angaben` leer. */
 export function kuendigungAusAdresse(search: string): { angaben: string; ende: string | null } {
   const query = adressTeil(search, 'formular');
-  if (!new URLSearchParams(query).has('z')) return { angaben: '', ende: null };
-  const f = sichtbareEingaben({ ...KSP_VORGABE, ...permalinkLesen(KSP_LINK_SPEC, query) });
+  const ausLink = permalinkLesen(KSP_LINK_SPEC, query);
+  if (ausLink.zugangKuendigung === undefined) return { angaben: '', ende: null };
+  const f = sichtbareEingaben({ ...KSP_VORGABE, ...ausLink });
   const angaben = permalinkKodieren(KSP_LINK_SPEC, f as SperrfristenInput & Record<string, unknown>);
   if (f.kuendigendePartei !== 'arbeitgeber' || kuendigungFehler(f).length > 0) return { angaben, ende: null };
   try {
