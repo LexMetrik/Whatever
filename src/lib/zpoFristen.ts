@@ -94,6 +94,11 @@ export function berechneFrist(input: ZpoInput): ZpoErgebnis {
     throw new Error('Fristlänge muss eine ganze Zahl > 0 sein.');
   }
 
+  if (input.erstreckung && input.fristnatur === 'gerichtlich'
+    && (!Number.isInteger(input.erstreckung.laenge) || input.erstreckung.laenge <= 0)) {
+    throw new Error('Die Erstreckung muss eine ganze Zahl > 0 sein.');
+  }
+
   const rechenweg: Rechenschritt[] = [];
   const annahmen: string[] = [];
   const warnungen: string[] = [];
@@ -202,20 +207,13 @@ export function berechneFrist(input: ZpoInput): ZpoErgebnis {
   if (input.erstreckung && input.fristnatur === 'gerichtlich') {
     const tage = input.erstreckung.einheit === 'wochen' ? input.erstreckung.laenge * 7 : input.erstreckung.laenge;
     // Beginn am Tag nach dem letzten Tag der ursprünglichen Frist; Art. 142 Abs. 1 gilt nicht.
-    const erstrecke = (letzterTag: Date, lesart: FeiertagsLesart): Date => {
-      let cursor = addDays(letzterTag, 1);
-      let gezaehlt = 0;
-      let ende = cursor;
-      for (let guard = 0; guard < 4000 && gezaehlt < tage; guard++) {
-        if (!imStillstand(cursor, stillstandGilt)) {
-          gezaehlt += 1;
-          ende = cursor;
-        }
-        if (gezaehlt < tage) cursor = addDays(cursor, 1);
-      }
-      return normalisiereEnde(ende, input.kanton, st, lesart).tag;
+    // Gezählt wird wie bei der Tagesfrist: ab dem Folgetag, Stillstandstage zählen nicht
+    // (RV-167: vorher eigene Zählung, die nach 4000 Kalendertagen still abbrach).
+    const erstrecke = (letzterTag: Date, lesart: FeiertagsLesart) => {
+      const roh = fristendeTage(letzterTag, tage, st).ende;
+      return { roh, tag: normalisiereEnde(roh, input.kanton, st, lesart).tag };
     };
-    const normTag = erstrecke(diesAdQuem, KONTEXT_ZPO);
+    const { roh: rohErstreckt, tag: normTag } = erstrecke(diesAdQuem, KONTEXT_ZPO);
     erstrecktBis = iso(normTag);
     rechenweg.push({
       beschreibung: 'Erstreckung (gerichtliche Frist, Art. 144 Abs. 2 ZPO)',
@@ -224,10 +222,11 @@ export function berechneFrist(input: ZpoInput): ZpoErgebnis {
     });
     // RV-49 (Entscheid W-11 a): zählt die Erstreckung einen unsicheren Tag (GL 2.1.) als Feiertag,
     // nennt die Warnung das Ende ohne ihn — ausgehend vom ebenfalls strengen Ende der Grundfrist.
-    // Die Ursache-Tage werden von der Grundfrist bis zum Erstreckungsende gesucht (beide Verschiebe-Stellen).
-    const normTagStreng = erstrecke(diesAdQuemStreng, streng);
+    // Ursache-Tage nur dort, wo verschoben wurde (Zustellung, Ende der Grundfrist, Ende der Erstreckung);
+    // ein 2.1. mitten in einer langen Erstreckung verschiebt nichts und wird nicht genannt (RV-168).
+    const normTagStreng = erstrecke(diesAdQuemStreng, streng).tag;
     erstreckungUnsicherHinweis = unsichereFeiertageSatz(
-      [[addDays(diesAdQuem, 1), normTag]], normTag, normTagStreng, input.kanton, KONTEXT_ZPO, 'frueher',
+      [[ereignis, massgeblich], [endeProvisorisch, diesAdQuem], [rohErstreckt, normTag]], normTag, normTagStreng, input.kanton, KONTEXT_ZPO, 'frueher',
     );
   }
 

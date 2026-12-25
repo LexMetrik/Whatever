@@ -31,7 +31,7 @@ export type Einheit = 'tage' | 'wochen' | 'monate' | 'jahre';
 export interface Stillstand {
   /** Geschlossene Periode, in die `d` fällt – oder null. */
   periodeFuer(d: Date): Periode | null;
-  /** Alle geschlossenen Perioden eines Jahres (für kumulative Ruhen-Verlängerung). */
+  /** Alle geschlossenen Perioden, die in diesem Jahr beginnen, nach Beginn geordnet (für kumulative Ruhen-Verlängerung). */
   perioden(jahr: number): Periode[];
   /** Pausieren geschlossene Tage die Tageszählung (Ruhen)? */
   ruhenZaehlung: boolean;
@@ -39,7 +39,14 @@ export interface Stillstand {
   endregel: Endregel;
 }
 
-const leq = (a: Date, b: Date) => !isAfter(a, b);
+/**
+ * Technische Sicherung der Zählschleifen (RV-166/RV-167, 25.12.2026): Darüber
+ * gibt es eine Meldung statt eines Datums, nie ein abgeschnittenes Ergebnis.
+ * 200 Jahre liegen weit über jeder verfahrensrechtlichen Frist. Vorher brachen
+ * die Schleifen nach 50 Stillstandsperioden bzw. 4000 Tagen ab.
+ */
+const HOECHSTDAUER_JAHRE = 200;
+const ZU_LANG = `Die Frist dauert mit Stillstand länger als ${HOECHSTDAUER_JAHRE} Jahre; dafür wird kein Fristende berechnet.`;
 
 /** Strategie ohne jede geschlossene Zeit (nur Werktagsverschiebung am Ende). */
 export const OHNE_STILLSTAND: Stillstand = {
@@ -83,7 +90,9 @@ export function fristendeTage(
   let cursor = addDays(ereignis, 1);
   let gezaehlt = 0;
   let diesAQuo: Date | null = null;
-  for (let guard = 0; guard < 4000; guard++) {
+  const grenze = addYears(ereignis, HOECHSTDAUER_JAHRE);
+  if (isAfter(addDays(ereignis, laenge), grenze)) throw new Error(ZU_LANG);
+  while (+cursor <= +grenze) {
     const geschlossen = st.ruhenZaehlung && st.periodeFuer(cursor) !== null;
     if (!geschlossen) {
       gezaehlt += 1;
@@ -92,7 +101,7 @@ export function fristendeTage(
     }
     cursor = addDays(cursor, 1);
   }
-  throw new Error('Fristberechnung (Tage) konvergiert nicht.');
+  throw new Error(ZU_LANG);
 }
 
 // ─── Wochen-/Monats-/Jahresfristen (gleichbezeichneter Tag) ───────────────
@@ -126,32 +135,29 @@ export function fristendeKalender(
 
   let ende = naivesEnde(ref, einheit, laenge);
 
-  // Kumulative Stillstandsverlängerung – nur bei echtem Ruhen (ZPO).
+  // Kumulative Stillstandsverlängerung – nur bei echtem Ruhen (ZPO). Jede Periode,
+  // die spätestens am (bereits verlängerten) Ende beginnt, wird ganz angehängt; die
+  // Perioden liegen zeitlich geordnet, darum genügt ein Durchlauf. Er endet an der
+  // ersten Periode nach Fristende (RV-166: vorher nach höchstens 50 Perioden).
   let verlaengerungTage = 0;
   if (st.endregel === 'ruhen_weiter') {
-    const angewandt = new Set<string>();
-    for (let guard = 0; guard < 50; guard++) {
-      let cand: Periode | null = null;
-      for (let jy = ref.getFullYear() - 1; jy <= ende.getFullYear() + 1; jy++) {
-        for (const p of st.perioden(jy)) {
-          if (angewandt.has(p.key)) continue;
-          // BK-Abgleich-Fix 10.6.2026 (B-1, deklarierte fachliche Änderung —
-          // normen/zpo-fristen-bk-abgleich.md): p.von ≥ ref statt strikt >.
-          // Im Mindermeinungs-Modus ist ref = diesAQuo + 1; fällt dieser
-          // Folgetag exakt auf den Periodenbeginn (15.7./18.12./7. Tag vor
-          // Ostern), ging die Verlängerung verloren (Ende einen Monat zu
-          // früh). Im BGer-Modus ist p.von = ref unerreichbar (Ereignis IM
-          // Stillstand verschiebt diesAQuo ans Periodenende) — byte-golden.
-          if (!isBefore(p.von, ref) && leq(p.von, ende)) {
-            if (!cand || isBefore(p.von, cand.von)) cand = p;
-          }
-        }
+    const grenze = addYears(ref, HOECHSTDAUER_JAHRE);
+    for (let jy = ref.getFullYear() - 1; jy <= ende.getFullYear(); jy++) {
+      if (isAfter(ende, grenze)) throw new Error(ZU_LANG);
+      for (const p of st.perioden(jy)) {
+        // BK-Abgleich-Fix 10.6.2026 (B-1, deklarierte fachliche Änderung —
+        // normen/zpo-fristen-bk-abgleich.md): p.von ≥ ref statt strikt >.
+        // Im Mindermeinungs-Modus ist ref = diesAQuo + 1; fällt dieser
+        // Folgetag exakt auf den Periodenbeginn (15.7./18.12./7. Tag vor
+        // Ostern), ging die Verlängerung verloren (Ende einen Monat zu
+        // früh). Im BGer-Modus ist p.von = ref unerreichbar (Ereignis IM
+        // Stillstand verschiebt diesAQuo ans Periodenende) — byte-golden.
+        if (isBefore(p.von, ref)) continue;
+        if (isAfter(p.von, ende)) break;
+        const d = dauerTage(p);
+        ende = addDays(ende, d);
+        verlaengerungTage += d;
       }
-      if (!cand) break;
-      const d = dauerTage(cand);
-      ende = addDays(ende, d);
-      verlaengerungTage += d;
-      angewandt.add(cand.key);
     }
   }
 
