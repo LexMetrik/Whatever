@@ -19,10 +19,10 @@ import { rechtsprechung } from '../data/verifikation';
 // Längerfrist (Art. 60 Abs. 2, StGB-abhängig), Spezialgesetze (SVG, VG, PrHG),
 // Verlustscheinforderung (Art. 149a Abs. 1 SchKG: 20 Jahre ab Ausstellung,
 // gegenüber Erben 1 Jahr ab Eröffnung des Erbgangs — kein Regime, Befund F5-07).
-// Übergangsrecht für Altfälle vor 1.1.2020 (Art. 49 SchlT ZGB): für die
-// Regime mit Altrecht (Art. 60/67 OR, vertraglicher Personenschaden) seit
-// RL-08 (23.9.2026) abgebildet, siehe `pruefeAltrecht`; Art. 127/128 OR sind
-// unverändert, dort bleibt es beim Übergangs-Hinweis.
+// Übergangsrecht für Altfälle vor 1.1.2020 (Art. 49 SchlT ZGB): abgebildet, samt
+// Unterbrechung und Stillstand vor 2020 (RV-182, 25.12.2026), siehe ALTRECHT.
+// Die Fristen von Art. 127/128 OR hat die Revision nicht geändert. Offen bleibt nur
+// die strafrechtliche Längerfrist nach aArt. 60 Abs. 2 OR («unsicher»).
 
 export type VerjaehrungRegime =
   | 'ordentlich'      // Art. 127: 10 Jahre ab Fälligkeit
@@ -79,19 +79,23 @@ export type VerjaehrungErgebnis = Berechnungsergebnis & {
   verdiktOffen?: true;
   /** Nur bei Altfällen (Fristbeginn vor 1.1.2020) der Regime mit Altrecht:
    *  welches Recht nach Art. 49 SchlT ZGB massgeblich ist. `bisheriges_recht`
-   *  ⇒ verjaehrungISO IST das Altrecht-Ende; `unsicher` ⇒ Verdikt nicht
-   *  eindeutig abbildbar (Ergebnis-Text + Warnung nennen beide Daten). */
-  uebergangsrecht?: { art: 'bisheriges_recht' | 'neues_recht' | 'unsicher'; altrechtEndeISO: string };
+   *  ⇒ verjaehrungISO IST das Altrecht-Ende, gestützt auf `absatz` 1 (vor 2020
+   *  abgelaufen) oder 2 (längere bisherige Frist bleibt); `unsicher` ⇒ Verdikt nicht
+   *  eindeutig abbildbar (Ergebnis-Text + Warnung nennen beide Daten).
+   *  `altrechtEndeISO`: Ende der am 1.1.2020 laufenden bzw. vorher abgelaufenen
+   *  Frist nach bisherigem Recht; fehlt, wenn damals ein Verfahren hängig war. */
+  uebergangsrecht?: { art: 'bisheriges_recht' | 'neues_recht' | 'unsicher'; absatz?: 1 | 2; altrechtEndeISO?: string };
 };
 
 /** Wovon die ausgewiesenen Fristen tatsächlich laufen (Eckdaten der Anzeige). `beginn` =
  *  eingegebener Beginn, `neubeginn` = Unterbrechung bzw. Abschluss des Verfahrens,
- *  `stillstand` = die Frist beginnt erst nach dem Stillstand (Art. 134 Abs. 2 OR). */
+ *  `stillstand` = die Frist beginnt erst nach dem Stillstand (Art. 134 Abs. 2 OR),
+ *  `inkrafttreten` = relative Frist von Art. 128a OR in Altfällen (Art. 49 Abs. 4 SchlT ZGB). */
 export type Fristbeginn = { abISO: string; grund: 'beginn' | keyof typeof BEGINN_LABEL };
 /** `relativ`/`absolut` fehlen, solange ein Verfahren hängig ist. `stetsZehnJahre`: statt beider
  *  Fristen läuft eine zehnjährige (Art. 137 Abs. 2 OR), ab `relativ`. */
 export type Fristbeginne = { relativ?: Fristbeginn; absolut?: Fristbeginn; stetsZehnJahre?: boolean };
-export const BEGINN_LABEL = { neubeginn: 'Neubeginn durch Unterbrechung', stillstand: 'Ende des Stillstands' } as const;
+export const BEGINN_LABEL = { neubeginn: 'Neubeginn durch Unterbrechung', stillstand: 'Ende des Stillstands', inkrafttreten: 'Inkrafttreten des neuen Rechts' } as const;
 
 // ─── Regime-Tabelle ─────────────────────────────────────────────────────────
 
@@ -158,7 +162,16 @@ const N_49: Normverweis = { artikel: 'Art. 49 SchlT ZGB', bemerkung: 'Übergangs
 //   Recht, so gilt das neue Recht, sofern die Verjährung nach bisherigem Recht
 //   noch nicht eingetreten ist.» Abs. 2: «Bestimmt das neue Recht eine kürzere
 //   Frist, so gilt das bisherige Recht.» Abs. 3: Beginn einer laufenden
-//   Verjährung bleibt unberührt.
+//   Verjährung bleibt unberührt. Abs. 4: «Im Übrigen gilt das neue Recht für die
+//   Verjährung ab dem Zeitpunkt seines Inkrafttretens.»
+// Daraus (RV-182, 25.12.2026):
+//  1. Bis zum 31.12.2019 laufen die bisherigen Fristen; Unterbrechung (Art. 135, 137, 138 OR,
+//     seit 2011 unverändert) und Stillstand wirken auf sie. Endet eine davon vor 2020, bleibt die
+//     Forderung verjährt (BBl 2014 235 S. 269; BGE 152 III 319 E. 5.2).
+//  2. Läuft am 1.1.2020 noch eine Frist, dauert sie ab ihrem bisherigen Beginn so lange wie nach
+//     neuem Recht (BGer 9C_429/2022 E. 5.1.2), nach einer Unterbrechung also ab dieser.
+//  3. Neue Stillstandsgründe wirken erst ab dem 1.1.2020 (BBl 2014 235 S. 269): Art. 134 Abs. 1
+//     Ziff. 8 OR. Ziff. 7 galt schon als aArt. 586 Abs. 2 ZGB (BBl a.a.O., zu Art. 134).
 const INKRAFT_REVISION_2020 = '2020-01-01';
 // Bisheriges Recht — Wortlaut geprüft 23.9.2026 an Fedlex SR 220, Fassung
 // 1.11.2019 (letzte Fassung vor dem 1.1.2020), PDF/A:
@@ -174,7 +187,7 @@ const INKRAFT_REVISION_2020 = '2020-01-01';
 //   Art. 127 / 130 Abs. 1 OR (unverändert): 10 Jahre ab Fälligkeit — für
 //   vertragliche Personenschäden galt vor Art. 128a OR nur diese Frist.
 //   Art. 132 OR (unverändert) und Art. 78 OR: Fristberechnung wie heute.
-const ALTRECHT: Partial<Record<VerjaehrungRegime, { relativJahre: number | null; absolutJahre: number; norm: string }>> = {
+const ALTRECHT: Partial<Record<VerjaehrungRegime, { relativJahre: 1 | null; absolutJahre: 10; norm: string }>> = {
   delikt: { relativJahre: 1, absolutJahre: 10, norm: 'aArt. 60 Abs. 1 OR: 1 Jahr ab Kenntnis / 10 Jahre ab schädigender Handlung' },
   delikt_person: { relativJahre: 1, absolutJahre: 10, norm: 'aArt. 60 Abs. 1 OR: 1 Jahr ab Kenntnis / 10 Jahre ab schädigender Handlung' },
   bereicherung: { relativJahre: 1, absolutJahre: 10, norm: 'aArt. 67 Abs. 1 OR: 1 Jahr ab Kenntnis / 10 Jahre ab Entstehung' },
@@ -262,50 +275,6 @@ export function werktagsEnde(d: Date, kanton: Kanton): Date {
   return naechsterWerktag(d, kanton);
 }
 
-// Art. 49 SchlT ZGB (RL-08, Befunde F5-01/F5-02): Ende nach bisherigem Recht
-// berechnen und entscheiden, welches Recht gilt. Deterministisch (§2); wo das
-// bisherige Recht mit den Eingaben nicht eindeutig abbildbar ist (aArt. 60
-// Abs. 2 OR, Unterbrechung/Stillstand im Altrecht-Fenster, Art. 49 Abs. 1 vs.
-// Abs. 2 bei vertrag_person), lautet das Verdikt «unsicher» (§8).
-type AltrechtBefund = {
-  art: 'bisheriges_recht' | 'neues_recht' | 'unsicher';
-  roh: Date; altEnde: Date; norm: string; grund?: string;
-};
-function pruefeAltrecht(
-  input: VerjaehrungInput, hemmungen: HemmIntervall[], unterbrechungen: Unterbrechung[],
-): AltrechtBefund | null {
-  const A = ALTRECHT[input.regime];
-  if (!A || !input.beginnAbsolut) return null;
-  const grenze = parseISO(INKRAFT_REVISION_2020);
-  const rel = parseISO(input.beginnRelativ);
-  const abs = parseISO(input.beginnAbsolut);
-  if (isNaN(abs.getTime()) || (!isBefore(rel, grenze) && !isBefore(abs, grenze))) return null;
-  const absEnde = rohesEnde(abs, A.absolutJahre);
-  const relEnde = A.relativJahre != null ? rohesEnde(rel, A.relativJahre) : null;
-  const roh = relEnde && isBefore(relEnde, absEnde) ? relEnde : absEnde;
-  const altEnde = werktagsEnde(roh, input.kanton);
-  // «eingetreten» = letzter Tag unbenützt verstrichen (Art. 132 Abs. 1 OR) vor
-  // Inkrafttreten: letzter Tag spätestens am 31.12.2019.
-  const eingetreten = isBefore(altEnde, grenze);
-  const befund = { roh, altEnde, norm: A.norm };
-  const fruehesterBeginn = isBefore(abs, rel) ? abs : rel;
-  const gruende: string[] = [];
-  if (eingetreten && input.strafbareHandlung && (input.regime === 'delikt' || input.regime === 'delikt_person')) {
-    gruende.push('Bei strafbarer Handlung galt schon nach bisherigem Recht die längere strafrechtliche Verjährung (aArt. 60 Abs. 2 OR); ob diese über den 1.1.2020 hinaus lief, ist StGB-abhängig und hier nicht berechnet.');
-  }
-  if (unterbrechungen.some((u) => { const d = parseISO(u.datum); return !isAfter(d, altEnde) && isBefore(d, grenze); })) {
-    gruende.push('Eine Unterbrechung vor dem 1.1.2020 setzte nach bisherigem Recht die bisherige Frist neu in Gang; ob diese vor dem 1.1.2020 ablief, bildet der Rechner nicht ab.');
-  }
-  if (eingetreten && hemmungen.some((h) => !isAfter(h.von, altEnde) && isAfter(h.bis, fruehesterBeginn))) {
-    gruende.push('Ein Stillstand im Fristenlauf vor dem 1.1.2020 richtet sich nach dem bisherigen Katalog von Art. 134 OR (2020 erweitert) und ist hier nicht nach bisherigem Recht abgebildet.');
-  }
-  if (!eingetreten && input.regime === 'vertrag_person') {
-    gruende.push('Die neue relative 3-Jahres-Frist (Art. 128a OR) ist kürzer als die bisherige 10-Jahres-Frist (Art. 127 OR), die absolute 20-Jahres-Frist länger; ob Art. 49 Abs. 1 oder Abs. 2 SchlT ZGB massgeblich ist, ist nicht eindeutig.');
-  }
-  if (gruende.length > 0) return { ...befund, art: 'unsicher', grund: gruende.join(' ') };
-  return { ...befund, art: eingetreten ? 'bisheriges_recht' : 'neues_recht' };
-}
-
 // ─── Hauptfunktion ──────────────────────────────────────────────────────────
 
 // ── Unterbrechung und absolute Frist (RV-180, 25.12.2026) ──
@@ -328,13 +297,14 @@ const UNTERBRECHUNG_ABSOLUT =
 const UNTERBRECHUNG_ABSOLUT_20 =
   ' Für die 20-jährige Frist haben wir keinen Entscheid gefunden; die Botschaft spricht sich gegen eine Höchstfrist aus, die nicht unterbrochen werden kann (BBl 2014 235 S. 253).';
 const NACH_EINTRITT = ' liegt nach dem Verjährungseintritt (';
+const jahreText = (n: number): string => `${n} ${n === 1 ? 'Jahr' : 'Jahre'}`;
 
 // ── Nicht geklärte Rechtsfragen ──
 // Gerechnet wird das frühere Ende; nur wenn das Ergebnis davon abhängt, nennen Ergebnis und
 // Hinweis beide Daten (§8). OR, Fedlex SR 220, Fassung 1.10.2026:
 // https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de
-type Lesart = 'stillstandNachWochenende' | 'urkundeVorFaelligkeit' | 'laengereFristBleibt';
-const LESARTEN: { code: Lesart; frage: string; hinweis: (ende: string, anderesEnde: string) => string }[] = [
+type Lesart = 'stillstandNachWochenende' | 'urkundeVorFaelligkeit' | 'laengereFristBleibt' | PersonenschadenLesart;
+const LESARTEN: { code: Exclude<Lesart, PersonenschadenLesart>; frage: string; hinweis: (ende: string, anderesEnde: string) => string }[] = [
   // RV-169: Fällt der letzte Tag auf Sa/So/Feiertag, gilt «als letzter Tag der Frist der
   // nächstfolgende Werktag» (Art. 78 Abs. 1 i.V.m. Art. 132 Abs. 2 OR; Samstag: SR 173.110.3).
   // Erfasst ein Stillstand, der erst nach dem rechnerischen Ende, aber spätestens an diesem
@@ -383,37 +353,85 @@ const LESARTEN: { code: Lesart; frage: string; hinweis: (ende: string, anderesEn
   },
 ];
 
+// ── Vertraglicher Personenschaden, Altfälle (RV-182) ──
+// Art. 128a OR ersetzt die zehnjährige Frist (Art. 127 OR) durch 3 Jahre ab Kenntnis und 20 Jahre ab
+// Pflichtverletzung: die eine Frist ist kürzer (Art. 49 Abs. 2 SchlT ZGB), die andere länger (Abs. 1).
+// Ob und ab wann die relative Frist gilt, wenn die zehnjährige am 1.1.2020 noch lief, ist umstritten;
+// kein Entscheid des Bundesgerichts gefunden (Volltextsuche entscheidsuche.ch, 25.12.2026):
+//  - ohne Code: ab Kenntnis, frühestens ab Inkrafttreten (OGer ZH LA220029 vom 16.3.2023 E. 4, mit
+//    Hinweis auf BK-Wildhaber/Dede, Art. 128a N 101; die Frage blieb offen).
+//  - `zehnJahreBleiben`: ab Kenntnis, aber nie vor dem bisherigen Ende (Carron/Favre, La révision de la
+//    prescription, 2019, N 169, 172 f.; BBl 2014 235 S. 269: keine Verkürzung einer laufenden Frist).
+//  - `ohneRelativeFrist`: nur die 20 Jahre (so Pichonnaz, Krauskopf nach BSV, Verjährung, 2022, Fn. 30).
+// Gerechnet wird das früheste Ende; die anderen nennt das Ergebnis.
+type PersonenschadenLesart = 'zehnJahreBleiben' | 'ohneRelativeFrist';
+const PERSONENSCHADEN: { code?: PersonenschadenLesart; text: string }[] = [
+  { text: 'Läuft die relative Frist ab Kenntnis, aber frühestens ab dem 01.01.2020 (dazu neigt OGer ZH LA220029 vom 16.03.2023 E. 4)' },
+  { code: 'zehnJahreBleiben', text: 'Darf sie die laufende zehnjährige Frist nicht verkürzen (Art. 49 Abs. 2 SchlT ZGB; so Carron/Favre, La révision de la prescription, 2019, N 173)' },
+  { code: 'ohneRelativeFrist', text: 'Gilt sie für Altfälle gar nicht, sondern nur die Frist von 20 Jahren' },
+];
+const lesartenVon = (code?: PersonenschadenLesart): Lesart[] => (code ? [code] : []);
+/** Vertretene Auffassungen mit ihrem Ergebnis, die gerechnete (früheste) zuerst; sonst nur eine. */
+function auffassungen(input: VerjaehrungInput) {
+  const strittig = input.regime === 'vertrag_person' && isBefore(parseISO(input.beginnAbsolut ?? ''), parseISO(INKRAFT_REVISION_2020));
+  return PERSONENSCHADEN.slice(0, strittig ? undefined : 1)
+    .map((p) => ({ ...p, r: rechne(input, lesartenVon(p.code)) }))
+    .sort((a, b) => (a.r.verjaehrungISO ?? '9999').localeCompare(b.r.verjaehrungISO ?? '9999'));
+}
+const endeText = (e: VerjaehrungErgebnis): string => (e.verjaehrungISO
+  ? `endet die Frist erst am ${fmt(parseISO(e.verjaehrungISO))}` : 'steht die Verjährung wegen des hängigen Verfahrens still');
+
+/** Weist neben dem gerechneten Ende die Enden nach den anderen Lesarten aus (§8). */
+function mitAnderen(
+  ergebnis: VerjaehrungErgebnis, andere: VerjaehrungErgebnis[], frage: string, hinweis: string,
+): VerjaehrungErgebnis {
+  const unsicher = ergebnis.uebergangsrecht?.art === 'unsicher';
+  const offen = !!ergebnis.verjaehrtAmStichtag && andere.some((a) => !a.verjaehrtAmStichtag);
+  const handeln = !ergebnis.verjaehrtAmStichtag
+    ? ` Wer die Verjährung unterbrechen will, handelt sicherheitshalber bis ${fmt(parseISO(ergebnis.verjaehrungISO!))}.`
+    : offen
+      ? ` Am Stichtag ist das berechnete Ende vorbei; nach ${andere.length > 1 ? 'mindestens einer anderen' : 'der anderen'} Lesart ist die Forderung noch nicht verjährt.`
+      : unsicher || ergebnis.verdiktOffen ? '' : ` Am Stichtag ist die Frist nach ${andere.length > 1 ? 'allen' : 'beiden'} Lesarten abgelaufen.`;
+  // «wirkungslos» gilt nur nach der gerechneten Lesart, wenn eine andere die Handlung zulässt.
+  const warnungen = ergebnis.warnungen.map((w) => {
+    const [akt, rest] = w.split(NACH_EINTRITT);
+    return rest && !w.includes('hier gerechneten Lesart') && andere.some((a) => !a.warnungen.some((x) => x.startsWith(akt + NACH_EINTRITT)))
+      ? `${w} Das gilt nur nach der hier gerechneten Lesart; nach der anderen ist die Handlung rechtzeitig.` : w;
+  });
+  return {
+    ...ergebnis,
+    ergebnis: `${offen
+      ? ergebnis.ergebnis.replace(/^Verjährt( nach bisherigem Recht[^:]*)?:/, 'Verjährt nach der hier gerechneten Lesart, aber nicht geklärt:')
+      : ergebnis.ergebnis} Nicht geklärt: ${frage}`,
+    warnungen: [hinweis + handeln, ...warnungen],
+    ...(offen ? { verdiktOffen: true as const } : {}),
+  };
+}
+
 export function berechneVerjaehrung(input: VerjaehrungInput): VerjaehrungErgebnis {
-  let ergebnis = rechne(input);
+  const [gerechnet, ...uebrige] = auffassungen(input);
+  let ergebnis = gerechnet.r;
+  const andere = uebrige.filter((x) => x.r.verjaehrungISO !== ergebnis.verjaehrungISO);
+  if (andere.length > 0) {
+    const enden = [...new Set(andere.map((x) => x.r.verjaehrungISO))];
+    const daten = enden.filter((e) => e !== undefined).map((e) => fmt(parseISO(e)));
+    ergebnis = mitAnderen(ergebnis, andere.map((x) => x.r),
+      `Ob und ab wann die neue Frist von 3 Jahren ab Kenntnis für Altfälle gilt, ist umstritten; nach ${enden.length > 1 ? 'anderen Auffassungen' : 'anderer Auffassung'} ${[
+        ...(daten.length ? [`endet die Frist erst am ${daten.join(' oder am ')}`] : []),
+        ...(daten.length < enden.length ? [endeText({ ...ergebnis, verjaehrungISO: undefined })] : []),
+      ].join(' oder ')} (Art. 128a OR, Art. 49 SchlT ZGB, siehe Hinweise).`,
+      'Vertraglicher Personenschaden aus der Zeit vor 2020: Umstritten ist, ob und ab wann die neue relative Frist von 3 Jahren ab Kenntnis '
+      + 'gilt (Art. 128a OR, Art. 49 SchlT ZGB); wir haben keinen Entscheid des Bundesgerichts dazu gefunden. Berechnet ist das früheste Ende. '
+      + `${gerechnet.text}, endet die Frist am ${fmt(parseISO(ergebnis.verjaehrungISO!))}. `
+      + andere.map((x) => `${x.text}, ${endeText(x.r)}.`).join(' '));
+  }
   for (const { code, frage, hinweis } of LESARTEN) {
     if (!ergebnis.verjaehrungISO) break;
     if (code === 'stillstandNachWochenende' ? !input.stillstaende?.length : !input.unterbrechungen?.length) continue;
-    const andere = rechne(input, code);
-    if (andere.verjaehrungISO === ergebnis.verjaehrungISO) continue;
-    const ende = fmt(parseISO(ergebnis.verjaehrungISO));
-    const anderesEnde = andere.verjaehrungISO
-      ? `endet die Frist erst am ${fmt(parseISO(andere.verjaehrungISO))}`
-      : 'steht die Verjährung wegen des hängigen Verfahrens still';
-    const verdiktOffen = !!ergebnis.verjaehrtAmStichtag && !andere.verjaehrtAmStichtag;
-    const handeln = !ergebnis.verjaehrtAmStichtag
-      ? `Wer die Verjährung unterbrechen will, handelt sicherheitshalber bis ${ende}.`
-      : verdiktOffen
-        ? 'Am Stichtag ist das berechnete Ende vorbei; nach der anderen Lesart ist die Forderung noch nicht verjährt.'
-        : 'Am Stichtag ist die Frist nach beiden Lesarten abgelaufen.';
-    // «wirkungslos» gilt nur nach der gerechneten Lesart, wenn die andere die Handlung zulässt.
-    const warnungen = ergebnis.warnungen.map((w) => {
-      const [akt, rest] = w.split(NACH_EINTRITT);
-      return rest && !andere.warnungen.some((x) => x.startsWith(akt + NACH_EINTRITT))
-        ? `${w} Das gilt nur nach der hier gerechneten Lesart; nach der anderen ist die Handlung rechtzeitig.` : w;
-    });
-    ergebnis = {
-      ...ergebnis,
-      ergebnis: (verdiktOffen
-        ? ergebnis.ergebnis.replace(/^Verjährt:/, 'Verjährt nach der hier gerechneten Lesart, aber nicht geklärt:')
-        : ergebnis.ergebnis) + ` Nicht geklärt: ${frage.replace('{anders}', anderesEnde)}`,
-      warnungen: [`${hinweis(ende, anderesEnde)} ${handeln}`, ...warnungen],
-      ...(verdiktOffen ? { verdiktOffen: true as const } : {}),
-    };
+    const zweite = rechne(input, [...lesartenVon(gerechnet.code), code]);
+    if (zweite.verjaehrungISO === ergebnis.verjaehrungISO) continue;
+    ergebnis = mitAnderen(ergebnis, [zweite], frage.replace('{anders}', endeText(zweite)),
+      hinweis(fmt(parseISO(ergebnis.verjaehrungISO)), endeText(zweite)));
   }
   return ergebnis;
 }
@@ -421,16 +439,29 @@ export function berechneVerjaehrung(input: VerjaehrungInput): VerjaehrungErgebni
 /** Fristbeginne zum Ergebnis von `berechneVerjaehrung` (gleiche Eingabe, gleiche Rechnung). */
 export function fristbeginne(input: VerjaehrungInput): Fristbeginne {
   const beginne: Fristbeginne = {};
-  rechne(input, undefined, beginne);
+  rechne(input, lesartenVon(auffassungen(input)[0].code), beginne);
   return beginne;
 }
 
-function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne = {}): VerjaehrungErgebnis {
+function rechne(input: VerjaehrungInput, lesarten: Lesart[] = [], beginne: Fristbeginne = {}): VerjaehrungErgebnis {
   const R = REGIME[input.regime];
   const rechenweg: Rechenschritt[] = [];
   const annahmen: string[] = [];
   const warnungen: string[] = [];
-  const { intervalle: hemmungen, verworfen } = normalisiereStillstaende(input.stillstaende ?? []);
+  const grenze = parseISO(INKRAFT_REVISION_2020);
+  // Art. 134 Abs. 1 Ziff. 8 OR gilt erst seit dem 1.1.2020, nicht rückwirkend (Art. 49 Abs. 4 SchlT ZGB).
+  const ziffer = (s: Stillstand) => /Ziff\. (\d)/.exec(s.grund ?? '')?.[1];
+  const vor2020 = (s: Stillstand) => isBefore(parseISO(s.von), grenze) && !isBefore(parseISO(s.bis), parseISO(s.von));
+  const zuFrueh = (input.stillstaende ?? []).filter((s) => ziffer(s) === '8' && vor2020(s));
+  const { intervalle: hemmungen, verworfen } = normalisiereStillstaende((input.stillstaende ?? [])
+    .filter((s) => !zuFrueh.includes(s) || !isBefore(parseISO(s.bis), grenze))
+    .map((s) => (zuFrueh.includes(s) ? { ...s, von: INKRAFT_REVISION_2020 } : s)));
+  if (zuFrueh.length > 0) {
+    warnungen.push('Vereinbarte aussergerichtliche Streitbeilegung: Dieser Stillstandsgrund gilt erst seit dem 01.01.2020 (Art. 134 Abs. 1 Ziff. 8 OR, Art. 49 Abs. 4 SchlT ZGB); die Zeit davor ist nicht als Stillstand gerechnet.');
+  }
+  if ((input.stillstaende ?? []).some((s) => ziffer(s) === '6' && vor2020(s))) {
+    annahmen.push('Stillstand nach Art. 134 Abs. 1 Ziff. 6 OR: Bis zum 31.12.2019 genügte, dass die Forderung vor keinem schweizerischen Gericht geltend gemacht werden konnte; seither darf sie objektiv vor gar keinem Gericht einklagbar sein.');
+  }
   if (verworfen > 0) {
     warnungen.push(
       `${verworfen} Stillstandsperiode${verworfen > 1 ? 'n' : ''} mit ungültigen Daten (z. B. Ende vor Beginn) bleibt unberücksichtigt.`,
@@ -499,19 +530,64 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne 
   let titel = false;
   let offeneHemmungSeit: Date | null = null;
 
-  const frist = (start: Date, jahre: number): Frist =>
-    berechneFrist(neustart ? spaeter(start, neustart) : start, jahre, hemmungen, input.kanton, lesart === 'stillstandNachWochenende');
-  const laufendeFristen = (): { relativ: Frist; absolut: Frist | null; massgeblich: 'relativ' | 'absolut' } => {
-    const relativ = frist(beginn, R.relativJahre);
+  // ── Übergangsrecht (Art. 49 SchlT ZGB), siehe ALTRECHT ──
+  const A = ALTRECHT[input.regime];
+  const altfall = !!A && beginnAbs != null
+    && (isBefore(beginnAbs, grenze) || (A.relativJahre != null && isBefore(beginn, grenze)));
+  type AltFrist = Frist & { norm: string; titel: boolean };
+  // Ziff. 8 kannte das bisherige Recht nicht: für das Ende «nach bisherigem Recht» bleibt sie weg.
+  const hemmungenAlt = normalisiereStillstaende((input.stillstaende ?? []).filter((s) => ziffer(s) !== '8')).intervalle;
+  /** Massgebliche Frist nach bisherigem Recht, beim jetzigen Stand der Unterbrechungen. */
+  const altFrist = (stillstand = hemmungen): AltFrist => {
+    if (titel) return { ...frist(beginnAbs!, 10, stillstand), titel, norm: 'Art. 137 Abs. 2 OR: stets 10 Jahre nach Urkunde oder Urteil' };
+    const absolut = frist(beginnAbs!, A!.absolutJahre, stillstand);
+    const relativ = A!.relativJahre != null ? frist(beginn, A!.relativJahre, stillstand) : null;
+    return { ...(relativ && isBefore(relativ.ende, absolut.ende) ? relativ : absolut), titel, norm: A!.norm };
+  };
+  /** Letzter Tag spätestens am 31.12.2019 unbenützt verstrichen (Art. 132 Abs. 1 OR)? */
+  const vorherAbgelaufen = (f: Frist): boolean => isBefore(werktagsEnde(f.ende, input.kanton), grenze);
+  let altAbgelaufen: AltFrist | null = null; // vor 2020 eingetretene Verjährung
+  let altLaufend: AltFrist | null = null;    // am 1.1.2020 laufende Frist; null = Verfahren hängig
+  let altAnzeige: AltFrist | null = null;    // dieselbe, nur mit Stillstandsgründen des bisherigen Rechts
+  let stand2020 = false;
+  const haltStand2020 = () => {
+    if (!altfall || stand2020) return;
+    stand2020 = true;
+    if (offeneHemmungSeit || (neustart && !isBefore(neustart, grenze))) return;
+    altLaufend = altFrist();
+    altAnzeige = altFrist(hemmungenAlt);
+  };
+  // aArt. 60 Abs. 2 OR: längere strafrechtliche Frist, hier nicht berechnet → «unsicher» statt verjährt.
+  const strafrechtOffen = !!input.strafbareHandlung && (input.regime === 'delikt' || input.regime === 'delikt_person');
+
+  const frist = (start: Date, jahre: number, stillstand = hemmungen): Frist =>
+    berechneFrist(neustart ? spaeter(start, neustart) : start, jahre, stillstand, input.kanton, lesarten.includes('stillstandNachWochenende'));
+  // Vertraglicher Personenschaden: Altfall, dessen laufende Frist vor 2020 begann (siehe PERSONENSCHADEN).
+  const personenschadenAlt = (): boolean => altfall && input.regime === 'vertrag_person' && !titel
+    && (!neustart || isBefore(neustart, grenze));
+  const vortagInkraft = addDays(grenze, -1); // der 1.1.2020 zählt als erster Tag mit
+  const relativStart = (): Date => (personenschadenAlt() && !lesarten.includes('zehnJahreBleiben')
+    ? spaeter(beginn, vortagInkraft) : beginn);
+  const laufendeFristen = (): { relativ: Frist; absolut: Frist | null; massgeblich: 'relativ' | 'absolut'; bisherige?: AltFrist } => {
+    if (altfall && !titel && lesarten.includes('ohneRelativeFrist')) {
+      return { relativ: frist(beginnAbs!, R.absolutJahre!), absolut: null, massgeblich: 'relativ' };
+    }
+    const relativ = frist(relativStart(), R.relativJahre);
     const absolut = beginnAbs ? frist(beginnAbs, R.absolutJahre!) : null;
     const absolutFrueher = absolut != null && isBefore(absolut.ende, relativ.ende);
     if (titel) {
       const zehn = frist(beginnAbs ?? beginn, 10);
-      if (lesart !== 'laengereFristBleibt' || !isAfter((absolutFrueher ? absolut : relativ).ende, zehn.ende)) {
+      if (!lesarten.includes('laengereFristBleibt') || !isAfter((absolutFrueher ? absolut : relativ).ende, zehn.ende)) {
         return { relativ: zehn, absolut: null, massgeblich: 'relativ' };
       }
     }
-    return { relativ, absolut, massgeblich: absolutFrueher ? 'absolut' : 'relativ' };
+    // Auch nach einer Unterbrechung ab 2020 bleibt das Ende der am 1.1.2020 laufenden Frist die Untergrenze.
+    const bisherige = altfall && !titel && lesarten.includes('zehnJahreBleiben')
+      ? (personenschadenAlt() ? altFrist() : altLaufend) : null;
+    return {
+      relativ, absolut, massgeblich: absolutFrueher ? 'absolut' : 'relativ',
+      ...(bisherige && !isBefore(bisherige.ende, (absolutFrueher ? absolut : relativ).ende) ? { bisherige } : {}),
+    };
   };
 
   const laufAb = (start: Date, f: Frist): Fristbeginn => ({
@@ -519,19 +595,31 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne 
     grund: isAfter(f.ab, neustart ? spaeter(start, neustart) : start) ? 'stillstand'
       : neustart && isAfter(neustart, start) ? 'neubeginn' : 'beginn',
   });
+  const relativAb = (f: Frist): Fristbeginn => {
+    const b = laufAb(relativStart(), f);
+    return b.grund === 'beginn' && isAfter(relativStart(), beginn) ? { abISO: INKRAFT_REVISION_2020, grund: 'inkrafttreten' } : b;
+  };
   const abText = (b: Fristbeginn, label: string): string => (b.grund === 'beginn' ? label : BEGINN_LABEL[b.grund]);
 
   for (const u of unterbrechungen) {
     const d = parseISO(u.datum);
+    if (!isBefore(d, grenze)) haltStand2020();
+    if (altfall && !altAbgelaufen) {
+      const alt = altFrist();
+      if (vorherAbgelaufen(alt) && isAfter(d, werktagsEnde(alt.ende, input.kanton))) altAbgelaufen = alt;
+    }
     const laufend = laufendeFristen();
     // Bug-Check 10.6.2026 (HOCH, deklarierte fachliche Änderung): Fällt der
     // letzte Tag auf Sa/So/Feiertag, läuft die Frist erst am nächsten
     // Werktag ab (Art. 78 i.V.m. Art. 132 Abs. 2 OR) — eine Unterbrechung
     // an DIESEM Werktag ist rechtzeitig.
-    const wirksamBis = werktagsEnde(laufend[laufend.massgeblich]!.ende, input.kanton);
+    const wirksamBis = werktagsEnde((altAbgelaufen && !strafrechtOffen
+      ? altAbgelaufen : laufend.bisherige ?? laufend[laufend.massgeblich]!).ende, input.kanton);
     if (isAfter(d, wirksamBis)) {
       warnungen.push(
-        `${TYP_LABEL[u.typ]} vom ${fmt(d)}${NACH_EINTRITT}${fmt(wirksamBis)}) und bleibt wirkungslos – eine verjährte Forderung wird nicht wiederbelebt.`,
+        `${TYP_LABEL[u.typ]} vom ${fmt(d)}${NACH_EINTRITT}${fmt(wirksamBis)}) und bleibt wirkungslos${input.strafbareHandlung
+          ? ', ausser die längere strafrechtliche Frist lief noch (Art. 60 Abs. 2 OR; hier nicht berechnet).'
+          : ' – eine verjährte Forderung wird nicht wiederbelebt.'}`,
       );
       continue;
     }
@@ -542,6 +630,17 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne 
         `Abschlussdatum ${isNaN(abschluss.getTime()) ? '(ungültig)' : fmt(abschluss)} der Unterbrechung vom ${fmt(d)} liegt vor der Unterbrechung oder ist ungültig – der Eintrag bleibt unberücksichtigt.`,
       );
       continue;
+    }
+    if (u.typ === 'klage_schlichtung') {
+      // aArt. 138 Abs. 1 OR (bis 31.12.2010): während des Verfahrens begann die Verjährung mit jeder
+      // gerichtlichen Handlung neu und konnte dazwischen ablaufen (BGE 147 III 419 E. 5.3.1).
+      const jahreAlt = titel ? 10 : A ? A.relativJahre ?? A.absolutJahre : R.relativJahre;
+      const ab = spaeter(d, A?.relativJahre === null && beginnAbs ? beginnAbs : beginn);
+      const ende2010 = parseISO('2010-12-31');
+      const bis2010 = abschluss && isBefore(abschluss, ende2010) ? abschluss : ende2010;
+      if (isBefore(addYears(ab, jahreAlt), bis2010)) {
+        warnungen.push(`Verfahren vom ${fmt(d)}: Bis zum 31.12.2010 begann die Verjährung während des Verfahrens mit jeder gerichtlichen Handlung neu und konnte dazwischen ablaufen (aArt. 138 Abs. 1 OR; BGE 147 III 419 E. 5.3.1). Gerechnet ist, dass bis ${fmt(bis2010)} zwischen zwei Handlungen nie mehr als ${jahreText(jahreAlt)} lagen.`);
+      }
     }
     if (u.typ === 'klage_schlichtung' && !abschluss) {
       offeneHemmungSeit = d;
@@ -560,10 +659,13 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne 
     const stelltFest = u.typ === 'urkunde_urteil' || (abschluss != null && !!u.mitUrteil);
     // Fünfjährige Frist: Art. 137 Abs. 2 OR nur für bereits fällige Forderungen (siehe LESARTEN).
     const vorFaelligkeit = input.regime === 'kurz' && isBefore(wirkungAb, beginn);
-    if (stelltFest && (!vorFaelligkeit || (u.typ === 'urkunde_urteil' && lesart === 'urkundeVorFaelligkeit'))) titel = true;
+    if (stelltFest && (!vorFaelligkeit || (u.typ === 'urkunde_urteil' && lesarten.includes('urkundeVorFaelligkeit')))) titel = true;
 
     const jahre = titel ? 10 : R.relativJahre;
     const beide = beginnAbs && !titel; // relative und absolute Frist beginnen neu
+    // Neubeginn vor 2020: es laufen die bisherigen Fristen (Art. 49 SchlT ZGB).
+    const altNeu = altfall && !titel && !altAbgelaufen && isBefore(neustart, grenze)
+      ? `beginnt die Verjährung nach bisherigem Recht neu (${A!.norm})` : null;
     const zusatz = [
       titel && !stelltFest ? ' Die Forderung ist schon durch Urkunde oder Urteil festgestellt; die neue Frist dauert wieder 10 Jahre (Art. 137 OR).' : '',
       stelltFest && !titel ? ` Die Forderung war noch nicht fällig; es bleibt bei der Frist von ${R.relativJahre} Jahren.` : '',
@@ -574,8 +676,8 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne 
     rechenweg.push(abschluss
       ? {
         beschreibung: `Unterbrechung – ${TYP_LABEL.klage_schlichtung}`,
-        zwischenergebnis: `Am ${fmt(d)} unterbrochen (Postaufgabe genügt); während des Verfahrens stand die Verjährung still. Mit Abschluss vor der befassten Instanz am ${fmt(abschluss)} ${
-          beide ? `beginnen die relative Frist von ${jahre} Jahren und die absolute Frist von ${R.absolutJahre} Jahren neu` : `beginnt eine neue Frist von ${jahre} Jahren`}${
+        zwischenergebnis: `Am ${fmt(d)} unterbrochen (Postaufgabe genügt)${isBefore(d, parseISO('2011-01-01')) ? '' : '; während des Verfahrens stand die Verjährung still'}. Mit Abschluss vor der befassten Instanz am ${fmt(abschluss)} ${
+          altNeu ?? (beide ? `beginnen die relative Frist von ${jahre} Jahren und die absolute Frist von ${R.absolutJahre} Jahren neu` : `beginnt eine neue Frist von ${jahre} Jahren`)}${
           stelltFest && titel ? ' (gerichtliche Feststellung, Art. 137 Abs. 2 OR)' : ''}.${zusatz}`,
         normen: titel ? [N_135, N_138_1, N_137_2] : [N_135, N_138_1, N_137_1],
         rechtsprechung: [rechtsprechung('BGE_147_III_419'), rechtsprechung('BGE_114_II_335')],
@@ -583,7 +685,7 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne 
       : {
         beschreibung: `Unterbrechung – ${TYP_LABEL[u.typ]}`,
         zwischenergebnis: `Am ${fmt(d)} unterbrochen; ${
-          beide ? `die relative Frist von ${jahre} Jahren und die absolute Frist von ${R.absolutJahre} Jahren beginnen neu` : `die Verjährung beginnt neu mit einer Frist von ${jahre} Jahren`}${
+          altNeu ? `damit ${altNeu}` : beide ? `die relative Frist von ${jahre} Jahren und die absolute Frist von ${R.absolutJahre} Jahren beginnen neu` : `die Verjährung beginnt neu mit einer Frist von ${jahre} Jahren`}${
           stelltFest && titel ? ' (stets 10 Jahre, Art. 137 Abs. 2 OR)' : ''}.${zusatz}`,
         normen: [N_135, ...(u.typ === 'betreibungsakt' ? [N_138_2] : []), titel ? N_137_2 : N_137_1],
       });
@@ -595,19 +697,34 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne 
   let gehemmtTage = 0;
   let verjaehrung: Date | null = null; // null = steht prozessbedingt still
   let massgeblicheFrist: 'relativ' | 'absolut' | undefined;
-  beginne.stetsZehnJahre = titel;
-  if (!offeneHemmungSeit) {
-    const { relativ, absolut, massgeblich } = laufendeFristen();
+  haltStand2020();
+  if (altfall && !altAbgelaufen && !offeneHemmungSeit) {
+    const alt = altFrist();
+    if (vorherAbgelaufen(alt)) altAbgelaufen = alt;
+  }
+  const lauf = laufendeFristen();
+  /** Bisherige Frist, die das Ende bestimmt: vor 2020 abgelaufen (Abs. 1) oder länger als die neue (Abs. 2). */
+  const bisherige: AltFrist | null = altAbgelaufen
+    ? (strafrechtOffen ? null : altAbgelaufen)
+    : offeneHemmungSeit ? null : lauf.bisherige ?? null;
+  beginne.stetsZehnJahre = titel && !bisherige;
+  if (bisherige) {
+    verjaehrung = bisherige.ende;
+    gehemmtTage = bisherige.tage;
+    if (neustart && !bisherige.titel) annahmen.push(UNTERBRECHUNG_ABSOLUT);
+  } else if (!offeneHemmungSeit) {
+    const { relativ, absolut, massgeblich } = lauf;
     relativEnde = relativ.ende;
     gehemmtTage = relativ.tage;
     massgeblicheFrist = massgeblich;
-    beginne.relativ = laufAb(titel && beginnAbs ? beginnAbs : beginn, relativ);
+    beginne.relativ = titel && beginnAbs ? laufAb(beginnAbs, relativ) : relativAb(relativ);
     const angehaengt = differenceInCalendarDays(relativ.ende, relativ.roh);
     const beginntSpaeter = relativ.tage > angehaengt
       ? `Am ersten Tag der Frist steht die Verjährung still; sie beginnt erst nach dem Ende des Stillstands am ${fmt(relativ.ab)} (Art. 134 OR). ` : '';
     rechenweg.push({
       beschreibung: 'Fristende der laufenden Frist (Art. 132 OR)',
-      zwischenergebnis: `${beginntSpaeter}${relativ.jahre} Jahre ab ${fmt(relativ.ab)} → Ende am zahlengleichen Tag: ${fmt(relativ.roh)}${
+      zwischenergebnis: `${beginntSpaeter}${relativ.jahre} Jahre ab ${beginne.relativ.grund === 'inkrafttreten'
+        ? `${BEGINN_LABEL.inkrafttreten} (der ${fmt(grenze)} zählt mit)` : fmt(relativ.ab)} → Ende am zahlengleichen Tag: ${fmt(relativ.roh)}${
         angehaengt > 0 ? `; zuzüglich ${angehaengt} stillgestandene Tage (Art. 134 OR) → ${fmt(relativ.ende)}` : ''}.`,
       normen: relativ.tage > 0 ? [N_132, N_134] : [N_132],
     });
@@ -650,36 +767,51 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne 
     });
   }
 
-  // ── Übergangsrecht (Art. 49 SchlT ZGB) für Altfälle vor dem 1.1.2020 ──
-  const ue = pruefeAltrecht(input, hemmungen, unterbrechungen);
+  // ── Übergangsrecht: welches Recht gilt (Art. 49 SchlT ZGB) ──
+  // (Die Zuweisung in `haltStand2020` sieht die Typverengung nicht.)
+  const alt = altAbgelaufen ?? (altAnzeige as AltFrist | null);
+  const altEnde = alt ? werktagsEnde(alt.ende, input.kanton) : null;
+  const ue = !altfall ? null : {
+    art: altAbgelaufen && strafrechtOffen ? 'unsicher' as const : bisherige ? 'bisheriges_recht' as const : 'neues_recht' as const,
+    absatz: bisherige && !altAbgelaufen ? 2 as const : 1 as const,
+  };
+  const STRAFRECHT_OFFEN = 'Bei strafbarer Handlung galt schon nach bisherigem Recht die längere strafrechtliche Verjährung (aArt. 60 Abs. 2 OR); ob diese über den 1.1.2020 hinaus lief, ist StGB-abhängig und hier nicht berechnet.';
   if (ue) {
-    const werktagZusatz = ue.roh.getTime() !== ue.altEnde.getTime()
-      ? ` (letzter Tag ${fmt(ue.roh)} arbeitsfrei → nächster Werktag, Art. 78 OR)` : '';
+    const person = input.regime === 'vertrag_person';
+    // Die am 1.1.2020 laufende Frist bestimmt das Ende, verlängert um Tage nach Ziff. 8 (neues Recht).
+    const mitZiffer8 = alt && verjaehrung && verjaehrung.getTime() === (altLaufend as AltFrist | null)?.ende.getTime() && verjaehrung.getTime() !== alt.ende.getTime()
+      ? ` Mit dem seit 2020 geltenden Stillstandsgrund von Art. 134 Abs. 1 Ziff. 8 OR endet sie am ${fmt(werktagsEnde(verjaehrung, input.kanton))}.` : '';
+    const altText = alt && altEnde ? `${jahreText(alt.jahre)} ab ${fmt(alt.ab)}${alt.ende.getTime() !== alt.roh.getTime() ? ', zuzüglich Stillstand,' : ''} → ${fmt(altEnde)}${
+      alt.ende.getTime() !== altEnde.getTime() ? ` (letzter Tag ${fmt(alt.ende)} arbeitsfrei → nächster Werktag, Art. 78 OR)` : ''}` : '';
     rechenweg.push({
       beschreibung: 'Übergangsrecht – Vergleich mit dem bisherigen Recht (Art. 49 SchlT ZGB)',
-      zwischenergebnis: ue.art === 'bisheriges_recht'
-        ? `Nach bisherigem Recht (${ue.norm}) endete die Frist am ${fmt(ue.altEnde)}${werktagZusatz} – vor Inkrafttreten der Revision am 01.01.2020. Die Verjährung ist damit nach bisherigem Recht eingetreten; die längeren neuen Fristen gelten nicht (Art. 49 Abs. 1 SchlT ZGB). Massgeblich ist dieses Datum, nicht die oben nach neuem Recht berechneten Fristen.${
-          unterbrechungen.length > 0 ? ' Spätere Unterbrechungshandlungen konnten die bereits eingetretene Verjährung nicht mehr unterbrechen.' : ''}`
-        : ue.art === 'neues_recht'
-          ? `Nach bisherigem Recht (${ue.norm}) wäre die Verjährung erst am ${fmt(ue.altEnde)}${werktagZusatz} eingetreten, also nicht vor dem 01.01.2020. Es gilt das neue Recht mit den längeren Fristen (Art. 49 Abs. 1 SchlT ZGB); der Beginn der laufenden Verjährung bleibt unberührt (Art. 49 Abs. 3 SchlT ZGB).`
-          : `Nach bisherigem Recht (${ue.norm}) ergäbe sich ohne Weiteres das Ende ${fmt(ue.altEnde)}${werktagZusatz}. ${ue.grund} Die nachstehenden Daten sind nach neuem Recht berechnet; das Verdikt ist unsicher.`,
-      normen: [N_49, ...(input.regime === 'vertrag_person' ? [{ artikel: 'Art. 127 OR' }, { artikel: 'Art. 130 Abs. 1 OR' }] : [])],
-      rechtsprechung: input.regime === 'vertrag_person' ? [rechtsprechung('BGE_137_III_16')] : undefined,
+      zwischenergebnis: !alt
+        ? 'Am 01.01.2020 war das Verfahren hängig; die Verjährung war nach bisherigem Recht nicht eingetreten (Art. 138 Abs. 1 OR). Die Frist, die mit dem Abschluss neu beginnt, richtet sich nach neuem Recht (Art. 49 Abs. 1 und 4 SchlT ZGB).'
+        : ue.art === 'unsicher'
+          ? `Nach bisherigem Recht (${alt.norm}): ${altText}. ${STRAFRECHT_OFFEN} Die übrigen Daten sind nach neuem Recht berechnet; das Verdikt ist unsicher.`
+          : ue.art === 'bisheriges_recht' && ue.absatz === 1
+            ? `Nach bisherigem Recht (${alt.norm}): ${altText}, also vor Inkrafttreten der Revision am 01.01.2020. Die Verjährung ist damit nach bisherigem Recht eingetreten; die längeren neuen Fristen gelten nicht (Art. 49 Abs. 1 SchlT ZGB).`
+            : `Nach bisherigem Recht (${alt.norm}): ${altText}, also nicht vor dem 01.01.2020. ${
+              alt.titel ? `Die Dauer dieser Frist hat die Revision nicht geändert.${mitZiffer8}`
+                : ue.art === 'bisheriges_recht' ? `Die neue Frist von 3 Jahren ab Kenntnis endet nicht später; sie verkürzt die laufende Frist nicht (Art. 49 Abs. 2 SchlT ZGB).${mitZiffer8}`
+                  : person ? `Neu gelten 3 Jahre ab Kenntnis und 20 Jahre ab Pflichtverletzung (Art. 128a OR); die Frist von 3 Jahren ${
+                    lesarten.includes('zehnJahreBleiben') ? 'endet hier später als die bisherige und geht ihr deshalb vor (Art. 49 Abs. 1 SchlT ZGB).' : 'läuft frühestens ab Inkrafttreten (Art. 49 Abs. 4 SchlT ZGB).'}`
+                    : 'Es gilt das neue Recht mit den längeren Fristen (Art. 49 Abs. 1 SchlT ZGB); der Beginn der laufenden Verjährung bleibt unberührt (Art. 49 Abs. 3 SchlT ZGB).'}`,
+      normen: [N_49, ...(person ? [{ artikel: 'Art. 127 OR' }, { artikel: 'Art. 130 Abs. 1 OR' }] : [])],
+      rechtsprechung: person ? [rechtsprechung('BGE_137_III_16')] : undefined,
     });
-    if (input.regime === 'vertrag_person') {
+    if (person) {
       annahmen.push('Übergangsrecht: Nach bisherigem Recht verjährte der vertragliche Personenschaden in 10 Jahren ab Fälligkeit (Art. 127/130 Abs. 1 OR); als Fälligkeit wird der eingegebene Zeitpunkt der Pflichtverletzung übernommen (BGE 137 III 16).');
     }
     if (ue.art === 'unsicher') {
-      warnungen.push(`Übergangsrecht (Art. 49 SchlT ZGB) nicht eindeutig abbildbar: ${ue.grund} Ende nach bisherigem Recht ohne diese Umstände: ${fmt(ue.altEnde)}. Ergebnis fachlich prüfen.`);
+      warnungen.push(`Übergangsrecht (Art. 49 SchlT ZGB) nicht eindeutig abbildbar: ${STRAFRECHT_OFFEN} Ende nach bisherigem Recht ohne diese Umstände: ${fmt(altEnde!)}. Ergebnis fachlich prüfen.`);
     }
   }
 
   let verschoben: Date | null = null;
-  if (ue?.art === 'bisheriges_recht') {
-    // Art. 49 Abs. 1 SchlT ZGB: die nach bisherigem Recht eingetretene
-    // Verjährung bleibt; keine der neuen Fristen ist massgeblich.
-    verschoben = ue.altEnde;
-    massgeblicheFrist = undefined;
+  if (bisherige) {
+    // Keine der neuen Fristen ist massgeblich; das Ende steht im Schritt zum Übergangsrecht.
+    verschoben = werktagsEnde(bisherige.ende, input.kanton);
     annahmen.push(`Feiertagsverschiebung nach den im Kanton ${input.kanton} staatlich anerkannten Feiertagen (Erfüllungsort als Eingabe).`);
   } else if (verjaehrung) {
     verschoben = werktagsEnde(verjaehrung, input.kanton);
@@ -815,12 +947,8 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne 
       'Strafbare Handlung (Art. 60 Abs. 2 OR): Der Anspruch verjährt frühestens mit Eintritt der strafrechtlichen Verfolgungsverjährung (Art. 97 StGB) – diese Längerfrist ist StGB-abhängig und hier nicht berechnet; das ausgewiesene Datum kann sich nach hinten verschieben.',
     );
   }
-  // Regime mit Altrecht: Übergangsrecht oben abgebildet (pruefeAltrecht);
-  // Art. 127/128 OR sind unverändert → nur der allgemeine Hinweis.
-  if (!ALTRECHT[input.regime] && isBefore(beginn, parseISO(INKRAFT_REVISION_2020))) {
-    warnungen.push(
-      'Fristbeginn vor dem 1.1.2020: Für Altfälle gilt das Übergangsrecht (Art. 49 SchlT ZGB) – die Revision 2020 (u.a. relative Fristen 1 → 3 Jahre) ist hier nicht übergangsrechtlich abgebildet; Ergebnis prüfen.',
-    );
+  if (!A && isBefore(beginn, grenze)) {
+    annahmen.push('Fristbeginn vor dem 1.1.2020: Die Fristen von 10 und 5 Jahren (Art. 127 und 128 OR) hat die Revision des Verjährungsrechts nicht geändert (Art. 49 SchlT ZGB).');
   }
 
   const normverweise: Normverweis[] = [
@@ -845,14 +973,16 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne 
         ? `absolute Frist (${R.absolutJahre} Jahre ab ${abText(beginne.absolut, R.absolutLabel!)})`
         : `relative Frist (${R.relativJahre} Jahre ab ${abText(beginne.relativ!, R.beginnLabel)})`}.`
     : '';
-  // RV-182: Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet (§8).
-  const altOhne = [unterbrechungen.length > 0 && 'Unterbrechung', hemmungen.length > 0 && 'Stillstand'].filter(Boolean).join(' und ');
-  const ergebnisText = ue?.art === 'bisheriges_recht' && verschoben
-    ? verjaehrt
-      ? `Verjährt nach bisherigem Recht (Art. 49 Abs. 1 SchlT ZGB): Die Verjährung ist nach bisherigem Recht (${ue.norm}) mit Ablauf des ${fmt(verschoben)} eingetreten, also vor Inkrafttreten der Revision am 01.01.2020; die längeren neuen Fristen gelten nicht (Stichtag ${fmt(stichtag)}).${verzichtZusatzVerjaehrt}`
-      : `Nicht verjährt am Stichtag ${fmt(stichtag)}: Nach bisherigem Recht (${ue.norm}) tritt die Verjährung mit unbenütztem Ablauf des ${fmt(verschoben)} ein, also vor dem 01.01.2020; die längeren neuen Fristen gelten nicht (Art. 49 Abs. 1 SchlT ZGB).`
+  const ergebnisText = bisherige && verschoben
+    ? ue?.absatz === 1
+      ? verjaehrt
+        ? `Verjährt nach bisherigem Recht (Art. 49 Abs. 1 SchlT ZGB): Die Verjährung ist nach bisherigem Recht (${bisherige.norm}) mit Ablauf des ${fmt(verschoben)} eingetreten, also vor Inkrafttreten der Revision am 01.01.2020; die längeren neuen Fristen gelten nicht (Stichtag ${fmt(stichtag)}).${verzichtZusatzVerjaehrt}`
+        : `Nicht verjährt am Stichtag ${fmt(stichtag)}: Nach bisherigem Recht (${bisherige.norm}) tritt die Verjährung mit unbenütztem Ablauf des ${fmt(verschoben)} ein, also vor dem 01.01.2020; die längeren neuen Fristen gelten nicht (Art. 49 Abs. 1 SchlT ZGB).`
+      : verjaehrt
+        ? `Verjährt: Die Verjährung ist mit Ablauf des ${fmt(verschoben)} eingetreten (Stichtag ${fmt(stichtag)}). Massgeblich ist die längere bisherige Frist (${bisherige.norm}; Art. 49 Abs. 2 SchlT ZGB).${verzichtZusatzVerjaehrt}`
+        : `Nicht verjährt: Die Verjährung tritt mit unbenütztem Ablauf des ${fmt(verschoben)} ein. Massgeblich ist die längere bisherige Frist (${bisherige.norm}; Art. 49 Abs. 2 SchlT ZGB).${verzichtBis && isAfter(verzichtBis, verschoben) ? ` Zufolge Einredeverzichts ist die Einrede bis ${fmt(verzichtBis)} ausgeschlossen.` : ''}`
     : ue?.art === 'unsicher'
-      ? `Unsicher (Übergangsrecht, Art. 49 SchlT ZGB): Ende nach bisherigem Recht (${ue.norm}) ${fmt(ue.altEnde)}${altOhne ? ` (ohne ${altOhne} gerechnet)` : ''}; Ende nach neuem Recht ${verschoben ? fmt(verschoben) : 'offen (Verfahren hängig)'}. ${ue.grund} Ergebnis fachlich prüfen.`
+      ? `Unsicher (Übergangsrecht, Art. 49 SchlT ZGB): Ende nach bisherigem Recht (${alt!.norm}) ${fmt(altEnde!)}; Ende nach neuem Recht ${verschoben ? fmt(verschoben) : 'offen (Verfahren hängig)'}. ${STRAFRECHT_OFFEN} Ergebnis fachlich prüfen.`
       : verschoben
     ? verjaehrt
       ? `Verjährt: Die Verjährung ist mit Ablauf des ${fmt(verschoben)} eingetreten (Stichtag ${fmt(stichtag)}).${fristZusatz}${verzichtZusatzVerjaehrt}`
@@ -874,6 +1004,6 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne 
     verzichtBisISO: verzichtBis ? iso(verzichtBis) : undefined,
     ...(verzichtBis ? { einredeAusgeschlossenAmStichtag: einredeAusgeschlossen } : {}),
     gehemmtTage: gehemmtTage || undefined,
-    ...(ue ? { uebergangsrecht: { art: ue.art, altrechtEndeISO: iso(ue.altEnde) } } : {}),
+    ...(ue ? { uebergangsrecht: { ...ue, ...(altEnde ? { altrechtEndeISO: iso(altEnde) } : {}) } } : {}),
   };
 }

@@ -199,9 +199,12 @@ describe('Verjährung – Hinweise und Grenzen', () => {
     expect(r.warnungen.some((w) => w.includes('Verfolgungsverjährung'))).toBe(true);
   });
 
-  it('Altfall vor 1.1.2020: Übergangsrechts-Warnung (Art. 49 SchlT ZGB)', () => {
+  // DEKLARIERTE FACHÄNDERUNG (25.12.2026, §6.3, RV-182): keine Warnung mehr; Art. 127/128 OR hat die Revision nicht geändert.
+  it('Altfall vor 1.1.2020 nach Art. 127 OR: gleiche Frist, Annahme statt Warnung (Art. 49 SchlT ZGB)', () => {
     const r = berechneVerjaehrung(base({ beginnRelativ: '2019-06-01' }));
-    expect(r.warnungen.some((w) => w.includes('SchlT'))).toBe(true);
+    expect(r.warnungen).toEqual([]);
+    expect(r.annahmen.some((a) => a.includes('SchlT ZGB'))).toBe(true);
+    expect(berechneVerjaehrung(base({ beginnRelativ: '2020-06-01' })).annahmen.some((a) => a.includes('SchlT ZGB'))).toBe(false);
   });
 });
 
