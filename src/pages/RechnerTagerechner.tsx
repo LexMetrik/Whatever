@@ -292,11 +292,11 @@ export function RechnerTagerechner() {
             {verfahren === 'schkg' && 'Betreibungsferien und Rechtsstillstand (Art. 56 ff. SchKG) – getrennt vom ZPO-Stillstand gerechnet.'}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="my-5 flex flex-wrap items-center gap-3">
           <button type="button" className="lc-btn-outline lc-btn-sm" onClick={uebernimm}>Werte von oben übernehmen</button>
           <p className="text-body-s text-ink-500 max-w-reading-s">
-            Dieses Formular rechnet für sich. Änderungen im einfachen Rechner oben wirken hier erst, wenn Sie sie
-            übernehmen; das Formular beginnt dann neu.
+            Dieses Formular rechnet für sich. Änderungen oben wirken hier erst, wenn Sie sie übernehmen; das Formular
+            beginnt dann neu.
           </p>
         </div>
         {verfahren === 'allgemein' && <AllgemeineFristForm key={oeffnung} oben={oben} wahl={wahl} />}
