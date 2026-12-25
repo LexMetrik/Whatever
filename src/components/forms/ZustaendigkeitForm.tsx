@@ -152,7 +152,8 @@ export function ZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl, minima
               onSelect={(code) => setF((alt) => ({ ...alt, rmObjekt: code, rmZwischen: 'offen' }))}
             />
             {f.rmObjekt !== 'endentscheid' && (
-              <Field label="Was gilt vor Bundesgericht?" hint="Rechtsfrage — wird nicht geprüft, nur übernommen; ohne Angabe zeigt der Fahrplan die Voraussetzungen">
+              <Field label={f.rmObjekt === 'zwischenentscheid' ? 'Worüber wurde entschieden, was gilt vor Bundesgericht?' : 'Was gilt vor Bundesgericht?'}
+                hint={`${f.rmObjekt === 'zwischenentscheid' ? 'Ausstand ändert auch das kantonale Rechtsmittel und seine Frist (Art. 50 Abs. 2 ZPO); übrige ' : ''}Rechtsfrage — wird nicht geprüft, nur übernommen; ohne Angabe zeigt der Fahrplan die Voraussetzungen`}>
                 <select className={inputCls} value={f.rmZwischen} onChange={(e) => set('rmZwischen', e.target.value as RmZwischen)}>
                   {RM_ZWISCHEN.filter((x) => !x.nur || x.nur.includes(f.rmObjekt)).map((x) => <option key={x.code} value={x.code}>{x.label}</option>)}
                 </select>

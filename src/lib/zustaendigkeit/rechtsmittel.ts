@@ -333,6 +333,12 @@ export function bestimmeRechtsmittel(input: ZustaendigkeitInput): RechtsmittelEr
         : objekt === 'vorsorgliche_massnahme'
           ? ' Ergeht der Massnahmeentscheid während eines hängigen Hauptverfahrens, ist die Beschwerde nur unter den Voraussetzungen von Art. 93 BGG zulässig.'
           : ' Angefochten ist aber kein Endentscheid: Die Beschwerde ist nur unter den Voraussetzungen von Art. 93 BGG zulässig.';
+      if (objekt === 'zwischenentscheid' && !direktAnsBger) {
+        weichen.push('Betrifft der Entscheid ein AUSSTANDSBEGEHREN, gilt schon kantonal anderes als oben: nur Beschwerde, Frist 10 Tage (Art. 50 Abs. 2 und Art. 321 Abs. 2 ZPO). Dann bei der Frage zum Inhalt des Entscheids «Ausstandsbegehren» wählen.');
+      }
+      if (bger === 'schwelle_verfehlt' && objekt === 'zwischenentscheid') {
+        weichen.push('Entscheide über Zuständigkeit und Ausstand sind auch mit der Verfassungsbeschwerde SOFORT anzufechten, spätere Anfechtung ist ausgeschlossen (Art. 92 Abs. 2 und Art. 117 BGG).');
+      }
       if (bger !== 'schwelle_verfehlt') weichen.push(`Weiterzug ${bezeichnung} ans Bundesgericht: ${objekt === 'zwischenentscheid'
         ? 'Betrifft er Zuständigkeit oder Ausstand, ist die Beschwerde SOFORT zu erheben (Art. 92 BGG — spätere Anfechtung ausgeschlossen). Andere Zwischenentscheide sind nur anfechtbar, wenn '
         : objekt === 'vorsorgliche_massnahme'
@@ -410,7 +416,7 @@ export function rechtsmittelBericht(r: RechtsmittelErgebnis): Berechnungsergebni
   ];
   return {
     ergebnis: `${kantonalLabel}${fristKurz} · ${bgerKurz}`,
-    status: 'ok',
+    status: r.bger === 'voraussetzung' || r.bger === 'offen' || r.kantonal === 'offen' ? 'bedingt' : 'ok',
     rechenweg,
     annahmen: [r.fristHinweis],
     warnungen: [...r.weichen, ...(r.kognitionHinweis ? [r.kognitionHinweis] : [])],

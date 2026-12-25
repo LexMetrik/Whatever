@@ -4884,6 +4884,7 @@
    "stillstandText": "Fristenstillstand gilt (Art. 46 Abs. 1 BGG: Ostern ± 7 Tage · 15.7.–15.8. · 18.12.–2.1.)."
   },
   "weichen": [
+   "Betrifft der Entscheid ein AUSSTANDSBEGEHREN, gilt schon kantonal anderes als oben: nur Beschwerde, Frist 10 Tage (Art. 50 Abs. 2 und Art. 321 Abs. 2 ZPO). Dann bei der Frage zum Inhalt des Entscheids «Ausstandsbegehren» wählen.",
    "Weiterzug eines ZWISCHENENTSCHEIDS ans Bundesgericht: Betrifft er Zuständigkeit oder Ausstand, ist die Beschwerde SOFORT zu erheben (Art. 92 BGG — spätere Anfechtung ausgeschlossen). Andere Zwischenentscheide sind nur anfechtbar, wenn ein nicht wieder gutzumachender Nachteil droht (lit. a) oder die Gutheissung sofort einen Endentscheid herbeiführt und damit einen bedeutenden Aufwand für ein weitläufiges Beweisverfahren erspart (lit. b; Art. 93 Abs. 1 BGG) — sonst erst mit dem Endentscheid (Art. 93 Abs. 3 BGG)."
   ],
   "kognitionHinweis": null,
@@ -5007,7 +5008,7 @@
  },
  "bger:zivil:schwelle": {
   "ergebnis": "Beschwerde in Zivilsachen: Streitwertgrenze NICHT erreicht – Ausnahmen/Verfassungsbeschwerde prüfen · Frist 30 Tage mit Stillstand · I. zivilrechtliche Abteilung",
-  "status": "ok",
+  "status": "bedingt",
   "rechenweg": [
    {
     "beschreibung": "Beschwerdetyp",
@@ -5653,7 +5654,7 @@
  },
  "bger:straf": {
   "ergebnis": "Beschwerde in Strafsachen: nur unter den Voraussetzungen von Art. 93 BGG zulässig · Frist 30 Tage mit Stillstand",
-  "status": "ok",
+  "status": "bedingt",
   "rechenweg": [
    {
     "beschreibung": "Beschwerdetyp",

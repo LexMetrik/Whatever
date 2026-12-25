@@ -235,7 +235,9 @@ export function berechneBgerRechtsweg(input: BgerInput): BgerErgebnis {
   const istArt93 = objekt === 'zwischen_anderer' && !(input.weg === 'zivil' && input.schiedsgericht);
   const art93 = input.art93 ?? 'offen';
   // Art. 93 Abs. 2: internationale Rechtshilfe in Strafsachen — die Angabe zu
-  // Abs. 1 genügt dort nicht (nur Auslieferungshaft/Beschlagnahme).
+  // Abs. 1 genügt dort nicht (nur Auslieferungshaft/Beschlagnahme). Der Sonderfall
+  // der Eingabe umfasst auch die Steueramtshilfe, für die Abs. 1 genügt; welches
+  // der beiden Gebiete vorliegt, ist nicht erfasst → bedingt, offengelegt.
   const art93Abs2 = istArt93 && input.weg === 'verwaltung' && input.verwaltungSonderfall === 'rechtshilfe_amtshilfe';
   const art93Offen = istArt93 && (art93 === 'offen' || art93Abs2);
 
@@ -350,7 +352,7 @@ export function berechneBgerRechtsweg(input: BgerInput): BgerErgebnis {
         warnungen.push(`Voraussetzung von Art. 93 Abs. 1 lit. ${art93 === 'nachteil' ? 'a' : 'b'} BGG als erfüllt angegeben, hier nicht geprüft. Verneint sie das Bundesgericht, bleibt der Zwischenentscheid mit der Beschwerde gegen den Endentscheid anfechtbar, soweit er sich auf dessen Inhalt auswirkt (Art. 93 Abs. 3 BGG).`);
       }
       if (art93Abs2) {
-        warnungen.push('Internationale Rechtshilfe in STRAFSACHEN: Vor- und Zwischenentscheide sind NICHT anfechtbar; vorbehalten sind Entscheide über die Auslieferungshaft sowie über die Beschlagnahme von Vermögenswerten und Wertgegenständen, sofern die Voraussetzungen von Art. 93 Abs. 1 BGG erfüllt sind (Art. 93 Abs. 2 BGG).');
+        warnungen.push('Internationale Rechtshilfe in STRAFSACHEN: Vor- und Zwischenentscheide sind NICHT anfechtbar; vorbehalten sind Entscheide über die Auslieferungshaft sowie über die Beschlagnahme von Vermögenswerten und Wertgegenständen, sofern die Voraussetzungen von Art. 93 Abs. 1 BGG erfüllt sind (Art. 93 Abs. 2 BGG). Für die internationale AMTSHILFE IN STEUERSACHEN gilt diese Einschränkung nicht; dort genügt eine Voraussetzung von Abs. 1.');
       }
       if (input.weg === 'verwaltung') {
         warnungen.push('Auf dem Gebiet des ASYLS sind Vor- und Zwischenentscheide nicht anfechtbar (Art. 93 Abs. 2 BGG).');
@@ -607,7 +609,7 @@ export function berechneBgerRechtsweg(input: BgerInput): BgerErgebnis {
   return {
     ergebnis,
     // Die unzulaessig-Pfade (Art. 73, Art. 93 Abs. 3) haben oben bereits zurückgegeben.
-    status: 'ok',
+    status: zulaessigkeit === 'zulaessig' || zulaessigkeit === 'zulaessig_ausnahme' ? 'ok' : 'bedingt',
     rechenweg, annahmen, warnungen,
     normverweise,
     beschwerdeTyp, zulaessigkeit, abteilung, fristTage, fristNorm, stillstand, fristende,

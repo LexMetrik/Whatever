@@ -122,9 +122,14 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
         // ist; die Gemeinde wird immer INNERHALB des Kantons gesucht (RV-33).
         const haupt = hauptTreffer(treffer);
         setF((alt) => {
-          const kanton = kantone.length === 1 ? kantone[0] : alt.kanton !== '' ? alt.kanton : haupt?.kanton ?? '';
-          const gemeinde = alt.gemeinde.trim() !== '' || kanton === '' ? null : gemeindeAusPlz(treffer, kanton);
-          return { ...alt, kanton, ...(gemeinde !== null ? { gemeinde } : {}) };
+          const kanton = kantone.length === 1 ? kantone[0]
+            : alt.kanton !== '' && kantone.includes(alt.kanton) ? alt.kanton : haupt?.kanton ?? '';
+          // Eine Gemeinde, die nicht zur neuen PLZ gehört, ist ein Rest der alten
+          // (z. B. 3011 Bern → 2502 Biel) und wird ersetzt oder geleert.
+          const ohneZusatz = (g: string) => g.trim().replace(/ \(?[A-Z]{2}\)?$/, '').toLowerCase();
+          const passt = treffer.some((t) => ohneZusatz(t.gemeinde) === ohneZusatz(alt.gemeinde));
+          const gemeinde = passt ? alt.gemeinde : kanton === '' ? '' : gemeindeAusPlz(treffer, kanton) ?? '';
+          return { ...alt, kanton, gemeinde };
         });
       })
       .catch(() => { if (aktiv) setPlzTreffer(null); });

@@ -13,7 +13,7 @@ describe('RV-79 — BGer-Rechner: Zwischenentscheide nach Art. 92/93 BGG', () =>
       { weg: 'straf', objekt: 'zwischen_anderer' }, { weg: 'verwaltung', objekt: 'zwischen_anderer' },
       { weg: 'schkg_aufsicht', objekt: 'zwischen_anderer' }] as BgerInput[]) {
       const r = berechneBgerRechtsweg(fall);
-      expect(r.zulaessigkeit).toBe('voraussetzung');
+      expect([r.zulaessigkeit, r.status]).toEqual(['voraussetzung', 'bedingt']);
       expect(r.ergebnis).toContain('nur unter den Voraussetzungen von Art. 93 BGG zulässig');
       expect(r.rechenweg.map((s) => s.zwischenergebnis).join(' ')).not.toContain('Beschwerde in Zivilsachen zulässig');
     }
@@ -60,6 +60,7 @@ describe('RV-79 — Zuständigkeitsrechner: Weiterzug von Zwischenentscheiden', 
         const r = rm({ rmObjekt, ...extra });
         expect(r.bger).toBe('voraussetzung');
         expect(r.bgerText).not.toMatch(/Bundesgericht (streitwertUNABHÄNGIG )?zulässig|grundsätzlich zulässig/);
+        expect(rechtsmittelBericht(r).status).toBe('bedingt');
         expect(rechtsmittelBericht(r).ergebnis).toContain('nur unter den Voraussetzungen von Art. 92/93 BGG');
       }
     }
@@ -83,6 +84,10 @@ describe('RV-79 — Zuständigkeitsrechner: Weiterzug von Zwischenentscheiden', 
     const r = rm({ rmObjekt: 'zwischenentscheid', rmZwischen: 'ausstand' });
     expect([r.kantonal, r.kantonalFrist!.tage, r.kantonalFrist!.stillstand]).toEqual(['beschwerde', 10, false]);
     expect(r.kantonalFrist!.stillstandText).toContain('vorsichtige Lesart');
+  });
+  it('Zwischenentscheid ohne Angabe: Vorbehalt zum Ausstand schon für das kantonale Rechtsmittel, auch unter der Grenze', () => {
+    expect(rm({ rmObjekt: 'zwischenentscheid' }).weichen.join()).toContain('Art. 50 Abs. 2 und Art. 321 Abs. 2 ZPO');
+    expect(rm({ rmObjekt: 'zwischenentscheid', streitwertCHF: 5000 }).weichen.join()).toContain('Art. 92 Abs. 2 und Art. 117 BGG');
   });
   it('Brücke in den BGer-Rechner führt zum selben Status', () => {
     for (const rmObjekt of ['endentscheid', ...objekte] as const) {
@@ -152,5 +157,12 @@ describe('RV-26 — Streitwert-Rechner: BGG-Grenze je Klage (Art. 53 BGG)', () =
     const [h, w] = bgg(20_000, 40_000, true);
     expect([h.erfuellt, w.erfuellt]).toEqual([null, true]);
     expect(h.aussage).toContain('Art. 53 Abs. 2 BGG');
+  });
+  it('Abs. 2: nicht bezifferte Gegenklage lässt die Grenze offen statt «nicht erreicht»', () => {
+    const g = streitwertGrenzwerte(null, 'uebrige', { hauptklageCHF: null, widerklageCHF: 10_000, schliesstAus: true })
+      .filter((x) => x.regime === 'bgg-beschwerde-zivil');
+    expect(g.map((x) => x.erfuellt)).toEqual([null, null]);
+    expect(g[1].aussage).toContain('offen');
+    expect(streitwertGrenzwerte(null, 'uebrige', { hauptklageCHF: null, widerklageCHF: 10_000, schliesstAus: false })[2].erfuellt).toBe(false);
   });
 });

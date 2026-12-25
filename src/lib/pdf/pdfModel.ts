@@ -78,6 +78,7 @@ const STATUS_LABEL: Record<BerechnungsStatus, string> = {
   nichtig: 'NICHTIG',
   kein_anspruch: 'KEIN ANSPRUCH',
   unzulaessig: 'UNZULÄSSIG',
+  bedingt: 'BEDINGT – VORAUSSETZUNG OFFEN',
   ktg_regime: 'KTG-REGIME',
 };
 

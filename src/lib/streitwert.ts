@@ -295,11 +295,13 @@ export function streitwertGrenzwerte(
 
   const bggSchwelle = gebiet === 'miete_arbeit' ? BGG_STREITWERT_MIETE_ARBEIT_CHF : BGG_STREITWERT_UEBRIGE_CHF;
   const bggLit = gebiet === 'miete_arbeit' ? 'lit. a' : 'lit. b';
-  /** Eine BGG-Prüfung je Klage; `andere` = Wert der Gegenklage bei Ausschluss. */
-  const bggFuer = (titel: string, wert: number | null, andere: number | null): Grenzwert => {
+  /** Eine BGG-Prüfung je Klage; `andere` = Wert der Gegenklage, wenn sich die
+   *  Ansprüche ausschliessen (null = nicht bezifferbar), sonst undefined. */
+  const bggFuer = (titel: string, wert: number | null, andere: number | null | undefined): Grenzwert => {
     const allein = wert === null ? null : wert >= bggSchwelle;
-    const ueberGegenklage = allein === false && andere !== null && andere >= bggSchwelle;
-    const bggErfuellt = ueberGegenklage ? null : allein;
+    const ueberGegenklage = allein === false && andere != null && andere >= bggSchwelle;
+    const gegenklageOffen = allein === false && andere === null;
+    const bggErfuellt = ueberGegenklage || gegenklageOffen ? null : allein;
     return {
       regime: 'bgg-beschwerde-zivil',
       titel,
@@ -311,7 +313,9 @@ export function streitwertGrenzwerte(
           ? `Streitwert ${chfPraefix(wert)} ≥ ${chfPraefix(bggSchwelle)} → Streitwertgrenze erreicht (Art. 74 Abs. 1 ${bggLit} BGG).`
           : ueberGegenklage
             ? `Streitwert ${chfPraefix(wert)} unter ${chfPraefix(bggSchwelle)} (Art. 74 Abs. 1 ${bggLit} BGG). Weil sich die Ansprüche ausschliessen und die andere Klage die Grenze erreicht, gilt sie auch hier als erreicht, WENN sich die Beschwerde auf beide Klagen bezieht (Art. 53 Abs. 2 BGG).`
-            : `Streitwert ${chfPraefix(wert)} unter ${chfPraefix(bggSchwelle)} → Streitwertgrenze NICHT erreicht (Art. 74 Abs. 1 ${bggLit} BGG).`,
+            : gegenklageOffen
+            ? `Streitwert ${chfPraefix(wert)} unter ${chfPraefix(bggSchwelle)} (Art. 74 Abs. 1 ${bggLit} BGG). Die Ansprüche schliessen sich aus und die andere Klage ist nicht beziffert: Erreicht sie die Grenze und bezieht sich die Beschwerde auf beide Klagen, gilt die Grenze auch hier als erreicht (Art. 53 Abs. 2 BGG) – offen.`
+          : `Streitwert ${chfPraefix(wert)} unter ${chfPraefix(bggSchwelle)} → Streitwertgrenze NICHT erreicht (Art. 74 Abs. 1 ${bggLit} BGG).`,
       norm: N('Art. 74 BGG', 'Streitwertgrenze Beschwerde in Zivilsachen'),
       selbstPruefen: [
         'Der fürs Bundesgericht massgebliche Streitwert bestimmt sich EIGENSTÄNDIG nach Art. 51–53 BGG und kann vom ZPO-Streitwert abweichen.',
@@ -324,10 +328,10 @@ export function streitwertGrenzwerte(
   };
   const bgg: Grenzwert[] = klagen
     ? [
-        bggFuer('Beschwerde in Zivilsachen (BGG) – Hauptklage', klagen.hauptklageCHF, klagen.schliesstAus ? klagen.widerklageCHF : null),
-        bggFuer('Beschwerde in Zivilsachen (BGG) – Widerklage', klagen.widerklageCHF, klagen.schliesstAus ? klagen.hauptklageCHF : null),
+        bggFuer('Beschwerde in Zivilsachen (BGG) – Hauptklage', klagen.hauptklageCHF, klagen.schliesstAus ? klagen.widerklageCHF : undefined),
+        bggFuer('Beschwerde in Zivilsachen (BGG) – Widerklage', klagen.widerklageCHF, klagen.schliesstAus ? klagen.hauptklageCHF : undefined),
       ]
-    : [bggFuer('Beschwerde in Zivilsachen (BGG)', sw, null)];
+    : [bggFuer('Beschwerde in Zivilsachen (BGG)', sw, undefined)];
 
   const berufungErfuellt = ermessen ? null : sw! >= ZPO_BERUFUNG_GRENZE_CHF;
   const berufung: Grenzwert = {

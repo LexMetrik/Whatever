@@ -27,6 +27,7 @@ export type BerechnungsStatus =
   | 'nichtig'
   | 'kein_anspruch'
   | 'unzulaessig'
+  | 'bedingt'      // hängt von einer nicht geklärten Voraussetzung ab
   | 'ktg_regime';
 
 export type Berechnungsergebnis = {

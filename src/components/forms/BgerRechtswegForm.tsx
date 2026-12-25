@@ -236,7 +236,12 @@ export function BgerRechtswegForm() {
           <Checkbox checked={vermoegensrechtlich} onChange={setVermoegensrechtlich} label="vermögensrechtliche Angelegenheit (Streitwertgrenze Art. 74 Abs. 1 BGG)" />
           {vermoegensrechtlich && !schiedsgericht && gebiet !== 'rechtsoeffnung' && (
             <Field label="Begehren lautet auf" hint="wiederkehrende Leistungen zählen mit dem Kapitalwert (Art. 51 Abs. 4 BGG)">
-              <select value={wdDauer} onChange={(e) => setWdDauer(e.target.value as WdDauer | '')} className={inputCls}>
+              <select value={wdDauer} onChange={(e) => {
+                const neu = e.target.value as WdDauer | '';
+                // Das Betragsfeld bedeutet beim Wechsel etwas anderes (Streitwert ↔ einmalige Begehren daneben).
+                if ((neu === '') !== (wdDauer === '')) setStreitwertRoh('');
+                setWdDauer(neu);
+              }} className={inputCls}>
                 {WD_DAUER.map((d) => <option key={d.code} value={d.code}>{d.label}</option>)}
               </select>
             </Field>
