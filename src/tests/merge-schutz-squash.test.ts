@@ -300,6 +300,8 @@ describe('Gegenpruefung-Zeilen mit widersprechendem Verdikt', () => {
     ['widerlegt danach', [GUT, 'widerlegt (Sonnet, Test) — A1 ist offen geblieben']],
     ['widerlegt davor', ['widerlegt (Sonnet, Test) — A1 ist offen geblieben', GUT]],
     ['ausstehend', [GUT, 'ausstehend']],
+    ['nicht bestanden', [GUT, 'nicht bestanden (Sonnet, Test) — A1 offen']],
+    ['teilweise', ['teilweise — nicht quittiert', GUT]],
   ])('%s ⇒ kein gültiges Verdikt', (_n, v) => {
     expect(gueltige(v, msg(...v))).toEqual([]);
     expect(leseGegenpruefungAusSquash(msg(...v)).filter((t) => pruefeVerdiktForm(t).art === 'gueltig')).toEqual([]);

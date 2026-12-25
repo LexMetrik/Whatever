@@ -160,17 +160,17 @@ const GEGENPRUEFUNG_KOPF = /^gegenpruefung:\s*/i;
  */
 export function leseGegenpruefungAusSquash(message: string): string[] {
   const werte = leseTrailerAusSquash(message, GEGENPRUEFUNG_KOPF);
-  const gegen = werte.find((t) => !VERDIKT.test(t) && !/^n\/a\b/i.test(t));
+  const gegen = werte.find((t) => GEGENVERDIKT.test(t));
   return gegen ? werte.map((t) => (VERDIKT.test(t) ? `${WIDERSPRUCH}«${gegen}» — ${t}` : t)) : werte;
 }
 
 /**
- * Steht in DERSELBEN Nachricht eine Gegenpruefung-Zeile mit einem anderen Verdikt
- * (widerlegt, ausstehend …), zählt keine: die gültige kommt mit diesem Vorsatz
- * zurück und fällt in pruefeVerdiktForm durch. Bis 25.12.2026 reichte eine gültige
- * daneben. Ein späterer, sauberer Quittungs-Commit gilt weiterhin; 'n/a' ist kein
- * Verdikt und widerspricht nicht.
+ * Steht in DERSELBEN Nachricht eine Gegenpruefung-Zeile mit GEGENVERDIKT, zählt
+ * keine: die gültige kommt mit dem Vorsatz WIDERSPRUCH zurück und fällt in
+ * pruefeVerdiktForm durch. Bis 25.12.2026 reichte eine gültige daneben. Ein späterer, sauberer Quittungs-Commit gilt weiterhin; 'n/a' und
+ * Unlesbares («x») sind kein Verdikt und widersprechen nicht.
  */
+const GEGENVERDIKT = /^(widerlegt|nicht|ausstehend|teilweise|offen)\b/i;
 const WIDERSPRUCH = 'widersprochen durch ';
 
 /** Dieselbe Lesung für einen beliebigen Trailer-Kopf (RL-03: 'Fachaenderung:'). */
