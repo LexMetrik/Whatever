@@ -10,6 +10,7 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { parseHTML } from 'linkedom';
 import { LocaleProvider } from '../components/locale';
+import { KombinierteAnsicht } from '../components/forms/KombinierteAnsicht';
 import { MietrechtForm } from '../components/forms/MietrechtForm';
 import { berechneSperrfristen } from '../lib/sperrfristen';
 import { KAG_DEFAULTS, KAG_NICHT_BERECHENBAR, kagZusammenstellen, pruefeKagGates, type KagAntworten } from '../lib/vorlagen/kuendigungArbeitgeber';
@@ -340,5 +341,51 @@ describe('Prüflücken der fünften Gegenprüfung (Mutationen mit Wirkung)', () 
     const zuLang = await formular('1e4');
     expect(zuLang.liste).toContain('höchstens 9999 Monaten');
     expect(zuLang.liste).not.toContain('nicht berechenbar');
+  });
+});
+
+describe('Nachzug 8: Eintritt am 29. Februar, Krankheit in der Probezeit, unvollständiger Eintrag', () => {
+  // Der Jahrestag 28.2. gehört zum neuen Dienstjahr. Erster Krankheitstag = Jahrestag: Alle Tage liegen im neuen Dienstjahr,
+  // aus einem früheren ist nichts anzurechnen. 90 Tage bis 29.5.2021 bzw. 180 bis 27.8.2025, für den Rückfall bleibt nichts.
+  it.each<[string, string, Krank[], string, number, number]>([
+    // Zugang 11.10.: 2 Monate, Frist 1.11.–31.12. bzw. Zugang 30.12.: Frist 1.1.–28.2.
+    ['2020-02-29', '2021-10-11', [['2021-02-28', '2021-11-17'], ['2021-12-30', '2022-10-14', 0]], 'Ende 2021-12-31', 90, 2],
+    ['2020-02-29', '2021-12-30', [['2021-02-28', '2021-11-17'], ['2021-12-20', '2022-10-14', 0]], 'Ende 2022-02-28', 90, 2],
+    ['2020-02-29', '2025-10-11', [['2025-02-28', '2025-11-17'], ['2025-12-30', '2026-10-14', 0]], 'Ende 2025-12-31', 180, 6],
+  ])('Art. 336c Abs. 1 lit. b OR: Beginn %s, Zugang %s, krank %j → %s, %i Tage (%i. DJ), kein Hinweis', (vb, zugang, zeiten, soll, tage, dj) => {
+    const r = kuendigung(vb, zugang, krank(...zeiten));
+    expect(kurz(r)).toBe(soll);
+    expect(r.offeneRechtsfragen ?? []).toEqual([]);
+    expect(r.sperrtage![0]).toMatchObject({ beansprucht: tage, kontingent: tage, verbleibend: 0 });
+    expect(weg(r)).toContain(`Schutz max. ${tage} Tage (${dj}. DJ)`);
+    expect(weg(r)).toContain(`(${tage} Tage; Ersteintritt im ${dj}. DJ)`);
+  });
+
+  it('Eintritt 29.2.: am Tag vor dem Jahrestag gilt noch das alte Dienstjahr, ein Rückfall am Jahrestag beginnt im neuen', () => {
+    // Krank ab 27.2.2021: 30 Tage laufen am 28.2. noch, durchgehend 90 bis 28.5.
+    const vortag = kuendigung('2020-02-29', '2021-04-15', krank(['2021-02-27', '2021-12-31']));
+    expect(kurz(vortag)).toBe('nichtig, neu 2021-05-29');
+    expect(weg(vortag)).toContain('Sperrfrist 30 Tage (1. DJ). Dienstjahreswechsel zum 2. DJ am 28.02.2021');
+    expect(weg(kuendigung('2020-02-29', '2021-10-11', krank(['2020-10-01', '2020-11-30'], ['2021-02-28', '2021-04-30', 0]))))
+      .toContain('Der Rückfall beginnt im 2. DJ: Es gilt dessen Kontingent von 90 Tagen unter Anrechnung der bezogenen Tage (vgl. BGE 133 III 517 E. 3.3), davon vor diesem Rückfall noch 60 Tage offen.');
+  });
+
+  it('Art. 336c Abs. 1 OR: eine Krankheit ganz in der verlängerten Probezeit verbraucht auch über den Jahrestag nichts', () => {
+    // Eintritt 22.5.2020, krank 8.6.2020–21.4.2022, Probezeit verlängert bis 6.5.2022. Rückfall ab 21.5.2022 (2. Dienstjahr):
+    // 90 Tage, jeder zählt: Mai 11, Juni 30, Juli 31, August 18 → bis 18.8.2022.
+    const r = kuendigung('2020-05-22', '2022-05-21', krank(['2020-06-08', '2022-04-21'], ['2022-05-21', '2023-07-08', 0]));
+    expect(kurz(r)).toBe('nichtig, neu 2022-08-19');
+    expect(r.sperrtage).toMatchObject([{ beansprucht: 0 }, { beansprucht: 90, kontingent: 90, verbleibend: 0 }]);
+    // Zählt die Probezeit mit, sind die 90 Tage am Jahrestag bezogen: Frist 1.6.–31.7. ohne Stillstand.
+    expect(frage(r, 'Verhinderung schon in der Probezeit')).toMatch(/frühestens am 19\.08\.2022.*Zählen sie, .*endet am 31\.07\.2022\.$/);
+  });
+
+  it('Kombinierte Ansicht: «Von» ohne «Bis» gibt dieselbe Meldung wie das Rechner-Formular, die Lohnfortzahlung bleibt', () => {
+    const ansicht = (bis: string) => html(<KombinierteAnsicht startwerte={{ sperrereignisse: krank(['2025-04-01', '2025-04-20'], ['2025-05-10', bis, 0]) }} />);
+    expect(ansicht('')).toContain('Sperrereignis 2: «Bis» liegt vor «Von».');
+    expect(ansicht('')).toContain('A – Lohnfortzahlung');
+    expect(ansicht('')).not.toContain('B+C – Kündigung');
+    expect(ansicht('2025-06-10')).not.toContain('liegt vor «Von»');
+    expect(ansicht('2025-06-10')).toContain('B+C – Kündigung');
   });
 });

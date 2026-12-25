@@ -51,6 +51,13 @@ const N_336d:   Normverweis = { artikel: 'Art. 336d OR', bemerkung: 'Kündigung 
 /** Kontingent Art. 336c Abs. 1 lit. b OR je Dienstjahr (30/90/180 Tage). */
 const kontingentFuerDj = (dj: number): number => (dj <= 1 ? 30 : dj <= 5 ? 90 : 180);
 
+/** Dienstjahr für die Sperrfrist: Der Jahrestag gehört zum neuen Dienstjahr, bei Eintritt am 29.2. in Jahren
+ *  ohne Schalttag der 28.2. (wie `addYears` in krankheitSperrzeiten; `berechneDienstjahr` zählt ihn zum alten). */
+const dienstjahrAm = (vertragsbeginn: Date, tag: Date): number => {
+  const dj = berechneDienstjahr(vertragsbeginn, tag);
+  return isBefore(tag, addYears(vertragsbeginn, dj)) ? dj : dj + 1;
+};
+
 // UI-06 / W-04 (Entscheid David 24.9.2026): Vorbehalt im Ergebnis, sobald ein
 // Rückfall aus dem Restkontingent gerechnet wird (§8 — Lesart offenlegen).
 const RUECKFALL_VORBEHALT =
@@ -130,7 +137,7 @@ function berechneSperrfristIntervall(
   switch (ereignis.typ) {
     case 'krankheit_unfall': {
       // Dienstjahr am Beginn der Verhinderung
-      const dj = berechneDienstjahr(vertragsbeginn, von);
+      const dj = dienstjahrAm(vertragsbeginn, von);
       const kurzeMaxTage = kontingentFuerDj(dj);
 
       // §1.2: Der Anfangstag ist geschützt, zählt aber nicht (Art. 77 OR): vor ihm ist ein Tag weniger
@@ -782,7 +789,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
         mitRueckfall = true;
         const von = !lesart.probezeitZaehlt && pzEnde && !isAfter(vonEingabe, pzEnde) && isAfter(bisEingabe, pzEnde)
           ? addDays(pzEnde, 1) : vonEingabe;
-        const djBeginn = berechneDienstjahr(vb, von);
+        const djBeginn = dienstjahrAm(vb, von);
         const kontingentBeginn = lesart.rueckfallErsteintritt
           ? konto.kontingentErsteintritt : Math.max(konto.kontingent, kontingentFuerDj(djBeginn));
         const restVorher = Math.max(0, kontingentBeginn - konto.bezogen);
@@ -877,13 +884,14 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
       return;
     }
     intervalle.push(iv);
-    const folgen = iv.folgeKandidaten ?? [];
+    const nurProbezeit = e.typ === 'krankheit_unfall' && verbrauchtNichts(e.bis); // auch am Jahrestag lebt nichts auf
+    const folgen = nurProbezeit ? [] : iv.folgeKandidaten ?? [];
     folgeKandidaten.push(...folgen.map((f) => ({ ereignis: i + 1, typ: e.typ, ...f })));
     sperrIntervalle.push({ von: iso(iv.von), bis: iso(iv.bis), typ: e.typ });
     // Zähler: Krankheit nach Art.-77-Zählung (Anfangstag zählt nicht, daher
     // ohne +1 – deckungsgleich mit dem Kontingent); übrige Typen Kalendertage.
     const beansprucht = e.typ === 'krankheit_unfall'
-      ? (verbrauchtNichts(e.bis) ? 0 : differenceInDays(iv.bis, iv.von) + (lesart.ersterTagZaehlt || iv.von > parseISO(e.von) ? 1 : 0))
+      ? (nurProbezeit ? 0 : differenceInDays(iv.bis, iv.von) + (lesart.ersterTagZaehlt || iv.von > parseISO(e.von) ? 1 : 0))
       : differenceInDays(iv.bis, iv.von) + 1;
     sperrtage.push({
       ereignis: i + 1, typ: e.typ, vonISO: iso(iv.von), bisISO: iso(iv.bis),
@@ -897,7 +905,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
       konten.set(i, {
         // Am Jahrestag auflebende Tage sind bezogen, wie bei einer Krankheit am Stück.
         bezogen: f?.bezogen ?? beansprucht, kontingent: f?.neueMaxTage ?? iv.kontingent,
-        kontingentErsteintritt: iv.kontingent, dj: berechneDienstjahr(vb, iv.von),
+        kontingentErsteintritt: iv.kontingent, dj: dienstjahrAm(vb, iv.von),
         sperrzeiten: [iv, ...folgen].map(({ von, bis }) => ({ von, bis })), erfasstBis: parseISO(e.bis),
       });
     }

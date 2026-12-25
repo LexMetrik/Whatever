@@ -1,4 +1,4 @@
-import { Checkbox, Field, inputCls } from '../vorlagen/ui';
+import { Checkbox, FehlerBox, Field, inputCls } from '../vorlagen/ui';
 import { ErgebnisBlock } from '../ErgebnisBlock';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { useState } from 'react';
@@ -56,6 +56,8 @@ export function KombinierteAnsicht({ startwerte }: {
 
   const normen = form.kuendigendePartei === 'arbeitnehmer' ? 'Art. 335c / 336d OR' : 'Art. 335c / 336c OR';
 
+  // Unvollständiger Eintrag: Meldung wie im Rechner-Formular (KuendigungSperrForm), kein Kündigungs-Ergebnis (§8).
+  const fehler = (form.sperrereignisse ?? []).flatMap((e, i) => (e.bis < e.von ? [`Sperrereignis ${i + 1}: «Bis» liegt vor «Von».`] : []));
   // Live-Berechnung – B+C als EIN kohärentes Ergebnis (Sperrfristen integrieren die Kündigungsfrist).
   const ergebnisse: { lohnfortzahlung?: ReturnType<typeof berechneLohnfortzahlung>; kuendigung?: SperrfristenErgebnis } = {};
   try {
@@ -69,7 +71,7 @@ export function KombinierteAnsicht({ startwerte }: {
         monatslohnBrutto: form.monatslohnBrutto,
       });
     }
-    ergebnisse.kuendigung = berechneSperrfristen(form);
+    if (fehler.length === 0) ergebnisse.kuendigung = berechneSperrfristen(form);
   } catch { /* unvollständige Eingabe – Ergebnis ausgelassen */ }
 
   const abschnitte = [
@@ -232,6 +234,8 @@ export function KombinierteAnsicht({ startwerte }: {
         onChange={(liste) => set('sperrereignisse', liste)}
         partei={form.kuendigendePartei}
       />
+
+      <FehlerBox fehler={fehler} />
 
       <ErgebnisBlock>
       {ergebnisse.kuendigung?.status === 'nichtig' && (
