@@ -311,10 +311,12 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
       const o = berechneInstanzenzug(kanton, sw, materie, verfahren, ohne, nv);
       expect(z.stufen.some((s) => s.schluessel === 'schlichtung')).toBe(status !== 'entfaellt');
       if (status === 'offen') {
-        expect(z.ohneSchlichtung).toEqual({ gesamtGk: o.gesamtGk, gesamt: o.gesamt });
+        expect(z.gesamtTitel).toMatch(/^mit Schlichtung/);
+        expect(z.weitereSummen[0]).toMatchObject({ gesamtGk: o.gesamtGk, gesamtPe: o.gesamtPe, gesamt: o.gesamt, unbeziffert: o.unbeziffert });
+        expect(z.weitereSummen[0].titel).toMatch(/^ohne Schlichtung/);
         expect(z.gesamt).not.toEqual(o.gesamt);
       } else {
-        expect(z.ohneSchlichtung).toBeUndefined();
+        expect([z.gesamtTitel, ...z.weitereSummen.map((s) => s.titel)].join()).not.toContain('Schlichtung');
         expect(z.gesamt).toEqual(o.gesamt);
       }
       expect(o.schlichtung).toBeUndefined();
@@ -328,10 +330,10 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
   });
   it('ZH 50 000: Schlichtung 420–615 nur mit, nicht ohne; im Bericht stehen beide Summen', () => {
     const z = berechneInstanzenzug('ZH', 50_000, 'allgemein', 'ordentlich', alle);
-    expect(z.gesamt!.vonChf - z.ohneSchlichtung!.gesamt!.vonChf).toBe(420);
-    expect(z.gesamt!.bisChf - z.ohneSchlichtung!.gesamt!.bisChf).toBe(615);
+    expect(z.gesamt!.vonChf - z.weitereSummen[0].gesamt!.vonChf).toBe(420);
+    expect(z.gesamt!.bisChf - z.weitereSummen[0].gesamt!.bisChf).toBe(615);
     const b = prozesskostenBericht(berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein' }), { instanzenzug: z });
-    expect(b.rechenweg.at(-1)!.zwischenergebnis).toMatch(/^Mit Schlichtung: Gerichtskosten .*\. Ohne Schlichtung: Gerichtskosten /);
+    expect(b.rechenweg.at(-1)!.zwischenergebnis).toMatch(/^Mit Schlichtung, zwei kantonale Instanzen: Gerichtskosten .*\. Ohne Schlichtung, zwei kantonale Instanzen: Gerichtskosten .*Mit Schlichtung, eine kantonale Instanz: .*Ohne Schlichtung, eine kantonale Instanz: /);
     expect(b.warnungen).toContain(z.schlichtung!.text);
     const s = berechneInstanzenzug('ZH', 50_000, 'gewaltschutz', 'vereinfacht', alle);
     expect(prozesskostenBericht(berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'gewaltschutz' }), { instanzenzug: s }).rechenweg.at(-1)!.beschreibung).not.toContain('Schlichtung');
@@ -345,6 +347,24 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
     expect(h('miete_pacht', 99_999)).toBeUndefined();
     expect(h('gewaltschutz', 100_000)).toBeUndefined();
     expect(h('arbeit', 200_000, 'summarisch')).toBeUndefined();
+  });
+  it('RV-188: einzige kantonale Instanz: eigene Summe ohne die Stufe Rechtsmittel, in jedem Kanton', () => {
+    for (const kanton of KANTONE) for (const [materie, v, sw, nv, titel] of [
+      ['allgemein', 'ordentlich', 100_000, false, ['mit Schlichtung, eine kantonale Instanz', 'ohne Schlichtung, eine kantonale Instanz']],
+      ['allgemein', 'ordentlich', 0, true, ['mit Schlichtung, eine kantonale Instanz', 'ohne Schlichtung, eine kantonale Instanz']],
+      ['allgemein', 'summarisch', 50_000, false, ['eine kantonale Instanz']],
+      ['zusatzversicherung_kvg', 'vereinfacht', 50_000, false, ['eine kantonale Instanz']],
+      ['miete_pacht', 'ordentlich', 100_000, false, ['eine kantonale Instanz']],
+    ] as [M, V, number, boolean, string[]][]) {
+      const z = berechneInstanzenzug(kanton, sw, materie, v, alle, nv);
+      expect(z.gesamtTitel).toMatch(/zwei kantonale Instanzen$/);
+      expect(z.weitereSummen.filter((s) => s.titel.endsWith('eine kantonale Instanz')).map((s) => s.titel)).toEqual(titel);
+      for (const t of titel) {
+        const soll = berechneInstanzenzug(kanton, sw, materie, v, { ...alle, rechtsmittel: false, schlichtung: !t.startsWith('ohne') }, nv);
+        expect(z.weitereSummen.find((s) => s.titel === t), `${kanton} ${materie} ${t}`).toEqual({ titel: t, gesamtGk: soll.gesamtGk, gesamtPe: soll.gesamtPe, gesamt: soll.gesamt, unbeziffert: soll.unbeziffert });
+      }
+    }
+    expect(berechneInstanzenzug('ZH', 50_000, 'gewaltschutz', 'vereinfacht', alle)).toMatchObject({ gesamtTitel: '', weitereSummen: [] });
   });
 });
 
