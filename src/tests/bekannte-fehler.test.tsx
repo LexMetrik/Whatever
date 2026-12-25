@@ -65,6 +65,12 @@ describe('WARNHINWEIS · Datendatei', () => {
     expect(text).toContain('Für die Handelsgerichte BE und SG zeigt der Rechner den ordentlichen Tarif statt des eigenen.');
   });
 
+  it('RV-21: nur noch die Verfahren ohne eingerechnete Erhöhung; RV-23 ist behoben und nicht mehr gewarnt', () => {
+    const text = BEKANNTE_FEHLER.prozesskosten.find((e) => e.fb === 'RV-21')!.text;
+    expect(text).toContain('Im vereinfachten Verfahren und im Rechtsmittelverfahren, in AR auch im summarischen Verfahren');
+    expect(BEKANNTE_FEHLER.prozesskosten.some((e) => e.fb === 'RV-23')).toBe(false);
+  });
+
   it('jede Karten-id ist auf einer Seite verdrahtet (BekannteFehlerRahmen)', () => {
     const quellen = alleQuellen()
       .map((p) => ({ p: rel(p), q: liesOhneKommentare(p) }))

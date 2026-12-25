@@ -1,6 +1,6 @@
 // ─── Prozesskosten-Engine (Art. 95/96/113/114 ZPO) ─────────────────────────
 import { describe, expect, it } from 'vitest';
-import { berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung, berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, vergleichAlleKantone, rahmenVermerke, postenText, WEITERE_KOSTENPOSTEN, KOSTENVERTEILUNG_SONDERFAELLE, KANTONE, type PostenErgebnis } from '../lib/prozesskosten';
+import { berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung, berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, vergleichAlleKantone, rahmenVermerke, postenText, WEITERE_KOSTENPOSTEN, KOSTENVERTEILUNG_SONDERFAELLE, KANTONE, type KantonCode, type PostenErgebnis, type ProzesskostenEingabe, type ProzesskostenErgebnis } from '../lib/prozesskosten';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
 import { PARTEIENTSCHAEDIGUNG } from '../data/tarif/parteientschaedigung';
 import { SCHLICHTUNG } from '../data/tarif/schlichtung';
@@ -1095,17 +1095,18 @@ describe('RV-22 eigene Tarife je Verfahrensart: SZ, GR, BE, SG, AI, AR', () => {
   // SG: GKV sGS 941.12 Art. 10/11; EG-ZPO sGS 961.2 Art. 6, 7, 15, 16. AI: GGV GS 173.810 Art. 10–13, 15; EG ZPO GS 270.000
   // Art. 4, 7, 9. AR: Gebührenordnung bGS 233.3 Art. 14–20; JG bGS 145.31 Art. 14, 24, 25.
   it('SG, AI, AR Gerichtskosten: Ansatz der Behörde, die bei der Verfahrensart entscheidet', () => {
-    fest('SG', GK, ['ordentlich'], false, 500, 6000); // Ziff. 121, unverändert
+    // Ordentlich erste Instanz: Erhöhung nach Streitwert, siehe RV-21-Block am Dateiende (DEKLARIERTE ÄNDERUNG 25.12.2026, §6.3)
+    pruefe('SG', GK, ['ordentlich'], false, [[50000, 500, 6000], ['nv', 500, 6000]]); // Ziff. 121
     fest('SG', GK, ['vereinfacht'], false, 500, 5000); // Ziff. 111
     fest('SG', GK, ['summarisch'], false, 200, 3000); // Ziff. 112
     fest('SG', GK, ['ordentlich', 'vereinfacht'], true, 300, 8000); // Kammer 800–8000 (Ziff. 221), Einzelrichter 300–5000 (Ziff. 211)
     fest('SG', GK, ['summarisch'], true, 300, 5000); // beide Rechtsmittel Einzelrichter
-    fest('AI', GK, ['ordentlich'], false, 500, 6000); // Art. 11 lit. a, unverändert
+    pruefe('AI', GK, ['ordentlich'], false, [[50000, 500, 6000], ['nv', 500, 6000]]); // Art. 11 lit. a
     fest('AI', GK, ['vereinfacht'], false, 300, 5000); // Art. 10 lit. a
     fest('AI', GK, ['summarisch'], false, 200, 3000); // Art. 10 lit. b
     fest('AI', GK, ['ordentlich'], true, 800, 8000); // Art. 13 lit. a
     fest('AI', GK, ['vereinfacht', 'summarisch'], true, 300, 5000); // Art. 12 lit. a
-    fest('AR', GK, ['ordentlich'], false, 100, 5000); // Art. 17 lit. b, unverändert
+    pruefe('AR', GK, ['ordentlich'], false, [[50000, 100, 5000], ['nv', 100, 5000]]); // Art. 17 lit. b
     fest('AR', GK, ['vereinfacht', 'summarisch'], false, 30, 1500); // Art. 14 Abs. 1
     fest('AR', GK, ['ordentlich'], true, 100, 5000); // Beschluss 100–3000, Urteil 200–5000 (Art. 19)
     fest('AR', GK, ['vereinfacht', 'summarisch'], true, 30, 2000); // Art. 16 Abs. 1
@@ -1175,14 +1176,15 @@ describe('RV-22 eigene Tarife je Verfahrensart: SZ, GR, BE, SG, AI, AR', () => {
     }
     for (const k of ['SG', 'AI'] as const) expect(hinweis(k, PE, 'ordentlich', true)).toContain('Als Streitwert zählt der Umfang der Anfechtung');
   });
-  it('SG, AI, AR: Erhöhung nach Streitwert mit Beträgen offengelegt, als nicht eingerechnet, nur mit Streitwert (Art. 11 GKV, Art. 15 GGV, Art. 20 GebO)', () => {
-    const text = (h: string) => /über 50 000 auf (?:höchstens 200 %|das Doppelte) \(Obergrenze ([\d ]+)\), über 100 000 auf (?:höchstens 300 %|das Dreifache) \(Obergrenze ([\d ]+)\), für je weitere 250 000 um .*Im ausgewiesenen Rahmen ist das nicht eingerechnet\./.exec(h)?.slice(1).map((x) => Number(x.replace(' ', '')));
+  // DEKLARIERTE ÄNDERUNG (RV-21, 25.12.2026, §6.3): im ordentlichen Verfahren erster Instanz ist die Erhöhung eingerechnet.
+  it('SG, AI, AR: Erhöhung nach Streitwert mit Beträgen offengelegt, als eingerechnet oder nicht, nur mit Streitwert (Art. 11 GKV, Art. 15 GGV, Art. 20 GebO)', () => {
+    const text = (h: string) => /über 50 000 auf (?:höchstens 200 %|das Doppelte) \(Obergrenze ([\d ]+)\), über 100 000 auf (?:höchstens 300 %|das Dreifache) \(Obergrenze ([\d ]+)\), für je weitere 250 000 um .*(Im ausgewiesenen Rahmen ist (?:das nicht eingerechnet|die Obergrenze so erhöht)\.)/.exec(h)?.slice(1).map((x) => (x.startsWith('Im') ? x : Number(x.replace(' ', ''))));
     // Höchstansatz ×2 und ×3
     const soll: [Kt, Vf, boolean, number][] = [['SG', 'ordentlich', false, 6000], ['SG', 'vereinfacht', false, 5000], ['SG', 'ordentlich', true, 8000], ['SG', 'summarisch', true, 5000],
       ['AI', 'ordentlich', false, 6000], ['AI', 'vereinfacht', false, 5000], ['AI', 'ordentlich', true, 8000], ['AI', 'vereinfacht', true, 5000],
       ['AR', 'ordentlich', false, 5000], ['AR', 'vereinfacht', false, 1500], ['AR', 'summarisch', false, 1500], ['AR', 'ordentlich', true, 5000], ['AR', 'summarisch', true, 2000]];
     for (const [k, vf, rm, h] of soll) {
-      expect(text(hinweis(k, GK, vf, rm)), `${k} ${vf} ${rm}`).toEqual([2 * h, 3 * h]);
+      expect(text(hinweis(k, GK, vf, rm)), `${k} ${vf} ${rm}`).toEqual([2 * h, 3 * h, vf === 'ordentlich' && !rm ? 'Im ausgewiesenen Rahmen ist die Obergrenze so erhöht.' : 'Im ausgewiesenen Rahmen ist das nicht eingerechnet.']);
       expect(hinweis(k, GK, vf, rm, 'nv')).not.toContain('Nach Streitwert');
       if (k === 'AI') expect(hinweis(k, GK, vf, rm)).toContain('Höchstrahmen 90 000; bei Streitwerten über 1 000 000 oder in besonders aufwendigen Fällen 360 000');
     }
@@ -1192,7 +1194,7 @@ describe('RV-22 eigene Tarife je Verfahrensart: SZ, GR, BE, SG, AI, AR', () => {
     }
     for (const k of ['SG', 'AI', 'AR'] as const) for (const vf of ARTEN) for (const rm of [false, true]) {
       const hat = (sw: Sw) => /Über 50 000 Streitwert kann die Obergrenze steigen \(Art\. (11 GKV|15 GGV|20 Gebührenordnung)\); das ist nicht eingerechnet/.test(rechne(k, vf, rm, sw).gerichtskosten.vermerk ?? '');
-      expect([hat(50000), hat(50001), hat('nv')], `${k} ${vf} ${rm}`).toEqual([false, !(vf === 'summarisch' && !rm && k !== 'AR'), false]);
+      expect([hat(50000), hat(50001), hat('nv')], `${k} ${vf} ${rm}`).toEqual([false, !(vf === 'ordentlich' && !rm) && !(vf === 'summarisch' && !rm && k !== 'AR'), false]);
     }
   });
 
@@ -1282,5 +1284,72 @@ describe('RV-22 eigene Tarife je Verfahrensart: SZ, GR, BE, SG, AI, AR', () => {
       expect(berechneProzesskosten({ ...e, streitwertCHF: 300000, phase: 'schlichtung' })).toEqual(berechneProzesskosten({ kanton, streitwertCHF: 300000, phase: 'schlichtung', materie: 'allgemein' }));
     }
     for (const kanton of ['BE', 'SG'] as const) for (const vf of ARTEN) expect(grenzen(rechne(kanton, vf, false, 300000, 'handelsgericht').gerichtskosten)).toEqual(grenzen(rechne(kanton, 'ordentlich', false, 300000).gerichtskosten));
+  });
+});
+
+// ─── RV-21 · SG, AI, AR: Gerichtskosten ordentlich, Obergrenze nach Streitwert ─
+// Handrechnung am Wortlaut (Abruf 25.12.2026): SG Art. 10 Ziff. 121, Art. 11 Abs. 1 GKV (sGS 941.12, 1.7.2026);
+// AI Art. 11 lit. a, Art. 15 Abs. 1 GGV (GS 173.810, 1.1.2024), Art. 45 GOG; AR Art. 17 Abs. 1 lit. b, Art. 20 Abs. 1
+// (bGS 233.3, 1.12.2017). Angefangene Stufe von 250'000 zählt ganz (Entscheid 25.12.2026).
+describe('RV-21 SG, AI, AR: Gerichtskosten nach Streitwert erhöht', () => {
+  const rechne = (kanton: KantonCode, streitwertCHF: number, mehr: Partial<ProzesskostenEingabe> = {}) =>
+    berechneProzesskosten({ kanton, streitwertCHF, phase: 'entscheid', materie: 'allgemein', ...mehr });
+  const rahmen = (r: ProzesskostenErgebnis) => { const e = r.gerichtskosten.ergebnis!; return e.deterministisch ? null : [e.vonChf, e.bisChf]; };
+  // Streitwert → Obergrenze SG/AI (Höchstansatz 6000) und AR (5000)
+  const SOLL: [number, number, number][] = [
+    [0, 6000, 5000], [50000, 6000, 5000], [50000.01, 12000, 10000], [50001, 12000, 10000], [100000, 12000, 10000],
+    [100001, 18000, 15000], [250000, 18000, 15000], [250000.01, 24000, 20000], [250001, 24000, 20000], [500000, 24000, 20000],
+    [500001, 30000, 25000], [750000, 30000, 25000], [750001, 36000, 30000], [1000000, 36000, 30000], [1000001, 42000, 35000],
+    [4000000, 108000, 90000],
+  ];
+  it('Rahmen an jeder Stufe ± 1; die Untergrenze bleibt', () => {
+    for (const [sw, sechs, fuenf] of SOLL) {
+      expect(rahmen(rechne('SG', sw)), `SG ${sw}`).toEqual([500, sechs]);
+      expect(rahmen(rechne('AI', sw)), `AI ${sw}`).toEqual([500, sechs]);
+      expect(rahmen(rechne('AR', sw)), `AR ${sw}`).toEqual([100, fuenf]);
+    }
+  });
+  it('AI: Deckel 360 000 (Art. 45 Abs. 2 GOG) ab 14 250 001; SG und AR ohne Deckel', () => {
+    expect(rahmen(rechne('AI', 14_250_000))).toEqual([500, 354000]); // 3 + 56 Stufen = 59 × 6000
+    expect(rahmen(rechne('AI', 14_250_001))).toEqual([500, 360000]);
+    expect(rahmen(rechne('AI', 20_000_000))).toEqual([500, 360000]);
+    expect(rahmen(rechne('SG', 20_000_000))).toEqual([500, 492000]); // 3 + 79 = 82 × 6000
+    expect(rahmen(rechne('AR', 20_000_000))).toEqual([100, 410000]);
+  });
+  it('ohne Vermögensinteresse keine Erhöhung', () => {
+    for (const k of ['SG', 'AI', 'AR'] as const) expect(rahmen(rechne(k, 1_000_000, { nichtVermoegensrechtlich: true })), k).toEqual([k === 'AR' ? 100 : 500, k === 'AR' ? 5000 : 6000]);
+  });
+  it('offene Zählung der Stufe steht in Karte, PDF und ab 250 001 in der Übersicht', () => {
+    const satz = 'Eine angefangene Stufe von 250 000 zählt dabei als ganze; ob nur volle Stufen zählen, lässt der Wortlaut offen';
+    for (const k of ['SG', 'AI', 'AR'] as const) {
+      const r = rechne(k, 300_000);
+      expect(r.gerichtskosten.quelle.hinweis, k).toContain(satz);
+      expect(prozesskostenBericht(r).warnungen.some((w) => w.startsWith('Tarif Gerichtskosten: ') && w.includes(satz)), k).toBe(true);
+      expect(r.gerichtskosten.vermerk, k).toContain(satz);
+      expect(rechne(k, 250_000).gerichtskosten.vermerk, k).toBeUndefined();
+    }
+  });
+});
+
+// ─── RV-23 · VS: Honorar über 1 Mio ────────────────────────────────────────────
+// LTar RS 173.8 Art. 32 Abs. 1 (Fassung 1.1.2025), DE und FR gelesen 25.12.2026; Rahmen über 1 Mio nach Kantonsgericht
+// C1 22 116 und C1 23 80 (Entscheid 25.12.2026); Abweichung DE/FR als weiterer Rahmen (W-15).
+describe('RV-23 VS: Honorar nach Art. 32 LTar', () => {
+  const rechne = (streitwertCHF: number, instanz: 'erstinstanz' | 'rechtsmittel' = 'erstinstanz') =>
+    berechneProzesskosten({ kanton: 'VS', streitwertCHF, phase: 'entscheid', materie: 'allgemein', instanz });
+  it('Rahmen je Stufe; über 1 Mio 33 000–140 000', () => {
+    const soll: [number, number, number][] = [
+      [250000, 14400, 19700], [320000, 17700, 24900], [900000, 31100, 38500], [950000, 33100, 41200], [1000000, 33100, 41200],
+      [1000000.01, 33000, 140000], [1000001, 33000, 140000], [1500000, 33000, 140000], [5000000, 33000, 140000],
+    ];
+    for (const [sw, von, bis] of soll) expect(rechne(sw).parteientschaedigung.ergebnis, String(sw)).toMatchObject({ deterministisch: false, vonChf: von, bisChf: bis });
+  });
+  it('Tarifhinweis nennt 3,3 %, Praxis und Sprachabweichung und steht auch im PDF; Erlass als RS 173.8', () => {
+    const r = rechne(1_500_000);
+    const h = r.parteientschaedigung.quelle.hinweis!;
+    for (const teil of ['3,3 % des Streitwerts, höchstens 140 000', 'C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025', '24 000 (deutsch) oder 24 900 (französisch)', '33 100 (deutsch) oder 33 300 (französisch)']) expect(h).toContain(teil);
+    expect(prozesskostenBericht(r).warnungen).toContain(`Tarif Parteientschädigung: ${h}`);
+    expect([r.gerichtskosten.quelle.erlassNr, r.parteientschaedigung.quelle.erlassNr]).toEqual(['RS 173.8', 'RS 173.8']);
+    expect(rechne(50000, 'rechtsmittel').hinweise.join(' ')).toContain('GTar/LTar (RS 173.8)');
   });
 });

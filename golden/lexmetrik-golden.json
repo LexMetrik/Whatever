@@ -7464,7 +7464,7 @@
    },
    "quelle": {
     "erlassName": "Gebührentarif (GTar/LTar)",
-    "erlassNr": "SR 173.8",
+    "erlassNr": "RS 173.8",
     "artikel": "Art. 16",
     "quelleUrl": "https://lex.vs.ch/app/de/texts_of_law/173.8",
     "stand": "1.1.2025",
@@ -7490,12 +7490,12 @@
    },
    "quelle": {
     "erlassName": "Gebührentarif (LTar)",
-    "erlassNr": "SR 173.8",
+    "erlassNr": "RS 173.8",
     "artikel": "Art. 32 (i.V.m. Art. 27/28)",
     "quelleUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
     "stand": "1.1.2025",
     "verifiziert": "doppelt",
-    "hinweis": "Rahmen je Band (amtliche Tabelle Art. 32 Abs. 1, alle 25 Streitwertstufen); >1 Mio: 3,3 % des Streitwerts, max CHF 140 000. Inkl. MwSt. Amtliche Verteidigung 70 %. Die beiden amtlichen Sprachfassungen der Version 3360 weichen in zwei Zellen voneinander ab: Streitwert 300’001–350’000 DE «bis 24’000» / FR «à 24’900», Streitwert 900’001–1’000’000 DE «von 33’100» / FR «de 33’300». Kodiert ist die französische Fassung, auf die die Quelle verweist.",
+    "hinweis": "Rahmen je Streitwertstufe (Art. 32 Abs. 1), MwSt. inbegriffen. Über 1 000 000 nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000. Das Kantonsgericht geht dort von einem Rahmen von 33 000 bis 140 000 aus (Urteile C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025); so rechnet auch dieser Rechner. Als Richtwert dienen 3,3 % des Streitwerts. Der Rahmen beginnt darum knapp tiefer als in der Stufe davor. Die deutsche und die französische Fassung weichen in zwei Stufen voneinander ab: Über 300 000 bis 350 000 endet der Rahmen bei 24 000 (deutsch) oder 24 900 (französisch), über 900 000 bis 1 000 000 beginnt er bei 33 100 (deutsch) oder 33 300 (französisch); ausgewiesen ist jeweils der weitere Rahmen. Unentgeltlicher Rechtsbeistand: 70 % des Honorars (Art. 30 Abs. 1).",
     "mwstInbegriffen": true,
     "kriterien": [
      "Natur und Bedeutung der Sache",
@@ -7529,7 +7529,7 @@
    },
    "quelle": {
     "erlassName": "Gebührentarif (GTar/LTar)",
-    "erlassNr": "SR 173.8",
+    "erlassNr": "RS 173.8",
     "artikel": "Art. 16",
     "quelleUrl": "https://lex.vs.ch/app/de/texts_of_law/173.8",
     "stand": "1.1.2025",
@@ -7555,12 +7555,12 @@
    },
    "quelle": {
     "erlassName": "Gebührentarif (LTar)",
-    "erlassNr": "SR 173.8",
+    "erlassNr": "RS 173.8",
     "artikel": "Art. 32 (i.V.m. Art. 27/28)",
     "quelleUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
     "stand": "1.1.2025",
     "verifiziert": "doppelt",
-    "hinweis": "Rahmen je Band (amtliche Tabelle Art. 32 Abs. 1, alle 25 Streitwertstufen); >1 Mio: 3,3 % des Streitwerts, max CHF 140 000. Inkl. MwSt. Amtliche Verteidigung 70 %. Die beiden amtlichen Sprachfassungen der Version 3360 weichen in zwei Zellen voneinander ab: Streitwert 300’001–350’000 DE «bis 24’000» / FR «à 24’900», Streitwert 900’001–1’000’000 DE «von 33’100» / FR «de 33’300». Kodiert ist die französische Fassung, auf die die Quelle verweist.",
+    "hinweis": "Rahmen je Streitwertstufe (Art. 32 Abs. 1), MwSt. inbegriffen. Über 1 000 000 nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000. Das Kantonsgericht geht dort von einem Rahmen von 33 000 bis 140 000 aus (Urteile C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025); so rechnet auch dieser Rechner. Als Richtwert dienen 3,3 % des Streitwerts. Der Rahmen beginnt darum knapp tiefer als in der Stufe davor. Die deutsche und die französische Fassung weichen in zwei Stufen voneinander ab: Über 300 000 bis 350 000 endet der Rahmen bei 24 000 (deutsch) oder 24 900 (französisch), über 900 000 bis 1 000 000 beginnt er bei 33 100 (deutsch) oder 33 300 (französisch); ausgewiesen ist jeweils der weitere Rahmen. Unentgeltlicher Rechtsbeistand: 70 % des Honorars (Art. 30 Abs. 1).",
     "mwstInbegriffen": true,
     "kriterien": [
      "Natur und Bedeutung der Sache",
