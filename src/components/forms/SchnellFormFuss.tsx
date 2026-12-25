@@ -25,7 +25,8 @@ export function SchnellFormFuss({ normverweise, hinweise, annahmen, rechnerZiel,
   hinweise: number;
   /** Satz mit den Annahmen der Schnellform, ohne Schlusspunkt. */
   annahmen: string;
-  rechnerZiel: string;
+  /** Ohne Ergebnis weglassen: der Link trüge fehlende Angaben nicht, der Rechner rechnete mit Vorgabewerten. */
+  rechnerZiel?: string;
   rechnerName: string;
 }) {
   return (
@@ -38,7 +39,7 @@ export function SchnellFormFuss({ normverweise, hinweise, annahmen, rechnerZiel,
       <p>
         Angenommen: {annahmen}.{' '}
         {hinweise > 0 ? `Hinweise und Vorbehalte (${hinweise}) sowie weitere` : 'Weitere'} Optionen im{' '}
-        <Link to={rechnerZiel} className="underline hover:text-reg-w">{rechnerName}</Link>.
+        {rechnerZiel ? <Link to={rechnerZiel} className="underline hover:text-reg-w">{rechnerName}</Link> : rechnerName}.
       </p>
     </div>
   );

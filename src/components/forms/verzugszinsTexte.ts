@@ -29,11 +29,17 @@ export const GRUENDE: { code: SatzGrund; label: string }[] = [
   { code: 'vertraglich', label: 'Vertraglich höher (Art. 104 Abs. 2)' },
   { code: 'kaufmaennisch', label: 'Kaufmännischer Diskonto (Art. 104 Abs. 3)' },
 ];
-export const BEGINN: { code: VerzugsbeginnTyp; label: string }[] = [
-  { code: 'mahnung', label: 'Mahnung – ab Erhalt (Art. 102 Abs. 1)' },
-  { code: 'verfalltag', label: 'Verfalltag – Zins ab Folgetag (Art. 102 Abs. 2)' },
-  { code: 'klage', label: 'Klage/Betreibung – ab Zustellung' },
+// `datum`: welcher Tag ins Feld «Verzugsbeginn» gehört. Der erste Zinstag folgt daraus in der Engine.
+export const BEGINN: { code: VerzugsbeginnTyp; label: string; datum: string }[] = [
+  { code: 'mahnung', label: 'Mahnung – ab Folgetag des Eintreffens (Art. 102 Abs. 1)', datum: 'Tag, an dem die Mahnung eingetroffen ist' },
+  { code: 'verfalltag', label: 'Verfalltag – Zins ab Folgetag (Art. 102 Abs. 2)', datum: 'Vereinbarter Verfalltag' },
+  { code: 'klage', label: 'Klage/Betreibung – ab Folgetag der Zustellung (Art. 102 Abs. 1)', datum: 'Tag der Zustellung von Klage oder Zahlungsbefehl' },
+  { code: 'anhebung', label: 'Anhebung der Betreibung oder Klage – ab diesem Tag (Art. 105 Abs. 1)', datum: 'Tag, an dem das Betreibungsbegehren gestellt oder die Klage erhoben wurde' },
 ];
+
+/** Leeres Zahlenfeld heisst «fehlt» (NaN), nicht 0 %: die Engine lehnt es ab, statt CHF 0.00 zu zeigen. */
+export const satzAusFeld = (v: string): number => (v.trim() === '' ? NaN : Number(v));
+export const satzInsFeld = (n: number | undefined): number | '' => (n === undefined ? 5 : Number.isNaN(n) ? '' : n);
 
 // Reine Eingabedaten (Permalink/Beispiele). Die UI-Zeile mit stabiler id lebt
 // im vollen Formular; die id erreicht die Engine NIE.
@@ -49,9 +55,9 @@ export type VzLink = VerzugszinsInput & { rows?: EreignisEingabe[]; zinsforderun
 export const VZ_LINK_SPEC: PermalinkSpec<VzLink> = {
   kapital: { p: 'c', typ: 'num', gueltig: (n) => n > 0 },
   verzugsbeginn: { p: 'vb', typ: 'str', gueltig: istISO },
-  beginnTyp: { p: 'bt', typ: 'str', gueltig: einerVon('mahnung', 'verfalltag', 'klage') },
+  beginnTyp: { p: 'bt', typ: 'str', gueltig: einerVon('mahnung', 'verfalltag', 'klage', 'anhebung') },
   stichtag: { p: 's', typ: 'str', gueltig: istISO },
-  zinssatzProzent: { p: 'z', typ: 'num', gueltig: (n) => n >= 0 && n <= 100 },
+  zinssatzProzent: { p: 'z', typ: 'num', gueltig: (n) => n >= 0 },
   satzGrund: { p: 'sg', typ: 'str', gueltig: einerVon('gesetzlich', 'vertraglich', 'kaufmaennisch') },
   methode: { p: 'm', typ: 'str', gueltig: einerVon('act365', 'act360', '30E360') },
   rows: {

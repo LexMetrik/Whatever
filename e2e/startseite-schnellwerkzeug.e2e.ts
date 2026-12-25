@@ -43,7 +43,7 @@ test.describe('Startseite · Schnellwerkzeug wählbar', () => {
     await expect(flaeche(page).getByRole('heading', { level: 2 })).toHaveText('Schnellwerkzeug · Frist berechnen')
     await expect(reiter(page, 'Frist')).toHaveAttribute('aria-selected', 'true')
 
-    // Verzugszins: Default 10'000 CHF zu 5 % vom 1.1.2024 bis 1.1.2025 (366 Tage, act/365).
+    // Verzugszins: Default 10'000 CHF zu 5 % bei Mahnung am 1.1.2024 bis 1.1.2025 (Zins vom 2.1.2024 bis und mit 1.1.2025, 366 Tage, act/365).
     await reiter(page, 'Verzugszins').click()
     await expect(flaeche(page).getByRole('heading', { level: 2 })).toHaveText('Schnellwerkzeug · Verzugszins berechnen')
     const panel = page.getByRole('tabpanel')

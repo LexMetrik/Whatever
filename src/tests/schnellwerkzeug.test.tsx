@@ -141,7 +141,7 @@ describe('Rechenergebnis = Engine (je Variante mindestens ein Fall)', () => {
     expect(schnell).toContain('Angenommen: Tageszählung');
     // Artikel der gewählten Grundlage/Beginnart sichtbar wie im vollen Rechner (Gegenprüfung U2).
     expect(schnell).toContain('5 % (Art. 104 Abs. 1)');
-    expect(schnell).toContain('ab Erhalt (Art. 102 Abs. 1)');
+    expect(schnell).toContain('ab Folgetag des Eintreffens (Art. 102 Abs. 1)');
     expect(schnell).toMatch(/href="\/rechner\/verzugszins\?[^"]*c=10000/);
   });
 

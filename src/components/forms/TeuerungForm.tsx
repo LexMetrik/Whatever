@@ -71,7 +71,7 @@ export function TeuerungForm() {
   const [modus, setModus] = useState<TeuerungModus>((ausLink.modus as TeuerungModus | undefined) ?? 'generisch');
   const [betrag, setBetrag] = useState(ausLink.betrag ?? '1000');
   const [von, setVon] = useState(ausLink.von ?? '2022-12');
-  const [bis, setBis] = useState(ausLink.bis ?? LIK_LETZTER_MONAT); // Default: letzter publizierter Monat
+  const [bis, setBis] = useState(ausLink.bis ?? LIK_LETZTER_MONAT); // Default: letzter hinterlegter Monat
   const [rundung, setRundung] = useState<TeuerungRundung | ''>((ausLink.rundung as TeuerungRundung | undefined) ?? '');
 
   let ergebnis: TeuerungErgebnis | null = null;
@@ -142,7 +142,7 @@ export function TeuerungForm() {
             aria-invalid={!!fehler && /Betrag/.test(fehler)}
             onChange={setBetrag} />
         </Field>
-        <Field label="Rundung" hint="vertrags-/urteilsabhängig">
+        <Field label="Rundung" hint={modus === 'indexmiete' ? 'Erhöhungen und Senkungen werden abgerundet' : 'vertrags-/urteilsabhängig'}>
           <select className={inputCls} value={rundung} onChange={(e) => setRundung(e.target.value as TeuerungRundung | '')}>
             <option value="">{modus === 'generisch' ? 'auf den Rappen (Standard)' : 'auf 5 Rappen (Standard)'}</option>
             <option value="0.01">auf den Rappen</option>
@@ -153,7 +153,7 @@ export function TeuerungForm() {
         <MonatJahr label={modus === 'unterhalt' ? 'Indexstand bei Urteil/Vereinbarung' : modus === 'indexmiete' ? 'Indexstand bei Vertrag/letzter Anpassung' : 'Ausgangsmonat (Index alt)'}
           wert={von} onChange={setVon} />
         <MonatJahr label="Zielmonat (Index neu)" wert={bis} onChange={setBis}
-          hint={`letzter publizierter Monat: ${monatLabel(LIK_LETZTER_MONAT)} – der LIK erscheint erst im Folgemonat${modus === 'unterhalt' ? '; Praxis: November des Vorjahres' : ''}`} />
+          hint={`letzter hinterlegter Monat: ${monatLabel(LIK_LETZTER_MONAT)} – der LIK erscheint erst im Folgemonat${modus === 'unterhalt' ? '; Praxis: November des Vorjahres' : ''}`} />
       </div>
 
       {fehler && <FehlerBox fehler={[fehler]} />}
