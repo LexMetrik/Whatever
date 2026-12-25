@@ -10,7 +10,7 @@ import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
-import { permalinkKodieren, istISO, istKanton, type PermalinkSpec } from '../../lib/permalink';
+import { permalinkKodieren, istISO, istDatumsEingabe, istKanton, type PermalinkSpec } from '../../lib/permalink';
 import { useAdresse } from '../../hooks/useAdresse';
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
 import { getStandardKanton } from '../../lib/einstellungen';
@@ -34,7 +34,7 @@ const EF_LINK_SPEC: PermalinkSpec<EfLink & Record<string, unknown>> = {
   // Nicht `p`: So heisst in der Adresse auch das Fenster-Layout (RV-155). Links von vor dem 25.12.2026 tragen `p`.
   key: { p: 'vl', typ: 'str', gueltig: (v) => ERB_FRISTEN.some((x) => x.key === v) },
   keyAlt: { p: 'p', typ: 'str', gueltig: (v) => ERB_FRISTEN.some((x) => x.key === v) },
-  trigger: { p: 't', typ: 'str', gueltig: istISO, leer: true },
+  trigger: { p: 't', typ: 'str', gueltig: istDatumsEingabe, leer: true },
   verschieben: { p: 'w', typ: 'bool' },
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
 };
@@ -53,7 +53,7 @@ export function ErbFristenForm() {
 
   let ergebnis: ReturnType<typeof berechneErbFrist> | null;
   try {
-    ergebnis = trigger
+    ergebnis = istISO(trigger)
       ? berechneErbFrist({ key, trigger, werktagsVerschiebung: verschieben, kanton: verschieben ? kanton : undefined })
       : null;
   } catch {
@@ -65,7 +65,7 @@ export function ErbFristenForm() {
     'Auslösendes Ereignis': trigger.split('-').reverse().join('.'),
     'Werktags-Verschiebung': verschieben ? `ja (${kanton})` : 'nein',
   };
-  const erbQuery = () => permalinkKodieren(EF_LINK_SPEC, { key, trigger, verschieben, kanton });
+  const erbQuery = () => permalinkKodieren(EF_LINK_SPEC, { key, trigger, verschieben, kanton: verschieben ? kanton : undefined });
   useAdresse(ergebnis ? null : erbQuery());
   // FAHRPLAN-PRAXIS 1.2: Mandats-Referenz für den PDF-Kopf (optional).
   const [aktenzeichen, setAktenzeichen] = useState('');
@@ -98,7 +98,7 @@ export function ErbFristenForm() {
           </select>
         </Field>
         <Field label="Auslösendes Ereignis (Datum)" hint={preset.trigger}>
-          <DatumsFeld value={trigger} onChange={setTrigger} className={inputCls} />
+          <DatumsFeld value={trigger} onChange={(_, v) => setTrigger(v)} className={inputCls} />
         </Field>
       </div>
 

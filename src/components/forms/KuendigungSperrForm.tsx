@@ -17,6 +17,7 @@ import { KuendigungTimeline } from '../KuendigungTimeline';
 import { SperrtageZaehler } from '../SperrtageZaehler';
 import { SperrereignisseEditor } from './SperrereignisseEditor';
 import { ArbeitstageFeld } from './ArbeitstageFeld';
+import { kuendigungFehler, probezeitHinweis, sichtbareEingaben, zahlenFehler } from './kuendigungEingaben';
 import { arbeitstageText, STANDARD_ARBEITSTAGE } from '../../lib/kuendigungsfristProbezeit';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import { datumOderStrich } from '../ui/datumText';
@@ -39,16 +40,6 @@ const DEFAULTS: SperrfristenInput = {
   arbeitstageWoche: [1, 2, 3, 4, 5],
   sperrereignisse: [],
 };
-
-// §6 Eingabevalidierung
-function validiere(f: SperrfristenInput): string[] {
-  const fehler: string[] = [];
-  if (f.zugangKuendigung < f.vertragsbeginn) fehler.push('Zugang der Kündigung liegt vor dem Vertragsbeginn.');
-  (f.sperrereignisse ?? []).forEach((e, i) => {
-    if (e.bis < e.von) fehler.push(`Sperrereignis ${i + 1}: «Bis» liegt vor «Von».`);
-  });
-  return fehler;
-}
 
 // Typen-Katalog + Editor-Markup leben seit 6.6.2026 im geteilten
 // SperrereignisseEditor (§10) — genutzt auch von der Vorlagen-Maske
@@ -83,10 +74,12 @@ export function KuendigungSperrForm({ onBeendigung }: {
   };
 
   // Live-Berechnung – EIN kohärentes Ergebnis (Kündigungsfrist inkl. Sperrfristen).
-  const fehler = validiere(form);
+  const sichtbar = sichtbareEingaben(form);
+  const zahlen = zahlenFehler(form);
+  const fehler = kuendigungFehler(form);
   let gesamt: SperrfristenErgebnis | null = null;
   if (fehler.length === 0) {
-    try { gesamt = berechneSperrfristen(form); } catch { gesamt = null; }
+    try { gesamt = berechneSperrfristen(sichtbar); } catch { gesamt = null; }
   }
   const hatEreignisse = (form.sperrereignisse ?? []).length > 0;
 
@@ -108,7 +101,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
   // FAHRPLAN-PRAXIS 1.2: Mandats-Referenz für den PDF-Kopf (optional).
   const [aktenzeichen, setAktenzeichen] = useState('');
   // Geteilte Permalink-Closure für «Link teilen» UND Kalender-Eintrag (§5).
-  const kspQuery = () => permalinkKodieren(KSP_LINK_SPEC, form as SperrfristenInput & Record<string, unknown>);
+  const kspQuery = () => permalinkKodieren(KSP_LINK_SPEC, sichtbar as SperrfristenInput & Record<string, unknown>);
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
     title: 'Kündigungs- und Sperrfristen',
@@ -143,11 +136,11 @@ export function KuendigungSperrForm({ onBeendigung }: {
         text={KSP_DISCLAIMER} />
       <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
         <Field label="Vertragsbeginn">
-          <DatumsFeld value={form.vertragsbeginn} onChange={(v) => set('vertragsbeginn', v)} className={inputCls} />
+          <DatumsFeld value={form.vertragsbeginn} onChange={(_, v) => set('vertragsbeginn', v)} className={inputCls} />
         </Field>
 
         <Field label="Zugang der Kündigung (Empfänger)" hint="Stichtag für Dienstjahr und Sperrfrist-Prüfung">
-          <DatumsFeld value={form.zugangKuendigung} onChange={(v) => set('zugangKuendigung', v)} className={inputCls} />
+          <DatumsFeld value={form.zugangKuendigung} onChange={(_, v) => set('zugangKuendigung', v)} className={inputCls} />
         </Field>
 
         <Field label="Kündigende Partei">
@@ -157,7 +150,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
           </select>
         </Field>
 
-        <Field label="Probezeit (Monate)" hint="0 = keine Probezeit, max. 3 Monate">
+        <Field label="Probezeit (Monate)" hint={probezeitHinweis(form.probezeitMonate)} fehlt={zahlen.probezeit}>
           <input
             type="number" inputMode="decimal" min={0} max={3} step={1}
             value={form.probezeitMonate}
@@ -174,7 +167,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
           </Field>
         )}
 
-        <Field label="Abweichende Frist (Monate)" optional hint="§3.2 schriftlich/GAV; ≥ 1 Monat gilt (auch kürzer)">
+        <Field label="Abweichende Frist (Monate)" optional fehlt={zahlen.frist} hint="§3.2 schriftlich/GAV; ≥ 1 Monat gilt (auch kürzer)">
           <input
             type="number" inputMode="decimal" min={0} step={0.5}
             value={form.abweichendeFristMonate ?? ''}
@@ -198,7 +191,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
         )}
 
         {form.kuendigendePartei === 'arbeitgeber' && (
-          <Field label="Urlaub des andern Elternteils (Art. 329g) – nicht bezogene Tage" optional hint="Art. 335c Abs. 3 OR (vormals Vaterschaftsurlaub), verlängert die Frist taggenau">
+          <Field label="Urlaub des andern Elternteils (Art. 329g) – nicht bezogene Tage" optional fehlt={zahlen.urlaub} hint="Art. 335c Abs. 3 OR (vormals Vaterschaftsurlaub), verlängert die Frist taggenau">
             <input
               type="number" inputMode="decimal" min={0} step={1}
               value={form.vaterschaftsurlaubResttage ?? ''}
@@ -224,7 +217,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
       </div>
 
       {/* Sperrereignisse — geteilter Editor (verhaltensneutral extrahiert, §10) */}
-      <SperrereignisseEditor
+      <SperrereignisseEditor unmoeglicheDaten
         wert={form.sperrereignisse ?? []}
         onChange={(liste) => set('sperrereignisse', liste)}
         hinweis={form.kuendigendePartei === 'arbeitnehmer' ? 'nur bei Arbeitgeberkündigung relevant' : undefined}

@@ -7,6 +7,8 @@
 // validiert — Ungültiges wird stillschweigend weggelassen (die Engines
 // validieren ohnehin erneut).
 
+import { ISO_DATUM_RE } from './datumsUtils';
+
 type PermalinkFeld<V> =
   // leer: '' wird als «p=» geschrieben (geleertes Feld), sonst fehlte es und beim Öffnen stünde der Vorgabewert da.
   | { p: string; typ: 'str'; gueltig?: (v: string) => boolean; leer?: boolean }
@@ -21,6 +23,9 @@ export type PermalinkSpec<T> = { [K in keyof T & string]?: PermalinkFeld<T[K]> }
  *  «2026-02-30» passierte den Wächter). Logik lebt in datumsUtils
  *  (/simplify Reuse#3) — hier nur der Spec-übliche Name. */
 export { istGueltigesISO as istISO } from './datumsUtils';
+
+/** Datumseingabe eines Formulars, auch eine unmögliche («2026-02-31»): Das Feld meldet sie beim Neuladen wieder. */
+export const istDatumsEingabe = (v: string) => ISO_DATUM_RE.test(v);
 
 const KANTONE_GUELTIG = new Set(['AG', 'AI', 'AR', 'BE', 'BL', 'BS', 'FR', 'GE', 'GL', 'GR', 'JU', 'LU', 'NE', 'NW', 'OW', 'SG', 'SH', 'SO', 'SZ', 'TG', 'TI', 'UR', 'VD', 'VS', 'ZG', 'ZH']);
 export const istKanton = (v: string) => KANTONE_GUELTIG.has(v);

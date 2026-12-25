@@ -19,7 +19,7 @@ import { ErgebnisExport } from '../ErgebnisExport';
 import { LinkTeilenButton } from '../LinkTeilenButton';
 import { BegruendungSlot } from '../BegruendungSlot';
 import { fristbeginnZusatz } from '../../lib/begruendung';
-import { permalinkKodieren } from '../../lib/permalink';
+import { permalinkKodieren, istISO } from '../../lib/permalink';
 import { usePermalinkFelder, useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { useAdresse } from '../../hooks/useAdresse';
 import { SCHKG_LINK_SPEC, type SchkgLink } from '../../lib/rechnerPermalinks';
@@ -199,10 +199,10 @@ export function SchkgFristenForm({ oben, wahl }: {
   const istInfo = !!aktiv?.infoOnly;
 
   const fehler: string[] = [];
-  if (!form.ereignis) fehler.push('Bitte ein auslösendes Ereignis (Datum) angeben.');
-  if (hemmungAn && (!hemmung.von || !hemmung.bis)) fehler.push('Hemmung: Start- und Enddatum des hemmenden Verfahrens angeben.');
-  if (!hemmungSichtbar.hemmung2Von !== !hemmungSichtbar.hemmung2Bis) fehler.push('Hemmung, 2. Zeitraum: Start- und Enddatum angeben oder beide leer lassen.');
-  if (rechtsstillstand.an && (!rechtsstillstand.von || !rechtsstillstand.bis)) fehler.push('Rechtsstillstand: Start- und Enddatum angeben.');
+  if (!istISO(form.ereignis)) fehler.push('Bitte ein auslösendes Ereignis (Datum) angeben.');
+  if (hemmungAn && (!istISO(hemmung.von) || !istISO(hemmung.bis))) fehler.push('Hemmung: Start- und Enddatum des hemmenden Verfahrens angeben.');
+  if ((hemmungSichtbar.hemmung2Von || hemmungSichtbar.hemmung2Bis) && !(istISO(hemmung.von2) && istISO(hemmung.bis2))) fehler.push('Hemmung, 2. Zeitraum: Start- und Enddatum angeben oder beide leer lassen.');
+  if (rechtsstillstand.an && (!istISO(rechtsstillstand.von) || !istISO(rechtsstillstand.bis))) fehler.push('Rechtsstillstand: Start- und Enddatum angeben.');
 
   // Berechnung
   type Ausgabe = { titel: string; natur: SchkgFristnatur; ergebnis: SchkgErgebnis };
@@ -311,7 +311,7 @@ export function SchkgFristenForm({ oben, wahl }: {
       {/* Eingaben */}
       <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
         <Field label="Auslösendes Ereignis (Datum)" hint={form.ausloeser}>
-          <DatumsFeld value={form.ereignis} onChange={(v) => set('ereignis', v)} className={inputCls} />
+          <DatumsFeld value={form.ereignis} onChange={(_, v) => set('ereignis', v)} className={inputCls} />
         </Field>
 
         {/* ZWEI Controls in EINEM Field: die sichtbare Beschriftung «Fristtyp
@@ -379,17 +379,17 @@ export function SchkgFristenForm({ oben, wahl }: {
           {hemmungAn && (
             <div className="flex flex-wrap gap-2 items-center pl-6">
               <span className="text-body-s text-ink-500">{hemmungRegel.zeitraum1}</span>
-              <DatumsFeld value={hemmung.von} onChange={(v) => setHemmung((s) => ({ ...s, von: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
+              <DatumsFeld value={hemmung.von} onChange={(_, v) => setHemmung((s) => ({ ...s, von: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
               <span className="text-body-s text-ink-500">bis</span>
-              <DatumsFeld value={hemmung.bis} onChange={(v) => setHemmung((s) => ({ ...s, bis: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
+              <DatumsFeld value={hemmung.bis} onChange={(_, v) => setHemmung((s) => ({ ...s, bis: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
             </div>
           )}
           {hemmungAn && hemmungRegel.zeitraum2 && (
             <div className="flex flex-wrap gap-2 items-center pl-6">
               <span className="text-body-s text-ink-500">{hemmungRegel.zeitraum2}</span>
-              <DatumsFeld value={hemmung.von2} onChange={(v) => setHemmung((s) => ({ ...s, von2: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
+              <DatumsFeld value={hemmung.von2} onChange={(_, v) => setHemmung((s) => ({ ...s, von2: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
               <span className="text-body-s text-ink-500">bis</span>
-              <DatumsFeld value={hemmung.bis2} onChange={(v) => setHemmung((s) => ({ ...s, bis2: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
+              <DatumsFeld value={hemmung.bis2} onChange={(_, v) => setHemmung((s) => ({ ...s, bis2: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
             </div>
           )}
         </div>
@@ -401,9 +401,9 @@ export function SchkgFristenForm({ oben, wahl }: {
         {rechtsstillstand.an && (
           <div className="flex flex-wrap gap-2 items-center pl-6">
             <span className="text-body-s text-ink-500">von</span>
-            <DatumsFeld value={rechtsstillstand.von} onChange={(v) => setRechtsstillstand((s) => ({ ...s, von: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
+            <DatumsFeld value={rechtsstillstand.von} onChange={(_, v) => setRechtsstillstand((s) => ({ ...s, von: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
             <span className="text-body-s text-ink-500">bis</span>
-            <DatumsFeld value={rechtsstillstand.bis} onChange={(v) => setRechtsstillstand((s) => ({ ...s, bis: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
+            <DatumsFeld value={rechtsstillstand.bis} onChange={(_, v) => setRechtsstillstand((s) => ({ ...s, bis: v }))} className={inputCls} wrapperClassName="w-full sm:w-44" />
           </div>
         )}
       </div>

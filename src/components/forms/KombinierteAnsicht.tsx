@@ -1,4 +1,4 @@
-import { Checkbox, Field, inputCls } from '../vorlagen/ui';
+import { BeruehrtRahmen, Checkbox, FehlerBox, Field, inputCls } from '../vorlagen/ui';
 import { ErgebnisBlock } from '../ErgebnisBlock';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { useState } from 'react';
@@ -17,6 +17,11 @@ import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import { SperrereignisseEditor } from './SperrereignisseEditor';
 import { ArbeitstageFeld } from './ArbeitstageFeld';
+import { kuendigungFehler, probezeitHinweis, sichtbareEingaben, zahlenFehler } from './kuendigungEingaben';
+import { istISO, permalinkKodieren } from '../../lib/permalink';
+import { KOMBI_LINK_SPEC } from '../../lib/rechnerPermalinks';
+import { useAdresse } from '../../hooks/useAdresse';
+import { usePermalinkFelder, useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { arbeitstageText, STANDARD_ARBEITSTAGE } from '../../lib/kuendigungsfristProbezeit';
 
 // RL-13 PR 2 (UI-05, §5/§10): die frühere Kopie des Typen-Katalogs und des
@@ -43,31 +48,42 @@ const DEFAULTS: ArbeitsrechtInput = {
 };
 
 export function KombinierteAnsicht({ startwerte }: {
-  /** Vorbelegung (Render-Tests, spätere Permalinks); überschreibt die Demo-DEFAULTS. */
+  /** Vorbelegung (Render-Tests); überschreibt die Demo-DEFAULTS und die Adresse. */
   startwerte?: Partial<ArbeitsrechtInput>;
 } = {}) {
   // Standard-Kanton (Einstellungen) als Default – konsistent zu den
   // Schwesterformularen (Auftrag David); DEFAULTS.kanton ist nur Fallback.
-  const [form, setForm] = useState<ArbeitsrechtInput>(() => ({ ...DEFAULTS, kanton: getStandardKanton(), ...startwerte }));
+  const ausLink = usePermalinkFelder(KOMBI_LINK_SPEC);
+  const [form, setForm] = useState<ArbeitsrechtInput>(() => ({ ...DEFAULTS, kanton: getStandardKanton(), ...ausLink, ...startwerte }));
   const pk = usePaneKlasse();
 
   const set = <K extends keyof ArbeitsrechtInput>(k: K, v: ArbeitsrechtInput[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
 
   // Live-Berechnung – B+C als EIN kohärentes Ergebnis (Sperrfristen integrieren die Kündigungsfrist).
+  const sichtbar = sichtbareEingaben(form);
+  const zahlen = zahlenFehler(form);
+  const auf = form.arbeitsunfaehigkeitProzent ?? 100;
+  const fehlerBC = kuendigungFehler(form);
+  const fehlerA: string[] = []; // hindert nur die Lohnfortzahlung
+  if (form.verhinderungBeginn) { // leer: ohne Lohnfortzahlung
+    if (!istISO(form.verhinderungBeginn)) fehlerA.push('Beginn der Verhinderung: Dieses Datum gibt es nicht.');
+    else if (istISO(form.vertragsbeginn) && form.verhinderungBeginn < form.vertragsbeginn) fehlerA.push('Beginn der Verhinderung liegt vor dem Vertragsbeginn.');
+    if (auf <= 0 || auf > 100) fehlerA.push('Arbeitsunfähigkeit muss zwischen 1 und 100 % liegen.');
+  }
   const ergebnisse: { lohnfortzahlung?: ReturnType<typeof berechneLohnfortzahlung>; kuendigung?: SperrfristenErgebnis } = {};
   try {
-    if (form.verhinderungBeginn) {
+    if (form.verhinderungBeginn && istISO(form.vertragsbeginn) && fehlerA.length === 0) {
       ergebnisse.lohnfortzahlung = berechneLohnfortzahlung({
         vertragsbeginn: form.vertragsbeginn,
         verhinderungBeginn: form.verhinderungBeginn,
-        arbeitsunfaehigkeitProzent: form.arbeitsunfaehigkeitProzent ?? 100,
+        arbeitsunfaehigkeitProzent: auf,
         kanton: form.kanton ?? getStandardKanton(),
         ktgGleichwertigVorhanden: form.ktgGleichwertigVorhanden ?? false,
         monatslohnBrutto: form.monatslohnBrutto,
       });
     }
-    ergebnisse.kuendigung = berechneSperrfristen(form);
+    if (fehlerBC.length === 0) ergebnisse.kuendigung = berechneSperrfristen(sichtbar);
   } catch { /* unvollständige Eingabe – Ergebnis ausgelassen */ }
 
   const abschnitte = [
@@ -108,7 +124,13 @@ export function KombinierteAnsicht({ startwerte }: {
         : ''),
   };
 
+  const kombiQuery = () => permalinkKodieren(KOMBI_LINK_SPEC, sichtbar as ArbeitsrechtInput & Record<string, unknown>);
+  const hatErgebnis = !!(ergebnisse.lohnfortzahlung || ergebnisse.kuendigung);
+  useAdresse(hatErgebnis ? null : kombiQuery()); // sonst schreibt «Link teilen»
+  const standAusAdresse = useStandAusAdresse();
+
   return (
+    <BeruehrtRahmen start={standAusAdresse}>
     <div className="space-y-6 lc-rechner-spalten">
       <PflichtDisclaimer
         kurz="Drei Teilberechnungen (Lohnfortzahlung · Kündigungsfrist · Sperrfristen) mit gemeinsamen Eingaben; Stichtage je Modul verschieden." />
@@ -132,13 +154,13 @@ export function KombinierteAnsicht({ startwerte }: {
               programmatische Verknüpfung — beim zusammengesetzten DatumsFeld
               per aria-labelledby, bei den nativen Controls per htmlFor. */}
           <Field label="Vertragsbeginn">
-            <DatumsFeld value={form.vertragsbeginn} onChange={(v) => set('vertragsbeginn', v)} className={inputCls} />
+            <DatumsFeld value={form.vertragsbeginn} onChange={(_, v) => set('vertragsbeginn', v)} className={inputCls} />
           </Field>
           <Field label={<>Zugang Kündigung <span className="text-ink-500 font-normal">(Stichtag B/C)</span></>}>
-            <DatumsFeld value={form.zugangKuendigung} onChange={(v) => set('zugangKuendigung', v)} className={inputCls} />
+            <DatumsFeld value={form.zugangKuendigung} onChange={(_, v) => set('zugangKuendigung', v)} className={inputCls} />
           </Field>
           <Field label={<>Beginn Verhinderung <span className="text-ink-500 font-normal">(Stichtag A)</span></>}>
-            <DatumsFeld value={form.verhinderungBeginn ?? ''} onChange={(v) => set('verhinderungBeginn', v)} className={inputCls} />
+            <DatumsFeld value={form.verhinderungBeginn ?? ''} onChange={(_, v) => set('verhinderungBeginn', v)} className={inputCls} />
           </Field>
         </div>
 
@@ -159,7 +181,7 @@ export function KombinierteAnsicht({ startwerte }: {
           <input type="number" inputMode="decimal" min={1} max={100} value={form.arbeitsunfaehigkeitProzent ?? 100} onChange={(e) => set('arbeitsunfaehigkeitProzent', Number(e.target.value))} className={inputCls} />
         </Field>
 
-        <Field label="Probezeit (Monate)">
+        <Field label="Probezeit (Monate)" hint={probezeitHinweis(form.probezeitMonate)} fehlt={zahlen.probezeit}>
           <input type="number" inputMode="decimal" min={0} max={3} value={form.probezeitMonate} onChange={(e) => set('probezeitMonate', Number(e.target.value))} className={inputCls} />
         </Field>
 
@@ -188,7 +210,7 @@ export function KombinierteAnsicht({ startwerte }: {
           </div>
         </Field>
 
-        <Field label="Abweichende Frist (Monate)" optional hint="§3.2 schriftlich/GAV; ≥ 1 Monat gilt (auch kürzer)">
+        <Field label="Abweichende Frist (Monate)" optional fehlt={zahlen.frist} hint="§3.2 schriftlich/GAV; ≥ 1 Monat gilt (auch kürzer)">
           <input
             type="number" inputMode="decimal" min={0} step={0.5}
             value={form.abweichendeFristMonate ?? ''}
@@ -212,7 +234,7 @@ export function KombinierteAnsicht({ startwerte }: {
         )}
 
         {form.kuendigendePartei === 'arbeitgeber' && (
-          <Field label="Urlaub des andern Elternteils (Art. 329g) – nicht bezogene Tage" optional hint="Art. 335c Abs. 3 OR (vormals Vaterschaftsurlaub), verlängert die Frist taggenau">
+          <Field label="Urlaub des andern Elternteils (Art. 329g) – nicht bezogene Tage" optional fehlt={zahlen.urlaub} hint="Art. 335c Abs. 3 OR (vormals Vaterschaftsurlaub), verlängert die Frist taggenau">
             <input
               type="number" inputMode="decimal" min={0} step={1}
               value={form.vaterschaftsurlaubResttage ?? ''}
@@ -225,12 +247,15 @@ export function KombinierteAnsicht({ startwerte }: {
       </div>
 
       {/* Sperrereignisse — geteilter Editor (RL-13 PR 2, §10) */}
-      <SperrereignisseEditor
+      <SperrereignisseEditor unmoeglicheDaten
         wert={form.sperrereignisse ?? []}
         onChange={(liste) => set('sperrereignisse', liste)}
         hinweis={form.kuendigendePartei === 'arbeitnehmer' ? 'nur bei Arbeitgeberkündigung relevant' : undefined}
       />
 
+      <FehlerBox fehler={[...fehlerBC, ...fehlerA]} />
+
+      {hatErgebnis && (
       <ErgebnisBlock>
       {ergebnisse.kuendigung?.status === 'nichtig' && (
         <div role="alert" className="lc-notice-danger">
@@ -276,9 +301,11 @@ export function KombinierteAnsicht({ startwerte }: {
         {ergebnisse.kuendigung?.sperrtage && ergebnisse.kuendigung.sperrtage.length > 0 && (
           <SperrtageZaehler sperrtage={ergebnisse.kuendigung.sperrtage} />
         )}
-        <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig} />
+        <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig} query={kombiQuery} />
       </div>
       </ErgebnisBlock>
+      )}
     </div>
+    </BeruehrtRahmen>
   );
 }

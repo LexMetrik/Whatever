@@ -224,7 +224,7 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
       case 'klagebewilligung': return { ereignis, kanton, zustellung, mietOderPacht };
       case 'erbgang': return { ereignis, kanton, zustellung, erbenstellung };
       case 'agkuendigung': return { ereignis, zustellung };
-      default: return { ereignis, kanton, zustellung, vermoegensrechtlich, streitwertCHF: streitwert ?? undefined, verfahren, familienSummarsache, mietOderArbeit, nurDispositiv };
+      default: return { ereignis, kanton, zustellung, vermoegensrechtlich, streitwertCHF: streitwert ?? undefined, verfahren, familienSummarsache: verfahren === 'summarisch' && familienSummarsache, mietOderArbeit, nurDispositiv };
     }
   };
 
@@ -248,7 +248,7 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
         {ereignis === 'vermieterkuendigung' ? (
           <>
             <Field label="Ereignisdatum" hint="Empfang der Kündigung (absolute Empfangstheorie)">
-              <DatumsFeld value={zugang} onChange={setZugang} aria-label="Empfang der Kündigung" />
+              <DatumsFeld value={zugang} onChange={(_, v) => setZugang(v)} aria-label="Empfang der Kündigung" />
             </Field>
             <Field label="Mietobjekt">
               <select value={objekt} onChange={(e) => setObjekt(e.target.value as VermieterkuendigungSpiegelInput['objekt'])} className={inputCls}>
@@ -270,7 +270,7 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
         ) : ereignis === 'zivilentscheid' ? (
           <>
             <Field label="Ereignisdatum" hint={nurDispositiv ? 'Eröffnung des Dispositivs' : 'Zustellung des begründeten Entscheids'}>
-              <DatumsFeld value={zustellung} onChange={setZustellung} aria-label="Zustellung des Entscheids" />
+              <DatumsFeld value={zustellung} onChange={(_, v) => setZustellung(v)} aria-label="Zustellung des Entscheids" />
             </Field>
             <Field label="Verfahren" hint="summarisch: 10 Tage, kein Stillstand (Art. 145 Abs. 2 lit. b ZPO)">
               <select value={verfahren} onChange={(e) => setVerfahren(e.target.value as 'ordentlich_vereinfacht' | 'summarisch')} className={inputCls}>
@@ -308,7 +308,7 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
                 : ereignis === 'agkuendigung' ? 'Beendigung des Arbeitsverhältnisses — im Sperrfristen-Rechner berechnen'
                 : erbenstellung === 'gesetzlich' ? 'Kenntnis vom Tod des Erblassers (Art. 567 Abs. 2 ZGB)'
                 : 'Zugang der amtlichen Mitteilung von der Verfügung (Art. 567 Abs. 2 ZGB)'}>
-              <DatumsFeld value={zustellung} onChange={setZustellung} aria-label="Ereignisdatum" />
+              <DatumsFeld value={zustellung} onChange={(_, v) => setZustellung(v)} aria-label="Ereignisdatum" />
             </Field>
             {ereignis === 'klagebewilligung' && (
               <Field label="Streitsache">

@@ -17,11 +17,13 @@ import { SPERREREIGNIS_TYPEN, MIT_NIEDERKUNFT, sperrereignisEntfernen, sperrerei
 // Typen-Katalog + Entfernen-Helfer: sperrereignisseShared.ts (react-refresh-
 // Regel: Komponenten-Dateien exportieren nur Komponenten — Logik-Check 6.6.2026).
 
-export function SperrereignisseEditor({ wert, onChange, hinweis }: {
+export function SperrereignisseEditor({ wert, onChange, hinweis, unmoeglicheDaten = false }: {
   wert: Sperrereignis[];
   onChange: (liste: Sperrereignis[]) => void;
   /** Optionaler Zusatz neben dem Titel (z. B. «nur bei Arbeitgeberkündigung relevant»). */
   hinweis?: string;
+  /** Unmögliche Daten («31.02.») weitergeben statt leeren; der Aufrufer meldet sie selbst (kuendigungEingaben.ts). */
+  unmoeglicheDaten?: boolean;
 }) {
   const pk = usePaneKlasse();
   const update = (i: number, patch: Partial<Sperrereignis>) => {
@@ -62,15 +64,15 @@ export function SperrereignisseEditor({ wert, onChange, hinweis }: {
                 die 6-Monats-Kappung des Art. 329i OR läuft ab Beginn der
                 RAHMENFRIST, nicht zwingend ab Urlaubsbeginn. */}
             <Field label={e.typ === 'betreuungsurlaub' ? 'Von (Beginn der Rahmenfrist)' : 'Von'}>
-              <DatumsFeld value={e.von} onChange={(v) => update(i, { von: v })} className={inputCls} />
+              <DatumsFeld value={e.von} onChange={(iso, eingabe) => update(i, { von: unmoeglicheDaten ? eingabe : iso })} className={inputCls} />
             </Field>
             <Field label="Bis">
-              <DatumsFeld value={e.bis} onChange={(v) => update(i, { bis: v })} className={inputCls} />
+              <DatumsFeld value={e.bis} onChange={(iso, eingabe) => update(i, { bis: unmoeglicheDaten ? eingabe : iso })} className={inputCls} />
             </Field>
           </div>
           {MIT_NIEDERKUNFT.includes(e.typ) && (
             <Field label="Niederkunft" optional>
-              <DatumsFeld value={e.niederkunft ?? ''} onChange={(v) => update(i, { niederkunft: v })} className={inputCls} />
+              <DatumsFeld value={e.niederkunft ?? ''} onChange={(iso, eingabe) => update(i, { niederkunft: unmoeglicheDaten ? eingabe : iso })} className={inputCls} />
             </Field>
           )}
           {e.typ === 'schwangerschaft' && (

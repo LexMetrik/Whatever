@@ -11,7 +11,7 @@ import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
-import { permalinkKodieren, permalinkLesen, istISO, istKanton, einerVon, type PermalinkSpec } from '../../lib/permalink';
+import { permalinkKodieren, permalinkLesen, istISO, istDatumsEingabe, istKanton, einerVon, type PermalinkSpec } from '../../lib/permalink';
 import { useAdresse } from '../../hooks/useAdresse';
 import { useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { FristenKalender } from '../FristenKalender';
@@ -64,12 +64,20 @@ const DEFAULTS: LohnfortzahlungInput = {
 // §6 Eingabevalidierung
 function validiere(f: LohnfortzahlungInput): string[] {
   const fehler: string[] = [];
+  if (!istISO(f.vertragsbeginn)) fehler.push('Vertragsbeginn: Bitte ein Datum angeben.');
+  if (!istISO(f.verhinderungBeginn)) fehler.push('Beginn der Verhinderung: Bitte ein Datum angeben.');
+  if (f.verhinderungEnde && !istISO(f.verhinderungEnde)) fehler.push('Ende der Verhinderung: Dieses Datum gibt es nicht.');
+  if (f.arbeitsverhaeltnisEnde && !istISO(f.arbeitsverhaeltnisEnde)) fehler.push('Ende des Arbeitsverhältnisses: Dieses Datum gibt es nicht.');
+  if (fehler.length > 0) return fehler;
   if (f.verhinderungBeginn < f.vertragsbeginn) fehler.push('Beginn der Verhinderung liegt vor dem Vertragsbeginn.');
   if (f.verhinderungEnde && f.verhinderungEnde < f.verhinderungBeginn) fehler.push('Ende der Verhinderung liegt vor dem Beginn.');
   if (f.arbeitsunfaehigkeitProzent <= 0 || f.arbeitsunfaehigkeitProzent > 100) fehler.push('Arbeitsunfähigkeit muss zwischen 1 und 100 % liegen.');
   if (f.pensumProzent != null && (f.pensumProzent <= 0 || f.pensumProzent > 100)) fehler.push('Beschäftigungsgrad muss zwischen 1 und 100 % liegen.');
   if (f.monatslohnBrutto != null && f.monatslohnBrutto < 0) fehler.push('Monatslohn darf nicht negativ sein.');
-  if (f.bereitsBezogeneTageImDienstjahr != null && f.bereitsBezogeneTageImDienstjahr < 0) fehler.push('Bereits bezogene Tage dürfen nicht negativ sein.');
+  const keineGanzeZahl = (n: number | undefined) => n != null && !(Number.isInteger(n) && n >= 0);
+  if (keineGanzeZahl(f.bereitsBezogeneTageImDienstjahr)) fehler.push('Bereits bezogene Tage: nur ganze Tage, 0 oder mehr.');
+  if (keineGanzeZahl(f.anrechenbareVordienstzeitMonate)) fehler.push('Anrechenbare Vordienstzeit: nur ganze Monate, 0 oder mehr.');
+  if (f.vereinbarteKuendigungsfristMonate != null && f.vereinbarteKuendigungsfristMonate < 0) fehler.push('Vereinbarte Kündigungsfrist darf nicht negativ sein.');
   if (f.arbeitsverhaeltnisEnde && f.arbeitsverhaeltnisEnde < f.vertragsbeginn) fehler.push('Ende des Arbeitsverhältnisses liegt vor dem Vertragsbeginn.');
   return fehler;
 }
@@ -83,10 +91,10 @@ const BEISPIELE: { label: string; form: Partial<LohnfortzahlungInput> }[] = [
 
 // Permalink (FAHRPLAN-PRAXIS 1.3)
 const LF_LINK_SPEC: PermalinkSpec<LohnfortzahlungInput & Record<string, unknown>> = {
-  vertragsbeginn: { p: 'vb', typ: 'str', gueltig: istISO, leer: true },
-  verhinderungBeginn: { p: 'a', typ: 'str', gueltig: istISO, leer: true },
+  vertragsbeginn: { p: 'vb', typ: 'str', gueltig: istDatumsEingabe, leer: true },
+  verhinderungBeginn: { p: 'a', typ: 'str', gueltig: istDatumsEingabe, leer: true },
   verhinderungsgrund: { p: 'g', typ: 'str', gueltig: einerVon('krankheit', 'unfall', 'schwangerschaft', 'dienst', 'amt', 'uebrige') },
-  verhinderungEnde: { p: 've', typ: 'str', gueltig: istISO },
+  verhinderungEnde: { p: 've', typ: 'str', gueltig: istDatumsEingabe },
   arbeitsunfaehigkeitProzent: { p: 'au', typ: 'num' },
   pensumProzent: { p: 'pp', typ: 'num' },
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
@@ -94,7 +102,7 @@ const LF_LINK_SPEC: PermalinkSpec<LohnfortzahlungInput & Record<string, unknown>
   monatslohnBrutto: { p: 'ml', typ: 'num', gueltig: (n) => n >= 0 },
   // B3/B4-Fix 10.6.2026 (SHK-Abgleich): Vorabsenzen-Verrechnung + AV-Ende-Kappung
   bereitsBezogeneTageImDienstjahr: { p: 'bz', typ: 'num' },
-  arbeitsverhaeltnisEnde: { p: 'ave', typ: 'str', gueltig: istISO },
+  arbeitsverhaeltnisEnde: { p: 'ave', typ: 'str', gueltig: istDatumsEingabe },
   // Rechnen mit und fehlten in der Adresse; nur kodiert, wenn erfasst — übrige Links bleiben byte-gleich.
   vereinbarteKuendigungsfristMonate: { p: 'kf', typ: 'num' },
   anrechenbareVordienstzeitMonate: { p: 'vd', typ: 'num' },
@@ -117,6 +125,20 @@ function kalenderLabels(nachKarenz: boolean, grund: Verhinderungsgrund | undefin
   };
 }
 
+/** Was im Block «Erweiterte Eingaben» gewählt ist; steht zugeklappt in dessen Kopf. */
+const erweitertGewaehlt = (f: LohnfortzahlungInput): string[] => {
+  const tag = (iso: string) => iso.split('-').reverse().join('.');
+  return [
+    f.verhinderungEnde ? `Verhinderung bis ${tag(f.verhinderungEnde)}` : '',
+    f.bereitsBezogeneTageImDienstjahr != null ? `bereits bezogen ${f.bereitsBezogeneTageImDienstjahr} Tage` : '',
+    f.arbeitsverhaeltnisEnde ? `Arbeitsverhältnis bis ${tag(f.arbeitsverhaeltnisEnde)}` : '',
+    f.vereinbarteKuendigungsfristMonate != null ? `Kündigungsfrist ${f.vereinbarteKuendigungsfristMonate} Monate` : '',
+    f.anrechenbareVordienstzeitMonate != null ? `Vordienstzeit ${f.anrechenbareVordienstzeitMonate} Monate` : '',
+    f.befristetFest ? 'befristet über 3 Monate' : '',
+    f.dreizehnterMonatslohn ? '13. Monatslohn' : '',
+  ].filter(Boolean);
+};
+
 export function LohnfortzahlungForm() {
   const [form, setForm] = useState<LohnfortzahlungInput>(() => {
     // Standard-Kanton (Einstellungen) als Default; ein Permalink-Kanton geht
@@ -124,7 +146,8 @@ export function LohnfortzahlungForm() {
     try { return { ...DEFAULTS, kanton: getStandardKanton(), ...permalinkLesen(LF_LINK_SPEC, window.location.search) }; }
     catch { return { ...DEFAULTS, kanton: getStandardKanton() }; }
   });
-  const [erweitert, setErweitert] = useState(false);
+  const gewaehlt = erweitertGewaehlt(form);
+  const [erweitert, setErweitert] = useState(gewaehlt.length > 0); // trägt der Link solche Angaben, ist der Block offen
 
   const set = <K extends keyof LohnfortzahlungInput>(k: K, v: LohnfortzahlungInput[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
@@ -134,10 +157,11 @@ export function LohnfortzahlungForm() {
 
   const ladeBeispiel = (b: Partial<LohnfortzahlungInput>) => setForm({ ...DEFAULTS, ...b });
 
-  // Live-Berechnung
+  // Live-Berechnung. Die KTG-Checkliste steht nur beim KTG-Regime da, sonst zählt sie nirgends.
+  const sichtbar: LohnfortzahlungInput = form.ktgGleichwertigVorhanden ? form : { ...form, ktgKriterien: undefined };
   const fehler = validiere(form);
   let ergebnis: ReturnType<typeof berechneLohnfortzahlung> | null = null;
-  if (fehler.length === 0) { try { ergebnis = berechneLohnfortzahlung(form); } catch { ergebnis = null; } }
+  if (fehler.length === 0) { try { ergebnis = berechneLohnfortzahlung(sichtbar); } catch { ergebnis = null; } }
 
   const eingaben = {
     'Vertragsbeginn': form.vertragsbeginn,
@@ -169,7 +193,7 @@ export function LohnfortzahlungForm() {
       'und vor Produktiveinsatz gegen die aktuelle kantonale Praxis abzugleichen.',
   };
 
-  const lfQuery = () => permalinkKodieren(LF_LINK_SPEC, form as LohnfortzahlungInput & Record<string, unknown>);
+  const lfQuery = () => permalinkKodieren(LF_LINK_SPEC, sichtbar as LohnfortzahlungInput & Record<string, unknown>);
   useAdresse(ergebnis ? null : lfQuery());
   const standAusAdresse = useStandAusAdresse();
 
@@ -185,11 +209,11 @@ export function LohnfortzahlungForm() {
       {/* Eingaben */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label="Vertragsbeginn">
-          <DatumsFeld value={form.vertragsbeginn} onChange={(v) => set('vertragsbeginn', v)} className={inputCls} />
+          <DatumsFeld value={form.vertragsbeginn} onChange={(_, v) => set('vertragsbeginn', v)} className={inputCls} />
         </Field>
 
         <Field label="Beginn der Arbeitsverhinderung" hint="Stichtag für Dienstjahr-Berechnung">
-          <DatumsFeld value={form.verhinderungBeginn} onChange={(v) => set('verhinderungBeginn', v)} className={inputCls} />
+          <DatumsFeld value={form.verhinderungBeginn} onChange={(_, v) => set('verhinderungBeginn', v)} className={inputCls} />
         </Field>
 
         <Field label="Verhinderungsgrund" hint="Steuert die Koordination mit Versicherungen (Art. 324b OR)">
@@ -306,14 +330,14 @@ export function LohnfortzahlungForm() {
         <button type="button" onClick={() => setErweitert(!erweitert)}
           aria-expanded={erweitert} aria-controls="lf-erweiterte-eingaben"
           className={`w-full flex items-center justify-between px-4 py-3 bg-surface hover:bg-brass-100 text-left ${erweitert ? '' : ''}`}>
-          <span className="text-body-s font-medium text-ink-700">Erweiterte Eingaben (Anspruch, DJ-übergreifend, Lohnbasis)</span>
+          <span className="text-body-s font-medium text-ink-700">Erweiterte Eingaben (Anspruch, DJ-übergreifend, Lohnbasis){!erweitert && gewaehlt.length > 0 && ` · gewählt: ${gewaehlt.join(', ')}`}</span>
           <span className="text-ink-500" aria-hidden="true">{erweitert ? '▲' : '▼'}</span>
         </button>
         {erweitert && (
           <div id="lf-erweiterte-eingaben" className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Ende der Verhinderung" optional hint="§2.1 für DJ-übergreifende Verhinderung (zwei Kredite)">
               <DatumsFeld value={form.verhinderungEnde ?? ''} className={inputCls}
-                onChange={(v) => set('verhinderungEnde', v || undefined)} />
+                onChange={(_, v) => set('verhinderungEnde', v || undefined)} />
             </Field>
             <Field label="Bereits bezogene Tage im laufenden Dienstjahr" optional hint="frühere Absenzen verbrauchen das Kontingent (SHK Art. 324a N 52)">
               <input type="number" inputMode="decimal" min={0} className={inputCls} placeholder="0"
@@ -322,7 +346,7 @@ export function LohnfortzahlungForm() {
             </Field>
             <Field label="Ende des Arbeitsverhältnisses" optional hint="Lohnfortzahlung endet mit dem AV (BGE 127 III 318); KTG-Nachdeckung prüfen">
               <DatumsFeld value={form.arbeitsverhaeltnisEnde ?? ''} className={inputCls}
-                onChange={(v) => set('arbeitsverhaeltnisEnde', v || undefined)} />
+                onChange={(_, v) => set('arbeitsverhaeltnisEnde', v || undefined)} />
             </Field>
             <Field label="Vereinbarte Kündigungsfrist (Monate)" optional hint="§2.2 > 3 Monate → Anspruch ab Tag 1">
               <input type="number" inputMode="decimal" min={0} className={inputCls} placeholder="Leer = Standard"

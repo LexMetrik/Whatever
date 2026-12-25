@@ -77,6 +77,17 @@ export const beruehre = (e: Element | undefined) => act(async () => { const r = 
 export const klickEl = (d: Dom, e: Element) => act(async () => { e.dispatchEvent(new d.defaultView.Event('click', { bubbles: true })); });
 export const knopf = (d: Dom, t: string) => [...d.querySelectorAll('button')].find((x) => x.textContent?.trim() === t);
 export const klick = (d: Dom, t: string) => klickEl(d, knopf(d, t)!);
+const AUSGABE = '[data-ergebnisplatz], [data-fehlerbox], pre, code';
+const texte = (e: Element, ohne: (x: Element) => boolean): string[] => (ohne(e) ? [] : [...e.childNodes].flatMap((n) => (n.nodeType === 3 ? [n.textContent!] : texte(n as Element, ohne))));
+/** Was als Eingabe dasteht (Felder, gewählte Knöpfe, Text samt Kopf zugeklappter Blöcke) und was daraus folgt. */
+export const eingabeUndAusgabe = (wurzel: Element, felder: Element[], ohne: (x: Element) => boolean = () => false) => ({
+  eingabe: JSON.stringify([
+    felder.map((e) => props(e).checked ?? wert(e)),
+    [...wurzel.querySelectorAll('button')].filter((b) => !ohne(b) && !b.closest(AUSGABE) && [b.getAttribute('aria-pressed'), b.getAttribute('aria-selected')].includes('true')).map((b) => b.textContent),
+    texte(wurzel, (x) => ohne(x) || x.matches(AUSGABE)),
+  ]),
+  ausgabe: [...wurzel.querySelectorAll(AUSGABE)].filter((e) => !ohne(e) && !e.closest('[aria-label="Ereignis-Fristen"]')).map((e) => e.textContent),
+});
 export const mitOption = (d: Dom, wert: string) => [...d.querySelectorAll(`select option[value="${wert}"]`)].map((o) => o.parentElement!);
 export const oben = {
   regime: async (d: Dom, code: Ferien) => {

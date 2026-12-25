@@ -22,7 +22,7 @@ import { fristbeginnZusatz } from '../../lib/begruendung';
 import { IcsExportButton } from '../IcsExportButton';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { KANTONE } from '../../lib/kantone';
-import { permalinkKodieren } from '../../lib/permalink';
+import { permalinkKodieren, istISO } from '../../lib/permalink';
 import { usePermalinkFelder, useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { useAdresse } from '../../hooks/useAdresse';
 import { ALLG_HILFE_LINK_SPEC } from '../../lib/rechnerPermalinks';
@@ -168,21 +168,22 @@ export function AllgemeineFristForm({ oben, wahl }: {
   // P1.3 Validierung (sichtbare Meldungen statt stillem Verhalten)
   const fehler: string[] = [];
   if (tab === 'frist') {
-    if (!form.start) fehler.push('Startdatum angeben.');
+    if (!istISO(form.start)) fehler.push('Startdatum angeben.');
     if (!Number.isInteger(form.laenge) || form.laenge <= 0) fehler.push('Fristlänge muss eine ganze Zahl grösser 0 sein.');
   }
   if (tab === 'rueckwaerts') {
-    if (!rueck.stichtag) fehler.push('Stichtag angeben.');
+    if (!istISO(rueck.stichtag)) fehler.push('Stichtag angeben.');
     if (!Number.isInteger(rueck.laenge) || rueck.laenge <= 0) fehler.push('Fristlänge muss eine ganze Zahl grösser 0 sein.');
   }
-  const bisVorVon = tab === 'zwischen' && von && bis && bis < von;
+  const bisVorVon = tab === 'zwischen' && istISO(von) && istISO(bis) && bis < von;
 
   // Live-Berechnung (rein; Fehler → keine Anzeige)
   const ergebnis: (Berechnungsergebnis & { resultat: AllgFristResult }) | null =
-    (() => { try { return allgemeineFristErgebnis(form); } catch { return null; } })();
+    (() => { if (!istISO(form.start)) return null; try { return allgemeineFristErgebnis(form); } catch { return null; } })();
 
   const rueckErgebnis: (Berechnungsergebnis & { resultat: AllgFristResult }) | null =
     (() => {
+      if (!istISO(rueck.stichtag)) return null;
       try {
         return rueckwaertsErgebnis({ ...rueck, feiertageBeruecksichtigen: rueck.verschiebung === 'vorverlegen', kanton: form.kanton });
       } catch { return null; }
@@ -194,7 +195,7 @@ export function AllgemeineFristForm({ oben, wahl }: {
   })();
 
   const zwischen: { kalendertage: number; werktageMoFr: number } | null =
-    (() => { try { return tageZwischen(von, bis); } catch { return null; } })();
+    (() => { if (!istISO(von) || !istISO(bis)) return null; try { return tageZwischen(von, bis); } catch { return null; } })();
 
   // FAHRPLAN-PRAXIS 1.2: Mandats-Referenz für den PDF-Kopf (optional).
   const [aktenzeichen, setAktenzeichen] = useState('');
@@ -346,7 +347,7 @@ export function AllgemeineFristForm({ oben, wahl }: {
 
           <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
             <Field label="Startdatum (auslösendes Ereignis)" hint={stpo ? 'zählt nicht mit – dies a quo non computatur (Art. 90 Abs. 1 StPO)' : 'zählt nicht mit – dies a quo non computatur (Art. 77 OR)'}>
-              <DatumsFeld value={form.start} onChange={(v) => aendere({ start: v })} className={inputCls} />
+              <DatumsFeld value={form.start} onChange={(_, v) => aendere({ start: v })} className={inputCls} />
             </Field>
             <div className="grid grid-cols-[7rem_1fr] gap-3">
               <Field label="Länge">
@@ -457,7 +458,7 @@ export function AllgemeineFristForm({ oben, wahl }: {
           )}
           <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
             <Field label="Stichtag / Termin" hint="bis zu dem die Frist gewahrt sein muss">
-              <DatumsFeld value={rueck.stichtag} onChange={(v) => setRueck((r) => ({ ...r, stichtag: v }))} className={inputCls} />
+              <DatumsFeld value={rueck.stichtag} onChange={(_, v) => setRueck((r) => ({ ...r, stichtag: v }))} className={inputCls} />
             </Field>
             <div className="grid grid-cols-[7rem_1fr] gap-3">
               <Field label="Länge">
@@ -525,8 +526,8 @@ export function AllgemeineFristForm({ oben, wahl }: {
             </p>
           )}
           <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
-            <Field label="Von"><DatumsFeld value={von} onChange={setVon} className={inputCls} /></Field>
-            <Field label="Bis"><DatumsFeld value={bis} onChange={setBis} className={inputCls} /></Field>
+            <Field label="Von"><DatumsFeld value={von} onChange={(_, v) => setVon(v)} className={inputCls} /></Field>
+            <Field label="Bis"><DatumsFeld value={bis} onChange={(_, v) => setBis(v)} className={inputCls} /></Field>
           </div>
           {zwischen && (
             <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-3 lc-reveal', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-3 lc-reveal')}>

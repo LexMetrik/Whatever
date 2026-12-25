@@ -17,7 +17,7 @@ import { ErgebnisExport } from '../ErgebnisExport';
 import { LinkTeilenButton } from '../LinkTeilenButton';
 import { BegruendungSlot } from '../BegruendungSlot';
 import { fristbeginnZusatz } from '../../lib/begruendung';
-import { permalinkKodieren } from '../../lib/permalink';
+import { permalinkKodieren, istISO } from '../../lib/permalink';
 import { usePermalinkFelder, useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { useAdresse } from '../../hooks/useAdresse';
 import { ZPO_LINK_SPEC, type ZpoLink } from '../../lib/rechnerPermalinks';
@@ -160,7 +160,7 @@ export function ZpoFristenForm({ oben, wahl }: {
   const erstreckt = erstreckungWaehlbar && erstreckungAn ? erstreckung : undefined;
   const fehler: string[] = [];
   if (!Number.isInteger(form.laenge) || form.laenge <= 0) fehler.push('Fristlänge muss eine ganze Zahl > 0 sein.');
-  if (!form.ereignis) fehler.push('Bitte ein auslösendes Ereignis (Datum) angeben.');
+  if (!istISO(form.ereignis)) fehler.push('Bitte ein auslösendes Ereignis (Datum) angeben.');
   if (erstreckt && !(Number.isInteger(erstreckt.laenge) && erstreckt.laenge > 0)) fehler.push('Erstreckung muss eine ganze Zahl > 0 sein.');
   // RL-07/F1-01 (Prüfung Rechtslogik 23.9.2026): Presets mit `engine: 'bgg'`
   // (BGer-Beschwerde in Schiedssachen) rechnen nach Art. 44–46 BGG über die
@@ -272,7 +272,7 @@ export function ZpoFristenForm({ oben, wahl }: {
       {/* Eingaben */}
       <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
         <Field label="Auslösendes Ereignis (Datum)" hint="Zustellung/Eröffnung der fristauslösenden Mitteilung">
-          <DatumsFeld value={form.ereignis} onChange={(v) => set('ereignis', v)} className={inputCls} />
+          <DatumsFeld value={form.ereignis} onChange={(_, v) => set('ereignis', v)} className={inputCls} />
         </Field>
 
         {/* LM-078 (B19): zwei eigene Fields statt einem Field für zwei Controls —

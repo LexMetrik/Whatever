@@ -4,7 +4,8 @@
 //  Nach jedem Bedienschritt in einem der beiden Werkzeuge: Adresse → frischer Aufbau daraus (anderer Tag, anderer
 //  Standard-Kanton) → beide Werkzeuge zeigen dieselben Felder und dasselbe Ergebnis, mit oder ohne Fehlermeldung.
 //  Ergänzt fristen-link-rundreise (dort «Link teilen» je Formular, hier die echte Adresse mit ihrer Wartezeit).
-//  Nicht in der Adresse: Aktenzeichen, Zustell-Helfer, auf/zu und der Reiter «Kombiniert» der Kündigung (kein Link).
+//  Dazu: Keine Eingabe rechnet unsichtbar mit (`nichtsVerborgen`), auch nicht aus einem zugeklappten Block.
+//  Nicht in der Adresse: Aktenzeichen, Zustell-Helfer, auf/zu.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, type ReactElement } from 'react';
 import { RechnerZpo } from '../pages/RechnerZpo';
@@ -12,7 +13,7 @@ import { RechnerSchkg } from '../pages/RechnerSchkg';
 import { RechnerErbFristen } from '../pages/RechnerErbFristen';
 import { RechnerKuendigung } from '../pages/RechnerKuendigung';
 import { adresseMitTeil, adressTeil } from '../lib/permalink';
-import { type Dom, beruehre, daneben, hake, klickEl, props, seite, setze, wert } from './fristenSeite.helfer';
+import { type Dom, beruehre, daneben, eingabeUndAusgabe, hake, klickEl, props, seite, setze, wert } from './fristenSeite.helfer';
 
 const { standard, geteilt } = vi.hoisted(() => ({ standard: { kanton: 'ZH' }, geteilt: { link: '' } }));
 vi.mock('../lib/einstellungen', async (orig) => ({ ...await orig<object>(), getStandardKanton: () => standard.kanton }));
@@ -57,21 +58,36 @@ async function oeffne(name: string, search = '', hash = SEITEN[name].hash) {
   return d;
 }
 const tippe = async (e: Element, x: string) => { await setze(e, x); if (x === '') await act(async () => { props(e).onBlur?.(); }); };
-const kombiniert = () => window.location.hash === '#kombiniert';
+/** Fehlt eine Angabe in der Adresse und sieht die frisch geöffnete Seite trotzdem gleich aus (Blöcke zu, wie der
+ *  Empfänger sie sieht), dann ist auch das Ergebnis gleich. */
+async function nichtsVerborgen(name: string, teil: Teil, nr: number, spur: string) {
+  const { search, hash } = window.location;
+  const paare = adressTeil(search, teil).slice(1).split('&');
+  if (paare.length < 2) return false;
+  const weg = paare[nr % paare.length];
+  const { Seite } = SEITEN[name];
+  const lies = (s: string) => daneben(s, hash, <Seite />, async (n) => (teil === 'block'
+    ? { eingabe: JSON.stringify(felder(n, teil).map((e) => props(e).checked ?? wert(e))), ausgabe: texte(block(n)) }
+    : eingabeUndAusgabe(n.getElementById('app')!, felder(n, teil), (x) => x === block(n))));
+  const [mit, ohne] = [await lies(search), await lies(adresseMitTeil(search, teil, paare.filter((x) => x !== weg).join('&')))];
+  if (mit.eingabe !== ohne.eingabe) return false;
+  expect(mit.ausgabe, `${name}: ${weg} wirkt unsichtbar (${spur})\n${search}${hash}`).toEqual(ohne.ausgabe);
+  return true;
+}
 
 /** Die Regel: Die Adresse gibt beide Werkzeuge so wieder, wie sie dastehen, und bleibt dabei dieselbe. */
 async function pruefe(d: Dom, name: string, spur: string) {
   await oeffneAlles(d);
   await warte();
   const { search, hash } = window.location;
-  const soll = { formular: kombiniert() ? [] : stand(d, 'formular'), block: stand(d, 'block') };
+  const soll = { formular: stand(d, 'formular'), block: stand(d, 'block') };
   const { Seite } = SEITEN[name];
   const vorher = standard.kanton;
   standard.kanton = vorher === 'ZH' ? 'TI' : 'ZH';
   await daneben(search, hash, <Seite />, async (n) => {
     await oeffneAlles(n);
     for (const wann of ['sofort', 'nach der Wartezeit']) {
-      expect({ formular: kombiniert() ? [] : stand(n, 'formular'), block: stand(n, 'block') }, `${name}: ${spur}\n${search}${hash} (${wann})`).toEqual(soll);
+      expect({ formular: stand(n, 'formular'), block: stand(n, 'block') }, `${name}: ${spur}\n${search}${hash} (${wann})`).toEqual(soll);
       await warte();
     }
     expect(window.location.search, spur).toBe(search);
@@ -159,6 +175,146 @@ describe('Geteilte und alte Links', () => {
   });
 });
 
+describe('Kündigung: Angaben aus der Adresse stehen sichtbar da (achte Gegenprüfung)', () => {
+  const text = (d: Dom) => stand(d, 'formular').join(' ');
+  const auf = async (search: string, hash = '#kuendigung') => { const d = await seite(search, hash, <RechnerKuendigung />, true); await warte(); return d; };
+  const erweitert = (d: Dom) => felder(d, 'formular', 'button').find((b) => b.textContent!.startsWith('Erweiterte Eingaben'))!;
+  const feldMit = (d: Dom, label: string) => [...d.querySelectorAll('label')].find((l) => l.textContent!.startsWith(label))!.closest('.space-y-1')!;
+  const LF = '?vb=2026-01-01&a=2026-02-15&au=100&k=ZH&kt=0';
+
+  for (const [angabe, kopf] of [
+    ['ve=2026-05-31', 'Verhinderung bis 31.05.2026'], ['bz=5', 'bereits bezogen 5 Tage'], ['ave=2026-06-30', 'Arbeitsverhältnis bis 30.06.2026'],
+    ['kf=6', 'Kündigungsfrist 6 Monate'], ['vd=4', 'Vordienstzeit 4 Monate'], ['bf=1', 'befristet über 3 Monate'], ['dm=1', '13. Monatslohn'],
+  ]) {
+    it(`Lohnfortzahlung, ${angabe}: Der Block ist offen, zugeklappt nennt sein Kopf die Angabe`, async () => {
+      const d = await auf(`${LF}&ml=6000&${angabe}`, '#lohnfortzahlung');
+      expect(erweitert(d).getAttribute('aria-expanded')).toBe('true');
+      await klickEl(d, erweitert(d));
+      expect(erweitert(d).textContent).toContain(`gewählt: ${kopf}`);
+    });
+  }
+  it('Lohnfortzahlung mit 6 Monaten Kündigungsfrist: bezahlt bis 07.03.2026; ohne Angaben bleibt der Block zu', async () => {
+    // Kündigungsfrist über 3 Monate: Anspruch ab dem ersten Tag (Art. 324a Abs. 1 OR), Zürcher Skala 3 Wochen ab 15.2.2026.
+    expect(text(await auf(`${LF}&kf=6`, '#lohnfortzahlung'))).toContain('bis und mit 07.03.2026');
+    const d = await auf(LF, '#lohnfortzahlung');
+    expect(erweitert(d).getAttribute('aria-expanded')).toBe('false');
+    expect(erweitert(d).textContent).not.toContain('gewählt');
+  });
+  it('Die KTG-Checkliste reist nur mit, wenn sie dasteht', async () => {
+    const kk = encodeURIComponent('{"taggeldProzent":50}');
+    await auf(`${LF}&kk=${kk}`, '#lohnfortzahlung');
+    expect(window.location.search).not.toContain('kk=');
+    await auf(`${LF.replace('kt=0', 'kt=1')}&kk=${kk}`, '#lohnfortzahlung');
+    expect(window.location.search).toContain('kk=');
+  });
+
+  const KSP = '?vb=2026-01-01&z=2026-09-20&kp=arbeitgeber&me=1';
+  // Zugang 20.9.2026, erstes Dienstjahr: 1 Monat, Monatsende (Art. 335c Abs. 1 OR).
+  it('Vergleichswert ohne besondere Angaben: Ende 31.10.2026, im Block 336b schon eingetragen', async () => {
+    const d = await auf(KSP);
+    expect(text(d)).toContain('Beendigungsdatum: 31.10.2026');
+    expect(wert(datum(d, 'block'))).toBe('31.10.2026');
+  });
+  for (const hash of ['#kuendigung', '#kombiniert']) {
+    for (const [angabe, label, eingabe, meldung] of [
+      ['pm=1.5', 'Probezeit (Monate)', '1.5', 'nur ganze Monate'], ['pm=-1', 'Probezeit (Monate)', '-1', 'nur ganze Monate'],
+      ['af=-1&ag=1&aq=1', 'Abweichende Frist (Monate)', '-1', 'nur ganze oder halbe Monate'], ['af=1.25&ag=1', 'Abweichende Frist (Monate)', '1.25', 'nur ganze oder halbe Monate'],
+      ['vu=-1', 'Urlaub des andern', '-1', 'nur ganze Tage'], ['vu=1.5', 'Urlaub des andern', '1.5', 'nur ganze Tage'],
+    ]) {
+      it(`${hash}, ${angabe}: Eingabe und Meldung am Feld, kein Ergebnis`, async () => {
+        const d = await auf(`${KSP}&${angabe}`, hash);
+        const feld = feldMit(d, label);
+        expect(String(wert(feld.querySelector('input')!))).toBe(eingabe);
+        expect(feld.textContent).toContain(meldung);
+        expect(d.querySelector('[data-fehlerbox]')!.textContent).toContain(meldung);
+        expect(text(d)).not.toContain('Beendigungsdatum');
+        expect(window.location.search).toContain(angabe.split('&')[0]);
+      });
+    }
+    it(`${hash}: halber Monat (GAV, erstes Dienstjahr) und Probezeit über 3 Monaten rechnen weiter`, async () => {
+      // Art. 77 Abs. 1 Ziff. 3 OR: 15 Tage ab 10.9.2026 = 25.9., Monatsende 30.9.2026.
+      expect(text(await auf(`${KSP.replace('09-20', '09-10')}&pm=0&af=0.5&ag=1&aq=1`, hash))).toContain('Beendigungsdatum: 30.09.2026');
+      // Art. 335b Abs. 2 OR: höchstens drei Monate, Zugang 10.2.2026 darin: 7 Tage.
+      const d = await auf('?vb=2026-01-01&z=2026-02-10&kp=arbeitgeber&pm=4&me=1', hash);
+      expect(text(d)).toContain('17.02.2026');
+      expect(feldMit(d, 'Probezeit (Monate)').textContent).toContain('Gerechnet wird mit 3 Monaten');
+    });
+  }
+  for (const [angabe, meldung] of [['bz=-1', 'nur ganze Tage'], ['bz=1.5', 'nur ganze Tage'], ['vd=-1', 'nur ganze Monate'], ['vd=1.5', 'nur ganze Monate'], ['kf=-1', 'nicht negativ']]) {
+    it(`Lohnfortzahlung, ${angabe}: Meldung, kein Ergebnis`, async () => {
+      const d = await auf(`${LF}&${angabe}`, '#lohnfortzahlung');
+      expect(felder(d, 'formular').map((e) => String(wert(e)))).toContain(angabe.split('=')[1]);
+      expect(d.querySelector('[data-fehlerbox]')!.textContent).toContain(meldung);
+      expect(d.querySelector('[data-ergebnisplatz]')).toBeNull();
+    });
+  }
+  it('Leeres Zugangsdatum: Das Feld bleibt leer, gemeldet, kein Ergebnis aus dem Beispieldatum', async () => {
+    const d = await auf(KSP.replace('2026-09-20', ''));
+    expect(wert(datum(d, 'formular', 1))).toBe('');
+    expect(d.querySelector('[data-fehlerbox]')!.textContent).toContain('Zugang der Kündigung');
+    expect(d.querySelector('[data-ergebnisplatz]')).toBeNull();
+  });
+  it('Leeres Datum eines Sperrereignisses: Alle Ereignisse bleiben erfasst, gemeldet, kein Ergebnis', async () => {
+    const se = encodeURIComponent('[{"typ":"krankheit_unfall","von":"2026-10-01","bis":"2026-10-20"},{"typ":"militaer_zivil","von":"","bis":"2026-11-20"}]');
+    const d = await auf(`${KSP}&se=${se}`);
+    expect(felder(d, 'formular', '[placeholder="TT.MM.JJJJ"]').map(wert)).toEqual(['01.01.2026', '20.09.2026', '01.10.2026', '20.10.2026', '', '20.11.2026']);
+    expect(d.querySelector('[data-fehlerbox]')!.textContent).toContain('Sperrereignis 2');
+    expect(d.querySelector('[data-ergebnisplatz]')).toBeNull();
+  });
+  it('Ausgeblendete Felder reisen nicht mit: Urlaubstage bei Arbeitnehmerkündigung', async () => {
+    const d = await auf(`${KSP}&vu=5`);
+    await setze(felder(d, 'formular', 'select')[0], 'arbeitnehmer');
+    await warte();
+    expect(window.location.search).not.toContain('vu=');
+  });
+  it('«Kombiniert»: Ein Fehler der Lohnfortzahlung verdeckt das Ende der Kündigung nicht, und umgekehrt', async () => {
+    const ohneA = await auf(`${KSP}&a=2025-12-31`, '#kombiniert');
+    expect(text(ohneA)).toContain('Beendigungsdatum: 31.10.2026');
+    expect(text(ohneA)).not.toContain('A – Lohnfortzahlung (Art');
+    expect(ohneA.querySelector('[data-fehlerbox]')!.textContent).toContain('vor dem Vertragsbeginn');
+    const ohneBC = await auf(`${KSP}&a=2026-05-01&pm=1.5`, '#kombiniert');
+    expect(text(ohneBC)).toContain('A – Lohnfortzahlung (Art');
+  });
+  it('«Kombiniert» übernimmt die Adresse und schreibt sie: B+C 10.03.2026 → Reiter → neu laden', async () => {
+    let d = await auf('?vb=2019-02-01&z=2026-03-10&kp=arbeitgeber&pm=1&me=1');
+    await klickEl(d, [...d.querySelectorAll('[role="tab"]')].find((t) => t.textContent!.startsWith('Kombiniert'))!);
+    const daten = () => felder(d, 'formular', '[placeholder="TT.MM.JJJJ"]').map(wert).slice(0, 3);
+    expect(daten()).toEqual(['01.02.2019', '10.03.2026', '01.04.2025']);
+    await setze(datum(d, 'formular', 2), '05.04.2026');
+    await pruefe(d, 'kuendigung', 'Kombiniert');
+    d = await auf(window.location.search, window.location.hash);
+    expect([window.location.hash, daten()]).toEqual(['#kombiniert', ['01.02.2019', '10.03.2026', '05.04.2026']]);
+  });
+});
+
+describe('Unmögliches Datum (31.02.): Text und Meldung überstehen das Neuladen, ohne Ergebnis', () => {
+  for (const [name, hash, teil, i] of [ // «Kombiniert»: Feld 1, weil Feld 3 nur die Lohnfortzahlung hindert
+    ['zpo-fristen', '', 'formular', 0], ['schkg-fristen', '', 'formular', 0], ['erb-fristen', '', 'formular', 0], ['erb-fristen', '', 'block', 0],
+    ['kuendigung', '#kuendigung', 'formular', 0], ['kuendigung', '#kuendigung', 'formular', 1], ['kuendigung', '#kuendigung', 'block', 0],
+    ['kuendigung', '#lohnfortzahlung', 'formular', 1], ['kuendigung', '#lohnfortzahlung', 'formular', 2], ['kuendigung', '#kombiniert', 'formular', 0],
+  ] as const) {
+    it(`${name}${hash}, ${teil}, Datum ${i + 1}`, async () => {
+      let d = await oeffne(name, '', hash);
+      for (const neu of [false, true]) {
+        if (neu) d = await oeffne(name, window.location.search, hash); else await setze(datum(d, teil, i), '31.02.2026');
+        const feld = datum(d, teil, i);
+        expect([wert(feld), feld.getAttribute('aria-invalid')], `neu geladen: ${neu}`).toEqual(['31.02.2026', 'true']);
+        expect(feld.closest('.relative')!.textContent).toContain('Dieses Datum gibt es nicht');
+        if (teil === 'formular') expect(d.querySelector('[data-ergebnisplatz]')).toBeNull();
+        await warte();
+      }
+    });
+  }
+  it('Ein neues Datum löscht die Meldung, Leeren ergibt ein leeres Feld', async () => {
+    const d = await oeffne('kuendigung', '?vb=2026-02-31&z=2026-09-20');
+    await setze(datum(d, 'formular'), '');
+    await act(async () => { props(datum(d, 'formular')).onBlur?.(); });
+    expect([wert(datum(d, 'formular')), datum(d, 'formular').getAttribute('aria-invalid')]).toEqual(['', 'false']);
+    await setze(datum(d, 'formular'), '01.02.2026');
+    expect(stand(d, 'formular').join(' ')).toContain('Beendigungsdatum');
+  });
+});
+
 // ── Zufallsfolgen über beide Werkzeuge ───────────────────────────────────────────────────────────
 const SEED = Number(process.env.FRISTEN_SEED ?? 20261225);
 const FOLGEN = Number(process.env.FRISTEN_ZWEI_FOLGEN ?? 40);
@@ -172,7 +328,7 @@ function zufall(seed: number) { // mulberry32
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-const TAGE = ['07.03.2026', '17.03.2026', '23.12.2025', '10.07.2026', '20.07.2026', '01.02.2024', ''];
+const TAGE = ['07.03.2026', '17.03.2026', '23.12.2025', '10.07.2026', '20.07.2026', '01.02.2024', '31.02.2026', ''];
 
 describe('Zufallsfolgen über beide Werkzeuge', () => {
   for (const name of Object.keys(SEITEN)) {
@@ -180,6 +336,7 @@ describe('Zufallsfolgen über beide Werkzeuge', () => {
       const r = zufall(SEED);
       const aus = <T,>(a: readonly T[]) => a[Math.floor(r() * a.length)];
       const zahl = { formular: 0, block: 0, fehler: 0, neu: 0 };
+      let nr = 0;
       for (let f = 0; f < FOLGEN; f++) {
         standard.kanton = aus(['ZH', 'NE']);
         let d = await oeffne(name, '', name === 'kuendigung' ? aus(['#kuendigung', '#kuendigung', '#lohnfortzahlung']) : '');
@@ -200,10 +357,11 @@ describe('Zufallsfolgen über beide Werkzeuge', () => {
             spur.push(`${teil} Haken ${i}`); await hake(e, !props(e).checked);
           } else if (e.getAttribute('placeholder') === 'TT.MM.JJJJ') {
             const x = aus(TAGE); spur.push(`${teil} Datum ${i} ${x}`); await tippe(e, x);
-          } else { const x = aus(['', '0', '1', '3', '30', '1.5', ...(typ === 'number' ? ['90'] : ['20000'])]); spur.push(`${teil} Zahl ${i} ${x}`); await setze(e, x); }
+          } else { const x = aus(['', '0', '1', '3', '30', '1.5', '-1', '1.25', ...(typ === 'number' ? ['90'] : ['20000'])]); spur.push(`${teil} Zahl ${i} ${x}`); await setze(e, x); }
           if (teil === 'formular') await beruehre(felder(d, teil)[0]);
           zahl[teil]++;
           await pruefe(d, name, spur.join(' | '));
+          await nichtsVerborgen(name, ++nr % 4 ? 'formular' : 'block', nr, spur.join(' | '));
           if (!stand(d, 'formular').includes('Link teilen')) zahl.fehler++;
           if (r() < 0.25) { spur.push('NEU GELADEN'); d = await oeffne(name, window.location.search, window.location.hash); zahl.neu++; }
         }

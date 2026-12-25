@@ -20,7 +20,7 @@ import { SCHKG_LINK_SPEC } from '../lib/rechnerPermalinks';
 import { ErbFristenForm } from '../components/forms/ErbFristenForm';
 import { layoutPermalink } from '../components/layout/usePaneLayout';
 import {
-  type Dom, REITER, beruehre, daneben, daten, deutsch, enden, feld, hake, haken, HEMMUNG_LABEL, hemmungsFeld, klick, klickEl, oben, props, reiter, seite, setze, suche,
+  type Dom, REITER, beruehre, daneben, daten, deutsch, eingabeUndAusgabe, enden, feld, hake, haken, HEMMUNG_LABEL, hemmungsFeld, klick, klickEl, oben, props, reiter, seite, setze, suche,
   uebernimm, wert,
 } from './fristenSeite.helfer';
 
@@ -53,6 +53,18 @@ const stand = (d: Dom) => [
 /** Der Link, den das Formular jetzt teilt; `null`, wenn es keinen anbietet. */
 const link = (d: Dom) => formular(d).querySelector('[data-link]')?.getAttribute('data-link') ?? null;
 
+/** Keine Eingabe rechnet unsichtbar mit: Fehlt eine Angabe im Link und sieht das frisch geöffnete Formular (Blöcke zu,
+ *  wie der Empfänger es sieht) trotzdem gleich aus, dann ist auch das Ergebnis gleich. */
+let staende = 0;
+async function nichtsVerborgen(search: string, hash: string, inhalt: ReactNode, spur: string) {
+  const paare = search.slice(1).split('&');
+  if (paare.length < 2) return;
+  const weg = paare[(staende / 6) % paare.length];
+  const lies = (s: string) => daneben(s, hash, inhalt, async (n) => eingabeUndAusgabe(formular(n), bedienbar(n)));
+  const [mit, ohne] = [await lies(search), await lies(`?${paare.filter((x) => x !== weg).join('&')}`)];
+  if (mit.eingabe === ohne.eingabe) expect(mit.ausgabe, `${spur}: ${weg} wirkt unsichtbar\n${search}${hash}`).toEqual(ohne.ausgabe);
+}
+
 /** Prüft die Regel am jetzigen Stand; `false`, wenn er keinen Link hat. */
 async function rundreise(d: Dom, spur: string, einzeln: boolean): Promise<boolean> {
   const search = link(d);
@@ -60,9 +72,9 @@ async function rundreise(d: Dom, spur: string, einzeln: boolean): Promise<boolea
     expect(enden(d), spur).toEqual([]);
     expect(formular(d).querySelector('pre, code'), spur).toBeNull();
     expect(ohneErgebnis, spur).toMatch(/^\?./);
-    // Das Neuladen zeigt dieselben Felder und dieselbe Fehlermeldung, ebenfalls ohne Ergebnis («31.02.» wird ein leeres Feld).
-    const felder = (x: Dom) => bedienbar(x).map((e) => props(e).checked ?? String(wert(e)).replace('31.02.2026', ''));
-    const meldung = (x: Dom) => [...formular(x).querySelectorAll('[data-fehlerbox]')].map((e) => e.textContent);
+    // Das Neuladen zeigt dieselben Felder und dieselbe Fehlermeldung, ebenfalls ohne Ergebnis.
+    const felder = (x: Dom) => bedienbar(x).map((e) => props(e).checked ?? wert(e));
+    const meldung = (x: Dom) => [...formular(x).querySelectorAll('[data-fehlerbox], [role="alert"]')].map((e) => e.textContent);
     await beruehre(formular(d));
     const [soll, auf] = [[[], felder(d), meldung(d)], offen(d)];
     await daneben(ohneErgebnis!, reiter(d) === 'allgemein' ? '' : `#${reiter(d)}`, <RechnerTagerechner />, async (n) => {
@@ -85,6 +97,7 @@ async function rundreise(d: Dom, spur: string, einzeln: boolean): Promise<boolea
     expect(stand(n), `${spur}\n${search}${hash}`).toEqual(soll);
     if (!einzeln) expect(reiter(n), spur).toBe(r);
   });
+  if (++staende % 6 === 0) await nichtsVerborgen(search, hash, inhalt, spur);
   return true;
 }
 const vorlage = (d: Dom, key: string) => suche(d, PRESET_INDEX.find((x) => x.key === key)!.label);
