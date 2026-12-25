@@ -434,6 +434,33 @@ const folgeKandidatAus = (z: KrankheitSperrzeit, bezogenVorEreignis: number): Fo
   bezogen: z.bezogen, bezogenImEreignis: z.bezogen - bezogenVorEreignis,
 });
 
+/** Reihenfolge der Rechnung: wie erfasst; Einträge derselben Ursache aber zeitlich geordnet, der früheste ist
+ *  der Ersteintritt, gleich welcher als Rückfall erfasst ist (sonst verlöre der frühere Schutztage).
+ *  `wurzel`: Index des Ersteintritts, wenn der Eintrag ein Rückfall ist. */
+function zeitlicheFolge(ereignisse: Sperrereignis[]): { i: number; ref: number | null; wurzel: number | null }[] {
+  const ursache = new Map<number, number[]>(); // Index → Einträge derselben Ursache
+  const folge = ereignisse.map((e, i) => {
+    // Nur Krankheit/Unfall kennt einen Rückfall; ein nach Typwechsel stehen
+    // gebliebener Bezug (Formular behält das Feld) darf z. B. eine Schwangerschaft
+    // nicht um ihren Schutz bringen.
+    if (e.typ !== 'krankheit_unfall') return { i, ref: null, wurzel: null };
+    const ref = e.gleicheUrsacheWieEreignis ?? null;
+    const gruppe = (ref == null ? undefined : ursache.get(ref)) ?? [];
+    gruppe.push(i);
+    ursache.set(i, gruppe);
+    return { i, ref, wurzel: gruppe[0] === i ? null : gruppe[0] };
+  });
+  for (const gruppe of new Set(ursache.values())) {
+    const sortiert = [...gruppe].sort((a, b) => Number(ereignisse[a].von > ereignisse[b].von) - Number(ereignisse[a].von < ereignisse[b].von));
+    if (sortiert.every((i, k) => i === gruppe[k])) continue;
+    gruppe.forEach((platz, k) => {
+      const wurzel = k === 0 ? null : sortiert[0];
+      folge[platz] = { i: sortiert[k], ref: wurzel, wurzel };
+    });
+  }
+  return folge;
+}
+
 // Probezeitverlängerung Art. 335b Abs. 3 OR: seit RL-16b (W-08 Stufe 2,
 // 25.9.2026) GERECHNET in berechneKuendigungsfrist (kuendigungsfristProbezeit.ts)
 // aus denselben Sperrereignissen — die Stufe-1-Warnung «nicht gerechnet» entfällt.
@@ -720,8 +747,8 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
   // beim Ergebnis. Vorher galt das Kontingent der ersten Erkrankung: Wer zwischendurch
   // arbeitete, hatte weniger Schutz als bei durchgehender Krankheit.
   // Konto je Ursprungsereignis (Index): bezogene Tage, Kontingent, Dienstjahr am Ersteintritt.
-  const konten = new Map<number, { bezogen: number; kontingent: number; kontingentErsteintritt: number; dj: number; sperrzeiten: Iv[] }>();
-  const wurzelVon = new Map<number, number>(); // Ereignis-Index → Index des Ursprungsereignisses
+  // `erfasstBis`: letzter erfasster Tag der Verhinderung; jeder Tag derselben Ursache zählt nur einmal.
+  const konten = new Map<number, { bezogen: number; kontingent: number; kontingentErsteintritt: number; dj: number; sperrzeiten: Iv[]; erfasstBis: Date }>();
   let mitRueckfall = false;
   // RV-68: Art. 336c Abs. 1 OR gilt erst «nach Ablauf der Probezeit» — der
   // Rechenweg darf für Tage davor keinen Schutz behaupten (Zahlen unverändert).
@@ -731,19 +758,28 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
     : '');
   // Verhinderungen ganz in der Probezeit verbrauchen nichts: Das Kündigungsverbot gilt noch nicht.
   const verbrauchtNichts = (bis: string) => !lesart.probezeitZaehlt && !!pzEnde && !isAfter(parseISO(bis), pzEnde);
-  sperrereignisse.forEach((e, i) => {
-    // Nur Krankheit/Unfall kennt einen Rückfall; ein nach Typwechsel stehen
-    // gebliebener Bezug (Formular behält das Feld) darf z. B. eine Schwangerschaft
-    // nicht um ihren Schutz bringen.
-    const ref = e.typ === 'krankheit_unfall' ? e.gleicheUrsacheWieEreignis : null;
+  zeitlicheFolge(sperrereignisse).forEach(({ i, ref, wurzel }) => {
+    const e = sperrereignisse[i];
     if (ref != null) {
-      const wurzel = Number.isInteger(ref) && ref >= 0 && ref < i ? wurzelVon.get(ref) : undefined;
       const konto = wurzel != null ? konten.get(wurzel) : undefined;
       if (wurzel != null && konto) {
-        mitRueckfall = true;
-        wurzelVon.set(i, wurzel);
-        const vonEingabe = parseISO(e.von);
         const bisEingabe = parseISO(e.bis);
+        const ueberschneidet = !isAfter(parseISO(e.von), konto.erfasstBis);
+        const vonEingabe = ueberschneidet ? addDays(konto.erfasstBis, 1) : parseISO(e.von);
+        if (ueberschneidet && isAfter(vonEingabe, bisEingabe)) {
+          sperrtage.push({
+            ereignis: i + 1, typ: e.typ, vonISO: e.von, bisISO: e.bis, beansprucht: 0,
+            kontingent: konto.kontingent, verbleibend: Math.max(0, konto.kontingent - konto.bezogen), rueckfall: true,
+          });
+          rechenweg.push({
+            beschreibung: `Sperrereignis ${i + 1} – ${e.typ}: Rückfall (gleiche Ursache wie Ereignis ${ref + 1})`,
+            zwischenergebnis: 'Alle Tage dieses Eintrags sind für dieselbe Ursache schon erfasst und zählen nur einmal.',
+            normen: [N_336c_1],
+          });
+          return;
+        }
+        konto.erfasstBis = bisEingabe;
+        mitRueckfall = true;
         const von = !lesart.probezeitZaehlt && pzEnde && !isAfter(vonEingabe, pzEnde) && isAfter(bisEingabe, pzEnde)
           ? addDays(pzEnde, 1) : vonEingabe;
         const djBeginn = berechneDienstjahr(vb, von);
@@ -764,6 +800,8 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
         const kontingent = erste?.kontingent ?? kontingentBeginn;
         const verbleibend = Math.max(0, kontingent - konto.bezogen - tage);
         const kopf =
+          (wurzel > i ? `Ereignis ${wurzel + 1} beginnt früher und gilt als erste Erkrankung. ` : '') +
+          (ueberschneidet ? `Tage bis ${formatDatum(addDays(vonEingabe, -1))} sind für dieselbe Ursache schon erfasst und zählen nur einmal. ` : '') +
           `Rückfall derselben Ursache wie Ereignis ${wurzel + 1}: kein neues Kontingent (BGE 120 II 124 E. 3d/e — nur voneinander ` +
           `unabhängige Ereignisse lösen je eine neue Sperrfrist aus). ` +
           (kontingentBeginn === konto.kontingent
@@ -855,13 +893,12 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
     });
     // UI-06: Konto für spätere Rückfälle derselben Ursache eröffnen.
     if (e.typ === 'krankheit_unfall' && iv.kontingent != null) {
-      wurzelVon.set(i, i);
       const f = folgen.at(-1);
       konten.set(i, {
         // Am Jahrestag auflebende Tage sind bezogen, wie bei einer Krankheit am Stück.
         bezogen: f?.bezogen ?? beansprucht, kontingent: f?.neueMaxTage ?? iv.kontingent,
         kontingentErsteintritt: iv.kontingent, dj: berechneDienstjahr(vb, iv.von),
-        sperrzeiten: [iv, ...folgen].map(({ von, bis }) => ({ von, bis })),
+        sperrzeiten: [iv, ...folgen].map(({ von, bis }) => ({ von, bis })), erfasstBis: parseISO(e.bis),
       });
     }
     rechenweg.push({

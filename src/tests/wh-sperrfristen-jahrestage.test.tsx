@@ -226,6 +226,45 @@ describe('Anrechnung: Rückfall am oder nach dem Jahrestag, Zugang in der länge
   });
 });
 
+describe('Einträge derselben Ursache: Jeder Tag zählt einmal, in zeitlicher Reihenfolge (Art. 336c Abs. 1 lit. b OR)', () => {
+  // Eintritt 1.1.2020, 3. Dienstjahr, Zugang 25.5.2022. Krank 1.3.–31.12.2022 am Stück: 90 Tage nach dem 1.3. enden am 30.5.,
+  // die Kündigung ist nichtig und ab 31.5. zu wiederholen. Jede Erfassung derselben Tage muss dasselbe ergeben.
+  const VB = '2020-01-01';
+  const stueck = kuendigung(VB, '2022-05-25', krank(['2022-03-01', '2022-12-31']));
+  const rechne = (...z: Krank[]) => kuendigung(VB, '2022-05-25', krank(...z));
+  it.each<[string, Krank[]]>([
+    ['Rückfall überschneidet', [['2022-03-01', '2022-04-10'], ['2022-04-01', '2022-12-31', 0]]],
+    ['Kette über zwei Rückfälle', [['2022-03-01', '2022-03-20'], ['2022-03-10', '2022-04-10', 0], ['2022-04-01', '2022-12-31', 1]]],
+    ['Rückfall liegt in der ersten Erkrankung, der nächste überschneidet', [['2022-03-01', '2022-04-10'], ['2022-03-05', '2022-03-08', 0], ['2022-04-01', '2022-12-31', 1]]],
+    ['früherer Eintrag als Rückfall erfasst, mit Überschneidung', [['2022-04-01', '2022-12-31'], ['2022-03-01', '2022-04-10', 0]]],
+  ])('%s', (_, zeiten) => {
+    expect(kurz(stueck)).toBe('nichtig, neu 2022-05-31');
+    expect(kurz(rechne(...zeiten))).toBe('nichtig, neu 2022-05-31');
+  });
+
+  it('ganz enthaltener Rückfall: verbraucht nichts, Rechenweg sagt es, kein Vorbehalt zum Rückfall', () => {
+    const r = rechne(['2022-03-01', '2022-12-31'], ['2022-04-01', '2022-04-10', 0]);
+    expect(r.ergebnis).toBe(stueck.ergebnis);
+    expect(r.offeneRechtsfragen).toEqual(stueck.offeneRechtsfragen);
+    expect(r.sperrtage![1]).toMatchObject({ beansprucht: 0, rueckfall: true });
+    expect(weg(r)).toContain('schon erfasst und zählen nur einmal');
+  });
+
+  it('früherer Eintrag als Rückfall erfasst, ohne Überschneidung: Er behält seine Schutztage', () => {
+    // Krank 1.3.–31.5. und 1.9.–31.12.2022: Die 90 Tage laufen ab 1.3. bis 30.5.; vorher verbrauchte sie der spätere Eintrag.
+    const r = rechne(['2022-09-01', '2022-12-31'], ['2022-03-01', '2022-05-31', 0]);
+    expect(kurz(r)).toBe('nichtig, neu 2022-05-31');
+    expect(weg(r)).toContain('Ereignis 2 beginnt früher und gilt als erste Erkrankung.');
+  });
+
+  it('Art. 335b Abs. 3 OR: überschneidende Tage verlängern die Probezeit nur einmal', () => {
+    // Mo 12.1.–Di 20.1.2026: 7 Arbeitstage, am Stück oder überschneidend erfasst.
+    for (const z of [[['2026-01-12', '2026-01-20']], [['2026-01-12', '2026-01-16'], ['2026-01-14', '2026-01-20', 0]]] as Krank[][]) {
+      expect(weg(kuendigung('2026-01-05', '2026-02-10', krank(...z)))).toContain('7 Arbeitstag/e');
+    }
+  });
+});
+
 describe('Prüflücken der fünften Gegenprüfung (Mutationen mit Wirkung)', () => {
   const montags = (probezeitMonate: number) => ({ probezeitMonate, arbeitstageWoche: [1] });
 
