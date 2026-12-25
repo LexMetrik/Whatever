@@ -169,10 +169,12 @@ describe('Nachzug-Kaskade auf dem echten Bestand, Abrufdatum ≠ Stempel', () =>
     zurueck();
   }, 300_000);
 
-  it('F2: die jüngere Fassung von KS 5a entfällt: Tore grün, der überholte Verweis steht im PR-Text', () => {
-    const weg = 'ESTV-KS-DBG-5A-V2026';
-    abrufErgebnis('estv-ks', ks.filter((z) => z.id !== weg), [], []);
-    const b = botLauf(`ESTV-KS: Dokument '${weg}' im Manifest, aber live nicht mehr gelistet — Snapshot neu ziehen.`);
+  // Alle Fassungen, nicht nur V2026: der Fall muss auch auf einem Bot-PR mit weiterer Neuauflage grün sein.
+  // Hat ein Bot-PR sie selbst schon entlistet, gibt es nichts mehr zu entlisten.
+  const fassungen5a = ks.filter((z) => z.id.startsWith('ESTV-KS-DBG-5A-V'));
+  it.runIf(fassungen5a.length > 0)('F2: die jüngere Fassung von KS 5a entfällt: Tore grün, der überholte Verweis steht im PR-Text', () => {
+    abrufErgebnis('estv-ks', ks.filter((z) => !fassungen5a.includes(z)), [], []);
+    const b = botLauf(`ESTV-KS: Dokument '${fassungen5a[0].id}' im Manifest, aber live nicht mehr gelistet — Snapshot neu ziehen.`);
     expect(b.status).toBe('pruefen');
     expect(b.prText).toMatch(/^- ESTV-KS-DBG-5A \(Stand 2022-02-01\): .*nicht mehr gelistet/m);
     zurueck();
