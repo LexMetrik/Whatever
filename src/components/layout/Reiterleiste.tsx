@@ -1239,7 +1239,8 @@ export function Reiterleiste({ paneSchluessel = [] }: {
             wenn man sie schon kennt (D15). */}
         <button ref={triggerRef} type="button"
           aria-haspopup="dialog" aria-expanded={blattOffen}
-          aria-label={`Alle ${tabs.length} offenen Reiter`}
+          // WCAG 2.5.3: der sichtbare Text («3 offen» bzw. «2 weitere») steht wörtlich im Namen.
+          aria-label={`Alle ${tabs.length} offenen Reiter, ${blattTitelLang}`}
           title="Alle offenen Reiter"
           onClick={() => setBlatt((z) => (z.offen ? BLATT_ZU : { offen: true, suche: '' }))}
           // ── W2·25 Teil 2 · DAS ZWEITE TOR ZUR MAPPE ──────────────────────

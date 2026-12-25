@@ -33,7 +33,7 @@ export function SprachUmschalter() {
   return (
     <div ref={ref} className="relative">
       <button ref={triggerRef} type="button" onClick={() => setOffen((o) => !o)}
-        aria-expanded={offen} aria-label="Sprache wählen"
+        aria-expanded={offen} aria-label={`Sprache wählen: ${locale.toUpperCase()}`} /* WCAG 2.5.3: der sichtbare Text steht im Namen */
         /* GB-15 (W2·24): eine Knopf-Form für alle Griffe des Titelblatts
            (Herleitung an `layout/Topbar`, Rezept index.css §GB-15). `uppercase`
            bleibt: der Sprachcode «DE» ist ein Kürzel, kein Etikett — F0.7 zielt
