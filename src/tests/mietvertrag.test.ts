@@ -34,6 +34,10 @@ describe('Mietvertrag – Gates (zwingendes Recht)', () => {
     expect(pruefeMvGates(basis({ kanton: 'ZH' })).warnungen.join()).toMatch(/NICHTIG/);
     expect(pruefeMvGates(basis({ kanton: 'AG' })).warnungen.join()).not.toMatch(/Formular/);
     expect(pruefeMvGates(basis({ objektTyp: 'geschaeftsraum', mietzweck: 'Büro', kanton: 'ZH' })).warnungen.join()).not.toMatch(/Formular/);
+    // VD beschliesst je Kalenderjahr: nie «teilweise» neben «alle Bezirke»
+    const vd = pruefeMvGates(basis({ kanton: 'VD' })).warnungen.join();
+    expect(vd).not.toMatch(/teilweise/i);
+    expect(vd).toMatch(/2026 in allen Bezirken ausser Aigle, 2027 in allen Bezirken .*ab 2028 gemäss/);
     // Bern: Diskrepanz aufgelöst – Miet-Initiative 28.9.2025, Pflicht ab 1.12.2025
     expect(pruefeMvGates(basis({ kanton: 'BE' })).warnungen.join()).toMatch(/Miet-Initiative|1\.12\.2025/);
   });
