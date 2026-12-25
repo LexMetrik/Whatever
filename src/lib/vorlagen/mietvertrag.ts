@@ -25,13 +25,17 @@ import { MWST_NORMALSATZ_PROZENT } from '../../data/tarif/typen';
 
 // ── Wartbare, DATIERTE Parameter (Gutachten Stufe 4) ────────────────────────
 export const MV_PARAMETER = {
-  referenzzinssatz: { wert: 1.25, stand: '2.9.2026', quelle: 'BWO (gültig seit 2.9.2025, unverändert ab 2.9.2026, publiziert 1.9.2026, https://www.bwo.admin.ch/de/referenzzinssatz; quartalsweise publiziert)' },
+  referenzzinssatz: { wert: 1.25, stand: '2.12.2026', quelle: 'BWO (gültig seit 2.9.2025, unverändert ab 2.12.2026, publiziert 1.12.2026, https://www.bwo.admin.ch/de/referenzzinssatz; quartalsweise publiziert)' },
   mwstSatz: { wert: MWST_NORMALSATZ_PROZENT, stand: '1.1.2024' },
+  formularpflicht: { stand: '16.9.2026', quelle: 'BWO-Verzeichnis 2026, https://www.bwo.admin.ch/de/formularpflicht' },
 } as const;
 
 // Kantone mit Formularpflicht für den Anfangsmietzins (Art. 270 Abs. 2 OR).
-// Quelle: BWO-Verzeichnis vom 4.2.2026 – DYNAMISCH (Anordnung/Aufhebung
-// jährlich per 1. November), jährlich nachzuführen.
+// Quelle: BWO-Verzeichnis (Stand: MV_PARAMETER.formularpflicht) – DYNAMISCH:
+// Änderungen per 1. November (BS, BE, LU, ZH) oder per 1. Januar (NE, VD).
+// VD 2027: Arrêté ALFOCL vom 16.12.2026, Art. 1 («obligatoire dans tous les
+// districts»), in Kraft 1.1.2027 – jünger als das BWO-Verzeichnis:
+// https://www.vd.ch/fileadmin/user_upload/accueil/fichiers_pdf/2026_d%C3%A9cembre_actus/Arr%C3%AAt%C3%A9_LFOCL_2027.pdf
 export const MV_FORMULARPFLICHT: { kanton: string; umfang: 'ganz' | 'teilweise'; hinweis?: string }[] = [
   { kanton: 'BS', umfang: 'ganz' },
   { kanton: 'BE', umfang: 'ganz', hinweis: 'Miet-Initiative angenommen 28.9.2025; Formularpflicht für ab 1.12.2025 geschlossene Verträge' },
@@ -39,14 +43,14 @@ export const MV_FORMULARPFLICHT: { kanton: string; umfang: 'ganz' | 'teilweise';
   { kanton: 'GE', umfang: 'ganz' },
   { kanton: 'LU', umfang: 'ganz' },
   { kanton: 'NE', umfang: 'teilweise', hinweis: '2–5-Zimmer-Wohnungen in bestimmten Gemeinden' },
-  { kanton: 'VD', umfang: 'teilweise', hinweis: 'bestimmte Bezirke' },
+  { kanton: 'VD', umfang: 'teilweise', hinweis: 'bis 31.12.2026 alle Bezirke ausser Aigle, ab 1.1.2027 alle Bezirke' },
   { kanton: 'ZG', umfang: 'ganz' },
   { kanton: 'ZH', umfang: 'ganz' },
 ];
 
 export const MV_OFFENE_VERIFIKATIONEN: string[] = [
-  'Formularpflicht-Kantone (Art. 270 Abs. 2 OR) sind dynamisch (jährlich per 1. November); Stand BWO-Verzeichnis 4.2.2026. Bern-Diskrepanz aufgelöst (Vertiefungs-Gutachten 5.6.2026): Miet-Initiative am 28.9.2025 angenommen, Formularpflicht ab 1.12.2025.',
-  'Referenzzinssatz 1.25 % (gültig seit 2.9.2025, unverändert ab 2.9.2026, publiziert 1.9.2026 [Durchschnittszinssatz per 30.6.2026: 1.31 %]; nächste Anpassung erst bei Durchschnittszinssatz < 1.13 % oder > 1.37 %; nächste Publikation 1.12.2026) – quartalsweise auf bwo.admin.ch/de/referenzzinssatz prüfen.',
+  `Formularpflicht-Kantone (Art. 270 Abs. 2 OR) sind dynamisch (Änderungen per 1. November in BS, BE, LU und ZH, per 1. Januar in NE und VD); Stand BWO-Verzeichnis ${MV_PARAMETER.formularpflicht.stand}, für VD ergänzt um den Beschluss des Staatsrats vom 16.12.2026 (ab 1.1.2027 alle Bezirke). Bern-Diskrepanz aufgelöst (Vertiefungs-Gutachten 5.6.2026): Miet-Initiative am 28.9.2025 angenommen, Formularpflicht ab 1.12.2025.`,
+  'Referenzzinssatz 1.25 % (gültig seit 2.9.2025, unverändert ab 2.12.2026, publiziert 1.12.2026 [Durchschnittszinssatz per 30.9.2026: 1.31 %]; nächste Anpassung erst bei Durchschnittszinssatz < 1.13 % oder > 1.37 %; nächste Publikation 1.3.2027) – quartalsweise auf bwo.admin.ch/de/referenzzinssatz prüfen.',
   'MWST-Normalsatz 8.1 % (seit 1.1.2024) – bei Satzänderung Parameter nachführen.',
   'Geschäftsraum: Umsatzmiete und Konkurrenzschutz sind gesetzlich nicht spezifisch geregelt; Klauselpraxis vor Verwendung anwaltlich prüfen.',
   'Untermiete: BGE 119 II 353 (Gewinnverbot), BGE 134 III 446 (Kündigung 257f Abs. 3 nach Abmahnung) und der Praxis-Richtwert «~50 % Aufschlag ohne Mehrleistungen missbräuchlich» sind zu verifizieren; die abgelehnte Untermiete-Revision (Abstimmung 24.11.2024) darf NICHT als geltendes Recht übernommen werden.',
@@ -221,7 +225,7 @@ export function pruefeMvGates(a: MvAntworten): MvGateErgebnis {
   if (wohnung && a.kanton) {
     const fp = MV_FORMULARPFLICHT.find((k) => k.kanton === a.kanton);
     if (fp) {
-      warnungen.push(`Kanton ${fp.kanton}: ${fp.umfang === 'ganz' ? 'Formularpflicht' : 'TEILWEISE Formularpflicht'} für den Anfangsmietzins (Art. 270 Abs. 2 OR)${fp.hinweis ? ` – ${fp.hinweis}` : ''}. Der Anfangsmietzins ist dem Mieter mit dem amtlichen Formular mitzuteilen (Inhalt: Art. 19 VMWG; seit 1.10.2025 inkl. Referenzzins und Teuerung); ohne Formular ist die Mietzinsabrede NICHTIG. Stand BWO-Verzeichnis 4.2.2026 – dynamisch, jährlich prüfen.`);
+      warnungen.push(`Kanton ${fp.kanton}: ${fp.umfang === 'ganz' ? 'Formularpflicht' : 'TEILWEISE Formularpflicht'} für den Anfangsmietzins (Art. 270 Abs. 2 OR)${fp.hinweis ? ` – ${fp.hinweis}` : ''}. Der Anfangsmietzins ist dem Mieter mit dem amtlichen Formular mitzuteilen (Inhalt: Art. 19 VMWG; seit 1.10.2025 inkl. Referenzzins und Teuerung); ohne Formular ist die Mietzinsabrede NICHTIG. Stand BWO-Verzeichnis ${MV_PARAMETER.formularpflicht.stand} – dynamisch, jährlich prüfen.`);
     }
   }
 

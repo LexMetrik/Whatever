@@ -74,10 +74,10 @@ mit Zustimmung. → Keine Schwellenwerte aus dem Gedächtnis verdrahten; Wortlau
 | Quelle | Inhalt | Stand bei letzter Nutzung | Rhythmus |
 |---|---|---|---|
 | BWO «Schlichtungsbehörden in Mietsachen» — bwo.admin.ch/…/schlichtungsbehoerden.html | Adressen aller Miet-Schlichtungsbehörden CH | PDF 13.02.2026 | jährlich prüfen |
-| referenzzinssatz.admin.ch (BWO) | hypothekarischer Referenzzinssatz | 1.25 % (2.6.2026) | **quartalsweise** |
+| referenzzinssatz.admin.ch (BWO) | hypothekarischer Referenzzinssatz | 1.25 % (2.12.2026) | **quartalsweise** |
 | BFS, Landesindex der Konsumentenpreise | LIK-Reihen (Teuerungsrechner) | bis 2026-05 | monatlich; `scripts/lik-reihe-generieren.py` |
 | EJPD-Verzeichnis gesetzliche Feiertage | Feiertage je Kanton (`data/zpoFeiertage.ts`) | BJ-Liste 2011; Doppelcheck 26/26 am 6.6.2026 → `normen/feiertage-kantone-bj.md` | je Kanton vor «geprüft» gegen geltendes kantonales Recht |
-| BWO Formularpflicht-Kantone | Mietvertrag-Formularpflicht | 4.2.2026; **BE dynamisch per 1.11.2026** | jährlich + BE-Termin |
+| BWO Formularpflicht-Kantone | Mietvertrag-Formularpflicht | 16.9.2026; VD-Beschluss 16.12.2026 | jährlich, per 1.11. und 1.1. |
 | Kantonale Justizportale | Behörden-Adressen | je Dossier | vor Stammdaten-Übernahme |
 
 ## Nicht-amtliche Findhilfen (NIE als Beleg)
