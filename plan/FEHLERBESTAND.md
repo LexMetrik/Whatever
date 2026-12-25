@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 110 | 24 | 0 | 134 |
+| 5 Rechner und Vorlagen | 107 | 24 | 0 | 131 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **253** | **112** | **37** | **402** |
+| **gesamt** | **250** | **112** | **37** | **399** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (134 Zeilen)
+## 5 · Rechner und Vorlagen (131 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -314,9 +314,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-93 | N | Vorlagen Klage vereinfacht / Schlichtungsgesuch BS: «Weiter» sperrt nicht bei Pflichtfeldern, Fehler erst im letzten Schritt; BS-Hinweise ohne Norm-Links. | Vorlagen-Wizard | ja (laut Posten) | – | 2026-09-23-klage-vereinfacht-weiter-sperrt-nie-wegen-pflichtfeldern, 2026-09-23-schlichtungsgesuch-bs-pflichtfeld-fehler-nur-im-letzten-schr |
 | RV-94 | R | GR Schlichtungsrahmen: Tarifregel 100–500 (VGZ Art. 2 Abs. 1), Entscheidvorschlag 300–3'000 (Abs. 2) nur im Hinweis; Zuständigkeits-Anzeige zeigt darum 100–500 statt Hülle 100–3'000 wie AI/VS (GP RL-36 T2, E2) | GR Schlichtung | ja | – | kein Posten; GP-Bericht RL-36 T2 15.10.2026 |
 | RV-95 | N | VS Gerichtstarif als «SR 173.8» statt «RS 173.8» (kantonale Sammlung) an gerichtskosten.ts:356, parteientschaedigung.ts:398, modifikatoren.ts:85, normtext-inventar-kanton.test.ts:273 und 4 Golden-Fällen; FR mischt SGF/RSF (GP RL-36 T2, E4) | pk:entscheid:allg:12k:VS | erledigt RECHTSLOGIK (PR folgt), auch «SGS/VS» bei Schlichtung und ohne Streitwert; der amtliche Snapshot VS-173.8-de trägt weiter «SR 173.8» | – | kein Posten; GP-Bericht RL-36 T2 15.10.2026 |
-| RV-97 | R | Rundungsnormen AG GBAG § 4, BS V EG ZGB § 51 Abs. 1 lit. b, VS OcRF Art. 32 al. 3 fehlen bei den übrigen GRUNDBUCH_EINTRAG-Posten (AG grundbuch.ts:19/75/103/128/156/184, BS :24/107/161, VS :42); SZ Stockwerkeigentum :174 flach 0.63‰ ohne 50k-Tranche/Degression | BS eigentum_erbgang 1'234'001 | ja | – | kein Posten; GP RL-29 T3 15.10.2026 (E) |
-| RV-98 | R | Pfandsteuer auf ganze Franken gerundet (Hauskonvention, keine Norm): VS LDM Art. 16 20'001 → 40.20 normgenau, Code 40; FR 22.50 → 23 (Test bindet); VS-Fixband-Label «0.2 %» statt Festbetrag 20; Ort: src/lib/pfandsteuer.ts | VS 20'001 | ja | – | kein Posten; GP RL-28 T2/3 15.10.2026 (B1, E2) |
-| RV-99 | R | JU liest RSJU 176.331 zweifach: Eigentum grundbuch.ts:29 1.575‰ (Punkte-Lesart), Grundpfand :57 1‰ (Franken-Lesart), notariat-grundbuch.ts JU 1.5; Punktwert 2026 (LEmol Art. 23a) unbelegt; TI-Einzelrechner Schuldbrief ohne Lesart-B-Hinweis (SONDERTARIFE.schuldbrief.TI, Golden bk:schuldbrief:TI) | JU 1 Mio Pfand 3873.50 vs 3923.50 | ja | – | kein Posten; GP RL-28 T2/3 15.10.2026 (E1, B2) |
 | RV-100 | N | Golden deckt Pfandsteuer, GE/VS-Schuldbrief und Romandie-Grundpfand nicht (TARIF_KANTONE ZH/BS/TI; Export-Fixture ohne Steuerfälle) — ng:kauf:…:pfand:GE/VS, bk:schuldbrief:GE aufnehmen; emissionsHinweis (RL-34) ohne Test | scripts/golden-outputs.ts:189 | ja | – | kein Posten; GP RL-28/RL-34 15.10.2026 (B3) |
 | RV-101 | N | MwSt-Hinweise: Präfix «Schuldbrief-Notariatsgebühren» auch ohne Grundpfand; MWSTG Art. 12 Abs. 3 (Gemeinwesen) in der Bedingung nicht genannt; SG Doppelklammer; mwst-notariat.ts GE stand «2026» vs Portal 30.4.2015; NE-Stand «16.6.2026» = Abrufdatum (beurkundung.ts 6×, grundbuch.ts); TG buergschaft stand «2026 (konsolidiert)» statt 1.1.2016; abgeschnittene Hinweise grundbuch.ts NE/GE/VD/FR (~300 Z.) | notariatGrundbuch.ts mwstSatz | ja | – | kein Posten; GP RL-33 T2 / Bau RL-28 15.10.2026 |
 | RV-102 | N | Uri-Texte nach RL-26: VorlageVorsorgeauftrag.tsx:92, BeurkundungForm.tsx:80, NotariatGrundbuchForm.tsx:61, beurkundung.ts:103 sagen «Rahmen/aufwandabhängig» statt «kein amtlicher Tarif»; Karte «Grundpfand (Schuldbrief)» umfasst bei UR nur den Eintrag; Gründungsmaske zeigt Schritt-Texte/Engine-Hinweise nicht | UR Beurkundung | ja | – | kein Posten; GP RL-26 15.10.2026 (E3) |

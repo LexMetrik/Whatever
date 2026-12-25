@@ -46,7 +46,7 @@ export const SZ_GRUNDPFAND_REGEL: TarifRegel = { typ: 'staffel_sockel_prozent', 
 
 /** JU RSJU 176.331 Art. 6 und 7: Lesart des Promillesatzes, gleich für Eigentum, Erbgang und Grundpfand (RV-99). */
 export const JU_LESART =
-  'Der Promillesatz ist auf Franken gerechnet; nur Mindest- und Höchstbetrag stehen in Punkten (40 und 10’000 Punkte zu CHF 1.05, Punktwert nach RSJU 176.210.12, in Kraft seit 1.1.2025, laut LexFind am 25.12.2026 geltend). ' +
+  'Nach der gewählten Lesart ist der Promillesatz auf Franken gerechnet; nur Mindest- und Höchstbetrag stehen in Punkten (40 und 10’000 Punkte zu CHF 1.05, Punktwert nach RSJU 176.210.12, in Kraft seit 1.1.2025, laut LexFind am 25.12.2026 geltend). ' +
   'Würde auch der Satz als Punkte gelesen, wäre die Gebühr 5 % höher.';
 
 // ─── 1. Notariat / Beurkundung Kaufvertrag (über Kaufpreis) ─────────────────
@@ -252,7 +252,10 @@ const keineSteuer = (kanton: KantonCode, erlassName: string, hinweis: string, qu
 
 export const HANDAENDERUNGSSTEUER: Record<KantonCode, KantonalerTarif> = {
   ZH: keineSteuer('ZH', 'Keine Handänderungssteuer', 'ZH erhebt keine Handänderungssteuer (abgeschafft per 1.1.2005).'),
-  BE: { kanton: 'BE', erlassName: 'Gesetz über die Handänderungssteuer (HStG)', erlassNr: 'BSG 215.326.2', artikel: 'Art. 11 Abs. 1', stand: '1.4.2023', verifiziert: R, quelleUrl: 'https://www.belex.sites.be.ch/app/de/texts_of_law/215.326.2', hinweis: '1,8 % der Gegenleistung; Hauptwohnsitz-Befreiung erste CHF 800’000 (Art. 11a/11b).', regel: { typ: 'promille', promille: 18 } },
+  BE: { kanton: 'BE', erlassName: 'Gesetz über die Handänderungssteuer (HStG)', erlassNr: 'BSG 215.326.2', artikel: 'Art. 11 Abs. 1 und 3', stand: '1.4.2023', verifiziert: R, quelleUrl: 'https://www.belex.sites.be.ch/app/de/texts_of_law/215.326.2', hinweis: '1,8 % der Gegenleistung; eine Steuer unter CHF 100 wird nicht erhoben (Art. 11 Abs. 3). Hauptwohnsitz-Befreiung erste CHF 800’000 (Art. 11a/11b).', regel: { typ: 'staffel_voll_prozent', baender: [
+    { bisChf: 5555.55, fixChf: 0, prozent: 0 }, // 5’555.55 × 1,8 % = 99.9999
+    { bisChf: INF, fixChf: 0, prozent: 1.8 },
+  ] } },
   LU: { kanton: 'LU', erlassName: 'Handänderungssteuergesetz (HStG)', erlassNr: 'SRL Nr. 645', artikel: '§ 6', stand: '1.1.2025', verifiziert: R, quelleUrl: 'https://srl.lu.ch/app/de/texts_of_law/645', hinweis: '1,5 %; befreit sind — je selbständig — Rechtsgeschäfte zwischen Ehegatten/eingetragenen Partnern/Lebenspartnern und Verwandten in auf- und absteigender Linie (§ 3 Ziff. 2) sowie Rechtsgeschäfte mit einem Handänderungswert unter Fr. 20’000 (§ 3 Ziff. 6).', regel: { typ: 'promille', promille: 15 } },
   UR: keineSteuer('UR', 'Keine Handänderungssteuer', 'UR erhebt keine Handänderungssteuer (stattdessen die Grundbuchgebühr 2‰).'),
   SZ: { kanton: 'SZ', erlassName: 'Gesetz über die Handänderungssteuer', erlassNr: 'SRSZ 172.500', artikel: '§ 7', stand: '1.2.2007', verifiziert: R, quelleUrl: 'https://www.lexfind.ch/tolv/82040/de', hinweis: '1 % (durch die Gemeinde); Befreiungen § 5/§ 6 (Ehegatten/gerade Linie/Geschwister/Erbgang).', regel: { typ: 'promille', promille: 10 } },

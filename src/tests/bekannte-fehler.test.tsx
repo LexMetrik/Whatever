@@ -106,13 +106,14 @@ describe('WARNHINWEIS · Anzeige', () => {
   };
 
   it('zeigt Titel, Rolle und FB-IDs im Ergebnisblock vor dem Ergebnis', () => {
-    const html = block(['notariat-grundbuch']);
+    const html = block(['prozesskosten']);
     expect(html).toContain(BEKANNTER_FEHLER_TITEL);
     expect(html).toContain('role="status"');
     expect(html).toContain('lc-notice-danger');
-    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): RV-82 behoben; am Notariatsrechner bleibt RV-18.
+    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Rundung und Höchstbeträge am Notariatsrechner nach Norm (RV-97, 98, 99);
+    // er trägt keinen Eintrag mehr. Beispiel ist jetzt Prozesskosten, wo RV-18 bleibt.
     expect(html).toContain('(RV-18)');
-    expect(html).not.toContain('(RV-82)');
+    expect(block(['notariat-grundbuch'])).not.toContain(BEKANNTER_FEHLER_TITEL);
     expect(html.indexOf(BEKANNTER_FEHLER_TITEL)).toBeLessThan(html.indexOf('<p>Ergebnis</p>'));
   });
 

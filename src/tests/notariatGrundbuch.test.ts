@@ -318,3 +318,35 @@ describe('RL-29 Teil 3: Basisrundung AG/BS/VS (Grundbuch) und SZ (Notariat)', ()
     expect(GRUNDBUCH.SZ.stand).toBe('1.7.2026');
   });
 });
+
+// ─── Handänderungssteuer: Rundung und Mindestbeträge nach Norm (25.12.2026) ──
+// VS LDM RS 643.1 Art. 14 al. 1 und 2, Art. 18 al. 1 let. a · GE LDE D 3 30 Art. 8 und 33 · JU RSJU 215.326.2 Art. 6 · BE HStG BSG 215.326.2 Art. 11.
+describe('Handänderungssteuer — Rundung und Mindestbeträge', () => {
+  const h = (kanton: KantonCode, kaufpreisCHF: number) =>
+    det(berechneNotariatGrundbuch({ kanton, kaufpreisCHF, mitHandaenderungssteuer: true }).handaenderungssteuer!);
+  it('VS: bis 1’000 befreit, bis 50’000 fest 20, darüber auf 100 aufgerundet', () => {
+    expect(h('VS', 1_000)).toBe(0);
+    expect(h('VS', 1_001)).toBe(20);
+    expect(h('VS', 50_000)).toBe(20);
+    expect(h('VS', 50_001)).toBe(501);          // 50’100 × 1 %
+    expect(h('VS', 500_000)).toBe(5000);
+    expect(h('VS', 500_001)).toBe(6501.3);      // 500’100 × 1,3 %
+    expect(h('VS', 1_000_001)).toBe(15_001.5);  // 1’000’100 × 1,5 %
+  });
+  it('GE in Schritten von 10, JU mindestens 30, BE unter 100 nicht erhoben', () => {
+    expect(h('GE', 1_000_000)).toBe(30_000);
+    expect(h('GE', 1_000_001)).toBe(30_000.3);
+    expect(h('JU', 1_000)).toBe(30);
+    expect(h('JU', 1_200)).toBe(30);
+    expect(h('JU', 2_000)).toBe(50);
+    expect(h('BE', 5_555.55)).toBe(0);
+    expect(h('BE', 5_555.56)).toBe(100);
+    expect(h('BE', 1_000_000)).toBe(18_000);
+  });
+  it('Anzeige: Rappen, wo sie anfallen, auch in der Summe und im Bericht (RV-98)', () => {
+    const r = berechneNotariatGrundbuch({ kanton: 'VS', kaufpreisCHF: 20_001, mitGrundpfand: true });
+    expect(ngPostenText(r.pfandsteuer!)).toBe('CHF 40.20');
+    expect(notariatGrundbuchBericht(r).ergebnis).toContain('Pfandsteuer CHF 40.20');
+    expect(ngPostenText(berechneNotariatGrundbuch({ kanton: 'VS', kaufpreisCHF: 1_000_000 }).grundbuch)).toBe("CHF 2'000");
+  });
+});

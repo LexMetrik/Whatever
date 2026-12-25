@@ -127,3 +127,100 @@ describe('RL-29 Teil 3: TG Vormerkung (GGG § 14 Abs. 2 Ziff. 16 gerechnet, Ziff
     expect(e.betragChf).toBe(400);
   });
 });
+
+// ─── RV-97 / RV-99 (25.12.2026): Rundung und Höchstbeträge nach Norm ─────────
+// Stützstellen von Hand aus dem Amtstext, je Posten auf und knapp über der Rundungsgrenze:
+//  AG GBAG SAR 725.100 § 4 Abs. 1 (auf Fr. 1’000 auf- oder abzurunden) · BS V EG ZGB SG 211.110 § 51 Ziff. 1 lit. b (auf volle
+//  Tausend aufgerundet) · VS OcRF RS 211.611 Art. 32 al. 3 · NE LERF RSN 215.411.6 Art. 3 (Wert auf 1’000, Gebühr auf den Franken
+//  auf) · GE REmORFDIT E 1 50.06 Art. 1 al. 5 · SZ SRSZ 213.512 § 5 Abs. 1 Nr. 1 und 2 · JU RSJU 176.331 Art. 6 und 7.
+describe('Grundbuch — Rundung und Höchstbeträge (RV-97, RV-99)', () => {
+  const g = (art: Parameters<typeof berechneGrundbuchgebuehr>[0]['eintragsart'], k: KantonCode, w: number): number => {
+    const e = berechneGrundbuchgebuehr({ eintragsart: art, kanton: k, wertCHF: w }).posten!.ergebnis;
+    if (!e.deterministisch) throw new Error(`${art}/${k}: nicht beziffert`);
+    return e.betragChf;
+  };
+  it('AG: 1’234’400 zählt als 1’234’000, 1’234’500 als 1’235’000', () => {
+    for (const [art, ab, auf] of [
+      ['eigentum_erbgang', 2468, 2470], ['dienstbarkeit', 1234, 1235], ['baurecht', 3085, 3087.5],
+      ['vormerkung', 1234, 1235], ['stockwerkeigentum', 2468, 2470], ['parzellierung', 1234, 1235],
+    ] as const) {
+      expect(g(art, 'AG', 1_234_400), art).toBe(ab);
+      expect(g(art, 'AG', 1_234_500), art).toBe(auf);
+      expect(g(art, 'AG', 1_234_000), art).toBe(ab);
+    }
+    expect(g('eigentum_erbgang', 'AG', 10_000)).toBe(50); // Minimum
+  });
+  it('BS: 1’234’001 zählt als 1’235’000; mindestens 200, höchstens 50’000', () => {
+    expect(g('eigentum_erbgang', 'BS', 1_234_000)).toBe(617);
+    expect(g('eigentum_erbgang', 'BS', 1_234_001)).toBe(617.5);
+    for (const art of ['baurecht', 'stockwerkeigentum'] as const) {
+      expect(g(art, 'BS', 1_234_000), art).toBe(308.5);
+      expect(g(art, 'BS', 1_234_001), art).toBe(308.75);
+      expect(g(art, 'BS', 100_000), art).toBe(200);
+      expect(g(art, 'BS', 300_000_000), art).toBe(50_000);
+    }
+  });
+  it('VS Erbgang: 1’000’001 zählt als 1’001’000; Höchstbetrag 5’000 ab 2,5 Mio', () => {
+    expect(g('eigentum_erbgang', 'VS', 1_000_000)).toBe(2000);
+    expect(g('eigentum_erbgang', 'VS', 1_000_001)).toBe(2002);
+    expect(g('eigentum_erbgang', 'VS', 2_499_000)).toBe(4998);
+    expect(g('eigentum_erbgang', 'VS', 2_500_001)).toBe(5000);
+  });
+  it('NE: Wert auf 1’000 und Gebühr auf den Franken aufgerundet', () => {
+    for (const art of ['eigentum_kauf', 'eigentum_erbgang'] as const) {
+      expect(g(art, 'NE', 50_000), art).toBe(75);
+      expect(g(art, 'NE', 50_001), art).toBe(77);     // 51’000 × 1,5 ‰ = 76.50 → 77
+      expect(g(art, 'NE', 800_000), art).toBe(1200);
+      expect(g(art, 'NE', 800_001), art).toBe(1201);  // 1200 + 1’000 × 0,8 ‰ = 1200.80 → 1201
+    }
+    expect(g('grundpfand', 'NE', 2_000_000)).toBe(4000);
+    expect(g('grundpfand', 'NE', 2_000_001)).toBe(4002); // 4000 + 1’000 × 1,5 ‰ = 4001.50 → 4002
+  });
+  it('GE: Betrag auf 1’000 aufgerundet; Höchstbeträge 40’000 und 20’000', () => {
+    expect(g('eigentum_kauf', 'GE', 1_000_000)).toBe(2100);
+    expect(g('eigentum_kauf', 'GE', 1_000_001)).toBe(2102.1);
+    expect(g('eigentum_kauf', 'GE', 20_000_000)).toBe(40_000);
+    expect(g('grundpfand', 'GE', 1_000_000)).toBe(850);
+    expect(g('grundpfand', 'GE', 1_000_001)).toBe(850.85);
+    expect(g('grundpfand', 'GE', 30_000_000)).toBe(20_000);
+  });
+  it('SZ Grundpfand Nr. 2: 45 je angefangene 50’000, über 8 Mio halbiert, höchstens 10’350', () => {
+    expect(g('grundpfand', 'SZ', 50_000)).toBe(45);
+    expect(g('grundpfand', 'SZ', 50_001)).toBe(90);
+    expect(g('grundpfand', 'SZ', 8_000_000)).toBe(7200);
+    expect(g('grundpfand', 'SZ', 8_000_001)).toBe(7222.5);
+    expect(g('grundpfand', 'SZ', 15_000_000)).toBe(10_350);
+    expect(g('grundpfand', 'SZ', 40_000_000)).toBe(10_350);
+  });
+  it('SZ Stockwerkeigentum Nr. 1: 45 je angefangene 50’000 der Grundlage (70 %), höchstens 13’500', () => {
+    expect(g('stockwerkeigentum', 'SZ', 50_001)).toBe(45);     // Grundlage 35’000.70
+    expect(g('stockwerkeigentum', 'SZ', 71_428)).toBe(45);     // Grundlage 49’999.60
+    expect(g('stockwerkeigentum', 'SZ', 71_429)).toBe(90);     // Grundlage 50’000.30
+    expect(g('stockwerkeigentum', 'SZ', 14_285_714)).toBe(9000); // Grundlage 9’999’999.80
+    expect(g('stockwerkeigentum', 'SZ', 14_285_715)).toBe(9022.5);
+    expect(g('stockwerkeigentum', 'SZ', 100_000_000)).toBe(13_500);
+  });
+  it('SZ Stockwerkeigentum: gleich dem Ganzzahl-Orakel auf 70 %, für jede Stufengrenze auf den Rappen', () => {
+    const orakel = (rappen: number): number => {
+      const n = Math.ceil((7 * rappen) / 50_000_000); // 70 % in 1/1000 Franken, Stufe 50’000
+      return Math.min(n <= 200 ? 45 * n : 9000 + 22.5 * (n - 200), 13_500);
+    };
+    for (let n = 1; n <= 420; n++) {
+      const grenze = Math.floor((n * 50_000_000) / 7);
+      for (const r of [grenze - 1, grenze, grenze + 1, grenze + 2, grenze - 1_234_567]) {
+        expect(g('stockwerkeigentum', 'SZ', r / 100), `${r} Rappen`).toBe(orakel(r));
+      }
+    }
+  });
+  it('JU: Erbgang und Kauf rechnen 1,5 ‰ in Franken, 42 bis 10’500; alle drei Hinweise legen die Gegenlesart offen', () => {
+    for (const art of ['eigentum_erbgang', 'eigentum_kauf'] as const) {
+      expect(g(art, 'JU', 1_000_000), art).toBe(1500);
+      expect(g(art, 'JU', 28_000), art).toBe(42);
+      expect(g(art, 'JU', 30_000), art).toBe(45);
+      expect(g(art, 'JU', 7_000_001), art).toBe(10_500);
+    }
+    for (const art of ['eigentum_erbgang', 'eigentum_kauf', 'grundpfand'] as const) {
+      expect(tarifFuerGb(art, 'JU')!.tarif.hinweis, art).toContain('Würde auch der Satz als Punkte gelesen, wäre die Gebühr 5 % höher.');
+    }
+  });
+});

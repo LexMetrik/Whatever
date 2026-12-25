@@ -392,3 +392,76 @@ describe('Beurkundung — FR, VD, VS, JU, NE und GE nach geltendem Tarif (RV-82,
     }
   });
 });
+
+// ─── Rundung und Höchstbeträge nach Norm (RV-97, 25.12.2026) ─────────────────
+// SZ SRSZ 213.512 § 5 Abs. 1 Nr. 1 (Fr. 45 je Fr. 50’000 bzw. Bruchteile davon, über 10 Mio halbiert, höchstens 13’500) ·
+// OW GDB 210.32 Art. 10 Ziff. 2, 9, 10 («höchstens insgesamt 20 000») · BS SG 292.400 § 11 Ziff. 1, § 8 Abs. 4 (50’000) ·
+// GR BR 210.370 Art. 11 und 13 Abs. 1 lit. a · ZH LS 243 Anhang Ziff. 4.4.2 und 4.4.3.2 · TI RL 952.300 Art. 6.
+describe('Beurkundung — Rundung und Höchstbeträge nach Norm', () => {
+  const erg = (art: Parameters<typeof berechneBeurkundung>[0]['geschaeftsart'], k: KantonCode, w: number): number | [number?, number?] => {
+    const e = berechneBeurkundung({ geschaeftsart: art, kanton: k, geschaeftswertCHF: w }).posten!.ergebnis;
+    return e.deterministisch ? e.betragChf : [e.vonChf, e.bisChf];
+  };
+  it('SZ: Baurecht, Vorkaufsrecht, Dienstbarkeit und Schenkung wie die Handänderung', () => {
+    for (const art of ['baurecht', 'vorkaufsrecht', 'dienstbarkeit', 'schenkung'] as const) {
+      expect(erg(art, 'SZ', 50_000), art).toBe(45);
+      expect(erg(art, 'SZ', 50_001), art).toBe(90);
+      expect(erg(art, 'SZ', 10_000_000), art).toBe(9000);
+      expect(erg(art, 'SZ', 10_000_001), art).toBe(9022.5);
+      expect(erg(art, 'SZ', 20_000_000), art).toBe(13_500);
+      expect(erg(art, 'SZ', 60_000_000), art).toBe(13_500);
+    }
+  });
+  it('OW: Grundgebühr 500–1’800 plus 1 ‰, zusammen höchstens 20’000', () => {
+    for (const art of ['testament', 'erbvertrag', 'stiftung'] as const) {
+      expect(erg(art, 'OW', 1_000_000), art).toEqual([1500, 2800]);
+      expect(erg(art, 'OW', 18_200_000), art).toEqual([18_700, 20_000]);
+      expect(erg(art, 'OW', 19_000_000), art).toEqual([19_500, 20_000]);
+      expect(erg(art, 'OW', 30_000_000), art).toEqual([20_000, 20_000]);
+    }
+  });
+  it('BS Stiftung: Rahmen 400–2’000 plus 0,15 % über 500’000, höchstens 50’000', () => {
+    expect(erg('stiftung', 'BS', 500_000)).toEqual([400, 2000]);
+    expect(erg('stiftung', 'BS', 1_000_000)).toEqual([1150, 2750]);
+    expect(erg('stiftung', 'BS', 33_000_000)).toEqual([49_150, 50_000]);
+    expect(erg('stiftung', 'BS', 50_000_000)).toEqual([50_000, 50_000]);
+  });
+  it('GR: Stiftung mit Rahmen 500–1’000; Testament mit Zuschlag von höchstens 15’000', () => {
+    expect(erg('stiftung', 'GR', 200_000)).toEqual([500, 1000]);
+    expect(erg('stiftung', 'GR', 1_000_000)).toEqual([1300, 1800]);
+    expect(erg('testament', 'GR', 200_000)).toBe(300);
+    expect(erg('testament', 'GR', 15_200_000)).toBe(15_300);
+    expect(erg('testament', 'GR', 40_000_000)).toBe(15_300);
+  });
+  it('ZH: Statutenänderung und Fusion wie die Kapitalherabsetzung (0,2–0,5 ‰, 250–2’000); Verpfründung plus 1 ‰', () => {
+    for (const art of ['kapitalherabsetzung', 'statutenaenderung', 'fusion'] as const) {
+      expect(erg(art, 'ZH', 100_000), art).toEqual([250, 250]);
+      expect(erg(art, 'ZH', 4_000_000), art).toEqual([800, 2000]);
+      expect(erg(art, 'ZH', 5_000_000), art).toEqual([1000, 2000]);
+      expect(erg(art, 'ZH', 20_000_000), art).toEqual([2000, 2000]);
+    }
+    expect(erg('verpfruendung', 'ZH', 800_000)).toEqual([1100, 1300]);
+  });
+  it('TI Art. 6: Grundpfand und Bürgschaft gleich, Sockel ohne Frankenrundung; Lesart B offengelegt', () => {
+    for (const art of ['schuldbrief', 'buergschaft'] as const) {
+      expect(erg(art, 'TI', 1_000_000), art).toBe(2187.5);
+      expect(erg(art, 'TI', 100_000), art).toBe(500);
+      expect(SONDERTARIFE[art]!.TI!.hinweis, art).toMatch(/Lesart B.*1’937\.50.*CHF 250 weniger/);
+    }
+  });
+  it('AR: Die offene Frage der angefangenen Stufe ist beim Ergebnis offengelegt', () => {
+    for (const art of ['ag_gruendung', 'gmbh_gruendung', 'fusion'] as const) {
+      expect(SONDERTARIFE[art]!.AR!.hinweis, art).toContain('ob eine angefangene Stufe zählt');
+    }
+  });
+  it('VS: Alle neun Einträge nach Art. 13 al. 1 nennen den Höchstbetrag von 100’000 (Art. 50 LN)', () => {
+    const vs = Object.values(SONDERTARIFE).map((m) => m?.VS).filter((t) => t?.artikel === 'Art. 13 al. 1');
+    expect(vs).toHaveLength(9);
+    for (const t of vs) expect(t!.hinweis).toContain('höchstens CHF 100’000 (Art. 50 LN, RS 178.1)');
+  });
+  it('FR Schenkung: Art. 4 ch. 1 ergibt bei 500’000 1’855, der gezeigte Betrag nach ch. 1bis 1’455', () => {
+    expect(erg('schenkung', 'FR', 500_000)).toBe(1455);
+    expect(erg('ehevertrag', 'FR', 500_000)).toBe(1855); // ch. 1
+    expect(SONDERTARIFE.schenkung!.FR!.hinweis).toContain('CHF 1’855 statt CHF 1’455');
+  });
+});

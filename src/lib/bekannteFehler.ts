@@ -36,7 +36,6 @@ const STAFFEL: BekannterFehler = {
 };
 
 export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {
-  'notariat-grundbuch': [STAFFEL],
   prozesskosten: [
     STAFFEL,
     { fb: 'RV-21', text: 'Gerichtskosten SG, AR und AI: Im vereinfachten Verfahren und im Rechtsmittelverfahren, in AR auch im summarischen Verfahren, ist die Erhöhung der Obergrenze über CHF 50’000 Streitwert nicht eingerechnet.' },
