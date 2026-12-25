@@ -92,10 +92,12 @@ describe('Verfahrensart-/Instanz-Modifikatoren (Cockpit I2/I3)', () => {
     expect(spanne(r.gerichtskosten)).toEqual([2775, 4163]);   // 5550 × [0.5, 0.75]
     expect(spanne(r.parteientschaedigung)).toEqual([1400, 4667]); // 7000 × [0.2, 0.6667]
   });
-  it('ZH Rechtsmittel: GK ×0,33–1, PE ×0,2–1', () => {
+  // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): Gebühr wie vor der Vorinstanz (§ 12 GebV OG) statt 0,33–1;
+  // Honorar 1/3–2/3 (§ 13 Abs. 2 AnwGebV) statt 0,2–1.
+  it('ZH Rechtsmittel: GK wie Vorinstanz, PE ×1/3–2/3', () => {
     const r = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', instanz: 'rechtsmittel' });
-    expect(spanne(r.gerichtskosten)).toEqual([1832, 5550]);
-    expect(spanne(r.parteientschaedigung)).toEqual([1400, 7000]);
+    expect(r.gerichtskosten.ergebnis).toMatchObject({ deterministisch: true, betragChf: 5550 });
+    expect(spanne(r.parteientschaedigung)).toEqual([2333, 4667]);
   });
   it('ordentlich/erstinstanz: kein Modifikator (unverändert deterministisch)', () => {
     const r = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein' });
@@ -193,7 +195,7 @@ describe('Kostenvorschuss (I6 — Art. 98 ZPO / Art. 62 BGG)', () => {
     const r = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', instanz: 'rechtsmittel' });
     const v = berechneKostenvorschuss(r.gerichtskosten, 'entscheid', 'rechtsmittel', 'ordentlich');
     expect(v.voll).toBe(true);
-    expect(v.spanne).toEqual({ vonChf: 1832, bisChf: 5550 });
+    expect(v.spanne).toEqual({ vonChf: 5550, bisChf: 5550 }); // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): § 12 GebV OG
   });
   it('Bundesgericht: voller Vorschuss nach Art. 62 BGG', () => {
     const r = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 60000, phase: 'entscheid', materie: 'allgemein', instanz: 'bundesgericht' });
@@ -257,10 +259,11 @@ describe('Instanz-Akkumulation (I7 — Gesamtkostenrisiko über den Instanzenzug
     const z = berechneInstanzenzug('ZH', 50000, 'allgemein', 'ordentlich',
       { schlichtung: false, erstinstanz: true, rechtsmittel: true, bundesgericht: false });
     expect(z.stufen).toHaveLength(2);
-    // erstinstanz GK 5550 / PE 7000; rechtsmittel GK [1832,5550] / PE [1400,7000]
-    expect(z.gesamtGk).toEqual({ vonChf: 7382, bisChf: 11100 });
-    expect(z.gesamtPe).toEqual({ vonChf: 8400, bisChf: 14000 });
-    expect(z.gesamt).toEqual({ vonChf: 15782, bisChf: 25100 });
+    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): rechtsmittel GK 5550 (§ 12 GebV OG) statt [1832,5550],
+    // PE [2333,4667] (§ 13 Abs. 2 AnwGebV) statt [1400,7000]; erstinstanz unverändert GK 5550 / PE 7000
+    expect(z.gesamtGk).toEqual({ vonChf: 11100, bisChf: 11100 });
+    expect(z.gesamtPe).toEqual({ vonChf: 9333, bisChf: 11667 });
+    expect(z.gesamt).toEqual({ vonChf: 20433, bisChf: 22767 });
     expect(z.unbeziffert).toBe(false);
   });
   it('mit Schlichtung: bezifferter Schlichtungstarif fliesst in die Summe ein', () => {
@@ -1155,8 +1158,9 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
       expect(r.hinweise.some((h) => h.includes(`eigener Tarif des Kantons ${kanton}`) && h.includes(r.gerichtskosten.quelle.artikel))).toBe(true);
     }
     expect(prozesskostenBericht(rechne('LU', 300000, { vf: 'vereinfacht' })).rechenweg[0].beschreibung).toContain('(SRL Nr. 265), § 6 Abs. 2, Stand 1.1.2026');
-    const zh = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', verfahren: 'summarisch' });
-    expect(zh.hinweise.join(' ')).toContain('Modifikator «summarisches Verfahren»: Faktor');
+    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): ZH hat seither eigene Hinweise; Beispiel ohne eigenen Tarif ist GE.
+    const ge = berechneProzesskosten({ kanton: 'GE', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', verfahren: 'summarisch' });
+    expect(ge.hinweise.join(' ')).toContain('Modifikator «summarisches Verfahren»: Faktor');
   });
 
   it('Bericht trägt den Tarifhinweis der Karte wörtlich (LU, UR, OW); übrige Kantone und Bundesgericht unverändert', () => {
@@ -1167,7 +1171,8 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
         expect(warnungen.filter((w) => w === `Tarif ${titel}: ${p.quelle.hinweis}`), `${kanton} ${vf} ${instanz} ${sw} ${titel}`).toHaveLength(p.quelle.hinweis ? 1 : 0);
       }
     }
-    const andere = [berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein' }), berechneProzesskosten({ kanton: 'OW', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', instanz: 'bundesgericht' })];
+    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): ZH trägt seither eigene Tarifhinweise; Beispiel ohne eigenen Tarif ist GE.
+    const andere = [berechneProzesskosten({ kanton: 'GE', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein' }), berechneProzesskosten({ kanton: 'OW', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', instanz: 'bundesgericht' })];
     for (const r of andere) expect(prozesskostenBericht(r).warnungen.some((w) => w.startsWith('Tarif '))).toBe(false);
   });
 
@@ -1280,20 +1285,24 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
     const UR_SUMM = 'UR, Parteientschädigung im summarischen Verfahren: In familienrechtlichen Verfahren gilt 1000–10 000 (Art. 28 Abs. 3 GGebR). Für die übrigen nennt der Tarif nur eine Obergrenze (Art. 28 Abs. 4 GGebR), darum beginnt der Rahmen bei 0.';
     const vergleich = (instanz: 'erstinstanz' | 'rechtsmittel', vf: 'ordentlich' | 'summarisch', materie: 'allgemein' | 'gleichstellung' = 'allgemein') => rahmenVermerke(vergleichAlleKantone(50000, 'entscheid', materie, instanz, vf));
     expect(vergleich('erstinstanz', 'ordentlich')).toEqual([]);
-    expect(vergleich('erstinstanz', 'summarisch')).toEqual([UR_SUMM]);
+    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): GL, BS, BL, SH, TG haben seither eigene Vermerke. Die Vermerke der übrigen
+    // Kantone bleiben wortgleich und werden ohne diese zehn geprüft (jene in prozesskosten-kantone-deutschschweiz.test.ts).
+    const uebrige = (v: string[]) => v.filter((x) => !/^(ZH|NW|GL|ZG|SO|BS|BL|SH|AG|TG), /.test(x));
+    expect(vergleich('erstinstanz', 'summarisch').map((v) => v.slice(0, 2))).toEqual(['UR', 'GL', 'BS', 'BL', 'SH', 'TG']);
+    expect(uebrige(vergleich('erstinstanz', 'summarisch'))).toEqual([UR_SUMM]);
     // DEKLARIERTE ÄNDERUNG (RV-22 Teil b, 24.12.2026, §6.3): BE, SZ, AR, SG und GR haben seither eigene Rechtsmittel-Tarife
     // mit Vermerk; die Vermerke UR und OW bleiben wortgleich. DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): VS kommt dazu (Art. 19, 35 LTar).
     const zusammen = (kt: string, posten: string, norm: string) => `${kt}, ${posten} im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen von Berufung und Beschwerde zusammen (${norm}).`;
     const BE_PE = 'BE, Parteientschädigung im Rechtsmittelverfahren: Der Tarif nennt nur eine Obergrenze (Art. 7 PKV), darum beginnt der Rahmen bei 0.';
     const SZ_PE = zusammen('SZ', 'Parteientschädigung', '§§ 11 und 12 GebT');
     const VS_PE = `${zusammen('VS', 'Parteientschädigung', 'Art. 35 LTar')} Bei diesem Streitwert: Berufung 2320–3280, Beschwerde 550–8880.`;
-    expect(vergleich('rechtsmittel', 'ordentlich')).toEqual([
+    expect(uebrige(vergleich('rechtsmittel', 'ordentlich'))).toEqual([
       zusammen('BE', 'Gerichtskosten', 'Art. 44–46 VKD'), BE_PE, UR_RM, SZ_PE, OW,
       'AR, Gerichtskosten im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen von Urteil und Beschluss zusammen (Art. 19 Gebührenordnung).',
       zusammen('SG', 'Gerichtskosten', 'Art. 10 GKV'), zusammen('GR', 'Gerichtskosten', 'Art. 11 und 12 VGZ'),
       `${zusammen('VS', 'Gerichtskosten', 'Art. 16–19 LTar')} Bei diesem Streitwert: Berufung 720–6000, Beschwerde 36–4800.`, VS_PE,
     ]);
-    expect(vergleich('rechtsmittel', 'ordentlich', 'gleichstellung')).toEqual([BE_PE, UR_RM, SZ_PE, VS_PE]); // Art. 114 lit. a ZPO: keine Gerichtskosten
+    expect(uebrige(vergleich('rechtsmittel', 'ordentlich', 'gleichstellung'))).toEqual([BE_PE, UR_RM, SZ_PE, VS_PE]); // Art. 114 lit. a ZPO: keine Gerichtskosten
     const zug = (kanton: 'LU' | 'UR' | 'OW') => berechneInstanzenzug(kanton, 50000, 'allgemein', 'summarisch', { schlichtung: true, erstinstanz: true, rechtsmittel: true, bundesgericht: true });
     expect(zug('LU').hinweise).toHaveLength(2);
     expect(zug('OW').hinweise).toContain(OW);

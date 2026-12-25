@@ -204,8 +204,9 @@ const SO_TARIFE: EigeneTarife = { erstinstanz: {}, rechtsmittel: {} };
 // Berufung: Ansätze der §§ 5–10 GGR (§ 12); Beschwerde nach Art. 319 lit. a ZPO: das Ein- bis
 // Anderthalbfache (§ 13 Abs. 1). Honorar vor beiden: ½–⅔ der Ansätze erster Instanz (§ 12 Abs. 1 HoR).
 const BS_FAMILIE_GK = 'Scheidung und Auflösung einer eingetragenen Partnerschaft: in der Regel zwei Fünftel des monatlichen Nettolohns bei nur einem Einkommen oder ein Drittel beider Nettolöhne, falls das mehr ergibt als zwei Fünftel des höheren Lohns, mit Zuschlag bei einem Vermögen über 120 000; mindestens 500 (§ 7). Unterhalt: nach Streitwert, höchstens die Gebühr einer vergleichbaren Scheidung (§ 8). Statusklagen: 500–5000 (§ 9).';
-const BS_MIETE_GK = 'Mietrecht: Hat das Verfahren bei der Staatlichen Schlichtungsstelle für Mietstreitigkeiten begonnen, beträgt die Gebühr 200–500, wenn die monatliche Nettomiete höchstens 2500 (Wohnung) oder 3500 (Geschäftsräume) beträgt (§ 6 Abs. 1 mit § 2a Abs. 2 des Gesetzes über die Gerichtsgebühren, SG 154.800). Sonst gilt bei Kündigung, Erstreckung und missbräuchlichen Mietzinsen eine Gebühr ab 750 (Wohnräume) oder 1500 (Geschäftsräume) bis höchstens 30 % der Grundgebühr (§ 6 Abs. 2).';
-const BS_MIETE_PE = 'Mietrecht: In Verfahren, die bei der Staatlichen Schlichtungsstelle für Mietstreitigkeiten begonnen haben, wird keine Parteientschädigung gesprochen (§ 2a Abs. 1 des Gesetzes über die Gerichtsgebühren, SG 154.800).';
+// Verweise auf einen ANDEREN Erlass stehen als «Paragraf»: Die Karte verlinkt jedes «§» auf den Erlass des Tarifs (KantonNormText).
+const BS_MIETE_GK = 'Mietrecht: Hat das Verfahren bei der Staatlichen Schlichtungsstelle für Mietstreitigkeiten begonnen, beträgt die Gebühr 200–500, wenn die monatliche Nettomiete höchstens 2500 (Wohnung) oder 3500 (Geschäftsräume) beträgt (§ 6 Abs. 1 mit Paragraf 2a Abs. 2 des Gesetzes über die Gerichtsgebühren, SG 154.800). Sonst gilt bei Kündigung, Erstreckung und missbräuchlichen Mietzinsen eine Gebühr ab 750 (Wohnräume) oder 1500 (Geschäftsräume) bis höchstens 30 % der Grundgebühr (§ 6 Abs. 2).';
+const BS_MIETE_PE = 'Mietrecht: In Verfahren, die bei der Staatlichen Schlichtungsstelle für Mietstreitigkeiten begonnen haben, wird keine Parteientschädigung gesprochen (Paragraf 2a Abs. 1 des Gesetzes über die Gerichtsgebühren, SG 154.800).';
 const BS_TEILKLAGE = 'Teilklagen im vereinfachten Verfahren: bis 6000, wenn die Gesamtforderung 30 000 übersteigt (§ 5 Abs. 2).';
 const BS_GEBUEHR_SUMMARISCH = rahmen(200, 20000); // § 10 Abs. 1
 const BS_ANDERE_SUMMARISCHE = 'Eigene Ansätze gelten unter anderem für Rechtsschutz in klaren Fällen (200–5000), Ausweisung (600), Eheschutz (300–2000, in aufwendigen Fällen bis 10 000), Schuldneranweisung sowie Annäherungs- und Kontaktverbote (200–1000), gerichtliche Verbote (1000) und die provisorische Eintragung eines Bauhandwerkerpfandrechts (600–5000, je nach Betrag) (§ 10 Abs. 2).';
@@ -364,7 +365,7 @@ const AG_TARIFE: EigeneTarife = {
 // ZSRG (RB 271.1) § 20 Abs. 2 und 3: Die Einzelrichterin oder der Einzelrichter beurteilt alle vereinfachten
 // und summarischen Verfahren → § 8 VGG. § 26 Abs. 2: Das Obergericht entscheidet zu dritt; allein ein Mitglied
 // nur über bestimmte Beschwerden im summarischen Verfahren (§ 40 Abs. 5 ZSRV, RB 271.11) → § 13 Abs. 1.
-const TG_ZUSTAENDIG = 'Die Einzelrichterin oder der Einzelrichter des Bezirksgerichts beurteilt alle vereinfachten und summarischen Verfahren (§ 20 Abs. 2 und 3 ZSRG, RB 271.1).';
+const TG_ZUSTAENDIG = 'Die Einzelrichterin oder der Einzelrichter des Bezirksgerichts beurteilt alle vereinfachten und summarischen Verfahren (Paragraf 20 Abs. 2 und 3 ZSRG, RB 271.1).';
 const TG_SCHEIDUNG = 'Scheidung und Trennung auf gemeinsames Begehren mit umfassender Einigung: Ansätze des Bezirksgerichts (§ 8 Abs. 1 Ziff. 5 mit § 11), ohne Streitwert 300–20 000.';
 const TG_LUECKE = 'Unter 2000 Streitwert nennt der Tarif des Obergerichts keinen Ansatz (§ 13 Abs. 1 Ziff. 1 VGG); die unterste Stufe beginnt bei 2000 und beträgt 500–1500. Der Rechner zeigt darunter deshalb keinen Betrag.';
 /** § 13 Abs. 1 Ziff. 1 VGG; unter 2000 kein Ansatz. */
@@ -385,14 +386,15 @@ const tgInterpoliert = (sw: number): number | undefined => {
 };
 const chfTeil = (chf: number, teil: number): string => zahlText(Math.round(chf * teil));
 const TG_INTERPOLATION = 'vom Grundhonorar, das nach dem Streitwert interpoliert wird (§ 5 Abs. 2 AnwT)';
-const TG_VORBEHALT = 'Bedeutung und Schwierigkeit der Sache werden zusätzlich berücksichtigt (§ 2 Abs. 2 AnwT).';
+/** § 5 Abs. 1 beginnt mit «bis Fr. 2'000», ohne untere Grenze: dieselbe Annahme wie beim Richtpunkt (§8). */
+const tgVorbehalt = (sw: number): string => `Bedeutung und Schwierigkeit der Sache werden zusätzlich berücksichtigt (§ 2 Abs. 2 AnwT).${sw <= 2000 ? ' Dabei ist angenommen, dass die unterste Stufe bei 0 beginnt; der Tarif nennt dafür keine Grenze.' : ''}`;
 const tgSummarischVermerk = (verfahren: string): Vermerk => (sw) => {
   const basis = sw > 0 ? tgInterpoliert(sw) : undefined;
-  return basis === undefined ? undefined : `TG, Parteientschädigung ${verfahren}: 10–60 % ${TG_INTERPOLATION}, sind bei diesem Streitwert ${chfTeil(basis, 0.1)}–${chfTeil(basis, 0.6)}. ${TG_VORBEHALT}`;
+  return basis === undefined ? undefined : `TG, Parteientschädigung ${verfahren}: 10–60 % ${TG_INTERPOLATION}, sind bei diesem Streitwert ${chfTeil(basis, 0.1)}–${chfTeil(basis, 0.6)}. ${tgVorbehalt(sw)}`;
 };
 const tgRechtsmittelVermerk: Vermerk = (sw) => {
   const basis = sw > 0 ? tgInterpoliert(sw) : undefined;
-  return basis === undefined ? undefined : `TG, Parteientschädigung im Rechtsmittelverfahren: Gerechnet ${TG_INTERPOLATION}, sind es bei diesem Streitwert ${chfTeil(basis, 1 / 2)} (Berufung mit einfachem Schriftenwechsel), ${chfTeil(basis, 2 / 3)} (Berufung mit doppeltem Schriftenwechsel oder Verhandlung) oder ${chfTeil(basis, 1 / 3)}–${chfTeil(basis, 1 / 2)} (Beschwerde). ${TG_VORBEHALT}`;
+  return basis === undefined ? undefined : `TG, Parteientschädigung im Rechtsmittelverfahren: Gerechnet ${TG_INTERPOLATION}, sind es bei diesem Streitwert ${chfTeil(basis, 1 / 2)} (Berufung mit einfachem Schriftenwechsel), ${chfTeil(basis, 2 / 3)} (Berufung mit doppeltem Schriftenwechsel oder Verhandlung) oder ${chfTeil(basis, 1 / 3)}–${chfTeil(basis, 1 / 2)} (Beschwerde). ${tgVorbehalt(sw)}`;
 };
 const TG_PE_SUMMARISCH = anteil(TG_PE_BASIS, 10, 60);
 const TG_PE_NEUE_VERTRETUNG = 'Wird die Anwältin oder der Anwalt erst vor zweiter Instanz beigezogen, entfällt die Reduktion (§ 11 Abs. 3).';
@@ -401,7 +403,7 @@ const tgRechtsmittel = (vf: Verfahren): EigenerTarif => {
   return {
     gerichtskosten: {
       ...(summ
-        ? gebuehr('TG', beide('§ 13 Abs. 1 Ziff. 4 (Obergericht)'), beide(rahmen(100, 20000)), () => satz('Gleicher Rahmen für Berufung und Beschwerde, unabhängig vom Streitwert. Entscheidet ein Mitglied des Obergerichts allein, gilt 200–20 000 (§ 13 Abs. 2); das kommt nur bei bestimmten Beschwerden vor, etwa gegen definitive Rechtsöffnungen und bei Rechtsschutz in klaren Fällen (§ 40 Abs. 5 ZSRV, RB 271.11).', TG_ERHOEHUNG, SCHKG_RECHTSMITTEL))
+        ? gebuehr('TG', beide('§ 13 Abs. 1 Ziff. 4 (Obergericht)'), beide(rahmen(100, 20000)), () => satz('Gleicher Rahmen für Berufung und Beschwerde, unabhängig vom Streitwert. Entscheidet ein Mitglied des Obergerichts allein, gilt 200–20 000 (§ 13 Abs. 2); das kommt nur bei bestimmten Beschwerden vor, etwa gegen definitive Rechtsöffnungen und bei Rechtsschutz in klaren Fällen (Paragraf 40 Abs. 5 ZSRV, RB 271.11).', TG_ERHOEHUNG, SCHKG_RECHTSMITTEL))
         : gebuehr('TG', { v: '§ 13 Abs. 1 Ziff. 1 (Obergericht)', nv: '§ 13 Abs. 1 Ziff. 2 (Obergericht)' }, { v: TG_OBERGERICHT, nv: rahmen(500, 20000) }, (nv) => satz(
           'Eigener Tarif des Obergerichts; er gilt für Berufung und Beschwerde gleich.', !nv && 'Über 1 000 000 Streitwert 1,5–4,5 % des Streitwerts.', !nv && TG_LUECKE,
           'Beschwerde gegen einen prozessleitenden Entscheid: 100–5000 (§ 13 Abs. 1 Ziff. 5).', TG_ERHOEHUNG))),
