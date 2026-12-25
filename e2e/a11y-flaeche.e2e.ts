@@ -122,8 +122,10 @@ test('Zustand — Rechner mit Ergebnis (Tagerechner)', async ({ page }, testInfo
   // Kopier-Affordanz) rendert. Ohne Eingabe misst axe nur das leere Formular.
   // RL-24/UI-07 (W-12 (c), 24.9.2026): bis dahin schaltete die ZPO-Vorbelegung
   // oben den Voll-Tab beim ersten Tippen auf «Zivilprozess» (dessen Datumsfeld
-  // ist nth(1)). Seither keine Vorbelegung — dieselbe Wahl ausdrücklich.
+  // ist nth(1)). Seither keine Vorbelegung — dieselbe Wahl ausdrücklich,
+  // seit 25.12.2026 mit dem Knopf nach unten übernommen (oben und unten sind entkoppelt).
   await page.locator('input[name="einfache-frist-ferien"][value="zpo"]').check()
+  await page.getByRole('button', { name: 'Werte von oben übernehmen' }).click()
   const felder = page.locator('input[type="text"][inputmode="numeric"], input[placeholder*="TT."]')
   await felder.nth(0).fill('01.01.2026')
   await felder.nth(1).fill('31.03.2026')
