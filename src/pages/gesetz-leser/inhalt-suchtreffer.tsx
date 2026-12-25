@@ -142,9 +142,9 @@ export function useSuchTreffer({
    *  `false`, wo die Gesamtansicht gilt. Ohne ihn liegt ein Ziel ausserhalb des gezeigten Artikels
    *  nicht im DOM — kein Scroll, kein Wechsel (PE-C3-B02, PE-B12-B03). */
   einzelSprung?: (token: string) => boolean;
-  /** Der Zeitplan ALLER Sprünge dieser Fläche (`v3/sprungWege`): verwirft einen noch laufenden
-   *  Artikel-Sprung und holt die Fundstelle nach, wenn sie nach dem Scroll weggewandert ist. */
-  planeSprung?: (scrolle: () => void) => void;
+  /** Der Zeitplan ALLER Sprünge dieser Fläche (`v3/sprungWege.useSprungZeitplan`): verwirft einen
+   *  noch laufenden Artikel-Sprung und holt die Fundstelle nach, wenn sie weggewandert ist. */
+  planeSprung?: (scrolle: () => void, nachschau?: boolean) => void;
 }) {
   // Wurzel der Lesespalte — der Bereich, in dem Artikel gemalt werden. Bis S8
   // zeigte dieser Ref auf den (gefilterten) Trefferblock; seit die Lesespalte
@@ -411,25 +411,20 @@ export function useSuchTreffer({
       // Bei einer Stelle im Kopf rückt der KOPF an den Landepunkt (er steht über
       // seinem Artikel; dessen Oberkante läge sonst unter dem Kopf).
       const lage = kopfEl ?? art;
-      const hoehe = () => (sc ? sc.scrollTop : window.scrollY);
-      let stand = 0;
       const scrolle = () => {
         el?.scrollIntoView({ block: 'center', behavior: 'auto' });
         if (lage.getBoundingClientRect().top > landung + 1) lage.scrollIntoView({ block: 'start', behavior: 'auto' });
-        stand = hoehe();
       };
       scrolle();
       // Zettel #1393/#1403 (25.12.2026): die Lesespalte rechnet Ungemaltes mit SCHÄTZHÖHEN
       // (`content-visibility`). Malt der Browser das neue Bild, schrumpfen sie, und die Stelle
       // wandert: BGFA «Disziplin», 2. Fundstelle, 212 px → −83 px, also hinter den klebenden Kopf,
-      // und dort blieb sie, bei UNVERÄNDERTEM Scrollstand. Genau das prüft die Nachschau des
-      // gemeinsamen Zeitplans (zweimal). Hat sich der Scrollstand bewegt, hat jemand anderes
-      // gescrollt (Leser, Gliederung): dann greift sie nicht ein.
+      // und dort blieb sie. Der gemeinsame Zeitplan sieht zweimal nach und scrollt nur, wenn die
+      // Stelle nicht mehr zu sehen ist; hat der Leser inzwischen übernommen, gar nicht (`nachschau`).
       planeSprung?.(() => {
-        if (hoehe() !== stand) return;
         const r = (ziel ?? el ?? lage).getBoundingClientRect();
         if (r.top < landung || r.bottom > (sc ? sc.getBoundingClientRect().bottom : window.innerHeight)) scrolle();
-      });
+      }, true);
       blinkAus();
       art.classList.add('lc-ziel-blink');
       blink.current = { el: art, id: window.setTimeout(() => blinkAus(), 2400) };

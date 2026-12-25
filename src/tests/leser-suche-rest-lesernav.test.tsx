@@ -35,6 +35,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useSuchTreffer } from '../pages/gesetz-leser/inhalt-suchtreffer';
 import { LandkarteZone } from '../pages/gesetz-leser/v3/LandkarteZone';
 import { SuchZone } from '../pages/gesetz-leser/v3/SuchZone';
+import { useSprungZeitplan } from '../pages/gesetz-leser/v3/sprungWege';
 import { baueLeserSuchIndex, sucheImErlass, zaehleTreffer } from '../pages/gesetz-leser/leserSuche';
 import type { LeserV3Modell } from '../pages/gesetz-leser/v3/leserV3Modell';
 import type { NormSnapshot } from '../lib/normtext/typen';
@@ -151,7 +152,7 @@ describe('(a) O-58 · ein Ziel ohne Fundstelle gibt die laufende Fundstelle frei
 // gemeinsamen Zeitplan an (der verwirft den laufenden Sprung), und die Nachschau scrollt nur, wenn die
 // Stelle weggewandert ist. Rot zu bekommen: `planeSprung?.(…)` in `inhalt-suchtreffer.tsx` streichen.
 describe('(d) der Fundstellen-Sprung läuft über den gemeinsamen Zeitplan', () => {
-  it('meldet eine Nachschau an; sie scrollt nur, wenn die Stelle ohne fremdes Scrollen weggewandert ist', async () => {
+  it('meldet eine Nachschau an; sie scrollt nur, wenn die Stelle nicht mehr zu sehen ist', async () => {
     const ziel = aufbauen();
     const { eintraege, struktur } = kunstErlass();
     const art = document.createElement('article');
@@ -166,7 +167,7 @@ describe('(d) der Fundstellen-Sprung läuft über den gemeinsamen Zeitplan', () 
     });
     vi.stubGlobal('Node', { ELEMENT_NODE: 1, TEXT_NODE: 3 });
     vi.stubGlobal('getComputedStyle', () => ({ scrollMarginTop: '100px' }));
-    Object.assign(window, { innerHeight: 900, scrollY: 0, getComputedStyle: () => ({ scrollMarginTop: '100px' }) });
+    Object.assign(window, { innerHeight: 900, getComputedStyle: () => ({ scrollMarginTop: '100px' }) });
     const plaene: (() => void)[] = [];
     const planeSprung = (f: () => void) => { plaene.push(f); };
     const holder: { api: ReturnType<typeof useSuchTreffer> | null } = { api: null };
@@ -188,12 +189,41 @@ describe('(d) der Fundstellen-Sprung läuft über den gemeinsamen Zeitplan', () 
     plaene[0]();
     expect(scrolls, 'Stelle im Bild: die Nachschau greift nicht ein').toBe(nachSprung);
     oben = -83; // gemessen: BGFA «Disziplin», 2. Fundstelle
-    Object.assign(window, { scrollY: 500 });
-    plaene[0]();
-    expect(scrolls, 'der Leser hat selbst gescrollt: nicht zurückziehen').toBe(nachSprung);
-    Object.assign(window, { scrollY: 0 });
     plaene[0]();
     expect(scrolls, 'Stelle hinter dem Kopf: die Nachschau holt sie zurück').toBeGreaterThan(nachSprung);
+  });
+
+  it('die Nachschau schweigt, sobald der Leser selbst etwas tut; der Artikel-Sprung nicht; frei wird immer', async () => {
+    const ziel = aufbauen();
+    const hoerer = new Map<string, () => void>();
+    const zeiten: (() => void)[] = [];
+    Object.assign(window, {
+      addEventListener: (ev: string, f: () => void) => { hoerer.set(ev, f); },
+      removeEventListener: () => {},
+      requestAnimationFrame: (f: () => void) => { f(); return 1; },
+      cancelAnimationFrame: () => {},
+      setTimeout: (f: () => void) => { zeiten.push(f); return zeiten.length; },
+      clearTimeout: () => {},
+    });
+    const lock = { current: true };
+    const frei = vi.fn();
+    const holder: { plane: ReturnType<typeof useSprungZeitplan> | null } = { plane: null };
+    function Sonde() { holder.plane = useSprungZeitplan(lock, frei); return null; }
+    root = createRoot(ziel);
+    await act(async () => { root!.render(createElement(Sonde)); });
+    const lauf = (nachschau: boolean, geste: boolean) => {
+      zeiten.length = 0;
+      let n = 0;
+      holder.plane!(() => { n += 1; }, nachschau);
+      if (geste) hoerer.get('wheel')!();
+      for (let i = 0; i < zeiten.length; i++) zeiten[i]();
+      return n;
+    };
+    expect(lauf(true, false), 'ohne Geste: zweimal nachsehen').toBe(2);
+    expect(lauf(true, true), 'der Leser scrollt selbst: nicht zurückziehen').toBe(0);
+    expect(lauf(false, true), 'Artikel-Sprung unverändert').toBe(2);
+    expect(frei).toHaveBeenCalledTimes(3);
+    expect(lock.current).toBe(false);
   });
 });
 

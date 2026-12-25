@@ -110,6 +110,8 @@ export function erzeugeSprungZeitplan(uhr: ZeitplanUhr): {
   return { plane, abbrechen };
 }
 
+const UEBERNAHME = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+
 const BROWSER_UHR: ZeitplanUhr = {
   rahmen: (fn) => window.requestAnimationFrame(fn),
   rahmenAbbruch: (id) => window.cancelAnimationFrame(id),
@@ -126,14 +128,28 @@ const BROWSER_UHR: ZeitplanUhr = {
  * Fundstellen-Sprung seit 25.12.2026 (Zettel #1403): er lief am Plan vorbei. Wer weniger als
  * 0,5 s nach einem Artikel-Sprung eine Fundstelle anwählte, wurde vom Korrektur-Scroll des
  * ersten Sprungs dorthin zurückgezogen (OR «Kündigung», Landkarte: Art. 349 → Art. 322a).
+ *
+ * `nachschau`: der Aufrufer hat schon gescrollt, der Plan sieht nur nach. Sobald der Leser selbst
+ * etwas tut (dieselben vier Ereignisse wie beim Tieflink, `../inhalt-hooks-tieflink`), gehört ihm
+ * der Scroll. Am Scrollstand ist das nicht zu erkennen: die Scroll-Verankerung des Browsers bewegt
+ * ihn auch (BGFA «Disziplin»: 6357 → 6154 px, und die Stelle stand trotzdem hinter dem Kopf).
  */
 export function useSprungZeitplan(
   jumpLockRef: MutableRefObject<boolean>, loeseSpyNachlauf: () => void,
-): (scrolle: () => void) => void {
+): (scrolle: () => void, nachschau?: boolean) => void {
+  const gesten = useRef(0);
+  useEffect(() => {
+    const geste = () => { gesten.current += 1; };
+    // `capture`: vor dem Handler, der den Sprung auslöst — seine eigene Geste zählt nicht als Übernahme.
+    for (const ev of UEBERNAHME) window.addEventListener(ev, geste, { capture: true, passive: true });
+    return () => { for (const ev of UEBERNAHME) window.removeEventListener(ev, geste, { capture: true }); };
+  }, []);
   const zeitplanRef = useRef<ReturnType<typeof erzeugeSprungZeitplan> | null>(null);
   useEffect(() => () => zeitplanRef.current?.abbrechen(), []);
-  return useCallback((scrolle: () => void) => {
+  return useCallback((scrolle: () => void, nachschau = false) => {
+    const stand = gesten.current;
+    const lauf = () => { if (!nachschau || gesten.current === stand) scrolle(); };
     zeitplanRef.current ??= erzeugeSprungZeitplan(BROWSER_UHR);
-    zeitplanRef.current.plane(scrolle, () => { scrolle(); jumpLockRef.current = false; loeseSpyNachlauf(); });
+    zeitplanRef.current.plane(lauf, () => { lauf(); jumpLockRef.current = false; loeseSpyNachlauf(); });
   }, [jumpLockRef, loeseSpyNachlauf]);
 }
