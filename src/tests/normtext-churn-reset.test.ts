@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { istReinerDatumsChurn, ohneChurnFelder } from '../../scripts/normtext/churn-reset';
+import { istReinerDatumsChurn, ohneChurnFelder, zurueckzusetzen } from '../../scripts/normtext/churn-reset';
 
 // §17 Befund (a2), 1.9.2026: Reset reinen Datums-Churns (erzeugt/abgerufen) nach Generator-Läufen.
 // Fixture = Kopf eines Bund-Snapshots (public/normtext/bund/ADOV.json, Diff aus PR #596).
@@ -42,5 +42,19 @@ describe('istReinerDatumsChurn', () => {
   it('ohneChurnFelder entfernt die Felder auf jeder Tiefe und lässt Arrays/Reihenfolge stehen', () => {
     expect(ohneChurnFelder({ erzeugt: 'x', a: [{ abgerufen: 'y', b: 1 }, 2], c: { erzeugt: 'z', d: null } }))
       .toEqual({ a: [{ b: 1 }, 2], c: { d: null } });
+  });
+});
+
+describe('zurueckzusetzen — Verbund geht gemeinsam zurück oder gar nicht', () => {
+  const verbund = [['a', 'b', 'c']];
+  const g = (...z: string[]) => z.map((x) => ({ datei: x.slice(1), churn: x[0] === '-' }));
+  it('ein Mitglied mit Substanz hält die übrigen, Dateien ausserhalb nicht', () => {
+    expect(zurueckzusetzen(g('-a', '+b', '-c', '-x', '+y'), verbund)).toEqual(['x']);
+  });
+  it('alle Mitglieder reiner Churn ⇒ alle zurück', () => {
+    expect(zurueckzusetzen(g('-a', '-b', '-c', '+x'), verbund)).toEqual(['a', 'b', 'c']);
+  });
+  it('ohne geändertes Verbund-Mitglied (Normtext-Weg) wie bisher je Datei', () => {
+    expect(zurueckzusetzen(g('-x', '+y', '-z'), verbund)).toEqual(['x', 'z']);
   });
 });

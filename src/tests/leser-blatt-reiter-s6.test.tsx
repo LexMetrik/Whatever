@@ -148,6 +148,17 @@ describe('Reiter «Erläuterungen» — Ordnung ohne Aufblähung', () => {
     const reihe = posten.find((p) => p.art === 'reihe');
     expect(reihe?.art === 'reihe' && reihe.teile.map((t) => t.nummer)).toEqual(['Art. 1', 'Art. 2', 'Art. 3a', 'Art. 10']);
   });
+  it('eine weitere Fassung («· Version …») ist ein eigener Posten, kein eingeklappter Anhang', () => {
+    const posten = ordneErlaeuterungen([mb('ALT', { nummer: 'Nr. 37a' }), mb('NEU', { nummer: 'Nr. 37a · Version 06.11.2026' })]);
+    expect(posten.map((p) => (p.art === 'dokument' ? [p.m.key, p.anhaenge.length] : []))).toEqual([['ALT', 0], ['NEU', 0]]);
+  });
+  it('neuere Fassung: Hinweis mit Datum und Link zur amtlichen Quelle', () => {
+    const html = (neuereFassung?: MaterialBezug['neuereFassung']) => renderToString(<MemoryRouter><PanelErlaeuterungen
+      stand={{ fertig: true, wert: { erzeugt: '2026-12-25', liste: [mb('K', { nummer: 'Nr. 5a · Version 01.02.2022', neuereFassung })] } }} /></MemoryRouter>);
+    const mit = html({ stand: '2026-12-22', quelleUrl: 'https://www.estv.admin.ch/x.pdf' });
+    expect(mit).toMatch(/data-neuere-fassung.*Neuere Fassung vom .*22\.12\.2026.*href="https:\/\/www\.estv\.admin\.ch\/x\.pdf"/);
+    expect(html()).not.toContain('data-neuere-fassung');
+  });
   it('ein Anhang ohne sein Hauptdokument bleibt sichtbar (§8)', () => {
     const posten = ordneErlaeuterungen([mb('A', { nummer: 'Nr. 99 · Anhang' })]);
     expect(posten).toHaveLength(1);

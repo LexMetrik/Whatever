@@ -43,18 +43,18 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 
 | Bereich | R | N | S | Zeilen |
 |---|---:|---:|---:|---:|
-| 1 Bundestext und Bundesmaterialien | 87 | 1 | 0 | 88 |
+| 1 Bundestext und Bundesmaterialien | 88 | 5 | 0 | 93 |
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 87 | 29 | 0 | 116 |
+| 5 Rechner und Vorlagen | 87 | 30 | 0 | 117 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
-| 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **230** | **118** | **37** | **385** |
+| 7 Sicherheit und Betrieb | 1 | 0 | 38 | 39 |
+| **gesamt** | **231** | **123** | **38** | **392** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
-## 1 · Bundestext und Bundesmaterialien (88 Zeilen)
+## 1 · Bundestext und Bundesmaterialien (93 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -146,6 +146,11 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | B-86 | R | Synopse: Spalte «Neu» lässt Tabellen weg und zeigt sie als Streichung; Soll: Tabellen führen | KLV 12b/12e/13, DBG 36, VTS 95, VRV 67, GSchG 31 | ja | – | GP E0 24.12.2026 |
 | B-87 | R | Synopse: Scheinunterschiede und -«entfallen» (SSV 116, «…»/Trennzeichen u. a. BetmKV/FDV 82, BankG 1b, ELV 16cbis Kennung, OR Übergangsbest.@1.1.2022 verschoben; die beiden letzten zeigt der Leser nicht); Anhang-Änderungen (NBV, ChemRRV) und 39 künftige Daten ohne Manifestation (VEV 15.1.2027) fehlen | Entstehungs-Shards | ja | – | GP E0 24.12.2026 |
 | B-88 | R | Bundestext (Vorbestand): ZEMIS-V Anh. 1 zwei Kopfzeilen fehlen; Formelvariablen AsylV 2 27a/31 klein; Absatzzahl doppelt (u. a. ZGB 124e, AIG 59, AsylG 91); Tabellenköpfe VTS Anh. 9/10, RDV Anh. 3, BPV Anh. 1; VRV 96 ohne Klammerverweis; Deep-Links KKV 126_z__2 ungeprüft | Snapshots Bund | ja (zu prüfen) | – | GP E0 24.12.2026 |
+| B-90 | R | Kuratierter Eintrag KS 5a (Umstrukturierungen) gegen die Fassung vom 22.12.2026 nachführen: er steht auf Fassung 1.2.2022 und ist seit 25.12.2026 so beschriftet, mit Link zur neueren; diese hat keinen Bezug zum FusG | src/lib/materialien/register.ts (ESTV-KS-DBG-5A) | ja | – | GP #1486 25.12.2026 |
+| B-91 | N | ESTV-KS-DBG-26 (2009) und -26-V2024 tragen beide «Nr. 26»: das Versionsjahr aus dem Titel ergibt keinen Nummern-Zusatz, nur der Titel unterscheidet die Fassungen | adapter-estv-ks.ts (vergibIds) | ja | – | GP #1486 25.12.2026 |
+| B-92 | N | Zwei Dateien desselben gepflegten KS (5a, 6a, 32a, 37) mit dem gepflegten Jahr ergeben eine Schlüssel-Kollision: Nachzug rot, Kreisschreiben ruhen. Auf main wurden beide übersprungen. Soll: berichten statt rot | adapter-estv-ks.ts (vergibIds, Regel 4) | ja (nicht ausgelöst) | – | GP #1486 25.12.2026 |
+| B-93 | N | Lädt die ESTV eine gepflegte KS-Fassung unter neuem Dateinamen neu hoch, entsteht ein zweites Dokument; bei 5a mit gleichem Dokumentdatum färbt das Dubletten-Tor den ganzen Nachzug rot | adapter-estv-ks.ts, check-materialien.ts (§2.6) | ja (nicht ausgelöst) | – | GP #1486 25.12.2026 |
+| B-94 | N | Eine KS-Datei ohne Jahr im Namen wird nicht als Kreisschreiben erkannt und landet als eigenes Dokument ohne Nummer (Schlüssel ESTV-KS-DBST-…), auch neben dem gepflegten Eintrag; so auch auf main | adapter-estv-ks.ts | ja (nicht ausgelöst) | – | GP #1486 25.12.2026 |
 
 ## 2 · Kantonstext (24 Zeilen)
 
@@ -333,6 +338,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-181 | R | Verjährung: steht die Frist schon am ersten Tag still, beginnt sie erst nach dem Stillstand (Art. 134 Abs. 1 und 2 OR); über einen 29.2. war das Ende einen Tag zu spät oder zu früh | verjaehrung.ts; 10 Jahre ab 10.1.2024, Stillstand 1.1.–31.3.2024: 03.04.2034 statt 31.03.2034 | erledigt RECHTSLOGIK (PR folgt) | – | Eigenschaftstest zu RV-180, 25.12.2026 |
 | RV-184 | R | Geleerte oder unvollständige KTG-Checkliste meldet «Kriterien erfüllt»; das Regime selbst ändert sich nicht | lohnfortzahlung.ts, ktgIndikation; Kriterien {} | ja | – | Gegenprüfung Runde 9, 25.12.2026 #1465 |
 | RV-185 | N | Riesige Zahlen (Frist oder Urlaubstage 100000000): in «Kombiniert» weder Datum noch Meldung (der Reiter B+C meldet es seit #1476) | sperrfristen.ts wirft «Invalid time value», KombinierteAnsicht.tsx schweigt; ebenso Vordienstzeit | ja | – | Gegenprüfung Runde 9, 25.12.2026 #1465 |
+| RV-255 | N | Rechner mit Formular und Block: Wer beide kurz nacheinander ändert und binnen rund 1 s neu lädt, verliert die letzte Angabe (Adresse je 0,4 s verzögert); ohne Neuladen wird sie nachgeschrieben | hooks/useAdresse.ts | ja | – | GP #1465 25.12.2026 |
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | RV-215 | N | Rechtsmittel gegen Endentscheide: Ab 10 000 oder ohne Vermögensinteresse steht nur die Berufung offen (Art. 308, 309 ZPO), darunter nur die Beschwerde; der gemeinsame Rahmen enthält beide und ist zu weit, im Vermerk offengelegt | NW 3 Mio: 300–70 000 statt 40 000–70 000; auch BS, BL, OW, SZ, GR, BE, SG, VS | ja | – | Bau PR B, 25.12.2026 |
 | RV-217 | N | Handelsgericht: Die Verfahrensart ist ausgeblendet; summarische Entscheide der Präsidentin oder des Präsidenten (SG 300–3000, Art. 10 Ziff. 312 GKV) nennt nur der Tarifhinweis | prozesskosten.ts; SG 1 Mio: 1000–90 000 | ja | – | Gegenprüfung #1495, 25.12.2026 |
@@ -431,7 +437,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | O-85 | N | Playwright bleibt auf 1.60: ab 1.63 überschreibt `expect.extend` eingebaute Matcher nicht mehr global; `expectVorwarten` bräuchte einen eigenen `expect`-Import in 225 e2e-Dateien. Runner-Pin 24.04 hängt daran. | e2e/helpers/expectVorwarten.ts | ja (gelesen in 1.65.2) | – | – |
 | O-86 | N | Sichtbarer Text fehlt im zugänglichen Namen (WCAG 2.5.3; axe ab 4.14 rot, darum bleibt 4.11): Startseiten-Kacheln, Kalendertage, Filterknöpfe Rechtsprechung, Textgrösse A−/A+ an drei Stellen. | /, /rechtsprechung, /einstellungen, src/components/DatumsFeld.tsx | ja (68 Routen gemessen 25.12.) | – | – |
 
-## 7 · Sicherheit und Betrieb (38 Zeilen)
+## 7 · Sicherheit und Betrieb (39 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -471,6 +477,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | S-38 | S | Tarif-Tore blind: verfahrensart-tarife.ts fehlt in inventar-kanton.ts (check:tarif-drift); check:ui-normzitate liest src/data/tarif nicht; AR-Satz «vorsorgliche Massnahmen» ungetestet (prozesskosten.test.ts:1155) | scripts/normtext/inventar-kanton.ts | ja | – | Session 24.12.2026 |
 | S-39 | S | e2e/leser-klapp-sonde.e2e.ts:128 in der Nacht rot (Lauf 42595516926, 9.11.); Soll: Wurzel klären | e2e/ | erledigt E0-BROWSER-NACHT (PR folgt): `useStickAusgleich` scrollte am Seitenanfang | – | Session 24.12.2026 |
 | S-45 | S | Prozess-Lücken 25.12.: `gegenpruefung-register.md` wächst am Dateiende, darum landen quittierte PRs nur einzeln (Soll: Zeile an sortierter Stelle oder Datei je PR); `pr-schutz.ts` überspringt still, wenn `gh` scheitert; Merge-Queue-Stillstand ohne Alarm; Fedlex-Skripte nehmen das lokale Rechnerdatum (Zeitzonenrand); `waechter.yml`-PATCH nie gegen GitHub gelaufen; korpus-werkstatt verlangt `n/a`-Trailer (methodology/normtext.md:176, SKILL.md:287, tools/verifikation.md:169) | scripts/gegenpruefung/, scripts/ci/pr-schutz.ts, .claude/skills/korpus-werkstatt/ | ja | – | Session 25.12.2026 |
+| S-47 | S | Materialien-Nachzug und fedlex-frische ändern beide daten-manifest.json, evtl. deckungs-sicht.json: Landet der eine Bot-PR, kann der andere einen Merge-Konflikt haben | materialien-nachzug.yml, fedlex-frische.yml | ja (nicht beobachtet) | – | GP #1486 25.12.2026 |
 | N10-02 | S | Nachtrag 10.10.: Merge-Treiber regen für daten-manifest.json behält die EIGENE Seite → nach main-Nachzug eines Daten-PR alter Manifest-Stand (60511 statt 60527 Artikel), check:datenhaltung rot; Hand-Regeneration datenhaltung:manifest + Nach-Verdikt. Wurzel-Fix: Treiber lässt Generator laufen oder Manifest fällt aus dem Hash (gleiche Wurzel wie 2026-09-30-serielle-landung-daten-manifest-json-…) | #1231/#1232/#1233/#1295/#1303 (4.10.) | ja (laut Posten; Zahlen 4.10., vor Bau neu messen) | – | 2026-10-04-merge-treiber-regen-fuer-daten-manifest-json-behaelt-die-eig |
 | N10-03 | S | Nachtrag 10.10.: fünf Werkzeug-/Tor-Defekte aus dem EINGANG 5.–7.10.: (1) tor-schutz.py Quote-Split (Diff 5260e0118), gate-stopp.py, tor-paritaet (GP #1323), Streich-Runde; (2) Rückbau nach Umstieg (flaechenZeile, trendZeile, Rotation, ci.yml:70); (3) **Vorrang:** check-merge-schutz.ts:43 git diff mit Rename-Erkennung — Risiko-Datei auf Nicht-Risiko-Pfad verschoben fällt aus dem Tor, Fix --no-renames wie kern.ts; (4) Daten-Cache-Bruch nach Deploy: Inhalts-Hash je public-Datei statt Deploy-SHA (#1349 verworfen); (5) check:fachaenderung liest PR-Titel aus dem Ereignis, Re-run nach Titelkorrektur bleibt rot → live per API holen | scripts/check-merge-schutz.ts:43; scripts/check-fachaenderung.ts; vercel.json; src/lib/ladeJson.ts | ja (laut Posten, Stand 8.10.) | ja: Posten 8.10. «PLAN_BUCHUNG_TOKEN steht noch in den GitHub-Secrets … Löschen ist Davids Handgriff» | 2026-10-08-werkzeug-defekte-eingang |
 

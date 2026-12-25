@@ -2,7 +2,7 @@ import { describe, it, expect, afterAll } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ladeZustand } from '../../scripts/materialien/soft-law-zustand';
+import { ladeZustand, offenerRest, serialisiereLauf } from '../../scripts/materialien/soft-law-zustand';
 
 // Parser/Validator des committeten Zustands-Trägers (§2.3). Kein Anfassen bestehender Tests.
 
@@ -66,6 +66,14 @@ describe('soft-law-zustand: ladeZustand', () => {
 
   it('gelistet mit gesetztem entlistet_am ⇒ Error (keine Geister-Daten)', () => {
     expect(() => ladeZustand(schreibeTmp(JSON.stringify({ ...DOK, status: 'gelistet', entlistet_am: '2025-01-01' })))).toThrow(/entlistet_am gesetzt/);
+  });
+
+  it('offen: geschrieben, gelesen, und es gilt die LETZTE lauf-Zeile der Quelle', () => {
+    const lauf = (offen?: string[], quelle: 'estv-mwst' | 'seco' = 'estv-mwst') => serialisiereLauf({ typ: 'lauf', quelle, abgerufen: '2026-12-25', indexSha: 'x', offen });
+    const rest = (...z: string[]) => offenerRest(ladeZustand(schreibeTmp(z.join('\n') + '\n')).laeufe, 'estv-mwst');
+    expect(rest(lauf(['A', 'B']), lauf(['B']), lauf(['X'], 'seco'))).toEqual(['B']);
+    expect(rest(lauf(['A']), lauf([]))).toEqual([]);
+    expect(lauf([])).toBe(lauf());
   });
 
   it('unbekannte quelle in Lauf-Zeile ⇒ Error', () => {

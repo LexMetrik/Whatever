@@ -53,7 +53,7 @@ export const REGISTER_PROVENIENZ_PFAD = join('public', 'materialien', 'register-
 const KERN_FELDER = [
   'key', 'behoerde', 'behoerdeName', 'behoerdeKuerzel', 'doktyp', 'doktypLabel',
   'titel', 'nummer', 'rechtsgebiet', 'sprache', 'status', 'quelleUrl', 'stand',
-  'rang', 'normKeys', 'hinweis', 'vernehmlassung', 'fundstelle', 'bsZuordnung',
+  'rang', 'normKeys', 'hinweis', 'neuereFassung', 'vernehmlassung', 'fundstelle', 'bsZuordnung',
 ] as const satisfies ReadonlyArray<keyof BrowseMaterial>;
 
 /**
@@ -137,6 +137,7 @@ export function shaEintrag(r: MaterialRegistereintrag): string {
     r.sprache, r.status, r.quelleUrl, String(r.rang),
     (r.normKeys ?? []).join(','), r.hinweis ?? '',
     ...(STAND_IST_ERHEBUNGSDATUM.has(r.behoerde) ? [] : [r.stand]),
+    ...(r.neuereFassung ? [r.neuereFassung.stand, r.neuereFassung.quelleUrl] : []),
     // Botschaften-Zusatzfelder NUR für BR anhängen → bestehende Einträge byte-identisch.
     // `botschaftDate`/`artAnker` bewusst NICHT zusätzlich im Drift-Token: `botschaftDate`
     // ist wertgleich zu `stand` (das oben bereits einfliesst — kein zweites Feld für
@@ -235,6 +236,7 @@ export function vollEintrag(r: MaterialRegistereintrag): MaterialVoll {
     rang: r.rang,
     normKeys: r.normKeys ?? [],
     hinweis: r.hinweis ?? null,
+    ...(r.neuereFassung ? { neuereFassung: r.neuereFassung } : {}),
     ...botschaftsFelder,
     ...vernehmlassungsFelder,
     ...bsFelder,

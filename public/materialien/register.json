@@ -9,7 +9,7 @@
       "doktyp": "kreisschreiben",
       "doktypLabel": "Kreisschreiben",
       "titel": "Umstrukturierungen",
-      "nummer": "Nr. 5a",
+      "nummer": "Nr. 5a · Version 01.02.2022",
       "rechtsgebiet": "steuern",
       "sprache": "de",
       "status": "nur-live-link",
@@ -20,7 +20,11 @@
         "DBG",
         "FUSG"
       ],
-      "hinweis": "Verlinkt das amtliche ESTV-Verzeichnis; der Direkt-PDF-Pfad wechselt bei Revision. Dokument über Nummer/Stand identifizieren."
+      "hinweis": "Verlinkt das amtliche ESTV-Verzeichnis; der Direkt-PDF-Pfad wechselt bei Revision. Dokument über Nummer/Stand identifizieren.",
+      "neuereFassung": {
+        "stand": "2026-12-22",
+        "quelleUrl": "https://www.estv.admin.ch/dam/de/sd-web/wojHNykY8Rwh/1-005a-DVS-2026-de.pdf"
+      }
     },
     {
       "key": "ESTV-KS-DBG-37",
@@ -1173,6 +1177,28 @@
       "hinweis": "Amtliche ESTV-Publikation (Verwaltungsverordnung), kein Gesetzesrang."
     },
     {
+      "key": "ESTV-KS-DBG-5A-V2026",
+      "behoerde": "ESTV",
+      "behoerdeName": "Eidgenössische Steuerverwaltung",
+      "behoerdeKuerzel": "ESTV",
+      "doktyp": "kreisschreiben",
+      "doktypLabel": "Kreisschreiben",
+      "titel": "Kreisschreiben Nr. 5a / 2026: Umstrukturierungen",
+      "nummer": "Nr. 5a · Version 22.12.2026",
+      "rechtsgebiet": "steuern",
+      "sprache": "de",
+      "status": "nur-live-link",
+      "quelleUrl": "https://www.estv.admin.ch/dam/de/sd-web/wojHNykY8Rwh/1-005a-DVS-2026-de.pdf",
+      "stand": "2026-12-22",
+      "rang": 1102,
+      "normKeys": [
+        "DBG",
+        "VSTG",
+        "STG"
+      ],
+      "hinweis": "Amtliche ESTV-Publikation (Verwaltungsverordnung), kein Gesetzesrang."
+    },
+    {
       "key": "ESTV-KS-DBG-11",
       "behoerde": "ESTV",
       "behoerdeName": "Eidgenössische Steuerverwaltung",
@@ -1787,6 +1813,26 @@
       "hinweis": "Amtliche ESTV-Publikation (Verwaltungsverordnung), kein Gesetzesrang."
     },
     {
+      "key": "ESTV-KS-DBG-37-V2012",
+      "behoerde": "ESTV",
+      "behoerdeName": "Eidgenössische Steuerverwaltung",
+      "behoerdeKuerzel": "ESTV",
+      "doktyp": "kreisschreiben",
+      "doktypLabel": "Kreisschreiben",
+      "titel": "Kreisschreiben Nr. 37: Besteuerung von Mitarbeiterbeteiligungen",
+      "nummer": "Nr. 37 · Version 22.07.2013",
+      "rechtsgebiet": "steuern",
+      "sprache": "de",
+      "status": "nur-live-link",
+      "quelleUrl": "https://www.estv.admin.ch/dam/de/sd-web/GrwulwYJ830n/dbst-ks-2012-1-037-d-de.pdf",
+      "stand": "2013-07-22",
+      "rang": 1740,
+      "normKeys": [
+        "DBG"
+      ],
+      "hinweis": "Amtliche ESTV-Publikation (Verwaltungsverordnung), kein Gesetzesrang."
+    },
+    {
       "key": "ESTV-KS-DBG-37-ANHANG1",
       "behoerde": "ESTV",
       "behoerdeName": "Eidgenössische Steuerverwaltung",
@@ -1900,6 +1946,26 @@
       "status": "nur-live-link",
       "quelleUrl": "https://www.estv.admin.ch/dam/de/sd-web/idfYC2mWhSpo/dbst-ks-2018-1-037a-d-de.pdf",
       "stand": "2018-05-04",
+      "rang": 1742,
+      "normKeys": [
+        "DBG"
+      ],
+      "hinweis": "Amtliche ESTV-Publikation (Verwaltungsverordnung), kein Gesetzesrang."
+    },
+    {
+      "key": "ESTV-KS-DBG-37A-V2026",
+      "behoerde": "ESTV",
+      "behoerdeName": "Eidgenössische Steuerverwaltung",
+      "behoerdeKuerzel": "ESTV",
+      "doktyp": "kreisschreiben",
+      "doktypLabel": "Kreisschreiben",
+      "titel": "Kreisschreiben Nr. 37A: Steuerliche Behandlung von Mitarbeiterbeteiligungen bei der Arbeitgeberin",
+      "nummer": "Nr. 37a · Version 06.11.2026",
+      "rechtsgebiet": "steuern",
+      "sprache": "de",
+      "status": "nur-live-link",
+      "quelleUrl": "https://www.estv.admin.ch/dam/de/sd-web/YX7SYdIDkqPJ/1-037A-D-2026-de.pdf",
+      "stand": "2026-11-06",
       "rang": 1742,
       "normKeys": [
         "DBG"
@@ -2246,6 +2312,28 @@
       "rang": 2002,
       "normKeys": [
         "DBG"
+      ],
+      "hinweis": "Amtliche ESTV-Publikation (Verwaltungsverordnung), kein Gesetzesrang."
+    },
+    {
+      "key": "ESTV-KS-DBG-51",
+      "behoerde": "ESTV",
+      "behoerdeName": "Eidgenössische Steuerverwaltung",
+      "behoerdeKuerzel": "ESTV",
+      "doktyp": "kreisschreiben",
+      "doktypLabel": "Kreisschreiben",
+      "titel": "Kreisschreiben Nr. 51: Eigene Beteiligungsrechte",
+      "nummer": "Nr. 51",
+      "rechtsgebiet": "steuern",
+      "sprache": "de",
+      "status": "nur-live-link",
+      "quelleUrl": "https://www.estv.admin.ch/dam/de/sd-web/TkF4qP5iBxtX/1-051-DVS-2026-de.pdf",
+      "stand": "2026-11-05",
+      "rang": 2020,
+      "normKeys": [
+        "DBG",
+        "VSTG",
+        "STG"
       ],
       "hinweis": "Amtliche ESTV-Publikation (Verwaltungsverordnung), kein Gesetzesrang."
     },

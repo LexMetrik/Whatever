@@ -1,12 +1,12 @@
 # ─── Materialien-Nachzug: Soft-Law-Snapshots bei erkannter Drift nachführen (MONITOR, 6.10.2026) ──
 # Ablauf, Zettel-Logik und Begründungen: scripts/materialien/nachzug-stufen.sh (Kopf) und
 # scripts/materialien/nachzug.ts. Hier stehen nur Takt, Rechte und die if:-Steuerung der Stufen.
-# NIE Auto-Merge (Risikopfad public/materialien/**). Mo 05:43 UTC: nach fedlex-frische, vor Monitor.
+# NIE Auto-Merge (Risikopfad public/materialien/**). Mo 02:43 UTC: fertig, bevor der Monitor (07:17) dieselbe Quelle abfragt.
 name: Materialien-Nachzug
 
 on:
   schedule:
-    - cron: '43 5 * * 1'
+    - cron: '43 2 * * 1'
   workflow_dispatch:
     inputs:
       quellen:
@@ -30,11 +30,11 @@ jobs:
   nachzug:
     name: Materialien-Snapshots nachführen (SECO · EDÖB · ESTV-KS · ESTV-MWST)
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     env:
       TZ: Europe/Zurich
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-    # actions: gh workflow run ci.yml · issues: Netz- und Pause-Zettel
+    # actions: gh workflow run ci.yml · issues: Störungs- und Rot-Zettel
     permissions:
       contents: write
       pull-requests: write
@@ -51,25 +51,16 @@ jobs:
         id: datum
         run: echo "iso=$(date +%F)" >> "$GITHUB_OUTPUT"
 
-      # Step-Timeout unter dem Job-Timeout: Zeitüberschreitung ⇒ failure() ⇒ Pause-Zettel.
+      # Step-Timeout unter dem Job-Timeout: Zeitüberschreitung ⇒ failure() ⇒ Rot-Zettel.
       - name: Nachzug + Rauschschutz
         id: lauf
-        timeout-minutes: 110
+        timeout-minutes: 270
         env:
           QUELLEN: ${{ inputs.quellen }}
           AUSLOESER: ${{ github.event_name }}
           DATUM: ${{ steps.datum.outputs.iso }}
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/materialien/nachzug-stufen.sh lauf
-
-      - name: Netz-Zettel pflegen
-        if: steps.lauf.outputs.zettel != '' && !inputs.trockenlauf
-        env:
-          GH_TOKEN: ${{ github.token }}
-          AKTION: ${{ steps.lauf.outputs.zettel }}
-          NR: ${{ steps.lauf.outputs.netzzettel }}
-          NETZFEHLER: ${{ steps.lauf.outputs.netzfehler }}
-        run: bash scripts/materialien/nachzug-stufen.sh netz-zettel
 
       - name: Tore auf dem nachgeführten Stand
         id: tore
@@ -81,6 +72,7 @@ jobs:
         run: bash scripts/materialien/nachzug-stufen.sh trocken
 
       - name: PR eröffnen (NIE Auto-Merge — Risikopfad)
+        id: pr
         if: steps.lauf.outputs.status != 'keine' && !inputs.trockenlauf
         env:
           GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
@@ -90,27 +82,38 @@ jobs:
           TORE: ${{ steps.tore.outputs.rc }}
         run: bash scripts/materialien/nachzug-stufen.sh pr
 
-      - name: Lauf rot färben (Widerspruch, Tore rot, zweiter Netzfehler in Folge)
-        if: steps.lauf.outputs.widerspruch != '' || (steps.lauf.outputs.status != 'keine' && steps.tore.outputs.rc != '0') || steps.lauf.outputs.zettel == 'kommentieren'
+      # Nach dem PR: scheitert der Zettel, ist der Lauf rot, der fertige Abruf aber gelandet.
+      - name: Störungs-Zettel pflegen
+        if: ${{ !cancelled() && steps.lauf.outputs.zettel != '' && !inputs.trockenlauf }}
         env:
-          WIDERSPRUCH: ${{ steps.lauf.outputs.widerspruch }}
+          GH_TOKEN: ${{ github.token }}
+          AKTION: ${{ steps.lauf.outputs.zettel }}
+          NR: ${{ steps.lauf.outputs.netzzettel }}
+          STOERUNG: ${{ steps.lauf.outputs.stoerung }}
+        run: bash scripts/materialien/nachzug-stufen.sh netz-zettel
+
+      - name: Lauf rot färben (Werkzeugdefekt oder Tore rot — nie bei einer Störung)
+        if: steps.lauf.outputs.rot != '' || (steps.lauf.outputs.status != 'keine' && steps.tore.outputs.rc != '0')
+        env:
+          ROT: ${{ steps.lauf.outputs.rot }}
           TORE: ${{ steps.tore.outputs.rc }}
-          ZETTEL: ${{ steps.lauf.outputs.zettel }}
         run: bash scripts/materialien/nachzug-stufen.sh rot
 
-      - name: Bei Rot — Pause-Zettel anlegen oder kommentieren
+      - name: Bei Rot — Rot-Zettel anlegen oder kommentieren
         if: (failure() || cancelled()) && !inputs.trockenlauf
         env:
           GH_TOKEN: ${{ github.token }}
           LAUF: ${{ steps.lauf.outcome }}
-          WIDERSPRUCH: ${{ steps.lauf.outputs.widerspruch }}
+          ROT: ${{ steps.lauf.outputs.rot }}
           TORE: ${{ steps.tore.outputs.rc }}
-          ZETTEL: ${{ steps.lauf.outputs.zettel }}
-        run: bash scripts/materialien/nachzug-stufen.sh pause-rot
+          PR: ${{ steps.pr.outcome }}
+          MWST: ${{ steps.lauf.outputs.mwst }}
+          RUECKSTELLUNG: ${{ steps.lauf.outputs.rueckstellung }}
+        run: bash scripts/materialien/nachzug-stufen.sh zettel-rot
 
-      - name: Grün mit echtem Ergebnis — Pause-Zettel schliessen
-        if: success() && !inputs.trockenlauf && steps.lauf.outputs.ergebnis == 'echt' && steps.lauf.outputs.pausezettel != ''
+      - name: Grün mit echtem Ergebnis — Rot-Zettel schliessen
+        if: success() && !inputs.trockenlauf && steps.lauf.outputs.ergebnis == 'echt' && steps.lauf.outputs.rotzettel != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          NR: ${{ steps.lauf.outputs.pausezettel }}
-        run: bash scripts/materialien/nachzug-stufen.sh pause-gruen
+          NR: ${{ steps.lauf.outputs.rotzettel }}
+        run: bash scripts/materialien/nachzug-stufen.sh zettel-gruen

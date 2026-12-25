@@ -16,8 +16,9 @@ import { ladeZustand, type DokZeile } from './soft-law-zustand.ts';
 import { baueKorpusInfo, KANTEN_DIR } from './soft-law-projektion.ts';
 import { crawleSeco, SECO_QUELLEN } from './adapter-seco.ts';
 import { crawleEdoeb, EDOEB_ID_PREFIX } from './adapter-edoeb.ts';
-import { crawleEstvKs, ESTV_KS_ID_PREFIXE } from './adapter-estv-ks.ts';
-import { inventarEstvMwst, ladeSeite as ladeMwstSeite, pruefeKurzUrl, kurzUrl, type InventarEintrag } from './adapter-estv-mwst.ts';
+import { crawleEstvKs, bekannteDateinamen, ESTV_KS_ID_PREFIXE } from './adapter-estv-ks.ts';
+import { inventarEstvMwst, ladeSeite as ladeMwstSeite, pruefeKurzUrl, kurzUrl, versucheNach, weiterNachStoerung, type InventarEintrag } from './adapter-estv-mwst.ts';
+import { istStoerung } from './adapter-typen.ts';
 import { ESTV_MWST_ID_PREFIX } from './estv-mwst-ids.ts';
 import { leseShards, planeStandProben, pruefeStandProbe } from './estv-mwst-stand-probe.ts';
 
@@ -45,6 +46,7 @@ const secoArbiter: QuelleArbiter = {
       ergebnis = await crawleSeco(korpusFuer, { abgerufen: heute });
     } catch (e) {
       // Count-/Vollständigkeits-Gate rot ODER Soft-404 ⇒ Drift-Signal (Snapshot neu ziehen).
+      if (!istStoerung(e)) throw e; // Werkzeugdefekt ⇒ «Arbiter-Fehler»
       return [`SECO: Live-Crawl ROT — ${(e as Error).message}`];
     }
 
@@ -83,6 +85,7 @@ const edoebArbiter: QuelleArbiter = {
       ergebnis = await crawleEdoeb({ abgerufen: heute });
     } catch (e) {
       // Count-Gate rot ODER Soft-404 / fehlende Sektion ⇒ Drift-Signal (Snapshot neu ziehen).
+      if (!istStoerung(e)) throw e; // Werkzeugdefekt ⇒ «Arbiter-Fehler»
       return [`EDÖB: Live-Crawl ROT — ${(e as Error).message}`];
     }
 
@@ -118,9 +121,10 @@ const estvKsArbiter: QuelleArbiter = {
 
     let ergebnis;
     try {
-      ergebnis = await crawleEstvKs({ abgerufen: heute });
+      ergebnis = await crawleEstvKs({ abgerufen: heute, bekannt: bekannteDateinamen(ladeZustand().letzterZustand) });
     } catch (e) {
       // Count-Gate rot ODER Soft-404 / Struktur-Bruch ⇒ Drift-Signal (Snapshot neu ziehen).
+      if (!istStoerung(e)) throw e; // Werkzeugdefekt ⇒ «Arbiter-Fehler»
       return [`ESTV-KS: Live-Crawl ROT — ${(e as Error).message}`];
     }
 
@@ -164,14 +168,20 @@ const estvMwstArbiter: QuelleArbiter = {
     if (manifestMwst.size === 0) return []; // Quelle (noch) nicht gesnapshottet → nichts zu prüfen
 
     let live;
+    const gestoert = new Set<string>();
     try {
-      live = await inventarEstvMwst({ abgerufen: heute });
+      live = await inventarEstvMwst({ abgerufen: heute }, (id, grund) => {
+        gestoert.add(id);
+        fehler.push(`ESTV-MWST: Publikation '${id}' nicht lesbar — ${grund}`);
+      });
     } catch (e) {
       // Count-Gate rot ODER Soft-404 / leerer Baum ⇒ Drift-Signal (Snapshot neu ziehen).
+      if (!istStoerung(e)) throw e; // Werkzeugdefekt ⇒ «Arbiter-Fehler»
       return [`ESTV-MWST: Live-Inventar ROT — ${(e as Error).message}`];
     }
 
     for (const [id, z] of manifestMwst) {
+      if (gestoert.has(id)) continue;
       const lt = live.get(id);
       if (lt === undefined) {
         fehler.push(`ESTV-MWST: Dokument '${id}' im Manifest, aber live nicht mehr im Menü — Snapshot neu ziehen.`);
@@ -183,6 +193,12 @@ const estvMwstArbiter: QuelleArbiter = {
       if (!manifestMwst.has(id)) fehler.push(`ESTV-MWST: neues Dokument '${id}' live, fehlt im Manifest — Snapshot neu ziehen.`);
     }
 
+    // Alle weiteren Abrufe folgen auf das Inventar: jeder mit demselben Abstand wie dort.
+    const hole = async <T>(f: () => Promise<T>): Promise<T> => {
+      await new Promise<void>((r) => setTimeout(r, 300));
+      return f();
+    };
+
     // Zweitsignal 1: Kurz-URL-302-Ziel (erste Publikation je Bereich).
     const proben = new Map<string, InventarEintrag>();
     for (const [id, e] of live) {
@@ -191,7 +207,7 @@ const estvMwstArbiter: QuelleArbiter = {
     }
     for (const [id, e] of proben) {
       try {
-        await pruefeKurzUrl(kurzUrl(e.bereich, e.nummer), e.publicationId);
+        await hole(() => pruefeKurzUrl(kurzUrl(e.bereich, e.nummer), e.publicationId));
       } catch (err) {
         fehler.push(`ESTV-MWST: Kurz-URL-Stichprobe '${id}' — ${(err as Error).message}`);
       }
@@ -205,19 +221,31 @@ const estvMwstArbiter: QuelleArbiter = {
     if (ohneProbe.length) {
       console.log(`  ESTV-MWST: ${ohneProbe.length} Dokument(e) ohne belegte Kante — keine Stand-Probe möglich: ${ohneProbe.join(', ')}`);
     }
-    let erste = true;
+    let inFolge = 0;
+    let abgebrochen = false;
     for (const probe of proben2) {
-      if (!erste) await new Promise<void>((r) => setTimeout(r, 300));
-      erste = false;
       try {
-        const html = await ladeMwstSeite(probe.url);
+        const html = await hole(() => ladeMwstSeite(probe.url, undefined, versucheNach(inFolge)));
+        inFolge = 0;
         const f = pruefeStandProbe(probe, html);
         if (f) fehler.push(f);
       } catch (err) {
+        if (!istStoerung(err)) {
+          // Werkzeugdefekt an einer Publikation ⇒ rot (nachzug.ts, DEFEKT), die übrigen laufen weiter.
+          fehler.push(`ESTV-MWST: Stand-Probe ${probe.dok}: Arbiter-Fehler — ${(err as Error).message}`);
+          continue;
+        }
         fehler.push(`ESTV-MWST: Stand-Probe ${probe.dok} tot (${(err as Error).message}) — Snapshot neu ziehen.`);
+        // Ein toter Server kostet je Probe 4 × 60 s — 46 davon sprengten den Schritt. Ist nur ein Bereich
+        // gestört, laufen die Proben der übrigen weiter (sonst bliebe deren Änderung unerkannt).
+        if (!(await weiterNachStoerung(++inFolge, {}, hole))) {
+          abgebrochen = true;
+          fehler.push(`ESTV-MWST: Stand-Proben nach ${inFolge} Störungen hintereinander abgebrochen, Server antwortet nicht.`);
+          break;
+        }
       }
     }
-    console.log(`  ESTV-MWST: ${proben2.length} Stand-Proben (je Dokument eine Ziffer) gefahren.`);
+    if (!abgebrochen) console.log(`  ESTV-MWST: ${proben2.length} Stand-Proben (je Dokument eine Ziffer) gefahren.`);
     return fehler;
   },
 };

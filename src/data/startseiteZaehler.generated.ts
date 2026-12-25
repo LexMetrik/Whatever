@@ -211,15 +211,15 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
     }
   ],
   "rechtsprechungLeitentscheide": 1340,
-  "materialien": 1699,
+  "materialien": 1703,
   "materialienGesetzgebung": 1372,
-  "materialienErlaeuterungen": 327,
+  "materialienErlaeuterungen": 331,
   "materialienBehoerden": [
     {
       "id": "ESTV",
       "kuerzel": "ESTV",
       "name": "Eidgenössische Steuerverwaltung",
-      "anzahl": 144
+      "anzahl": 148
     },
     {
       "id": "EDOEB",
