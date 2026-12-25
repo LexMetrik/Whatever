@@ -294,7 +294,7 @@ function pruefeAltrecht(
     gruende.push('Bei strafbarer Handlung galt schon nach bisherigem Recht die längere strafrechtliche Verjährung (aArt. 60 Abs. 2 OR); ob diese über den 1.1.2020 hinaus lief, ist StGB-abhängig und hier nicht berechnet.');
   }
   if (unterbrechungen.some((u) => { const d = parseISO(u.datum); return !isAfter(d, altEnde) && isBefore(d, grenze); })) {
-    gruende.push('Eine Unterbrechung vor dem 1.1.2020 setzte nach bisherigem Recht die bisherige (kürzere) Frist neu in Gang; ob diese vor dem 1.1.2020 ablief, bildet der Rechner nicht ab.');
+    gruende.push('Eine Unterbrechung vor dem 1.1.2020 setzte nach bisherigem Recht die bisherige Frist neu in Gang; ob diese vor dem 1.1.2020 ablief, bildet der Rechner nicht ab.');
   }
   if (eingetreten && hemmungen.some((h) => !isAfter(h.von, altEnde) && isAfter(h.bis, fruehesterBeginn))) {
     gruende.push('Ein Stillstand im Fristenlauf vor dem 1.1.2020 richtet sich nach dem bisherigen Katalog von Art. 134 OR (2020 erweitert) und ist hier nicht nach bisherigem Recht abgebildet.');
