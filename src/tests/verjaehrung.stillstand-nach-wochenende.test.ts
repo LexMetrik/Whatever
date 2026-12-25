@@ -26,8 +26,24 @@ describe('Verjährung: Stillstand beginnt nach dem rechnerischen Ende am Wochene
       expect(offen(r)).toBe(true);
       expect(r.ergebnis).toContain('endet die Frist erst am 03.01.2025');
       expect(r.warnungen[0]).toContain('BGer 4A_193/2018 E. 1');
-      expect(r.warnungen[0]).toContain('sicherheitshalber bis 17.06.2024');
+      expect(r.warnungen[0]).toContain('Wir haben keinen Entscheid gefunden');
+      // Stichtag nach dem berechneten Ende: keine Aufforderung, bis zu einem vergangenen Tag zu handeln.
+      expect(r.ergebnis).toMatch(/^Verjährt nach der hier gerechneten Lesart, aber nicht geklärt:/);
+      expect(r.warnungen[0]).toContain('nach der anderen Lesart ist die Forderung noch nicht verjährt');
+      expect(mit(von, '2024-12-31', { stichtag: '2024-06-01' }).warnungen[0]).toContain('sicherheitshalber bis 17.06.2024');
+      const spaet = mit(von, '2024-12-31', { stichtag: '2025-02-01' });
+      expect(spaet.warnungen[0]).toContain('nach beiden Lesarten abgelaufen');
+      expect(spaet.verdiktOffen).toBeUndefined();
     }
+  });
+
+  it('auch wenn die absolute Frist massgeblich ist', () => {
+    // 10 Jahre ab 15.6.2020 → Sa 15.6.2030 → Mo 17.6.2030; andere Lesart: 1.1. und 2.1. Feiertage → Fr 3.1.2031.
+    const r = mit('2030-06-17', '2030-12-31', { regime: 'delikt', beginnRelativ: '2029-03-01', beginnAbsolut: '2020-06-15' });
+    expect(r.massgeblicheFrist).toBe('absolut');
+    expect(r.verjaehrungISO).toBe('2030-06-17');
+    expect(offen(r)).toBe(true);
+    expect(r.ergebnis).toContain('endet die Frist erst am 03.01.2031');
   });
 
   it('kein Hinweis, wenn das Ergebnis nicht davon abhängt', () => {
@@ -49,5 +65,6 @@ describe('Verjährung: Stillstand beginnt nach dem rechnerischen Ende am Wochene
     const klage = mit('2024-06-17', '2024-12-31', { unterbrechungen: [{ typ: 'klage_schlichtung', datum: '2024-08-01' }] });
     expect(klage.verjaehrungISO).toBe('2024-06-17');
     expect(klage.ergebnis).toContain('steht die Verjährung wegen des hängigen Verfahrens still');
+    expect(klage.warnungen.find((w) => w.includes('wirkungslos'))).toContain('nach der anderen ist die Handlung rechtzeitig');
   });
 });

@@ -67,7 +67,8 @@ describe('Tagesfristen über 4000 Kalendertage: Datum statt Fehler (RV-166)', ()
   it('technische Sicherung: 120 Jahre werden gerechnet, unsinnige Längen geben eine Meldung ohne Datum', () => {
     expect(berechneFrist({ ...basis, einheit: 'jahre', laenge: 120 }).diesAdQuemISO)
       .toBe(formatISO(zaehle(start, bisNaiv(addYears(start, 120)))));
-    for (const f of [{ einheit: 'tage', laenge: 80_000 }, { einheit: 'jahre', laenge: 190 }, { einheit: 'jahre', laenge: 200_000 },
+    // 73 000 Tage liegen ohne Stillstand noch unter 200 Jahren, mit Stillstand darüber.
+    for (const f of [{ einheit: 'tage', laenge: 73_000 }, { einheit: 'tage', laenge: 80_000 }, { einheit: 'jahre', laenge: 190 }, { einheit: 'jahre', laenge: 200_000 },
       { erstreckung: { einheit: 'tage', laenge: 80_000 } }] as const) {
       expect(() => berechneFrist({ ...basis, ...f }), JSON.stringify(f)).toThrow(/länger als 200 Jahre/);
     }
@@ -113,6 +114,12 @@ describe('Warnsatz zum 2. Januar in Glarus bei Erstreckungen (RV-168)', () => {
     const r = gl({ ereignis: '2025-12-23', erstreckung: { einheit: 'tage', laenge: 10 } });
     expect(r.erstrecktBis).toBe('15.01.2026');
     expect(saetze(r).some((w) => w.includes('bereits am 12.01.2026'))).toBe(true);
+  });
+  it('verschiebt der 2.1. nur die Zustellung (Art. 142 Abs. 1bis ZPO), nennt die Warnung ihn auch bei der Erstreckung', () => {
+    // Fr 2.1.2026 → Mo 5.1.; + 10 T → 15.1.; + 10 T → So 25.1. → Mo 26.1. Ohne den Tag ab 2.1.: 12.1., dann Do 22.1.2026.
+    const r = gl({ ereignis: '2026-01-02', zustellart: 'gewoehnliche_post', erstreckung: { einheit: 'tage', laenge: 10 } });
+    expect(r.erstrecktBis).toBe('26.01.2026');
+    expect(saetze(r).some((w) => w.includes('Der 02.01.2026 ist') && w.includes('bereits am 22.01.2026'))).toBe(true);
   });
   it('ohne Einfluss auf das Ende: kein Warnsatz', () => {
     expect(saetze(gl({ erstreckung: { einheit: 'tage', laenge: 1100 } }))).toHaveLength(0);
