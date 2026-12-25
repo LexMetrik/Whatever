@@ -53,9 +53,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-33', text: 'Bestimmung der Schlichtungsbehörde doppelt vorhanden, die beiden Fassungen weichen voneinander ab.' },
     { fb: 'RV-79', text: 'Zwischenentscheide: Rechtsmittel als «zulässig» ausgewiesen, obwohl Art. 92/93 BGG es einschränken.' },
   ],
-  'schkg-fristen': [
-    { fb: 'RV-63', text: 'Monats- und Jahresfristen: die Kachel «Fristbeginn» zeigt bei Ferienzustellung den letzten Ferientag statt des Fristbeginns.' },
-  ],
   mietrecht: [
     { fb: 'RV-06', text: 'Werte aus einem verlassenen Eingabe-Zweig gelangen ins Ergebnis (Kündigungstermine, Art. 266e OR).' },
     { fb: 'RV-33', text: 'Familienwohnung wird auch bei Geschäftsräumen angeboten (Art. 266m/n OR).' },
@@ -64,10 +61,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
   'kuendigung-sperrfristen': [
     { fb: 'RV-33', text: 'Fristen nach Art. 336b OR nur bei Kündigung durch die Arbeitgeberseite berechnet.' },
     { fb: 'RV-44', text: 'Sperrfrist: angezeigtes Hemmungsfenster weicht am Monatsende vom gerechneten ab (Beispiel: Anzeige 30.08.–30.09., gerechnet ab 31.08.).' },
-  ],
-  // Der Rechner zeigt den Eintrag nur bei betroffenen Eingaben (VerjaehrungForm, `rv182`).
-  verjaehrung: [
-    { fb: 'RV-182', text: 'Fristbeginn vor dem 1.1.2020 mit Unterbrechung oder Stillstand: Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet und kann deshalb zu früh sein; das Ende mit ihnen fehlt (Art. 49 SchlT ZGB).' },
   ],
 };
 

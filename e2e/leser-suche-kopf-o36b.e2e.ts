@@ -46,7 +46,10 @@ test.describe('O-36 b — Köpfe zählen einmal und leuchten', () => {
         await expect.poll(async () => page.evaluate(() =>
           (globalThis as unknown as { CSS: { highlights: Map<string, Set<Range>> } }).CSS.highlights.get('lc-such-aktiv')?.size ?? 0),
         { message: `Schritt ${i + 1}/${zahl}: aktive Stelle`, timeout: 10_000 }).toBe(1)
-        const info = await page.evaluate(() => {
+        // Zettel #1393: «eine aktive Stelle» gilt ab Schritt 2 schon VOR dem Sprung, und die Stelle
+        // wandert noch, bis der Browser das neue Bild gemalt hat (212 → −83 px). Darum zählt die Zusage
+        // erst, wenn die Stelle zwischen zwei Messungen STEHT: im Bild und unter dem klebenden Kopf.
+        const lies = () => page.evaluate(() => {
           const hl = (globalThis as unknown as { CSS: { highlights: Map<string, Set<Range>> } }).CSS.highlights.get('lc-such-aktiv')!
           const r = [...hl][0]
           const k = r.startContainer
@@ -55,11 +58,20 @@ test.describe('O-36 b — Köpfe zählen einmal und leuchten', () => {
           return {
             text: r.toString().toLowerCase(),
             imKopf: el.closest('[data-sek]') !== null && el.closest('article') === null,
-            sichtbar: rect.width > 0 && rect.bottom > 0 && rect.top < innerHeight,
+            oben: Math.round(rect.top),
+            sichtbar: rect.width > 0 && rect.top < innerHeight
+              && rect.top >= document.querySelector('[data-v3-kopf]')!.getBoundingClientRect().bottom - 1,
           }
         })
+        let vorher = NaN
+        await expect.poll(async () => {
+          const { oben, sichtbar } = await lies()
+          const steht = oben === vorher
+          vorher = oben
+          return steht && sichtbar
+        }, { message: `Schritt ${i + 1}: die aktive Stelle steht im Bild`, intervals: [200] }).toBe(true)
+        const info = await lies()
         expect(info.text, `Schritt ${i + 1}: die aktive Stelle ist der Suchbegriff`).toBe(begriff.toLowerCase())
-        expect(info.sichtbar, `Schritt ${i + 1}: die aktive Stelle liegt im Bild`).toBe(true)
         if (info.imKopf) imKopf++
       }
       expect(imKopf, `«${begriff}»: keine Fundstelle im Sektionskopf — Testfall trägt nicht`).toBeGreaterThan(0)

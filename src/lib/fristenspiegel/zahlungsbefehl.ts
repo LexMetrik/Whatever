@@ -1,9 +1,10 @@
-import { addDays, parseISO } from 'date-fns';
-import { berechneSchkgFrist } from '../schkgFristen';
+import { addDays } from 'date-fns';
+import { berechneSchkgFrist, spaetestesFristende } from '../schkgFristen';
 import { PRESETS_SCHKG } from '../schkgPresets';
 import { hinweisBedingteFeiertageEnde, normalisiereEnde, OHNE_STILLSTAND } from '../fristenEngine';
 import { formatDatum, formatISO } from '../datumsUtils';
 import type { Kanton } from '../../types/legal';
+import type { SchkgInput } from '../../types/schkg';
 import type { FristenspiegelErgebnis, SpiegelZeile } from './typen';
 
 // ─── Fristenspiegel A.2: Zustellung des Zahlungsbefehls ─────────────────────
@@ -29,10 +30,11 @@ export function berechneZahlungsbefehlsSpiegel(input: ZahlungsbefehlSpiegelInput
   const rv = preset('rechtsvorschlag');
   const fb = preset('fortsetzungsbegehren');
 
-  const rvErg = berechneSchkgFrist({
+  const rvInput: SchkgInput = {
     ereignis: input.zustellung, einheit: rv.einheit!, laenge: rv.laenge!,
     modus: rv.modus, fristnatur: rv.fristnatur, kanton: input.kanton, ausloeser: rv.ausloeser,
-  });
+  };
+  const rvErg = berechneSchkgFrist(rvInput);
   const fbWarte = berechneSchkgFrist({
     ereignis: input.zustellung, einheit: fb.wartefrist!.einheit, laenge: fb.wartefrist!.laenge,
     modus: fb.modus, fristnatur: 'wartefrist', kanton: input.kanton, ausloeser: fb.ausloeser,
@@ -59,7 +61,12 @@ export function berechneZahlungsbefehlsSpiegel(input: ZahlungsbefehlSpiegelInput
   // Wartefrist-Folgetag der Engine ('weitest', schkgFristen).
   // Beispiel SO, Zustellung 2.4.2025: RV-Ende 30.4.2025 (Art. 63), Folgetag
   // Do 1.5. (SO 1. Mai zählt nur nach EG ZPO/StPO) → ausgewiesen Fr 2.5.2025.
-  const folgetagRv = addDays(parseISO(rvErg.diesAdQuemISO), 1);
+  // RV-54 (25.12.2026): massgebend ist das SPÄTESTE mögliche RV-Ende (bedingte
+  // Feiertage, Zählweise bei Ferienzustellung), nicht das ausgewiesene frühere.
+  // Beispiel NE, Zustellung 10.12.2028: RV-Ende Do 4.1.2029; zählt der 2.1. als Feiertag,
+  // Fr 5.1. → Fortsetzung frühestens Mo 8.1.2029 (vorher 5.1.).
+  const rvSpaetestens = spaetestesFristende(rvInput);
+  const folgetagRv = addDays(rvSpaetestens, 1);
   const nachRv = normalisiereEnde(folgetagRv, input.kanton, OHNE_STILLSTAND, 'weitest').tag;
   const rvBestimmt = formatISO(nachRv) > fbWarte.diesAdQuemISO;
   const nachRvHinweis = rvBestimmt
@@ -89,7 +96,7 @@ export function berechneZahlungsbefehlsSpiegel(input: ZahlungsbefehlSpiegelInput
       endeISO: warteISO,
       endePraefix: 'frühestens ab',
       bedingung: rvBestimmt
-        ? `Nur ohne Rechtsvorschlag bzw. nach dessen Beseitigung (Art. 88 Abs. 1 SchKG). Nach der 20-Tage-Wartefrist wäre das Begehren ab ${fbWarte.diesAdQuem} zulässig; die Rechtsvorschlagsfrist endet wegen der Betreibungsferien aber erst am ${rvErg.diesAdQuem} (Art. 63 SchKG) — ausgewiesen ist der Werktag danach.`
+        ? `Nur ohne Rechtsvorschlag bzw. nach dessen Beseitigung (Art. 88 Abs. 1 SchKG). Nach der 20-Tage-Wartefrist wäre das Begehren ab ${fbWarte.diesAdQuem} zulässig; die Rechtsvorschlagsfrist endet wegen der Betreibungsferien aber erst am ${rvErg.diesAdQuem}${formatISO(rvSpaetestens) === rvErg.diesAdQuemISO ? '' : `, je nach Zählweise und kantonalen Feiertagen am ${formatDatum(rvSpaetestens)}`} (Art. 63 SchKG) — ausgewiesen ist der Werktag danach.`
         : 'Nur ohne Rechtsvorschlag bzw. nach dessen Beseitigung — vor Ablauf von 20 Tagen unzulässig (Art. 88 Abs. 1 SchKG).',
     },
     {

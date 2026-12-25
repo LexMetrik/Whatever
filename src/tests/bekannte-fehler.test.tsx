@@ -125,8 +125,7 @@ describe('WARNHINWEIS · Anzeige', () => {
 
   it('ohne Rahmen und bei Werkzeug ohne Eintrag: kein Hinweis', () => {
     expect(block([])).not.toContain(BEKANNTER_FEHLER_TITEL);
-    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): «verjaehrung» trägt neu RV-182; «verzugszins» ist ohne Eintrag.
-    expect(block(['verzugszins'])).not.toContain(BEKANNTER_FEHLER_TITEL);
+    for (const w of ['verzugszins', 'verjaehrung']) expect(block([w])).not.toContain(BEKANNTER_FEHLER_TITEL);
     expect(block([])).not.toContain('data-bekannter-fehler');
   });
 
