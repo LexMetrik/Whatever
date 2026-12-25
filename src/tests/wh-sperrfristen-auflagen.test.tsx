@@ -182,6 +182,36 @@ describe('Sehr lange Krankheit ab der Probezeit (Art. 335b Abs. 3 OR, RV-176)', 
   });
 });
 
+describe('Offene Fragen: gerechnet ist die vorsichtigere Lesart (Art. 336c Abs. 1 und 2 OR, RV-179)', () => {
+  // Beginn Do 31.7.2025, Probezeit bis So 31.8.2025; krank nur ab arbeitsfreien Tagen, darum keine Verlängerung.
+  it('Krankheit ab dem letzten Tag der Probezeit: 30 Tage ab 1.9., die Zählung des ersten Tags spielt keine Rolle', () => {
+    const r = kuendigung('2025-07-31', '2025-09-30', krank(['2025-08-31', '2025-12-31']));
+    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2025-10-01' });
+    expect(r.offeneRechtsfragen).toBeUndefined();
+  });
+
+  it('Rückfall über das Ende der Probezeit hinaus: auch er zählt erst ab dem 1.9.', () => {
+    const r = kuendigung('2025-07-31', '2025-09-30', krank(['2025-08-09', '2025-08-10'], ['2025-08-30', '2025-12-31', 0]));
+    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2025-10-01' });
+    expect(r.sperrtage![1]).toMatchObject({ vonISO: '2025-09-01', bisISO: '2025-09-30', beansprucht: 30, verbleibend: 0 });
+    expect(frage(r, 'Verhinderung schon in der Probezeit')).toContain('endet am 31.10.2025.');
+  });
+
+  it('Rückfall ganz in der Probezeit: kein Schutz, keine bezogenen Tage', () => {
+    // Beginn 1.3.2025, drei Monate Probezeit. 10.–14.3. und 24.–28.3. = 10 Arbeitstage; dritte Krankheit ab 1.9.: volle 30 Tage bis 30.9.
+    const r = kuendigung('2025-03-01', '2025-09-20', krank(['2025-03-10', '2025-03-14'], ['2025-03-24', '2025-03-28', 0], ['2025-09-01', '2025-10-31', 0]), { probezeitMonate: 3 });
+    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2025-10-01' });
+    expect(r.sperrtage!.map((s) => [s.beansprucht, s.verbleibend])).toEqual([[0, 30], [0, 30], [30, 0]]);
+    expect(weg(r)).toContain('liegt ganz in der Probezeit und verbraucht keine Sperrtage. Bis zum Ende der Probezeit');
+  });
+
+  it('die Vorlage Arbeitgeberkündigung sperrt den Export bei Zugang in der auflebenden Sperrfrist', () => {
+    const a: KagAntworten = { ...KAG_DEFAULTS, vertragsbeginn: '2025-06-01', zugangKuendigung: '2026-06-15', sperrereignisse: krank(['2026-04-01', '2026-08-31']) };
+    const z = kagZusammenstellen(a);
+    expect(pruefeKagGates(a, z.engine).blocker).toEqual([expect.stringContaining('31.07.2026')]);
+  });
+});
+
 const miete = (over: Partial<MietInput>): MietInput => ({
   kuendigungsart: 'ordentlich', objekt: 'wohnung', zugang: '2025-01-10', kanton: 'AG', partei: 'mieter', ...over,
 });

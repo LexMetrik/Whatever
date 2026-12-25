@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 124 | 24 | 0 | 148 |
+| 5 Rechner und Vorlagen | 125 | 24 | 0 | 149 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **267** | **112** | **37** | **416** |
+| **gesamt** | **268** | **112** | **37** | **417** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (148 Zeilen)
+## 5 · Rechner und Vorlagen (149 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -360,7 +360,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-144 | R | Mietdauer bei Mietbeginn 28.2./30.4. bis Monatsende statt bis zum Vortag (28.2.: 31.3. statt 27.3.); Monatsende als Annahme offengelegt | mietrecht.ts, Art. 266c–266e OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
 | RV-145 | R | Spätester Zugang bei Terminen am 29./30. einen Tag zu früh (Termin 29.5.: 27.2. statt 28.2.) | mietrecht.ts, Art. 77 OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
 | RV-146 | R | Kündigung durch den Arbeitnehmer: «Sperrereignisse nur bei Arbeitgeberkündigung relevant» falsch (Krankheit verlängert die Probezeit; Ende 12.04.2025 war richtig gerechnet, der Satz nicht); Art. 336d OR nicht gerechnet | sperrfristen.ts, sperrfristen336d.ts | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
-| RV-147 | R | Sperrfrist: Zählung des ersten Krankheitstags (BGE 133 III 517 zählt ihn mit, BGer 4A_517/2010 nicht) und Beginn in der Probezeit nicht offengelegt; Rechnung bleibt; kippt das Ergebnis, stehen beide Ergebnisse offen beim Ergebnis | sperrfristen.ts, Art. 336c OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
+| RV-147 | R | Sperrfrist: Zählung des ersten Krankheitstags (BGE 133 III 517 zählt ihn mit, BGer 4A_517/2010 nicht) und Beginn in der Probezeit nicht offengelegt; der erste Tag zählt weiter nicht, Probezeit siehe RV-179; kippt das Ergebnis, stehen beide Ergebnisse offen beim Ergebnis | sperrfristen.ts, Art. 336c OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
 | RV-148 | R | Vorlage Mieterkündigung: Familienwohnung wirkte auch bei beweglichen Sachen und Einstellplätzen | kuendigungMieter.ts, Art. 266m OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
 | RV-151 | R | Geschäftsräume, in denen die Familie wohnt, ohne separate Zustellung: hart «nichtig» ohne Anfechtungsfrist, obwohl BGE 137 III 208 E. 2.4/2.5 die Nichtigkeit bei nicht angezeigtem Einzug verneint | mietrecht.ts, Art. 266n, 266o, 273 OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
 | RV-152 | R | Zahlungsverzug «unwirksam»: Annahme sagte, es sei erst nach Fristablauf gekündigt worden | mietrecht.ts, Art. 257d OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
@@ -372,6 +372,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-176 | R | Vorlage Arbeitgeberkündigung stürzte ab bei Krankheit über 20 Jahre ab der Probezeit (10.1.2025–31.1.2052) und bei leerem Datum oder sehr langer Frist; Verlängerung der Probezeit jetzt ohne Grenze gerechnet (Ende 17.03.2025), sonst Meldung ohne Datum und Export gesperrt | kuendigungsfristProbezeit.ts, kuendigungArbeitgeber.ts, Art. 335b Abs. 3 OR | erledigt RECHTSLOGIK (#1476) | – | GP Delta 3, 25.12.2026 |
 | RV-177 | N | Mietrecht: vereinbarte Frist ab etwa 4 Mio. Monaten liess den Tab hängen (auch in der Vorlage Mieterkündigung); jetzt höchstens 9999 Monate, Meldung am Feld | mietrecht.ts, MietrechtForm.tsx | erledigt RECHTSLOGIK (#1476) | – | GP Delta 3, 25.12.2026 |
 | RV-178 | R | Sperrfrist, neues Dienstjahr unmittelbar nach der kürzeren Sperrfrist: Rechenweg sagte «während laufender Sperrfrist», obwohl sie am Vortag endete (Eintritt 27.1.2015, Zugang 4.2.2016, krank 27.12.2015–11.3.2016); Gegenergebnis nur unter «Erster Tag»; jetzt eigener Hinweis mit beiden Ergebnissen | sperrfristen.ts, BGE 133 III 517 E. 3.3 | erledigt RECHTSLOGIK (#1476) | – | GP Delta 3, 25.12.2026 |
+| RV-179 | R | Sperrfristen: bei drei offenen Fragen die für den Kündigenden weniger vorsichtige Lesart gerechnet: Zugang in der am Jahrestag auflebenden Sperrfrist (Eintritt 1.6.2025, krank 1.4.–31.8.2026, Zugang 15.6.2026: gültig, jetzt nichtig, neu ab 31.07.2026); Krankheitstage in der Probezeit zählten mit; vier Wochen vor und nach dem Dienst nach Art. 336d OR fehlten; die andere Lesart steht je als Gegenergebnis | sperrfristen.ts, sperrfristen336d.ts, Art. 336c Abs. 1 und 2, 336d OR | erledigt RECHTSLOGIK (#1476) | – | Orchestrator, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)

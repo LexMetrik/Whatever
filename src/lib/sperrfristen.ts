@@ -735,14 +735,15 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
         const kontingentBeginn = lesart.rueckfallErsteintritt
           ? konto.kontingentErsteintritt : Math.max(konto.kontingent, kontingentFuerDj(djBeginn));
         const restVorher = Math.max(0, kontingentBeginn - konto.bezogen);
-        const zeiten = rueckfallSperrzeiten(von, bisEingabe, vb, kontingentBeginn, konto.bezogen, lesart);
+        const nurProbezeit = verbrauchtNichts(e.bis); // kein Schutz, keine bezogenen Tage
+        const zeiten = nurProbezeit ? [] : rueckfallSperrzeiten(von, bisEingabe, vb, kontingentBeginn, konto.bezogen, lesart);
         // Ab dem ersten Tag geschützt: gewöhnliche Sperrfrist. Erst ab einem Jahrestag: Die
         // Sperrfrist lebt auf wie bei andauernder Krankheit (Folgekandidat).
         const erste = zeiten.length > 0 && isEqual(zeiten[0].von, von) ? zeiten[0] : null;
         const bis = erste?.bis ?? von;
         const tage = erste ? differenceInDays(bis, von) + 1 : 0;
         const kontingent = erste?.kontingent ?? kontingentBeginn;
-        const verbleibend = Math.max(0, kontingent - konto.bezogen - (verbrauchtNichts(e.bis) ? 0 : tage));
+        const verbleibend = Math.max(0, kontingent - konto.bezogen - tage);
         const kopf =
           `Rückfall derselben Ursache wie Ereignis ${wurzel + 1}: kein neues Kontingent (BGE 120 II 124 E. 3d/e — nur voneinander ` +
           `unabhängige Ereignisse lösen je eine neue Sperrfrist aus). ` +
@@ -763,7 +764,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
           }
           konto.sperrzeiten.push({ von: z.von, bis: z.bis });
           konto.kontingent = z.kontingent;
-          if (!verbrauchtNichts(e.bis)) konto.bezogen = z.bezogen;
+          konto.bezogen = z.bezogen;
         }
         if (tage > 0) {
           intervalle.push({
@@ -787,6 +788,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
                 `Sperrfrist ${formatDatum(von)} – ${formatDatum(bis)} (${tage} Tage), danach verbleibend ${verbleibend} Tage.`
               : zeiten.length > 0
                 ? `Das Kontingent ist aufgebraucht; ab dem Dienstjahreswechsel am ${formatDatum(zeiten[0].von)} lebt die Sperrfrist wieder auf.`
+                : nurProbezeit ? 'Der Rückfall liegt ganz in der Probezeit und verbraucht keine Sperrtage.'
                 : `Das Kontingent ist aufgebraucht — dieser Rückfall löst keinen Kündigungsschutz aus.`) +
             probezeitSatz(vonEingabe),
           normen: [N_336c_1, N_77],
