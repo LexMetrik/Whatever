@@ -4,6 +4,7 @@ import {
 } from '../lib/vorlagen/werkvertrag';
 import { docxAbsaetze } from '../lib/vorlagen/vorlagenDocx';
 import { vorlagenPdfText } from '../lib/vorlagen/vorlagenPdf';
+import { berechneGewaehrleistung } from '../lib/gewaehrleistung';
 import type { Detailgrad } from '../lib/vorlagen/detailgrad';
 
 // Normgeführte Klausel-Tests Werkvertrag (RL-39, Befunde VC-01/VC-02/VC-07,
@@ -149,5 +150,30 @@ describe('Werkvertrag — zwingende Klauseln in allen Detailgraden (VC-07)', () 
       const alles = wvZusammenstellen(basis({ detailgrad, werkArt })).ergebnis.dokument.absaetze.map((x) => x.text).join('\n');
       expect(alles).not.toMatch(/\b(wegbedungen|ausgeschlossen|Haftungsausschluss|Gewährleistungsausschluss)\b/);
     }
+  });
+});
+
+// RV-77 (25.12.2026): Art. 371 Abs. 2 OR («gegen den Architekten oder den Ingenieur
+// … mit Ablauf von fünf Jahren seit der Abnahme des Werkes»), BGE 130 III 362 E. 4.2.
+describe('Werkvertrag — Verjährung bei Plänen (RV-77, Art. 371 Abs. 2 OR)', () => {
+  const PLAN = /Plans.*Architekten oder Ingenieurs.*fünf Jahren seit der Abnahme des unbeweglichen Werks \(Art\. 371 Abs\. 2 OR\)/;
+  it.each(DETAILGRADE)('%s: Vertrag nennt für Pläne fünf Jahre seit Abnahme des Bauwerks', (detailgrad) => {
+    for (const bauwerkBezug of [true, false]) {
+      expect(absatz(basis({ detailgrad, bauwerkBezug }), 'WV07_verjaehrung')).toMatch(PLAN);
+    }
+    expect(hinweise(basis({ detailgrad }))).toMatch(/Plan.*fünf Jahren seit der Abnahme des Bauwerks \(Art\. 371 Abs\. 2 OR\)/);
+  });
+
+  it('Vorlage und Gewährleistungs-Rechner nennen je Werkart dieselbe Dauer', () => {
+    const wort: Record<number, string> = { 2: 'zwei', 5: 'fünf' };
+    const jahre = (objekt: 'beweglich' | 'integriert' | 'plan' | 'unbeweglich') => wort[berechneGewaehrleistung({
+      vertragstyp: 'werkvertrag', objekt, vertragsdatum: '2026-02-02', planAblieferung: '2026-02-16',
+      uebergabe: '2026-04-01', mangelTyp: 'offen', kanton: 'ZH', stichtag: '2026-06-01',
+    }).verjaehrung.jahre];
+    const b = absatz(basis({ bauwerkBezug: true }), 'WV07_verjaehrung');
+    expect(b).toContain(`Ablauf von ${jahre('beweglich')} Jahren nach der Abnahme des Werkes`);
+    expect(b).toContain(`Frist ${jahre('integriert')} Jahre (Art. 371 Abs. 1 OR)`);
+    expect(b).toContain(`${jahre('plan')} Jahren seit der Abnahme des unbeweglichen Werks`);
+    expect(absatz(basis({ werkArt: 'unbeweglich' }), 'WV07_verjaehrung')).toContain(`${jahre('unbeweglich')} Jahren nach der Abnahme`);
   });
 });
