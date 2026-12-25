@@ -3932,7 +3932,8 @@
   "annahmen": [
    "Rechtsstand: neues Recht (Tod ab 1.1.2023) – massgebend ist das Todesdatum (Art. 15/16 SchlT ZGB).",
    "Eingetragene Partner sind Ehegatten erbrechtlich gleichgestellt (Art. 462 ZGB).",
-   "Gleich nahe Verwandte erben zu gleichen Teilen; Eintritt nach Stämmen, subsidiär Anwachsung.",
+   "Geteilt wird nach Seiten und Stämmen: An die Stelle Vorverstorbener treten ihre Nachkommen, jeder Stamm zu gleichen Teilen; fehlen sie, fällt der Anteil an die übrigen (Art. 457–459 ZGB).",
+   "Massgebend ist, wer den Tod des Erblassers erlebt hat: Wer vorher oder gleichzeitig gestorben ist, ist als vorverstorben zu erfassen, wer später gestorben ist, als lebend (Art. 32 Abs. 2, 542 ZGB).",
    "Ohne Vermögensangaben werden nur Quoten (Bruchteile des Nachlasses) berechnet."
   ],
   "warnungen": [
@@ -3940,7 +3941,8 @@
    "Pflichtteilsberechnungsmasse: Hinzurechnungen (lebzeitige Zuwendungen Art. 475 ZGB, Versicherungs-/Säule-3a-Ansprüche Art. 476 ZGB) und die Herabsetzungsreihenfolge (Art. 532 ZGB) werden nicht berechnet – bei solchen Sachverhalten Ergebnis fachlich prüfen.",
    "Ausgleichung von Vorempfängen unter Nachkommen (Art. 626 ff. ZGB) kann die effektive Teilung verschieben und ist hier nicht modelliert.",
    "Internationale Sachverhalte (Art. 86 ff. IPRG, professio iuris) können anderes Recht zur Anwendung bringen.",
-   "Bei Verfügungen von Todes wegen, die VOR dem 1.1.2023 errichtet wurden, ist durch Auslegung zu ermitteln, ob alte oder neue Quoten gemeint sind (abstrakte Pflichtteils-Verweisungen führen im Zweifel zu den neuen Quoten; fixe Bruchangaben bleiben grundsätzlich bestehen)."
+   "Bei Verfügungen von Todes wegen, die VOR dem 1.1.2023 errichtet wurden, ist durch Auslegung zu ermitteln, ob alte oder neue Quoten gemeint sind (abstrakte Pflichtteils-Verweisungen führen im Zweifel zu den neuen Quoten; fixe Bruchangaben bleiben grundsätzlich bestehen).",
+   "Nicht berücksichtigt sind Enterbung (Art. 477 ff. ZGB), Erbverzicht (Art. 495 ZGB), Erbunwürdigkeit (Art. 540 f. ZGB), die Ausschlagung durch einzelne Erben (Art. 572 ZGB) und ein noch nicht geborenes Kind (Art. 544, 605 ZGB)."
   ],
   "normverweise": [
    {
@@ -4068,7 +4070,9 @@
   "annahmen": [
    "Rechtsstand: neues Recht (Tod ab 1.1.2023) – massgebend ist das Todesdatum (Art. 15/16 SchlT ZGB).",
    "Eingetragene Partner sind Ehegatten erbrechtlich gleichgestellt (Art. 462 ZGB).",
-   "Gleich nahe Verwandte erben zu gleichen Teilen; Eintritt nach Stämmen, subsidiär Anwachsung.",
+   "Geteilt wird nach Seiten und Stämmen: An die Stelle Vorverstorbener treten ihre Nachkommen, jeder Stamm zu gleichen Teilen; fehlen sie, fällt der Anteil an die übrigen (Art. 457–459 ZGB).",
+   "Massgebend ist, wer den Tod des Erblassers erlebt hat: Wer vorher oder gleichzeitig gestorben ist, ist als vorverstorben zu erfassen, wer später gestorben ist, als lebend (Art. 32 Abs. 2, 542 ZGB).",
+   "Keine Angabe zu: Vater, Mutter, Grossvater väterlicherseits, Grossmutter väterlicherseits, Grossvater mütterlicherseits, Grossmutter mütterlicherseits. Gerechnet ist, als gäbe es dort weder die lebende Person noch Nachkommen; sonst ändern sich die Quoten.",
    "Ohne Vermögensangaben werden nur Quoten (Bruchteile des Nachlasses) berechnet."
   ],
   "warnungen": [
@@ -4076,7 +4080,8 @@
    "Pflichtteilsberechnungsmasse: Hinzurechnungen (lebzeitige Zuwendungen Art. 475 ZGB, Versicherungs-/Säule-3a-Ansprüche Art. 476 ZGB) und die Herabsetzungsreihenfolge (Art. 532 ZGB) werden nicht berechnet – bei solchen Sachverhalten Ergebnis fachlich prüfen.",
    "Ausgleichung von Vorempfängen unter Nachkommen (Art. 626 ff. ZGB) kann die effektive Teilung verschieben und ist hier nicht modelliert.",
    "Internationale Sachverhalte (Art. 86 ff. IPRG, professio iuris) können anderes Recht zur Anwendung bringen.",
-   "Bei Verfügungen von Todes wegen, die VOR dem 1.1.2023 errichtet wurden, ist durch Auslegung zu ermitteln, ob alte oder neue Quoten gemeint sind (abstrakte Pflichtteils-Verweisungen führen im Zweifel zu den neuen Quoten; fixe Bruchangaben bleiben grundsätzlich bestehen)."
+   "Bei Verfügungen von Todes wegen, die VOR dem 1.1.2023 errichtet wurden, ist durch Auslegung zu ermitteln, ob alte oder neue Quoten gemeint sind (abstrakte Pflichtteils-Verweisungen führen im Zweifel zu den neuen Quoten; fixe Bruchangaben bleiben grundsätzlich bestehen).",
+   "Nicht berücksichtigt sind Enterbung (Art. 477 ff. ZGB), Erbverzicht (Art. 495 ZGB), Erbunwürdigkeit (Art. 540 f. ZGB), die Ausschlagung durch einzelne Erben (Art. 572 ZGB) und ein noch nicht geborenes Kind (Art. 544, 605 ZGB)."
   ],
   "normverweise": [
    {

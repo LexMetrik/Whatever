@@ -10,6 +10,7 @@ import type { ReactElement } from 'react';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { LocaleProvider } from '../components/locale';
+import { RechnerErbteilung } from '../pages/RechnerErbteilung';
 import { RechnerInkassoStrecke } from '../pages/RechnerInkassoStrecke';
 import { RechnerKuendigung } from '../pages/RechnerKuendigung';
 import { RechnerMietrecht } from '../pages/RechnerMietrecht';
@@ -156,11 +157,12 @@ describe('WARNHINWEIS · echte Seiten (Vorgabewerte tragen schon ein Ergebnis)',
     expect(verj).not.toContain(BEKANNTER_FEHLER_TITEL);
   });
 
-  it('Verzugszins, Inkasso-Strecke und Teuerung rechnen und tragen keinen Hinweis mehr (RV-29, RV-80 behoben)', () => {
+  it('Verzugszins, Inkasso-Strecke, Teuerung und Erbteilung rechnen und tragen keinen Hinweis mehr (RV-08, RV-29, RV-38, RV-80 behoben)', () => {
     for (const [C, pfad] of [
       [RechnerVerzugszins, '/rechner/verzugszins'],
       [RechnerInkassoStrecke, '/rechner/inkasso-strecke'],
       [RechnerTeuerung, '/rechner/teuerung'],
+      [RechnerErbteilung, '/rechner/erbteilung'],
     ] as const) {
       const html = seite(C, pfad);
       expect(html, pfad).toContain('id="lc-ergebnis');
