@@ -49,8 +49,8 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 4 Verweise | 8 | 2 | 0 | 10 |
 | 5 Rechner und Vorlagen | 112 | 24 | 0 | 136 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
-| 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **256** | **112** | **37** | **405** |
+| 7 Sicherheit und Betrieb | 1 | 0 | 38 | 39 |
+| **gesamt** | **256** | **112** | **38** | **406** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -451,7 +451,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | O-82 | N | ZGB Alt-Wortlaut (`disp_u2_*`) hängt im Gliederungsbaum teils unter falschem Elternknoten (sek-1645/1646 unter «Zweiter Abschnitt» des geltenden Rechts, sek-1664 als Kind von sek-273), gesehen in der Baum-Ausgabe (Bau #1412) | src/pages/gesetz-leser/gliederungsModell.ts | ja (16.10. LESER-NAV, nicht im UI geprüft) | – | – |
 | O-83 | N | Tieflink /#merkliste: `ScrollZuHash` (App.tsx) versucht nur ~30 Frames (0,5 s); die Startseite lädt lazy ⇒ bei kaltem Chunk sitzt der Fokus auf der Merkliste, sie steht aber nicht im Bild (Fokus mit `preventScroll`); erneuter Klick «Alle N» auf /#merkliste bewirkt nichts; Verlauf-Flyout «Alle N auf der Startseite» (VerlaufUebersicht.tsx:145) springt weiter nur nach / (Gegenprüfung und Bau #1412) | src/App.tsx; MerklisteFlaeche.tsx; VerlaufUebersicht.tsx | ja (16.10. LESER-NAV, Code-Lesen) | – | – |
 
-## 7 · Sicherheit und Betrieb (38 Zeilen)
+## 7 · Sicherheit und Betrieb (39 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -491,6 +491,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | S-38 | S | Tarif-Tore blind: verfahrensart-tarife.ts fehlt in inventar-kanton.ts (check:tarif-drift); check:ui-normzitate liest src/data/tarif nicht; AR-Satz «vorsorgliche Massnahmen» ungetestet (prozesskosten.test.ts:1155) | scripts/normtext/inventar-kanton.ts | ja | – | Session 24.12.2026 |
 | S-39 | S | e2e/leser-klapp-sonde.e2e.ts:128 in der Nacht rot (Lauf 42595516926, 9.11.); Soll: Wurzel klären | e2e/ | erledigt E0-BROWSER-NACHT (PR folgt): `useStickAusgleich` scrollte am Seitenanfang | – | Session 24.12.2026 |
 | S-45 | S | Prozess-Lücken 25.12.: `gegenpruefung-register.md` wächst am Dateiende, darum landen quittierte PRs nur einzeln (Soll: Zeile an sortierter Stelle oder Datei je PR); `pr-schutz.ts` überspringt still, wenn `gh` scheitert; Merge-Queue-Stillstand ohne Alarm; Fedlex-Skripte nehmen das lokale Rechnerdatum (Zeitzonenrand); `waechter.yml`-PATCH nie gegen GitHub gelaufen; korpus-werkstatt verlangt `n/a`-Trailer (methodology/normtext.md:176, SKILL.md:287, tools/verifikation.md:169) | scripts/gegenpruefung/, scripts/ci/pr-schutz.ts, .claude/skills/korpus-werkstatt/ | ja | – | Session 25.12.2026 |
+| S-47 | S | Materialien-Nachzug und fedlex-frische ändern beide daten-manifest.json, evtl. deckungs-sicht.json: Landet der eine Bot-PR, kann der andere einen Merge-Konflikt haben | materialien-nachzug.yml, fedlex-frische.yml | ja (nicht beobachtet) | – | GP #1486 25.12.2026 |
 | N10-02 | S | Nachtrag 10.10.: Merge-Treiber regen für daten-manifest.json behält die EIGENE Seite → nach main-Nachzug eines Daten-PR alter Manifest-Stand (60511 statt 60527 Artikel), check:datenhaltung rot; Hand-Regeneration datenhaltung:manifest + Nach-Verdikt. Wurzel-Fix: Treiber lässt Generator laufen oder Manifest fällt aus dem Hash (gleiche Wurzel wie 2026-09-30-serielle-landung-daten-manifest-json-…) | #1231/#1232/#1233/#1295/#1303 (4.10.) | ja (laut Posten; Zahlen 4.10., vor Bau neu messen) | – | 2026-10-04-merge-treiber-regen-fuer-daten-manifest-json-behaelt-die-eig |
 | N10-03 | S | Nachtrag 10.10.: fünf Werkzeug-/Tor-Defekte aus dem EINGANG 5.–7.10.: (1) tor-schutz.py Quote-Split (Diff 5260e0118), gate-stopp.py, tor-paritaet (GP #1323), Streich-Runde; (2) Rückbau nach Umstieg (flaechenZeile, trendZeile, Rotation, ci.yml:70); (3) **Vorrang:** check-merge-schutz.ts:43 git diff mit Rename-Erkennung — Risiko-Datei auf Nicht-Risiko-Pfad verschoben fällt aus dem Tor, Fix --no-renames wie kern.ts; (4) Daten-Cache-Bruch nach Deploy: Inhalts-Hash je public-Datei statt Deploy-SHA (#1349 verworfen); (5) check:fachaenderung liest PR-Titel aus dem Ereignis, Re-run nach Titelkorrektur bleibt rot → live per API holen | scripts/check-merge-schutz.ts:43; scripts/check-fachaenderung.ts; vercel.json; src/lib/ladeJson.ts | ja (laut Posten, Stand 8.10.) | ja: Posten 8.10. «PLAN_BUCHUNG_TOKEN steht noch in den GitHub-Secrets … Löschen ist Davids Handgriff» | 2026-10-08-werkzeug-defekte-eingang |
 
