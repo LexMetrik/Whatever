@@ -590,7 +590,7 @@ const VEREINFACHT_OHNE_STREITWERTGRENZE: Partial<Record<Materie, string>> = {
 const MIETE_ABS2 = 'die Hinterlegung von Miet- und Pachtzinsen, den Schutz vor missbräuchlichen Miet- und Pachtzinsen, den Kündigungsschutz oder die Erstreckung des Miet- oder Pachtverhältnisses';
 /** Unsicherheit bis CHF 30 000 (§8), je mit dem Fall, zu dem ein Entscheid fehlt. Beide Entscheide
  *  (9.4.2018 und 9.2.2023, gelesen am 25.12.2026) betrafen Abs.-1-Forderungen aus Miete. */
-const nichtGesichert = (fall: string): string => `Bis CHF 30 000 ist das nicht gesichert: Zwei kantonale Gerichte haben so abgegrenzt, aber in gewöhnlichen Mietforderungen, in denen die Sicherheit möglich blieb (Kantonsgericht St. Gallen BE.2017.42, Mietgericht Zürich MJ220072); ein Entscheid zu ${fall} ist nicht bekannt.`;
+const nichtGesichert = (fall: string): string => `Bis CHF 30 000 ist das nicht abschliessend geklärt: Zwei kantonale Gerichte haben so abgegrenzt, aber in gewöhnlichen Mietforderungen, in denen die Sicherheit möglich blieb (Kantonsgericht St. Gallen BE.2017.42, Mietgericht Zürich MJ220072); ein Entscheid zu ${fall} ist nicht bekannt.`;
 
 /** `pe` muss aus `berechneProzesskosten` mit derselben Verfahrensart stammen (trägt
  *  `vereinfachtUeberGrenze`). Handels- und Bundesgericht: `verfahren` ist 'ordentlich' (Art. 243 Abs. 3 ZPO). */
