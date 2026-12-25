@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 104 | 23 | 0 | 127 |
+| 5 Rechner und Vorlagen | 107 | 23 | 0 | 130 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 36 | 37 |
-| **gesamt** | **247** | **111** | **36** | **394** |
+| **gesamt** | **250** | **111** | **36** | **397** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (127 Zeilen)
+## 5 · Rechner und Vorlagen (130 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -351,6 +351,9 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-135 | N | Zuständigkeits-Rechner, Kosten VS ohne Streitwert: interner Vermerk «spätere Teilrevisionen nicht abgeglichen» sichtbar (Klasse RV-109) | zustaendigkeitKosten.ts:372 | ja | – | Gegenprüfung #1470, 25.12.2026 |
 | RV-136 | N | Golden ohne Betragsfall für VS über 1 Mio, VS Rechtsmittel sowie SG, AR und AI über 50 000; nur Unit-Tests decken diese Beträge | golden/lexmetrik-golden.json | ja | – | Gegenprüfung #1470, 25.12.2026 |
 | RV-140 | R | Verzugszins und Inkasso-Strecke: Teilzahlung oder Satzänderung mit leerem oder unmöglichem Datum gab CHF 0.00 mit Status ok; jetzt Meldung am Feld, kein Betrag | 10'000 zu 5 %, Mahnung 10.3.2025, Stichtag 10.9.2025: 0.00 statt 252.05 (bis und mit Stichtag) | erledigt RECHTSLOGIK (PR folgt) | – | Gegenprüfung #1474, 25.12.2026 |
+| RV-170 | R | Instanzenzug zählt die Schlichtung immer mit, auch wo sie entfällt (Art. 198 ZPO, 1.7.2026: lit. a summarisch, abis Gewaltschutz, bbis Kinderbelange, c Scheidung, f einzige Instanz nach Art. 7): Summe zu hoch; offengelegt in Warnzeile RV-170 | prozesskosten.ts, `berechneInstanzenzug`; ProzesskostenForm.tsx:173; ZH 50 000 Gewaltschutz oder summarisch: Schlichtung Ist 420–615, Soll keine | ja | – | Gegenprüfung RV-28 Formular, 25.12.2026 |
+| RV-171 | R | Vor Bundesgericht nennen PDF, Kostenrisiko und UR-Hinweise die ZPO statt des BGG, teils mit anderem Inhalt: Verteilung Art. 106–109 ZPO statt Art. 66, 68 BGG; Nachzahlung mit Verjährung nach 10 Jahren (Art. 123 ZPO), Art. 64 Abs. 4 BGG kennt keine Frist; Vorschuss Art. 98 ZPO statt Art. 62 BGG; Beträge nicht betroffen | prozesskosten.ts, `berechneKostenrisiko`, `prozesskostenBericht`, `verfahrensausgang`; ZH 50 000 Bundesgericht, Kostenrisiko mit UR | ja | – | Bau RV-28 Formular, 25.12.2026 |
+| RV-172 | R | Sicherheit für die Parteientschädigung: Karte nennt die Befreiung durch Staatsverträge nicht (Vorbehalt Art. 2 ZPO; z. B. Haager Übereinkommen über den Zivilprozess); Verträge nicht geprüft | prozesskosten.ts, `berechneSicherheitsleistung`; Kläger mit Wohnsitz in Vertragsstaat | ja | – | Gegenprüfung RV-28 Formular, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)

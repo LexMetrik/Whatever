@@ -460,6 +460,12 @@ describe('RV-28: Vorgabe der Verfahrensart (Art. 243 ZPO)', () => {
   it('Miete über 30 000: ordentlich, der Grund nennt die vier Fälle von lit. c; bis 30 000 nicht nötig', () => {
     expect(vor('miete_pacht', 30_001).grund).toMatch(/Hinterlegung.*missbräuchlichen.*Kündigungsschutz.*Erstreckung.*Art\. 243 Abs\. 2 lit\. c ZPO/);
     expect(vor('miete_pacht', 30_000).grund).not.toContain('lit. c');
+    // Was zu tun ist, schliesst an den Satz mit den Fällen an, auch im Rechtsmittel.
+    for (const x of [vor('miete_pacht', 30_001, { instanz: 'rechtsmittel' }), vor('datenschutz', 30_001), vor('miete_pacht', 0, { nichtVermoegensrechtlich: true })]) {
+      expect(verfahrensartHinweis(x, 'ordentlich')).toMatch(/Art\. 243 Abs\. 2 lit\. [cd] ZPO\)\. Dann bitte «Vereinfachtes Verfahren» wählen\./);
+      expect(verfahrensartHinweis(x, 'vereinfacht')).not.toContain('bitte');
+    }
+    for (const x of [vor('miete_pacht', 30_000), vor('allgemein', 50_000)]) expect(verfahrensartHinweis(x, x.verfahren)).not.toContain('Dann bitte');
   });
   it('Datenschutz über 30 000: nur das Auskunftsrecht läuft vereinfacht (lit. d); allgemein: Kinderbelange (Art. 295)', () => {
     expect(vor('datenschutz', 30_001).grund).toMatch(/Auskunftsrechts nach Art\. 25 DSG.*lit\. d ZPO/);
@@ -495,8 +501,20 @@ describe('RV-28: Sicherheit, wenn «ordentlich» gewählt ist', () => {
     }
     expect(s(m, 20_000).vorbehalt).toContain('Bis CHF 30 000 ist das nicht abschliessend geklärt');
   });
-  it('allgemein und Handelsgericht: kein Vorbehalt; Handelsgericht rechnet immer ordentlich', () => {
-    expect(s('allgemein', 50_000).vorbehalt).toBeUndefined();
+  // Art. 295 ZPO: Kinderbelange vereinfacht ohne Rücksicht auf Abs. 1, darum Art. 99 Abs. 3 lit. a ZPO.
+  it('allgemein über 30 000 oder ohne Vermögenswert: Ausnahme Kinderbelange, in beiden Verfahren, Karte = Bericht', () => {
+    const satz = /Kinderbelange laufen im vereinfachten Verfahren \(Art\. 295 ZPO\); dort ist keine Sicherheit zu leisten \(Art\. 99 Abs\. 3 lit\. a ZPO\)\.$/;
+    for (const x of [s('allgemein', 50_000), s('allgemein', 0, { nichtVermoegensrechtlich: true }), s('allgemein', 50_000, { verfahren: 'vereinfacht' })]) {
+      expect(x.moeglich).toBe(true);
+      expect(x.vorbehalt).toMatch(satz);
+      expect(x.hinweise).toContain(x.vorbehalt);
+      const e = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein' });
+      expect(prozesskostenBericht(e, { sicherheit: x }).rechenweg.at(-1)!.zwischenergebnis).toContain(x.vorbehalt!);
+    }
+    expect(s('allgemein', 50_000, { verfahren: 'vereinfacht' }).vorbehalt).toMatch(/^Über CHF 30 000 kann Sicherheit verlangt werden/);
+    for (const verfahren of ['ordentlich', 'vereinfacht'] as const) expect(s('arbeit', 50_000, { verfahren }).vorbehalt ?? '').not.toContain('Art. 295');
+  });
+  it('Handelsgericht: kein Vorbehalt, rechnet immer ordentlich', () => {
     expect(s('allgemein', 50_000, { instanz: 'handelsgericht', verfahren: 'vereinfacht' })).toMatchObject({ moeglich: true, vorbehalt: undefined });
   });
 });

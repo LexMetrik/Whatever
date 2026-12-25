@@ -132,8 +132,16 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
   const vorgabe = hatEingabe ? verfahrensartVorgabe({ streitwertCHF: streitwert!, materie, instanz, nichtVermoegensrechtlich: nv }) : null;
   const verfahren = handWahl ?? vorgabe?.verfahren ?? 'ordentlich';
   const abweichend = vorgabe !== null && verfahren !== vorgabe.verfahren;
-  // In der Schlichtung ohne Feld; der Instanzenzug rechnet die Gerichte trotzdem mit der Verfahrensart.
-  const verfahrenHinweis = vorgabe && (verfahrenRelevant || (zug && !einzelinstanz)) ? verfahrensartHinweis(vorgabe, verfahren) : undefined;
+  // In der Schlichtung ohne Feld; der Instanzenzug rechnet die Gerichte trotzdem mit der Verfahrensart, der Hinweis steht dann dort.
+  const verfahrenHinweis = vorgabe && (verfahrenRelevant || (zug && !einzelinstanz)) ? verfahrensartHinweis(vorgabe, verfahren, !verfahrenRelevant) : undefined;
+  const verfahrenNotiz = verfahrenHinweis && (
+    <div role="status" className={abweichend ? 'lc-notice-warn text-body-s' : vorgabe?.pruefen && verfahrenRelevant ? 'lc-notice text-body-s' : 'text-xs text-ink-500'}>
+      <NormText text={verfahrenHinweis} />
+      {abweichend && (
+        <button type="button" onClick={() => setHandWahl(undefined)} className="lc-btn-mini mt-2 block">Vorgabe übernehmen</button>
+      )}
+    </div>
+  );
   const eingabe = useMemo(
     (): ProzesskostenEingabe | null => !hatEingabe ? null : { kanton, streitwertCHF: streitwert!, phase: effektivePhase, materie, instanz, verfahren: verfahrenRelevant ? verfahren : 'ordentlich', nichtVermoegensrechtlich: nv },
     [kanton, streitwert, hatEingabe, effektivePhase, materie, instanz, verfahren, verfahrenRelevant, nv],
@@ -213,7 +221,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
           </select>
         </Field>
         {!nv && (
-          <Field label="Streitwert (CHF)" hint="vermögensrechtliche Streitigkeit nach Art. 91 ff. ZPO">
+          <Field label="Streitwert (CHF)" hint={`vermögensrechtliche Streitigkeit nach Art. 91 ff. ZPO${instanz === 'rechtsmittel' ? '; für die Verfahrensart zählt der Streitwert vor der Vorinstanz' : ''}`}>
             <BetragsFeld value={sw} onChange={setSw} className={inputCls} placeholder="z. B. 50'000" />
           </Field>
         )}
@@ -243,14 +251,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
         </Field>
       </div>
 
-      {verfahrenHinweis && (
-        <div role="status" className={abweichend ? 'lc-notice-warn text-body-s' : 'text-xs text-ink-500'}>
-          <NormText text={verfahrenHinweis} />
-          {abweichend && (
-            <button type="button" onClick={() => setHandWahl(undefined)} className="lc-btn-mini mt-2 block">Vorgabe übernehmen</button>
-          )}
-        </div>
-      )}
+      {verfahrenRelevant && verfahrenNotiz}
 
       {/* QS-UI 8b: Ergebnisplatz auch im Leerzustand angesagt (W2·10-UI-NAV/N0d·W1). */}
       {!ergebnis && (
@@ -426,6 +427,8 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
           {zug && instanzenzug && (
             <div className="mt-4 border border-line bg-surface p-4">
               <p className="lc-overline">Gesamtkostenrisiko über den Instanzenzug</p>
+              <p className="mt-2 text-body-s text-ink-700"><NormText text={instanzenzug.verfahrensart} /></p>
+              {!verfahrenRelevant && <div className="mt-2">{verfahrenNotiz}</div>}
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[30rem] text-body-s border-collapse">
                   <thead>
@@ -480,7 +483,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
               Teilen in der geteilten Exportzeile; «Teilen» stand vorher in der Schalterzeile (Kostenrisiko/Vergleich/Instanzenzug/Art. 99). */}
           <div className="mt-5 border-t border-line pt-4 space-y-3">
             <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
-              query={() => permalinkKodieren(PK_LINK_SPEC, { kanton, sw: nv ? undefined : streitwertRoh, phase, materie, instanz, verfahren: verfahrenRelevant ? handWahl : undefined, quote: risiko ? quote : undefined, mwst: mwst ? true : undefined, nv: nv ? true : undefined })} />
+              query={() => permalinkKodieren(PK_LINK_SPEC, { kanton, sw: nv ? undefined : streitwertRoh, phase, materie, instanz, verfahren: handWahl, quote: risiko ? quote : undefined, mwst: mwst ? true : undefined, nv: nv ? true : undefined })} />
           </div>
         </ErgebnisBlock>
       )}

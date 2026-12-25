@@ -33,6 +33,7 @@ const GK_LINK_SPEC: PermalinkSpec<Record<string, unknown>> = {
 
 const EXEQUATUR_LABEL = 'Vollstreckbarkeit eines ausländischen Entscheids, Art. 271 Abs. 3 SchKG (Art. 48 Abs. 2)';
 const ART114_LABEL = 'Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO (Art. 48 Abs. 3)';
+const ART114_HINT = '(Art. 114 ZPO umfasst Streitigkeiten nach dem Gleichstellungs-, Behindertengleichstellungs-, Mitwirkungs- und Datenschutzgesetz, aus Arbeitsverhältnis und Arbeitsvermittlung bis CHF 30 000 Streitwert, aus Zusatzversicherungen zur Krankenversicherung sowie wegen Gewalt, Drohungen oder Nachstellungen.)';
 
 const GK_DISCLAIMER =
   'Amtliche Gebühren nach der GebV SchKG (Stand 1.1.2026): fixe Staffeln als Beträge, Rahmengebühren (z. B. Rechtsöffnung, Art. 48) nur als Bandbreite. ' +
@@ -153,7 +154,7 @@ export function GebvKostenForm({ minimal = false }: { minimal?: boolean } = {}) 
             {sw.trim() !== '' && (
               <>
                 <Checkbox checked={exequatur} onChange={setExequatur} label={EXEQUATUR_LABEL} />
-                <Checkbox checked={art114} onChange={setArt114} label={ART114_LABEL} />
+                <Checkbox checked={art114} onChange={setArt114} label={ART114_LABEL} hint={ART114_HINT} />
               </>
             )}
           </div>

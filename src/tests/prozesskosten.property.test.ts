@@ -208,6 +208,8 @@ describe('prozesskosten — Sicherheitsleistung respektiert Art. 99 Abs. 3 ZPO',
       const s = berechneSicherheitsleistung(p.parteientschaedigung, e);
       const bger = e.instanz === 'bundesgericht';
       const mussAus = !bger && (e.phase === 'schlichtung' || e.materie === 'datenschutz' || (e.verfahren === 'summarisch' && e.instanz !== 'handelsgericht'));
+      // Art. 243 Abs. 3 ZPO: vor Handelsgericht zählt die übergebene Verfahrensart nicht.
+      if (e.instanz === 'handelsgericht') expect(s).toEqual(berechneSicherheitsleistung(p.parteientschaedigung, { ...e, verfahren: 'ordentlich' }));
       if (bger) expect(s.moeglich, 'Art. 62 Abs. 2 BGG kennt keinen Ausschluss').toBe(true);
       if (mussAus) {
         expect(s.moeglich, `${e.phase}/${e.materie}/${e.verfahren}: Kaution trotz Ausschluss möglich`).toBe(false);
