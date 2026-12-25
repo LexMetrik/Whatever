@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 105 | 23 | 0 | 128 |
+| 5 Rechner und Vorlagen | 110 | 23 | 0 | 133 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 36 | 37 |
-| **gesamt** | **248** | **111** | **36** | **395** |
+| **gesamt** | **253** | **111** | **36** | **400** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (128 Zeilen)
+## 5 · Rechner und Vorlagen (133 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -352,6 +352,11 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-135 | N | Zuständigkeits-Rechner, Kosten VS ohne Streitwert: interner Vermerk «spätere Teilrevisionen nicht abgeglichen» sichtbar (Klasse RV-109) | zustaendigkeitKosten.ts:372 | ja | – | Gegenprüfung #1470, 25.12.2026 |
 | RV-136 | N | Golden ohne Betragsfall für VS über 1 Mio, VS Rechtsmittel sowie SG, AR und AI über 50 000; nur Unit-Tests decken diese Beträge | golden/lexmetrik-golden.json | ja | – | Gegenprüfung #1470, 25.12.2026 |
 | RV-140 | R | Verzugszins und Inkasso-Strecke: Teilzahlung oder Satzänderung mit leerem oder unmöglichem Datum gab CHF 0.00 mit Status ok; jetzt Meldung am Feld, kein Betrag | 10'000 zu 5 %, Mahnung 10.3.2025, Stichtag 10.9.2025: 0.00 statt 252.05 (bis und mit Stichtag) | erledigt RECHTSLOGIK (PR folgt) | – | Gegenprüfung #1474, 25.12.2026 |
+| RV-160 | R | Verjährung: Verlängerung durch Stillstand (Art. 134 OR) brach nach 24 Runden still ab; lange Stillstände kurz vor Fristende nur teilweise angehängt, falsches «Verjährt» | verjaehrung.ts mitStillstand; Beginn 10.1.2015, Stillstand 31.12.2024–31.12.2029: 01.10.2025 statt 11.01.2030 | erledigt RECHTSLOGIK (PR folgt) | – | Gegenprüfung #1476, 25.12.2026 |
+| RV-161 | R | ZPO-Stillstand bei Wochen-, Monats- und Jahresfristen: höchstens 50 Stillstandsperioden, darüber still abgeschnitten (kleinste betroffene Frist im Raster: 166 Monate); wirkt im ZPO-, SchKG- (Modus ZPO-Stillstand) und Tagerechner, dort ohne Warnhinweis | fristenEngine.ts:133; 15.1.2026 + 15 Jahre, ZH: 07.12.2043 statt 23.02.2044 | ja | – | Sweep zu RV-160, 25.12.2026 |
+| RV-162 | R | ZPO-Erstreckung: Zählung bricht nach 4000 Kalendertagen still ab (mit Stillstand ab 3308 Tagen, Beispiel ZH) | zpoFristen.ts:209; 15.1.2026 + 10 Tage, Erstreckung 520 Wochen: 08.01.2037 statt 08.02.2038 | ja | – | Sweep zu RV-160, 25.12.2026 |
+| RV-163 | R | Warnsatz zum unsicheren Feiertag (GL 2.1.) fehlt, wenn die Erstreckung über 400 Tage dauert; Datum richtig | zpoFeiertage.ts:580; GL, summarisch, 15.1.2026 + 10 Tage, Erstreckung 1069 Tage: 03.01.2029 ohne Warnung | ja | – | Sweep zu RV-160, 25.12.2026 |
+| RV-164 | R | Verjährung: Fällt der letzte Tag auf Sa/So/Feiertag und beginnt ein Stillstand erst danach, aber spätestens am nächsten Werktag, zählt er nicht; Soll: klären, ob Art. 78 mit Art. 132 Abs. 2 OR ihn noch erfasst (bei der Unterbrechung ja) | verjaehrung.ts mitStillstand; Beginn 15.6.2014, Stillstand 17.6.2024–31.12.2024: Ende 17.06.2024 | zu prüfen | – | Sweep zu RV-160, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)

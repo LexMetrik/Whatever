@@ -217,22 +217,22 @@ function normalisiereStillstaende(stillstaende: Stillstand[]): { intervalle: Hem
   return { intervalle, verworfen: stillstaende.length - gueltig.length };
 }
 
-// Art. 134: Stillstands-Tage im Fenster (start, ende] zählen und hinten
-// anhängen; iterativ, weil das verlängerte Fenster weitere Hemmung erfassen kann.
+// Art. 134 OR: Beginnt ein Stillstand spätestens am letzten Tag der (bereits
+// verlängerten) Frist, steht sie während seiner ganzen Dauer still und läuft erst
+// nach Ablauf seines letzten Tages weiter (Abs. 2); alle Tage nach `start` werden
+// angehängt. Die Intervalle sind sortiert und disjunkt (normalisiereStillstaende):
+// ein Durchlauf genügt; er endet am ersten Stillstand nach Fristende. RV-160: vorher
+// Annäherung mit höchstens 24 Runden, die lange Stillstände still abschnitt.
 function mitStillstand(start: Date, ende0: Date, intervalle: HemmIntervall[]): { ende: Date; tage: number } {
   let ende = ende0;
   let gezaehlt = 0;
-  for (let i = 0; i < 24; i++) {
-    let tage = 0;
-    for (const s of intervalle) {
-      const a = isAfter(s.von, start) ? s.von : addDays(start, 1);
-      const b = isBefore(s.bis, ende) ? s.bis : ende;
-      const d = differenceInCalendarDays(b, a) + 1;
-      if (d > 0) tage += d;
-    }
-    if (tage <= gezaehlt) break;
-    ende = addDays(ende0, tage);
-    gezaehlt = tage;
+  for (const s of intervalle) {
+    if (isAfter(s.von, ende)) break; // Frist vorher abgelaufen
+    const a = isAfter(s.von, start) ? s.von : addDays(start, 1);
+    const tage = differenceInCalendarDays(s.bis, a) + 1;
+    if (tage <= 0) continue; // endet vor Fristbeginn
+    gezaehlt += tage;
+    ende = addDays(ende0, gezaehlt);
   }
   return { ende, tage: gezaehlt };
 }
