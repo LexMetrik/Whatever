@@ -92,7 +92,8 @@ type Lesart = {
   /** Die 30/90/180 Tage laufen schon in der Probezeit, nicht erst ab ihrem Ablauf. */
   probezeitZaehlt?: boolean;
   /** Angerechnet werden am Jahrestag nur die Tage, an denen die Kündigungsfrist
-   *  stillstand (Wortlaut BGE 133 III 517 E. 3.3 am Ende), nicht alle Sperrtage. */
+   *  stillstand (Wortlaut BGE 133 III 517 E. 3.3 am Ende), nicht alle Sperrtage. Ausnahme von der
+   *  vorsichtigeren Lesart: Dieselbe Erwägung lehnt es ab, beide Sperrfristen zusammenzuzählen. */
   nurStillstandAngerechnet?: boolean;
   /** Die am Jahrestag auflebende Sperrfrist hält nur eine laufende Kündigungsfrist an;
    *  eine Kündigung, die während ihr zugeht, ist nicht nichtig. */

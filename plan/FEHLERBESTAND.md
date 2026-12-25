@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 125 | 24 | 0 | 149 |
+| 5 Rechner und Vorlagen | 127 | 24 | 0 | 151 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **268** | **112** | **37** | **417** |
+| **gesamt** | **270** | **112** | **37** | **419** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (149 Zeilen)
+## 5 · Rechner und Vorlagen (151 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -373,6 +373,8 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-177 | N | Mietrecht: vereinbarte Frist ab etwa 4 Mio. Monaten liess den Tab hängen (auch in der Vorlage Mieterkündigung); jetzt höchstens 9999 Monate, Meldung am Feld | mietrecht.ts, MietrechtForm.tsx | erledigt RECHTSLOGIK (#1476) | – | GP Delta 3, 25.12.2026 |
 | RV-178 | R | Sperrfrist, neues Dienstjahr unmittelbar nach der kürzeren Sperrfrist: Rechenweg sagte «während laufender Sperrfrist», obwohl sie am Vortag endete (Eintritt 27.1.2015, Zugang 4.2.2016, krank 27.12.2015–11.3.2016); Gegenergebnis nur unter «Erster Tag»; jetzt eigener Hinweis mit beiden Ergebnissen | sperrfristen.ts, BGE 133 III 517 E. 3.3 | erledigt RECHTSLOGIK (#1476) | – | GP Delta 3, 25.12.2026 |
 | RV-179 | R | Sperrfristen: bei drei offenen Fragen die für den Kündigenden weniger vorsichtige Lesart gerechnet: Zugang in der am Jahrestag auflebenden Sperrfrist (Eintritt 1.6.2025, krank 1.4.–31.8.2026, Zugang 15.6.2026: gültig, jetzt nichtig, neu ab 31.07.2026); Krankheitstage in der Probezeit zählten mit; vier Wochen vor und nach dem Dienst nach Art. 336d OR fehlten; die andere Lesart steht je als Gegenergebnis | sperrfristen.ts, sperrfristen336d.ts, Art. 336c Abs. 1 und 2, 336d OR | erledigt RECHTSLOGIK (#1476) | – | Orchestrator, 25.12.2026 |
+| RV-186 | R | Sperrfrist am 5. Jahrestag: begann die Krankheit im 2.–4. Dienstjahr oder dauerte sie über beide Jahrestage, fehlte ab dem 6. Dienstjahr die Sperrfrist von 180 Tagen (Eintritt 1.3.2020, krank 28.2.2024–31.12.2025, Zugang 15.4.2025: gültig, Ende 30.06.2025, statt nichtig, neu ab 30.05.2025), auch im Kündigungsschreiben; der Wechsel folgt jetzt an beiden Jahrestagen einer Regel | sperrfristen.ts, Art. 336c Abs. 1 lit. b OR, BGE 133 III 517 E. 3.3 | erledigt RECHTSLOGIK (#1476) | – | GP Delta 4, 25.12.2026 |
+| RV-187 | R | Sperrfristen: Gegenergebnis zur Anrechnung am Jahrestag fehlte, wenn dieselbe Krankheit als Ersteintritt und Rückfall erfasst war (Eintritt 22.6.2019, Zugang 31.5.2020, krank 10.4.–20.8.2020, Rückfall 21.8.–12.9.2020: 31.08.2020 ohne den Hinweis auf 30.09.2020) | sperrfristen.ts, BGE 133 III 517 E. 3.3 | erledigt RECHTSLOGIK (#1476) | – | GP Delta 4, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)

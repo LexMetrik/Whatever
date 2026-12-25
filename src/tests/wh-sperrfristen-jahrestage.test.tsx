@@ -94,6 +94,8 @@ describe('Fünfter Jahrestag: 180 Tage, gleich in welchem Dienstjahr die Krankhe
     [VB, '2025-04-15', [['2023-06-01', '2023-07-31'], ['2025-02-01', '2025-12-31', 0]], 'nichtig, neu 2025-06-01'],
     // Erste Krankheit über den ersten Jahrestag (30 + 60 = 90 bezogen), Rückfall über den fünften: 90 Tage ab 1.3.2025.
     [VB, '2025-01-15', [['2020-12-01', '2021-06-30'], ['2025-01-01', '2025-12-31', 0]], 'Ende 2025-06-30'],
+    // Erste Krankheit über beide Jahrestage bis 15.3.2025: 30 + 60 + 15 = 105 bezogen, Rückfall ab 1.4. noch 75 bis 14.6.
+    [VB, '2025-04-15', [['2020-12-01', '2025-03-15'], ['2025-04-01', '2025-12-31', 0]], 'nichtig, neu 2025-06-15'],
     // Zwei Ursachen. A bis 20.3. (1.–20.3. = 20 Tage), B 25.3.–30.4. (37). Freies Datum, Frist 16.2.–15.4.: + 57 = 11.6.
     [VB, '2025-02-15', [['2023-09-01', '2025-03-20'], ['2025-03-25', '2025-04-30']], 'Ende 2025-06-11', 'frei'],
     // A bis 10.4., B schliesst mit 11.–20.4. an: gesperrt bis 20.4.
@@ -157,6 +159,14 @@ describe('Anrechnung am Jahrestag: Gegenergebnis auch bei Ersteintritt und Rück
     const r = (bis: string) => kuendigung('2019-06-22', '2020-05-31', krank(['2020-04-10', '2020-08-20'], ['2020-08-21', bis, 0]));
     expect(frage(r('2020-08-27'), ANRECHNUNG)).toContain('endet am 30.09.2020.');
     expect(frage(r('2020-08-22'), ANRECHNUNG)).toBeUndefined();
+  });
+
+  it('läuft die Sperrfrist am Jahrestag noch, ist nichts offen: 180 Tage ab dem ersten Krankheitstag', () => {
+    // Eintritt 15.9.2019, Zugang 1.8.2024, Frist 1.9.–31.10. Krank ab 2.8.: 180 Tage bis 29.1.2025, davon ab 1.9. 151 in der
+    // Frist: 31.10. + 151 = 31.3.2025. Die Augusttage lagen vor der Frist und sind trotzdem angerechnet (erste Konstellation).
+    const r = kuendigung('2019-09-15', '2024-08-01', krank(['2024-08-02', '2025-12-31']));
+    expect(r).toMatchObject({ gehemmtTage: 151, beendigungISO: '2025-03-31' });
+    expect(frage(r, ANRECHNUNG)).toBeUndefined();
   });
 
   it('gilt auch am fünften Jahrestag', () => {
