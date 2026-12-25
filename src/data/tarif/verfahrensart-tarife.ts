@@ -777,12 +777,12 @@ const vsPeRechtsmittel = (vf: Verfahren): TarifPaar => ({
     : huelle(VS_PE_BERUFUNG.v, alsStaffel(VS_PE_BESCHWERDE)), beideRechtsmittel(false,
     vf === 'summarisch'
       ? `40 % der Ansätze vor erster Instanz (Art. 35 Abs. 1 lit. a); endet das Verfahren mit einem Endurteil, sind das die Ansätze nach Streitwert (Art. 32 Abs. 2), sonst gilt ${rahmenText(VS_PE_BERUFUNG.nv)}, also 40 % von ${rahmenText(rahmenregel(PARTEIENTSCHAEDIGUNG_NV.VS))} (Art. 34)`
-      : '40 % der Ansätze vor erster Instanz (Art. 35 Abs. 1 lit. a mit Art. 32)', VS_PE_BESCHWERDE_TEXT, VS_PE_KUERZUNG, VS_PE_SCHKG_BERUFUNG,
+      : '40 % der Ansätze vor erster Instanz (Art. 35 Abs. 1 lit. a mit Art. 32)', VS_PE_BESCHWERDE_TEXT, VS_PE_KUERZUNG,
     `Über 1 000 000 Streitwert sind das 40 % des Rahmens von 33 000 bis 140 000, den das Kantonsgericht dort annimmt, also ${vsRahmenBei(VS_PE_BERUFUNG.v, INF)}. Über 300 000 bis 350 000 und über 900 000 bis 1 000 000 weichen die beiden Sprachfassungen auch bei Art. 32 voneinander ab; gerechnet ist mit dem weiteren Rahmen.`,
-    VS_STREITWERT, 'Die MwSt. ist inbegriffen (Art. 27 Abs. 5).', VS_PE_SONDERFAELLE)),
+    VS_PE_SCHKG_BERUFUNG, VS_STREITWERT, 'Die MwSt. ist inbegriffen (Art. 27 Abs. 5).', VS_PE_SONDERFAELLE)),
   nichtVermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG_NV.VS, 'Art. 35 (i.V.m. Art. 34)', huelle(VS_PE_BERUFUNG.nv, VS_PE_BESCHWERDE), beideRechtsmittel(true,
-    `${rahmenText(VS_PE_BERUFUNG.nv)}, also 40 % des Ansatzes vor erster Instanz (Art. 35 Abs. 1 lit. a mit Art. 34)`, VS_PE_BESCHWERDE_TEXT, VS_PE_KUERZUNG, VS_PE_SCHKG_BERUFUNG,
-    VS_GUETERRECHT('Art. 34 Abs. 3'), 'Die MwSt. ist inbegriffen (Art. 27 Abs. 5).', VS_PE_SONDERFAELLE)),
+    `${rahmenText(VS_PE_BERUFUNG.nv)}, also 40 % des Ansatzes vor erster Instanz (Art. 35 Abs. 1 lit. a mit Art. 34)`, VS_PE_BESCHWERDE_TEXT, VS_PE_KUERZUNG,
+    VS_GUETERRECHT('Art. 34 Abs. 3'), VS_PE_SCHKG_BERUFUNG, 'Die MwSt. ist inbegriffen (Art. 27 Abs. 5).', VS_PE_SONDERFAELLE)),
   vermerk: (sw) => satz(huelleVermerk('VS', 'Parteientschädigung', 'Art. 35 LTar'),
     sw > 0 && vsBeide(VS_PE_BERUFUNG.v, VS_PE_BESCHWERDE, sw, vf === 'summarisch' ? VS_PE_BERUFUNG.nv : undefined),
     vf === 'summarisch' && `Für die Berufung in Betreibungs- und Konkurssachen gilt ${VS_PE_SCHKG} (Art. 33 und 35 LTar); der ausgewiesene Rahmen beginnt höher.`,
