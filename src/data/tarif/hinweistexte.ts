@@ -1,8 +1,8 @@
-// ─── Tarifhinweise SZ, SG, AI, AR, GR, BE (RV-22 Teil b) ────────────────────
+// ─── Tarifhinweise SZ, SG, AI, AR, GR, BE (RV-22 Teil b), VS, Handelsgericht ─
 //
 // Nutzertexte der Basistarife und der eigenen Tarife je Verfahrensart, damit
 // derselbe Satz nur einmal gepflegt wird (§5). Am amtlichen Wortlaut gelesen am
-// 24.12.2026; Erlass, Fassung und Link stehen beim jeweiligen Tarif.
+// 24.12.2026 (VS, ZH, AG: 25.12.2026); Erlass, Fassung und Link stehen beim jeweiligen Tarif.
 
 import type { KantonCode } from './typen';
 
