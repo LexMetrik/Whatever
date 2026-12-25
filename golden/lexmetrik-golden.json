@@ -7667,6 +7667,7 @@
   },
   "parteientschaedigung": {
    "kostenlos": true,
+   "eigenerAnwaltOffen": true,
    "kostenlosGrund": "Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung",
    "quelle": {
     "erlassName": "Verordnung über die Anwaltsgebühren (AnwGebV)",
