@@ -56,13 +56,17 @@ const link = (d: Dom) => formular(d).querySelector('[data-link]')?.getAttribute(
 /** Keine Eingabe rechnet unsichtbar mit: Fehlt eine Angabe im Link und sieht das frisch geöffnete Formular (Blöcke zu,
  *  wie der Empfänger es sieht) trotzdem gleich aus, dann ist auch das Ergebnis gleich. */
 let staende = 0;
-async function nichtsVerborgen(search: string, hash: string, inhalt: ReactNode, spur: string) {
+async function nichtsVerborgen(search: string, hash: string, inhalt: ReactNode, spur: string, alle: boolean) {
   const paare = search.slice(1).split('&');
   if (paare.length < 2) return;
-  const weg = paare[(staende / 6) % paare.length];
   const lies = (s: string) => daneben(s, hash, inhalt, async (n) => eingabeUndAusgabe(formular(n), bedienbar(n)));
-  const [mit, ohne] = [await lies(search), await lies(`?${paare.filter((x) => x !== weg).join('&')}`)];
-  if (mit.eingabe === ohne.eingabe) expect(mit.ausgabe, `${spur}: ${weg} wirkt unsichtbar\n${search}${hash}`).toEqual(ohne.ausgabe);
+  // Der angehakte Gerichtshinweis steht je nach Klickfolge als `gh=1` im Kalender-Rücklink oder fehlt; beides heisst dasselbe.
+  const ohneHinweis = (x: string | null) => x!.replace(/&gh=1/g, '');
+  const mit = await lies(search);
+  for (const weg of alle ? paare : [paare[(staende / 6) % paare.length]]) {
+    const ohne = await lies(`?${paare.filter((x) => x !== weg).join('&')}`);
+    if (mit.eingabe === ohne.eingabe) expect(mit.ausgabe.map(ohneHinweis), `${spur}: ${weg} wirkt unsichtbar\n${search}${hash}`).toEqual(ohne.ausgabe.map(ohneHinweis));
+  }
 }
 
 /** Prüft die Regel am jetzigen Stand; `false`, wenn er keinen Link hat. */
@@ -97,7 +101,8 @@ async function rundreise(d: Dom, spur: string, einzeln: boolean): Promise<boolea
     expect(stand(n), `${spur}\n${search}${hash}`).toEqual(soll);
     if (!einzeln) expect(reiter(n), spur).toBe(r);
   });
-  if (++staende % 6 === 0) await nichtsVerborgen(search, hash, inhalt, spur);
+  // War der Block offen, sieht der Empfänger dessen Angaben nicht: dort zuweilen jede prüfen, sonst der Reihe nach eine.
+  if (++staende % 6 === 0) await nichtsVerborgen(search, hash, inhalt, spur, auf && staende % 30 === 0);
   return true;
 }
 const vorlage = (d: Dom, key: string) => suche(d, PRESET_INDEX.find((x) => x.key === key)!.label);
@@ -167,6 +172,10 @@ describe('Feste Fälle der sechsten Gegenprüfung (Ereignis 7.3.2026)', () => {
       await tun();
       for (const einzeln of [false, true]) expect(await rundreise(d, String(link(d)), einzeln)).toBe(true);
     }
+  });
+  it('Mindermeinung aus dem Link: Der zugeklappte Block nennt sie in seinem Kopf', async () => {
+    const d = await seite('?e=2026-03-07&u=monate&l=1&v=ordentlich&k=ZH&n=gesetzlich&m=mindermeinung', '#zpo');
+    expect([offen(d), optional(d)!.textContent!.includes('gewählt: Mindermeinung')]).toEqual([false, true]);
   });
   it('Verborgenes rechnet nicht: Erstreckung bei gesetzlicher Frist, Gerichtshinweis im ordentlichen Verfahren', async () => {
     const d = await seite('?e=2026-03-07&u=tage&l=10&v=summarisch&k=ZH&n=gerichtlich&ea=1&el=5&eu=tage&gh=0', '#zpo');
