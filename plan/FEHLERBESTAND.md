@@ -39,7 +39,7 @@ Daten von Sichter X1 stehen in ASCII-Umschrift (ae/oe/ue), wie geliefert.
 
 ### Zählung
 
-Gezählt am 24.12.2026 (Tabellenzeilen mit Nummer je Abschnitt).
+Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]/{s=$2} /^## Teil B/{s=""} s&&/^\| [A-Z]+[0-9]*-[0-9]+ \| [RNS] \|/{c[s" "$4]++} END{for(k in c)print k,c[k]}' plan/FEHLERBESTAND.md`).
 
 | Bereich | R | N | S | Zeilen |
 |---|---:|---:|---:|---:|
@@ -47,10 +47,10 @@ Gezählt am 24.12.2026 (Tabellenzeilen mit Nummer je Abschnitt).
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 101 | 19 | 0 | 120 |
+| 5 Rechner und Vorlagen | 104 | 23 | 0 | 127 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 36 | 37 |
-| **gesamt** | **244** | **107** | **36** | **387** |
+| **gesamt** | **247** | **111** | **36** | **394** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 24.12.2026 (Tabellenzeilen mit Nummer je Abschnitt).
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (120 Zeilen)
+## 5 · Rechner und Vorlagen (127 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -346,7 +346,11 @@ Gezählt am 24.12.2026 (Tabellenzeilen mit Nummer je Abschnitt).
 | RV-129 | N | Register weicht ab: TG «Honorartarif» statt «Anwaltstarif», TG über 2 Mio «60000+ ⚠»; kosten-modifikatoren «deckungsgleich» trotz Abweichung BE/TG | bibliothek/register/*tarife*, kosten-modifikatoren-kantone.md | ja | – | Session 24.12.2026 |
 | RV-130 | R | Teil von RV-21: Erhöhung der Obergrenze nach Streitwert über 50 000 nicht gerechnet: SG (Art. 11 GKV, sGS 941.12) und AI (Art. 15 GGV, GS 173.810) im vereinfachten und im Rechtsmittelverfahren, AR (Art. 20 GebO, bGS 233.3, erhöht Art. 14–19) dazu summarisch; offengelegt in Karte und Warnzeile RV-21 | verfahrensart-tarife.ts; SG 750 000 Rechtsmittel: Ist bis 8000, Soll bis 40 000 | ja | – | Gegenprüfung #1470, 25.12.2026 |
 | RV-131 | R | VS erste Instanz (LTar, RS 173.8, 1.1.2025): ohne Streitwert summarisch 280–9600 statt 90–4800 (Art. 18, im Hinweis genannt); ohne Streitwert wird die MwSt. auf Wunsch aufgeschlagen, obwohl inbegriffen (Art. 27 Abs. 5); Honorar in SchKG-Sachen 250–3300 (Art. 33) fehlt; Standardsatz «MwSt. nicht enthalten» steht neben «inbegriffen» | nicht-vermoegensrechtlich.ts, prozesskosten.ts | ja | – | Bau VS Rechtsmittel, 25.12.2026 |
-| RV-132 | N | VS Beschwerde, Gerichtsgebühr: Das Kantonsgericht wendet teils Art. 18 (C3 25 186), teils Art. 16 LTar (C3 24 121) an; gezeigt ist der Rahmen beider; Berufung in SchKG-Sachen (Art. 33 mit Art. 35: 100–1320) nicht genannt | verfahrensart-tarife.ts, VS | ja | – | Bau VS Rechtsmittel, 25.12.2026 |
+| RV-132 | N | VS Beschwerde, Gerichtsgebühr: Das Kantonsgericht wendet teils Art. 18 (C3 25 186), teils Art. 16 LTar (C3 24 121) an; gezeigt ist der Rahmen beider; Berufung in SchKG-Sachen (Art. 33 mit Art. 35: 100–1320) nicht genannt; Kostenrisiko und Instanzenzug rechnen mit dem ganzen gemeinsamen Rahmen von Berufung und Beschwerde (Gerichtsgebühr 36–120 000, Honorar 550–56 000), im Vermerk offengelegt; eine Wahl des Rechtsmittels würde ihn verengen | verfahrensart-tarife.ts, VS | ja | – | Bau VS Rechtsmittel, 25.12.2026 |
+| RV-133 | N | VS Honorar ohne Streitwert, erste Instanz: Der Hinweis nennt Art. 34 Abs. 3 LTar nicht (Güterrecht in Scheidung oder Trennung: Honorar nach Streitwert zusätzlich); im Rechtsmittel-Hinweis steht er | nicht-vermoegensrechtlich.ts, VS | ja | – | Gegenprüfung #1470, 25.12.2026 |
+| RV-134 | R | VS Honorar, Berufung in summarischer Geldsache ohne Endurteil: Es gilt nicht die Tabelle (Art. 32 Abs. 2 LTar), sondern 40 % von Art. 34 (Art. 35 Abs. 1), also 440–4400; der gezeigte Rahmen beginnt über 2000 Streitwert erst bei 550, bis 110 zu hoch | verfahrensart-tarife.ts, `vsPeRechtsmittel`; VS 20 000 summarisch, Rechtsmittel | ja | – | Gegenprüfung #1470, 25.12.2026 |
+| RV-135 | N | Zuständigkeits-Rechner, Kosten VS ohne Streitwert: interner Vermerk «spätere Teilrevisionen nicht abgeglichen» sichtbar (Klasse RV-109) | zustaendigkeitKosten.ts:372 | ja | – | Gegenprüfung #1470, 25.12.2026 |
+| RV-136 | N | Golden ohne Betragsfall für VS über 1 Mio, VS Rechtsmittel sowie SG, AR und AI über 50 000; nur Unit-Tests decken diese Beträge | golden/lexmetrik-golden.json | ja | – | Gegenprüfung #1470, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)

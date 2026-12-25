@@ -72,6 +72,13 @@ describe('WARNHINWEIS · Datendatei', () => {
     expect(BEKANNTE_FEHLER.prozesskosten.some((e) => e.fb === 'RV-23')).toBe(false);
   });
 
+  it('RV-131: nennt für VS, erste Instanz, den falschen Gebührenrahmen, den MwSt-Aufschlag und den fehlenden SchKG-Rahmen', () => {
+    const { text } = BEKANNTE_FEHLER.prozesskosten.find((e) => e.fb === 'RV-131')!;
+    expect(text).toContain('Ohne Streitwert zeigt der Rechner im summarischen Verfahren eine Gerichtsgebühr von CHF 280–9600 statt CHF 90–4800 (Art. 18 LTar).');
+    expect(text).toContain('schlägt er auf Wunsch die MwSt. auf die Parteientschädigung, obwohl sie darin schon enthalten ist (Art. 27 Abs. 5 LTar)');
+    expect(text).toContain('Parteientschädigung von CHF 250–3300 (Art. 33 LTar)');
+  });
+
   it('jede Karten-id ist auf einer Seite verdrahtet (BekannteFehlerRahmen)', () => {
     const quellen = alleQuellen()
       .map((p) => ({ p: rel(p), q: liesOhneKommentare(p) }))

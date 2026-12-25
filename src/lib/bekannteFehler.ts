@@ -48,6 +48,7 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     STAFFEL,
     { fb: 'RV-21', text: 'Gerichtskosten SG, AR und AI: Im vereinfachten Verfahren und im Rechtsmittelverfahren, in AR auch im summarischen Verfahren, ist die Erhöhung der Obergrenze über CHF 50’000 Streitwert nicht eingerechnet.' },
     { fb: 'RV-22', text: 'Vereinfachtes und summarisches Verfahren sowie Rechtsmittel: Nur BE, LU, UR, SZ, OW, AR, AI, SG und GR sind auf eigene kantonale Tarife nachgeprüft, in VS nur das Rechtsmittelverfahren. In den übrigen Kantonen wird, wo der Rechner abweicht, ein Faktor auf den ordentlichen Tarif gerechnet; ob das stimmt, ist noch nicht nachgeprüft. Für die Handelsgerichte BE und SG zeigt der Rechner den ordentlichen Tarif statt des eigenen.' },
+    { fb: 'RV-131', text: 'VS, erste Instanz: Ohne Streitwert zeigt der Rechner im summarischen Verfahren eine Gerichtsgebühr von CHF 280–9600 statt CHF 90–4800 (Art. 18 LTar). Ohne Streitwert schlägt er auf Wunsch die MwSt. auf die Parteientschädigung, obwohl sie darin schon enthalten ist (Art. 27 Abs. 5 LTar). In Betreibungs- und Konkurssachen fehlt der eigene Rahmen der Parteientschädigung von CHF 250–3300 (Art. 33 LTar).' },
     { fb: 'RV-28', text: 'ZPO-Kosten Bund: Verfahrensart fest «ordentlich», Streitwert teils falsch bestimmt.' },
   ],
   streitwert: [
