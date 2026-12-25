@@ -34,7 +34,7 @@ const U_TYPEN: { code: UnterbrechungsTyp; label: string }[] = [
 ];
 
 const STILLSTAND_GRUENDE = [
-  'Forderung Kind ↔ Eltern (elterliche Sorge, Ziff. 1)',
+  'Forderung des Kindes gegen die Eltern (bis zur Volljährigkeit, Ziff. 1)',
   'Forderung ↔ vorsorgebeauftragte Person (Ziff. 2)',
   'Forderung unter Ehegatten (Ziff. 3) / eingetragenen Partnern (Ziff. 3bis)',
   'Arbeitnehmer in Hausgemeinschaft (Ziff. 4)',
@@ -128,11 +128,9 @@ export function VerjaehrungForm() {
   const beginne = ergebnis?.status === 'ok' ? fristbeginne(input) : null;
   const altrecht = ergebnis?.uebergangsrecht?.art === 'bisheriges_recht';
   const unsicher = ergebnis?.uebergangsrecht?.art === 'unsicher';
-  // RV-182: Hinweis nur, wo das Ende nach bisherigem Recht ohne die eingegebenen Umstände gerechnet ist.
-  const rv182 = unsicher && (input.unterbrechungen!.length > 0 || input.stillstaende!.length > 0);
-  const zehnJahre = !altrecht && !!beginne?.stetsZehnJahre;
+  const zehnJahre = !!beginne?.stetsZehnJahre;
   const abText = (b: Fristbeginn | undefined, label: string) =>
-    altrecht ? 'gilt hier nicht (Art. 49 Abs. 1 SchlT ZGB)'
+    altrecht ? `gilt hier nicht (Art. 49 Abs. ${ergebnis?.uebergangsrecht?.absatz} SchlT ZGB)`
       : beginne && !b ? 'Neubeginn frühestens mit Abschluss des Verfahrens'
         : !b || b.grund === 'beginn' ? `ab ${label}` : `ab ${BEGINN_LABEL[b.grund]} (${datumOderStrich(b.abISO)})`;
   const fristWert = (endeISO?: string) =>
@@ -287,7 +285,7 @@ export function VerjaehrungForm() {
       </div>
 
       {ergebnis && (
-        <BekannteFehlerRahmen werkzeug={rv182 ? 'verjaehrung' : ''}><ErgebnisBlock>
+        <BekannteFehlerRahmen werkzeug="verjaehrung"><ErgebnisBlock>
           {/* Eckdaten – relative und absolute Frist getrennt; die massgebliche trägt das Badge */}
           <div className={hatAbsolut ? 'lc-kachelraster [--kacheln:4]' : 'lc-kachelraster'}>
             <FristKarte

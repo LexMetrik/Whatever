@@ -57,10 +57,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-33', text: 'Bestimmung der Schlichtungsbehörde doppelt vorhanden, die beiden Fassungen weichen voneinander ab.' },
     { fb: 'RV-79', text: 'Zwischenentscheide: Rechtsmittel als «zulässig» ausgewiesen, obwohl Art. 92/93 BGG es einschränken.' },
   ],
-  // Der Rechner zeigt den Eintrag nur bei betroffenen Eingaben (VerjaehrungForm, `rv182`).
-  verjaehrung: [
-    { fb: 'RV-182', text: 'Fristbeginn vor dem 1.1.2020 mit Unterbrechung oder Stillstand: Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet und kann deshalb zu früh sein; das Ende mit ihnen fehlt (Art. 49 SchlT ZGB).' },
-  ],
 };
 
 /** Vereinigung über die Werkzeuge eines Ergebnisses (verschachtelte Rahmen), ohne Doppel. */
