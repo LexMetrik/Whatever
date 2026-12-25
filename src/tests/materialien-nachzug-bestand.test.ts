@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { NormRefKante, SoftLawDok } from '../../scripts/materialien/adapter-typen';
-import { baueDokUndKanten, bekannteDateinamen, ESTV_KS_SEITEN, vergibIds } from '../../scripts/materialien/adapter-estv-ks';
+import { baueDokUndKanten, bekannteDateinamen, ESTV_KS_SEITEN, ESTV_KURIERT_BEKANNT, vergibIds } from '../../scripts/materialien/adapter-estv-ks';
 import { ladeZustand, type DokZeile } from '../../scripts/materialien/soft-law-zustand';
 
 const ROOT = resolve(__dirname, '../..');
@@ -134,7 +134,7 @@ describe('Nachzug-Kaskade auf dem echten Bestand, Abrufdatum ≠ Stempel', () =>
     writeFileSync(join(dir, 'netz.txt'), `ROT   materialien-netz: ${befund}\ncheck:materialien-netz — 1 Drift-Befund(e). Snapshot neu ziehen (nie Auto-Fix).\n`);
     const paket = readFileSync(join(dir, 'package.json'), 'utf8');
     writeFileSync(join(dir, 'package.json'), paket.replace('soft-law-snapshot.ts --"', 'soft-law-snapshot.ts -- --aus-ergebnis"'));
-    lauf('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', 'commit', '-qam', 'netz', '--no-verify']);
+    lauf('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', 'commit', '--allow-empty', '-qam', 'netz', '--no-verify']);
     const tmp = mkdtempSync(join(tmpdir(), 'mat-bot-')), out = join(tmp, 'out');
     writeFileSync(out, '');
     const env = { GITHUB_OUTPUT: out, NACHZUG_TMP: tmp, GITHUB_REPOSITORY: 'o/r', GITHUB_STEP_SUMMARY: '' };
@@ -149,23 +149,47 @@ describe('Nachzug-Kaskade auf dem echten Bestand, Abrufdatum ≠ Stempel', () =>
     return { status: wert('status'), tore, prText };
   };
 
-  it('F2: neue Fassung des von Hand gepflegten KS 6a: alle Tore grün, der fehlende Verweis steht im PR-Text', () => {
-    const datei = '1-006A-D-2031-de.pdf';
-    const roh = { href: `https://www.estv.admin.ch/dam/de/sd-web/TEST/${datei}`, titel: 'Kreisschreiben Nr. 6a: Testfall', beschreibung: '', datumLabel: '1. März 2031', dateiname: datei };
+  /** Abruf-Ergebnis aus Zeilen der Indexseite, mit der echten Key-Vergabe (kuratierte Fassung → übersprungen). */
+  const ausIndex = (...zeilen: { datei: string; titel: string }[]): { dok: SoftLawDok[]; kanten: NormRefKante[] } => {
     const seiten = [ESTV_KS_SEITEN.find((s) => s.tag === 'dbst')!];
-    const vergabe = vergibIds([{ roh, seiten }], bekannteDateinamen(new Map(ks.map((z) => [z.id, z])))).get(roh.href)!;
-    expect(vergabe.id).toBe('ESTV-KS-DBG-6A-V2031');
-    const { dok, kanten } = baueDokUndKanten(roh, seiten, DATUM, vergabe);
-    abrufErgebnis('estv-ks', ks, [dok], kanten);
-    const b = botLauf(`ESTV-KS: neues Dokument '${dok.id}' live, fehlt im Manifest — Snapshot neu ziehen.`);
+    const roh = zeilen.map(({ datei, titel }) => ({ href: `https://www.estv.admin.ch/dam/de/sd-web/TEST/${datei}`, titel, beschreibung: '', datumLabel: '1. März 2031', dateiname: datei }));
+    const vergabe = vergibIds(roh.map((r) => ({ roh: r, seiten })), bekannteDateinamen(new Map(ks.map((z) => [z.id, z]))));
+    const gebaut = roh.filter((r) => !ESTV_KURIERT_BEKANNT.has(vergabe.get(r.href)!.id)).map((r) => baueDokUndKanten(r, seiten, DATUM, vergabe.get(r.href)));
+    return { dok: gebaut.map((g) => g.dok), kanten: gebaut.flatMap((g) => g.kanten) };
+  };
+  const keysMit = (praefix: string): string[] =>
+    (JSON.parse(readFileSync(join(dir, 'public/materialien/register.json'), 'utf8')) as { materialien: { key: string }[] }).materialien.map((m) => m.key).filter((k) => k.startsWith(praefix)).sort();
+
+  it.each([
+    ['schlichter Titel', 'Kreisschreiben Nr. 6a: Testfall'],
+    ['Titel mit «; Version vom …» (F2b)', 'Kreisschreiben Nr. 6a; Version vom 1. März 2031: Testfall'],
+  ])('F2: neue Fassung des von Hand gepflegten KS 6a, %s: alle Tore grün, der fehlende Verweis steht im PR-Text', (_, titel) => {
+    const { dok, kanten } = ausIndex({ datei: '1-006A-D-2031-de.pdf', titel });
+    expect(dok).toHaveLength(1);
+    abrufErgebnis('estv-ks', ks, dok, kanten);
+    const b = botLauf(`ESTV-KS: neues Dokument '${dok[0].id}' live, fehlt im Manifest — Snapshot neu ziehen.`);
     expect(b.status).toBe('anfuegung');
-    const hinweis = `jüngere Fassung ${dok.id} (Stand 2031-03-01, ${roh.href}) im Bestand`;
+    expect(dok[0]).toMatchObject({ id: 'ESTV-KS-DBG-6A-V2031', nummer: 'Nr. 6a · Version 2031' });
     expect(b.prText).toContain('- ESTV-KS-DBG-6A (Stand ');
-    expect(b.prText).toContain(hinweis);
+    expect(b.prText).toContain(`jüngere Fassung ${dok[0].id} (Stand 2031-03-01, ${dok[0].quelle_url}) im Bestand`);
     expect(b.tore).toContain('WARN  materialien: ESTV-KS-DBG-6A (Stand ');
     // Der von Hand gepflegte Eintrag bleibt neben der neuen Fassung stehen.
-    const keys = (JSON.parse(readFileSync(join(dir, 'public/materialien/register.json'), 'utf8')) as { materialien: { key: string }[] }).materialien.map((m) => m.key);
-    expect(keys).toEqual(expect.arrayContaining(['ESTV-KS-DBG-6A', dok.id]));
+    expect(keysMit('ESTV-KS-DBG-6A')).toEqual(expect.arrayContaining(['ESTV-KS-DBG-6A', dok[0].id]));
+    zurueck();
+  }, 300_000);
+
+  // Neben einer echten Neuauflage (32a), weil die Umbenennung allein keine Drift und damit keinen Nachzug auslöst.
+  it('F2b: die alte Datei von KS 6a bekommt nur den Versionszusatz: Tore grün, kein zweites Dokument', () => {
+    const vorher = keysMit('ESTV-KS-DBG-6A');
+    const { dok, kanten } = ausIndex(
+      { datei: 'dbst-ks-2024-006a-dvs-de.pdf', titel: 'Kreisschreiben Nr. 6a; Version vom 10. Oktober 2024: Testfall' },
+      { datei: '1-032A-D-2031-de.pdf', titel: 'Kreisschreiben Nr. 32a: Testfall' },
+    );
+    abrufErgebnis('estv-ks', ks, dok, kanten);
+    const b = botLauf("ESTV-KS: neues Dokument 'ESTV-KS-DBG-32A-V2031' live, fehlt im Manifest — Snapshot neu ziehen.");
+    expect(b.status).toBe('anfuegung');
+    expect(dok.map((d) => d.id)).toEqual(['ESTV-KS-DBG-32A-V2031']);
+    expect(keysMit('ESTV-KS-DBG-6A')).toEqual(vorher);
     zurueck();
   }, 300_000);
 

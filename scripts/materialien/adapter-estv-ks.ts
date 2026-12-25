@@ -421,7 +421,10 @@ function basisId(roh: RohEstvItem, seiten: EstvKsSeiteDef[]): string {
  * Titel sie unterscheidet (live seit 6.11.2026: KS 37A von 2018 und 2026, Lauf 42633394555). Regeln:
  *  1. Ein im Zustands-Manifest vergebener Versions-Key (`-V<Datei-Jahr>`) bleibt, auch wenn die
  *     Schwester-Fassung später entlistet wird.
- *  2. Kuratierte Keys gehören nur ihrer Fassung (ESTV_KURIERT_BEKANNT); andere → `-V<Datei-Jahr>`.
+ *  2. Kuratierte Keys gehören nur ihrer Fassung (ESTV_KURIERT_BEKANNT), auch wenn deren Titel später
+ *     «; Version vom …» trägt (Umbenennung, keine neue Fassung). Andere → `-V<Datei-Jahr>` samt
+ *     `version`; nennt die Datei kein anderes Jahr, der Titel aber eine jüngere Version, gilt deren Jahr.
+ *     Sonst trüge die Fassung die Nummer des kuratierten Eintrags (Dubletten-Tor §2.6, #1486 F2b).
  *  3. Mehrere Fassungen mit gleichem Basis-Key: den Basis-Key behält die Datei, die ihn laut Manifest
  *     (`bekannt`: id → Dateiname) trägt, sonst die älteste; die übrigen → `-V<Datei-Jahr>`.
  *  4. Bleibt eine Kollision, wirft die Vergabe mit beiden Quellen (§8: nie still verwerfen).
@@ -438,11 +441,21 @@ export function vergibIds(eintraege: UrlEintrag[], bekannt: ReadonlyMap<string, 
   const offen = new Map<string, UrlEintrag[]>();
   for (const e of eintraege) {
     const { roh, seiten } = e;
-    const basis = basisId(roh, seiten);
+    const befund = parseDateiname(roh.dateiname);
     const jahr = dateiJahr(roh.dateiname);
-    const versId = jahr ? dokIdVon(parseDateiname(roh.dateiname), seiten[0].tag, jahr) : basis;
-    const kuratiertesJahr = ESTV_KURIERT_BEKANNT.get(basis);
-    if (versId !== basis && (bekannt.has(versId) || (kuratiertesJahr !== undefined && kuratiertesJahr !== jahr))) {
+    const ohneJahr = dokIdVon(befund, seiten[0].tag);
+    const kuratiertesJahr = ESTV_KURIERT_BEKANNT.get(ohneJahr);
+    if (kuratiertesJahr !== undefined) {
+      const titelJahr = versionsJahrAusTitel(roh.titel);
+      const fassung = jahr !== null && jahr !== kuratiertesJahr ? jahr
+        : titelJahr !== null && titelJahr > kuratiertesJahr ? titelJahr : null;
+      if (fassung) setze(roh, dokIdVon(befund, seiten[0].tag, fassung), fassung);
+      else offen.set(ohneJahr, [...(offen.get(ohneJahr) ?? []), e]);
+      continue;
+    }
+    const basis = basisId(roh, seiten);
+    const versId = jahr ? dokIdVon(befund, seiten[0].tag, jahr) : basis;
+    if (versId !== basis && bekannt.has(versId)) {
       setze(roh, versId, jahr);
     } else {
       offen.set(basis, [...(offen.get(basis) ?? []), e]);

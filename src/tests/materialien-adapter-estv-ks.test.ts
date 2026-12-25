@@ -339,6 +339,23 @@ describe('vergibIds — nebeneinander gelistete Fassungen (KS 37A, 37, 5a)', () 
       [F2022.roh.dateiname]: 'ESTV-KS-DBG-5A', [F2026.roh.dateiname]: 'ESTV-KS-DBG-5A-V2026',
     });
   });
+  // #1486 F2b: mit «; Version vom …» im Titel (Form real an KS 26 und W95-003) trug die Fassung die blosse
+  // Nummer des kuratierten Eintrags, das Dubletten-Tor (§2.6) färbte den Bot rot.
+  it.each([
+    ['5A', '5a', '1-005a-DVS-2031-de.pdf', 'dbst-ks-2022-1-005a-dvs-de.pdf', 2022],
+    ['6A', '6a', '1-006A-D-2031-de.pdf', 'dbst-ks-2024-006a-dvs-de.pdf', 2024],
+    ['32A', '32a', '1-032A-D-2031-de.pdf', '1-032A-D-2025-de.pdf', 2025],
+    ['37', '37', '1-037-D-2031-de.pdf', 'dbst-ks-2020-1-037-d-de.pdf', 2020],
+  ])('kuratiertes KS %s mit Versionszusatz im Titel: neue Datei = eigene Nummer, alte Datei = kein zweites Dokument', (nr, anzeige, neu, alt, altJahr) => {
+    const key = `ESTV-KS-DBG-${nr}`;
+    const titel = (jahr: number) => `Kreisschreiben Nr. ${anzeige}; Version vom 1. Januar ${jahr}: Testfall`;
+    const vergabe = (...l: ReturnType<typeof e>[]) => [...vergibIds(l, new Map()).values()];
+    const n = e(`NEU/${neu}`, titel(2031)), a = e(`ALT/${alt}`, titel(altJahr));
+    expect(vergabe(n, a)).toEqual([{ id: `${key}-V2031`, version: '2031' }, { id: key, version: null }]);
+    expect(baueDokUndKanten(n.roh, n.seiten, '2031-03-03', vergabe(n)[0]).dok.nummer).toBe(`Nr. ${anzeige} · Version 2031`);
+    // Alter Dateiname, aber jüngere Version im Titel: neue Fassung, nicht still übersprungen (§8).
+    expect(vergabe(e(`ALT/${alt}`, titel(2031)))).toEqual([{ id: `${key}-V2031`, version: '2031' }]);
+  });
   it('unauflösbare Kollision (gleiches Datei-Jahr oder kein Jahr) wirft und nennt beide Quellen', () => {
     const zweite = e('ANDERS/dbst-ks-2018-1-037a-d-de.pdf', 'Kreisschreiben Nr. 37A: anderes Dokument');
     expect(() => ids([A2018, zweite])).toThrow(/Key-Kollision 'ESTV-KS-DBG-37A' — .*ANDERS.*idfYC2mWhSpo/);
