@@ -141,6 +141,11 @@ describe('Prozesskosten: Sicherheit und Bundesgericht', () => {
     for (const t of [text(), pdf]) expect(t).not.toMatch(/Schlichtungstarif|Schlichtungsverfahren|Art\. 99/);
     expect(pdf).toContain('Gründe nach Art. 62 Abs. 2 BGG');
   });
+  it('allgemein bis 30 000: die Karte nennt den offenen Punkt der Kinderbelange', async () => {
+    await oeffnen(<ProzesskostenForm />, '?kt=ZH&sw=20000');
+    await klick('Sicherheit für die Parteientschädigung');
+    expect(text()).toContain('dürfte auch bis CHF 30 000 keine Sicherheit zu leisten sein');
+  });
   it('Ausschlusstext steht einmal', async () => {
     await oeffnen(<ProzesskostenForm />, '?kt=ZH&sw=50000&ma=mitwirkung');
     await klick('Sicherheit für die Parteientschädigung');
@@ -152,6 +157,7 @@ describe('Betreibungskosten: Art. 48 Abs. 2 und 3 GebV SchKG', () => {
   it('beide Angaben wirken; Abs. 3 geht vor', async () => {
     await oeffnen(<GebvKostenForm />, '?f=50000&sw=50000');
     expect(text()).toContain('Art. 48 GebV SchKG');
+    expect(text()).toContain('nach Art. 28b ZGB oder betreffend die elektronische Überwachung nach Art. 28c ZGB'); // Art. 114 lit. f ZPO
     await haken('Vollstreckbarkeit eines ausländischen Entscheids');
     expect(text()).toContain('(Art. 48 Abs. 2 GebV SchKG)');
     await haken('Sicherung oder Vollstreckung eines Anspruchs');

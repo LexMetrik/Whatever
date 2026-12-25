@@ -33,7 +33,7 @@ const GK_LINK_SPEC: PermalinkSpec<Record<string, unknown>> = {
 
 const EXEQUATUR_LABEL = 'Vollstreckbarkeit eines ausländischen Entscheids, Art. 271 Abs. 3 SchKG (Art. 48 Abs. 2)';
 const ART114_LABEL = 'Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO (Art. 48 Abs. 3)';
-const ART114_HINT = '(Art. 114 ZPO umfasst Streitigkeiten nach dem Gleichstellungs-, Behindertengleichstellungs-, Mitwirkungs- und Datenschutzgesetz, aus Arbeitsverhältnis und Arbeitsvermittlung bis CHF 30 000 Streitwert, aus Zusatzversicherungen zur Krankenversicherung sowie wegen Gewalt, Drohungen oder Nachstellungen.)';
+const ART114_HINT = '(Art. 114 ZPO umfasst Streitigkeiten nach dem Gleichstellungs-, Behindertengleichstellungs-, Mitwirkungs- und Datenschutzgesetz, aus Arbeitsverhältnis und Arbeitsvermittlung bis CHF 30 000 Streitwert, aus Zusatzversicherungen zur Krankenversicherung sowie wegen Gewalt, Drohungen oder Nachstellungen nach Art. 28b ZGB oder betreffend die elektronische Überwachung nach Art. 28c ZGB.)';
 
 const GK_DISCLAIMER =
   'Amtliche Gebühren nach der GebV SchKG (Stand 1.1.2026): fixe Staffeln als Beträge, Rahmengebühren (z. B. Rechtsöffnung, Art. 48) nur als Bandbreite. ' +

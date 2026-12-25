@@ -426,10 +426,10 @@ describe('RV-28: Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a, 2
     expect(s.ausschluss).not.toContain('nicht abschliessend geklärt');
     expect(s.ausschluss).toMatch(/Andere Forderungen.*ordentlichen Verfahren.*kann Sicherheit verlangt werden/);
   });
-  it('allgemeine Forderung bis 30 000 (Abs. 1): möglich ohne Vorbehalt', () => {
+  it('allgemeine Forderung bis 30 000 (Abs. 1): möglich, einziger Vorbehalt Kinderbelange', () => {
     const { s } = kaution('allgemein', 20_000);
     expect(s.moeglich).toBe(true);
-    expect(s.vorbehalt).toBeUndefined();
+    expect(s.vorbehalt).toMatch(/^Bei selbstständigen Klagen über Kinderunterhalt.*abschliessend geklärt ist das nicht\.$/);
   });
   it.each(['allgemein', 'arbeit', 'behindertengleichstellung'] as const)(
     '%s 50 000 fällt nicht unter Abs. 2: ordentliches Verfahren, Sicherheit möglich', (m) => {
@@ -514,7 +514,22 @@ describe('RV-28: Sicherheit, wenn «ordentlich» gewählt ist', () => {
     expect(s('allgemein', 50_000, { verfahren: 'vereinfacht' }).vorbehalt).toMatch(/^Über CHF 30 000 kann Sicherheit verlangt werden/);
     for (const verfahren of ['ordentlich', 'vereinfacht'] as const) expect(s('arbeit', 50_000, { verfahren }).vorbehalt ?? '').not.toContain('Art. 295');
   });
+  // Art. 295 ohne Streitwertbezug, Art. 99 Abs. 3 lit. a nimmt nur Art. 243 Abs. 1 aus: bis 30 000 ungeklärt, Status bleibt «möglich».
+  it('allgemein bis 30 000: Vorbehalt Kinderbelange als offen, in beiden Verfahren, Karte = Bericht', () => {
+    for (const verfahren of ['ordentlich', 'vereinfacht'] as const) for (const instanz of ['erstinstanz', 'rechtsmittel'] as const) for (const sw of [1, 30_000]) {
+      const x = s('allgemein', sw, { verfahren, instanz });
+      expect(x.moeglich).toBe(true);
+      expect(x.spanne).not.toBeNull();
+      expect(x.vorbehalt).toMatch(/\(Art\. 295 ZPO\) dürfte auch bis CHF 30 000 keine Sicherheit zu leisten sein \(Art\. 99 Abs\. 3 lit\. a ZPO\); abschliessend geklärt ist das nicht\.$/);
+      expect(x.hinweise).toContain(x.vorbehalt);
+      const e = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: sw, phase: 'entscheid', materie: 'allgemein', verfahren, instanz });
+      expect(prozesskostenBericht(e, { sicherheit: x }).rechenweg.at(-1)!.zwischenergebnis).toContain(x.vorbehalt!);
+      expect(s('allgemein', 30_001, { verfahren, instanz }).vorbehalt).not.toContain('dürfte');
+      expect(s('arbeit', sw, { verfahren, instanz }).vorbehalt).toBeUndefined();
+    }
+  });
   it('Handelsgericht: kein Vorbehalt, rechnet immer ordentlich', () => {
+    expect(s('allgemein', 20_000, { instanz: 'handelsgericht' }).vorbehalt).toBeUndefined();
     expect(s('allgemein', 50_000, { instanz: 'handelsgericht', verfahren: 'vereinfacht' })).toMatchObject({ moeglich: true, vorbehalt: undefined });
   });
 });

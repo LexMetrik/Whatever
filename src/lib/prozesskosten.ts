@@ -670,15 +670,19 @@ export function berechneSicherheitsleistung(pe: PostenErgebnis, e: Prozesskosten
   // Bis CHF 30 000 ist die Abgrenzung zu Abs. 2 unsicher; ohne Vermögenswert greift die Ausnahme (Abs. 1) nie.
   const unsicher = (fall: string) => (nichtVermoegensrechtlich || ueberGrenze ? '' : ` ${nichtGesichert(fall)}`);
   const kinderbelange = `${KINDERBELANGE}; dort ist keine Sicherheit zu leisten (Art. 99 Abs. 3 lit. a ZPO).`;
+  // Cour de justice GE, ACJC/1075/2023 vom 24.8.2023 (gelesen am 25.12.2026): Unterhalt nach Art. 295 fällt nicht unter
+  // Art. 243 Abs. 1; ein Entscheid zu einem Fall bis CHF 30 000 ist nicht bekannt, darum «dürfte».
+  const kinderbelangeBisGrenze = 'Bei selbstständigen Klagen über Kinderunterhalt und weitere Kinderbelange (Art. 295 ZPO) dürfte auch bis CHF 30 000 keine Sicherheit zu leisten sein (Art. 99 Abs. 3 lit. a ZPO); abschliessend geklärt ist das nicht.';
   const vorbehalt = !moeglich || e.instanz === 'handelsgericht' ? undefined
     : verfahren === 'ordentlich' ? (
       abs2Lit ? `Diese Streitigkeit läuft unabhängig vom Streitwert im vereinfachten Verfahren (Art. 243 Abs. 2 lit. ${abs2Lit} ZPO); dort ist keine Sicherheit zu leisten (Art. 99 Abs. 3 lit. a ZPO).${unsicher('einer Streitigkeit wie dieser')}`
       : materie === 'miete_pacht' ? `Keine Sicherheit ist zu leisten, wenn der Streit ${MIETE_ABS2} betrifft: Dann gilt unabhängig vom Streitwert das vereinfachte Verfahren (Art. 99 Abs. 3 lit. a, Art. 243 Abs. 2 lit. c ZPO).${unsicher('einem dieser Fälle')}`
-      : materie === 'allgemein' && (ueberGrenze || nichtVermoegensrechtlich) ? kinderbelange
+      : materie === 'allgemein' ? (ueberGrenze || nichtVermoegensrechtlich ? kinderbelange : kinderbelangeBisGrenze)
       : undefined)
     : materie === 'miete_pacht' ? `Bei gewöhnlichen Forderungen aus Miete und Pacht, z. B. ausstehendem Mietzins, kann Sicherheit verlangt werden (Art. 99 Abs. 3 lit. a, Art. 243 Abs. 1 ZPO). Keine Sicherheit ist zu leisten, wenn der Streit ${MIETE_ABS2} betrifft (Art. 243 Abs. 2 lit. c ZPO). ${nichtGesichert('einem dieser Fälle')}`
     : ueberGrenze && materie === 'allgemein' ? `Über CHF 30 000 kann Sicherheit verlangt werden: Es gilt in der Regel das ordentliche statt des vereinfachten Verfahrens (Art. 219, 243 Abs. 1 ZPO). ${kinderbelange}`
     : ueberGrenze ? 'Über CHF 30 000 gilt in dieser Sache das ordentliche statt des vereinfachten Verfahrens (Art. 243 ZPO); auch dort kann Sicherheit verlangt werden.'
+    : materie === 'allgemein' ? kinderbelangeBisGrenze
     : undefined;
   const hinweise = moeglich ? [
     'Auf Antrag der beklagten Partei (Art. 99 Abs. 1 ZPO), wenn die klagende Partei: keinen Wohnsitz/Sitz in der Schweiz hat (lit. a); zahlungsunfähig erscheint — Konkurs, Nachlassverfahren, Verlustscheine (lit. b); Prozesskosten aus früheren Verfahren schuldet (lit. c); oder die Parteientschädigung aus anderen Gründen erheblich gefährdet ist (lit. d).',
