@@ -259,10 +259,15 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     ? { kostenlos: true, kostenlosGrund: 'Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung', quelle: quelle(peTarif) }
     : { kostenlos: false, ergebnis: auswertenTarif(peTarif.regel, e.streitwertCHF), quelle: quelle(peTarif) };
 
+  // Was im Rahmen schon steckt, darf der Standardsatz nicht verneinen (§8).
+  const gkErhoeht = !gkFrei.kostenlos && e.phase === 'entscheid' && e.instanz !== 'rechtsmittel' && gkTarif.regel.typ === 'rahmen'
+    && gkTarif.regel.streitwertFaktor !== undefined && e.streitwertCHF > 50000;
+  const eingerechnet = gkErhoeht ? ` (ausser der Erhöhung der Gerichtsgebühr nach Streitwert${e.kanton === 'AR' ? ', die das Gericht vornehmen kann' : ''})`
+    : e.kanton === 'VS' && e.phase === 'entscheid' && e.instanz === 'rechtsmittel' ? ' (ausser der Kürzung im Rechtsmittelverfahren)' : '';
   const hinweise = [
     'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).',
     'Kostenvorschuss in der Regel bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 ZPO).',
-    'Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.',
+    `Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen${eingerechnet}, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.`,
   ];
   if (e.phase === 'schlichtung') {
     hinweise.push('Im Schlichtungsverfahren gilt der kantonale Schlichtungstarif (Pauschale, Art. 95 II lit. a ZPO) — ein eigener, vom Entscheidgebühr-Tarif getrennter Ansatz. Fällt die Schlichtungsbehörde einen Entscheid oder unterbreitet sie einen Urteilsvorschlag (Art. 210/212 ZPO), kann er sich erhöhen (siehe Tarif-Hinweis).');
@@ -293,6 +298,8 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const vermerkPe = vermerkText(eigen?.parteientschaedigung?.vermerk ?? eigen?.vermerkParteientschaedigung, swVermerk);
   if (vermerkGk) gerichtskosten = { ...gerichtskosten, vermerk: vermerkGk };
   if (vermerkPe) parteientschaedigung = { ...parteientschaedigung, vermerk: vermerkPe };
+  // VS: der Vermerk nennt die Beträge zum eingegebenen Streitwert, darum auch auf der Karte.
+  if (e.kanton === 'VS') hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
   // Das ordentliche Verfahren erster Instanz ist der Basistarif selbst: kein eigener Satz.
   // Stehen Gebühr und Honorar in zwei Erlassen, trägt jeder Teil seine Nummer.
   const zweiErlasse = !!eigenGk && !!eigenPe && !gkFrei.kostenlos && eigenGk.erlassNr !== eigenPe.erlassNr;
@@ -409,6 +416,8 @@ export function berechneKostenrisiko(gk: PostenErgebnis, pe: PostenErgebnis, obs
     'ABER: keine Befreiung von der Parteientschädigung an die Gegenpartei (Art. 118 Abs. 3 ZPO) — dieses Risiko bleibt.',
     'Nachzahlungspflicht, sobald die Partei dazu in der Lage ist; der Anspruch des Kantons verjährt 10 Jahre nach Verfahrensabschluss (Art. 123 ZPO).',
   );
+  // VS: Rahmen über 1 Mio und im Rechtsmittelverfahren weiter als der Ansatz im Einzelfall (Art. 32, 35 LTar).
+  if (pe.quelle.erlassNr === PARTEIENTSCHAEDIGUNG.VS.erlassNr) hinweise.push(...[gk.vermerk, pe.vermerk].filter((v) => v !== undefined));
   if (!gkS || !peS) {
     return { obsiegensquote: q, berechenbar: false, unentgeltlich, hinweise: [...hinweise, 'Für diese Konstellation (z. B. Schlichtungspauschale oder aufwandbasierter Anwaltstarif) ist das Kostenrisiko nicht beziffert.'] };
   }
@@ -740,14 +749,14 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
   }
 
   // Tarifhinweise der Karte, derselbe Text (§5): nennen Lesarten und Bedingungen der
-  // eigenen Tarife (RV-22). Nur Kantone mit eigenem Tarif; das Bundesgericht (anderer Erlass) nicht;
+  // eigenen Tarife (RV-22) und des Honorars VS über 1 Mio (RV-23). Nur Kantone mit eigenem Tarif; das Bundesgericht (anderer Erlass) nicht;
   // kein Hinweis zu einem Posten, der nicht ausgewiesen ist (Art. 113/114 ZPO).
   const tarifhinweise = ([['Gerichtskosten', e.gerichtskosten], ['Parteientschädigung', e.parteientschaedigung]] as const)
     .filter(([, p]) => !p.kostenlos && EIGENE_TARIFE[e.kanton] && [GERICHTSKOSTEN, PARTEIENTSCHAEDIGUNG].some((t) => t[e.kanton].erlassNr === p.quelle.erlassNr) && p.quelle.hinweis)
     .map(([titel, p]) => `Tarif ${titel}: ${p.quelle.hinweis}`);
   const warnungen = [...tarifhinweise, ...e.hinweise];
-  if (zusatz.kostenrisiko) warnungen.push(...zusatz.kostenrisiko.hinweise);
-  if (zusatz.instanzenzug) warnungen.push(...zusatz.instanzenzug.hinweise);
+  // Derselbe Vermerk (VS) steht in Karte, Kostenrisiko und Instanzenzug: im Bericht nur einmal.
+  for (const h of [...(zusatz.kostenrisiko?.hinweise ?? []), ...(zusatz.instanzenzug?.hinweise ?? [])]) if (!warnungen.includes(h)) warnungen.push(h);
   warnungen.push(...WEITERE_KOSTENPOSTEN);
 
   const normverweise: Normverweis[] = [

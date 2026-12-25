@@ -121,7 +121,11 @@ describe('prozesskosten — höherer Streitwert ⇒ nie tiefere Kosten', () => {
       for (const feld of ['gerichtskosten', 'parteientschaedigung'] as const) {
         const a = untergrenze(lo[feld]), b = untergrenze(hi[feld]);
         if (a === null || b === null) continue;
-        expect(b >= a - 0.5, `${e.kanton}/${e.materie}/${feld}: CHF ${e.streitwertCHF + zuschlag} kostet ${b} < ${a} bei CHF ${e.streitwertCHF}`).toBe(true);
+        // DEKLARIERTE AUSNAHME (RV-23, 25.12.2026, §6.3): VS Honorar, Art. 32 Abs. 1 LTar (RS 173.8). Die Stufe bis
+        // 1 Mio beginnt bei 33'100, darüber der Rahmen bei 33'000: die Untergrenze sinkt dort um 100, nirgends sonst.
+        const vsStufe = e.kanton === 'VS' && feld === 'parteientschaedigung' && e.streitwertCHF > 900_000
+          && e.streitwertCHF <= 1_000_000 && e.streitwertCHF + zuschlag > 1_000_000 ? 100 : 0;
+        expect(b >= a - 0.5 - vsStufe, `${e.kanton}/${e.materie}/${feld}: CHF ${e.streitwertCHF + zuschlag} kostet ${b} < ${a} bei CHF ${e.streitwertCHF}`).toBe(true);
       }
     }));
   });
