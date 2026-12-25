@@ -1,6 +1,6 @@
 // ─── Prozesskosten-Engine (Art. 95/96/113/114 ZPO) ─────────────────────────
 import { describe, expect, it } from 'vitest';
-import { berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung, berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, verfahrensartVorgabe, verfahrensartHinweis, verfahrensartWarnt, vergleichAlleKantone, rahmenVermerke, postenText, WEITERE_KOSTENPOSTEN, KOSTENVERTEILUNG_SONDERFAELLE, KANTONE, type KantonCode, type PostenErgebnis, type ProzesskostenEingabe, type ProzesskostenErgebnis } from '../lib/prozesskosten';
+import { berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung, berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, verfahrensartVorgabe, verfahrensartHinweis, verfahrensartWarnt, vergleichAlleKantone, rahmenVermerke, postenText, WEITERE_KOSTENPOSTEN, KOSTENVERTEILUNG_SONDERFAELLE, schlichtungsbefund, verfahrensausgaenge, kostenverteilungSonderfaelle, weitereKostenposten, VERFAHRENSAUSGAENGE, KANTONE, type KantonCode, type PostenErgebnis, type ProzesskostenEingabe, type ProzesskostenErgebnis } from '../lib/prozesskosten';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
 import { PARTEIENTSCHAEDIGUNG } from '../data/tarif/parteientschaedigung';
 import { SCHLICHTUNG } from '../data/tarif/schlichtung';
@@ -276,6 +276,184 @@ describe('Instanz-Akkumulation (I7 — Gesamtkostenrisiko über den Instanzenzug
     const z = berechneInstanzenzug('GR', 50000, 'allgemein', 'ordentlich',
       { schlichtung: false, erstinstanz: true, rechtsmittel: false, bundesgericht: false });
     expect(z.unbeziffert).toBe(true);
+  });
+});
+
+// RV-170 — Soll aus Art. 197–199 und 113 Abs. 2 ZPO (Fassung 1.7.2026, Fedlex 25.12.2026).
+describe('RV-170: Schlichtung im Instanzenzug', () => {
+  const alle = { schlichtung: true, erstinstanz: true, rechtsmittel: true, bundesgericht: true };
+  const ohne = { ...alle, schlichtung: false };
+  type M = ProzesskostenEingabe['materie']; type V = NonNullable<ProzesskostenEingabe['verfahren']>;
+  it.each<[M, V, number, boolean, string, RegExp]>([
+    ['allgemein', 'summarisch', 50_000, false, 'entfaellt', /Art\. 198 lit\. a ZPO/],
+    ['miete_pacht', 'summarisch', 50_000, false, 'entfaellt', /Art\. 198 lit\. a ZPO/],
+    ['allgemein', 'summarisch', 0, true, 'entfaellt', /Art\. 198 lit\. a ZPO/],
+    ['gewaltschutz', 'vereinfacht', 50_000, false, 'entfaellt', /Art\. 198 lit\. abis ZPO/],
+    ['gewaltschutz', 'vereinfacht', 0, true, 'entfaellt', /Art\. 198 lit\. abis ZPO/],
+    ['gleichstellung', 'vereinfacht', 50_000, false, 'kostenlos', /Art\. 113 Abs\. 2 lit\. a ZPO/],
+    ['behindertengleichstellung', 'ordentlich', 50_000, false, 'kostenlos', /lit\. b ZPO/],
+    ['miete_pacht', 'ordentlich', 150_000, false, 'kostenlos', /lit\. c ZPO/],
+    ['arbeit', 'vereinfacht', 30_000, false, 'kostenlos', /lit\. d ZPO/],
+    ['mitwirkung', 'vereinfacht', 50_000, false, 'kostenlos', /lit\. e ZPO/],
+    ['zusatzversicherung_kvg', 'vereinfacht', 50_000, false, 'kostenlos', /lit\. f ZPO/],
+    ['datenschutz', 'ordentlich', 50_000, false, 'kostenlos', /lit\. g ZPO/],
+    ['arbeit', 'ordentlich', 30_001, false, 'offen', /Art\. 197 ZPO.*Kollokationsklage/],
+    ['arbeit', 'ordentlich', 0, true, 'offen', /Art\. 199 Abs\. 2 ZPO/],
+    ['allgemein', 'vereinfacht', 20_000, false, 'offen', /Art\. 197 ZPO.*Kinderbelangen, in der Scheidung.*Aberkennungsklage.*Art\. 199 Abs\. 2 ZPO.*Art\. 5 (oder 6 )?ZPO/],
+    ['allgemein', 'ordentlich', 100_000, false, 'offen', /gemeinsam darauf verzichten \(Art\. 199 Abs\. 1 ZPO\).*Art\. 5(, 6)? oder 8 ZPO/],
+    ['allgemein', 'ordentlich', 0, true, 'offen', /Art\. 198 ZPO/],
+  ])('%s, %s, %i, nv=%s: %s', (materie, verfahren, sw, nv, status, text) => {
+    for (const kanton of KANTONE) {
+      const b = schlichtungsbefund({ kanton, streitwertCHF: sw, materie, verfahren, nichtVermoegensrechtlich: nv });
+      expect(b.status).toBe(status);
+      expect(b.text).toMatch(text);
+      const z = berechneInstanzenzug(kanton, sw, materie, verfahren, alle, nv);
+      const o = berechneInstanzenzug(kanton, sw, materie, verfahren, ohne, nv);
+      expect(z.stufen.some((s) => s.schluessel === 'schlichtung')).toBe(status !== 'entfaellt');
+      if (status === 'offen') {
+        expect(z.gesamtTitel).toMatch(/^mit Schlichtung/);
+        expect(z.weitereSummen[0]).toMatchObject({ gesamtGk: o.gesamtGk, gesamtPe: o.gesamtPe, gesamt: o.gesamt, unbeziffert: o.unbeziffert });
+        expect(z.weitereSummen[0].titel).toMatch(/^ohne Schlichtung/);
+        expect(z.gesamt).not.toEqual(o.gesamt);
+      } else {
+        expect([z.gesamtTitel, ...z.weitereSummen.map((s) => s.titel)].join()).not.toContain('Schlichtung');
+        expect(z.gesamt).toEqual(o.gesamt);
+      }
+      expect(o.schlichtung).toBeUndefined();
+    }
+  });
+  it('gemeinsamer Verzicht erst ab 100 000 und nur vermögensrechtlich (Art. 199 Abs. 1 ZPO)', () => {
+    const t = (streitwertCHF: number, nv = false) => schlichtungsbefund({ kanton: 'ZH', streitwertCHF, materie: 'allgemein', verfahren: 'ordentlich', nichtVermoegensrechtlich: nv }).text;
+    expect(t(100_000)).toContain('Art. 199 Abs. 1 ZPO');
+    expect(t(99_999)).not.toContain('Art. 199 Abs. 1 ZPO');
+    expect(t(100_000, true)).not.toContain('Art. 199 Abs. 1 ZPO');
+  });
+  it('ZH 50 000: Schlichtung 420–615 nur mit, nicht ohne; im Bericht stehen beide Summen', () => {
+    const z = berechneInstanzenzug('ZH', 50_000, 'allgemein', 'ordentlich', alle);
+    expect(z.gesamt!.vonChf - z.weitereSummen[0].gesamt!.vonChf).toBe(420);
+    expect(z.gesamt!.bisChf - z.weitereSummen[0].gesamt!.bisChf).toBe(615);
+    const b = prozesskostenBericht(berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein' }), { instanzenzug: z });
+    expect(b.rechenweg.at(-1)!.zwischenergebnis).toMatch(/^Mit Schlichtung, zwei kantonale Instanzen: Gerichtskosten .*\. Ohne Schlichtung, zwei kantonale Instanzen: Gerichtskosten .*Mit Schlichtung, eine kantonale Instanz: .*Ohne Schlichtung, eine kantonale Instanz: /);
+    expect(b.warnungen).toContain(z.schlichtung!.text);
+    const s = berechneInstanzenzug('ZH', 50_000, 'gewaltschutz', 'vereinfacht', alle);
+    expect(prozesskostenBericht(berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'gewaltschutz' }), { instanzenzug: s }).rechenweg.at(-1)!.beschreibung).not.toContain('Schlichtung');
+  });
+  it('einzige kantonale Instanz: Hinweis auf die Stufe Rechtsmittel, je nach Materie und Streitwert (Art. 5–8 ZPO, 75 Abs. 2 BGG)', () => {
+    const h = (materie: M, sw: number, v: V = 'ordentlich', nv = false) => berechneInstanzenzug('ZH', sw, materie, v, alle, nv).einzigeInstanz;
+    expect(h('allgemein', 50_000)).toContain('(Art. 5 oder 6 ZPO)');
+    expect(h('allgemein', 100_000)).toContain('(Art. 5, 6 oder 8 ZPO)');
+    expect(h('zusatzversicherung_kvg', 50_000)).toMatch(/\(Art\. 7 ZPO\).*Art\. 198 lit\. f ZPO/);
+    expect(h('miete_pacht', 100_000)).toContain('(Art. 8 ZPO)');
+    expect(h('miete_pacht', 99_999)).toBeUndefined();
+    expect(h('gewaltschutz', 100_000)).toBeUndefined();
+    expect(h('arbeit', 200_000, 'summarisch')).toBeUndefined();
+  });
+  it('Art. 6 ZPO nur in Kantonen mit Handelsgericht', () => {
+    const t = (k: KantonCode) => { const z = berechneInstanzenzug(k, 100_000, 'allgemein', 'ordentlich', alle); return z.einzigeInstanz + z.schlichtung!.text; };
+    for (const k of KANTONE) expect(/Art\. 5, 6 oder 8 ZPO.*Art\. 5, 6 oder 8 ZPO/.test(t(k)), k).toBe(['ZH', 'BE', 'AG', 'SG'].includes(k));
+    expect(t('LU')).toMatch(/Art\. 5 oder 8 ZPO.*Art\. 5 oder 8 ZPO/);
+  });
+  it('RV-188: vor der einzigen Instanz nach Art. 5, 6, 8 ZPO kein vereinfachtes Verfahren (Art. 243 Abs. 3 ZPO), vor jener nach Art. 7 schon', () => {
+    const lu = berechneInstanzenzug('LU', 20_000, 'allgemein', 'vereinfacht', alle);
+    expect(lu.weitereSummen.slice(1).map((s) => [s.titel, s.gesamt])).toEqual([
+      ['mit Schlichtung, eine kantonale Instanz', { vonChf: 3925, bisChf: 21900 }],
+      ['ohne Schlichtung, eine kantonale Instanz', { vonChf: 3725, bisChf: 21500 }],
+    ]);
+    expect(lu.verfahrensart).toMatch(/Vereinfachtes Verfahren \(Art\. 243 ZPO\); vor der einzigen Instanz nach Art\. 5 ZPO: Ordentliches Verfahren\.$/);
+    expect(berechneInstanzenzug('LU', 20_000, 'zusatzversicherung_kvg', 'vereinfacht', alle).verfahrensart).toMatch(/Rechnung: Vereinfachtes Verfahren \(Art\. 243 ZPO\)\.$/);
+    expect(lu.einzigeInstanz).toContain('Art. 5 ZPO gilt das vereinfachte Verfahren nicht (Art. 243 Abs. 3 ZPO)');
+    for (const kanton of KANTONE) {
+      const summe = (materie: M, v: V, sw: number) => berechneInstanzenzug(kanton, sw, materie, v, { ...alle, rechtsmittel: false }).gesamt;
+      const eine = (materie: M, sw: number) => berechneInstanzenzug(kanton, sw, materie, 'vereinfacht', alle).weitereSummen.filter((s) => s.titel.includes('eine kantonale Instanz')).map((s) => [s.titel, s.gesamt]);
+      expect(eine('zusatzversicherung_kvg', 50_000)).toEqual([['eine kantonale Instanz', summe('zusatzversicherung_kvg', 'vereinfacht', 50_000)]]);
+      expect(eine('zusatzversicherung_kvg', 200_000)).toEqual([
+        ['eine kantonale Instanz nach Art. 7 ZPO', summe('zusatzversicherung_kvg', 'vereinfacht', 200_000)],
+        ['eine kantonale Instanz nach Art. 8 ZPO', summe('zusatzversicherung_kvg', 'ordentlich', 200_000)],
+      ]);
+      expect(eine('gleichstellung', 200_000)).toEqual([['eine kantonale Instanz', summe('gleichstellung', 'ordentlich', 200_000)]]);
+    }
+  });
+  it('RV-188: einzige kantonale Instanz: eigene Summe ohne die Stufe Rechtsmittel, in jedem Kanton', () => {
+    for (const kanton of KANTONE) for (const [materie, v, sw, nv, titel] of [
+      ['allgemein', 'ordentlich', 100_000, false, ['mit Schlichtung, eine kantonale Instanz', 'ohne Schlichtung, eine kantonale Instanz']],
+      ['allgemein', 'ordentlich', 0, true, ['mit Schlichtung, eine kantonale Instanz', 'ohne Schlichtung, eine kantonale Instanz']],
+      ['allgemein', 'summarisch', 50_000, false, ['eine kantonale Instanz']],
+      ['zusatzversicherung_kvg', 'vereinfacht', 50_000, false, ['eine kantonale Instanz']],
+      ['miete_pacht', 'ordentlich', 100_000, false, ['eine kantonale Instanz']],
+    ] as [M, V, number, boolean, string[]][]) {
+      const z = berechneInstanzenzug(kanton, sw, materie, v, alle, nv);
+      expect(z.gesamtTitel).toMatch(/zwei kantonale Instanzen$/);
+      expect(z.weitereSummen.filter((s) => s.titel.endsWith('eine kantonale Instanz')).map((s) => s.titel)).toEqual(titel);
+      for (const t of titel) {
+        const soll = berechneInstanzenzug(kanton, sw, materie, v, { ...alle, rechtsmittel: false, schlichtung: !t.startsWith('ohne') }, nv);
+        expect(z.weitereSummen.find((s) => s.titel === t), `${kanton} ${materie} ${t}`).toEqual({ titel: t, gesamtGk: soll.gesamtGk, gesamtPe: soll.gesamtPe, gesamt: soll.gesamt, unbeziffert: soll.unbeziffert });
+      }
+    }
+    expect(berechneInstanzenzug('ZH', 50_000, 'gewaltschutz', 'vereinfacht', alle)).toMatchObject({ gesamtTitel: '', weitereSummen: [] });
+  });
+});
+
+// RV-171 — Soll aus Art. 62–68 BGG (Fassung 1.4.2026, Fedlex 25.12.2026).
+describe('RV-171: vor Bundesgericht BGG statt ZPO', () => {
+  const r = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein', instanz: 'bundesgericht' });
+  const k = berechneKostenrisiko(r.gerichtskosten, r.parteientschaedigung, 0.5, true);
+  it('Kostenrisiko mit unentgeltlicher Rechtspflege: Art. 64, 66, 68 BGG, keine Zehnjahresfrist', () => {
+    const t = k.hinweise.join(' ');
+    for (const n of ['Art. 66 Abs. 1 BGG', 'Art. 66 Abs. 3 BGG', 'Art. 68 Abs. 2 BGG', 'Art. 64 Abs. 1 BGG', 'Art. 64 Abs. 2 BGG', 'Art. 64 Abs. 4 BGG']) expect(t).toContain(n);
+    expect(t).toContain('Eine Frist nennt das BGG dafür nicht');
+    expect(t).not.toMatch(/ZPO|10 Jahre|Kanton/);
+  });
+  it('Bericht mit allen Zusatzposten nennt keine ZPO', () => {
+    const e: ProzesskostenEingabe = { kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein', instanz: 'bundesgericht' };
+    const b = prozesskostenBericht(r, {
+      kostenrisiko: k, vorschuss: berechneKostenvorschuss(r.gerichtskosten, 'entscheid', 'bundesgericht', 'ordentlich'),
+      mwst: berechneMwstParteientschaedigung(r.parteientschaedigung), sicherheit: berechneSicherheitsleistung(r.parteientschaedigung, e),
+    });
+    expect(JSON.stringify(b)).not.toMatch(/ZPO|10 Jahre/);
+    expect(b.normverweise.map((n) => n.artikel)).toEqual(expect.arrayContaining(['Art. 65 BGG', 'Art. 68 BGG', 'Art. 62 BGG']));
+    expect(b.rechenweg.find((s) => s.beschreibung.startsWith('Kostenrisiko'))!.normen.map((n) => n.artikel)).toEqual(['Art. 66 BGG', 'Art. 68 BGG']);
+  });
+  it('Verfahrensausgang, Auswahl, Sonderfälle und weitere Posten: BGG; Quoten wie bisher', () => {
+    for (const { wert } of VERFAHRENSAUSGAENGE) {
+      const a = verfahrensausgang(wert, 0.4, 'bundesgericht');
+      expect(a.quote).toBe(verfahrensausgang(wert, 0.4).quote);
+      expect(a.norm).toContain('BGG');
+      expect(a.hinweis).not.toMatch(/ZPO|Art\. 10[6-9]/);
+    }
+    expect(verfahrensausgaenge('bundesgericht').map((a) => a.wert)).toEqual(VERFAHRENSAUSGAENGE.map((a) => a.wert));
+    const texte = [...verfahrensausgaenge('bundesgericht').map((a) => a.label), ...kostenverteilungSonderfaelle('bundesgericht'), ...weitereKostenposten('bundesgericht')].join(' ');
+    expect(texte).not.toMatch(/ZPO|10 Jahre|Art\. 10[6-9]/);
+    expect(texte).toContain('Art. 66 Abs. 5 BGG');
+  });
+  it('kantonale Instanz bleibt bei der ZPO', () => {
+    const zh = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein', instanz: 'rechtsmittel' });
+    const b = prozesskostenBericht(zh, { kostenrisiko: berechneKostenrisiko(zh.gerichtskosten, zh.parteientschaedigung, 0.5, true) });
+    expect(JSON.stringify(b)).toContain('Art. 123 ZPO');
+    expect(JSON.stringify(b)).not.toContain('BGG');
+  });
+});
+
+// RV-172 — Art. 2 und 99 Abs. 1 lit. a ZPO, Art. 62 Abs. 2 BGG; SR 0.274.133 Art. 14, SR 0.274.12 Art. 17.
+describe('RV-172: Sicherheit und Staatsverträge', () => {
+  const sicherheit = (x: Partial<ProzesskostenEingabe>) => {
+    const e: ProzesskostenEingabe = { kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein', ...x };
+    const p = berechneProzesskosten(e);
+    return { p, s: berechneSicherheitsleistung(p.parteientschaedigung, e) };
+  };
+  it.each([['erstinstanz', 'Art. 2 ZPO', 'lit. b–d'], ['bundesgericht', 'Art. 62 Abs. 2 BGG', 'Zahlungsunfähigkeit']] as const)('%s: Vorbehalt mit beiden Verträgen auf Karte und im Bericht', (instanz, norm, rest) => {
+    const { p, s } = sicherheit({ instanz });
+    if (instanz === 'bundesgericht') expect(s.vertragsHinweis).toContain('Verfügung 4A_396/2017 vom 23. November 2017');
+    for (const t of [norm, rest, 'SR 0.274.133', 'SR 0.274.12', 'Geltungsbereich']) expect(s.vertragsHinweis).toContain(t);
+    expect(s.hinweise).toContain(s.vertragsHinweis);
+    const b = prozesskostenBericht(p, { sicherheit: s });
+    expect(b.warnungen).toContain(s.vertragsHinweis);
+    expect(b.rechenweg.at(-1)!.normen.map((n) => n.url).filter(Boolean)).toEqual(s.staatsvertraege.map((v) => v.url));
+    expect(s.staatsvertraege).toHaveLength(2);
+  });
+  it('wo keine Sicherheit verlangt werden kann, kein Vertragshinweis', () => {
+    const { s } = sicherheit({ verfahren: 'summarisch' });
+    expect(s.vertragsHinweis).toBeUndefined();
+    expect(s.staatsvertraege).toEqual([]);
   });
 });
 
@@ -560,7 +738,7 @@ describe('RV-149: Sicherheit vor Bundesgericht (Art. 62 Abs. 2 BGG)', () => {
       expect(text).not.toContain('ZPO');
       const schritt = prozesskostenBericht(e, { sicherheit: s }).rechenweg.at(-1)!;
       expect(schritt.zwischenergebnis).not.toContain('Art. 99');
-      expect(schritt.normen).toEqual([expect.objectContaining({ artikel: 'Art. 62 Abs. 2 BGG' })]);
+      expect(schritt.normen).toEqual(['Art. 62 Abs. 2 BGG', 'Art. 14 SR 0.274.133', 'Art. 17 SR 0.274.12'].map((artikel) => expect.objectContaining({ artikel })));
     }
   });
 });
