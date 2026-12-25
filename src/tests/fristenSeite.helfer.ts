@@ -45,11 +45,12 @@ const zeichne = async (search: string, hash: string, tag: Date, inhalt: ReactNod
   await act(async () => { r.render(h(LocaleProvider, null, h(Browser, null, inhalt))); });
   return { d: document as unknown as Dom, r };
 };
-export async function seite(search = '', hash = ''): Promise<Dom> {
+/** `uhr`: auch die Wartezeit der Adresse läuft auf der Testuhr (fristen-zwei-werkzeuge). */
+export async function seite(search = '', hash = '', inhalt: ReactNode = h(RechnerTagerechner), uhr = false): Promise<Dom> {
   await raeume();
-  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.useFakeTimers({ toFake: uhr ? ['Date', 'setTimeout', 'clearTimeout'] : ['Date'] });
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const { d, r } = await zeichne(search, hash, new Date(2026, 2, 7, 10, 0, 0), h(RechnerTagerechner));
+  const { d, r } = await zeichne(search, hash, new Date(2026, 2, 7, 10, 0, 0), inhalt);
   root = r;
   return d;
 }
@@ -64,7 +65,7 @@ export async function daneben<T>(search: string, hash: string, inhalt: ReactNode
   }
 }
 
-export type Props = { value?: unknown; checked?: boolean; type?: string; onChange?: (e: unknown) => void };
+export type Props = { value?: unknown; checked?: boolean; type?: string; onChange?: (e: unknown) => void; onBlur?: () => void };
 export const props = (e: Element): Props => {
   const k = Object.keys(e).find((x) => x.startsWith('__reactProps'));
   return k ? (e as unknown as Record<string, Props>)[k] : {};

@@ -28,7 +28,7 @@ import {
 vi.mock('../components/LinkTeilenButton', () => ({ LinkTeilenButton: (p: { query: () => string }) => <button type="button" data-link={p.query()}>Link teilen</button> }));
 // Ebenso die Adresse, die ein Formular ohne Ergebnis schreibt: hier nur festgehalten.
 let ohneErgebnis: string | null = null;
-vi.mock('../hooks/useAdresseOhneErgebnis', () => ({ useAdresseOhneErgebnis: (q: string | null) => { ohneErgebnis = q; } }));
+vi.mock('../hooks/useAdresse', () => ({ useAdresse: (q: string | null) => { ohneErgebnis = q; } }));
 vi.mock('../components/forms/FristKalenderKompakt', () => ({ FristKalenderKompakt: () => null })); // nur oben, nur Anzeige
 // PDF, Kalendereintrag, Rechenweg, Kalenderansicht und Begründung als Rohtext ihrer Angaben: Der Vergleich umfasst sie ganz,
 // und ihr aufwendiges Zeichnen entfällt.

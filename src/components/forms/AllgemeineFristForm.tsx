@@ -24,7 +24,7 @@ import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { KANTONE } from '../../lib/kantone';
 import { permalinkKodieren } from '../../lib/permalink';
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
-import { useAdresseOhneErgebnis } from '../../hooks/useAdresseOhneErgebnis';
+import { useAdresse } from '../../hooks/useAdresse';
 import { ALLG_HILFE_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
@@ -123,7 +123,14 @@ export function AllgemeineFristForm({ oben, wahl }: {
       ...(oben?.ferien === 'stpo' || (hilfe.tab && hilfe.regime) ? REGIME_STPO : {}),
       ...(hilfe.tab && hilfe.kanton ? { kanton: hilfe.kanton } : {}),
     };
-    try { return { ...basis, ...(fristQueryLesen(window.location.search) as Partial<State> | null), ...linkVorlage?.felder }; } catch { return basis; }
+    try {
+      const { search } = window.location;
+      const roh = new URLSearchParams(search);
+      return {
+        ...basis, ...(fristQueryLesen(search) as Partial<State> | null), ...linkVorlage?.felder,
+        ...(roh.has('sx') ? { start: '' } : {}), ...(roh.has('lx') ? { laenge: Number(roh.get('lx')) } : {}),
+      };
+    } catch { return basis; }
   });
   const aendere = (neu: Partial<State>) => setForm((f) => ({ ...f, ...neu }));
   // Mehrere Vorlagen geben dieselben Werte vor (viermal «1 Jahr»), darum bleibt die zuletzt gewählte benannt. Ob sie
@@ -195,6 +202,14 @@ export function AllgemeineFristForm({ oben, wahl }: {
   const allgQuery = () => (tab === 'frist'
     ? `?${fristQueryKodieren(form)}${vorlage ? `&fp=${vorlage.key}` : ''}`
     : permalinkKodieren(ALLG_HILFE_LINK_SPEC, tab === 'rueckwaerts' ? { tab, ...rueck, kanton: form.kanton, regime: form.kontext === 'stpo' ? 'stpo' : undefined } : { tab, von, bis }));
+  /** Adresse bei Fehlermeldung: `sx` = Startdatum leer, `lx` = ungültige Länge. Unter `s`/`l` verwürfe fristQueryLesen alles. */
+  const fehlerQuery = () => {
+    if (tab !== 'frist') return allgQuery();
+    const p = new URLSearchParams(allgQuery());
+    if (!form.start) { p.delete('s'); p.set('sx', '1'); }
+    if (!Number.isInteger(form.laenge) || form.laenge <= 0) { p.delete('l'); p.set('lx', String(form.laenge)); }
+    return `?${p}`;
+  };
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
     title: stpo ? 'Strafprozessuale Frist' : 'Allgemeine Frist',
@@ -225,8 +240,7 @@ export function AllgemeineFristForm({ oben, wahl }: {
 
   const [obenRegime] = useState(oben?.ferien ?? null); // beim Öffnen; danach wirkt oben nicht mehr
   const satz = regimeSatz(obenRegime, tab === 'zwischen' ? null : stpo ? 'stpo' : 'keine');
-  // Kein Link gibt ein leeres Datum oder eine ungültige Länge wieder: Dann nennt die Adresse nichts.
-  useAdresseOhneErgebnis((tab === 'frist' ? ergebnis : tab === 'rueckwaerts' ? rueckErgebnis : zwischen) ? null : '');
+  useAdresse((tab === 'frist' ? ergebnis : tab === 'rueckwaerts' ? rueckErgebnis : zwischen) ? null : fehlerQuery());
 
   return (
     <BeruehrtRahmen>

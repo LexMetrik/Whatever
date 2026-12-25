@@ -23,8 +23,6 @@ export interface BekannterFehler {
   fb: string;
   /** Klartext für Nutzer: was ist falsch. Zahlen wortgleich aus der FB-Zeile. */
   text: string;
-  /** Betrifft nur die Einzelseite, nicht das im Tagerechner eingebettete Formular. */
-  nurEinzelseite?: boolean;
 }
 
 export const BEKANNTER_FEHLER_TITEL = 'Bekannter Fehler – Ergebnis nicht verwenden';
@@ -35,15 +33,6 @@ export const BEKANNTER_FEHLER_SATZ =
 const STAFFEL: BekannterFehler = {
   fb: 'RV-18',
   text: 'Staffeltarife mit Höchstbetrag oder Rundung werden falsch gerechnet (Deckel und Rundung).',
-};
-
-const ADRESSE_WECHSELT = 'Neuladen: Sind auf dieser Seite das Formular und «Ereignis-Fristen» beide ausgefüllt, nennt die Adresse '
-  + 'abwechselnd nur die Angaben des einen. ';
-const NEULADEN: BekannterFehler = {
-  fb: 'RV-156', nurEinzelseite: true,
-  text: ADRESSE_WECHSELT + 'Nach dem Neuladen kann das Formular ein Beispieldatum, weitere Vorgabewerte und den Kanton aus den '
-    + '«Ereignis-Fristen» zeigen; wer nur das Datum neu eingibt, rechnet mit den Feiertagen des falschen Kantons. Umgekehrt ebenso. '
-    + 'Vermeiden: den Stand mit «Link teilen» sichern oder nach dem Neuladen alle Angaben prüfen, auch den Kanton.',
 };
 
 export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {
@@ -71,10 +60,7 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
   ],
   'schkg-fristen': [
     { fb: 'RV-63', text: 'Monats- und Jahresfristen: die Kachel «Fristbeginn» zeigt bei Ferienzustellung den letzten Ferientag statt des Fristbeginns.' },
-    NEULADEN,
   ],
-  'zpo-fristen': [NEULADEN],
-  'erbrecht-fristen': [NEULADEN],
   mietrecht: [
     { fb: 'RV-06', text: 'Werte aus einem verlassenen Eingabe-Zweig gelangen ins Ergebnis (Kündigungstermine, Art. 266e OR).' },
     { fb: 'RV-33', text: 'Familienwohnung wird auch bei Geschäftsräumen angeboten (Art. 266m/n OR).' },
@@ -83,8 +69,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
   'kuendigung-sperrfristen': [
     { fb: 'RV-33', text: 'Fristen nach Art. 336b OR nur bei Kündigung durch die Arbeitgeberseite berechnet.' },
     { fb: 'RV-44', text: 'Sperrfrist: angezeigtes Hemmungsfenster weicht am Monatsende vom gerechneten ab (Beispiel: Anzeige 30.08.–30.09., gerechnet ab 31.08.).' },
-    { fb: 'RV-156', nurEinzelseite: true, text: ADRESSE_WECHSELT + 'Nach dem Neuladen kann das Formular Beispielwerte statt der eigenen Angaben zeigen. '
-      + 'Vermeiden: den Stand mit «Link teilen» sichern oder nach dem Neuladen alle Angaben prüfen.' },
   ],
   erbteilung: [
     { fb: 'RV-08', text: 'Stammesteilung über mehrere Generationen fehlt; Hinweis zu Art. 457 Abs. 3 ZGB nur bedingt.' },
@@ -105,7 +89,6 @@ export function bekannteFehlerFuer(werkzeuge: readonly string[]): BekannterFehle
   const aus: BekannterFehler[] = [];
   for (const w of werkzeuge) {
     for (const f of BEKANNTE_FEHLER[w] ?? []) {
-      if (f.nurEinzelseite && werkzeuge.includes('tagerechner')) continue;
       const schluessel = `${f.fb}\u0000${f.text}`;
       if (gesehen.has(schluessel)) continue;
       gesehen.add(schluessel);

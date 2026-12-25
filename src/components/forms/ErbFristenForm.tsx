@@ -11,6 +11,7 @@ import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
 import { permalinkKodieren, istISO, istKanton, type PermalinkSpec } from '../../lib/permalink';
+import { useAdresse } from '../../hooks/useAdresse';
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
@@ -33,7 +34,7 @@ const EF_LINK_SPEC: PermalinkSpec<EfLink & Record<string, unknown>> = {
   // Nicht `p`: So heisst in der Adresse auch das Fenster-Layout (RV-155). Links von vor dem 25.12.2026 tragen `p`.
   key: { p: 'vl', typ: 'str', gueltig: (v) => ERB_FRISTEN.some((x) => x.key === v) },
   keyAlt: { p: 'p', typ: 'str', gueltig: (v) => ERB_FRISTEN.some((x) => x.key === v) },
-  trigger: { p: 't', typ: 'str', gueltig: istISO },
+  trigger: { p: 't', typ: 'str', gueltig: istISO, leer: true },
   verschieben: { p: 'w', typ: 'bool' },
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
 };
@@ -64,6 +65,8 @@ export function ErbFristenForm() {
     'Auslösendes Ereignis': trigger.split('-').reverse().join('.'),
     'Werktags-Verschiebung': verschieben ? `ja (${kanton})` : 'nein',
   };
+  const erbQuery = () => permalinkKodieren(EF_LINK_SPEC, { key, trigger, verschieben, kanton });
+  useAdresse(ergebnis ? null : erbQuery());
   // FAHRPLAN-PRAXIS 1.2: Mandats-Referenz für den PDF-Kopf (optional).
   const [aktenzeichen, setAktenzeichen] = useState('');
   const pdfConfig: PdfDocConfig = {
@@ -125,7 +128,7 @@ export function ErbFristenForm() {
           <ErgebnisAnzeige titel={`Erb-Frist: ${preset.label}`} ergebnis={ergebnis} />
           <BegruendungSlot ergebnis={ergebnis} />
           <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
-            query={() => permalinkKodieren(EF_LINK_SPEC, { key, trigger, verschieben, kanton })}
+            query={erbQuery}
             ics={[{ endISO: ergebnis.resultat.endDatumISO, titel: `Fristende – ${preset.label}`,
               beschreibung: ergebnis.ergebnis, dateiName: 'Erb-Frist.ics' }]} />
         </ErgebnisBlock>

@@ -1,5 +1,4 @@
 import { ErbFristenForm } from '../components/forms/ErbFristenForm';
-import { BekannteFehlerRahmen } from '../components/BekannterFehler';
 import { Card } from '../components/ui/Card';
 import { EreignisFristenSektion } from '../components/forms/EreignisFristen';
 import { RechnerKopf } from '../components/layout/RechnerKopf';
@@ -14,7 +13,6 @@ import { getCalculator } from '../lib/calculators';
 export function RechnerErbFristen() {
   const calc = getCalculator('erb-fristen')!;
   return (
-    <BekannteFehlerRahmen werkzeug="erbrecht-fristen">
     <div className="space-y-6">
       <RechnerKopf calc={calc} />
       <TagerechnerRueckverweis />
@@ -23,6 +21,5 @@ export function RechnerErbFristen() {
       </Card>
       <EreignisFristenSektion ereignisse={['erbgang']} />
     </div>
-    </BekannteFehlerRahmen>
   );
 }

@@ -22,9 +22,9 @@ export type ZpoLink = {
 };
 
 export const ZPO_LINK_SPEC: PermalinkSpec<ZpoLink & Record<string, unknown>> = {
-  ereignis: { p: 'e', typ: 'str', gueltig: istISO },
+  ereignis: { p: 'e', typ: 'str', gueltig: istISO, leer: true },
   einheit: { p: 'u', typ: 'str', gueltig: einerVon('tage', 'wochen', 'monate', 'jahre') },
-  laenge: { p: 'l', typ: 'num', gueltig: (n) => Number.isInteger(n) && n > 0 },
+  laenge: { p: 'l', typ: 'num' }, // auch 0 und 1.5: Das Formular meldet den Fehler, statt still die Vorgabe zu zeigen
   verfahren: { p: 'v', typ: 'str', gueltig: einerVon('ordentlich', 'vereinfacht', 'familienrecht', 'klagefrist_klagebewilligung', 'schlichtung', 'summarisch', 'rechtsmittel_summarisch', 'bgg') },
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
   fristnatur: { p: 'n', typ: 'str', gueltig: einerVon('gesetzlich', 'gerichtlich') },
@@ -32,7 +32,7 @@ export const ZPO_LINK_SPEC: PermalinkSpec<ZpoLink & Record<string, unknown>> = {
   modus: { p: 'm', typ: 'str', gueltig: einerVon('bundesgericht', 'mindermeinung') },
   gerichtshinweisStillstand: { p: 'gh', typ: 'bool' },
   erstreckungAn: { p: 'ea', typ: 'bool' },
-  erstreckungLaenge: { p: 'el', typ: 'num', gueltig: (n) => Number.isInteger(n) && n > 0 },
+  erstreckungLaenge: { p: 'el', typ: 'num' },
   erstreckungEinheit: { p: 'eu', typ: 'str', gueltig: einerVon('tage', 'wochen') },
   // Gewählte Vorlage und Phase: Neuladen und geteilter Link zeigen denselben Stand. Nicht `p`: So heisst in der Adresse
   // auch das Fenster-Layout (usePaneLayout), das die Vorlage überschriebe. Links von vor dem 25.12.2026 tragen `p`.
@@ -59,9 +59,9 @@ export type SchkgLink = {
 };
 
 export const SCHKG_LINK_SPEC: PermalinkSpec<SchkgLink & Record<string, unknown>> = {
-  ereignis: { p: 'e', typ: 'str', gueltig: istISO },
+  ereignis: { p: 'e', typ: 'str', gueltig: istISO, leer: true },
   einheit: { p: 'u', typ: 'str', gueltig: einerVon('tage', 'monate', 'jahre') },
-  laenge: { p: 'l', typ: 'num', gueltig: (n) => Number.isInteger(n) && n > 0 },
+  laenge: { p: 'l', typ: 'num' }, // auch 0 und 1.5: Das Formular meldet den Fehler, statt still die Vorgabe zu zeigen
   // RL-19 / F2-05: Regime 'schkg_wechsel' (Wechselbetreibung mit Rechtsstillstand).
   modus: { p: 'm', typ: 'str', gueltig: einerVon('schkg_betreibungsferien', 'zpo_stillstand', 'kein', 'schkg_wechsel') },
   // Deklarierter Fix (FE-3-Befund 10.6.2026): Die Form kennt SECHS Natur-
@@ -95,14 +95,14 @@ export const SCHKG_LINK_SPEC: PermalinkSpec<SchkgLink & Record<string, unknown>>
 
 export const ALLG_HILFE_LINK_SPEC: PermalinkSpec<Record<string, unknown>> = {
   tab: { p: 't', typ: 'str', gueltig: einerVon('rueckwaerts', 'zwischen') },
-  stichtag: { p: 'st', typ: 'str', gueltig: istISO },
-  laenge: { p: 'sl', typ: 'num', gueltig: (n) => Number.isInteger(n) && n > 0 },
+  stichtag: { p: 'st', typ: 'str', gueltig: istISO, leer: true },
+  laenge: { p: 'sl', typ: 'num' },
   einheit: { p: 'su', typ: 'str', gueltig: einerVon('tage', 'wochen', 'monate', 'jahre') },
   verschiebung: { p: 'sv', typ: 'str', gueltig: einerVon('keine', 'vorverlegen') },
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
   regime: { p: 'sr', typ: 'str', gueltig: einerVon('stpo') }, // «Rückwärts» nennt die gewählte Fristart StPO
-  von: { p: 'zv', typ: 'str', gueltig: istISO },
-  bis: { p: 'zb', typ: 'str', gueltig: istISO },
+  von: { p: 'zv', typ: 'str', gueltig: istISO, leer: true },
+  bis: { p: 'zb', typ: 'str', gueltig: istISO, leer: true },
 };
 
 // ── Kündigungs-/Sperrfristen-Rechner ────────────────────────────────────────
@@ -110,15 +110,15 @@ export const ALLG_HILFE_LINK_SPEC: PermalinkSpec<Record<string, unknown>> = {
 const SPERR_TYPEN_GUELTIG = new Set(['krankheit_unfall', 'schwangerschaft', 'mutterschaftsurlaub_verlaengert', 'zusatzurlaub_tod_elternteil', 'urlaub_tod_mutter', 'militaer_zivil', 'hilfsaktion', 'betreuungsurlaub']);
 
 export const KSP_LINK_SPEC: PermalinkSpec<SperrfristenInput & Record<string, unknown>> = {
-  vertragsbeginn: { p: 'vb', typ: 'str', gueltig: istISO },
-  zugangKuendigung: { p: 'z', typ: 'str', gueltig: istISO },
+  vertragsbeginn: { p: 'vb', typ: 'str', gueltig: istISO, leer: true },
+  zugangKuendigung: { p: 'z', typ: 'str', gueltig: istISO, leer: true },
   kuendigendePartei: { p: 'kp', typ: 'str', gueltig: einerVon('arbeitgeber', 'arbeitnehmer') },
-  probezeitMonate: { p: 'pm', typ: 'num', gueltig: (n) => n >= 0 && n <= 3 },
-  abweichendeFristMonate: { p: 'af', typ: 'num', gueltig: (n) => n >= 0 },
+  probezeitMonate: { p: 'pm', typ: 'num' },
+  abweichendeFristMonate: { p: 'af', typ: 'num' },
   abweichendeFristFormGueltig: { p: 'ag', typ: 'bool' },
   abweichendeFristQuelleGAV: { p: 'aq', typ: 'bool' },
   kuendigungsterminMonatsende: { p: 'me', typ: 'bool' },
-  vaterschaftsurlaubResttage: { p: 'vu', typ: 'num', gueltig: (n) => Number.isInteger(n) && n >= 0 },
+  vaterschaftsurlaubResttage: { p: 'vu', typ: 'num' },
   // RL-16b: Arbeitstage der Woche (0 = So … 6 = Sa) für Art. 335b Abs. 3 OR.
   arbeitstageWoche: { p: 'at', typ: 'json', gueltig: istGueltigeArbeitstage },
   sperrereignisse: {
@@ -126,7 +126,7 @@ export const KSP_LINK_SPEC: PermalinkSpec<SperrfristenInput & Record<string, unk
     gueltig: (v): boolean => Array.isArray(v) && v.length <= 20 && v.every((e) =>
       e && typeof e === 'object'
       && SPERR_TYPEN_GUELTIG.has((e as { typ?: string }).typ ?? '')
-      && istISO((e as { von?: string }).von ?? '') && istISO((e as { bis?: string }).bis ?? '')),
+      && [(e as { von?: string }).von, (e as { bis?: string }).bis].every((x) => x === '' || istISO(x ?? 'fehlt'))), // '' = geleertes Feld
   },
 };
 

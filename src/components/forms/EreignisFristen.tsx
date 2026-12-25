@@ -15,6 +15,7 @@ import { bekannteFehlerTextblock } from '../../lib/bekannteFehler';
 import { KANTONE } from '../../lib/kantone';
 import { icsSammel } from '../../lib/icsExport';
 import { permalinkKodieren, istISO } from '../../lib/permalink';
+import { useAdresse } from '../../hooks/useAdresse';
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
 import { FSP_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import {
@@ -134,7 +135,7 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
 }) {
   const erlaubt = EREIGNISSE.filter((e) => ereignisse.includes(e.code));
   // Vorbefüllung aus dem Permalink (Brücken-/Redirect-Ziel; SSR-sicher).
-  const start = usePermalinkFelder(FSP_LINK_SPEC);
+  const start = usePermalinkFelder(FSP_LINK_SPEC, 'block');
   const fehler = useBekannteFehler();
 
   const [ereignis, setEreignis] = useState<Ereignis>(
@@ -223,9 +224,11 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
       case 'klagebewilligung': return { ereignis, kanton, zustellung, mietOderPacht };
       case 'erbgang': return { ereignis, kanton, zustellung, erbenstellung };
       case 'agkuendigung': return { ereignis, zustellung };
-      default: return { ereignis, kanton, zustellung, vermoegensrechtlich, streitwertCHF: vermoegensrechtlich ? streitwert ?? undefined : undefined, verfahren, familienSummarsache, mietOderArbeit, nurDispositiv };
+      default: return { ereignis, kanton, zustellung, vermoegensrechtlich, streitwertCHF: streitwert ?? undefined, verfahren, familienSummarsache, mietOderArbeit, nurDispositiv };
     }
   };
+
+  useAdresse(ergebnis ? null : spiegelQuery(), 'block');
 
   return (
     <div className="space-y-6">
@@ -364,7 +367,7 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
               disabled={!ergebnis.zeilen.some((z) => z.endeISO)}>
               Alle Fristen als Kalender (.ics)
             </button>
-            <LinkTeilenButton query={spiegelQuery} />
+            <LinkTeilenButton query={spiegelQuery} teil="block" />
           </div>
 
           {ergebnis.warnungen.length > 0 && (

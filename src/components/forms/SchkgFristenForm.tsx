@@ -21,7 +21,7 @@ import { BegruendungSlot } from '../BegruendungSlot';
 import { fristbeginnZusatz } from '../../lib/begruendung';
 import { permalinkKodieren } from '../../lib/permalink';
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
-import { useAdresseOhneErgebnis } from '../../hooks/useAdresseOhneErgebnis';
+import { useAdresse } from '../../hooks/useAdresse';
 import { SCHKG_LINK_SPEC, type SchkgLink } from '../../lib/rechnerPermalinks';
 import { IcsExportButton } from '../IcsExportButton';
 import { FristenKalender } from '../FristenKalender';
@@ -116,7 +116,7 @@ export function SchkgFristenForm({ oben, wahl }: {
     ...(oben ? { ereignis: oben.start, kanton: oben.kanton,
       ...(oben.einheit === 'wochen' ? { laenge: 7 * oben.laenge, einheit: 'tage' } : { laenge: oben.laenge, einheit: oben.einheit }) } : {}),
     ...(linkPreset ? geladen(linkPreset) : {}),
-    ...(ausLink.ereignis ? { ereignis: ausLink.ereignis } : {}),
+    ...(ausLink.ereignis != null ? { ereignis: ausLink.ereignis } : {}),
     ...(ausLink.einheit && linkDauer ? { einheit: ausLink.einheit as FormState['einheit'] } : {}),
     ...(ausLink.laenge != null && linkDauer ? { laenge: ausLink.laenge } : {}),
     ...(ausLink.modus ? { modus: ausLink.modus as FormState['modus'] } : {}),
@@ -266,9 +266,7 @@ export function SchkgFristenForm({ oben, wahl }: {
 
   const [obenRegime] = useState(oben?.ferien ?? null); // beim Öffnen; danach wirkt oben nicht mehr
   const satz = regimeSatz(obenRegime, istInfo ? null : form.modus === 'zpo_stillstand' ? 'schkg_zpo' : 'schkg');
-  // Ohne Datum oder gültige Länge gibt es keinen Link, der diesen Stand wiedergibt; alles andere trägt er samt Fehlermeldung.
-  const darstellbar = form.ereignis && (istDual || istInfo || (Number.isInteger(form.laenge) && form.laenge > 0));
-  useAdresseOhneErgebnis(fehler.length === 0 ? null : darstellbar ? schkgQuery() : '');
+  useAdresse(fehler.length === 0 ? null : schkgQuery());
 
   return (
     <BeruehrtRahmen>

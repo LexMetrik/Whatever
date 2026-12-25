@@ -12,6 +12,7 @@ import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
 import { permalinkKodieren, permalinkLesen, istISO, istKanton, einerVon, type PermalinkSpec } from '../../lib/permalink';
+import { useAdresse } from '../../hooks/useAdresse';
 import { FristenKalender } from '../FristenKalender';
 import { getStandardKanton } from '../../lib/einstellungen';
 
@@ -81,18 +82,24 @@ const BEISPIELE: { label: string; form: Partial<LohnfortzahlungInput> }[] = [
 
 // Permalink (FAHRPLAN-PRAXIS 1.3)
 const LF_LINK_SPEC: PermalinkSpec<LohnfortzahlungInput & Record<string, unknown>> = {
-  vertragsbeginn: { p: 'vb', typ: 'str', gueltig: istISO },
-  verhinderungBeginn: { p: 'a', typ: 'str', gueltig: istISO },
+  vertragsbeginn: { p: 'vb', typ: 'str', gueltig: istISO, leer: true },
+  verhinderungBeginn: { p: 'a', typ: 'str', gueltig: istISO, leer: true },
   verhinderungsgrund: { p: 'g', typ: 'str', gueltig: einerVon('krankheit', 'unfall', 'schwangerschaft', 'dienst', 'amt', 'uebrige') },
   verhinderungEnde: { p: 've', typ: 'str', gueltig: istISO },
-  arbeitsunfaehigkeitProzent: { p: 'au', typ: 'num', gueltig: (n) => n >= 1 && n <= 100 },
-  pensumProzent: { p: 'pp', typ: 'num', gueltig: (n) => n >= 1 && n <= 100 },
+  arbeitsunfaehigkeitProzent: { p: 'au', typ: 'num' },
+  pensumProzent: { p: 'pp', typ: 'num' },
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
   ktgGleichwertigVorhanden: { p: 'kt', typ: 'bool' },
   monatslohnBrutto: { p: 'ml', typ: 'num', gueltig: (n) => n >= 0 },
   // B3/B4-Fix 10.6.2026 (SHK-Abgleich): Vorabsenzen-Verrechnung + AV-Ende-Kappung
-  bereitsBezogeneTageImDienstjahr: { p: 'bz', typ: 'num', gueltig: (n) => n >= 0 },
+  bereitsBezogeneTageImDienstjahr: { p: 'bz', typ: 'num' },
   arbeitsverhaeltnisEnde: { p: 'ave', typ: 'str', gueltig: istISO },
+  // Rechnen mit und fehlten in der Adresse; nur kodiert, wenn erfasst — übrige Links bleiben byte-gleich.
+  vereinbarteKuendigungsfristMonate: { p: 'kf', typ: 'num' },
+  anrechenbareVordienstzeitMonate: { p: 'vd', typ: 'num' },
+  befristetFest: { p: 'bf', typ: 'bool' },
+  dreizehnterMonatslohn: { p: 'dm', typ: 'bool' },
+  ktgKriterien: { p: 'kk', typ: 'json', gueltig: (v) => !!v && !Array.isArray(v) && Object.values(v).every((x) => typeof x === 'number' || typeof x === 'boolean') },
 };
 
 // RL-25b (rechtslogik-rest-01/-05): Kalender-Beschriftung. Nach Karenzfrist
@@ -160,6 +167,9 @@ export function LohnfortzahlungForm() {
       'Rechtsprechungsverweise sind im Einzelfall zu prüfen. Die Lohnfortzahlungsskalen sind Gerichtspraxis ' +
       'und vor Produktiveinsatz gegen die aktuelle kantonale Praxis abzugleichen.',
   };
+
+  const lfQuery = () => permalinkKodieren(LF_LINK_SPEC, form as LohnfortzahlungInput & Record<string, unknown>);
+  useAdresse(ergebnis ? null : lfQuery());
 
   return (
     <BeruehrtRahmen>
@@ -352,7 +362,7 @@ export function LohnfortzahlungForm() {
           )}
           <BegruendungSlot ergebnis={ergebnis} />
           <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
-            query={() => permalinkKodieren(LF_LINK_SPEC, form as LohnfortzahlungInput & Record<string, unknown>)} />
+            query={lfQuery} />
         </ErgebnisBlock>
       )}
     </div>

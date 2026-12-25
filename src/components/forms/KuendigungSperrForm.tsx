@@ -9,7 +9,8 @@ import { ErgebnisAnzeige } from '../ErgebnisAnzeige';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
-import { permalinkKodieren, permalinkLesen } from '../../lib/permalink';
+import { adressTeil, permalinkKodieren, permalinkLesen } from '../../lib/permalink';
+import { useAdresse } from '../../hooks/useAdresse';
 import { KSP_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { KuendigungTimeline } from '../KuendigungTimeline';
 import { SperrtageZaehler } from '../SperrtageZaehler';
@@ -68,7 +69,8 @@ export function KuendigungSperrForm({ onBeendigung }: {
   // überschreiben. Gemeldet wird erst, wenn der Nutzer die Form berührt
   // hat oder sie aus einem eigenen KSP-Permalink stammt.
   const [beruehrt, setBeruehrt] = useState<boolean>(() => {
-    try { return Object.keys(permalinkLesen(KSP_LINK_SPEC, window.location.search)).length > 0; }
+    // Steht der Block «336b-Fristen» schon mit eigenem Stand in der Adresse, bleibt dieser beim Neuladen (RV-156).
+    try { return !adressTeil(window.location.search, 'block') && Object.keys(permalinkLesen(KSP_LINK_SPEC, window.location.search)).length > 0; }
     catch { return false; }
   });
 
@@ -128,6 +130,8 @@ export function KuendigungSperrForm({ onBeendigung }: {
     sections: gesamt ? [{ titel: 'Kündigung & Sperrfristen (Art. 335c / 336c OR)', ergebnis: gesamt }] : [],
     disclaimer: KSP_DISCLAIMER,
   };
+
+  useAdresse(gesamt ? null : kspQuery());
 
   return (
     <BeruehrtRahmen>

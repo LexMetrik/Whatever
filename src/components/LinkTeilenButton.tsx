@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { planeLiveSync } from '../lib/liveUrlSync';
+import { useAdresse } from '../hooks/useAdresse';
+import type { AdressTeil } from '../lib/permalink';
 import { useKopieren } from './useKopieren';
 
 // ─── «Link teilen»-Button — geteilter Baustein (FAHRPLAN-PRAXIS 1.3) ────────
@@ -19,30 +19,26 @@ import { useKopieren } from './useKopieren';
 // bleiben zustandslos» (ROADMAP.md Z. 68) vereinbar: gemeint ist dort das
 // Fehlen von Server-/Storage-Persistenz, nicht die Adresse.
 
-export function LinkTeilenButton({ query }: {
+export function LinkTeilenButton({ query, teil }: {
   /** Liefert den aktuellen Query-String («?a=…» oder ''), z. B. () => permalinkKodieren(SPEC, form). */
   query: () => string;
+  /** Teil der Seiten-Adresse, wenn auf der Seite zwei Werkzeuge stehen; der geteilte Link bleibt der eigene allein. */
+  teil?: AdressTeil;
 }) {
   const navigate = useNavigate();
-  const { pathname, hash, search } = useLocation();
+  const { pathname, hash } = useLocation();
   const { kopiert, kopieren } = useKopieren();
   const q = query();
 
-  // Live-Sync: q ändert sich mit jeder Eingabe (query() ist ein neuer
-  // Funktionsabschluss über den aktuellen Formular-State bei jedem Render);
-  // planeLiveSync debounct über die Effect-Cleanup-Kette selbst — jede
-  // Änderung löscht den Timer der vorigen und setzt einen neuen (≈400 ms).
-  useEffect(
-    () => planeLiveSync(q, search, () => navigate({ search: q, hash }, { replace: true })),
-    [q, search, hash, navigate],
-  );
+  // Live-Sync (LM-205): verzögert, nur den Teil dieses Werkzeugs (hooks/useAdresse.ts).
+  const adresse = useAdresse(q, teil);
 
   const teilen = () => {
     // Hash MITFÜHREN (Ultra-Review HOCH-1, 7.6.2026): Bei den Cluster-
     // Rechnern transportiert er die Tab-/Rechtsweg-Weiche (#kuendigung,
     // #schkg, #straf) — ohne ihn landete der Empfänger auf dem falschen
     // Teilrechner und sah die geteilten Parameter nie.
-    navigate({ search: q, hash }, { replace: true });
+    navigate({ search: adresse, hash }, { replace: true });
     // R4-D (5.9.2026): hier stand `void writeText(…)` gefolgt von einem
     // SOFORTIGEN `setKopiert(true)` — die einzige der fünf Kopier-Flächen, die
     // den Erfolg nicht abwartete. Bei verweigerter Berechtigung meldete der

@@ -19,7 +19,7 @@ import { BegruendungSlot } from '../BegruendungSlot';
 import { fristbeginnZusatz } from '../../lib/begruendung';
 import { permalinkKodieren } from '../../lib/permalink';
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
-import { useAdresseOhneErgebnis } from '../../hooks/useAdresseOhneErgebnis';
+import { useAdresse } from '../../hooks/useAdresse';
 import { ZPO_LINK_SPEC, type ZpoLink } from '../../lib/rechnerPermalinks';
 import { FristenKalender } from '../FristenKalender';
 import { PHASEN, PRESETS, MATERIELL_WARNUNG, type ZpoPhase, type ZpoPreset } from '../../lib/zpoPresets';
@@ -105,7 +105,7 @@ export function ZpoFristenForm({ oben, wahl }: {
     kanton: getStandardKanton(), // Standard-Kanton (Einstellungen); Permalink unten geht vor
     ...(oben ? { ereignis: oben.start, laenge: oben.laenge, einheit: oben.einheit, kanton: oben.kanton } : {}),
     ...(linkPreset ? vorgabe(linkPreset) : {}),
-    ...(ausLink.ereignis ? { ereignis: ausLink.ereignis } : {}),
+    ...(ausLink.ereignis != null ? { ereignis: ausLink.ereignis } : {}),
     // Vorlage ohne eigene Dauer: Der Index-Link nennt trotzdem «tage»; ohne Länge sagt das nichts.
     ...(ausLink.einheit && (ausLink.laenge != null || !linkPreset) ? { einheit: ausLink.einheit as ZpoInput['einheit'] } : {}),
     ...(ausLink.laenge != null ? { laenge: ausLink.laenge } : {}),
@@ -224,8 +224,7 @@ export function ZpoFristenForm({ oben, wahl }: {
 
   const [obenRegime] = useState(oben?.ferien ?? null); // beim Öffnen; danach wirkt oben nicht mehr
   const satz = regimeSatz(obenRegime, phase === 'materiell' ? null : bgg ? 'bgg' : 'zpo');
-  // Kein Link gibt ein leeres Datum oder eine ungültige Länge wieder: Dann nennt die Adresse nichts.
-  useAdresseOhneErgebnis(fehler.length === 0 || phase === 'materiell' ? null : '');
+  useAdresse(fehler.length === 0 || phase === 'materiell' ? null : zpoQuery());
 
   return (
     <BeruehrtRahmen>
