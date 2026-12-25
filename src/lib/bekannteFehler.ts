@@ -69,11 +69,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-33', text: 'Fristen nach Art. 336b OR nur bei Kündigung durch die Arbeitgeberseite berechnet.' },
     { fb: 'RV-44', text: 'Sperrfrist: angezeigtes Hemmungsfenster weicht am Monatsende vom gerechneten ab (Beispiel: Anzeige 30.08.–30.09., gerechnet ab 31.08.).' },
   ],
-  erbteilung: [
-    { fb: 'RV-08', text: 'Stammesteilung über mehrere Generationen fehlt; Hinweis zu Art. 457 Abs. 3 ZGB nur bedingt.' },
-    { fb: 'RV-29', text: 'Weitere offene Befunde der Erbteilung aus der Rechtslogik-Prüfung.' },
-    { fb: 'RV-38', text: 'Überschuldeter Nachlass: negative Erb- und Pflichtteile ohne Warnung und ohne Hinweis auf die Ausschlagung (Art. 566 ZGB).' },
-  ],
 };
 
 /** Vereinigung über die Werkzeuge eines Ergebnisses (verschachtelte Rahmen), ohne Doppel. */

@@ -185,7 +185,7 @@
   "/rechner/erbteilung": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Erbteilung & Pflichtteil (ZGB)\",\"fileBase\":\"Erbteilung-Pflichtteil\",\"domain\":\"erbrecht\",\"sha\":\"90dddb50fb547da3\"}",
+      "PDF {\"title\":\"Erbteilung & Pflichtteil (ZGB)\",\"fileBase\":\"Erbteilung-Pflichtteil\",\"domain\":\"erbrecht\",\"sha\":\"9e948697856f39dc\"}",
       "Teilen {\"query\":\"?td=2025-06-01&zs=verheiratet&sc=0&s4=0&kl=2&va=keine_angabe&mu=keine_angabe&dp=0&ga=0&gs=errungenschaftsbeteiligung&be=%7B%22eigengut%22%3A%22%22%2C%22vorschlagE%22%3A%22%22%2C%22vorschlagU%22%3A%22%22%2C%22gesamtgut%22%3A%22%22%2C%22vermoegen%22%3A%22%22%2C%22direkt%22%3A%22%22%7D\"}"
     ],
     "zeilen": [
@@ -196,9 +196,9 @@
       "+ Stamm",
       "Güterrechtliche Vorstufe – Nachlass herleiten (optional)▼",
       "Ergebnis kopieren",
-      "Hinweise / Vorbehalte (5)▸",
+      "Hinweise / Vorbehalte (6)▸",
       "Rechenweg (5 Schritte)▸",
-      "Annahmen (4)▸",
+      "Annahmen (5)▸",
       "Absatz kopieren",
       "PDF-Rechenbericht",
       "Link teilen"
