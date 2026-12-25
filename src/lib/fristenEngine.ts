@@ -121,14 +121,15 @@ export function fristendeKalender(
   laenge: number,
   st: Stillstand,
   beginnFolgetag: boolean,
-): { diesAQuo: Date; ende: Date; verlaengerungTage: number } {
-  // dies a quo: Ereignistag selbst, bzw. letzter Tag der Stillstandsperiode,
-  // falls das Ereignis in eine ruhende Periode fällt (Art. 146 Abs. 1 ZPO).
-  let diesAQuo = ereignis;
-  if (st.ruhenZaehlung) {
-    const p0 = st.periodeFuer(ereignis);
-    if (p0) diesAQuo = p0.bis;
-  }
+): { diesAQuo: Date; fristbeginn: Date; ende: Date; verlaengerungTage: number } {
+  // diesAQuo = ZÄHL-ANKER (gleichbezeichneter Tag): Ereignistag selbst, bzw.
+  // letzter Tag der Stillstandsperiode, falls das Ereignis in eine ruhende
+  // Periode fällt. Nicht zur Anzeige als «Fristbeginn» (RV-63): der Lauf beginnt
+  // dann erst am ersten Tag nach dem Stillstand (Art. 146 Abs. 1 ZPO; BGE 138 III
+  // 610 E. 2.8) — das ist `fristbeginn`. Ausserhalb des Stillstands ist es der
+  // Ereignistag (Art. 142 Abs. 2 ZPO; BGE 150 III 367 E. 5).
+  const p0 = st.ruhenZaehlung ? st.periodeFuer(ereignis) : null;
+  const diesAQuo = p0 ? p0.bis : ereignis;
 
   let ref = diesAQuo;
   if (beginnFolgetag) ref = addDays(ref, 1);
@@ -161,7 +162,8 @@ export function fristendeKalender(
     }
   }
 
-  return { diesAQuo, ende, verlaengerungTage };
+  const fristbeginn = p0 || beginnFolgetag ? addDays(diesAQuo, 1) : diesAQuo;
+  return { diesAQuo, fristbeginn, ende, verlaengerungTage };
 }
 
 // ─── Endnormalisierung ────────────────────────────────────────────────────

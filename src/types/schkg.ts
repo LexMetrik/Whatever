@@ -70,7 +70,7 @@ export type SchkgInput = {
 // Erweitert das gemeinsame Ergebnis um SchKG-spezifische Eckdaten.
 export type SchkgErgebnis = Berechnungsergebnis & {
   massgeblicherEreignistag: string; // dd.MM.yyyy
-  diesAQuo: string;                 // Beginn des Fristenlaufs
+  diesAQuo: string;                 // Beginn des Fristenlaufs (Zustellung in Ferien/Stillstand: erster Tag danach)
   diesAdQuem: string;               // Fristende
   ereignisISO: string;
   diesAQuoISO: string;

@@ -32,6 +32,7 @@ const N_56_1:   Normverweis = { artikel: 'Art. 56 Abs. 1 SchKG', bemerkung: 'Bet
 const N_56_2:   Normverweis = { artikel: 'Art. 56 Abs. 2 SchKG', bemerkung: 'Gerichtliche SchKG-Klagen: ZPO-Stillstand (Revision 1.1.2025, AS 2023 491)' };
 const N_63:     Normverweis = { artikel: 'Art. 63 SchKG', bemerkung: 'Kein Ruhen; Verlängerung um 3 Werktage, wenn das Fristende in die geschlossene Zeit fällt' };
 const N_145_1:  Normverweis = { artikel: 'Art. 145 Abs. 1 ZPO', bemerkung: 'Fristenstillstand (Ruhen)' };
+const N_146_1:  Normverweis = { artikel: 'Art. 146 Abs. 1 ZPO', bemerkung: 'Zustellung während des Stillstands: Beginn am ersten Tag danach' };
 const N_145_4:  Normverweis = { artikel: 'Art. 145 Abs. 4 ZPO', bemerkung: 'Stillstand für gerichtliche SchKG-Klagen; nicht für die Aufsichtsbeschwerde' };
 const N_33_4:   Normverweis = { artikel: 'Art. 33 Abs. 4 SchKG', bemerkung: 'Wiederherstellung bei unverschuldetem Hindernis' };
 const N_88_2:   Normverweis = { artikel: 'Art. 88 Abs. 2 SchKG', bemerkung: 'Stillstand der Verwirkungsfrist während rechtsvorschlagsbedingtem Verfahren' };
@@ -239,6 +240,9 @@ export function berechneSchkgFrist(input: SchkgInput): SchkgErgebnis {
     throw new Error('Fristlänge muss eine ganze Zahl > 0 sein.');
   }
   pruefeEingabe(input);
+  if ((input.modusOverride ?? input.modus) === 'zpo_stillstand' && input.einheit !== 'tage') {
+    return berechneZpoKalenderfrist(input);
+  }
   const a = berechneLesart(input, 'ferienende');
   if (!a.ferien) return a.r;
   const b = berechneLesart(input, 'ereignistag');
@@ -269,12 +273,59 @@ export function berechneSchkgFrist(input: SchkgInput): SchkgErgebnis {
   return haupt;
 }
 
-type Lesart = 'ferienende' | 'ereignistag';
+/**
+ * Spätestes Fristende über alle offengelegten Zählweisen (Ferienzustellung) und
+ * mit allen bedingten kantonalen Feiertagen. Für «frühestens»-Daten, die den
+ * unbenutzten Ablauf DIESER Frist voraussetzen (Fristenspiegel, Art. 88 Abs. 1
+ * SchKG): sicher ist dort der späteste, nicht der ausgewiesene Tag (RV-54).
+ */
+export function spaetestesFristende(input: SchkgInput): Date {
+  pruefeEingabe(input);
+  return spaetestes([berechneLesart(input, 'ferienende').weitestesEnde, berechneLesart(input, 'ereignistag').weitestesEnde]);
+}
+
+// Monats- und Jahresfristen gerichtlicher SchKG-Klagen (Art. 56 Abs. 2 SchKG):
+// zwei offene Zählfragen, jede nur in ihren Fällen offengelegt. Ausgewiesen wird
+// das für die handelnde Partei sichere Datum (Wartefrist: das spätere).
+// (1) Zustellung im Stillstand: Der Lauf beginnt am ersten Tag danach (Art. 146
+//     Abs. 1 ZPO). BGE 138 III 610 E. 2.8 zählt ab diesem Tag (16.8. → 16.9.),
+//     BK Art. 146 N 6b ab dem letzten Stillstandstag (15.8. → 15.9.).
+// (2) Jahresfrist (Rückforderungsklage, Art. 86 SchKG): Ob die Gerichtsferien sie
+//     verlängern (rund 63 Tage je Jahr), ist umstritten (BK Art. 145 N 8, Art. 146
+//     N 6b); unbestritten ist nur, dass sie nicht IM Stillstand endet.
+function berechneZpoKalenderfrist(input: SchkgInput): SchkgErgebnis {
+  const lesarten: { r: SchkgErgebnis; text: string }[] = [
+    { r: berechneLesart(input, 'ferienende').r, text: 'mit Stillstand, gezählt ab dem Ereignistag' },
+  ];
+  if (stillstandsperiodeFuer(parseISO(input.ereignis))) {
+    lesarten[0].text = 'mit Stillstand, gezählt ab dem letzten Stillstandstag';
+    lesarten.push({ r: berechneLesart(input, 'ereignistag').r, text: 'mit Stillstand, gezählt ab dem Fristbeginn, wie BGE 138 III 610 E. 2.8 zu einer Monatsfrist der ZPO' });
+  }
+  if (input.einheit === 'jahre') {
+    lesarten.push({ r: berechneLesart(input, 'ohne_ruhen').r, text: 'ohne Verlängerung um die Stillstandstage' });
+  }
+  const spaeter = input.fristnatur === 'wartefrist';
+  const haupt = lesarten.reduce((h, l) =>
+    (spaeter ? l.r.diesAdQuemISO > h.r.diesAdQuemISO : l.r.diesAdQuemISO < h.r.diesAdQuemISO) ? l : h);
+  const andere = lesarten.filter((l) => l.r.diesAdQuemISO !== haupt.r.diesAdQuemISO);
+  if (andere.length > 0) {
+    haupt.r.warnungen.push(
+      (input.einheit === 'jahre'
+        ? 'Ob der Stillstand der ZPO auch Jahresfristen verlängert, ist umstritten. '
+        : 'Bei Zustellung während des Stillstands ist die Zählweise der Monatsfrist nicht einheitlich. ') +
+        `Ausgewiesen ist das ${spaeter ? 'spätere' : 'frühere'}, sichere Datum ${haupt.r.diesAdQuem} (${haupt.text}). ` +
+        `Andere Zählweise${andere.length > 1 ? 'n' : ''}: ${andere.map((l) => `${l.r.diesAdQuem} (${l.text})`).join('; ')}.`,
+    );
+  }
+  return haupt.r;
+}
+
+type Lesart = 'ferienende' | 'ereignistag' | 'ohne_ruhen';
 
 function berechneLesart(
   input: SchkgInput,
   lesart: Lesart,
-): { r: SchkgErgebnis; ferien: ReturnType<typeof betreibungsperiodeFuer>; wirkungstag: Date } {
+): { r: SchkgErgebnis; ferien: ReturnType<typeof betreibungsperiodeFuer>; wirkungstag: Date; weitestesEnde: Date } {
 
   const rechenweg: Rechenschritt[] = [];
   const annahmen: string[] = [];
@@ -292,9 +343,11 @@ function berechneLesart(
   const ferienBeiZustellung =
     urkundenZustellung && modus === 'schkg_betreibungsferien' ? betreibungsperiodeFuer(ereignis) : null;
   const wirkungstag = ferienBeiZustellung ? addDays(ferienBeiZustellung.bis, 1) : ereignis;
+  // Zustellung im ZPO-Stillstand (nur Monats-/Jahresfristen, berechneZpoKalenderfrist).
+  const zpoStillstandBei = modus === 'zpo_stillstand' && input.einheit !== 'tage' ? stillstandsperiodeFuer(ereignis) : null;
   const referenz = ferienBeiZustellung
     ? (lesart === 'ereignistag' ? wirkungstag : ferienBeiZustellung.bis)
-    : ereignis;
+    : zpoStillstandBei && lesart === 'ereignistag' ? addDays(zpoStillstandBei.bis, 1) : ereignis;
 
   if (input.modusOverride && input.modusOverride !== input.modus) {
     rechenweg.push({
@@ -309,8 +362,10 @@ function berechneLesart(
     beschreibung: 'Schritt 1 – Auslösendes Ereignis',
     zwischenergebnis:
       `${input.ausloeser ? input.ausloeser + ': ' : ''}${fmt(ereignis)}. ` +
-      'Der Tag der Zustellung/Mitteilung wird nicht mitgezählt (Art. 31 SchKG i.V.m. Art. 142 Abs. 1 ZPO).',
-    normen: [N_31, N_142_1],
+      (input.einheit === 'tage'
+        ? 'Der Tag der Zustellung/Mitteilung wird nicht mitgezählt (Art. 31 SchKG i.V.m. Art. 142 Abs. 1 ZPO).'
+        : 'Monats- und Jahresfristen enden an dem Tag, der dieselbe Zahl trägt wie der Ereignistag (Art. 31 SchKG i.V.m. Art. 142 Abs. 2 ZPO; BGE 150 III 367 E. 5).'),
+    normen: [N_31, input.einheit === 'tage' ? N_142_1 : N_142_2],
   });
 
   if (ferienBeiZustellung) {
@@ -329,12 +384,15 @@ function berechneLesart(
   }
 
   // Schritt 2 – Fristende provisorisch
+  // `ersterLauftag` = erster Tag, der zur Frist zählt; `diesAQuo` = angezeigter Fristbeginn.
   let diesAQuo: Date;
+  let ersterLauftag: Date;
   let endeProvisorisch: Date;
 
   if (input.einheit === 'tage') {
     const r = fristendeTage(referenz, input.laenge, st);
     diesAQuo = r.diesAQuo;
+    ersterLauftag = r.diesAQuo;
     endeProvisorisch = r.ende;
     rechenweg.push({
       beschreibung: 'Schritt 2 – Tagesfrist (Beginn am Folgetag)',
@@ -344,22 +402,31 @@ function berechneLesart(
           ? 'Stillstandstage werden nicht mitgezählt (ZPO-Ruhen). '
           : modus === 'schkg_wechsel'
             ? 'Die Frist läuft ohne Unterbruch (Wechselbetreibung: keine Betreibungsferien; ein Rechtsstillstand hemmt den Lauf nicht, Art. 63 SchKG). '
-            : 'Die Frist läuft ohne Unterbruch (Betreibungsferien hemmen den Lauf nicht, Art. 63 SchKG). ') +
+            : modus === 'kein'
+              ? 'Die Frist läuft ohne Unterbruch (gewähltes Regime ohne Stillstand). '
+              : 'Die Frist läuft ohne Unterbruch (Betreibungsferien hemmen den Lauf nicht, Art. 63 SchKG). ') +
         `Rechnerisches Ende (vor Endnormalisierung): ${fmt(endeProvisorisch)}.`,
-      normen: modus === 'zpo_stillstand' ? [N_142_1, N_145_1] : [N_142_1, N_63],
+      normen: modus === 'zpo_stillstand' ? [N_142_1, N_145_1] : modus === 'kein' ? [N_142_1] : [N_142_1, N_63],
       rechtsprechung: modus === 'schkg_betreibungsferien' ? [rechtsprechung('BGE_143_III_149')] : undefined,
     });
   } else {
-    const r = fristendeKalender(referenz, input.einheit, input.laenge, st, false);
-    diesAQuo = r.diesAQuo;
+    const r = fristendeKalender(referenz, input.einheit, input.laenge, lesart === 'ohne_ruhen' ? OHNE_STILLSTAND : st, false);
+    // RV-63: Der Zähl-Anker (letzter Ferien- bzw. Stillstandstag) ist nicht der
+    // Fristbeginn; dieser liegt am ersten Tag danach (BGE 121 III 284 E. 2c;
+    // Art. 146 Abs. 1 ZPO).
+    diesAQuo = ferienBeiZustellung ? wirkungstag : r.fristbeginn;
+    ersterLauftag = addDays(r.diesAQuo, 1);
     endeProvisorisch = r.ende;
     const einheitLabel = input.einheit === 'monate' ? 'Monats' : 'Jahres';
     rechenweg.push({
       beschreibung: `Schritt 2 – ${einheitLabel}frist (gleichbezeichneter Tag, Art. 142 Abs. 2 ZPO)`,
       zwischenergebnis:
-        `dies a quo: ${fmt(diesAQuo)}. Naives Ende: ${fmt(endeProvisorisch)}.` +
-        (r.verlaengerungTage > 0 ? ` Stillstandsverlängerung: +${r.verlaengerungTage} Tage (ZPO-Ruhen).` : ''),
-      normen: modus === 'zpo_stillstand' ? [N_142_2, N_145_1] : [N_142_2],
+        `Beginn des Fristenlaufs (dies a quo): ${fmt(diesAQuo)}. ` +
+        (+r.diesAQuo !== +diesAQuo ? `Gezählt wird ab dem ${fmt(r.diesAQuo)} (letzter Tag vor dem Fristbeginn). ` : '') +
+        `Rechnerisches Ende (vor Endnormalisierung): ${fmt(endeProvisorisch)}.` +
+        (r.verlaengerungTage > 0 ? ` Darin enthalten: ${r.verlaengerungTage} Stillstandstage (ZPO-Ruhen).` : '') +
+        (lesart === 'ohne_ruhen' ? ' Stillstandstage sind nicht dazugezählt (umstritten, siehe Hinweis).' : ''),
+      normen: modus !== 'zpo_stillstand' ? [N_142_2] : zpoStillstandBei ? [N_142_2, N_145_1, N_146_1] : [N_142_2, N_145_1],
     });
   }
 
@@ -382,7 +449,7 @@ function berechneLesart(
   for (const z of zeitraeume) {
     const hv = z.von;
     const hb = z.bis;
-    const untergrenze = bisherBis ? spaetestes([diesAQuo, addDays(bisherBis, 1)]) : diesAQuo;
+    const untergrenze = bisherBis ? spaetestes([ersterLauftag, addDays(bisherBis, 1)]) : ersterLauftag;
     const von = isBefore(hv, untergrenze) ? untergrenze : hv;
     bisherBis = bisherBis && isAfter(bisherBis, hb) ? bisherBis : hb;
     const beginntImLauf = !isAfter(von, endeProvisorisch) && !isBefore(hb, von);
@@ -390,6 +457,8 @@ function berechneLesart(
     hemmungGewirkt = true;
     const tage = differenceInCalendarDays(hb, von) + 1;
     endeProvisorisch = addDays(endeProvisorisch, tage);
+    // Steht die Frist schon am ersten Lauftag still, beginnt sie erst nach dem Verfahren.
+    if (+von === +ersterLauftag) { ersterLauftag = addDays(hb, 1); diesAQuo = ersterLauftag; }
     if (!hText) {
       rechenweg.push({
         beschreibung: 'Schritt 2b – Stillstand der Verwirkungsfrist (Hemmung)',
@@ -463,7 +532,9 @@ function berechneLesart(
       ? 'Schritt 3 – Ablauf der Wartefrist (keine Werktagsverschiebung, Art. 142 Abs. 3 ZPO)'
       : istArt63Regime(modus)
         ? 'Schritt 3 – Endnormalisierung (Art. 63 SchKG / Art. 31 i.V.m. Art. 142 Abs. 3 ZPO)'
-        : 'Schritt 3 – Endnormalisierung (Art. 142 Abs. 3 / Art. 145 Abs. 1 ZPO)',
+        : modus === 'kein'
+          ? 'Schritt 3 – Endnormalisierung (Art. 31 SchKG i.V.m. Art. 142 Abs. 3 ZPO)'
+          : 'Schritt 3 – Endnormalisierung (Art. 142 Abs. 3 / Art. 145 Abs. 1 ZPO)',
     zwischenergebnis: istWartefrist
       ? `Die Wartefrist läuft am ${fmt(diesAdQuem)} ab und wird NICHT auf den nächsten Werktag verschoben (Art. 142 Abs. 3 ZPO verschiebt nur das Ende einer Handlungsfrist). Der früheste Handlungstag folgt in Schritt 4.`
       : verschoben
@@ -471,11 +542,11 @@ function berechneLesart(
           ? `Das rechnerische Ende ${fmt(endeProvisorisch)} fiel in eine geschlossene Zeit oder auf einen arbeitsfreien Tag → verschoben auf ${fmt(diesAdQuem)} (bei Ende in den Betreibungsferien: 3. Werktag danach, Art. 63 SchKG).`
           : modus === 'schkg_wechsel'
             ? `Das rechnerische Ende ${fmt(endeProvisorisch)} fiel in den Rechtsstillstand oder auf einen arbeitsfreien Tag → verschoben auf ${fmt(diesAdQuem)} (bei Ende im Rechtsstillstand: 3. Werktag danach, Art. 63 SchKG).`
-          : `Das rechnerische Ende ${fmt(endeProvisorisch)} fiel auf einen arbeitsfreien Tag bzw. in einen Stillstand → verschoben auf ${fmt(diesAdQuem)}.`
+          : `Das rechnerische Ende ${fmt(endeProvisorisch)} fiel auf einen arbeitsfreien Tag${modus === 'kein' ? '' : ' bzw. in einen Stillstand'} → verschoben auf ${fmt(diesAdQuem)}.`
         : `Ende ${fmt(diesAdQuem)} ist bereits ein Werktag – keine Verschiebung.`,
     normen: istWartefrist
       ? [N_142_3]
-      : istArt63Regime(modus) ? [N_63, N_142_3] : [N_142_3, N_145_1],
+      : istArt63Regime(modus) ? [N_63, N_142_3] : modus === 'kein' ? [N_31, N_142_3] : [N_142_3, N_145_1],
     rechtsprechung: istArt63Regime(modus) && verschoben ? [rechtsprechung('BGE_108_III_49')] : undefined,
   });
 
@@ -613,5 +684,6 @@ function berechneLesart(
     modusAktiv: modus,
     ruhenAnzeige: modus === 'zpo_stillstand',
   };
-  return { r, ferien: ferienBeiZustellung, wirkungstag };
+  const weitestesEnde = normalisiereEnde(endeProvisorisch, input.kanton, st, 'weitest').tag;
+  return { r, ferien: ferienBeiZustellung, wirkungstag, weitestesEnde };
 }
