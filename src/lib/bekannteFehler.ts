@@ -57,14 +57,10 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-22', text: 'Vereinfachtes und summarisches Verfahren sowie Rechtsmittel: Nur BE, LU, UR, SZ, OW, AR, AI, SG und GR sind auf eigene kantonale Tarife nachgeprüft, in VS nur das Rechtsmittelverfahren. In den übrigen Kantonen wird, wo der Rechner abweicht, ein Faktor auf den ordentlichen Tarif gerechnet; ob das stimmt, ist noch nicht nachgeprüft. Für die Handelsgerichte BE und SG zeigt der Rechner den ordentlichen Tarif statt des eigenen.' },
     { fb: 'RV-131', text: 'VS, erste Instanz: Ohne Streitwert zeigt der Rechner im summarischen Verfahren eine Gerichtsgebühr von CHF 280–9600 statt CHF 90–4800 (Art. 18 LTar). Ohne Streitwert schlägt er auf Wunsch die MwSt. auf die Parteientschädigung, obwohl sie darin schon enthalten ist (Art. 27 Abs. 5 LTar). In Betreibungs- und Konkurssachen fehlt der eigene Rahmen der Parteientschädigung von CHF 250–3300 (Art. 33 LTar).' },
     { fb: 'RV-134', text: 'VS, Berufung im summarischen Verfahren: Geht es um Geld und endet das Verfahren nicht mit einem Endurteil, gilt für die Parteientschädigung CHF 440–4400 (Art. 32 Abs. 2, 34 und 35 Abs. 1 LTar). Der Rechner rechnet stattdessen nach dem Streitwert; der gezeigte Berufungsrahmen ist deshalb falsch: bei 2000 Streitwert CHF 220–560 (zu tief), bei 20 000 CHF 1160–1600 (zu eng), bei 1 Mio CHF 13 240–16 480 (zu hoch).' },
-    { fb: 'RV-28', text: 'ZPO-Kosten Bund: Verfahrensart fest «ordentlich», Streitwert teils falsch bestimmt.' },
+    { fb: 'RV-170', text: 'Gesamtkosten über den Instanzenzug: Der Rechner zählt die Schlichtung immer mit. Sie entfällt aber von Gesetzes wegen unter anderem im summarischen Verfahren, bei Klagen wegen Gewalt, Drohungen oder Nachstellungen, bei Kinderbelangen und in der Scheidung (Art. 198 ZPO). Der Gesamtbetrag ist dann um die Kosten der Schlichtung zu hoch (Beispiel ZH, Gewaltschutz, Streitwert CHF 50’000: CHF 420–615).' },
   ],
   streitwert: [
     { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
-    { fb: 'RV-28', text: 'Streitwert teils falsch bestimmt (dieselbe Engine speist die Prozesskosten).' },
-  ],
-  betreibungskosten: [
-    { fb: 'RV-28', text: 'Kostenregeln mit Streitwertfehler (u. a. Rahmen der Entscheidgebühr in Summarsachen).' },
   ],
   'bgg-fristen': [
     { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
