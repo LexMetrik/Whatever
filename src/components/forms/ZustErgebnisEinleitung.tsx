@@ -13,7 +13,6 @@ import { ZPO_SCHWELLEN } from '../../lib/zustaendigkeit';
 // RL-42 / Z1-03: derselbe Satz wie in der Engine (§5).
 import { SCHLICHTUNG_FREIWILLIG_199_3 } from '../../lib/zustaendigkeit/erstinstanz';
 import { ERLASS_LINKS } from '../../data/erlassLinks';
-import { AMT_KANTONE, MIETE_AMT_KANTONE } from '../../data/schlichtung/amtAufloesung';
 import { behoerdeAlsBlock } from '../../lib/vorlagen/behoerden';
 import { kvPrefillKodieren, type KvMaterie } from '../../lib/vorlagen/klageVereinfacht';
 import { koPrefillKodieren } from '../../lib/vorlagen/klageOrdentlich';
@@ -210,7 +209,7 @@ export function ZustErgebnisEinleitung({ z }: { z: ZustaendigkeitFormModell }) {
                   <div className="space-y-2">
                     {/* Miete-Register (11.6.2026): konkrete Stelle auch in
                         Listen-Kantonen (ZH/SO/JU) aus PLZ/Gemeinde. */}
-                    {r.schlichtung.behoerdeTyp === 'paritaetisch_miete' && f.kanton !== '' && MIETE_AMT_KANTONE.includes(f.kanton) && mieteAmt && (
+                    {r.schlichtung.behoerdeTyp === 'paritaetisch_miete' && mieteAmt && (
                       <div className="border-b border-line pb-2">
                         <p className="text-body-s text-ink-900 whitespace-pre-line">
                           {[mieteAmt.name, mieteAmt.strasse, mieteAmt.plzOrt].filter(Boolean).join('\n')}
@@ -267,8 +266,8 @@ export function ZustErgebnisEinleitung({ z }: { z: ZustaendigkeitFormModell }) {
                   </div>
                 )}
                 {recherche.aufloesung.modus === 'verzeichnis' && (() => {
-                  const amtAufloesbar = f.kanton !== '' && AMT_KANTONE.includes(f.kanton) && r.schlichtung.behoerdeTyp === 'ordentlich';
-                  const mieteAufloesbar = f.kanton !== '' && MIETE_AMT_KANTONE.includes(f.kanton) && r.schlichtung.behoerdeTyp === 'paritaetisch_miete';
+                  const mieteAufloesbar = z.amtAufloesbar && r.schlichtung.behoerdeTyp === 'paritaetisch_miete';
+                  const amtAufloesbar = z.amtAufloesbar && !mieteAufloesbar;
                   const zhStadt = amtAufloesbar && f.kanton === 'ZH' && f.gemeinde.trim().toLowerCase() === 'zürich';
                   return <>
                     {/* Strassen-Index Stadt Zürich (Adress-Ausbau Stufe 1,

@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 113 | 24 | 0 | 137 |
+| 5 Rechner und Vorlagen | 112 | 24 | 0 | 136 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **256** | **112** | **37** | **405** |
+| **gesamt** | **255** | **112** | **37** | **404** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (137 Zeilen)
+## 5 · Rechner und Vorlagen (136 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -253,6 +253,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-31 | R | Vorlagen Gesellschaft/Prozess: Kapitalerhöhung dahingefallener Beschluss, Klagefrist mit BS-Feiertagen; Ort (Posten): vorlagen/kapitalerhoehung.ts:101, gruendungsunterlagen.ts:219, gruendungGmbhDokumente.ts:317-319 … | klageVereinfacht.ts:335 | ja | – | 2026-09-23-rl-41-vorlagen-gesellschaft-prozess |
 | RV-32 | R | Stammdaten-Adressen Gerichte/HReg falsch (Postfach-PLZ); Ort (Posten): zivilgerichteErstinstanz.ts:204, handelsregisteraemter.ts:27, obereInstanzen.ts:66 | Yverdon 1401 | ja | – | 2026-09-23-rl-44-stammdaten-adressen |
 | RV-33 | R | Logik in UI: Familienwohnung bei Geschäftsräumen angeboten, 336b-Fristen nur bei AG-Kündigung; Ort (Posten): MietrechtForm.tsx:105-110 … | Art. 266m/n OR; KuendigungSperrForm:89 | ja (Behebung in #1476) | – | 2026-09-23-rl-46-logik-aus-ui |
+| RV-230 | R | NE: Schlichtungsstellen heissen «Tribunal régional»; OJN (RSN 161.1, Stand 1.2.2026) nennt «Tribunal d'instance». Name und Standorte amtlich prüfen; Ort: schlichtungsstellen.ts `NE_TRIBUNAUX` | OJN Art. 12 | ja | – | – |
 | RV-34 | R | Datum/Zitier-Helfer: heuteIso UTC (1 Tag falsch), 2025-02-30 akzeptiert, falsche Abteilung in Urteils-URL; Ort (Posten): leserOptionen.ts:374, seiteHelfer.ts:10, EinfacheFristForm.tsx:32 | format.ts:167; 12T_1/2021 | ja | – | 2026-09-23-rl-47-datum-zitier-helfer |
 | RV-35 | R | Rappen-Rundung round2 (1.005 wird 1.00), früherer Entscheid: nur offenlegen; jetzt exakte Rechnung in Rappen | verzugszins.ts:69 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-23-rl-57-round2-gleitkomma |
 | RV-36 | R | Vorlagen-Offenlegung Rest: BGE-Zitat ungeprüft, Berufungsinstanz/Art. 60 BGG im Rubrum; Ort (Posten): vorlagen/testament.ts:52-91, vorlagenText.ts:9, klageVereinfacht.ts:349, klageOrdentlich.ts:199 … | testament.ts, rubrum.ts:103 | ja | – | 2026-09-23-rl-58-vorlagen-offenlegung-rest |

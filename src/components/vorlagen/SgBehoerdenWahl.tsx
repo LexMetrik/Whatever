@@ -39,7 +39,7 @@ export function SgAdressatKachel({ zeilen, url }: { zeilen: string[]; url?: stri
   );
 }
 
-export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, startPlz = '', startGemeinde = '', streitwertCHF = null, arbeitsrechtlich = false }: {
+export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, startPlz = '', startGemeinde = '', streitwertCHF = null, arbeitsrechtlich = false, erbrechtlich }: {
   kanton: Kanton;
   /** Umbau 10.6.2026 (Auftrag David): auch paritätische Stellen (Miete/GlG)
    *  werden hier aufgelöst und als Adressat übernommen (Art. 200 ZPO).
@@ -60,6 +60,8 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
   /** Arbeitsrechtliche Streitigkeit — in VD eigene Kaskade über das
    *  Tribunal de prud'hommes (Art. 2 LJT-VD). */
   arbeitsrechtlich?: boolean;
+  /** undefined = nicht bekannt (BL: eigene Stelle für Erbsachen). */
+  erbrechtlich?: boolean;
 }) {
   const [plz, setPlz] = useState(startPlz);
   const [gemeinde, setGemeinde] = useState(startGemeinde);
@@ -103,25 +105,28 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
   // Schema-Meldung mitwechseln, sonst bleibt ein sachlich unzuständiger
   // Adressat im Gesuch stehen).
   const vdStufeKey = kanton === 'VD' ? `${vdStufe?.stufe ?? 'keine'}${arbeitsrechtlich ? '|arb' : ''}` : '';
+  // Auch die Materie wechselt die Stelle (AG, BL, FR, SG …), in TI und VS zudem der Streitwert.
+  const stellenKey = typ === 'ordentlich'
+    ? `${vdStufeKey}|${arbeitsrechtlich}|${erbrechtlich}|${kanton === 'TI' || kanton === 'VS' ? streitwertCHF : ''}` : vdStufeKey;
   const wahlIdx = wahlSchluessel.kanton === kanton && wahlSchluessel.typ === typ
-    && wahlSchluessel.stufe === vdStufeKey ? wahlSchluessel.idx : -1;
+    && wahlSchluessel.stufe === stellenKey ? wahlSchluessel.idx : -1;
   // SO-Weiche (§ 5 Abs. 1 GO SO, 11.6.2026): gleiche Gemeinde beider
   // Parteien? Lokale Frage — bestimmt Friedensrichter vs. AGP.
   const [soGleicheGemeinde, setSoGleicheGemeinde] = useState<boolean | undefined>(undefined);
   const recherche = schlichtungAufloesung(kanton, typ,
-    { vermoegensrechtlich: streitwertCHF !== null, streitwertCHF, arbeitsrechtlich, gleicheGemeinde: soGleicheGemeinde });
+    { vermoegensrechtlich: streitwertCHF !== null, streitwertCHF, arbeitsrechtlich, erbrechtlich, gleicheGemeinde: soGleicheGemeinde });
   const modus = recherche?.aufloesung.modus ?? null;
-  const aufloesbar = schlichtungsAmtAufloesbar(kanton, typ);
+  const aufloesbar = schlichtungsAmtAufloesbar(kanton, typ, { streitwertCHF, arbeitsrechtlich, erbrechtlich });
 
   // Konkrete Stelle: eine Kaskade mit dem Zuständigkeitsrechner (RV-33).
   useEffect(() => {
     let aktiv = true;
-    loeseSchlichtungsAmt({ kanton, typ, plz, gemeinde, zhStrasse, zhNummer, streitwertCHF, arbeitsrechtlich, soGleicheGemeinde })
+    loeseSchlichtungsAmt({ kanton, typ, plz, gemeinde, zhStrasse, zhNummer, streitwertCHF, arbeitsrechtlich, erbrechtlich, soGleicheGemeinde })
       .then((e) => {
         if (!aktiv) return;
         // filter(Boolean): einzelne Ämter führen amtlich keine Strasse (TI:
         // Breno/Onsernone) — keine Leerzeile in Adressat/Dokument.
-        setAmtZeilenRoh(e.amt ? { schluessel: `${kanton}|${typ}|${vdStufeKey}`, zeilen: [e.amt.name, e.amt.strasse, e.amt.plzOrt].filter(Boolean) } : null);
+        setAmtZeilenRoh(e.amt ? { schluessel: `${kanton}|${typ}|${stellenKey}`, zeilen: [e.amt.name, e.amt.strasse, e.amt.plzOrt].filter(Boolean) } : null);
         setAmtUrl(e.amt?.url);
         setZhKreise(e.kandidaten);
         setPlzWahl(e.plzImKanton ? { plz, treffer: e.plzImKanton } : null);
@@ -129,7 +134,7 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
       })
       .catch(() => { if (aktiv) { setAmtZeilenRoh(null); setAmtUrl(undefined); setZhKreise(null); setPlzWahl(null); setZhStrassenInfo(null); } });
     return () => { aktiv = false; };
-  }, [kanton, typ, plz, gemeinde, zhStrasse, zhNummer, streitwertCHF, arbeitsrechtlich, soGleicheGemeinde, vdStufeKey]);
+  }, [kanton, typ, plz, gemeinde, zhStrasse, zhNummer, streitwertCHF, arbeitsrechtlich, erbrechtlich, soGleicheGemeinde, stellenKey]);
 
   // Aufgelöste Zeilen ans Schema melden.
   // Bug-Check 10.6.2026 (MITTEL, fachlich): Beim GlG-Fallback (keine eigene
@@ -137,7 +142,7 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
   // GOG-Dossier belegt mit LU (§ 50 JusG: eigene SB Gleichstellung) ein
   // Gegenbeispiel; bis zur GlG-Recherche je Kanton gilt Handeingabe.
   const glgOhneStelle = typ === 'paritaetisch_glg' && (recherche?.glgFallback ?? false);
-  const amtZeilenTyp = amtZeilen && amtZeilen.schluessel === `${kanton}|${typ}|${vdStufeKey}` ? amtZeilen.zeilen : null;
+  const amtZeilenTyp = amtZeilen && amtZeilen.schluessel === `${kanton}|${typ}|${stellenKey}` ? amtZeilen.zeilen : null;
   const kreisSchluessel = `${kanton}|${typ}|${plz}|${gemeinde.trim().toLowerCase()}`;
   const kreisIdx = kreisWahl.schluessel === kreisSchluessel ? kreisWahl.idx : 0;
   useEffect(() => {
@@ -177,11 +182,11 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
       // Rest des alten Typs.
       onAufgeloest(amtZeilenTyp ? { zeilen: amtZeilenTyp, url: amtUrl ?? a.url } : null);
     }
-    // vdStufeKey in den Deps (Bug-Check 11.6.2026 HOCH): beim Stufenwechsel
+    // stellenKey in den Deps (Bug-Check 11.6.2026 HOCH): beim Stufenwechsel
     // JdP↔TA blieben modus ('liste') und wahlIdx identisch — der Effect
     // feuerte nicht und das Schema behielt die sachlich unzuständige Stelle.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kanton, typ, modus, vdStufeKey, wahlIdx, amtZeilen, amtUrl, zhKreise, kreisIdx, glgOhneStelle]);
+  }, [kanton, typ, modus, stellenKey, wahlIdx, amtZeilen, amtUrl, zhKreise, kreisIdx, glgOhneStelle]);
 
   if (!recherche) return null;
   const a = recherche.aufloesung;
@@ -239,7 +244,7 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
           )}
           <Field label={amtZeilenTyp && wahlIdx < 0 ? 'Oder Stelle direkt wählen (übersteuert)' : 'Zuständige Stelle wählen'}
             hint={`${a.stellen.length} Stellen im Kanton ${kanton} — massgeblich ist das Gebiet der beklagten Partei bzw. der Sache`}>
-            <select className={inputCls} value={wahlIdx} onChange={(e) => setWahlSchluessel({ kanton, typ, stufe: vdStufeKey, idx: Number(e.target.value) })}>
+            <select className={inputCls} value={wahlIdx} onChange={(e) => setWahlSchluessel({ kanton, typ, stufe: stellenKey, idx: Number(e.target.value) })}>
               <option value={-1}>{amtZeilenTyp ? '– automatisch (PLZ/Gemeinde) –' : '– Stelle wählen –'}</option>
               {a.stellen.map((s, i) => <option key={s.name} value={i}>{s.name} — {s.plzOrt}</option>)}
             </select>

@@ -13,7 +13,7 @@ import { kostenFuer } from '../../data/zustaendigkeitKosten';
 import { fahrplanSchritte } from '../../lib/zustaendigkeitFahrplan';
 import { hauptTreffer, plzAufloesen, type PlzTreffer } from '../../data/plz/plzAufloesung';
 
-import { gemeindeAusPlz, loeseSchlichtungsAmt, type SchlichtungsAmtErgebnis } from '../../lib/zustaendigkeit/schlichtungsAmt';
+import { gemeindeAusPlz, loeseSchlichtungsAmt, schlichtungsAmtAufloesbar, type SchlichtungsAmtErgebnis } from '../../lib/zustaendigkeit/schlichtungsAmt';
 import { vdSchlichtungsStufe } from '../../lib/vdSchlichtung';
 
 import { sgPrefillKodieren } from '../../lib/vorlagen/schlichtungsgesuchBs';
@@ -139,6 +139,7 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
   const istMiete = f.streitsache === 'miete_wohn_geschaeft';
   const istArbeit = f.streitsache === 'arbeit';
   const istGeld = f.streitsache === 'geldforderung';
+  const istErbrecht = f.streitsache === 'erbrecht';
   const istScheidung = f.streitsache === 'scheidung';
 
   // Scheidung: nicht vermögensrechtlich, kein Streitwert (UI blendet aus).
@@ -208,16 +209,18 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
       typ: amtTyp,
       wert: await loeseSchlichtungsAmt({
         kanton: f.kanton, typ: amtTyp, plz: f.plz, gemeinde: f.gemeinde, zhStrasse, zhNummer,
-        streitwertCHF: amtStreitwert, arbeitsrechtlich: istArbeit, soGleicheGemeinde,
+        streitwertCHF: amtStreitwert, arbeitsrechtlich: istArbeit, erbrechtlich: istErbrecht, soGleicheGemeinde,
       }),
     });
     lade()
       .then((e) => { if (aktiv) setAmtErgebnis(e); })
       .catch(() => { if (aktiv) setAmtErgebnis(null); });
     return () => { aktiv = false; };
-  }, [f.kanton, f.gemeinde, f.plz, amtTyp, zhStrasse, zhNummer, amtStreitwert, istArbeit, soGleicheGemeinde]);
+  }, [f.kanton, f.gemeinde, f.plz, amtTyp, zhStrasse, zhNummer, amtStreitwert, istArbeit, istErbrecht, soGleicheGemeinde]);
   // Nur zeigen, was zum aktuellen Behördentyp gehört (kein Rest des alten Typs).
   const aufgeloest = amtErgebnis && amtErgebnis.typ === amtTyp ? amtErgebnis.wert : null;
+  const amtAufloesbar = f.kanton !== '' && amtTyp !== null
+    && schlichtungsAmtAufloesbar(f.kanton, amtTyp, { streitwertCHF: amtStreitwert, arbeitsrechtlich: istArbeit, erbrechtlich: istErbrecht });
   const fuerMiete = amtTyp === 'paritaetisch_miete';
   const amt = fuerMiete ? null : aufgeloest?.amt ?? null;
   const zhKreise = fuerMiete ? null : aufgeloest?.kandidaten ?? null;
@@ -239,7 +242,7 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
   // Kantone — abgenommene Stammdaten (behoerden.ts) haben Vorrang.
   const recherche = r && f.kanton && !stelle && f.instanz === 'einleitung' && r.schlichtung.obligatorisch
     ? schlichtungAufloesung(f.kanton, r.schlichtung.behoerdeTyp,
-      { vermoegensrechtlich, streitwertCHF: vermoegensrechtlich ? streitwert : null, arbeitsrechtlich: istArbeit, gleicheGemeinde: soGleicheGemeinde })
+      { vermoegensrechtlich, streitwertCHF: vermoegensrechtlich ? streitwert : null, arbeitsrechtlich: istArbeit, erbrechtlich: istErbrecht, gleicheGemeinde: soGleicheGemeinde })
     : null;
   const kantonOffen = f.kanton !== '' && !kantonErfasst(f.kanton) && !recherche;
   const kantonDaten = f.kanton ? kantonZustaendigkeit(f.kanton) : null;
@@ -351,5 +354,5 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
   // Engine validiert ohnehin erneut).
   const weiterAus = aktuelleId === 'streitwert' && fehler.length > 0;
 
-  return { f, setF, rechtsweg, setRechtsweg, set, schritt, setSchritt, plzTreffer, istMiete, istArbeit, istGeld, istScheidung, vermoegensrechtlich, streitwert, vdStufe, soGleicheGemeinde, setSoGleicheGemeinde, amt, mieteAmt, mieteKandidaten, zhKreise, zhStrasse, setZhStrasse, zhNummer, setZhNummer, zhStrassenInfo, fehler, input, ergebnis, r, rechtsmittel, obereInstanz, stelle, recherche, kantonOffen, kantonDaten, gemeindeFremd, sgPrefill, fahrplan, kosten, hgWeicheAktiv, handelsgericht, eingabeText, aktenzeichen, setAktenzeichen, pdfConfig, zivil, schritte, maxIndex, aktiverSchritt, zeige, weiterAus };
+  return { f, setF, rechtsweg, setRechtsweg, set, schritt, setSchritt, plzTreffer, istMiete, istArbeit, istGeld, istScheidung, vermoegensrechtlich, streitwert, vdStufe, soGleicheGemeinde, setSoGleicheGemeinde, amtAufloesbar, amt, mieteAmt, mieteKandidaten, zhKreise, zhStrasse, setZhStrasse, zhNummer, setZhNummer, zhStrassenInfo, fehler, input, ergebnis, r, rechtsmittel, obereInstanz, stelle, recherche, kantonOffen, kantonDaten, gemeindeFremd, sgPrefill, fahrplan, kosten, hgWeicheAktiv, handelsgericht, eingabeText, aktenzeichen, setAktenzeichen, pdfConfig, zivil, schritte, maxIndex, aktiverSchritt, zeige, weiterAus };
 }

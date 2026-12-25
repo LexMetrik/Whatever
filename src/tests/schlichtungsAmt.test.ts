@@ -2,11 +2,14 @@ import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { gemeindeAusPlz, loeseSchlichtungsAmt, type SchlichtungsAmtEingabe } from '../lib/zustaendigkeit/schlichtungsAmt';
 import { plzAufloesen } from '../data/plz/plzAufloesung';
+import { schlichtungAufloesung } from '../data/schlichtungsstellen';
+import aemter from '../data/schlichtung/aemterKantone.json';
+import { KANTONE } from '../lib/kantone';
 
 // RV-33: eine Kaskade für Zuständigkeitsrechner und Vorlage Schlichtungsgesuch.
 const loese = (extra: Partial<SchlichtungsAmtEingabe>) => loeseSchlichtungsAmt({
   kanton: 'ZH', typ: 'ordentlich', plz: '', gemeinde: '', zhStrasse: '', zhNummer: '',
-  streitwertCHF: 20_000, arbeitsrechtlich: false, soGleicheGemeinde: undefined, ...extra,
+  streitwertCHF: 20_000, arbeitsrechtlich: false, erbrechtlich: false, soGleicheGemeinde: undefined, ...extra,
 });
 
 describe('Schlichtungsamt — eine Kaskade (RV-33)', () => {
@@ -45,11 +48,67 @@ describe('Schlichtungsamt — eine Kaskade (RV-33)', () => {
     const s = await loese({ gemeinde: 'Zürich', zhStrasse: 'Weinbergstrasse', zhNummer: '1' });
     expect([s.zhInfo, s.amt !== null]).toEqual(['strasse', true]);
     expect((await loese({ gemeinde: 'Zürich', zhStrasse: 'Gibtsnichtgasse' })).zhInfo).toBe('unbekannt');
-    expect((await loese({ kanton: 'TI', gemeinde: 'Lugano' })).kandidaten).toHaveLength(3);
+    expect((await loese({ kanton: 'TI', gemeinde: 'Lugano', streitwertCHF: 5000 })).kandidaten).toHaveLength(3);
     expect((await loese({ kanton: 'TI', gemeinde: 'Lugano', typ: 'paritaetisch_miete' })).kandidaten).toHaveLength(2);
   });
   it('kein Register für Kanton und Typ: nichts statt einer falschen Behörde', async () => {
     expect((await loese({ kanton: 'ZH', typ: 'paritaetisch_glg', gemeinde: 'Winterthur' })).amt).toBeNull();
     expect((await loese({ kanton: 'BS', gemeinde: 'Basel' })).amt).toBeNull();
+  });
+});
+
+// Soll je Kanton am konsolidierten Erlass gelesen (Abruf 25.12.2026); Fundstellen in schlichtungsstellen.ts.
+describe('Besondere Schlichtungsbehörden: Arbeit, Erbrecht, FR, TI', () => {
+  const stelle = (kanton: SchlichtungsAmtEingabe['kanton'], sw: number | null, arbeitsrechtlich: boolean, erb: boolean | 'offen' = false) => {
+    const erbrechtlich = erb === 'offen' ? undefined : erb;
+    const a = schlichtungAufloesung(kanton, 'ordentlich', { vermoegensrechtlich: sw !== null, streitwertCHF: sw, arbeitsrechtlich, erbrechtlich })!.aufloesung;
+    return a.modus === 'zentral' ? a.stelle.name : a.modus === 'liste' ? a.stellen.map((s) => s.name).join(' | ') : a.beschreibung;
+  };
+  it('Arbeitssachen: eigene Stelle in genau zehn Kantonen (AG BL FR GE JU LU SG VD VS ZG)', () => {
+    // TI wechselt nach Streitwert, nicht nach Materie.
+    const eigen = KANTONE.filter((k) => stelle(k, 20_000, true) !== stelle(k, 20_000, false));
+    expect([...eigen].sort()).toEqual(['AG', 'BL', 'FR', 'GE', 'JU', 'LU', 'SG', 'VD', 'VS', 'ZG']);
+    expect(stelle('LU', 20_000, true)).toBe('Schlichtungsbehörde Arbeit');
+    expect(stelle('ZG', null, true)).toContain('Arbeitsrecht');
+  });
+  it('LU, ZG: in Arbeitssachen nie ein Friedensrichteramt aus dem Register', async () => {
+    expect((await loese({ kanton: 'LU', plz: '6003', arbeitsrechtlich: true })).amt).toBeNull();
+    expect((await loese({ kanton: 'ZG', plz: '6300', arbeitsrechtlich: true })).amt).toBeNull();
+    expect((await loese({ kanton: 'LU', plz: '6003' })).amt!.name).toContain('Friedensrichteramt');
+  });
+  it('VS: bis CHF 30 000 die kantonale Stelle in Sitten, darüber der Gemeinderichter (Art. 34, 40 Arbeitsgesetz VS)', async () => {
+    expect(stelle('VS', 30_000, true)).toContain('Arbeitsstreitigkeiten');
+    expect(stelle('VS', 30_001, true)).toBe(stelle('VS', 30_001, false));
+    expect((await loese({ kanton: 'VS', gemeinde: 'Sion', streitwertCHF: 30_000, arbeitsrechtlich: true })).amt).toBeNull();
+    expect((await loese({ kanton: 'VS', gemeinde: 'Sion', streitwertCHF: 30_001, arbeitsrechtlich: true })).amt).not.toBeNull();
+  });
+  it('FR: nie das Friedensgericht, sondern Bezirks- bzw. Arbeitsgericht (Art. 60 LJ); jede Gemeinde aufgelöst', async () => {
+    for (const g of Object.keys(aemter.FR.gemeinden)) {
+      const n = (await loese({ kanton: 'FR', gemeinde: g })).amt?.name;
+      const a = (await loese({ kanton: 'FR', gemeinde: g, arbeitsrechtlich: true })).amt?.name;
+      expect(n, g).toMatch(/^(Bezirksgericht|Tribunal)/);
+      expect(a, g).toBe(`Arbeitsgericht / Tribunal des prud’hommes (${n})`);
+    }
+    expect((await loese({ kanton: 'FR', gemeinde: 'Murten' })).amt!.plzOrt).toBe('3280 Murten');
+  });
+  it('AG und SG: Arbeitssachen je Bezirk bzw. Gerichtskreis, jede Gemeinde aufgelöst', async () => {
+    for (const k of ['AG', 'SG'] as const) {
+      for (const g of Object.keys(aemter[`${k}_MIETE`].gemeinden)) {
+        expect((await loese({ kanton: k, gemeinde: g, arbeitsrechtlich: true })).amt?.name, `${k} ${g}`).toMatch(/Arbeitsgericht|Arbeitsverhältnisse/);
+      }
+    }
+    expect((await loese({ kanton: 'AG', gemeinde: 'Wettingen', arbeitsrechtlich: true })).amt!.name).toContain('Baden');
+    expect((await loese({ kanton: 'SG', gemeinde: 'Flawil', arbeitsrechtlich: true })).amt!.name).toContain('Wil');
+  });
+  it('BL: Arbeit und Erbrecht vor dem Zivilkreisgericht; ohne Kenntnis der Materie keine Zuordnung (§ 2 Abs. 1 lit. e EG ZPO)', async () => {
+    expect(stelle('BL', 20_000, false, true)).toContain('Zivilkreisgericht');
+    expect(stelle('BL', 20_000, false, 'offen')).toContain('erbrechtliche Streitigkeit');
+    expect((await loese({ kanton: 'BL', gemeinde: 'Sissach', erbrechtlich: undefined })).amt).toBeNull();
+    expect((await loese({ kanton: 'BL', gemeinde: 'Sissach' })).amt!.name).toContain('Friedensrichterkreis');
+  });
+  it('TI: Giudice di pace nur bis CHF 5000, darüber Pretura (Art. 31 LOG, Art. 3 LACPC)', async () => {
+    expect((await loese({ kanton: 'TI', gemeinde: 'Airolo', streitwertCHF: 5000 })).amt).not.toBeNull();
+    for (const sw of [5001, null]) expect((await loese({ kanton: 'TI', gemeinde: 'Airolo', streitwertCHF: sw })).amt).toBeNull();
+    expect(stelle('TI', 5001, false)).toContain('Pretura, nicht der Giudice di pace');
   });
 });

@@ -202,6 +202,7 @@ function EingabeSchritt({ ctx, schritt }: { ctx: Ctx; schritt: number }) {
                 typ={routing?.dokument ? routing.behoerdeTyp : 'ordentlich'}
                 startPlz={prefillOrt.plz} startGemeinde={prefillOrt.gemeinde}
                 streitwertCHF={sw} arbeitsrechtlich={a.streitgegenstandTyp === 'arbeitsrecht'}
+                erbrechtlich={a.streitgegenstandTyp === 'uebrige_zivilsache' ? undefined : false}
                 onAufgeloest={(z) => set('behoerdeAufgeloest', z ?? undefined)} />
             )}
             {routing?.dokument && routing.behoerdeTyp !== 'ordentlich' && (

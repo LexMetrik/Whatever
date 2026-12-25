@@ -19,6 +19,7 @@ import { tiKandidaten, tiMieteKandidaten } from '../../data/schlichtung/tiAmt';
 import {
   zuerichAemterFuerPlz, zuerichAmtFuerStrasse, zuerichKreisAemter, type ZhKreisAmt,
 } from '../../data/schlichtung/zhAmt';
+import { besondereSchlichtung, FR_BEZIRKSGERICHTE, type SchlichtungsAdresse } from '../../data/schlichtungsstellen';
 import { vdSchlichtungsStufe } from '../vdSchlichtung';
 
 export interface SchlichtungsAmtEingabe {
@@ -31,8 +32,10 @@ export interface SchlichtungsAmtEingabe {
   zhNummer: string;
   /** null = nicht vermögensrechtlich oder nicht beziffert (VD: Art. 41 CDPJ-VD). */
   streitwertCHF: number | null;
-  /** VD: eigene Kaskade der Arbeitsstreitigkeiten (Art. 2 LJT-VD). */
+  /** Neun Kantone und VD schlichten Arbeitssachen vor einer eigenen Stelle. */
   arbeitsrechtlich: boolean;
+  /** BL: Zivilkreisgerichtspräsidium (§ 2 Abs. 1 lit. e EG ZPO BL); undefined = nicht bekannt. */
+  erbrechtlich: boolean | undefined;
   /** SO: beide Parteien in derselben Gemeinde (§ 5 Abs. 1 GO SO); undefined = offen. */
   soGleicheGemeinde: boolean | undefined;
 }
@@ -49,9 +52,33 @@ export interface SchlichtungsAmtErgebnis {
   plzImKanton: PlzTreffer[] | null;
 }
 
-/** Führt das Register für Kanton und Behördentyp eine Auflösung nach Gemeinde? */
-export function schlichtungsAmtAufloesbar(kanton: Kanton, typ: SchlichtungsbehoerdeTyp): boolean {
-  if (typ === 'ordentlich') return AMT_KANTONE.includes(kanton);
+type Materie = Pick<SchlichtungsAmtEingabe, 'streitwertCHF' | 'arbeitsrechtlich' | 'erbrechtlich'>;
+const besondere = (kanton: Kanton, m: Materie) => besondereSchlichtung(kanton, { ...m, vermoegensrechtlich: m.streitwertCHF !== null });
+
+/** Stelle einer Liste nach ihrem Gebiet («Bezirk Baden», «Gerichtskreis Wil»). */
+function stelleFuerGebiet(stellen: readonly SchlichtungsAdresse[], gebiet: string | undefined): SchlichtungsAmt | null {
+  const s = stellen.find((x) => x.zustaendigFuer === gebiet);
+  return s ? { name: s.name, strasse: s.strasse, plzOrt: s.plzOrt, ...(s.url ? { url: s.url } : {}) } : null;
+}
+
+/** FR, AG, SG: Bezirk bzw. Gerichtskreis der Gemeinde aus dem erfassten Register
+ *  (FR Friedensgerichte je Bezirk; AG und SG Mietschlichtung je Bezirk/Kreis). */
+async function gebietDerGemeinde(kanton: 'FR' | 'AG' | 'SG', gemeinde: string): Promise<string | undefined> {
+  if (kanton === 'FR') {
+    const bezirk = (await amtFuer('FR', gemeinde))?.name.match(/^Friedensgericht (\S+)bezirk/)?.[1];
+    return bezirk && `Bezirk ${bezirk}`;
+  }
+  const name = (await mieteAmtFuer(kanton, gemeinde))?.name;
+  return kanton === 'AG' ? name?.match(/Bezirk \S+$/)?.[0]
+    : name && `Gerichtskreis ${name.replace('Schlichtungsstelle für Miet- und Pachtverhältnisse ', '')}`;
+}
+
+/** Führt das Register für Kanton, Behördentyp und Materie eine Auflösung nach Gemeinde? */
+export function schlichtungsAmtAufloesbar(kanton: Kanton, typ: SchlichtungsbehoerdeTyp, materie: Materie): boolean {
+  if (typ === 'ordentlich') {
+    return AMT_KANTONE.includes(kanton)
+      && (besondere(kanton, materie) === null || kanton === 'FR' || kanton === 'AG' || kanton === 'SG');
+  }
   if (typ === 'paritaetisch_miete') return MIETE_AMT_KANTONE.includes(kanton);
   // VD: Gleichstellungsstreitigkeiten gehören vor das Tribunal de prud'hommes
   // des Arrondissements (Art. 1 Abs. 1 lit. c, Art. 2 und 5 LJT-VD).
@@ -75,7 +102,7 @@ export async function loeseSchlichtungsAmt(e: SchlichtungsAmtEingabe): Promise<S
     amt: SchlichtungsAmt | null, kandidaten: SchlichtungsKandidat[] | null = null, zhInfo: ZhStrassenInfo = null,
   ): SchlichtungsAmtErgebnis => ({ amt, kandidaten, zhInfo, plzImKanton });
 
-  if (gemeinde === '' || !schlichtungsAmtAufloesbar(kanton, typ)) return ergebnis(null);
+  if (gemeinde === '' || !schlichtungsAmtAufloesbar(kanton, typ, e)) return ergebnis(null);
 
   if (typ === 'paritaetisch_miete') {
     // TI: Lugano, Bellinzona und Val Mara liegen in mehreren Uffici (Dossier §51).
@@ -91,6 +118,14 @@ export async function loeseSchlichtungsAmt(e: SchlichtungsAmtEingabe): Promise<S
       return ergebnis(await vdAmtFuer(gemeinde, stufe ?? 'justice_de_paix', true));
     }
     return ergebnis(stufe ? await vdAmtFuer(gemeinde, stufe, e.arbeitsrechtlich) : null);
+  }
+
+  if (kanton === 'FR' || kanton === 'AG' || kanton === 'SG') {
+    const a = besondere(kanton, e)?.aufloesung;
+    if (kanton === 'FR' || a) {
+      const stellen = a?.modus === 'liste' ? a.stellen : FR_BEZIRKSGERICHTE;
+      return ergebnis(stelleFuerGebiet(stellen, await gebietDerGemeinde(kanton, gemeinde)));
+    }
   }
 
   if (kanton === 'ZH' && gemeinde.toLowerCase() === 'zürich') {
