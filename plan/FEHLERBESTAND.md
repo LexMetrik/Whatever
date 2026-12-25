@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 119 | 23 | 0 | 142 |
+| 5 Rechner und Vorlagen | 120 | 23 | 0 | 143 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 36 | 37 |
-| **gesamt** | **262** | **111** | **36** | **409** |
+| **gesamt** | **263** | **111** | **36** | **410** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (142 Zeilen)
+## 5 · Rechner und Vorlagen (143 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -249,7 +249,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-23 | R | VS-Parteientschädigung über 1 Mio bis 8200 zu hoch, 41200 falsch; Ort (Posten): parteientschaedigung.ts:401 | VS LTar Art. 32 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-23-rl-32-vs-parteientschaedigung |
 | RV-24 | R | MWST auf Notariatsgebühren: erledigt RECHTSLOGIK (Teil 1 #1388; Teil 2 erledigt 15.10.2026 RL-33 Teil 2, #1399: Hinweis je Kanton in beiden Formularen sichtbar, Hinweistexte nach `MWST_BEHANDLUNG`); Rest-Vermerk W-16 BS/VD/JU (Tarif schweigt, Betrag nach Bundesrecht) wartet auf David, offengelegt im Hinweis | ZH AG-Gründung 500 +40.50 | ja | wartet-auf: David (BS/VD/JU) | 2026-09-23-rl-33-mwst-notariate |
 | RV-26 | R | Art. 51 Abs. 4 BGG Streitwert wiederkehrende Leistungen falsch/unverdrahtet (W-17 offen); Ort (Posten): streitwert.ts:96, bgerRechtsweg.ts:85, BgerRechtswegForm.tsx:90 | Unterhalt 1000/Mt = 240000 | ja | ja (wartet auf David; FAHRPLAN-RECHTSLOGIK §4 führt W-17 als entschieden 24.9. — Widerspruch klären) | 2026-09-23-rl-35-art-51-abs-4-bgg-kapitalisierung |
-| RV-28 | R | ZPO-Kosten Bund: Verfahrensart fix «ordentlich», Streitwertfehler; Ort (Posten): prozesskosten.ts:205-206, streitwert.ts:62, gebvKosten.ts:68-76 | Miete 50000 vereinfacht | ja | – | 2026-09-23-rl-37-zpo-kosten-bund-verfahrensart |
+| RV-28 | R | ZPO-Kosten Bund: Verfahrensart fix «ordentlich», Streitwertfehler; Ort (Posten): prozesskosten.ts:205-206, streitwert.ts:62, gebvKosten.ts:68-76 | Miete 50000 vereinfacht | ja (offen UI-01, Formular: Verfahrensart aus Streitwert und Materie ableiten, bei Abweichung warnen, heute zeigt «ordentlich» bei Gleichstellung, Gewaltschutz, Mitwirkung, Zusatzversicherung und Miete (Art. 243 Abs. 2 lit. c) die Kaution ohne Vorbehalt als möglich; Ausschlusstext steht doppelt (:452-455); Felder für Art. 48 Abs. 2/3 GebV SchKG; ProzesskostenForm.tsx: Fusszeile «bis ½» (:34) und Satz zu Art. 48 (:296) an die Hinweise angleichen; danach Warnhinweis entfernen; erledigt RECHTSLOGIK (PR folgt): Rechenlogik Art. 98, 99, 243, 308 ZPO, Art. 48 GebV SchKG, Eingabefehler bei negativem Betrag) | – | 2026-09-23-rl-37-zpo-kosten-bund-verfahrensart |
 | RV-29 | R | Erbteilung Rest (B3-07, B3-08, B3-09). Verzugszins (Art. 105 Abs. 1 OR, S3-a, B3-03, B3-04) und Teuerung (B3-06, AV-03, B3-05) erledigt RECHTSLOGIK (PR folgt); Ort (Posten): erbteilung.ts | Todesdatum ungeprüft; Urenkel | ja | – | 2026-09-23-rl-38-erbteilung-verzugszins-teuerung-rest |
 | RV-30 | R | Familienrecht-Vorlagen: volljährige Kinder im Sorge-Antrag, PartG-Frist 2 statt 1 Jahr; Ort (Posten): vorlagen/scheidungsklage.ts:208, scheidungsbegehren.ts:204, eheschutzgesuch.ts:244-251 | Kind geb. 2007 | ja | – | 2026-09-23-rl-40-familienrecht |
 | RV-31 | R | Vorlagen Gesellschaft/Prozess: Kapitalerhöhung dahingefallener Beschluss, Klagefrist mit BS-Feiertagen; Ort (Posten): vorlagen/kapitalerhoehung.ts:101, gruendungsunterlagen.ts:219, gruendungGmbhDokumente.ts:317-319 … | klageVereinfacht.ts:335 | ja | – | 2026-09-23-rl-41-vorlagen-gesellschaft-prozess |
@@ -352,6 +352,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-135 | N | Zuständigkeits-Rechner, Kosten VS ohne Streitwert: interner Vermerk «spätere Teilrevisionen nicht abgeglichen» sichtbar (Klasse RV-109) | zustaendigkeitKosten.ts:372 | ja | – | Gegenprüfung #1470, 25.12.2026 |
 | RV-136 | N | Golden ohne Betragsfall für VS über 1 Mio, VS Rechtsmittel sowie SG, AR und AI über 50 000; nur Unit-Tests decken diese Beträge | golden/lexmetrik-golden.json | ja | – | Gegenprüfung #1470, 25.12.2026 |
 | RV-140 | R | Verzugszins und Inkasso-Strecke: Teilzahlung oder Satzänderung mit leerem oder unmöglichem Datum gab CHF 0.00 mit Status ok; jetzt Meldung am Feld, kein Betrag | 10'000 zu 5 %, Mahnung 10.3.2025, Stichtag 10.9.2025: 0.00 statt 252.05 (bis und mit Stichtag) | erledigt RECHTSLOGIK (PR folgt) | – | Gegenprüfung #1474, 25.12.2026 |
+| RV-149 | R | Kaution vor Bundesgericht: Rechner wendet Art. 99 ZPO an (Gründe, Ausschluss Datenschutz); es gilt Art. 62 Abs. 2 BGG (SR 173.110, Fassung 1.4.2026): kein fester Wohnsitz in der Schweiz oder nachweislich zahlungsunfähig | prozesskosten.ts, `berechneSicherheitsleistung` (kennt die Instanz nicht; Aufruf im Formular); ProzesskostenForm.tsx:123: Schlichtung bleibt bei Wechsel auf Bundesgericht gewählt | ja | – | Bau RV-28, 25.12.2026 |
 | RV-141 | R | Mietrecht Zahlungsverzug: Kündigung vor Ablauf der Zahlungsfrist ergab ein Mietende (Zahlungsaufforderung 1.6., Zugang 10.6.2025: 31.07.2025 statt unwirksam); andere Sachen ohne Datum statt fristlos; falsche Partei wählbar | mietrecht.ts, Art. 257d OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
 | RV-142 | R | Mietrecht möbliertes Zimmer nicht als Wohnraum geführt (fristlos, 10 Tage, ohne Formular- und Anfechtungsfrist); Einstellplatz jetzt eigenes Objekt | mietrecht.ts, Art. 253a, 257d, 266l, 273 OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
 | RV-143 | R | Konsumgütermiete rechnete auch für Wohnungen (30 Tage) | mietrecht.ts, Art. 266k OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
