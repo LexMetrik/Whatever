@@ -191,6 +191,10 @@ describe('(d) der Fundstellen-Sprung läuft über den gemeinsamen Zeitplan', () 
     oben = -83; // gemessen: BGFA «Disziplin», 2. Fundstelle
     plaene[0]();
     expect(scrolls, 'Stelle hinter dem Kopf: die Nachschau holt sie zurück').toBeGreaterThan(nachSprung);
+    const nachKorrektur = scrolls;
+    oben = -780_431; // fremder Scroll aus Code (`leser-trefferliste-fusszeile`: ans Dokument-Ende)
+    plaene[0]();
+    expect(scrolls, 'weit weg: fremder Scroll, nicht zurückziehen').toBe(nachKorrektur);
   });
 
   it('die Nachschau schweigt, sobald der Leser selbst etwas tut; der Artikel-Sprung nicht; frei wird immer', async () => {

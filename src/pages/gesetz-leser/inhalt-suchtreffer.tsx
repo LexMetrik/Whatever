@@ -421,9 +421,15 @@ export function useSuchTreffer({
       // wandert: BGFA «Disziplin», 2. Fundstelle, 212 px → −83 px, also hinter den klebenden Kopf,
       // und dort blieb sie. Der gemeinsame Zeitplan sieht zweimal nach und scrollt nur, wenn die
       // Stelle nicht mehr zu sehen ist; hat der Leser inzwischen übernommen, gar nicht (`nachschau`).
+      // Liegt sie weiter als eine Bildhöhe weg, war es kein Schrumpfen, sondern ein fremder Scroll
+      // aus Code (derselbe Massstab wie beim Tieflink, `inhalt-hooks-tieflink`): dann bleibt es dabei.
       planeSprung?.(() => {
         const r = (ziel ?? el ?? lage).getBoundingClientRect();
-        if (r.top < landung || r.bottom > (sc ? sc.getBoundingClientRect().bottom : window.innerHeight)) scrolle();
+        const oben = sc ? sc.getBoundingClientRect().top : 0;
+        const unten = sc ? sc.getBoundingClientRect().bottom : window.innerHeight;
+        const bild = unten - oben;
+        const fremd = r.bottom < oben - bild || r.top > unten + bild;
+        if (!fremd && (r.top < landung || r.bottom > unten)) scrolle();
       }, true);
       blinkAus();
       art.classList.add('lc-ziel-blink');
