@@ -113,11 +113,14 @@ export function kagIstProbezeit(a: KagAntworten): boolean {
 
 // ── Gates (Spez. 1b/d) ──────────────────────────────────────────────────────
 
+export const KAG_NICHT_BERECHENBAR =
+  'Das Ende des Arbeitsverhältnisses ist mit diesen Angaben nicht berechenbar. Bitte die Daten und die abweichende Frist prüfen.';
+
 export type KagGateErgebnis = { blocker: string[]; warnungen: string[]; hinweise: string[] };
 
 export function pruefeKagGates(a: KagAntworten, engine: SperrfristenErgebnis | null, nichtBerechenbar = false): KagGateErgebnis {
   const blocker: string[] = [];
-  if (nichtBerechenbar) blocker.push('Das Ende des Arbeitsverhältnisses ist mit diesen Angaben nicht berechenbar. Bitte die Daten und die abweichende Frist prüfen.');
+  if (nichtBerechenbar) blocker.push(KAG_NICHT_BERECHENBAR);
   const warnungen: string[] = [];
   const hinweise: string[] = [
     // Befristung ist in dieser Maske bewusst KEIN Eingabepfad (Spez. G-Befristung).

@@ -1,6 +1,6 @@
 import { NormText } from '../components/NormText';
 import {
-  KAG_DEFAULTS, KAG_PROBEZEIT, kagZusammenstellen, pruefeKagGates, type KagAntworten, type KagProbezeit,
+  KAG_DEFAULTS, KAG_NICHT_BERECHENBAR, KAG_PROBEZEIT, kagZusammenstellen, pruefeKagGates, type KagAntworten, type KagProbezeit,
 } from '../lib/vorlagen/kuendigungArbeitgeber';
 import { KDG_ZUGANGS_HINWEIS } from '../lib/vorlagen/kuendigungGemeinsam';
 import type { PdfBanner } from '../lib/vorlagen/banner';
@@ -41,7 +41,8 @@ const BANNER_KAG: PdfBanner = {
 
 type KagZusammenstellung = ReturnType<typeof kagZusammenstellen>;
 
-function statusKachel(a: KagAntworten, engine: KagZusammenstellung['engine']) {
+function statusKachel(a: KagAntworten, { engine, nichtBerechenbar }: KagZusammenstellung) {
+  if (nichtBerechenbar) return <p role="alert" className="lc-notice text-body-s">{KAG_NICHT_BERECHENBAR}</p>;
   const nichtig = engine?.status === 'nichtig';
   return engine && istIsoDatum(a.zugangKuendigung) && (
     nichtig ? (
@@ -149,7 +150,7 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KagAntworten, KagZusammenstellung
             <ArbeitstageFeld wert={a.arbeitstageWoche} onChange={(t) => set('arbeitstageWoche', t)} />
           </Field>
         )}
-        {statusKachel(a, engine)}
+        {statusKachel(a, z)}
         {/* Prefill-Brücke 2.1c: derselbe Fall im Rechner (Zeitstrahl,
             Sperrtage-Kontingente, PDF-Rechenbericht) — Eingaben reisen mit. */}
         <p className="text-xs text-ink-500">
@@ -189,7 +190,7 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KagAntworten, KagZusammenstellung
           <input type="number" min={0} className={inputCls + ' num sm:max-w-[9rem]'} value={a.vaterschaftsurlaubResttage}
             onChange={(e) => set('vaterschaftsurlaubResttage', Math.max(0, Number(e.target.value)))} />
         </Field>
-        {statusKachel(a, engine)}
+        {statusKachel(a, z)}
         <div className="lc-notice text-body-s">{KDG_ZUGANGS_HINWEIS}</div>
       </div>
     );
