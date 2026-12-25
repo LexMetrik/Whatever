@@ -10,12 +10,10 @@ import { rechtsprechung } from '../data/verifikation';
 // Berechnungs- (Art. 132 i.V.m. 77/78) und Modifikationsregeln:
 // Stillstand (Art. 134) hängt gehemmte Tage hinten an, Unterbrechung
 // (Art. 135/137/138) setzt die Frist neu. Zwei-Fristen-Logik: relative und
-// absolute Frist laufen parallel; massgeblich ist grundsätzlich das frühere
-// Ende. Zwei Ausnahmen (Gegenprüfung 2026-07-02): (a) Urkunde/Urteil begründet
-// nach Art. 137 Abs. 2 OR eine SELBSTÄNDIGE 10-Jahres-Frist, die über die
-// absolute Frist hinausreichen kann; (b) eine rechtzeitige Klage/ein
-// Schlichtungsgesuch lässt nach Art. 138 Abs. 1 OR während des hängigen
-// Verfahrens AUCH die absolute Frist ruhen (kein Ablauf im Prozess).
+// absolute Frist laufen parallel; massgeblich ist das frühere Ende. Eine
+// Unterbrechung setzt BEIDE Fristen neu an (Beleg bei UNTERBRECHUNG_ABSOLUT);
+// Urkunde/Urteil ersetzt sie durch EINE Frist von zehn Jahren (Art. 137 Abs. 2 OR),
+// und eine hängige Klage lässt keine Frist ablaufen (Art. 138 Abs. 1 OR).
 //
 // Bewusst NICHT modelliert (Warnung/Annahme im Ergebnis): strafrechtliche
 // Längerfrist (Art. 60 Abs. 2, StGB-abhängig), Spezialgesetze (SVG, VG, PrHG),
@@ -35,9 +33,9 @@ export type VerjaehrungRegime =
   | 'bereicherung';   // Art. 67 Abs. 1: 3 Jahre ab Kenntnis / 10 Jahre ab Entstehung
 
 export type UnterbrechungsTyp =
-  | 'anerkennung'        // Art. 135 Ziff. 1 (formlos; z. B. Abschlagszahlung) → Ursprungsdauer
+  | 'anerkennung'        // Art. 135 Ziff. 1 (formlos; z. B. Abschlagszahlung) → gleiche Dauer wie zuvor
   | 'urkunde_urteil'     // Art. 137 Abs. 2: Anerkennung durch Urkunde / Urteil → stets 10 Jahre
-  | 'betreibungsakt'     // Art. 135 Ziff. 2 / 138 Abs. 2: jeder Betreibungsakt → Ursprungsdauer
+  | 'betreibungsakt'     // Art. 135 Ziff. 2 / 138 Abs. 2: jeder Betreibungsakt → gleiche Dauer wie zuvor
   | 'klage_schlichtung'; // Art. 135 Ziff. 2 / 138 Abs. 1: Hemmung bis Abschluss der Instanz
 
 export type Unterbrechung = {
@@ -67,7 +65,7 @@ export type VerjaehrungInput = {
 
 export type VerjaehrungErgebnis = Berechnungsergebnis & {
   relativEndeISO?: string;   // Ende der relativen/einheitlichen Frist (nach Modifikatoren)
-  absolutEndeISO?: string;   // Ende der absoluten Frist (falls Regime eine kennt)
+  absolutEndeISO?: string;   // Ende der absoluten Frist (falls Regime eine kennt; entfällt nach Art. 137 Abs. 2 OR)
   verjaehrungISO?: string;   // massgebliches Ende (frühere der beiden, werktagsverschoben)
   massgeblicheFrist?: 'relativ' | 'absolut'; // welche Frist das Ende bestimmt
   verjaehrtAmStichtag?: boolean;
@@ -76,12 +74,24 @@ export type VerjaehrungErgebnis = Berechnungsergebnis & {
    *  wirksamen Verzicht ausgeschlossen (Art. 141 Abs. 1 / 142 OR). */
   einredeAusgeschlossenAmStichtag?: boolean;
   gehemmtTage?: number;
+  /** Verjährt am Stichtag nur nach der gerechneten Lesart einer nicht geklärten Rechtsfrage;
+   *  nach der anderen nicht. `ergebnis` nennt beide Daten (§8). */
+  verdiktOffen?: true;
   /** Nur bei Altfällen (Fristbeginn vor 1.1.2020) der Regime mit Altrecht:
    *  welches Recht nach Art. 49 SchlT ZGB massgeblich ist. `bisheriges_recht`
    *  ⇒ verjaehrungISO IST das Altrecht-Ende; `unsicher` ⇒ Verdikt nicht
    *  eindeutig abbildbar (Ergebnis-Text + Warnung nennen beide Daten). */
   uebergangsrecht?: { art: 'bisheriges_recht' | 'neues_recht' | 'unsicher'; altrechtEndeISO: string };
 };
+
+/** Wovon die ausgewiesenen Fristen tatsächlich laufen (Eckdaten der Anzeige). `beginn` =
+ *  eingegebener Beginn, `neubeginn` = Unterbrechung bzw. Abschluss des Verfahrens,
+ *  `stillstand` = die Frist beginnt erst nach dem Stillstand (Art. 134 Abs. 2 OR). */
+export type Fristbeginn = { abISO: string; grund: 'beginn' | keyof typeof BEGINN_LABEL };
+/** `relativ`/`absolut` fehlen, solange ein Verfahren hängig ist. `stetsZehnJahre`: statt beider
+ *  Fristen läuft eine zehnjährige (Art. 137 Abs. 2 OR), ab `relativ`. */
+export type Fristbeginne = { relativ?: Fristbeginn; absolut?: Fristbeginn; stetsZehnJahre?: boolean };
+export const BEGINN_LABEL = { neubeginn: 'Neubeginn durch Unterbrechung', stillstand: 'Ende des Stillstands' } as const;
 
 // ─── Regime-Tabelle ─────────────────────────────────────────────────────────
 
@@ -217,25 +227,33 @@ function normalisiereStillstaende(stillstaende: Stillstand[]): { intervalle: Hem
   return { intervalle, verworfen: stillstaende.length - gueltig.length };
 }
 
-// Art. 134: Stillstands-Tage im Fenster (start, ende] zählen und hinten
-// anhängen; iterativ, weil das verlängerte Fenster weitere Hemmung erfassen kann.
-function mitStillstand(start: Date, ende0: Date, intervalle: HemmIntervall[]): { ende: Date; tage: number } {
-  let ende = ende0;
-  let gezaehlt = 0;
-  for (let i = 0; i < 24; i++) {
-    let tage = 0;
-    for (const s of intervalle) {
-      const a = isAfter(s.von, start) ? s.von : addDays(start, 1);
-      const b = isBefore(s.bis, ende) ? s.bis : ende;
-      const d = differenceInCalendarDays(b, a) + 1;
-      if (d > 0) tage += d;
-    }
-    if (tage <= gezaehlt) break;
-    ende = addDays(ende0, tage);
-    gezaehlt = tage;
+// Art. 134 OR. Steht die Verjährung schon an ihrem ersten Tag still, «beginnt» sie nicht
+// (Abs. 1) und nimmt ihren Anfang erst nach dem Stillstand (Abs. 2): die Jahresfrist zählt
+// ab dessen letztem Tag. Beginnt ein Stillstand später, aber spätestens am letzten Tag der
+// (bereits verlängerten) Frist, steht sie während seiner ganzen Dauer still; seine Tage
+// werden angehängt. Die Intervalle sind sortiert und disjunkt (normalisiereStillstaende):
+// ein Durchlauf genügt; er endet am ersten Stillstand nach Fristende. RV-165: vorher
+// Annäherung mit höchstens 24 Runden, die lange Stillstände still abschnitt.
+// `verlaengertAufWerktag` = andere Lesart zu RV-169, siehe LESARTEN.
+type Frist = { jahre: number; ab: Date; roh: Date; ende: Date; tage: number };
+function berechneFrist(
+  start: Date, jahre: number, intervalle: HemmIntervall[], kanton: Kanton, verlaengertAufWerktag: boolean,
+): Frist {
+  const ersterTag = addDays(start, 1);
+  const ab = intervalle.find((s) => !isAfter(s.von, ersterTag) && !isBefore(s.bis, ersterTag))?.bis ?? start;
+  const roh = rohesEnde(ab, jahre);
+  let ende = roh;
+  for (const s of intervalle) {
+    if (!isAfter(s.von, ab)) continue; // vor Fristbeginn vorbei oder schon in `ab` enthalten
+    const nachFristende = isAfter(s.von, ende);
+    if (nachFristende && !(verlaengertAufWerktag && !isAfter(s.von, werktagsEnde(ende, kanton)))) break; // Frist vorher abgelaufen
+    // Andere Lesart: die Frist selbst ist voll abgelaufen, still steht nur der auf den
+    // Werktag verschobene letzte Tag; er fällt auf den ersten Tag nach dem Stillstand.
+    ende = addDays(ende, differenceInCalendarDays(s.bis, nachFristende ? ende : s.von) + 1);
   }
-  return { ende, tage: gezaehlt };
+  return { jahre, ab, roh, ende, tage: differenceInCalendarDays(ab, start) + differenceInCalendarDays(ende, roh) };
 }
+const spaeter = (a: Date, b: Date): Date => (isAfter(a, b) ? a : b);
 
 // Art. 78 (über Art. 132 Abs. 2): Sonntag/Feiertag am Erfüllungsort → nächster
 // Werktag; der Samstag ist nach dem BG über den Fristenlauf an Samstagen gleichgestellt.
@@ -276,7 +294,7 @@ function pruefeAltrecht(
     gruende.push('Bei strafbarer Handlung galt schon nach bisherigem Recht die längere strafrechtliche Verjährung (aArt. 60 Abs. 2 OR); ob diese über den 1.1.2020 hinaus lief, ist StGB-abhängig und hier nicht berechnet.');
   }
   if (unterbrechungen.some((u) => { const d = parseISO(u.datum); return !isAfter(d, altEnde) && isBefore(d, grenze); })) {
-    gruende.push('Eine Unterbrechung vor dem 1.1.2020 setzte nach bisherigem Recht die bisherige (kürzere) Frist neu in Gang; ob diese vor dem 1.1.2020 ablief, bildet der Rechner nicht ab.');
+    gruende.push('Eine Unterbrechung vor dem 1.1.2020 setzte nach bisherigem Recht die bisherige Frist neu in Gang; ob diese vor dem 1.1.2020 ablief, bildet der Rechner nicht ab.');
   }
   if (eingetreten && hemmungen.some((h) => !isAfter(h.von, altEnde) && isAfter(h.bis, fruehesterBeginn))) {
     gruende.push('Ein Stillstand im Fristenlauf vor dem 1.1.2020 richtet sich nach dem bisherigen Katalog von Art. 134 OR (2020 erweitert) und ist hier nicht nach bisherigem Recht abgebildet.');
@@ -290,7 +308,124 @@ function pruefeAltrecht(
 
 // ─── Hauptfunktion ──────────────────────────────────────────────────────────
 
+// ── Unterbrechung und absolute Frist (RV-180, 25.12.2026) ──
+// Art. 135 und 137 Abs. 1 OR unterscheiden nicht zwischen relativer und absoluter Frist.
+// BGE 112 II 231 E. 3e/aa: die zehnjährige Frist von Art. 60 Abs. 1 OR kann unterbrochen
+// werden; «un nouveau délai de 10 ans commence alors à courir dès l'interruption». BGE 123 III
+// 213 E. 6a: ebenso, da es sich bei ihr, «beruhe sie auf Art. 127 OR, auf Art. 60 Abs. 1 OR oder
+// auf Art. 67 Abs. 1 OR», nicht um eine absolute Frist handelt. BGer 4C.298/2000 E. 4: ebenso
+// für die Betreibung (Art. 760 OR). Für die 20-jährige Frist (Art. 60 Abs. 1bis, 128a OR, seit
+// 2020) kein Entscheid gefunden; die Botschaft spricht sich gegen eine «Höchstfrist» aus, «die
+// weder gehemmt noch unterbrochen werden kann» (BBl 2014 235 S. 253).
+// Dauer: «de même durée que celui qui a été interrompu» (BGer 4A_671/2016 E. 2.4, zu einem
+// Schlichtungsgesuch). War es die zehnjährige nach Art. 137 Abs. 2 OR, sind es wieder zehn Jahre:
+// Folgerung aus Art. 137 OR, der Entscheid betrifft keine Urkunde und kein Urteil. Die relative Frist beginnt
+// nie vor der Kenntnis, die Frist nach Art. 127/128 OR nie vor der Fälligkeit (Art. 130 Abs. 1 OR).
+// Vorher kappte der Rechner eine spätere Frist an der ursprünglichen absoluten und liess nach
+// Urteil/Urkunde wieder die kurze Frist laufen: «verjährt» vor einer wirksamen Unterbrechung.
+const UNTERBRECHUNG_ABSOLUT =
+  'Die Unterbrechung setzt auch die absolute Frist neu in Gang, mit gleicher Dauer (Art. 135 und 137 Abs. 1 OR; BGE 112 II 231 E. 3e/aa und BGE 123 III 213 E. 6a zur zehnjährigen Frist nach Art. 60 und 67 OR).';
+const UNTERBRECHUNG_ABSOLUT_20 =
+  ' Für die 20-jährige Frist haben wir keinen Entscheid gefunden; die Botschaft spricht sich gegen eine Höchstfrist aus, die nicht unterbrochen werden kann (BBl 2014 235 S. 253).';
+const NACH_EINTRITT = ' liegt nach dem Verjährungseintritt (';
+
+// ── Nicht geklärte Rechtsfragen ──
+// Gerechnet wird das frühere Ende; nur wenn das Ergebnis davon abhängt, nennen Ergebnis und
+// Hinweis beide Daten (§8). OR, Fedlex SR 220, Fassung 1.10.2026:
+// https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de
+type Lesart = 'stillstandNachWochenende' | 'urkundeVorFaelligkeit' | 'laengereFristBleibt';
+const LESARTEN: { code: Lesart; frage: string; hinweis: (ende: string, anderesEnde: string) => string }[] = [
+  // RV-169: Fällt der letzte Tag auf Sa/So/Feiertag, gilt «als letzter Tag der Frist der
+  // nächstfolgende Werktag» (Art. 78 Abs. 1 i.V.m. Art. 132 Abs. 2 OR; Samstag: SR 173.110.3).
+  // Erfasst ein Stillstand, der erst nach dem rechnerischen Ende, aber spätestens an diesem
+  // Werktag beginnt, die Frist noch?
+  //  - Dafür: beendigt ist die Verjährung erst, «wenn der letzte Tag unbenützt verstrichen
+  //    ist» (Art. 132 Abs. 1 OR). Für Art. 45/46 BGG rechnet das Bundesgericht so: Sa 24.3.2018
+  //    → Mo 26.3. = erster Ferientag → Ende am Tag nach den Ferien (BGer 4A_193/2018 E. 1;
+  //    ebenso 4A_195/2016 E. 1.1, 4A_196/2016 E. 1.1).
+  //  - Dagegen: die Frist ist am Wochenende «streng genommen zweifellos schon» vollendet (BGE 42 II 331
+  //    S. 334, zur Klagefrist); Art. 78 OR hilft nur dem Handelnden über den Feiertag hinweg.
+  // Kein Entscheid zu dieser Frage gefunden (Volltextsuche entscheidsuche.ch, 25.12.2026).
+  {
+    code: 'stillstandNachWochenende',
+    frage: 'Zählt ein Stillstand, der erst nach dem rechnerischen Fristende am Wochenende oder Feiertag beginnt, {anders} (Art. 134 i.V.m. Art. 78 OR, siehe Hinweise).',
+    hinweis: (ende, anderesEnde) =>
+      'Stillstand kurz nach dem rechnerischen Fristende: Der letzte Tag fällt auf einen Samstag, Sonntag oder Feiertag; '
+      + 'als letzter Tag gilt der nächste Werktag (Art. 78 Abs. 1 i.V.m. Art. 132 Abs. 2 OR). Der Stillstand beginnt erst '
+      + `danach, aber spätestens an diesem Werktag. Berechnet ist das frühere Ende (${ende}): Der Stillstand wirkt nicht mehr. `
+      + 'Nach der anderen Lesart ist die Verjährung erst beendigt, wenn der verschobene letzte Tag unbenützt verstrichen ist '
+      + `(Art. 132 Abs. 1 OR), und der Stillstand erfasst sie noch (Art. 134 Abs. 1 OR); dann ${anderesEnde}. `
+      + 'Wir haben keinen Entscheid gefunden, der diese Frage für die Verjährung beantwortet. Bei der Frist für die Beschwerde '
+      + 'an das Bundesgericht liess es eine Frist, die an einem Samstag endete und deren nächster Werktag in die Gerichtsferien '
+      + 'fiel, erst nach den Ferien enden (BGer 4A_193/2018 E. 1).',
+  },
+  // RV-180: Nach fünf Jahren verjährende Forderungen fallen nur unter Art. 137 Abs. 2 OR, wenn
+  // sie beim Urteil schon fällig waren (BGer 5C.171/2000 E. 6a). Für die Urkunde kein Entscheid gefunden.
+  {
+    code: 'urkundeVorFaelligkeit',
+    frage: 'Gilt die zehnjährige Frist auch für eine Urkunde, die vor der Fälligkeit ausgestellt wurde, {anders} (Art. 137 Abs. 2 OR, siehe Hinweise).',
+    hinweis: (ende, anderesEnde) =>
+      'Urkunde vor der Fälligkeit: Für Forderungen mit fünfjähriger Frist gilt die zehnjährige Frist nach einem Urteil nur, '
+      + 'wenn sie im Zeitpunkt des Urteils schon fällig waren (BGer 5C.171/2000 E. 6a). Für die Anerkennung durch Urkunde haben '
+      + `wir keinen Entscheid gefunden; gerechnet ist gleich, das ergibt das frühere Ende (${ende}). `
+      + `Nach der anderen Lesart ${anderesEnde}.`,
+  },
+  // RV-180: BGer 5A_730/2018 E. 3.2.1 f.: zehn Jahre, «auch wenn die bisherige Frist kürzer oder
+  // länger war»; abweichende Lehre dort zitiert. Trifft nur zu, wenn die Kenntnis erst Jahre nach
+  // Urkunde/Urteil eintritt (Regime mit 20-jähriger absoluter Frist).
+  {
+    code: 'laengereFristBleibt',
+    frage: 'Verkürzen Urkunde oder Urteil eine längere Frist nicht auf zehn Jahre, {anders} (Art. 137 Abs. 2 OR, siehe Hinweise).',
+    hinweis: (ende, anderesEnde) =>
+      'Urkunde oder Urteil lange vor der Kenntnis des Schadens: Die neue Frist ist «stets die zehnjährige» (Art. 137 Abs. 2 OR), '
+      + `auch wenn die bisherige länger war (BGer 5A_730/2018 E. 3.2, zu einem Urteil); berechnet ist dieses Ende (${ende}). Nach `
+      + `der dort zitierten abweichenden Lehre bleibt die längere Frist; dann ${anderesEnde}.`,
+  },
+];
+
 export function berechneVerjaehrung(input: VerjaehrungInput): VerjaehrungErgebnis {
+  let ergebnis = rechne(input);
+  for (const { code, frage, hinweis } of LESARTEN) {
+    if (!ergebnis.verjaehrungISO) break;
+    if (code === 'stillstandNachWochenende' ? !input.stillstaende?.length : !input.unterbrechungen?.length) continue;
+    const andere = rechne(input, code);
+    if (andere.verjaehrungISO === ergebnis.verjaehrungISO) continue;
+    const ende = fmt(parseISO(ergebnis.verjaehrungISO));
+    const anderesEnde = andere.verjaehrungISO
+      ? `endet die Frist erst am ${fmt(parseISO(andere.verjaehrungISO))}`
+      : 'steht die Verjährung wegen des hängigen Verfahrens still';
+    const verdiktOffen = !!ergebnis.verjaehrtAmStichtag && !andere.verjaehrtAmStichtag;
+    const handeln = !ergebnis.verjaehrtAmStichtag
+      ? `Wer die Verjährung unterbrechen will, handelt sicherheitshalber bis ${ende}.`
+      : verdiktOffen
+        ? 'Am Stichtag ist das berechnete Ende vorbei; nach der anderen Lesart ist die Forderung noch nicht verjährt.'
+        : 'Am Stichtag ist die Frist nach beiden Lesarten abgelaufen.';
+    // «wirkungslos» gilt nur nach der gerechneten Lesart, wenn die andere die Handlung zulässt.
+    const warnungen = ergebnis.warnungen.map((w) => {
+      const [akt, rest] = w.split(NACH_EINTRITT);
+      return rest && !andere.warnungen.some((x) => x.startsWith(akt + NACH_EINTRITT))
+        ? `${w} Das gilt nur nach der hier gerechneten Lesart; nach der anderen ist die Handlung rechtzeitig.` : w;
+    });
+    ergebnis = {
+      ...ergebnis,
+      ergebnis: (verdiktOffen
+        ? ergebnis.ergebnis.replace(/^Verjährt:/, 'Verjährt nach der hier gerechneten Lesart, aber nicht geklärt:')
+        : ergebnis.ergebnis) + ` Nicht geklärt: ${frage.replace('{anders}', anderesEnde)}`,
+      warnungen: [`${hinweis(ende, anderesEnde)} ${handeln}`, ...warnungen],
+      ...(verdiktOffen ? { verdiktOffen: true as const } : {}),
+    };
+  }
+  return ergebnis;
+}
+
+/** Fristbeginne zum Ergebnis von `berechneVerjaehrung` (gleiche Eingabe, gleiche Rechnung). */
+export function fristbeginne(input: VerjaehrungInput): Fristbeginne {
+  const beginne: Fristbeginne = {};
+  rechne(input, undefined, beginne);
+  return beginne;
+}
+
+function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne = {}): VerjaehrungErgebnis {
   const R = REGIME[input.regime];
   const rechenweg: Rechenschritt[] = [];
   const annahmen: string[] = [];
@@ -355,229 +490,161 @@ export function berechneVerjaehrung(input: VerjaehrungInput): VerjaehrungErgebni
     .filter((u) => !isNaN(parseISO(u.datum).getTime()))
     .sort((a, b) => parseISO(a.datum).getTime() - parseISO(b.datum).getTime());
 
-  let segStart = beginn;
-  let segJahre = R.relativJahre;
+  const beginnAbs = R.absolutJahre != null ? parseISO(input.beginnAbsolut!) : null;
+  // Letzter Neubeginn (Unterbrechung bzw. Abschluss des Verfahrens); null = nie unterbrochen.
+  let neustart: Date | null = null;
+  // Forderung durch Urkunde anerkannt oder durch Urteil festgestellt (Art. 137 Abs. 2 OR):
+  // ab dann läuft statt relativer und absoluter Frist EINE Frist von zehn Jahren, auch nach
+  // jeder weiteren Unterbrechung (gleiche Dauer wie die unterbrochene Frist).
+  let titel = false;
   let offeneHemmungSeit: Date | null = null;
-  // Merkt, ob die zuletzt laufende Frist eine SELBSTÄNDIGE 10-Jahres-Frist nach
-  // Art. 137 Abs. 2 OR ist (Urkunde/Urteil → «stets die zehnjährige»); dann
-  // wird sie NICHT durch die ursprüngliche absolute Frist gekappt.
-  let letztFrist137II = false;
-  // Merkt, ob die letzte wirksame Unterbrechung die GANZE Verjährung neu
-  // ansetzt (Klage/Schlichtung Art. 138 Abs. 1 OR mit Abschluss, oder
-  // Urkunde/Urteil Art. 137 Abs. 2 OR) — dann kappt die ursprüngliche absolute
-  // Frist die neue Frist nicht. Anerkennung/Betreibungsakt (Art. 137 Abs. 1 OR)
-  // bleiben konservativ an der absoluten Frist gedeckelt (§8, doktrinell offen).
-  let letztUnterbrPrimaer = false;
-  let letztUnterbrDatum: Date | null = null;
+
+  const frist = (start: Date, jahre: number): Frist =>
+    berechneFrist(neustart ? spaeter(start, neustart) : start, jahre, hemmungen, input.kanton, lesart === 'stillstandNachWochenende');
+  const laufendeFristen = (): { relativ: Frist; absolut: Frist | null; massgeblich: 'relativ' | 'absolut' } => {
+    const relativ = frist(beginn, R.relativJahre);
+    const absolut = beginnAbs ? frist(beginnAbs, R.absolutJahre!) : null;
+    const absolutFrueher = absolut != null && isBefore(absolut.ende, relativ.ende);
+    if (titel) {
+      const zehn = frist(beginnAbs ?? beginn, 10);
+      if (lesart !== 'laengereFristBleibt' || !isAfter((absolutFrueher ? absolut : relativ).ende, zehn.ende)) {
+        return { relativ: zehn, absolut: null, massgeblich: 'relativ' };
+      }
+    }
+    return { relativ, absolut, massgeblich: absolutFrueher ? 'absolut' : 'relativ' };
+  };
+
+  const laufAb = (start: Date, f: Frist): Fristbeginn => ({
+    abISO: iso(f.ab),
+    grund: isAfter(f.ab, neustart ? spaeter(start, neustart) : start) ? 'stillstand'
+      : neustart && isAfter(neustart, start) ? 'neubeginn' : 'beginn',
+  });
+  const abText = (b: Fristbeginn, label: string): string => (b.grund === 'beginn' ? label : BEGINN_LABEL[b.grund]);
 
   for (const u of unterbrechungen) {
     const d = parseISO(u.datum);
-    const aktuellesEnde = mitStillstand(segStart, rohesEnde(segStart, segJahre), hemmungen).ende;
+    const laufend = laufendeFristen();
     // Bug-Check 10.6.2026 (HOCH, deklarierte fachliche Änderung): Fällt der
     // letzte Tag auf Sa/So/Feiertag, läuft die Frist erst am nächsten
     // Werktag ab (Art. 78 i.V.m. Art. 132 Abs. 2 OR) — eine Unterbrechung
-    // an DIESEM Werktag ist rechtzeitig. Vorher wurde gegen das rohe Ende
-    // verglichen und die rechtzeitige Handlung als wirkungslos verworfen,
-    // obwohl die Engine denselben Werktag als letzten Tag publiziert.
-    const wirksamBis = werktagsEnde(aktuellesEnde, input.kanton);
+    // an DIESEM Werktag ist rechtzeitig.
+    const wirksamBis = werktagsEnde(laufend[laufend.massgeblich]!.ende, input.kanton);
     if (isAfter(d, wirksamBis)) {
       warnungen.push(
-        `${TYP_LABEL[u.typ]} vom ${fmt(d)} liegt nach dem Verjährungseintritt (${fmt(wirksamBis)}) und bleibt wirkungslos – eine verjährte Forderung wird nicht wiederbelebt.`,
+        `${TYP_LABEL[u.typ]} vom ${fmt(d)}${NACH_EINTRITT}${fmt(wirksamBis)}) und bleibt wirkungslos – eine verjährte Forderung wird nicht wiederbelebt.`,
       );
       continue;
     }
-    if (u.typ === 'klage_schlichtung') {
-      // Plausibilität: Abschluss kann nicht vor der Unterbrechung liegen
-      if (u.prozessEnde) {
-        const pe = parseISO(u.prozessEnde);
-        if (isNaN(pe.getTime()) || isBefore(pe, d)) {
-          warnungen.push(
-            `Abschlussdatum ${isNaN(pe.getTime()) ? '(ungültig)' : fmt(pe)} der Unterbrechung vom ${fmt(d)} liegt vor der Unterbrechung oder ist ungültig – der Eintrag bleibt unberücksichtigt.`,
-          );
-          continue;
-        }
-      }
-      if (!u.prozessEnde) {
-        offeneHemmungSeit = d;
-        rechenweg.push({
-          beschreibung: `Unterbrechung – ${TYP_LABEL.klage_schlichtung}`,
-          zwischenergebnis: `Am ${fmt(d)} unterbrochen; der Rechtsstreit ist noch nicht abgeschlossen – die Verjährung beginnt erst mit dem Abschluss vor der befassten Instanz neu zu laufen (Ausschöpfung des Instanzenzugs).`,
-          normen: [N_135, N_138_1],
-          rechtsprechung: [rechtsprechung('BGE_147_III_419')],
-        });
-        break;
-      }
-      const ende = parseISO(u.prozessEnde);
-      segStart = ende;
-      segJahre = u.mitUrteil ? 10 : R.relativJahre;
-      letztFrist137II = !!u.mitUrteil; // Abschluss durch Urteil → Art. 137 Abs. 2 OR
-      // Art. 138 Abs. 1 OR: Die Klage unterbricht die GANZE Verjährung neu →
-      // die neue Frist wird nicht an der alten absoluten Frist gekappt.
-      letztUnterbrPrimaer = true;
-      letztUnterbrDatum = d;
+    const abschluss = u.typ === 'klage_schlichtung' && u.prozessEnde ? parseISO(u.prozessEnde) : null;
+    // Plausibilität: Abschluss kann nicht vor der Unterbrechung liegen
+    if (abschluss && (isNaN(abschluss.getTime()) || isBefore(abschluss, d))) {
+      warnungen.push(
+        `Abschlussdatum ${isNaN(abschluss.getTime()) ? '(ungültig)' : fmt(abschluss)} der Unterbrechung vom ${fmt(d)} liegt vor der Unterbrechung oder ist ungültig – der Eintrag bleibt unberücksichtigt.`,
+      );
+      continue;
+    }
+    if (u.typ === 'klage_schlichtung' && !abschluss) {
+      offeneHemmungSeit = d;
       rechenweg.push({
         beschreibung: `Unterbrechung – ${TYP_LABEL.klage_schlichtung}`,
-        zwischenergebnis: `Am ${fmt(d)} unterbrochen (Postaufgabe genügt); während des Verfahrens stand die Verjährung still. Mit Abschluss vor der befassten Instanz am ${fmt(ende)} beginnt eine neue Frist von ${segJahre} Jahren${u.mitUrteil ? ' (gerichtliche Feststellung, Art. 137 Abs. 2 OR)' : ''}.`,
-        normen: u.mitUrteil ? [N_135, N_138_1, N_137_2] : [N_135, N_138_1, N_137_1],
-        rechtsprechung: [rechtsprechung('BGE_147_III_419'), rechtsprechung('BGE_114_II_335')],
+        zwischenergebnis: `Am ${fmt(d)} unterbrochen; der Rechtsstreit ist noch nicht abgeschlossen – die Verjährung beginnt erst mit dem Abschluss vor der befassten Instanz neu zu laufen (Ausschöpfung des Instanzenzugs).`,
+        normen: [N_135, N_138_1],
+        rechtsprechung: [rechtsprechung('BGE_147_III_419')],
       });
-    } else {
-      segStart = d;
-      segJahre = u.typ === 'urkunde_urteil' ? 10 : R.relativJahre;
-      letztFrist137II = u.typ === 'urkunde_urteil'; // Art. 137 Abs. 2 OR: stets 10 Jahre
-      // Urkunde/Urteil setzt selbständig neu an; Anerkennung/Betreibungsakt
-      // bleiben konservativ an der absoluten Frist gedeckelt.
-      letztUnterbrPrimaer = u.typ === 'urkunde_urteil';
-      letztUnterbrDatum = d;
-      rechenweg.push({
-        beschreibung: `Unterbrechung – ${TYP_LABEL[u.typ]}`,
-        zwischenergebnis: `Am ${fmt(d)} unterbrochen; die Verjährung beginnt neu mit einer Frist von ${segJahre} Jahren${u.typ === 'urkunde_urteil' ? ' (stets 10 Jahre, Art. 137 Abs. 2 OR)' : ''}.`,
-        normen: u.typ === 'urkunde_urteil' ? [N_135, N_137_2] : u.typ === 'betreibungsakt' ? [N_135, N_138_2, N_137_1] : [N_135, N_137_1],
-      });
+      break;
     }
+    // Während eines hängigen Verfahrens beginnt die Frist erst mit dessen Abschluss
+    // (Art. 138 Abs. 1 OR); eine Handlung in dieser Zeit verlegt den Beginn nicht vor.
+    const wirkungAb: Date = abschluss ?? d;
+    neustart = neustart ? spaeter(neustart, wirkungAb) : wirkungAb;
+    const stelltFest = u.typ === 'urkunde_urteil' || (abschluss != null && !!u.mitUrteil);
+    // Fünfjährige Frist: Art. 137 Abs. 2 OR nur für bereits fällige Forderungen (siehe LESARTEN).
+    const vorFaelligkeit = input.regime === 'kurz' && isBefore(wirkungAb, beginn);
+    if (stelltFest && (!vorFaelligkeit || (u.typ === 'urkunde_urteil' && lesart === 'urkundeVorFaelligkeit'))) titel = true;
+
+    const jahre = titel ? 10 : R.relativJahre;
+    const beide = beginnAbs && !titel; // relative und absolute Frist beginnen neu
+    const zusatz = [
+      titel && !stelltFest ? ' Die Forderung ist schon durch Urkunde oder Urteil festgestellt; die neue Frist dauert wieder 10 Jahre (Art. 137 OR).' : '',
+      stelltFest && !titel ? ` Die Forderung war noch nicht fällig; es bleibt bei der Frist von ${R.relativJahre} Jahren.` : '',
+      isAfter(neustart, wirkungAb) ? ` Das zuvor eingeleitete Verfahren ist erst am ${fmt(neustart)} abgeschlossen; die Frist beginnt erst dann (Art. 138 Abs. 1 OR).` : '',
+      !beginnAbs && isBefore(neustart, beginn) ? ` Vor der Fälligkeit (${fmt(beginn)}) läuft keine Verjährung; die Frist beginnt erst dann (Art. 130 Abs. 1 OR).` : '',
+      beide && isBefore(neustart, beginn) ? ` Die relative Frist beginnt erst mit der Kenntnis (${fmt(beginn)}).` : '',
+    ].join('');
+    rechenweg.push(abschluss
+      ? {
+        beschreibung: `Unterbrechung – ${TYP_LABEL.klage_schlichtung}`,
+        zwischenergebnis: `Am ${fmt(d)} unterbrochen (Postaufgabe genügt); während des Verfahrens stand die Verjährung still. Mit Abschluss vor der befassten Instanz am ${fmt(abschluss)} ${
+          beide ? `beginnen die relative Frist von ${jahre} Jahren und die absolute Frist von ${R.absolutJahre} Jahren neu` : `beginnt eine neue Frist von ${jahre} Jahren`}${
+          stelltFest && titel ? ' (gerichtliche Feststellung, Art. 137 Abs. 2 OR)' : ''}.${zusatz}`,
+        normen: titel ? [N_135, N_138_1, N_137_2] : [N_135, N_138_1, N_137_1],
+        rechtsprechung: [rechtsprechung('BGE_147_III_419'), rechtsprechung('BGE_114_II_335')],
+      }
+      : {
+        beschreibung: `Unterbrechung – ${TYP_LABEL[u.typ]}`,
+        zwischenergebnis: `Am ${fmt(d)} unterbrochen; ${
+          beide ? `die relative Frist von ${jahre} Jahren und die absolute Frist von ${R.absolutJahre} Jahren beginnen neu` : `die Verjährung beginnt neu mit einer Frist von ${jahre} Jahren`}${
+          stelltFest && titel ? ' (stets 10 Jahre, Art. 137 Abs. 2 OR)' : ''}.${zusatz}`,
+        normen: [N_135, ...(u.typ === 'betreibungsakt' ? [N_138_2] : []), titel ? N_137_2 : N_137_1],
+      });
   }
 
-  // ── Fristende der laufenden (letzten) Frist inkl. Stillstand ──
+  // ── Fristende der laufenden Frist(en) inkl. Stillstand; massgeblich ist das frühere Ende ──
   let relativEnde: Date | null = null;
+  let absolutEnde: Date | null = null;
   let gehemmtTage = 0;
+  let verjaehrung: Date | null = null; // null = steht prozessbedingt still
+  let massgeblicheFrist: 'relativ' | 'absolut' | undefined;
+  beginne.stetsZehnJahre = titel;
   if (!offeneHemmungSeit) {
-    const roh = rohesEnde(segStart, segJahre);
-    const st = mitStillstand(segStart, roh, hemmungen);
-    relativEnde = st.ende;
-    gehemmtTage = st.tage;
+    const { relativ, absolut, massgeblich } = laufendeFristen();
+    relativEnde = relativ.ende;
+    gehemmtTage = relativ.tage;
+    massgeblicheFrist = massgeblich;
+    beginne.relativ = laufAb(titel && beginnAbs ? beginnAbs : beginn, relativ);
+    const angehaengt = differenceInCalendarDays(relativ.ende, relativ.roh);
+    const beginntSpaeter = relativ.tage > angehaengt
+      ? `Am ersten Tag der Frist steht die Verjährung still; sie beginnt erst nach dem Ende des Stillstands am ${fmt(relativ.ab)} (Art. 134 OR). ` : '';
     rechenweg.push({
       beschreibung: 'Fristende der laufenden Frist (Art. 132 OR)',
-      zwischenergebnis: `${segJahre} Jahre ab ${fmt(segStart)} → Ende am zahlengleichen Tag: ${fmt(roh)}${
-        st.tage > 0 ? `; zuzüglich ${st.tage} stillgestandene Tage (Art. 134 OR) → ${fmt(st.ende)}` : ''}.`,
-      normen: st.tage > 0 ? [N_132, N_134] : [N_132],
+      zwischenergebnis: `${beginntSpaeter}${relativ.jahre} Jahre ab ${fmt(relativ.ab)} → Ende am zahlengleichen Tag: ${fmt(relativ.roh)}${
+        angehaengt > 0 ? `; zuzüglich ${angehaengt} stillgestandene Tage (Art. 134 OR) → ${fmt(relativ.ende)}` : ''}.`,
+      normen: relativ.tage > 0 ? [N_132, N_134] : [N_132],
     });
-  }
-
-  // ── Absolute Frist (parallel) ──
-  let absolutEnde: Date | null = null;
-  if (R.absolutJahre != null && input.beginnAbsolut) {
-    const aStart = parseISO(input.beginnAbsolut);
-    const roh = rohesEnde(aStart, R.absolutJahre);
-    const st = mitStillstand(aStart, roh, hemmungen);
-    absolutEnde = st.ende;
-    rechenweg.push({
-      beschreibung: 'Absolute Frist',
-      zwischenergebnis: `${R.absolutJahre} Jahre ab ${R.absolutLabel} (${fmt(aStart)}) → ${fmt(st.ende)}${
-        st.tage > 0 ? ` (inkl. ${st.tage} stillgestandene Tage)` : ''}. Sie läuft unabhängig von Kenntnis und Schadenseintritt.`,
-      normen: R.normen,
-      rechtsprechung: input.regime === 'delikt' || input.regime === 'delikt_person'
-        ? [rechtsprechung('BGE_146_III_25')] : undefined,
-    });
-    if (unterbrechungen.length > 0 && relativEnde && isAfter(relativEnde, absolutEnde)) {
-      const absWirksam = werktagsEnde(absolutEnde, input.kanton);
-      const primaerRechtzeitig = letztUnterbrPrimaer && letztUnterbrDatum != null
-        && !isAfter(letztUnterbrDatum, absWirksam);
-      if (primaerRechtzeitig && letztFrist137II) {
-        // Gegenprüfung 2026-07-02 (Art. 137 Abs. 2 OR, «... so ist die neue
-        // Verjährungsfrist STETS die zehnjährige»; Fedlex SR 220, Stand
-        // 1.1.2026, https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de):
-        // Die durch Urkunde-Anerkennung oder gerichtliche Feststellung
-        // begründete 10-Jahres-Frist ist SELBSTÄNDIG und läuft ab dem Titel;
-        // sie wird NICHT durch die ursprüngliche absolute Frist (Art. 60/67 OR)
-        // gekappt und kann über diese hinausreichen (h.L. zum «stets»-Wortlaut
-        // des Art. 137 Abs. 2 OR; ein einschlägiger BGE-Beleg ist offen und
-        // fachlich zu ergänzen — QS-GP-Gegenprüfung 2.7.2026).
-        // Zuvor überstimmte das «konservative» Kappen den «stets»-Wortlaut und
-        // erzeugte ein falsches «verjährt»-Verdikt für titulierte Forderungen.
-        annahmen.push(
-          `Die durch Anerkennung mit Urkunde bzw. gerichtliche Feststellung begründete Frist ist nach Art. 137 Abs. 2 OR stets zehnjährig und selbständig; sie reicht über die ursprüngliche absolute Frist (${fmt(absWirksam)}) hinaus und ist massgeblich (${fmt(werktagsEnde(relativEnde, input.kanton))}).`,
-        );
-      } else if (primaerRechtzeitig) {
-        // Klage/Schlichtung ohne Urteil (Art. 138 Abs. 1 OR): Die rechtzeitige
-        // Unterbrechung erfasst die GANZE Verjährung; mit Abschluss vor der
-        // befassten Instanz beginnt die (auch die absolute) Frist neu. Die neue
-        // Frist wird daher nicht an der ursprünglichen absoluten Frist gekappt.
-        annahmen.push(
-          `Die rechtzeitige Klage/das Schlichtungsgesuch (Art. 138 Abs. 1 OR) unterbricht die gesamte Verjährung; nach Abschluss läuft die neu angesetzte Frist über die ursprüngliche absolute Frist (${fmt(absWirksam)}) hinaus und ist massgeblich (${fmt(werktagsEnde(relativEnde, input.kanton))}).`,
-        );
-      } else {
-        // anerkennung / betreibungsakt (Art. 137 Abs. 1 OR): Ob solche
-        // Unterbrechungshandlungen die absolute Höchstfrist (Art. 60/67 OR)
-        // überschreiten können, ist höchstrichterlich nicht entschieden; die
-        // frühere Behauptung «für Art. 67 OR gesichert» war unbelegt
-        // (Gegenprüfung 2026-07-02: kein BGE erklärt die absolute
-        // Bereicherungsfrist für unterbrechungsfest). Konservativ wird das
-        // frühere (absolute) Datum ausgewiesen und die Annahme offengelegt (§8).
-        annahmen.push(
-          'Konservative Annahme: Die durch formlose Anerkennung oder Betreibungsakt (Art. 137 Abs. 1 OR) neu angesetzte Frist wird hier durch die absolute Frist (Art. 60/67 OR) begrenzt. Ob die absolute Höchstfrist durch solche Unterbrechungshandlungen überschritten werden kann, ist nicht höchstrichterlich geklärt – ausgewiesen wird das frühere (absolute) Datum; im Einzelfall fachlich zu prüfen.',
-        );
-      }
+    if (absolut) {
+      absolutEnde = absolut.ende;
+      beginne.absolut = laufAb(beginnAbs!, absolut);
+      const absolutTage = differenceInCalendarDays(absolut.ende, absolut.roh);
+      rechenweg.push({
+        beschreibung: 'Absolute Frist',
+        zwischenergebnis: `${R.absolutJahre} Jahre ab ${abText(beginne.absolut, R.absolutLabel!)} (${fmt(absolut.ab)}) → ${fmt(absolut.ende)}${
+          absolutTage > 0 ? ` (inkl. ${absolutTage} stillgestandene Tage)` : ''}. Sie läuft unabhängig von Kenntnis und Schadenseintritt.`,
+        normen: R.normen,
+        rechtsprechung: input.regime === 'delikt' || input.regime === 'delikt_person'
+          ? [rechtsprechung('BGE_146_III_25')] : undefined,
+      });
+      if (neustart) annahmen.push(UNTERBRECHUNG_ABSOLUT + (R.absolutJahre === 20 ? UNTERBRECHUNG_ABSOLUT_20 : ''));
+    } else if (beginnAbs) {
+      annahmen.push(
+        'Nach Anerkennung durch Urkunde oder Feststellung durch Urteil ist die neue Frist stets die zehnjährige (Art. 137 Abs. 2 OR); sie tritt an die Stelle der relativen und der absoluten Frist.',
+      );
     }
-  }
-
-  // ── Massgebliches Ende: frühere der beiden Fristen, werktagsverschoben ──
-  let verjaehrung: Date | null = null;
-  let massgeblicheFrist: 'relativ' | 'absolut' | undefined;
-  if (offeneHemmungSeit) {
-    // Art. 138 Abs. 1 OR (Fedlex SR 220, Stand 1.1.2026): Die rechtzeitige Klage/
-    // das Schlichtungsgesuch unterbricht die GANZE Verjährung; die Frist beginnt
-    // erst mit Abschluss vor der befassten Instanz neu. Während des hängigen
-    // Verfahrens ruht damit AUCH die absolute Frist – ein Fristablauf ist
-    // ausgeschlossen (Gegenprüfung 2026-07-02: zuvor lief die absolute Frist
-    // scheinbar weiter und meldete «verjährt» mitten im Prozess). Nur wenn die
-    // Unterbrechung erst NACH Ablauf der absoluten Frist erfolgte, ist sie
-    // verspätet und die absolute Frist bleibt massgeblich.
-    const absWirksam = absolutEnde ? werktagsEnde(absolutEnde, input.kanton) : null;
-    if (absWirksam && isAfter(offeneHemmungSeit, absWirksam)) {
-      verjaehrung = absolutEnde;
-      massgeblicheFrist = 'absolut';
-    } else {
-      verjaehrung = null; // steht prozessbedingt vollständig still
-      massgeblicheFrist = undefined;
-    }
-  } else if (relativEnde) {
-    // Eine Klage/ein Schlichtungsgesuch (Art. 138 Abs. 1 OR) oder Urkunde/Urteil
-    // (Art. 137 Abs. 2 OR) setzt die GANZE Verjährung neu an — die neue Frist
-    // wird nicht an der ursprünglichen absoluten Frist gekappt, SOFERN die
-    // Unterbrechung noch vor deren Ablauf erfolgte (sonst war die Forderung
-    // bereits verjährt und die Handlung wirkungslos).
-    const absWirksam = absolutEnde ? werktagsEnde(absolutEnde, input.kanton) : null;
-    const primaerRechtzeitig = letztUnterbrPrimaer && letztUnterbrDatum != null
-      && (absWirksam == null || !isAfter(letztUnterbrDatum, absWirksam));
-    if (absolutEnde && isBefore(absolutEnde, relativEnde) && !primaerRechtzeitig) {
-      verjaehrung = absolutEnde;
-      massgeblicheFrist = 'absolut';
-    } else {
-      verjaehrung = relativEnde;
-      massgeblicheFrist = 'relativ';
-    }
-  }
-
-  // Expliziter Vergleichsschritt, sobald beide Fristen parallel laufen
-  if (relativEnde && absolutEnde) {
-    // Neu angesetzte Frist reicht über die absolute hinaus und ist dennoch
-    // massgeblich (Art. 137 Abs. 2 / 138 Abs. 1 OR – keine Kappung).
-    const neuFristUeberAbsolut = massgeblicheFrist === 'relativ' && isAfter(relativEnde, absolutEnde);
-    rechenweg.push({
-      beschreibung: 'Massgebliches Fristende – relative vs. absolute Frist',
-      zwischenergebnis: neuFristUeberAbsolut
-        ? `Relative (neu angesetzte) Frist endet am ${fmt(relativEnde)}, ursprüngliche absolute Frist am ${fmt(absolutEnde)}. ` +
-          `${letztFrist137II
-            ? 'Die durch Urkunde/Urteil begründete Frist ist nach Art. 137 Abs. 2 OR stets zehnjährig und selbständig'
-            : 'Die durch rechtzeitige Klage/Schlichtung neu angesetzte Frist (Art. 138 Abs. 1 OR) erfasst die gesamte Verjährung'}; ` +
-          `sie läuft über die ursprüngliche absolute Frist hinaus und ist massgeblich (${fmt(verjaehrung!)}).`
-        : `Relative Frist endet am ${fmt(relativEnde)}, absolute Frist am ${fmt(absolutEnde)}. ` +
-          `Massgeblich ist das frühere Ende – hier die ${massgeblicheFrist === 'absolut' ? 'absolute' : 'relative'} Frist (${fmt(verjaehrung!)}). ` +
+    verjaehrung = massgeblich === 'absolut' ? absolut!.ende : relativ.ende;
+    // Expliziter Vergleichsschritt, sobald beide Fristen parallel laufen
+    if (absolut) {
+      rechenweg.push({
+        beschreibung: 'Massgebliches Fristende – relative vs. absolute Frist',
+        zwischenergebnis: `Relative Frist endet am ${fmt(relativ.ende)}, absolute Frist am ${fmt(absolut.ende)}. ` +
+          `Massgeblich ist das frühere Ende – hier die ${massgeblich === 'absolut' ? 'absolute' : 'relative'} Frist (${fmt(verjaehrung)}). ` +
           'Die relative Frist kann nie über die absolute hinauslaufen.',
-      normen: neuFristUeberAbsolut ? [...R.normen, letztFrist137II ? N_137_2 : N_138_1] : R.normen,
-    });
-  } else if (offeneHemmungSeit && absolutEnde) {
-    const verspaetet = massgeblicheFrist === 'absolut';
+        normen: R.normen,
+      });
+    }
+  } else if (beginnAbs) {
     rechenweg.push({
-      beschreibung: verspaetet
-        ? 'Massgebliches Fristende – absolute Frist bereits abgelaufen'
-        : 'Fristenlauf während des hängigen Verfahrens (Art. 138 Abs. 1 OR)',
-      zwischenergebnis: verspaetet
-        ? `Die Unterbrechung vom ${fmt(offeneHemmungSeit)} erfolgte erst nach Ablauf der absoluten Frist ` +
-          `(${fmt(werktagsEnde(absolutEnde, input.kanton))}) und ist verspätet; die absolute Frist bleibt massgeblich.`
-        : `Die rechtzeitige Klage/das Schlichtungsgesuch unterbricht die GANZE Verjährung: Während des hängigen Verfahrens ruht ` +
-          `auch die absolute Frist (${fmt(werktagsEnde(absolutEnde, input.kanton))}); ein Fristablauf ist bis zum Abschluss vor der ` +
-          `befassten Instanz ausgeschlossen (Art. 138 Abs. 1 OR).`,
+      beschreibung: 'Fristenlauf während des hängigen Verfahrens (Art. 138 Abs. 1 OR)',
+      zwischenergebnis: 'Die rechtzeitige Klage/das Schlichtungsgesuch unterbricht die GANZE Verjährung: Während des hängigen Verfahrens ruht ' +
+        'auch die absolute Frist; ein Fristablauf ist bis zum Abschluss vor der befassten Instanz ausgeschlossen (Art. 138 Abs. 1 OR).',
       normen: [...R.normen, N_138_1],
       rechtsprechung: [rechtsprechung('BGE_147_III_419')],
     });
@@ -633,13 +700,14 @@ export function berechneVerjaehrung(input: VerjaehrungInput): VerjaehrungErgebni
 
   // ── Ergebnis am Stichtag ──
   const verjaehrt = verschoben ? isAfter(stichtag, verschoben) : false;
+  const unsicher = ue?.art === 'unsicher';
   rechenweg.push({
     beschreibung: 'Ergebnis am Stichtag (Art. 142 OR)',
-    zwischenergebnis: verschoben
+    zwischenergebnis: (unsicher ? 'Nur nach neuem Recht gerechnet; ob es gilt, ist unsicher (Art. 49 SchlT ZGB): ' : '') + (verschoben
       ? verjaehrt
         ? `Am Stichtag ${fmt(stichtag)} ist die Forderung verjährt (letzter Tag: ${fmt(verschoben)}). Die Verjährung wird nur auf Einrede hin beachtet; die Forderung besteht als Naturalobligation weiter.`
         : `Am Stichtag ${fmt(stichtag)} ist die Forderung nicht verjährt; die Verjährung tritt mit unbenütztem Ablauf des ${fmt(verschoben)} ein.`
-      : `Die Verjährung steht seit ${fmt(offeneHemmungSeit!)} prozessbedingt still (Art. 138 Abs. 1 OR); während des Verfahrens ruht auch eine allfällige absolute Frist – ein Fristende lässt sich erst nach dessen Abschluss bestimmen.`,
+      : `Die Verjährung steht seit ${fmt(offeneHemmungSeit!)} prozessbedingt still (Art. 138 Abs. 1 OR); während des Verfahrens ruht auch eine allfällige absolute Frist – ein Fristende lässt sich erst nach dessen Abschluss bestimmen.`),
     normen: [N_142],
   });
 
@@ -768,24 +836,23 @@ export function berechneVerjaehrung(input: VerjaehrungInput): VerjaehrungErgebni
     N_142,
   ];
 
-  // Bei Zwei-Fristen-Regimes die massgebliche Frist im Ergebnis benennen.
-  // Reicht die durch Unterbrechung neu angesetzte Frist über die absolute Frist
-  // hinaus (Art. 137 Abs. 2 / 138 Abs. 1 OR), ist NICHT mehr die ursprüngliche
-  // «relative Frist (X Jahre ab Kenntnis)» massgeblich, sondern die neue Frist –
-  // sonst widerspräche die Zusammenfassung dem korrigierten Verdikt (§8).
-  const neuAngesetztMassgeblich = massgeblicheFrist === 'relativ' && relativEnde != null
-    && absolutEnde != null && isAfter(relativEnde, absolutEnde);
+  // Bei Zwei-Fristen-Regimes die massgebliche Frist im Ergebnis benennen; nach einer
+  // Unterbrechung läuft sie nicht mehr ab Kenntnis bzw. Verhalten (§8).
   const fristZusatz = R.absolutJahre != null && massgeblicheFrist
-    ? neuAngesetztMassgeblich
-      ? ` Massgeblich ist die durch Unterbrechung neu angesetzte Frist (${letztFrist137II ? 'stets 10 Jahre, Art. 137 Abs. 2 OR' : 'Neubeginn nach Art. 138 Abs. 1 OR'}), die über die absolute Frist hinausreicht.`
-      : ` Massgeblich ist die ${massgeblicheFrist === 'absolut' ? `absolute Frist (${R.absolutJahre} Jahre ab ${R.absolutLabel})` : `relative Frist (${R.relativJahre} Jahre ab ${R.beginnLabel})`}.`
+    ? !beginne.absolut
+      ? ' Massgeblich ist die durch Unterbrechung neu angesetzte Frist (stets 10 Jahre, Art. 137 Abs. 2 OR).'
+      : ` Massgeblich ist die ${massgeblicheFrist === 'absolut'
+        ? `absolute Frist (${R.absolutJahre} Jahre ab ${abText(beginne.absolut, R.absolutLabel!)})`
+        : `relative Frist (${R.relativJahre} Jahre ab ${abText(beginne.relativ!, R.beginnLabel)})`}.`
     : '';
+  // RV-182: Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet (§8).
+  const altOhne = [unterbrechungen.length > 0 && 'Unterbrechung', hemmungen.length > 0 && 'Stillstand'].filter(Boolean).join(' und ');
   const ergebnisText = ue?.art === 'bisheriges_recht' && verschoben
     ? verjaehrt
       ? `Verjährt nach bisherigem Recht (Art. 49 Abs. 1 SchlT ZGB): Die Verjährung ist nach bisherigem Recht (${ue.norm}) mit Ablauf des ${fmt(verschoben)} eingetreten, also vor Inkrafttreten der Revision am 01.01.2020; die längeren neuen Fristen gelten nicht (Stichtag ${fmt(stichtag)}).${verzichtZusatzVerjaehrt}`
       : `Nicht verjährt am Stichtag ${fmt(stichtag)}: Nach bisherigem Recht (${ue.norm}) tritt die Verjährung mit unbenütztem Ablauf des ${fmt(verschoben)} ein, also vor dem 01.01.2020; die längeren neuen Fristen gelten nicht (Art. 49 Abs. 1 SchlT ZGB).`
     : ue?.art === 'unsicher'
-      ? `Unsicher (Übergangsrecht, Art. 49 SchlT ZGB): Ende nach bisherigem Recht (${ue.norm}) ${fmt(ue.altEnde)}; Ende nach neuem Recht ${verschoben ? fmt(verschoben) : 'offen (Verfahren hängig)'}. ${ue.grund} Ergebnis fachlich prüfen.`
+      ? `Unsicher (Übergangsrecht, Art. 49 SchlT ZGB): Ende nach bisherigem Recht (${ue.norm}) ${fmt(ue.altEnde)}${altOhne ? ` (ohne ${altOhne} gerechnet)` : ''}; Ende nach neuem Recht ${verschoben ? fmt(verschoben) : 'offen (Verfahren hängig)'}. ${ue.grund} Ergebnis fachlich prüfen.`
       : verschoben
     ? verjaehrt
       ? `Verjährt: Die Verjährung ist mit Ablauf des ${fmt(verschoben)} eingetreten (Stichtag ${fmt(stichtag)}).${fristZusatz}${verzichtZusatzVerjaehrt}`
