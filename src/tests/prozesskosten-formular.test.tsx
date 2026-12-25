@@ -173,12 +173,12 @@ describe('Prozesskosten: Instanzenzug, BGG-Texte, Staatsverträge (RV-170, RV-17
   it('Schlichtung offen: beide Summen auf Karte und im PDF; Gewaltschutz: keine Stufe Schlichtung', async () => {
     await oeffnen(<ProzesskostenForm />, '?kt=ZH&sw=50000');
     await klick('Gesamtkosten über den Instanzenzug');
-    expect(text()).toMatch(/Summe mit Schlichtung.*Summe ohne Schlichtung.*Gesamt: .*\(mit Schlichtung\).*Ohne Schlichtung: /);
-    expect(pdf).toMatch(/Mit Schlichtung: Gerichtskosten .*Ohne Schlichtung: Gerichtskosten /);
+    expect(text()).toMatch(/Summe mit Schlichtung, zwei kantonale Instanzen.*Summe ohne Schlichtung, eine kantonale Instanz.*Gesamt: .*\(mit Schlichtung, zwei kantonale Instanzen\).*Gesamt: .*\(ohne Schlichtung, eine kantonale Instanz\)/);
+    expect(pdf).toMatch(/Mit Schlichtung, zwei kantonale Instanzen: Gerichtskosten .*Ohne Schlichtung, eine kantonale Instanz: Gerichtskosten /);
     await waehle('Materie', 'gewaltschutz');
     for (const t of [text(), pdf]) {
       expect(t).toContain('Art. 198 lit. abis ZPO');
-      expect(t).not.toMatch(/Schlichtungsverfahren →|[Oo]hne Schlichtung/);
+      expect(t).not.toMatch(/Schlichtungsverfahren →|[Oo]hne Schlichtung|eine kantonale Instanz/);
     }
     expect([...doc.querySelectorAll('td')].map((z) => z.textContent)).not.toContain('Schlichtungsverfahren');
   });

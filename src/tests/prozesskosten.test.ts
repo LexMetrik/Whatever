@@ -299,8 +299,8 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
     ['datenschutz', 'ordentlich', 50_000, false, 'kostenlos', /lit\. g ZPO/],
     ['arbeit', 'ordentlich', 30_001, false, 'offen', /Art\. 197 ZPO.*Kollokationsklage/],
     ['arbeit', 'ordentlich', 0, true, 'offen', /Art\. 199 Abs\. 2 ZPO/],
-    ['allgemein', 'vereinfacht', 20_000, false, 'offen', /Art\. 197 ZPO.*Kinderbelangen, in der Scheidung.*Aberkennungsklage.*Art\. 199 Abs\. 2 ZPO.*Art\. 5 oder 6 ZPO/],
-    ['allgemein', 'ordentlich', 100_000, false, 'offen', /gemeinsam darauf verzichten \(Art\. 199 Abs\. 1 ZPO\).*Art\. 5, 6 oder 8 ZPO/],
+    ['allgemein', 'vereinfacht', 20_000, false, 'offen', /Art\. 197 ZPO.*Kinderbelangen, in der Scheidung.*Aberkennungsklage.*Art\. 199 Abs\. 2 ZPO.*Art\. 5 (oder 6 )?ZPO/],
+    ['allgemein', 'ordentlich', 100_000, false, 'offen', /gemeinsam darauf verzichten \(Art\. 199 Abs\. 1 ZPO\).*Art\. 5(, 6)? oder 8 ZPO/],
     ['allgemein', 'ordentlich', 0, true, 'offen', /Art\. 198 ZPO/],
   ])('%s, %s, %i, nv=%s: %s', (materie, verfahren, sw, nv, status, text) => {
     for (const kanton of KANTONE) {
@@ -311,10 +311,12 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
       const o = berechneInstanzenzug(kanton, sw, materie, verfahren, ohne, nv);
       expect(z.stufen.some((s) => s.schluessel === 'schlichtung')).toBe(status !== 'entfaellt');
       if (status === 'offen') {
-        expect(z.ohneSchlichtung).toEqual({ gesamtGk: o.gesamtGk, gesamt: o.gesamt });
+        expect(z.gesamtTitel).toMatch(/^mit Schlichtung/);
+        expect(z.weitereSummen[0]).toMatchObject({ gesamtGk: o.gesamtGk, gesamtPe: o.gesamtPe, gesamt: o.gesamt, unbeziffert: o.unbeziffert });
+        expect(z.weitereSummen[0].titel).toMatch(/^ohne Schlichtung/);
         expect(z.gesamt).not.toEqual(o.gesamt);
       } else {
-        expect(z.ohneSchlichtung).toBeUndefined();
+        expect([z.gesamtTitel, ...z.weitereSummen.map((s) => s.titel)].join()).not.toContain('Schlichtung');
         expect(z.gesamt).toEqual(o.gesamt);
       }
       expect(o.schlichtung).toBeUndefined();
@@ -328,10 +330,10 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
   });
   it('ZH 50 000: Schlichtung 420–615 nur mit, nicht ohne; im Bericht stehen beide Summen', () => {
     const z = berechneInstanzenzug('ZH', 50_000, 'allgemein', 'ordentlich', alle);
-    expect(z.gesamt!.vonChf - z.ohneSchlichtung!.gesamt!.vonChf).toBe(420);
-    expect(z.gesamt!.bisChf - z.ohneSchlichtung!.gesamt!.bisChf).toBe(615);
+    expect(z.gesamt!.vonChf - z.weitereSummen[0].gesamt!.vonChf).toBe(420);
+    expect(z.gesamt!.bisChf - z.weitereSummen[0].gesamt!.bisChf).toBe(615);
     const b = prozesskostenBericht(berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein' }), { instanzenzug: z });
-    expect(b.rechenweg.at(-1)!.zwischenergebnis).toMatch(/^Mit Schlichtung: Gerichtskosten .*\. Ohne Schlichtung: Gerichtskosten /);
+    expect(b.rechenweg.at(-1)!.zwischenergebnis).toMatch(/^Mit Schlichtung, zwei kantonale Instanzen: Gerichtskosten .*\. Ohne Schlichtung, zwei kantonale Instanzen: Gerichtskosten .*Mit Schlichtung, eine kantonale Instanz: .*Ohne Schlichtung, eine kantonale Instanz: /);
     expect(b.warnungen).toContain(z.schlichtung!.text);
     const s = berechneInstanzenzug('ZH', 50_000, 'gewaltschutz', 'vereinfacht', alle);
     expect(prozesskostenBericht(berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'gewaltschutz' }), { instanzenzug: s }).rechenweg.at(-1)!.beschreibung).not.toContain('Schlichtung');
@@ -345,6 +347,49 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
     expect(h('miete_pacht', 99_999)).toBeUndefined();
     expect(h('gewaltschutz', 100_000)).toBeUndefined();
     expect(h('arbeit', 200_000, 'summarisch')).toBeUndefined();
+  });
+  it('Art. 6 ZPO nur in Kantonen mit Handelsgericht', () => {
+    const t = (k: KantonCode) => { const z = berechneInstanzenzug(k, 100_000, 'allgemein', 'ordentlich', alle); return z.einzigeInstanz + z.schlichtung!.text; };
+    for (const k of KANTONE) expect(/Art\. 5, 6 oder 8 ZPO.*Art\. 5, 6 oder 8 ZPO/.test(t(k)), k).toBe(['ZH', 'BE', 'AG', 'SG'].includes(k));
+    expect(t('LU')).toMatch(/Art\. 5 oder 8 ZPO.*Art\. 5 oder 8 ZPO/);
+  });
+  it('RV-188: vor der einzigen Instanz nach Art. 5, 6, 8 ZPO kein vereinfachtes Verfahren (Art. 243 Abs. 3 ZPO), vor jener nach Art. 7 schon', () => {
+    const lu = berechneInstanzenzug('LU', 20_000, 'allgemein', 'vereinfacht', alle);
+    expect(lu.weitereSummen.slice(1).map((s) => [s.titel, s.gesamt])).toEqual([
+      ['mit Schlichtung, eine kantonale Instanz', { vonChf: 3925, bisChf: 21900 }],
+      ['ohne Schlichtung, eine kantonale Instanz', { vonChf: 3725, bisChf: 21500 }],
+    ]);
+    expect(lu.verfahrensart).toMatch(/Vereinfachtes Verfahren \(Art\. 243 ZPO\); vor der einzigen Instanz nach Art\. 5 ZPO: Ordentliches Verfahren\.$/);
+    expect(berechneInstanzenzug('LU', 20_000, 'zusatzversicherung_kvg', 'vereinfacht', alle).verfahrensart).toMatch(/Rechnung: Vereinfachtes Verfahren \(Art\. 243 ZPO\)\.$/);
+    expect(lu.einzigeInstanz).toContain('Art. 5 ZPO gilt das vereinfachte Verfahren nicht (Art. 243 Abs. 3 ZPO)');
+    for (const kanton of KANTONE) {
+      const summe = (materie: M, v: V, sw: number) => berechneInstanzenzug(kanton, sw, materie, v, { ...alle, rechtsmittel: false }).gesamt;
+      const eine = (materie: M, sw: number) => berechneInstanzenzug(kanton, sw, materie, 'vereinfacht', alle).weitereSummen.filter((s) => s.titel.includes('eine kantonale Instanz')).map((s) => [s.titel, s.gesamt]);
+      expect(eine('zusatzversicherung_kvg', 50_000)).toEqual([['eine kantonale Instanz', summe('zusatzversicherung_kvg', 'vereinfacht', 50_000)]]);
+      expect(eine('zusatzversicherung_kvg', 200_000)).toEqual([
+        ['eine kantonale Instanz nach Art. 7 ZPO', summe('zusatzversicherung_kvg', 'vereinfacht', 200_000)],
+        ['eine kantonale Instanz nach Art. 8 ZPO', summe('zusatzversicherung_kvg', 'ordentlich', 200_000)],
+      ]);
+      expect(eine('gleichstellung', 200_000)).toEqual([['eine kantonale Instanz', summe('gleichstellung', 'ordentlich', 200_000)]]);
+    }
+  });
+  it('RV-188: einzige kantonale Instanz: eigene Summe ohne die Stufe Rechtsmittel, in jedem Kanton', () => {
+    for (const kanton of KANTONE) for (const [materie, v, sw, nv, titel] of [
+      ['allgemein', 'ordentlich', 100_000, false, ['mit Schlichtung, eine kantonale Instanz', 'ohne Schlichtung, eine kantonale Instanz']],
+      ['allgemein', 'ordentlich', 0, true, ['mit Schlichtung, eine kantonale Instanz', 'ohne Schlichtung, eine kantonale Instanz']],
+      ['allgemein', 'summarisch', 50_000, false, ['eine kantonale Instanz']],
+      ['zusatzversicherung_kvg', 'vereinfacht', 50_000, false, ['eine kantonale Instanz']],
+      ['miete_pacht', 'ordentlich', 100_000, false, ['eine kantonale Instanz']],
+    ] as [M, V, number, boolean, string[]][]) {
+      const z = berechneInstanzenzug(kanton, sw, materie, v, alle, nv);
+      expect(z.gesamtTitel).toMatch(/zwei kantonale Instanzen$/);
+      expect(z.weitereSummen.filter((s) => s.titel.endsWith('eine kantonale Instanz')).map((s) => s.titel)).toEqual(titel);
+      for (const t of titel) {
+        const soll = berechneInstanzenzug(kanton, sw, materie, v, { ...alle, rechtsmittel: false, schlichtung: !t.startsWith('ohne') }, nv);
+        expect(z.weitereSummen.find((s) => s.titel === t), `${kanton} ${materie} ${t}`).toEqual({ titel: t, gesamtGk: soll.gesamtGk, gesamtPe: soll.gesamtPe, gesamt: soll.gesamt, unbeziffert: soll.unbeziffert });
+      }
+    }
+    expect(berechneInstanzenzug('ZH', 50_000, 'gewaltschutz', 'vereinfacht', alle)).toMatchObject({ gesamtTitel: '', weitereSummen: [] });
   });
 });
 
@@ -397,6 +442,7 @@ describe('RV-172: Sicherheit und Staatsverträge', () => {
   };
   it.each([['erstinstanz', 'Art. 2 ZPO', 'lit. b–d'], ['bundesgericht', 'Art. 62 Abs. 2 BGG', 'Zahlungsunfähigkeit']] as const)('%s: Vorbehalt mit beiden Verträgen auf Karte und im Bericht', (instanz, norm, rest) => {
     const { p, s } = sicherheit({ instanz });
+    if (instanz === 'bundesgericht') expect(s.vertragsHinweis).toContain('Verfügung 4A_396/2017 vom 23. November 2017');
     for (const t of [norm, rest, 'SR 0.274.133', 'SR 0.274.12', 'Geltungsbereich']) expect(s.vertragsHinweis).toContain(t);
     expect(s.hinweise).toContain(s.vertragsHinweis);
     const b = prozesskostenBericht(p, { sicherheit: s });
