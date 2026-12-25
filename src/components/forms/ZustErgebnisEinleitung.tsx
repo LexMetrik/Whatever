@@ -184,6 +184,7 @@ export function ZustErgebnisEinleitung({ z }: { z: ZustaendigkeitFormModell }) {
             {recherche && (
               <div className="lc-card p-4 space-y-3">
                 <GruppenTitel>Zuständige Schlichtungsstelle ({f.kanton})</GruppenTitel>
+                {recherche.vorbehalt && <p className="lc-notice-warn text-body-s"><NormText text={recherche.vorbehalt} /></p>}
                 {recherche.glgFallback && (
                   <p className="text-xs text-ink-500"><NormText text={`Keine eigene paritätische Stelle hinterlegt — angezeigt wird die ordentliche Schlichtungsbehörde; die paritätische Besetzung (Art. 200 ZPO) stellt der Kanton sicher.`} /></p>
                 )}

@@ -39,7 +39,7 @@ export function SgAdressatKachel({ zeilen, url }: { zeilen: string[]; url?: stri
   );
 }
 
-export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, startPlz = '', startGemeinde = '', streitwertCHF = null, arbeitsrechtlich = false, erbrechtlich }: {
+export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, startPlz = '', startGemeinde = '', streitwertCHF = null, arbeitsrechtlich = false, erbrechtlich: erbrechtlichVorgabe }: {
   kanton: Kanton;
   /** Umbau 10.6.2026 (Auftrag David): auch paritätische Stellen (Miete/GlG)
    *  werden hier aufgelöst und als Adressat übernommen (Art. 200 ZPO).
@@ -64,6 +64,10 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
   erbrechtlich?: boolean;
 }) {
   const [plz, setPlz] = useState(startPlz);
+  // BL: Ist die Materie nicht bekannt («übrige Zivilsache»), fragt die Wahl nach.
+  const [blErbrecht, setBlErbrecht] = useState<boolean | undefined>(undefined);
+  const blFrage = kanton === 'BL' && typ === 'ordentlich' && !arbeitsrechtlich && erbrechtlichVorgabe === undefined;
+  const erbrechtlich = blFrage ? blErbrecht : erbrechtlichVorgabe;
   const [gemeinde, setGemeinde] = useState(startGemeinde);
   // MITTEL-Befund 6.6.2026: KEINE Auto-Vorwahl der ersten Regionalstelle —
   // massgeblich ist das Gebiet der beklagten Partei; bis zur Wahl wird null
@@ -112,6 +116,8 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
     && wahlSchluessel.stufe === stellenKey ? wahlSchluessel.idx : -1;
   // SO-Weiche (§ 5 Abs. 1 GO SO, 11.6.2026): gleiche Gemeinde beider
   // Parteien? Lokale Frage — bestimmt Friedensrichter vs. AGP.
+  // Eine neue PLZ verwirft die Gemeinde der alten (sonst bliebe deren Stelle stehen).
+  const plzNeu = (roh: string) => { setPlz(roh.replace(/\D/g, '').slice(0, 4)); setGemeinde(''); };
   const [soGleicheGemeinde, setSoGleicheGemeinde] = useState<boolean | undefined>(undefined);
   const recherche = schlichtungAufloesung(kanton, typ,
     { vermoegensrechtlich: streitwertCHF !== null, streitwertCHF, arbeitsrechtlich, erbrechtlich, gleicheGemeinde: soGleicheGemeinde });
@@ -194,6 +200,20 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
 
   return (
     <div className="space-y-3">
+      {blFrage && (
+        <div className="space-y-1.5">
+          <p className="text-body-s text-ink-800">Geht es um eine familien- oder erbrechtliche Streitigkeit? <span className="text-ink-500">(§ 2 Abs. 1 lit. e EG ZPO BL)</span></p>
+          <div className="flex gap-4 text-body-s">
+            {[{ v: true, l: 'Ja — Zivilkreisgericht' }, { v: false, l: 'Nein — Friedensrichteramt' }].map(({ v, l }) => (
+              <label key={l} className="flex items-center gap-1.5 cursor-pointer text-ink-700">
+                <input type="radio" name="sg-bl-erbrecht" checked={blErbrecht === v} onChange={() => setBlErbrecht(v)} />
+                {l}
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
+      {recherche.vorbehalt && <p className="lc-notice-warn text-body-s">{recherche.vorbehalt}</p>}
       {paritaetisch && recherche.glgFallback && typ === 'paritaetisch_miete' && (
         <p className="lc-notice-warn text-body-s">
           Im Kanton {kanton} ist keine separate Miet-Schlichtungsstelle erfasst
@@ -214,7 +234,7 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label={typ === 'paritaetisch_miete' ? 'PLZ (Mietobjekt)' : 'PLZ (beklagte Partei / Sache)'} hint="amtliches Ortschaftenverzeichnis — löst die Stelle automatisch auf">
                 <input className={inputCls + ' num w-28'} inputMode="numeric" maxLength={4} value={plz}
-                  onChange={(e) => setPlz(e.target.value.replace(/\D/g, '').slice(0, 4))} />
+                  onChange={(e) => plzNeu(e.target.value)} />
               </Field>
               <Field label="Gemeinde" hint="falls die PLZ mehrere Gemeinden umfasst">
                 <input className={inputCls} value={gemeinde} onChange={(e) => setGemeinde(e.target.value)} />
@@ -272,7 +292,7 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label={typ === 'paritaetisch_miete' ? 'PLZ (Mietobjekt)' : 'PLZ (beklagte Partei / Sache)'} hint="amtliches Ortschaftenverzeichnis">
               <input className={inputCls + ' num w-28'} inputMode="numeric" maxLength={4} value={plz}
-                onChange={(e) => setPlz(e.target.value.replace(/\D/g, '').slice(0, 4))} />
+                onChange={(e) => plzNeu(e.target.value)} />
             </Field>
             <Field label="Gemeinde" hint="falls die PLZ mehrere Gemeinden umfasst">
               <input className={inputCls} value={gemeinde} onChange={(e) => setGemeinde(e.target.value)} />
@@ -334,8 +354,8 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
                 ? ' — oder oben PLZ/Gemeinde des Mietobjekts eingeben für die automatische Zuordnung.'
                 : !paritaetisch && aufloesbar && !(kanton === 'VD' && !vdStufe) && !(kanton === 'SO' && soGleicheGemeinde !== false)
                 ? ' — oder oben PLZ/Gemeinde eingeben für die automatische Zuordnung.'
-                : kanton === 'VD' && !vdStufe && typ === 'ordentlich'
-                  ? ' — sobald ein bezifferter Streitwert vorliegt, ordnet die Vorlage die Instanz automatisch zu; sonst Adresse dort entnehmen und unten von Hand erfassen.'
+                : streitwertCHF === null && typ === 'ordentlich' && (kanton === 'VD' || kanton === 'TI' || (kanton === 'VS' && arbeitsrechtlich))
+                  ? ' — die Stelle hängt vom Streitwert ab: zuerst im Schritt «Rechtsbegehren» den Betrag erfassen, dann hier PLZ/Gemeinde eingeben; sonst Adresse dort entnehmen und unten von Hand erfassen.'
                   : ' — Adresse dort entnehmen und unten von Hand erfassen.'}
             </p>
           )}

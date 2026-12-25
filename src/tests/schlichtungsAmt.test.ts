@@ -5,6 +5,7 @@ import { plzAufloesen } from '../data/plz/plzAufloesung';
 import { schlichtungAufloesung } from '../data/schlichtungsstellen';
 import aemter from '../data/schlichtung/aemterKantone.json';
 import { KANTONE } from '../lib/kantone';
+import { SG_DEFAULTS, sgBehoerdenBezug, sgMaengel, sgZusammenstellen, type SgAnswers } from '../lib/vorlagen/schlichtungsgesuchBs';
 
 // RV-33: eine Kaskade für Zuständigkeitsrechner und Vorlage Schlichtungsgesuch.
 const loese = (extra: Partial<SchlichtungsAmtEingabe>) => loeseSchlichtungsAmt({
@@ -110,5 +111,34 @@ describe('Besondere Schlichtungsbehörden: Arbeit, Erbrecht, FR, TI', () => {
     expect((await loese({ kanton: 'TI', gemeinde: 'Airolo', streitwertCHF: 5000 })).amt).not.toBeNull();
     for (const sw of [5001, null]) expect((await loese({ kanton: 'TI', gemeinde: 'Airolo', streitwertCHF: sw })).amt).toBeNull();
     expect(stelle('TI', 5001, false)).toContain('Pretura, nicht der Giudice di pace');
+  });
+});
+
+describe('Vorlage Schlichtungsgesuch: veralteter Adressat nach geändertem Betrag', () => {
+  const fall = (gerichtsKanton: SgAnswers['gerichtsKanton'], streitgegenstandTyp: SgAnswers['streitgegenstandTyp'], betrag: string): SgAnswers =>
+    ({ ...SG_DEFAULTS, gerichtsKanton, streitgegenstandTyp, geld: { betrag } });
+  const mitStelle = (a: SgAnswers): SgAnswers =>
+    ({ ...a, behoerdeAufgeloest: { zeilen: ['Alte Stelle', '6500 Ort'], fuer: sgBehoerdenBezug(a) } });
+  const neuBestimmen = (a: SgAnswers) => sgMaengel(a).some((m) => m.schritt === 0 && m.text.includes('neu bestimmen'));
+
+  it.each([
+    ['VS', 'arbeitsrecht', '20000', '45000'],
+    ['TI', 'geldforderung', '4000', '80000'],
+    ['VD', 'geldforderung', '5000', '50000'],
+  ] as const)('%s %s: %s → %s hält den Export an und druckt die alte Stelle nicht', (k, typ, vorher, nachher) => {
+    const a = mitStelle(fall(k, typ, vorher));
+    expect(neuBestimmen(a)).toBe(false);
+    expect(JSON.stringify(sgZusammenstellen(a))).toContain('Alte Stelle');
+    const b = { ...a, geld: { betrag: nachher } };
+    expect(neuBestimmen(b)).toBe(true);
+    expect(JSON.stringify(sgZusammenstellen(b))).not.toContain('Alte Stelle');
+  });
+  it('gleiche Stufe: die Wahl bleibt gültig', () => {
+    expect(neuBestimmen({ ...mitStelle(fall('TI', 'geldforderung', '4000')), geld: { betrag: '4500' } })).toBe(false);
+  });
+  it('VS über CHF 30 000: Ausnahme für Feststellungsklagen bleibt sichtbar', () => {
+    const v = (sw: number, arbeitsrechtlich: boolean) => schlichtungAufloesung('VS', 'ordentlich', { vermoegensrechtlich: true, streitwertCHF: sw, arbeitsrechtlich, erbrechtlich: false })!.vorbehalt;
+    expect(v(30_001, true)).toContain('Feststellungsklagen');
+    expect([v(30_000, true), v(30_001, false)]).toEqual([undefined, undefined]);
   });
 });

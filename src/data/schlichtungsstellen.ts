@@ -645,6 +645,8 @@ export function besondereSchlichtung(kanton: Kanton, kontext: SchlichtungsKontex
  *  Streitwert-Kontext steuert die VD-Stufen-Weiche. */
 export function schlichtungAufloesung(kanton: Kanton, typ: SchlichtungsbehoerdeTyp, kontext?: SchlichtungsKontext): {
   aufloesung: SchlichtungsAufloesung; stand: string; quelle: string; glgFallback: boolean; kantonsUrl?: string;
+  /** Ausnahme, die auch neben einer aufgelösten Stelle sichtbar bleiben muss. */
+  vorbehalt?: string;
 } | null {
   const k = SCHLICHTUNGSSTELLEN[kanton];
   if (!k) return null;
@@ -665,5 +667,9 @@ export function schlichtungAufloesung(kanton: Kanton, typ: SchlichtungsbehoerdeT
     return { aufloesung: ordentlich, stand: k.stand, quelle: k.quelle, glgFallback: true, kantonsUrl: k.url };
   }
   if (typ === 'paritaetisch_miete') return { aufloesung: ordentlich, stand: k.stand, quelle: k.quelle, glgFallback: true, kantonsUrl: k.url };
-  return { aufloesung: ordentlich, stand: k.stand, quelle: k.quelle, glgFallback: false, kantonsUrl: k.url };
+  // Hier landet VS-Arbeit nur über der Grenze (sonst besondereSchlichtung).
+  const vorbehalt = kanton === 'VS' && kontext?.arbeitsrechtlich
+    ? 'Über CHF 30 000 schlichtet in Arbeitssachen der Gemeinderichter. Ausnahme: Für Feststellungsklagen und Klagen zur Gültigerklärung von Konventionalstrafen gilt keine Streitwertgrenze; zuständig bleibt die Schlichtungsbehörde für Arbeitsstreitigkeiten, c/o Dienststelle für Arbeitnehmerschutz und Arbeitsverhältnisse, Rue des Cèdres 5, 1951 Sion (Art. 34 und 40 Arbeitsgesetz VS).'
+    : undefined;
+  return { aufloesung: ordentlich, stand: k.stand, quelle: k.quelle, glgFallback: false, kantonsUrl: k.url, ...(vorbehalt ? { vorbehalt } : {}) };
 }

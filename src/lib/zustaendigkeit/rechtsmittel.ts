@@ -416,7 +416,7 @@ export function rechtsmittelBericht(r: RechtsmittelErgebnis): Berechnungsergebni
   ];
   return {
     ergebnis: `${kantonalLabel}${fristKurz} · ${bgerKurz}`,
-    status: r.bger === 'voraussetzung' || r.bger === 'offen' || r.kantonal === 'offen' ? 'bedingt' : 'ok',
+    status: r.bger === 'voraussetzung' || r.bger === 'offen' || r.bger === 'schwelle_verfehlt' || r.kantonal === 'offen' ? 'bedingt' : 'ok',
     rechenweg,
     annahmen: [r.fristHinweis],
     warnungen: [...r.weichen, ...(r.kognitionHinweis ? [r.kognitionHinweis] : [])],

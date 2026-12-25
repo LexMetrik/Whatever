@@ -4,6 +4,7 @@ import type { Kanton } from '../../types/legal';
 import { BEHOERDEN, behoerdeFuer, behoerdeAlsBlock, behoerdeManuellVollstaendig, type BehoerdeManuell } from './behoerden';
 import { fmtDatumLang, fmtDatum, fmtCHF } from './datum';
 import { ZPO_SCHWELLEN } from '../zustaendigkeit';
+import { schlichtungAufloesung } from '../../data/schlichtungsstellen';
 // LEBENDER Re-Export, kein Totcode: VorlageSchlichtungsgesuchBs.tsx bezieht
 // fmtCHF zusammen mit den sg*-Funktionen aus GENAU diesem Modul (ein Import-
 // Block statt zwei). Eine Totcode-Sichtung am 3.8.2026 hielt die Zeile für
@@ -107,7 +108,12 @@ export type SgAnswers = {
    *  zweifach geprüften Datenschichten (schlichtungsstellen/amtAufloesung)
    *  aufgelöste Behörde — Rang NACH Handeingabe und NACH der abgenommenen
    *  Registry (BS), VOR dem Platzhalter. */
-  behoerdeAufgeloest?: { zeilen: string[]; url?: string };
+  behoerdeAufgeloest?: {
+    zeilen: string[]; url?: string;
+    /** `sgBehoerdenBezug` im Zeitpunkt der Wahl; weicht er vom heutigen ab, gilt
+     *  die Adresse als veraltet (Betrag, Streitsache oder Kanton geändert). */
+    fuer?: string;
+  };
   // Schritt 0 – Routing & Vorprüfung
   streitgegenstandTyp: SgTyp | '';
   ausnahmeArt198: boolean;
@@ -266,6 +272,25 @@ export function parteiVollstaendig(p: SgPartei): boolean {
 const aufgeloestVollstaendig = (zeilen?: string[]): boolean =>
   (zeilen?.filter((z) => z.trim() !== '').length ?? 0) >= 2;
 
+/** Wovon die Schlichtungsbehörde abhängt: Kanton, Behördentyp und die Stelle(n),
+ *  die Materie und Streitwert ergeben (VD, TI, VS wechseln nach Streitwert). */
+export function sgBehoerdenBezug(a: SgAnswers): string {
+  const r = sgRouting(a);
+  const typ = r?.dokument ? r.behoerdeTyp : 'ordentlich';
+  const sw = sgStreitwert(a);
+  const x = schlichtungAufloesung(a.gerichtsKanton, typ, {
+    vermoegensrechtlich: sw !== null, streitwertCHF: sw,
+    arbeitsrechtlich: a.streitgegenstandTyp === 'arbeitsrecht',
+    erbrechtlich: a.streitgegenstandTyp === 'uebrige_zivilsache' ? undefined : false,
+  })?.aufloesung;
+  const stellen = !x ? '' : x.modus === 'zentral' ? x.stelle.name
+    : x.modus === 'liste' ? x.stellen.map((s) => s.name).join('+') : x.beschreibung;
+  return `${a.gerichtsKanton}|${typ}|${stellen}`;
+}
+
+const aufgeloestVeraltet = (a: SgAnswers): boolean =>
+  a.behoerdeAufgeloest?.fuer !== undefined && a.behoerdeAufgeloest.fuer !== sgBehoerdenBezug(a);
+
 export function sgMaengel(a: SgAnswers): SgMangel[] {
   const m0: SgMangel[] = [];
   // Behörden-Gate (Schritt 0): ausserhalb BS nur mit vollständiger Handadresse
@@ -273,6 +298,10 @@ export function sgMaengel(a: SgAnswers): SgMangel[] {
     m0.push({ schritt: 0, text: 'Behördenadresse von Hand: Name, Strasse mit Hausnummer und PLZ/Ort vollständig erfassen.' });
   }
   if (a.gerichtsKanton !== 'BS'
+      && !(a.behoerdeManuellAktiv && behoerdeManuellVollstaendig(a.behoerdeManuell))
+      && aufgeloestVollstaendig(a.behoerdeAufgeloest?.zeilen) && aufgeloestVeraltet(a)) {
+    m0.push({ schritt: 0, text: `Schlichtungsbehörde für den Kanton ${a.gerichtsKanton} neu bestimmen: Mit dem geänderten Betrag oder Streitgegenstand ist eine andere Stelle zuständig als die gewählte.` });
+  } else if (a.gerichtsKanton !== 'BS'
       && !(a.behoerdeManuellAktiv && behoerdeManuellVollstaendig(a.behoerdeManuell))
       && !aufgeloestVollstaendig(a.behoerdeAufgeloest?.zeilen)) {
     m0.push({ schritt: 0, text: `Zuständige Schlichtungsbehörde für den Kanton ${a.gerichtsKanton} bestimmen (PLZ/Gemeinde eingeben bzw. Stelle wählen) — oder die Adresse von Hand erfassen.` });
@@ -518,7 +547,7 @@ export function sgZusammenstellen(a: SgAnswers) {
     sgEingabeArt(routingFuerAdressat?.dokument ? routingFuerAdressat.behoerdeTyp : 'ordentlich'),
     a.gerichtsKanton,
   );
-  const aufgeloestOk = aufgeloestVollstaendig(a.behoerdeAufgeloest?.zeilen);
+  const aufgeloestOk = aufgeloestVollstaendig(a.behoerdeAufgeloest?.zeilen) && !aufgeloestVeraltet(a);
   const adressatBlock = a.behoerdeManuellAktiv && behoerdeManuellVollstaendig(a.behoerdeManuell)
     ? behoerdeAlsBlock(a.behoerdeManuell!)
     : registryAdresse
