@@ -7,6 +7,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { rotGrund, werteNetzAus } from '../../scripts/materialien/nachzug';
 import { ladeZustand, serialisiereDok, serialisiereLauf, type DokZeile } from '../../scripts/materialien/soft-law-zustand';
 
 const ROOT = resolve(__dirname, '../..');
@@ -50,6 +51,11 @@ function fahre(skript: string, args: string[], o: { doks: DokZeile[]; offen?: st
   const abrufe = readFileSync(join(dir, 'abrufe.log'), 'utf8').trim().split('\n');
   return { ...r, dir, abrufe, zustand: ladeZustand(join(dir, ZUSTAND)) };
 }
+/** Rot-Grund des Nachzugs, wenn das Netz-Tor genau diesen Befund meldet. */
+const netzRotGrund = (befund: string): string => rotGrund({
+  status: 'keine', quellen: [], hinweise: werteNetzAus(`ROT   materialien-netz: ${befund}\ncheck:materialien-netz — 1 Drift-Befund(e)`).hinweise,
+  ausgelassen: [], widerspruch: [], befunde: new Map(), klassifikation: null, defekte: [], gestoert: null, offen: [],
+});
 const snapshot = (args: string[], o: Parameters<typeof fahre>[2]) =>
   fahre('scripts/materialien/soft-law-snapshot.ts', ['--datum=2026-12-25', ...args], o);
 
@@ -168,6 +174,14 @@ describe('check:materialien-netz — gestörte ESTV-MWST-Publikationen', () => {
     expect(r.stderr.match(/Stand-Probe \S+ tot/g)).toHaveLength(8);
     expect(r.stdout).toContain('8 Stand-Proben (je Dokument eine Ziffer) gefahren');
     expect(r.abrufe.filter((u) => u.includes('componentId='))).toHaveLength(5 * 4 + 3);
+  }, 60_000);
+  it('Programmfehler an einer Stand-Probe: als Werkzeugdefekt gemeldet, die übrigen sieben laufen, die Quelle gilt nicht als blind', () => {
+    const r = fahre('scripts/materialien/check-materialien-netz.ts', [], { doks: ids.map((id) => dok(id)), kanten, defekt: 'publicationId=1002' });
+    expect(r.stderr).toMatch(/^ROT {3}materialien-netz: ESTV-MWST: Stand-Probe ESTV-MWST-INFO-02: Arbiter-Fehler — .+$/m);
+    expect(r.stderr).not.toMatch(/materialien-netz: estv-mwst: Arbiter-Fehler/i);
+    expect(r.stdout).toContain('8 Stand-Proben');
+    const befund = r.stderr.split('\n').find((z) => z.includes('INFO-02: Arbiter-Fehler'))!.replace('ROT   materialien-netz: ', '');
+    expect(netzRotGrund(befund)).toBe(befund.replace(/\s+/g, ' '));
   }, 60_000);
   it('fällt der Server aus, hört die Probe nach fünf Störungen auf und sagt es', () => {
     const r = fahre('scripts/materialien/check-materialien-netz.ts', [], { doks: ids.map((id) => dok(id)), kanten, wegAbZiffer: true });

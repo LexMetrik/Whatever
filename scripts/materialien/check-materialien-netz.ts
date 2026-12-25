@@ -227,7 +227,11 @@ const estvMwstArbiter: QuelleArbiter = {
         const f = pruefeStandProbe(probe, html);
         if (f) fehler.push(f);
       } catch (err) {
-        if (!istStoerung(err)) throw err;
+        if (!istStoerung(err)) {
+          // Werkzeugdefekt an einer Publikation ⇒ rot (nachzug.ts, DEFEKT), die übrigen laufen weiter.
+          fehler.push(`ESTV-MWST: Stand-Probe ${probe.dok}: Arbiter-Fehler — ${(err as Error).message}`);
+          continue;
+        }
         fehler.push(`ESTV-MWST: Stand-Probe ${probe.dok} tot (${(err as Error).message}) — Snapshot neu ziehen.`);
         // Ein toter Server kostet je Probe 4 × 60 s — 46 davon sprengten den Schritt. Ist nur ein Bereich
         // gestört, laufen die Proben der übrigen weiter (sonst bliebe deren Änderung unerkannt).
