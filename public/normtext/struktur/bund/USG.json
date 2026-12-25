@@ -1,12 +1,12 @@
 {
  "zaehler":{"1":[5,0],"7":[7,0],"8":[3,0],"9":[1,0],"11":[10,0],"12":[4,0],"13":[6,0],"14":[2,0],"15":[7,0],"16":[5,0],"17":[3,0],"18":[2,0],"19":[2,0],"20":[2,0],"22":[2,0],"23":[6,0],"24":[1,0],"25":[7,0],"30":[2,0],"31":[3,0],"34":[1,0],"38":[1,0],"39":[1,0],"55":[2,0],"57":[1,0],"58":[1,0],"10a":[5,0],"10b":[4,0],"10c":[1,0],"10g":[2,0],"30d":[1,0],"30e":[2,0],"31a":[1,0],"31b":[2,0],"31c":[1,0],"32a":[2,0],"32c":[3,0],"32d":[2,0],"35a":[1,0],"35c":[1,0]},
- "erzeugt": "2026-09-14",
- "stand": "2026-08-01",
- "fassungsToken": "20260801",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-12-01",
+ "fassungsToken": "20261201",
  "kopf": {
   "srNummer": "814.01",
   "titel": "Bundesgesetz über den Umweltschutz",
-  "erlassdatum": "vom 7. Oktober 1983 (Stand am 1. August 2026)",
+  "erlassdatum": "vom 7. Oktober 1983 (Stand am 1. Dezember 2026)",
   "praeambel": [
    {
     "rolle": "autor",
@@ -1924,7 +1924,7 @@
     },
     {
      "nr": "109",
-     "text": "Fassung gemäss Ziff. I 14 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "text": "Fassung gemäss Ziff. I 14 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -1942,7 +1942,7 @@
     },
     {
      "nr": "110",
-     "text": "Fassung gemäss Ziff. I 14 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "text": "Fassung gemäss Ziff. I 14 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -2597,7 +2597,7 @@
    "fussnoten": [
     {
      "nr": "135",
-     "text": "Fassung gemäss Ziff. I des BG vom 20. Juni 2003, in Kraft seit 1. Jan. 2004 (AS <b>2003 </b>4061, <i>4062</i>; BBl <b>2002</b> 7911).",
+     "text": "Fassung gemäss Ziff. I des BG vom 20. Juni 2003, in Kraft seit 1. Jan. 2004 (AS <b>2003 </b>4061, 4062; BBl <b>2002</b> 7911).",
      "links": [
       {
        "label": "AS <b>2003 </b>4061",
@@ -2818,7 +2818,7 @@
    "fussnoten": [
     {
      "nr": "153",
-     "text": "Fassung gemäss Ziff. I 14 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; <i>BBl <b>1998</b> 2591</i>).",
+     "text": "Fassung gemäss Ziff. I 14 des BG vom 18. Juni 1999 über die Koordination und Vereinfachung von Entscheidverfahren, in Kraft seit 1. Jan. 2000 (AS <b>1999</b> 3071; BBl <b>1998</b> 2591).",
      "links": [
       {
        "label": "AS <b>1999</b> 3071",
@@ -3793,7 +3793,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "212",
+     "nr": "215",
      "text": "Die Änderungen können unter AS <b>1984</b> 1122 konsultiert werden.",
      "links": [
       {
@@ -3826,7 +3826,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "213",
+     "nr": "216",
      "text": "BRB vom 12. Sept. 1984",
      "links": [],
      "absatz": null,
@@ -7390,6 +7390,76 @@
       "l": 489
      },
      "kl": "V"
+    }
+   ]
+  },
+  "65_b": {
+   "gliederung": [
+    {
+     "ebene": 1,
+     "label": "6. Titel: Schlussbestimmungen",
+     "eId": "tit_6"
+    }
+   ],
+   "marginalie": [
+    "Übergangsbestimmung vom 19. Juni 2026"
+   ],
+   "fussnoten": [
+    {
+     "nr": "212",
+     "text": "Eingefügt durch Ziff. I des BG vom 19. Juni 2026, in Kraft seit 1. Dez. 2026 (AS <b>202</b><b>6</b>688; BBl <b>2025</b> 3443, 3534).",
+     "links": [
+      {
+       "label": "BBl <b>2025</b> 3443",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2025/3443"
+      },
+      {
+       "label": "3534",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2025/3534"
+      }
+     ],
+     "absatz": null,
+     "item": null,
+     "kl": "A"
+    },
+    {
+     "nr": "213",
+     "text": "SR <b>616.1</b>",
+     "links": [
+      {
+       "label": "SR <b>616.1</b>",
+       "url": "https://fedlex.data.admin.ch/eli/cc/1991/857_857_857",
+       "rs": "616.1"
+      }
+     ],
+     "absatz": null,
+     "item": null,
+     "absatzIndex": 0,
+     "pos": {
+      "b": 0,
+      "o": 169,
+      "l": 474
+     },
+     "kl": "V"
+    },
+    {
+     "nr": "214",
+     "text": "AS <b>2025</b> 178",
+     "links": [
+      {
+       "label": "AS <b>2025</b> 178",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2025/178"
+      }
+     ],
+     "absatz": null,
+     "item": null,
+     "absatzIndex": 0,
+     "pos": {
+      "b": 0,
+      "o": 319,
+      "l": 474
+     },
+     "kl": "Z"
     }
    ]
   }

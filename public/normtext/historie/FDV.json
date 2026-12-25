@@ -1,8 +1,8 @@
 {
  "erlass": "FDV",
  "abdeckung": {
-  "fussnoten": 189,
-  "ereignis": 161,
+  "fussnoten": 190,
+  "ereignis": 162,
   "referenz": 26,
   "unparsed": 2
  },
@@ -1430,6 +1430,19 @@
       {
        "label": "AS 2020 6183",
        "url": "https://fedlex.data.admin.ch/eli/oc/2020/1020"
+      }
+     ],
+     "absatz": null,
+     "item": null
+    },
+    {
+     "typ": "berichtigt",
+     "datum": null,
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 777",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/777"
       }
      ],
      "absatz": null,

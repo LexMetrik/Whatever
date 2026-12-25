@@ -444,7 +444,8 @@ export function berechneBgerRechtsweg(input: BgerInput): BgerErgebnis {
     const st = stillstand ? BGG_STILLSTAND : OHNE_STILLSTAND;
     const { ende } = fristendeTage(parseISO(input.eroeffnung), fristTage, st);
     // Feiertags-Kontext 'bgg' (RL-22-Nachzug): NE-Schliesstage zählen (BGer
-    // 9C_396/2018 E. 2.3), SO 1. Mai nicht (nur Art. 142 ZPO) → Warnung.
+    // 9C_396/2018 E. 2.3), SO 1. Mai nicht (belegt nur für ZPO, StPO und
+    // VRG SO; für das BGG nicht belegt) → Warnung.
     const norm = normalisiereEnde(ende, kanton, st, 'bgg');
     const bedingtHinweis = hinweisBedingteFeiertageEnde(ende, kanton, st, 'bgg');
     if (bedingtHinweis) warnungen.push(bedingtHinweis);

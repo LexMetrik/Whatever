@@ -28,13 +28,13 @@
      "item": null
     },
     {
-     "typ": "fassung",
-     "datum": "2013-01-01",
+     "typ": "eingefuegt",
+     "datum": "2013-07-15",
      "wirkung": false,
      "quellen": [
       {
-       "label": "AS 2012 6703",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2012/811"
+       "label": "AS 2013 2121",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2013/450"
       },
       {
        "label": "BBl 2012 3397",
@@ -45,8 +45,8 @@
      "item": null
     },
     {
-     "typ": "eingefuegt",
-     "datum": "2013-07-15",
+     "typ": "fassung",
+     "datum": "2013-01-01",
      "wirkung": false,
      "quellen": [
       {
@@ -235,8 +235,8 @@
      "wirkung": false,
      "quellen": [
       {
-       "label": "AS 2012 6703",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2012/811"
+       "label": "AS 2013 2121",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2013/450"
       },
       {
        "label": "BBl 2012 3397",
@@ -633,8 +633,8 @@
      "wirkung": false,
      "quellen": [
       {
-       "label": "AS 2012 6703",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2012/811"
+       "label": "AS 2013 2121",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2013/450"
       },
       {
        "label": "BBl 2012 3397",

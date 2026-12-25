@@ -1,7 +1,7 @@
 {
   "erlassKey": "IVG",
   "sr": "831.20",
-  "abgerufen": "2026-10-19",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -24,6 +24,23 @@
     {
       "art": "aenderung",
       "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/294",
+      "dateDocument": "2025-03-21",
+      "roFundstelle": "AS 2026 294",
+      "titelDe": "Bundesgesetz über die Krankenversicherung (KVG) (Massnahmen zur Kostendämpfung – Paket 2)",
+      "titelFr": "Loi fédérale sur l’assurance-maladie (LAMal) (Mesures visant à freiner la hausse des coûts, 2e volet)",
+      "titelIt": "Legge federale sull’assicurazione malattie (LAMal) (Misure di contenimento dei costi – Pacchetto 2)",
+      "botschaftKey": "BOTSCHAFT-2022-2427",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/294/de",
+      "sha": "56901cd1b457da48ccb3c2a1883b4e08b807b0304e94a638f03f9fe8aa5386d7"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
       "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/542",
       "dateDocument": "2026-10-02",
       "roFundstelle": "AS 2026 542",
@@ -36,6 +53,22 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/542/de",
       "sha": "27d36c7d529baeb40982c635be6b491bfd33a1d319d0351ceedc34c14f8fd0dc"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/724",
+      "dateDocument": "2026-11-25",
+      "roFundstelle": "AS 2026 724",
+      "titelDe": "Verordnung über eine Teilinkraftsetzung der Änderung vom 21. März 2025 des Bundesgesetzes über die Krankenversicherung",
+      "titelFr": "Ordonnance portant mise en vigueur partielle de la modification du 21 mars 2025 de la loi fédérale sur l’assurance-maladie",
+      "titelIt": "Ordinanza su un’entrata in vigore parziale della modifica del 21 marzo 2025 della legge federale sull’assicurazione malattie",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "inkrafttreten"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/724/de",
+      "sha": "fb867e2fcb0591b3513763868ef15235ff2fcecf462f3da3fec2ed39c2e33012"
     },
     {
       "art": "aenderung",
@@ -1333,5 +1366,5 @@
       "sha": "5bffa62342c296887248150fb5e26c8f1db3346dcd3ad2efdcbe847adbab3d8f"
     }
   ],
-  "sha": "06e2fe00b9a414d1fb5d4cbf618f1291e7023923816f19f6fda07c73c83511a4"
+  "sha": "c05b069aefe106e7610a0ff81a16753d377329d9e4a71d3a1b92e7949d582bad"
 }

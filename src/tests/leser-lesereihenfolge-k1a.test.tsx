@@ -113,7 +113,7 @@ describe('F24 · Lesespalte rendert dokumentlinear (K-1a)', () => {
       .toEqual(eintraege.map((e) => e.artikel));
   });
 
-  it('KKV (Bund): der eine strukturlose Artikel steht an Position 181, nicht vorn', () => {
+  it('KKV (Bund): Art. 126z tredecies steht an Position 181, auch ohne Struktur-Eintrag nicht vorn', () => {
     // §7-KORREKTUR ZUR BAU-SPEC: sie nannte die Klasse «betroffen heute nur noch
     // 3 Erlasse, kein Bund-Erlass». NACHGEMESSEN 31.8.2026 über alle 1420
     // Snapshot-Erlasse: es sind VIER — BS-569.500, GR-310.250, ZG-641.1 und der
@@ -125,7 +125,13 @@ describe('F24 · Lesespalte rendert dokumentlinear (K-1a)', () => {
     const struktur = kkvStruktur.artikel as unknown as StrukturMap;
     const anker = ankerReihenfolge(rendere(eintraege, struktur));
     expect(anker).toEqual(eintraege.map((e) => e.artikel));
-    expect(anker.indexOf('126_z__2')).toBe(181);
+    // 24.12.2026 (E0-FEDLEX-REPIN): Fedlex führt den Artikel seit html-7 (cc/2006/859, 20251125) unter eigener
+    // id `art_126_z_tredecies` statt als zweites `art_126_z` (Token war `126_z__2`); er hat nun einen
+    // Struktur-Eintrag. Der strukturlose Fall wird darum durch Weglassen dieses Eintrags nachgestellt.
+    expect(anker.indexOf('126_z_tredecies')).toBe(181);
+    const { '126_z_tredecies': entfernt, ...ohne } = struktur;
+    expect(entfernt).toBeDefined();
+    expect(ankerReihenfolge(rendere(eintraege, ohne))).toEqual(eintraege.map((e) => e.artikel));
   });
 
   it('reiner Vorspann bleibt Vorspann (Bund-Muster, unverändert)', () => {

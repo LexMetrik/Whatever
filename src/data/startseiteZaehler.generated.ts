@@ -278,10 +278,10 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
   ],
   "rechner": 23,
   "vorlagen": 26,
-  "standGesetze": "2026-10-05",
+  "standGesetze": "2026-12-24",
   "standRechtsprechung": "2026-10-04",
   "standMaterialien": "2026-11-01",
-  "juengsterGesetzStand": "2026-10-01",
+  "juengsterGesetzStand": "2026-12-18",
   "juengsterEntscheid": "2026-10-01",
   "juengsteMaterialie": "2026-11-01"
 };

@@ -1,12 +1,12 @@
 {
  "zaehler":{"1":[3,0],"2":[10,0],"6":[1,0],"7":[2,0],"10":[2,0],"19":[2,0],"22":[1,0],"27":[2,0],"28":[1,0],"30":[1,0],"33":[10,0],"35":[1,0],"36":[5,0],"40":[1,0],"46":[2,0],"47":[3,0],"49":[6,0],"51":[7,0],"59":[3,0],"63":[2,0],"65":[8,0],"67":[8,0],"68":[1,0],"73":[2,0],"76":[2,0],"90":[3,0],"93":[1,0],"99":[1,0],"103":[5,0],"104":[1,0],"105":[6,0],"110":[2,0],"112":[1,0],"122":[4,0],"105a":[13,0],"105b":[19,0],"106b":[1,0],"106c":[2,0],"30b":[1,0],"30c":[1,0],"50c":[3,0],"52a":[2,0],"59c":[2,0],"64a":[3,0],"65a":[1,0],"65b":[9,0],"65c":[1,0],"65d":[9,0],"65e":[3,0],"65f":[1,0],"65g":[1,0],"66a":[1,0],"67a":[1,0],"71a":[3,0],"71b":[1,0],"71c":[2,0],"71d":[1,0],"90c":[1,0]},
- "erzeugt": "2026-09-14",
- "stand": "2026-08-01",
- "fassungsToken": "20260801",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-10-22",
+ "fassungsToken": "20261022",
  "kopf": {
   "srNummer": "832.102",
   "titel": "Verordnung über die Krankenversicherung",
-  "erlassdatum": "vom 27. Juni 1995 (Stand am 1. August 2026)",
+  "erlassdatum": "vom 27. Juni 1995 (Stand am 22. Oktober 2026)",
   "praeambel": [
    {
     "rolle": "autor",
@@ -2361,8 +2361,13 @@
     },
     {
      "nr": "137",
-     "text": "Eingefügt durch Ziff. I der V vom 12. Juni 2026, in Kraft seit 1. Aug. 2026 (AS <b>20</b><b>26</b> 347).",
-     "links": [],
+     "text": "Eingefügt durch Ziff. I der V vom 12. Juni 2026, in Kraft seit 1. Aug. 2026 (AS <b>2026</b> 347).",
+     "links": [
+      {
+       "label": "AS <b>2026</b> 347",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/347"
+      }
+     ],
      "absatz": null,
      "item": "j",
      "kl": "A"
@@ -3485,7 +3490,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "217",
+     "nr": "218",
      "text": "Aufgehoben durch Ziff. I der V vom 24. Febr. 2021, mit Wirkung seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -3498,7 +3503,7 @@
      "kl": "A"
     },
     {
-     "nr": "218",
+     "nr": "219",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -3511,7 +3516,7 @@
      "kl": "A"
     },
     {
-     "nr": "219",
+     "nr": "220",
      "text": "Eingefügt durch Art. 37 Ziff. 2 der V vom 14. Febr. 2007 über genetische Untersuchungen beim Menschen, in Kraft seit 1. April 2007 (AS <b>2007</b> 651).",
      "links": [
       {
@@ -3553,7 +3558,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "220",
+     "nr": "221",
      "text": "Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -3566,7 +3571,7 @@
      "kl": "A"
     },
     {
-     "nr": "221",
+     "nr": "222",
      "text": "Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -3584,7 +3589,7 @@
      "kl": "A"
     },
     {
-     "nr": "222",
+     "nr": "223",
      "text": "Eingefügt durch Ziff. I der V vom 29. Nov. 2013, in Kraft seit 1. Jan. 2014 (AS <b>2013</b> 4523).",
      "links": [
       {
@@ -3597,7 +3602,7 @@
      "kl": "A"
     },
     {
-     "nr": "223",
+     "nr": "224",
      "text": "Fassung gemäss Ziff. I der V vom 6. Juni 2003, in Kraft seit 1. Jan. 2004 (AS <b>2003</b> 3249).",
      "links": [
       {
@@ -3616,7 +3621,7 @@
      "kl": "A"
     },
     {
-     "nr": "224",
+     "nr": "225",
      "text": "Fassung gemäss Ziff. I der V vom 9. Dez. 2016, in Kraft seit 1. Jan. 2017 (AS <b>2016 </b>4927).",
      "links": [
       {
@@ -3629,7 +3634,7 @@
      "kl": "A"
     },
     {
-     "nr": "225",
+     "nr": "226",
      "text": "Eingefügt durch Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -3647,7 +3652,7 @@
      "kl": "A"
     },
     {
-     "nr": "226",
+     "nr": "227",
      "text": "Eingefügt durch Ziff. I der V vom 6. Juni 2003, in Kraft seit 1. Jan. 2004 (AS <b>2003</b> 3249).",
      "links": [
       {
@@ -3692,7 +3697,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "229",
+     "nr": "230",
      "text": "Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -3732,7 +3737,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "232",
+     "nr": "233",
      "text": "Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -3823,7 +3828,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "240",
+     "nr": "241",
      "text": "Fassung gemäss Ziff. I der V vom 4. Juli 2012, in Kraft seit 1. Jan. 2013 (AS <b>2012</b> 4089).",
      "links": [
       {
@@ -3836,7 +3841,7 @@
      "kl": "A"
     },
     {
-     "nr": "241",
+     "nr": "242",
      "text": "SR <b>832.105</b>",
      "links": [
       {
@@ -3856,7 +3861,7 @@
      "kl": "V"
     },
     {
-     "nr": "242",
+     "nr": "243",
      "text": "Ausdruck gemäss Anhang Ziff. II 36 der V vom 17. Nov. 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 800). Diese Änd. wurde in den in der AS genannten Bestimmungen vorgenommen.",
      "links": [
       {
@@ -3875,7 +3880,7 @@
      "kl": "A"
     },
     {
-     "nr": "243",
+     "nr": "244",
      "text": "Fassung gemäss Ziff. I der V vom 20. Nov. 2024, in Kraft seit 1. Jan. 2025 (AS <b>2024</b> 697).",
      "links": [
       {
@@ -3893,7 +3898,7 @@
      "kl": "A"
     },
     {
-     "nr": "244",
+     "nr": "245",
      "text": "Eingefügt durch Ziff. I der V vom 8. Mai 2024, in Kraft seit 1. Juli 2024 (AS <b>2024</b> 220).",
      "links": [
       {
@@ -3911,7 +3916,7 @@
      "kl": "A"
     },
     {
-     "nr": "245",
+     "nr": "246",
      "text": "Fassung gemäss Ziff. I der V vom 23. Nov. 2022, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 814).",
      "links": [
       {
@@ -3958,7 +3963,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "272",
+     "nr": "273",
      "text": "Fassung gemäss Ziff. I der V vom 26. Juni 2002, in Kraft seit 1. Juli 2002 (AS <b>2002</b> 2129).",
      "links": [
       {
@@ -3971,7 +3976,7 @@
      "kl": "A"
     },
     {
-     "nr": "271",
+     "nr": "272",
      "text": "Ursprünglich 1. Abschn.",
      "links": [],
      "absatz": null,
@@ -4036,7 +4041,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "273",
+     "nr": "274",
      "text": "Fassung gemäss Ziff. I der V vom 23. Febr. 2000, in Kraft seit 1. April 2000 (AS <b>2000</b> 889).",
      "links": [
       {
@@ -4049,7 +4054,7 @@
      "kl": "A"
     },
     {
-     "nr": "274",
+     "nr": "275",
      "text": "Aufgehoben durch Ziff. I der V vom 4. Juni 2021, mit Wirkung seit 1. Okt. 2021 (AS <b>2021</b> 346).",
      "links": [
       {
@@ -4094,7 +4099,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "275",
+     "nr": "276",
      "text": "Ursprünglich 2. Abschn.",
      "links": [],
      "absatz": null,
@@ -4130,7 +4135,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "277",
+     "nr": "278",
      "text": "Aufgehoben durch Ziff. I der V vom 29. April 2015, mit Wirkung seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -4143,7 +4148,7 @@
      "kl": "A"
     },
     {
-     "nr": "276",
+     "nr": "277",
      "text": "Ursprünglich 3. Abschn.",
      "links": [],
      "absatz": null,
@@ -4181,7 +4186,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "284",
+     "nr": "285",
      "text": "Fassung gemäss Ziff. I der V vom 1. Juli 2009, in Kraft seit 1. Okt. 2009 (AS <b>2009</b> 4245).",
      "links": [
       {
@@ -4194,7 +4199,7 @@
      "kl": "A"
     },
     {
-     "nr": "285",
+     "nr": "286",
      "text": "Fassung gemäss Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -4207,7 +4212,7 @@
      "kl": "A"
     },
     {
-     "nr": "286",
+     "nr": "287",
      "text": "SR <b>831.201</b>",
      "links": [
       {
@@ -4226,7 +4231,7 @@
      "kl": "V"
     },
     {
-     "nr": "287",
+     "nr": "288",
      "text": "Eingefügt durch Anhang Ziff. 4 der V vom 3. Nov. 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 706). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -4244,7 +4249,7 @@
      "kl": "G"
     },
     {
-     "nr": "288",
+     "nr": "289",
      "text": "SR <b>812.212.5</b>",
      "links": [
       {
@@ -4263,7 +4268,7 @@
      "kl": "V"
     },
     {
-     "nr": "289",
+     "nr": "290",
      "text": "Fassung gemäss Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -4281,7 +4286,7 @@
      "kl": "A"
     },
     {
-     "nr": "290",
+     "nr": "291",
      "text": "Fassung gemäss Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -4329,7 +4334,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "319",
+     "nr": "320",
      "text": "Fassung gemäss Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -4371,7 +4376,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "322",
+     "nr": "323",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -4384,7 +4389,7 @@
      "kl": "A"
     },
     {
-     "nr": "323",
+     "nr": "324",
      "text": "Eingefügt durch Ziff. I der V vom 8. Dez. 2023, in Kraft seit 1. Juli 2024 (AS <b>2023</b> 794).",
      "links": [
       {
@@ -4431,7 +4436,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "328",
+     "nr": "329",
      "text": "Fassung gemäss Ziff. I der V vom 1. Juli 2009, in Kraft seit 1. Okt. 2009 (AS <b>2009</b> 4245).",
      "links": [
       {
@@ -4444,7 +4449,7 @@
      "kl": "A"
     },
     {
-     "nr": "329",
+     "nr": "330",
      "text": "Eingefügt durch Ziff. I der V vom 26. Juni 2002 (AS <b>2002</b> 2129). Fassung gemäss Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -4461,7 +4466,7 @@
      "kl": "A"
     },
     {
-     "nr": "330",
+     "nr": "331",
      "text": "Eingefügt durch Ziff. I der V vom 26. Juni 2002 (AS <b>2002</b> 2129). Fassung gemäss Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -4478,7 +4483,7 @@
      "kl": "A"
     },
     {
-     "nr": "331",
+     "nr": "332",
      "text": "Eingefügt durch Ziff. I der V vom 8. Mai 2013 (AS <b>2013</b> 1353). Fassung gemäss Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -4495,7 +4500,7 @@
      "kl": "A"
     },
     {
-     "nr": "332",
+     "nr": "333",
      "text": "Eingefügt durch Ziff. I der V vom 8. Mai 2013 (AS <b>2013</b> 1353). Fassung gemäss Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -4512,7 +4517,7 @@
      "kl": "A"
     },
     {
-     "nr": "333",
+     "nr": "334",
      "text": "Aufgehoben durch Ziff. I der V vom 22. Sept. 2023, mit Wirkung seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -4559,7 +4564,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "335",
+     "nr": "336",
      "text": "Fassung gemäss Ziff. I der V vom 26. Juni 2002, in Kraft seit 1. Juli 2002 (AS <b>2002</b> 2129).",
      "links": [
       {
@@ -4572,7 +4577,7 @@
      "kl": "A"
     },
     {
-     "nr": "336",
+     "nr": "337",
      "text": "Fassung gemäss Ziff. I der V vom 26. April 2006, in Kraft seit 10. Mai 2006 (AS <b>2006 </b>1717).",
      "links": [
       {
@@ -4590,7 +4595,7 @@
      "kl": "A"
     },
     {
-     "nr": "337",
+     "nr": "338",
      "text": "SR <b>812.212.21</b>. Der Verweis wurde in Anwendung von Art. 12 Abs. 2 des Publikationsgesetzes vom 18. Juni 2004 (SR <b>170.512</b>) auf den 1. Jan. 2019 angepasst.",
      "links": [
       {
@@ -4614,7 +4619,7 @@
      "kl": "V"
     },
     {
-     "nr": "338",
+     "nr": "339",
      "text": "Fassung gemäss Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -4661,7 +4666,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "341",
+     "nr": "342",
      "text": "Fassung gemäss Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -4703,7 +4708,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "349",
+     "nr": "350",
      "text": "Eingefügt durch Ziff. I der V vom 29. April 2015 (AS <b>2015</b> 1255). Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -4747,7 +4752,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "363",
+     "nr": "364",
      "text": "Aufgehoben durch Ziff. I der V vom 22. Sept. 2023, mit Wirkung seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -4760,7 +4765,7 @@
      "kl": "A"
     },
     {
-     "nr": "361",
+     "nr": "362",
      "text": "Ursprünglich 4. Abschn.",
      "links": [],
      "absatz": null,
@@ -4769,7 +4774,7 @@
      "kl": "A"
     },
     {
-     "nr": "362",
+     "nr": "363",
      "text": "Fassung gemäss Ziff. I der V vom 17. Sept. 1997, in Kraft seit 1. Jan. 1998 (AS <b>1997</b> 2272).",
      "links": [
       {
@@ -4866,7 +4871,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "364",
+     "nr": "365",
      "text": "Fassung gemäss Ziff. I der V vom 1. Juli 2009, in Kraft seit 1. Okt. 2009 (AS <b>2009</b> 4245).",
      "links": [
       {
@@ -4925,7 +4930,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "369",
+     "nr": "370",
      "text": "Fassung gemäss Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -4960,7 +4965,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "386",
+     "nr": "387",
      "text": "Aufgehoben durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, mit Wirkung seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -4995,7 +5000,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "388",
+     "nr": "389",
      "text": "Aufgehoben durch Ziff. I der V vom 22. Juni 2011, mit Wirkung seit 1. Jan. 2012 (AS <b>2011</b> 3449).",
      "links": [
       {
@@ -5030,7 +5035,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "389",
+     "nr": "390",
      "text": "Aufgehoben durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, mit Wirkung seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -5072,7 +5077,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "394",
+     "nr": "395",
      "text": "Fassung gemäss Ziff. I der V vom 26. April 2006, in Kraft seit 10. Mai 2006 (AS <b>2006 </b>1717).",
      "links": [
       {
@@ -5114,7 +5119,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "395",
+     "nr": "396",
      "text": "Fassung gemäss Ziff. I der V vom 27. Juni 2007, in Kraft seit 1. Aug. 2007 (AS <b>2007 </b>3573).",
      "links": [
       {
@@ -5156,7 +5161,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "400",
+     "nr": "401",
      "text": "Fassung gemäss Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, in Kraft seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -5174,7 +5179,7 @@
      "kl": "A"
     },
     {
-     "nr": "401",
+     "nr": "402",
      "text": "Eingefügt durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, in Kraft seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -5192,7 +5197,7 @@
      "kl": "A"
     },
     {
-     "nr": "402",
+     "nr": "403",
      "text": "Eingefügt durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, in Kraft seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -5210,7 +5215,7 @@
      "kl": "A"
     },
     {
-     "nr": "403",
+     "nr": "404",
      "text": "Fassung gemäss Ziff. I 1 der V vom 26. Okt. 2022 über die Änderung von Verordnungen im Bereich der Krankenversicherung zur Umsetzung des Abkommens zur Koordinierung der sozialen Sicherheit zwischen der Schweizerischen Eidgenossenschaft und dem Vereinigten Königreich von Grossbritannien und Nordirland, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 658).",
      "links": [
       {
@@ -5257,7 +5262,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "411",
+     "nr": "412",
      "text": "Fassung gemäss Art. 26 Ziff. 1 der V vom 12. Sept. 2025 über die Beiträge der Kantone und des Bundes zur Prämienverbilligung in der Krankenversicherung, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 581).",
      "links": [
       {
@@ -5299,7 +5304,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "420",
+     "nr": "421",
      "text": "Fassung gemäss Ziff. I der V vom 26. Mai 2004, in Kraft seit 1. Jan. 2005 (AS <b>2004</b> 3437).",
      "links": [
       {
@@ -5346,7 +5351,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "421",
+     "nr": "422",
      "text": "Fassung gemäss Ziff. I der V vom 20. Nov. 2024, in Kraft seit 1. Jan. 2025 (AS <b>2024</b> 697).",
      "links": [
       {
@@ -5364,7 +5369,7 @@
      "kl": "A"
     },
     {
-     "nr": "422",
+     "nr": "423",
      "text": "Fassung gemäss Ziff. I der V vom 6. Juni 2003, in Kraft seit 1. Okt. 2003 (AS <b>2003</b> 3249).",
      "links": [
       {
@@ -5411,7 +5416,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "423",
+     "nr": "424",
      "text": "Eingefügt durch Ziff. I der V vom 23. Febr. 2000 (AS <b>2000</b> 889). Fassung gemäss Ziff. I der V vom 26. April 2006, in Kraft seit 10. Mai 2006 (AS <b>2006 </b>1717).",
      "links": [
       {
@@ -5433,7 +5438,7 @@
      "kl": "A"
     },
     {
-     "nr": "424",
+     "nr": "425",
      "text": "Aufgehoben durch Ziff. I der V vom 26. April 2006, mit Wirkung seit 10. Mai 2006 (AS <b>2006 </b>1717).",
      "links": [
       {
@@ -5451,7 +5456,7 @@
      "kl": "A"
     },
     {
-     "nr": "425",
+     "nr": "426",
      "text": "Eingefügt durch Ziff. I der V vom 6. Juni 2003 (AS <b>2003</b> 3249). Fassung gemäss Ziff. I der V vom 1. Juli 2009, in Kraft seit 1. Jan. 2010 (AS <b>2009</b> 4245).",
      "links": [
       {
@@ -5473,7 +5478,7 @@
      "kl": "A"
     },
     {
-     "nr": "426",
+     "nr": "427",
      "text": "Aufgehoben durch Ziff. I der V vom 23. Febr. 2000, mit Wirkung seit 1. Jan. 2001 (AS <b>2000</b> 889).",
      "links": [
       {
@@ -5547,7 +5552,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "427",
+     "nr": "428",
      "text": "Fassung gemäss Ziff. I der V vom 6. Juni 2003, in Kraft seit 1. Okt. 2003 (AS <b>2003</b> 3249).",
      "links": [
       {
@@ -5565,7 +5570,7 @@
      "kl": "A"
     },
     {
-     "nr": "428",
+     "nr": "429",
      "text": "Fassung gemäss Ziff. I der V vom 6. Juni 2003, in Kraft seit 1. Okt. 2003 (AS <b>2003</b> 3249).",
      "links": [
       {
@@ -5639,7 +5644,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "429",
+     "nr": "430",
      "text": "Eingefügt durch Ziff. I der V vom 15. Nov. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 6723).",
      "links": [
       {
@@ -5657,7 +5662,7 @@
      "kl": "A"
     },
     {
-     "nr": "430",
+     "nr": "431",
      "text": "Fassung gemäss Ziff. I der V vom 17. Sept. 1997, in Kraft seit 1. Jan. 1998 (AS <b>1997</b> 2272).",
      "links": [
       {
@@ -5704,7 +5709,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "431",
+     "nr": "432",
      "text": "Fassung gemäss Ziff. I der V vom 20. Nov. 2024, in Kraft seit 1. Jan. 2025 (AS <b>2024</b> 697).",
      "links": [
       {
@@ -5722,7 +5727,7 @@
      "kl": "A"
     },
     {
-     "nr": "432",
+     "nr": "433",
      "text": "Fassung gemäss Ziff. I der V vom 6. Juni 2003, in Kraft seit 1. Okt. 2003 (AS <b>2003</b> 3249).",
      "links": [
       {
@@ -5740,7 +5745,7 @@
      "kl": "A"
     },
     {
-     "nr": "433",
+     "nr": "434",
      "text": "Eingefügt durch Ziff. I der V vom 6. Juni 2003, in Kraft seit 1. Okt. 2003 (AS <b>2003</b> 3249).",
      "links": [
       {
@@ -5834,7 +5839,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "435",
+     "nr": "436",
      "text": "Fassung gemäss Ziff. I der V vom 6. Juni 2003, in Kraft seit 1. Jan. 2004 (AS <b>2003</b> 3249).",
      "links": [
       {
@@ -5852,7 +5857,7 @@
      "kl": "A"
     },
     {
-     "nr": "436",
+     "nr": "437",
      "text": "Fassung gemäss Ziff. I der V vom 6. Juni 2003, in Kraft seit 1. Jan. 2004 (AS <b>2003</b> 3249).",
      "links": [
       {
@@ -5870,7 +5875,7 @@
      "kl": "A"
     },
     {
-     "nr": "437",
+     "nr": "438",
      "text": "Fassung gemäss Ziff. I der V vom 3. Dez. 2004, in Kraft seit 1. Jan. 2005 (AS <b>2004</b> 5075).",
      "links": [
       {
@@ -5888,7 +5893,7 @@
      "kl": "A"
     },
     {
-     "nr": "438",
+     "nr": "439",
      "text": "Eingefügt durch Ziff. I der V vom 3. Juli 2001 (AS <b>2002</b> 915). Fassung gemäss Ziff. I 1 der V vom 26. Okt. 2022 über die Änderung von Verordnungen im Bereich der Krankenversicherung zur Umsetzung des Abkommens zur Koordinierung der sozialen Sicherheit zwischen der Schweizerischen Eidgenossenschaft und dem Vereinigten Königreich von Grossbritannien und Nordirland, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 658).",
      "links": [
       {
@@ -5910,7 +5915,7 @@
      "kl": "A"
     },
     {
-     "nr": "439",
+     "nr": "440",
      "text": "Eingefügt durch Ziff. I der V vom 3. Juli 2001 (AS <b>2002</b> 915). Fassung gemäss Ziff. I der V vom 2. Nov. 2011, in Kraft seit 1. April 2012 (AS <b>2012</b> 955).",
      "links": [
       {
@@ -5956,7 +5961,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "440",
+     "nr": "441",
      "text": "Fassung gemäss Ziff. I der V vom 3. Dez. 2010, in Kraft seit 1. Jan. 2011 (AS <b>2010</b> 6161).",
      "links": [
       {
@@ -5969,7 +5974,7 @@
      "kl": "A"
     },
     {
-     "nr": "441",
+     "nr": "442",
      "text": "Eingefügt durch Ziff. I der V vom 26. Mai 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021 </b>323).",
      "links": [
       {
@@ -5988,7 +5993,7 @@
      "kl": "A"
     },
     {
-     "nr": "442",
+     "nr": "443",
      "text": "Fassung gemäss Ziff. I der V vom 29. Nov. 2013, in Kraft seit 1. März 2014 (AS <b>2013</b> 4523). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -6025,7 +6030,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "447",
+     "nr": "448",
      "text": "Eingefügt durch Ziff. I der V vom 29. Nov. 2013, in Kraft seit 1. März 2014 (AS <b>2013</b> 4523).",
      "links": [
       {
@@ -6067,7 +6072,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "478",
+     "nr": "479",
      "text": "Fassung gemäss Ziff. I der V vom 22. Mai 2002, in Kraft seit 1. Juni 2002 (AS <b>2002</b> 1633).",
      "links": [
       {
@@ -6080,7 +6085,7 @@
      "kl": "A"
     },
     {
-     "nr": "476",
+     "nr": "477",
      "text": "Fassung gemäss Ziff. I der V vom 3. Juli 2001, in Kraft seit 1. Juni 2002 (AS <b>2002</b> 915).",
      "links": [
       {
@@ -6094,7 +6099,7 @@
      "kl": "A"
     },
     {
-     "nr": "477",
+     "nr": "478",
      "text": "Eingefügt durch Ziff. I der V vom 22. Juni 2011, in Kraft seit 1. Jan. 2012 (AS <b>2011</b> 3527).",
      "links": [
       {
@@ -6149,7 +6154,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "492",
+     "nr": "493",
      "text": "Fassung gemäss Art. 45 Ziff. I der V vom 24. Nov. 2004 zum Erwerbsersatzgesetz, in Kraft seit 1. Juli 2005 (AS <b>2005</b> 1251).",
      "links": [
       {
@@ -6162,7 +6167,7 @@
      "kl": "A"
     },
     {
-     "nr": "493",
+     "nr": "494",
      "text": "SR <b>832.20</b>",
      "links": [
       {
@@ -6182,7 +6187,7 @@
      "kl": "V"
     },
     {
-     "nr": "494",
+     "nr": "495",
      "text": "SR <b>834.1</b>",
      "links": [
       {
@@ -6202,7 +6207,7 @@
      "kl": "V"
     },
     {
-     "nr": "495",
+     "nr": "496",
      "text": "SR <b>832.202</b>",
      "links": [
       {
@@ -6251,7 +6256,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "496",
+     "nr": "497",
      "text": "Fassung gemäss Ziff. I der V vom 11. Sept. 2002, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -6299,7 +6304,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "497",
+     "nr": "498",
      "text": "SR <b>832.20</b>",
      "links": [
       {
@@ -6318,7 +6323,7 @@
      "kl": "V"
     },
     {
-     "nr": "498",
+     "nr": "499",
      "text": "Fassung gemäss Ziff. I der V vom 11. Sept. 2002, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -6392,7 +6397,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "499",
+     "nr": "500",
      "text": "Fassung gemäss Ziff. I der V vom 11. Sept. 2002, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -6432,7 +6437,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "500",
+     "nr": "501",
      "text": "Aufgehoben durch Ziff. I der V vom 11. Sept. 2002, mit Wirkung seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -6580,7 +6585,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "501",
+     "nr": "502",
      "text": "Fassung gemäss Ziff. I der V vom 11. Sept. 2002, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -6641,7 +6646,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "502",
+     "nr": "503",
      "text": "Fassung gemäss Ziff. I der V vom 11. Sept. 2002, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -6668,7 +6673,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "505",
+     "nr": "506",
      "text": "Fassung gemäss Ziff. I der V vom 11. Sept. 2002, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -6681,7 +6686,7 @@
      "kl": "A"
     },
     {
-     "nr": "504",
+     "nr": "505",
      "text": "Fassung gemäss Ziff. I der V vom 11. Sept. 2002, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -6709,7 +6714,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "507",
+     "nr": "508",
      "text": "Fassung gemäss Ziff. I der V vom 22. Nov. 2000, in Kraft seit 1. Jan. 2001 (AS <b>2000</b> 2911).",
      "links": [
       {
@@ -6722,7 +6727,7 @@
      "kl": "A"
     },
     {
-     "nr": "508",
+     "nr": "509",
      "text": "Fassung gemäss Ziff. I der V vom 11. Sept. 2002, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -6735,7 +6740,7 @@
      "kl": "A"
     },
     {
-     "nr": "509",
+     "nr": "510",
      "text": "SR <b>172.041.0</b>",
      "links": [
       {
@@ -6771,7 +6776,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "510",
+     "nr": "511",
      "text": "Aufgehoben durch Ziff. IV 51 der V vom 22. Aug. 2007 zur formellen Bereinigung des Bundesrechts, mit Wirkung seit 1. Jan. 2008 (AS <b>2007 </b>4477).",
      "links": [
       {
@@ -6803,7 +6808,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "511",
+     "nr": "512",
      "text": "SR <b>221.229.1</b>",
      "links": [
       {
@@ -6822,7 +6827,7 @@
      "kl": "V"
     },
     {
-     "nr": "512",
+     "nr": "513",
      "text": "Eingefügt durch Ziff. I der V vom 25. Nov. 1996 (AS <b>1996 </b>3139). Fassung gemäss Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Juli 2025 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -6844,7 +6849,7 @@
      "kl": "A"
     },
     {
-     "nr": "513",
+     "nr": "514",
      "text": "Eingefügt durch Ziff. I der V vom 25. Nov. 1996, in Kraft seit 1. Jan. 1997 (AS <b>1996 </b>3139).",
      "links": [
       {
@@ -6879,7 +6884,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "514",
+     "nr": "515",
      "text": "Aufgehoben durch Ziff. I der V vom 25. Juni 1997, mit Wirkung seit 1. Jan. 1998 (AS <b>1997</b> 1639).",
      "links": [
       {
@@ -6911,7 +6916,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "515",
+     "nr": "516",
      "text": "Fassung gemäss Ziff. I der V vom 25. Nov. 1996, in Kraft seit 1. Jan. 1997 (AS <b>1996 </b>3139).",
      "links": [
       {
@@ -6929,7 +6934,7 @@
      "kl": "A"
     },
     {
-     "nr": "516",
+     "nr": "517",
      "text": "SR <b>810.122.1</b>; in Kraft seit 1. April 2007.",
      "links": [
       {
@@ -6949,7 +6954,7 @@
      "kl": "V"
     },
     {
-     "nr": "517",
+     "nr": "518",
      "text": "Eingefügt durch Art. 37 Ziff. 2 der V vom 14. Febr. 2007 über genetische Untersuchungen beim Menschen, in Kraft seit 1. April 2007 (AS <b>2007</b> 651).",
      "links": [
       {
@@ -6985,7 +6990,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "518",
+     "nr": "519",
      "text": "Aufgehoben durch Ziff. I der V vom 24. Febr. 2021, mit Wirkung seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -7015,7 +7020,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "519",
+     "nr": "520",
      "text": "Aufgehoben durch Ziff. IV 51 der V vom 22. Aug. 2007 zur formellen Bereinigung des Bundesrechts, mit Wirkung seit 1. Jan. 2008 (AS <b>2007 </b>4477). Fassung vom 15. Nov. 2017 gültig vom 1. Jan. bis zum 31. Dez. 2018 (AS <b>2017</b> 6723).",
      "links": [
       {
@@ -7076,7 +7081,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "434",
+     "nr": "435",
      "text": "Eingefügt durch Ziff. I der V vom 3. Juli 2001 (AS <b>2002</b> 915). Fassung gemäss Ziff. I der V vom 2. Nov. 2011, in Kraft seit 1. April 2012 (AS <b>2012</b> 955).",
      "links": [
       {
@@ -7117,7 +7122,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "443",
+     "nr": "444",
      "text": "Ursprünglich: Art. 105.",
      "links": [],
      "absatz": null,
@@ -7125,7 +7130,7 @@
      "kl": "A"
     },
     {
-     "nr": "444",
+     "nr": "445",
      "text": "Eingefügt durch Ziff. I der V vom 9. Nov. 2005, in Kraft seit 1. Jan. 2006 (AS <b>2005 </b>5639).",
      "links": [
       {
@@ -7143,7 +7148,7 @@
      "kl": "A"
     },
     {
-     "nr": "445",
+     "nr": "446",
      "text": "Eingefügt durch Ziff. I der V vom 11. Dez. 2000, in Kraft seit 1. Jan. 2001 (AS <b>2001</b> 138).",
      "links": [
       {
@@ -7161,7 +7166,7 @@
      "kl": "A"
     },
     {
-     "nr": "446",
+     "nr": "447",
      "text": "Fassung gemäss Ziff. I der V vom 11. Dez. 2000, in Kraft seit 1. Jan. 2001 (AS <b>2001</b> 138).",
      "links": [
       {
@@ -7203,7 +7208,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "448",
+     "nr": "449",
      "text": "Eingefügt durch Ziff. I der V vom 27. Juni 2007, in Kraft seit 1. Aug. 2007 (AS <b>2007 </b>3573).",
      "links": [
       {
@@ -7241,7 +7246,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "449",
+     "nr": "450",
      "text": "Fassung gemäss Ziff. I der V vom 22. Juni 2011, in Kraft seit 1. Jan. 2012 (AS <b>2011</b> 3527).",
      "links": [
       {
@@ -7254,7 +7259,7 @@
      "kl": "A"
     },
     {
-     "nr": "450",
+     "nr": "451",
      "text": "Fassung gemäss Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023 </b>751).",
      "links": [
       {
@@ -7296,7 +7301,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "451",
+     "nr": "452",
      "text": "Fassung gemäss Ziff. I der V vom 22. Juni 2011, in Kraft seit 1. Jan. 2012 (AS <b>2011</b> 3527).",
      "links": [
       {
@@ -7333,7 +7338,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "452",
+     "nr": "453",
      "text": "Fassung gemäss Ziff. I der V vom 22. Juni 2011, in Kraft seit 1. Jan. 2012 (AS <b>2011</b> 3527).",
      "links": [
       {
@@ -7370,7 +7375,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "453",
+     "nr": "454",
      "text": "Fassung gemäss Ziff. I der V vom 22. Juni 2011, in Kraft seit 1. Jan. 2012 (AS <b>2011</b> 3527).",
      "links": [
       {
@@ -7383,7 +7388,7 @@
      "kl": "A"
     },
     {
-     "nr": "454",
+     "nr": "455",
      "text": "Fassung gemäss Ziff. I der V vom 15. Nov. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 6723).",
      "links": [
       {
@@ -7401,7 +7406,7 @@
      "kl": "A"
     },
     {
-     "nr": "455",
+     "nr": "456",
      "text": "Eingefügt durch Ziff. I der V vom 15. Nov. 2017, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 6723).",
      "links": [
       {
@@ -7443,7 +7448,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "456",
+     "nr": "457",
      "text": "Eingefügt durch Ziff. I der V vom 22. Juni 2011 (AS <b>2011</b> 3527). Fassung gemäss Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Juli 2025 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -7460,7 +7465,7 @@
      "kl": "A"
     },
     {
-     "nr": "457",
+     "nr": "458",
      "text": "SR <b>220</b>",
      "links": [
       {
@@ -7504,7 +7509,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "458",
+     "nr": "459",
      "text": "Eingefügt durch Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Jan. 2024, Abs. 3–5 in Kraft seit 1. Juli 2025 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -7541,7 +7546,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "459",
+     "nr": "460",
      "text": "Eingefügt durch Ziff. I der V vom 22. Juni 2011, in Kraft seit 1. Jan. 2012 (AS <b>2011</b> 3527).",
      "links": [
       {
@@ -7554,7 +7559,7 @@
      "kl": "A"
     },
     {
-     "nr": "460",
+     "nr": "461",
      "text": "Fassung gemäss Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Juli 2025 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -7573,7 +7578,7 @@
      "kl": "A"
     },
     {
-     "nr": "461",
+     "nr": "462",
      "text": "Fassung gemäss Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Juli 2025 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -7586,7 +7591,7 @@
      "kl": "A"
     },
     {
-     "nr": "462",
+     "nr": "463",
      "text": "Eingefügt durch Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Juli 2025 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -7623,7 +7628,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "463",
+     "nr": "464",
      "text": "Eingefügt durch Ziff. I der V vom 22. Juni 2011 (AS <b>2011</b> 3527). Fassung gemäss Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -7664,7 +7669,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "464",
+     "nr": "465",
      "text": "Eingefügt durch Ziff. I der V vom 22. Juni 2011, in Kraft seit 1. Jan. 2012 (AS <b>2011</b> 3527).",
      "links": [
       {
@@ -7701,7 +7706,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "465",
+     "nr": "466",
      "text": "Eingefügt durch Ziff. I der V vom 22. Juni 2011 (AS <b>2011</b> 3527). Fassung gemäss Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Juli 2025 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -7718,7 +7723,7 @@
      "kl": "A"
     },
     {
-     "nr": "466",
+     "nr": "467",
      "text": "SR <b>221.229.1</b>",
      "links": [
       {
@@ -7738,7 +7743,7 @@
      "kl": "V"
     },
     {
-     "nr": "467",
+     "nr": "468",
      "text": "SR <b>832.12</b>",
      "links": [
       {
@@ -7781,7 +7786,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "468",
+     "nr": "469",
      "text": "Eingefügt durch Ziff. I der V vom 22. Juni 2011 (AS <b>2011</b> 3527). Fassung gemäss Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Juli 2025 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -7798,7 +7803,7 @@
      "kl": "A"
     },
     {
-     "nr": "469",
+     "nr": "470",
      "text": "SR <b>221.229.1</b>",
      "links": [
       {
@@ -7841,7 +7846,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "470",
+     "nr": "471",
      "text": "Eingefügt durch Ziff. I der V vom 22. Juni 2011, in Kraft seit 1. Jan. 2012 (AS <b>2011</b> 3527).",
      "links": [
       {
@@ -7854,7 +7859,7 @@
      "kl": "A"
     },
     {
-     "nr": "471",
+     "nr": "472",
      "text": "Eingefügt durch Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -7872,7 +7877,7 @@
      "kl": "A"
     },
     {
-     "nr": "472",
+     "nr": "473",
      "text": "Eingefügt durch Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Juli 2025 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -7915,7 +7920,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "473",
+     "nr": "474",
      "text": "Eingefügt durch Ziff. I der V vom 22. Juni 2011, in Kraft seit 1. Jan. 2012 (AS <b>2011</b> 3527).",
      "links": [
       {
@@ -7928,7 +7933,7 @@
      "kl": "A"
     },
     {
-     "nr": "474",
+     "nr": "475",
      "text": "Fassung gemäss Ziff. I 1 der V vom 26. Okt. 2022 über die Änderung von Verordnungen im Bereich der Krankenversicherung zur Umsetzung des Abkommens zur Koordinierung der sozialen Sicherheit zwischen der Schweizerischen Eidgenossenschaft und dem Vereinigten Königreich von Grossbritannien und Nordirland, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 658).",
      "links": [
       {
@@ -7946,7 +7951,7 @@
      "kl": "A"
     },
     {
-     "nr": "475",
+     "nr": "476",
      "text": "Fassung gemäss Ziff. I 1 der V vom 26. Okt. 2022 über die Änderung von Verordnungen im Bereich der Krankenversicherung zur Umsetzung des Abkommens zur Koordinierung der sozialen Sicherheit zwischen der Schweizerischen Eidgenossenschaft und dem Vereinigten Königreich von Grossbritannien und Nordirland, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 658).",
      "links": [
       {
@@ -7993,7 +7998,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "479",
+     "nr": "480",
      "text": "Fassung gemäss Ziff. I der V vom 2. Nov. 2011, in Kraft seit 1. April 2012 (AS <b>2012</b> 955).",
      "links": [
       {
@@ -8006,7 +8011,7 @@
      "kl": "A"
     },
     {
-     "nr": "480",
+     "nr": "481",
      "text": "Fassung gemäss Ziff. I der V vom 2. Nov. 2011, in Kraft seit 1. April 2012 (AS <b>2012</b> 955).",
      "links": [
       {
@@ -8053,7 +8058,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "481",
+     "nr": "482",
      "text": "Eingefügt durch Ziff. I der V vom 22. Juni 2011, in Kraft seit 1. Jan. 2012 (AS <b>2011</b> 3527).",
      "links": [
       {
@@ -8096,7 +8101,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "482",
+     "nr": "483",
      "text": "SR <b>832.121</b>",
      "links": [
       {
@@ -8115,7 +8120,7 @@
      "kl": "V"
     },
     {
-     "nr": "483",
+     "nr": "484",
      "text": "Fassung gemäss Ziff. II der V vom 5. Juni 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 321).",
      "links": [
       {
@@ -8133,7 +8138,7 @@
      "kl": "A"
     },
     {
-     "nr": "484",
+     "nr": "485",
      "text": "SR <b>832.12</b>",
      "links": [
       {
@@ -8152,7 +8157,7 @@
      "kl": "V"
     },
     {
-     "nr": "485",
+     "nr": "486",
      "text": "Eingefügt durch Ziff. II der V vom 5. Juni 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 321).",
      "links": [
       {
@@ -8170,7 +8175,7 @@
      "kl": "A"
     },
     {
-     "nr": "486",
+     "nr": "487",
      "text": "Fassung gemäss Ziff. II der V vom 5. Juni 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 321).",
      "links": [
       {
@@ -8188,7 +8193,7 @@
      "kl": "A"
     },
     {
-     "nr": "487",
+     "nr": "488",
      "text": "SR <b>831.30</b>",
      "links": [
       {
@@ -8208,7 +8213,7 @@
      "kl": "V"
     },
     {
-     "nr": "488",
+     "nr": "489",
      "text": "Fassung gemäss Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -8227,7 +8232,7 @@
      "kl": "A"
     },
     {
-     "nr": "489",
+     "nr": "490",
      "text": "Eingefügt durch Ziff. I der V vom 22. Nov. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 751).",
      "links": [
       {
@@ -8311,7 +8316,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "490",
+     "nr": "491",
      "text": "Aufgehoben durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, mit Wirkung seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -8338,7 +8343,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "491",
+     "nr": "492",
      "text": "Eingefügt durch Ziff. I der V vom 11. Sept. 2002 (AS <b>2002</b> 3908). Fassung gemäss Ziff. I der V vom 27. Juni 2007, in Kraft seit 1. Aug. 2007 (AS <b>2007 </b>3573).",
      "links": [
       {
@@ -8446,7 +8451,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "503",
+     "nr": "504",
      "text": "Aufgehoben durch Ziff. I der V vom 11. Sept. 2002, mit Wirkung seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -8471,7 +8476,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "506",
+     "nr": "507",
      "text": "Aufgehoben durch Ziff. I der V vom 11. Sept. 2002, mit Wirkung seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -10350,6 +10355,19 @@
      "absatz": null,
      "item": null,
      "kl": "A"
+    },
+    {
+     "nr": "213",
+     "text": "Die Berichtigung vom 22. Okt. 2026 betrifft nur den italienischen Text (AS <b>2026</b> 560).",
+     "links": [
+      {
+       "label": "AS <b>2026</b> 560",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/560"
+      }
+     ],
+     "absatz": null,
+     "item": "c",
+     "kl": "A"
     }
    ]
   },
@@ -10381,7 +10399,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "213",
+     "nr": "214",
      "text": "Eingefügt durch Ziff. I der V vom 9. Dez. 2016 (AS <b>2016 </b>4927). Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -10427,7 +10445,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "214",
+     "nr": "215",
      "text": "Eingefügt durch Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -10469,7 +10487,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "215",
+     "nr": "216",
      "text": "Eingefügt durch Ziff. I der V vom 26. Mai 2021 (AS <b>2021 </b>188). Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Juli 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -10515,7 +10533,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "216",
+     "nr": "217",
      "text": "Eingefügt durch Ziff. I der V vom 26. Mai 2021 (AS <b>2021 </b>323). Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -10561,7 +10579,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "227",
+     "nr": "228",
      "text": "Eingefügt durch Ziff. I der V vom 9. Dez. 2016, in Kraft seit 1. Jan. 2017 (AS <b>2016 </b>4927). Siehe auch die UeB am Schluss dieses Textes.",
      "links": [
       {
@@ -10574,7 +10592,7 @@
      "kl": "G"
     },
     {
-     "nr": "228",
+     "nr": "229",
      "text": "SR <b>172.041.1</b>",
      "links": [
       {
@@ -10620,7 +10638,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "231",
+     "nr": "232",
      "text": "Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -10633,7 +10651,7 @@
      "kl": "A"
     },
     {
-     "nr": "230",
+     "nr": "231",
      "text": "Eingefügt durch Ziff. I der V vom 22. Okt. 2008, in Kraft seit 1. Jan. 2009 (AS <b>2008</b> 5097).",
      "links": [
       {
@@ -10676,7 +10694,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "234",
+     "nr": "235",
      "text": "Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -10694,7 +10712,7 @@
      "kl": "A"
     },
     {
-     "nr": "233",
+     "nr": "234",
      "text": "Eingefügt durch Ziff. I der V vom 22. Okt. 2008, in Kraft seit 1. Jan. 2009 (AS <b>2008</b> 5097).",
      "links": [
       {
@@ -10737,7 +10755,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "235",
+     "nr": "236",
      "text": "Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -10806,7 +10824,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "236",
+     "nr": "237",
      "text": "Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -10848,7 +10866,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "237",
+     "nr": "238",
      "text": "Fassung gemäss Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -10890,7 +10908,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "238",
+     "nr": "239",
      "text": "Eingefügt durch Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -10930,7 +10948,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "239",
+     "nr": "240",
      "text": "Eingefügt durch Ziff. I der V vom 23. Juni 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 439).",
      "links": [
       {
@@ -10968,7 +10986,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "246",
+     "nr": "247",
      "text": "Eingefügt durch Ziff. I der V vom 17. Sept. 1997, in Kraft seit 1. Jan. 1998 (AS <b>1997</b> 2272). Fassung gemäss Ziff. I der V vom 4. Juli 2012, in Kraft seit 1. Jan. 2013 (AS <b>2012</b> 4089). Siehe auch die UeB dieser Änd. am Ende dieses Textes.",
      "links": [
       {
@@ -10985,7 +11003,7 @@
      "kl": "G"
     },
     {
-     "nr": "247",
+     "nr": "248",
      "text": "SR <b>431.011</b>",
      "links": [
       {
@@ -11004,7 +11022,7 @@
      "kl": "V"
     },
     {
-     "nr": "248",
+     "nr": "249",
      "text": "Fassung gemäss Anhang 3 Ziff. 17 der Bundesstatistikverordnung vom 30. April 2025, in Kraft seit 1. Juni 2025 (AS <b>2025</b> 318).",
      "links": [
       {
@@ -11022,7 +11040,7 @@
      "kl": "A"
     },
     {
-     "nr": "249",
+     "nr": "250",
      "text": "SR <b>235.1</b>",
      "links": [
       {
@@ -11041,7 +11059,7 @@
      "kl": "V"
     },
     {
-     "nr": "250",
+     "nr": "251",
      "text": "Fassung des zweiten Satzes gemäss Anhang 2 Ziff. II 119 der Datenschutzverordnung vom 31. Aug. 2022, in Kraft seit 1. Sept. 2023 (AS <b>2022</b> 568).",
      "links": [
       {
@@ -11059,7 +11077,7 @@
      "kl": "A"
     },
     {
-     "nr": "251",
+     "nr": "252",
      "text": "Fassung gemäss Anhang 2 Ziff. II 119 der Datenschutzverordnung vom 31. Aug. 2022, in Kraft seit 1. Sept. 2023 (AS <b>2022</b> 568).",
      "links": [
       {
@@ -11101,7 +11119,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "252",
+     "nr": "253",
      "text": "Eingefügt durch Ziff. I der V vom 4. Juli 2012 (AS <b>2012</b> 4089). Fassung gemäss Ziff. I der V vom 3. Dez. 2021, in Kraft seit 1. Jan. 2022 (AS <b>2021</b> 838).",
      "links": [
       {
@@ -11142,7 +11160,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "253",
+     "nr": "254",
      "text": "Eingefügt durch Ziff. I der V vom 4. Juli 2012, in Kraft seit 1. Jan. 2013 (AS <b>2012</b> 4089).",
      "links": [
       {
@@ -11155,7 +11173,7 @@
      "kl": "A"
     },
     {
-     "nr": "254",
+     "nr": "255",
      "text": "SR <b>235.11</b>",
      "links": [
       {
@@ -11174,7 +11192,7 @@
      "kl": "V"
     },
     {
-     "nr": "255",
+     "nr": "256",
      "text": "Fassung gemäss Anhang 2 Ziff. II 119 der Datenschutzverordnung vom 31. Aug. 2022, in Kraft seit 1. Sept. 2023 (AS <b>2022</b> 568).",
      "links": [
       {
@@ -11219,7 +11237,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "258",
+     "nr": "259",
      "text": "Eingefügt durch Ziff. I 8 der V vom 18. Aug. 2004 (AS <b>2004 </b>4037). Aufgehoben durch Ziff. I der V vom 29. April 2015, mit Wirkung seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -11236,7 +11254,7 @@
      "kl": "A"
     },
     {
-     "nr": "256",
+     "nr": "257",
      "text": "Ursprünglich vor Art. 59<i>a</i>. Fassung gemäss Ziff. I der V vom 17. Sept. 1997, in Kraft seit 1. Jan. 1998 (AS <b>1997</b> 2272).",
      "links": [
       {
@@ -11250,7 +11268,7 @@
      "kl": "A"
     },
     {
-     "nr": "257",
+     "nr": "258",
      "text": "Ursprünglich vor Art. 59<i>a</i>. Eingefügt durch Ziff. I der V vom 17. Sept. 1997 (AS <b>1997</b> 2272). Fassung gemäss Ziff. I der V vom 26. Nov. 2025 (Kosten- und Qualitätsziele), in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 834).",
      "links": [
       {
@@ -11297,7 +11315,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "259",
+     "nr": "260",
      "text": "Eingefügt durch Ziff. I der V vom 27. Juni 2007 (AS <b>2007 </b>3573). Fassung gemäss Ziff. I der V vom 26. Nov. 2025 (Kosten- und Qualitätsziele), in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 834).",
      "links": [
       {
@@ -11343,7 +11361,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "260",
+     "nr": "261",
      "text": "Eingefügt durch Ziff. I der V vom 26. Nov. 2025 (Kosten- und Qualitätsziele), in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 834).",
      "links": [
       {
@@ -11385,7 +11403,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "262",
+     "nr": "263",
      "text": "Eingefügt durch Ziff. I der V vom 26. Nov. 2025 (Kosten- und Qualitätsziele), in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 834).",
      "links": [
       {
@@ -11427,7 +11445,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "261",
+     "nr": "262",
      "text": "Eingefügt durch Ziff. I der V vom 26. Nov. 2025 (Kosten- und Qualitätsziele), in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 834).",
      "links": [
       {
@@ -11469,7 +11487,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "263",
+     "nr": "264",
      "text": "Eingefügt durch Ziff. I der V vom 22. Okt. 2008 (AS <b>2008</b> 5097). Fassung gemäss Ziff. I der V vom 26. Nov. 2025 (Kosten- und Qualitätsziele), in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 834).",
      "links": [
       {
@@ -11515,7 +11533,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "264",
+     "nr": "265",
      "text": "Eingefügt durch Ziff. I der V vom 26. Nov. 2025 (Kosten- und Qualitätsziele), in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 834).",
      "links": [
       {
@@ -11557,7 +11575,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "265",
+     "nr": "266",
      "text": "Eingefügt durch Ziff. I der V vom 22. Okt. 2008, in Kraft seit 1. Jan. 2009 (AS <b>2008</b> 5097). Siehe auch die SchlB dieser Änd. am Ende dieses Textes.",
      "links": [
       {
@@ -11599,7 +11617,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "267",
+     "nr": "268",
      "text": "Eingefügt durch Ziff. I der V vom 23. Nov. 2022, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 814).",
      "links": [
       {
@@ -11612,7 +11630,7 @@
      "kl": "A"
     },
     {
-     "nr": "266",
+     "nr": "267",
      "text": "Eingefügt durch Ziff. I der V vom 26. Nov. 2025 (Kosten- und Qualitätsziele), in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 834).",
      "links": [
       {
@@ -11655,7 +11673,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "268",
+     "nr": "269",
      "text": "Eingefügt durch Ziff. I der V vom 23. Nov. 2022, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 814).",
      "links": [
       {
@@ -11697,7 +11715,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "269",
+     "nr": "270",
      "text": "Eingefügt durch Ziff. I der V vom 23. Nov. 2022, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 814).",
      "links": [
       {
@@ -11739,7 +11757,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "270",
+     "nr": "271",
      "text": "Eingefügt durch Ziff. I der V vom 23. Nov. 2022, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 814).",
      "links": [
       {
@@ -11781,7 +11799,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "278",
+     "nr": "279",
      "text": "Eingefügt durch Ziff. I der V vom 26. April 2006, in Kraft seit 10. Mai 2006 (AS <b>2006 </b>1717).",
      "links": [
       {
@@ -11794,7 +11812,7 @@
      "kl": "A"
     },
     {
-     "nr": "279",
+     "nr": "280",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -11812,7 +11830,7 @@
      "kl": "A"
     },
     {
-     "nr": "280",
+     "nr": "281",
      "text": "Ausdruck gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570). Diese Änd. wurde in den in der AS genannten Bestimmungen vorgenommen.",
      "links": [
       {
@@ -11830,7 +11848,7 @@
      "kl": "A"
     },
     {
-     "nr": "281",
+     "nr": "282",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -11848,7 +11866,7 @@
      "kl": "A"
     },
     {
-     "nr": "282",
+     "nr": "283",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -11866,7 +11884,7 @@
      "kl": "A"
     },
     {
-     "nr": "283",
+     "nr": "284",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -11913,7 +11931,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "291",
+     "nr": "292",
      "text": "Eingefügt durch Ziff. I der V vom 26. April 2006 (AS <b>2006 </b>1717). Fassung gemäss Ziff. I der V vom 1. Juli 2009, in Kraft seit 1. Okt. 2009 (AS <b>2009</b> 4245).",
      "links": [
       {
@@ -11959,7 +11977,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "292",
+     "nr": "293",
      "text": "Eingefügt durch Ziff. I der V vom 26. April 2006 (AS <b>2006 </b>1717). Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12005,7 +12023,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "293",
+     "nr": "294",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12047,7 +12065,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "295",
+     "nr": "296",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12089,7 +12107,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "294",
+     "nr": "295",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12131,7 +12149,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "296",
+     "nr": "297",
      "text": "Eingefügt durch Ziff. I der V vom 26. April 2006 (AS <b>2006 </b>1717). Fassung gemäss Ziff. I der V vom 1. Juli 2009, in Kraft seit 1. Okt. 2009 (AS <b>2009</b> 4245).",
      "links": [
       {
@@ -12148,7 +12166,7 @@
      "kl": "A"
     },
     {
-     "nr": "297",
+     "nr": "298",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12161,7 +12179,7 @@
      "kl": "A"
     },
     {
-     "nr": "298",
+     "nr": "299",
      "text": "Fassung gemäss Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -12180,7 +12198,7 @@
      "kl": "A"
     },
     {
-     "nr": "299",
+     "nr": "300",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12198,7 +12216,7 @@
      "kl": "A"
     },
     {
-     "nr": "300",
+     "nr": "301",
      "text": "Fassung gemäss Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -12245,7 +12263,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "301",
+     "nr": "302",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -12287,7 +12305,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "303",
+     "nr": "304",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12329,7 +12347,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "302",
+     "nr": "303",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12371,7 +12389,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "304",
+     "nr": "305",
      "text": "Eingefügt durch Ziff. I der V vom 1. Juli 2009 (AS <b>2009</b> 4245). Fassung gemäss Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -12388,7 +12406,7 @@
      "kl": "A"
     },
     {
-     "nr": "305",
+     "nr": "306",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12401,7 +12419,7 @@
      "kl": "A"
     },
     {
-     "nr": "306",
+     "nr": "307",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -12419,7 +12437,7 @@
      "kl": "G"
     },
     {
-     "nr": "307",
+     "nr": "308",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -12466,7 +12484,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "308",
+     "nr": "309",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12508,7 +12526,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "310",
+     "nr": "311",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12550,7 +12568,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "311",
+     "nr": "312",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12592,7 +12610,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "309",
+     "nr": "310",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023 AS <b>2023</b> 570). Fassung gemäss Ziff. I der V vom 8. Dez. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 794).",
      "links": [
       {
@@ -12638,7 +12656,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "312",
+     "nr": "313",
      "text": "Eingefügt durch Ziff. I der V vom 1. Juli 2009 (AS <b>2009</b> 4245 Fassung gemäss Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -12655,7 +12673,7 @@
      "kl": "A"
     },
     {
-     "nr": "313",
+     "nr": "314",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12673,7 +12691,7 @@
      "kl": "A"
     },
     {
-     "nr": "314",
+     "nr": "315",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12720,7 +12738,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "315",
+     "nr": "316",
      "text": "Eingefügt durch Ziff. I der V vom 8. Mai 2013 (AS <b>2013</b> 1353). Fassung gemäss Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255). Siehe auch die UeB Änd. 8.5.2013 am Schluss des Textes.",
      "links": [
       {
@@ -12737,7 +12755,7 @@
      "kl": "G"
     },
     {
-     "nr": "316",
+     "nr": "317",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12756,7 +12774,7 @@
      "kl": "A"
     },
     {
-     "nr": "317",
+     "nr": "318",
      "text": "Fassung gemäss Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -12803,7 +12821,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "318",
+     "nr": "319",
      "text": "Eingefügt durch Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -12845,7 +12863,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "320",
+     "nr": "321",
      "text": "Eingefügt durch Ziff. I der V vom 26. April 2006 (AS <b>2006 </b>1717). Fassung gemäss Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -12891,7 +12909,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "321",
+     "nr": "322",
      "text": "Eingefügt durch Ziff. I der V vom 26. April 2006 (AS <b>2006 </b>1717). Fassung gemäss Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -12937,7 +12955,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "324",
+     "nr": "325",
      "text": "Eingefügt durch Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -12950,7 +12968,7 @@
      "kl": "A"
     },
     {
-     "nr": "325",
+     "nr": "326",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -12968,7 +12986,7 @@
      "kl": "A"
     },
     {
-     "nr": "326",
+     "nr": "327",
      "text": "Fassung gemäss Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -12981,7 +12999,7 @@
      "kl": "A"
     },
     {
-     "nr": "327",
+     "nr": "328",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -13028,7 +13046,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "334",
+     "nr": "335",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -13070,7 +13088,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "339",
+     "nr": "340",
      "text": "Eingefügt durch Ziff. I der V vom 26. Juni 2002 (AS <b>2002</b> 2129). Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -13116,7 +13134,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "340",
+     "nr": "341",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -13227,7 +13245,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "342",
+     "nr": "343",
      "text": "Eingefügt durch Ziff. I der V vom 1. Juli 2009, in Kraft seit 1. Okt. 2009 (AS <b>2009</b> 4245).",
      "links": [
       {
@@ -13240,7 +13258,7 @@
      "kl": "A"
     },
     {
-     "nr": "343",
+     "nr": "344",
      "text": "Fassung gemäss Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -13253,7 +13271,7 @@
      "kl": "A"
     },
     {
-     "nr": "344",
+     "nr": "345",
      "text": "Eingefügt durch Ziff. I der V vom 29. April 2015, in Kraft seit 1. Juni 2015 (AS <b>2015</b> 1255).",
      "links": [
       {
@@ -13295,7 +13313,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "345",
+     "nr": "346",
      "text": "Ursprünglich Art. 71. Fassung gemäss Ziff. I der V vom 8. Mai 2013, in Kraft seit 1. Jan. 2014 (AS <b>2013</b> 1353).",
      "links": [
       {
@@ -13308,7 +13326,7 @@
      "kl": "A"
     },
     {
-     "nr": "346",
+     "nr": "347",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -13327,7 +13345,7 @@
      "kl": "A"
     },
     {
-     "nr": "347",
+     "nr": "348",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570).",
      "links": [
       {
@@ -13345,7 +13363,7 @@
      "kl": "A"
     },
     {
-     "nr": "348",
+     "nr": "349",
      "text": "SR <b>172.041.1</b>",
      "links": [
       {
@@ -13393,7 +13411,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "351",
+     "nr": "352",
      "text": "Eingefügt durch Ziff. I der V vom 2. Febr. 2011 (AS <b>2011</b> 653). Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -13410,7 +13428,7 @@
      "kl": "G"
     },
     {
-     "nr": "350",
+     "nr": "351",
      "text": "Eingefügt durch Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -13453,7 +13471,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "352",
+     "nr": "353",
      "text": "Eingefügt durch Ziff. I der V vom 2. Febr. 2011 (AS <b>2011</b> 653). Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -13499,7 +13517,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "353",
+     "nr": "354",
      "text": "Eingefügt durch Ziff. I der V vom 1. Febr. 2017 (AS <b>2017 </b>623). Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -13545,7 +13563,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "354",
+     "nr": "355",
      "text": "Eingefügt durch Ziff. I der V vom 1. Febr. 2017, in Kraft seit 1. März 2017 (AS <b>2017 </b>623).",
      "links": [
       {
@@ -13558,7 +13576,7 @@
      "kl": "A"
     },
     {
-     "nr": "355",
+     "nr": "356",
      "text": "Aufgehoben durch Ziff. I der V vom 22. Sept. 2023, mit Wirkung seit 1. Jan. 2024 (AS <b>2023</b> 570). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -13576,7 +13594,7 @@
      "kl": "G"
     },
     {
-     "nr": "356",
+     "nr": "357",
      "text": "Fassung gemäss Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -13594,7 +13612,7 @@
      "kl": "G"
     },
     {
-     "nr": "357",
+     "nr": "358",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -13612,7 +13630,7 @@
      "kl": "G"
     },
     {
-     "nr": "358",
+     "nr": "359",
      "text": "Eingefügt durch Ziff. I der V vom 22. Sept. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 570). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -13657,7 +13675,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "359",
+     "nr": "360",
      "text": "Eingefügt durch Ziff. III der V vom 12. Mai 2021 (AS <b>2021</b> 274). Fassung gemäss Ziff. I der V vom 17. Dez. 2021, in Kraft vom 1. Jan. 2022 bis zum 31. Dez. 2022, verlängert bis zum 31. Jan. 2024 (AS <b>2021</b> 892; <b>2023</b> 791 Ziff. II 2).",
      "links": [
       {
@@ -13705,7 +13723,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "360",
+     "nr": "361",
      "text": "Eingefügt durch Ziff. III der V vom 24. Aug. 2022, in Kraft vom 1. Sept. 2022 bis zum 31. Dez. 2023 (AS <b>2022</b> 467).",
      "links": [
       {
@@ -13747,7 +13765,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "365",
+     "nr": "366",
      "text": "Eingefügt durch Ziff. I der V vom 26. Nov. 2025 (Kosten- und Qualitätsziele), in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 834).",
      "links": [
       {
@@ -13920,7 +13938,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "366",
+     "nr": "367",
      "text": "Eingefügt durch Anhang Ziff. 2 der V vom 10. April 2019 über die Integrität und Transparenz im Heilmittelbereich, in Kraft seit 1. Jan. 2020 (AS <b>2019</b> 1395).",
      "links": [
       {
@@ -13957,7 +13975,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "367",
+     "nr": "368",
      "text": "Eingefügt durch Anhang Ziff. 2 der V vom 10. April 2019 über die Integrität und Transparenz im Heilmittelbereich, in Kraft seit 1. Jan. 2020 (AS <b>2019</b> 1395).",
      "links": [
       {
@@ -13994,7 +14012,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "368",
+     "nr": "369",
      "text": "Eingefügt durch Anhang Ziff. 2 der V vom 10. April 2019 über die Integrität und Transparenz im Heilmittelbereich, in Kraft seit 1. Jan. 2020 (AS <b>2019</b> 1395).",
      "links": [
       {
@@ -14031,7 +14049,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "370",
+     "nr": "371",
      "text": "Eingefügt durch Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -14044,7 +14062,7 @@
      "kl": "A"
     },
     {
-     "nr": "371",
+     "nr": "372",
      "text": "Eingefügt durch Ziff. I der V vom 26. Nov. 2025 (Kosten- und Qualitätsziele), in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 834).",
      "links": [
       {
@@ -14086,7 +14104,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "372",
+     "nr": "373",
      "text": "Eingefügt durch Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -14123,7 +14141,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "373",
+     "nr": "374",
      "text": "Eingefügt durch Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -14160,7 +14178,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "374",
+     "nr": "375",
      "text": "Eingefügt durch Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -14197,7 +14215,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "375",
+     "nr": "376",
      "text": "Eingefügt durch Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -14234,7 +14252,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "376",
+     "nr": "377",
      "text": "Eingefügt durch Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -14271,7 +14289,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "377",
+     "nr": "378",
      "text": "Eingefügt durch Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -14284,7 +14302,7 @@
      "kl": "A"
     },
     {
-     "nr": "378",
+     "nr": "379",
      "text": "Fassung gemäss Anhang 3 Ziff. 17 der Bundesstatistikverordnung vom 30. April 2025, in Kraft seit 1. Juni 2025 (AS <b>2025</b> 318).",
      "links": [
       {
@@ -14326,7 +14344,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "379",
+     "nr": "380",
      "text": "Eingefügt durch Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -14363,7 +14381,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "380",
+     "nr": "381",
      "text": "Eingefügt durch Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -14400,7 +14418,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "381",
+     "nr": "382",
      "text": "Eingefügt durch Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -14437,7 +14455,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "382",
+     "nr": "383",
      "text": "Eingefügt durch Ziff. I der V vom 24. Febr. 2021, in Kraft seit 1. April 2021 (AS <b>2021</b> 152).",
      "links": [
       {
@@ -14474,7 +14492,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "383",
+     "nr": "384",
      "text": "Eingefügt durch Art. 8 Ziff. 2 der V vom 28. Aug. 2024 über die Finanzhilfen für das elektronische Patientendossier, in Kraft seit 1. Okt. 2024 (AS <b>2024</b> 461).",
      "links": [
       {
@@ -14487,7 +14505,7 @@
      "kl": "A"
     },
     {
-     "nr": "384",
+     "nr": "385",
      "text": "SR <b>816.11</b>",
      "links": [
       {
@@ -14525,7 +14543,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "385",
+     "nr": "386",
      "text": "Eingefügt durch Ziff. I der V vom 23. Nov. 2022, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 814).",
      "links": [
       {
@@ -14663,7 +14681,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "387",
+     "nr": "388",
      "text": "Eingefügt durch Ziff. I der V vom 22. Juni 2011 (AS <b>2011</b> 3449). Aufgehoben durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, mit Wirkung seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -14810,7 +14828,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "390",
+     "nr": "391",
      "text": "Eingefügt durch Ziff. I der V vom 3. Dez. 2010 (AS <b>2010</b> 6155). Aufgehoben durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, mit Wirkung seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -14849,7 +14867,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "391",
+     "nr": "392",
      "text": "Aufgehoben durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, mit Wirkung seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -14884,7 +14902,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "392",
+     "nr": "393",
      "text": "Eingefügt durch Ziff. I der V vom 6. Juni 2003 (AS <b>2003</b> 3249). Aufgehoben durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, mit Wirkung seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -14923,7 +14941,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "393",
+     "nr": "394",
      "text": "Aufgehoben durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, mit Wirkung seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -14965,7 +14983,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "396",
+     "nr": "397",
      "text": "Eingefügt durch Ziff. I der V vom 11. Sept. 2002, in Kraft seit 1. Jan. 2003 (AS <b>2002</b> 3908).",
      "links": [
       {
@@ -14978,7 +14996,7 @@
      "kl": "A"
     },
     {
-     "nr": "397",
+     "nr": "398",
      "text": "SR <b>830.11</b>",
      "links": [
       {
@@ -15024,7 +15042,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "398",
+     "nr": "399",
      "text": "Eingefügt durch Ziff. I der V vom 26. April 2006 (AS <b>2006 </b>1717). Aufgehoben durch Ziff. I der V vom 24. Juni 2009, mit Wirkung seit 1. Aug. 2009 (AS <b>2009</b> 3525).",
      "links": [
       {
@@ -15070,7 +15088,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "399",
+     "nr": "400",
      "text": "Eingefügt durch Ziff. I der V vom 26. April 2006, in Kraft seit 10. Mai 2006 (AS <b>2006 </b>1717).",
      "links": [
       {
@@ -15112,7 +15130,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "404",
+     "nr": "405",
      "text": "Eingefügt durch Ziff. I der V vom 25. Nov. 1996, in Kraft seit 1. Jan. 1997 (AS <b>1996 </b>3139).",
      "links": [
       {
@@ -15125,7 +15143,7 @@
      "kl": "A"
     },
     {
-     "nr": "405",
+     "nr": "406",
      "text": "Aufgehoben durch Ziff. I der V vom 11. Dez. 2000, mit Wirkung seit 1. Jan. 2001 (AS <b>2001</b> 138).",
      "links": [
       {
@@ -15143,7 +15161,7 @@
      "kl": "A"
     },
     {
-     "nr": "406",
+     "nr": "407",
      "text": "SR <b>832.20</b>",
      "links": [
       {
@@ -15162,7 +15180,7 @@
      "kl": "V"
     },
     {
-     "nr": "407",
+     "nr": "408",
      "text": "Fassung gemäss Ziff. I der V vom 26. April 2006, in Kraft seit 10. Mai 2006 (AS <b>2006 </b>1717).",
      "links": [
       {
@@ -15180,7 +15198,7 @@
      "kl": "A"
     },
     {
-     "nr": "408",
+     "nr": "409",
      "text": "Eingefügt durch Ziff. I der V vom 26. April 2006, in Kraft seit 10. Mai 2006 (AS <b>2006 </b>1717).",
      "links": [
       {
@@ -15198,7 +15216,7 @@
      "kl": "A"
     },
     {
-     "nr": "409",
+     "nr": "410",
      "text": "Eingefügt durch Ziff. I der V vom 26. April 2006, in Kraft seit 10. Mai 2006 (AS <b>2006 </b>1717).",
      "links": [
       {
@@ -15245,7 +15263,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "410",
+     "nr": "411",
      "text": "Eingefügt durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, in Kraft seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -15287,7 +15305,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "412",
+     "nr": "413",
      "text": "Eingefügt durch Ziff. I der V vom 3. Juli 2001, in Kraft seit 1. Juni 2002 (AS <b>2002</b> 915).",
      "links": [
       {
@@ -15301,7 +15319,7 @@
      "kl": "A"
     },
     {
-     "nr": "413",
+     "nr": "414",
      "text": "Fassung gemäss Ziff. I der V vom 2. Nov. 2011, in Kraft seit 1. April 2012 (AS <b>2012</b> 955).",
      "links": [
       {
@@ -15342,7 +15360,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "414",
+     "nr": "415",
      "text": "Aufgehoben durch Anhang Ziff. 3 der Krankenversicherungsaufsichtsverordnung vom 18. Nov. 2015, mit Wirkung seit 1. Jan. 2016 (AS <b>2015</b> 5165).",
      "links": [
       {
@@ -15382,7 +15400,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "417",
+     "nr": "418",
      "text": "SR <b>142.31</b>",
      "links": [
       {
@@ -15401,7 +15419,7 @@
      "kl": "V"
     },
     {
-     "nr": "418",
+     "nr": "419",
      "text": "Berichtigung vom 29. Nov. 2016 (AS <b>2016</b> 4195).",
      "links": [
       {
@@ -15414,7 +15432,7 @@
      "kl": "U"
     },
     {
-     "nr": "419",
+     "nr": "420",
      "text": "SR <b>142.20</b>",
      "links": [
       {
@@ -15434,7 +15452,7 @@
      "kl": "V"
     },
     {
-     "nr": "415",
+     "nr": "416",
      "text": "Eingefügt durch Ziff. I der V vom 6. Juli 2011, in Kraft seit 1. Aug. 2011 (AS <b>2011</b> 3535). Siehe auch die UeB dieser Änd. am Schluss des Textes.",
      "links": [
       {
@@ -15448,7 +15466,7 @@
      "kl": "G"
     },
     {
-     "nr": "416",
+     "nr": "417",
      "text": "SR <b>142.31</b>",
      "links": [
       {

@@ -1,9 +1,25 @@
 {
   "erlassKey": "MEPV",
   "sr": "812.213",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-20",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/774",
+      "dateDocument": "2026-12-04",
+      "roFundstelle": "AS 2026 774",
+      "titelDe": "Verordnung vom 4. Dezember 2026 über die Sicherheit von Maschinen (Maschinenverordnung, MaschV)",
+      "titelFr": "Ordonnance du 4 décembre 2026 sur la sécurité des machines (Ordonnance sur les machines, OMach)",
+      "titelIt": "Ordinanza del 4 dicembre 2026 concernente la sicurezza delle macchine (Ordinanza sulle macchine, OMacch)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/774/de",
+      "sha": "c9e54453a4bb6807032f8f6b9fe90449cee35c48ef4166c9caf552957b7313ac"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-07-01",
@@ -97,5 +113,5 @@
       "sha": "d2349e1883907fb2ec2012a203268fd91e5abbab5588520e0878942e569ba44f"
     }
   ],
-  "sha": "a82d310d66f4b2a77f7b12a0cc38ecc40b80f1c180774ef1f236bb5febda82de"
+  "sha": "02b9494d247416d9e4b639bbddbe36f28901d59695e7dcb9937c6323d0d76dca"
 }

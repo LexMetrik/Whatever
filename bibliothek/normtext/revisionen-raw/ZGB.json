@@ -3653,6 +3653,38 @@
       },
       "oc": {
         "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/561"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-03-20"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Schweizerisches Zivilgesetzbuch (Doppelnamen bei der Eheschliessung)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Code Civil suisse (Double nom après le mariage)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Codice civile svizzero (Doppio cognome dopo il matrimonio)"
+      }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "210"
+      },
+      "oc": {
+        "type": "uri",
         "value": "https://fedlex.data.admin.ch/eli/oc/2026/94"
       },
       "dateForce": {
@@ -3893,7 +3925,8 @@
     "2024-01-01",
     "2025-01-01",
     "2026-01-01",
-    "2026-07-01"
+    "2026-07-01",
+    "2027-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {},
@@ -5113,6 +5146,18 @@
         "typ": 1,
         "datum": "2026-07-01",
         "fassung": "2026-07-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/561",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/561",
+        "typ": 2,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
       },
       {
         "oc": "https://fedlex.data.admin.ch/eli/oc/2026/94",

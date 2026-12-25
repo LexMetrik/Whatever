@@ -155,21 +155,26 @@ function gerichtText(regel: TarifRegel): string {
   }
   const kopf = `Streitwert ${fmt(SW_VON)}–${fmt(SW_BIS)}: `;
   if (regel.typ === 'staffel_rahmen') {
-    const segs: { von: number; bis: number; w: Wert }[] = [];
+    const segs: { von: number; bis: number; w: Wert; zusatz: string }[] = [];
     let vorher = 0;
     for (const b of regel.baender) {
       if (b.grenzeChf > SW_VON && vorher < SW_BIS) {
         const von = Math.max(vorher, SW_VON);
         const bis = Math.min(b.grenzeChf, SW_BIS);
         const w = wert(regel, bis);
+        // Prozent-Obergrenze je Band (ZG § 11 Abs. 1): Am unteren Bandrand liegt sie unter dem
+        // Festbetrag. Der Rahmen gilt am oberen Bandrand; der Zusatz nennt Satz und Randwert.
+        const unten = wert(regel, von + 1);
+        const zusatz = unten.bis < w.bis && b.maxProzent != null
+          ? ` (höchstens ${pct(b.maxProzent)} % des Streitwerts, bei ${chf(von)}: ${chf(unten.bis)})` : '';
         const letzte = segs[segs.length - 1];
-        if (letzte && letzte.w.von === w.von && letzte.w.bis === w.bis) letzte.bis = bis;
-        else segs.push({ von, bis, w });
+        if (letzte && !zusatz && !letzte.zusatz && letzte.w.von === w.von && letzte.w.bis === w.bis) letzte.bis = bis;
+        else segs.push({ von, bis, w, zusatz });
       }
       vorher = b.grenzeChf;
     }
-    if (segs.length === 1) return `${kopf}${spanne(segs[0].w.von, segs[0].w.bis)}`;
-    return `Streitwert ${segs.map((s) => `${fmt(s.von)}–${fmt(s.bis)}: ${spanne(s.w.von, s.w.bis)}`).join(' · ')}`;
+    if (segs.length === 1) return `${kopf}${spanne(segs[0].w.von, segs[0].w.bis)}${segs[0].zusatz}`;
+    return `Streitwert ${segs.map((s) => `${fmt(s.von)}–${fmt(s.bis)}: ${spanne(s.w.von, s.w.bis)}${s.zusatz}`).join(' · ')}`;
   }
   // deterministische Formel-/Pauschal-Tarife (ZH, AG, VD, NE): an den Stützwerten ausgewertet
   const h = hullen([wert(regel, SW_VON + 1), wert(regel, SW_BIS)]);

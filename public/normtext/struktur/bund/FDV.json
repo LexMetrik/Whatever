@@ -1,12 +1,12 @@
 {
  "zaehler":{"11":[1,0],"75":[1,0],"88":[1,0]},
- "erzeugt": "2026-09-14",
- "stand": "2026-07-01",
- "fassungsToken": "20260701",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-12-18",
+ "fassungsToken": "20261218",
  "kopf": {
   "srNummer": "784.101.1",
   "titel": "Verordnung über Fernmeldedienste",
-  "erlassdatum": "vom 9. März 2007 (Stand am 1. Juli 2026)",
+  "erlassdatum": "vom 9. März 2007 (Stand am 18. Dezember 2026)",
   "praeambel": [
    {
     "rolle": "autor",
@@ -2735,6 +2735,25 @@
      "kl": "A"
     },
     {
+     "nr": "139",
+     "text": "Die Berichtigung vom 18. Dez. 2026 betrifft nur den italienischen Text (AS <b>2026</b> 777).",
+     "links": [
+      {
+       "label": "AS <b>2026</b> 777",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/777"
+      }
+     ],
+     "absatz": null,
+     "item": null,
+     "absatzIndex": 1,
+     "pos": {
+      "b": 1,
+      "o": 136,
+      "l": 136
+     },
+     "kl": "A"
+    },
+    {
      "nr": "137",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
@@ -2763,7 +2782,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "139",
+     "nr": "140",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -2776,7 +2795,7 @@
      "kl": "A"
     },
     {
-     "nr": "140",
+     "nr": "141",
      "text": "Fassung gemäss Ziff. I der V vom 5. Nov. 2014, in Kraft seit 1. Jan. 2015 (AS <b>2014</b> 4161).",
      "links": [
       {
@@ -2794,7 +2813,7 @@
      "kl": "A"
     },
     {
-     "nr": "141",
+     "nr": "142",
      "text": "SR <b>784.104</b>",
      "links": [
       {
@@ -2814,7 +2833,7 @@
      "kl": "V"
     },
     {
-     "nr": "142",
+     "nr": "143",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 243).",
      "links": [
       {
@@ -2847,7 +2866,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "143",
+     "nr": "144",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Juli 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -2860,7 +2879,7 @@
      "kl": "A"
     },
     {
-     "nr": "144",
+     "nr": "145",
      "text": "SR <b>241</b>",
      "links": [
       {
@@ -2893,7 +2912,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "145",
+     "nr": "146",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Juli 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -2906,7 +2925,7 @@
      "kl": "A"
     },
     {
-     "nr": "146",
+     "nr": "147",
      "text": "SR <b>241</b>",
      "links": [
       {
@@ -2939,7 +2958,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "147",
+     "nr": "148",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 243).",
      "links": [
       {
@@ -2957,7 +2976,7 @@
      "kl": "A"
     },
     {
-     "nr": "148",
+     "nr": "149",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 243).",
      "links": [
       {
@@ -2976,7 +2995,7 @@
      "kl": "A"
     },
     {
-     "nr": "149",
+     "nr": "150",
      "text": "Eingefügt durch Ziff. I der V vom 6. Mai 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 243).",
      "links": [
       {
@@ -2994,7 +3013,7 @@
      "kl": "A"
     },
     {
-     "nr": "150",
+     "nr": "151",
      "text": "SR <b>784.104</b>",
      "links": [
       {
@@ -3013,7 +3032,7 @@
      "kl": "V"
     },
     {
-     "nr": "151",
+     "nr": "152",
      "text": "Eingefügt durch Ziff. I der V vom 6. Mai 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 243).",
      "links": [
       {
@@ -3031,7 +3050,7 @@
      "kl": "A"
     },
     {
-     "nr": "152",
+     "nr": "153",
      "text": "Eingefügt durch Ziff. I der V vom 6. Mai 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 243).",
      "links": [
       {
@@ -3049,7 +3068,7 @@
      "kl": "A"
     },
     {
-     "nr": "153",
+     "nr": "154",
      "text": "Eingefügt durch Ziff. I der V vom 6. Mai 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 243).",
      "links": [
       {
@@ -3117,7 +3136,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "154",
+     "nr": "155",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -3135,7 +3154,7 @@
      "kl": "A"
     },
     {
-     "nr": "155",
+     "nr": "156",
      "text": "Aufgehoben durch Ziff. I der V vom 5. Nov. 2014, mit Wirkung seit 1. Jan. 2015 (AS <b>2014</b> 4161).",
      "links": [
       {
@@ -3167,7 +3186,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "156",
+     "nr": "157",
      "text": "Fassung gemäss Anhang 2 Ziff. II 87 der Datenschutzverordnung vom 31. Aug. 2022, in Kraft seit 1. Sept. 2023 (AS <b>2022</b> 568).",
      "links": [
       {
@@ -3180,7 +3199,7 @@
      "kl": "A"
     },
     {
-     "nr": "157",
+     "nr": "158",
      "text": "SR <b>235.1</b>",
      "links": [
       {
@@ -3219,7 +3238,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "161",
+     "nr": "162",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -3232,7 +3251,7 @@
      "kl": "A"
     },
     {
-     "nr": "160",
+     "nr": "161",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -3263,7 +3282,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "162",
+     "nr": "163",
      "text": "Aufgehoben durch Ziff. I der V vom 18. Nov. 2020, mit Wirkung seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -3295,7 +3314,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "163",
+     "nr": "164",
      "text": "SR <b>784.10</b>",
      "links": [
       {
@@ -3314,7 +3333,7 @@
      "kl": "V"
     },
     {
-     "nr": "164",
+     "nr": "165",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 243).",
      "links": [
       {
@@ -3332,7 +3351,7 @@
      "kl": "A"
     },
     {
-     "nr": "165",
+     "nr": "166",
      "text": "Fassung gemäss Ziff. I der V vom 6. Mai 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 243).",
      "links": [
       {
@@ -3369,7 +3388,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "166",
+     "nr": "167",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -3401,7 +3420,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "167",
+     "nr": "168",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -3414,7 +3433,7 @@
      "kl": "A"
     },
     {
-     "nr": "168",
+     "nr": "169",
      "text": "Fassung gemäss Ziff. I der V vom 14. Jan. 2026, in Kraft seit 1. März 2026 (AS <b>2026</b> 42).",
      "links": [
       {
@@ -3446,7 +3465,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "171",
+     "nr": "172",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -3476,7 +3495,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "172",
+     "nr": "173",
      "text": "Fassung gemäss Ziff. I der V vom 16. Nov. 2022, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 726).",
      "links": [
       {
@@ -3504,7 +3523,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "177",
+     "nr": "178",
      "text": "SR <b>431.011</b>",
      "links": [
       {
@@ -3523,7 +3542,7 @@
      "kl": "V"
     },
     {
-     "nr": "178",
+     "nr": "179",
      "text": "Fassung gemäss Anhang 3 Ziff. 13 der Bundesstatistikverordnung vom 30. April 2025, in Kraft seit 1. Juni 2025 (AS <b>2025</b> 318).",
      "links": [
       {
@@ -3625,7 +3644,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "179",
+     "nr": "180",
      "text": "SR <b>0.784.02</b>",
      "links": [
       {
@@ -3644,7 +3663,7 @@
      "kl": "V"
     },
     {
-     "nr": "180",
+     "nr": "181",
      "text": "Fassung gemäss Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -3696,7 +3715,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "181",
+     "nr": "182",
      "text": "[AS <b>2001</b> 2759; <b>2002</b> 158, 271; <b>2003</b> 544, 4767; <b>2005</b> 669, 3555; <b>2006</b> 3939]",
      "links": [
       {
@@ -3762,7 +3781,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "184",
+     "nr": "185",
      "text": "Die Änderungen können unter AS <b>2007</b> 945 konsultiert werden.",
      "links": [
       {
@@ -3798,7 +3817,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "185",
+     "nr": "186",
      "text": "Aufgehoben durch Ziff. I der V vom 18. Nov. 2020, mit Wirkung seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -3845,7 +3864,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "182",
+     "nr": "183",
      "text": "Eingefügt durch Ziff. I der V vom 2. Dez. 2016, in Kraft seit 1. Jan. 2018 (AS <b>2017</b> 13).",
      "links": [
       {
@@ -3858,7 +3877,7 @@
      "kl": "A"
     },
     {
-     "nr": "183",
+     "nr": "184",
      "text": "[AS <b>1998</b> 483; <b>2006</b> 4393; <b>2009</b> 477; <b>2013</b> 4077]",
      "links": [
       {
@@ -3906,7 +3925,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "186",
+     "nr": "187",
      "text": "Eingefügt durch Ziff. I der V vom 2. Dez. 2016 (AS <b>2017</b> 13). Aufgehoben durch Ziff. I der V vom 16. Dez. 2022, mit Wirkung seit 1. Jan. 2024 (AS <b>2022</b> 849).",
      "links": [
       {
@@ -3942,7 +3961,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "187",
+     "nr": "188",
      "text": "Eingefügt durch Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -3974,7 +3993,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "188",
+     "nr": "189",
      "text": "Eingefügt durch Ziff. I der V vom 16. Nov. 2022, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 726).",
      "links": [
       {
@@ -4006,7 +4025,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "189",
+     "nr": "190",
      "text": "Eingefügt durch Ziff. I der V vom 14. Jan. 2026, in Kraft seit 1. März 2026 (AS <b>2026</b> 42).",
      "links": [
       {
@@ -4038,7 +4057,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "190",
+     "nr": "191",
      "text": "Eingefügt durch Ziff. I der V vom 6. Mai 2026, in Kraft seit 1. Juli 2026 (AS <b>2026</b> 243).",
      "links": [
       {
@@ -4051,7 +4070,7 @@
      "kl": "A"
     },
     {
-     "nr": "191",
+     "nr": "192",
      "text": "AS <b>2020</b> 6183",
      "links": [
       {
@@ -5222,7 +5241,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "158",
+     "nr": "159",
      "text": "Eingefügt durch Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -5249,7 +5268,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "159",
+     "nr": "160",
      "text": "Eingefügt durch Ziff. I der V vom 18. Nov. 2020, in Kraft seit 1. Jan. 2021 (AS <b>2020</b> 6183).",
      "links": [
       {
@@ -5281,7 +5300,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "169",
+     "nr": "170",
      "text": "Eingefügt durch Ziff. I der V vom 14. Jan. 2026, in Kraft seit 1. März 2026 (AS <b>2026</b> 42).",
      "links": [
       {
@@ -5313,7 +5332,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "170",
+     "nr": "171",
      "text": "Eingefügt durch Ziff. I der V vom 14. Jan. 2026, in Kraft seit 1. März 2026 (AS <b>2026</b> 42).",
      "links": [
       {
@@ -5345,7 +5364,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "173",
+     "nr": "174",
      "text": "Eingefügt durch Ziff. I der V vom 16. Nov. 2022, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 726).",
      "links": [
       {
@@ -5395,7 +5414,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "174",
+     "nr": "175",
      "text": "Fassung gemäss Ziff. II 12 der V vom 22. Nov. 2023, in Kraft seit 1. Jan. 2024 (AS <b>2023</b> 746).",
      "links": [
       {
@@ -5427,7 +5446,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "175",
+     "nr": "176",
      "text": "Eingefügt durch Ziff. I der V vom 16. Nov. 2022, in Kraft seit 1. Jan. 2023 (AS <b>2022</b> 726).",
      "links": [
       {
@@ -5511,7 +5530,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "176",
+     "nr": "177",
      "text": "Eingefügt durch Ziff. I der V vom 14. Jan. 2026, in Kraft seit 1. März 2026 (AS <b>2026</b> 42).",
      "links": [
       {

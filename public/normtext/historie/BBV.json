@@ -1,8 +1,8 @@
 {
  "erlass": "BBV",
  "abdeckung": {
-  "fussnoten": 66,
-  "ereignis": 48,
+  "fussnoten": 67,
+  "ereignis": 49,
   "referenz": 15,
   "unparsed": 3
  },
@@ -305,20 +305,38 @@
    ]
   },
   "46": {
-   "giltSeit": "2012-10-01",
+   "giltSeit": "2026-11-01",
    "ereignisse": [
     {
      "typ": "fassung",
-     "datum": "2012-10-01",
+     "datum": "2026-11-01",
      "wirkung": false,
      "quellen": [
       {
-       "label": "AS 2012 3967",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2012/461"
+       "label": "AS 2026 471",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/471"
+      }
+     ],
+     "absatz": null,
+     "item": null
+    }
+   ]
+  },
+  "47": {
+   "giltSeit": "2026-11-01",
+   "ereignisse": [
+    {
+     "typ": "fassung",
+     "datum": "2026-11-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 471",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/471"
       }
      ],
      "absatz": "3",
-     "item": "c"
+     "item": null
     }
    ]
   },
@@ -961,16 +979,29 @@
    ]
   },
   "76_a": {
-   "giltSeit": "2012-10-01",
+   "giltSeit": "2026-11-01",
    "ereignisse": [
     {
      "typ": "eingefuegt",
-     "datum": "2012-10-01",
+     "datum": null,
      "wirkung": false,
      "quellen": [
       {
        "label": "AS 2012 3967",
        "url": "https://fedlex.data.admin.ch/eli/oc/2012/461"
+      }
+     ],
+     "absatz": null,
+     "item": null
+    },
+    {
+     "typ": "fassung",
+     "datum": "2026-11-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 471",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/471"
       }
      ],
      "absatz": null,
@@ -1024,12 +1055,12 @@
   },
   {
    "token": "66_f",
-   "nr": "40",
+   "nr": "41",
    "roh": "Zu finden auf der Website der Konferenz der kantonalen Erziehungsdirektoren (EDK) unter www.edk.ch > Arbeiten > Finanzierungs-Vereinbarungen > Höhere Fachschulen"
   },
   {
    "token": "66_g",
-   "nr": "42",
+   "nr": "43",
    "roh": "Die Liste ist abrufbar unter: www.sbfi.admin.ch > Bildung > Höhere Berufsbildung > Bundesbeiträge vorbereitende Kurse BP und HFP > Liste der vorbereitenden Kurse"
   }
  ]

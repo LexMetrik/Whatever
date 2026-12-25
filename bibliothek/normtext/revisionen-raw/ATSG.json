@@ -880,7 +880,8 @@
     "2021-06-18",
     "2021-11-10",
     "2022-01-01",
-    "2024-01-01"
+    "2024-01-01",
+    "2029-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {
@@ -1013,6 +1014,11 @@
         "typ": 1,
         "datum": "2024-01-01",
         "fassung": "2024-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/663",
+        "typ": 1,
+        "datum": "2029-01-01"
       }
     ],
     "ocStamm": {
@@ -1101,6 +1107,13 @@
         "titelDe": "Bundesgesetz über die Alters- und Hinterlassenenversicherung (AHVG) (Modernisierung der Aufsicht)",
         "titelFr": "Loi fédérale sur l’assurance-vieillesse et survivants (LAVS) (Modernisation de la surveillance)",
         "titelIt": "Legge federale su l’assicurazione per la vecchiaia e per i superstiti (LAVS) (Modernizzazione della vigilanza)"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/663": {
+        "dateForce": "2029-01-01",
+        "dateDoc": "2025-09-26",
+        "titelDe": "Bundesgesetz über die Zustellung von Sendungen an Wochenenden und Feiertagen",
+        "titelFr": "Loi fédérale sur les notifications d’actes le week-end et les jours fériés",
+        "titelIt": "Legge federale sulla notificazione della posta nei fine settimana e nei giorni festivi"
       }
     }
   }

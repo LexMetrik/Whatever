@@ -1,7 +1,7 @@
 {
   "erlassKey": "AVIV",
   "sr": "837.02",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -23,6 +23,22 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/258/de",
       "sha": "292d7b3696ca1fd0a2c731ef467a32687f9851fad1a9b28a477bb01860da9af9"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-02-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/797",
+      "dateDocument": "2026-12-18",
+      "roFundstelle": "AS 2026 797",
+      "titelDe": "Verordnung über die obligatorische Arbeitslosenversicherung und die Insolvenzentschädigung (Arbeitslosenversicherungsverordnung, AVIV)",
+      "titelFr": "Ordonnance sur l’assurance-chômage obligatoire et l’indemnité en cas d’insolvabilité (Ordonnance sur l’assurance-chômage, OACI)",
+      "titelIt": "Ordinanza sull’assicurazione obbligatoria contro la disoccupazione e l’indennità per insolvenza (Ordinanza sull’assicurazione contro la disoccupazione, OADI)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/797/de",
+      "sha": "99555747db4d90d38de66820e9cc75f63cc254cf6e0648fe14f454b8aa2f4d73"
     },
     {
       "art": "aenderung",
@@ -1821,5 +1837,5 @@
       "sha": "bfaee86539575ba45f9785356371c2a5803dc933aac040fa457c9c771368a1ae"
     }
   ],
-  "sha": "8bb7d6cf4e958742ca5d0fbee6653f6467144ee068ffcd69eaca417c64dd894e"
+  "sha": "ac6e7d62f7fad4d56f06d638d4f1444f659821587fbe42307d854b2d51fa4f7a"
 }

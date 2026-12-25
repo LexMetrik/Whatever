@@ -1,9 +1,25 @@
 {
   "erlassKey": "ASYLV1",
   "sr": "142.311",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/649",
+      "dateDocument": "2026-10-26",
+      "roFundstelle": "AS 2026 649",
+      "titelDe": "Asylverordnung 1 über Verfahrensfragen (Asylverordnung 1, AsylV 1)",
+      "titelFr": "Ordonnance 1 sur l’asile relative à la procédure (Ordonnance 1 sur l’asile, OA 1)",
+      "titelIt": "Ordinanza 1 sull’asilo relativa a questioni procedurali (Ordinanza 1 sull’asilo, OAsi 1)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/649/de",
+      "sha": "72bfd5225e35905f3197d22ea940edda5b5e4141169737ea85e5f6779b318b75"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-06-12",
@@ -288,8 +304,12 @@
         "aenderung",
         "aufhebung"
       ],
+      "etappen": [
+        "2018-06-08",
+        "2019-03-01"
+      ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2018/439/de",
-      "sha": "5dcfca09e9756956265bb4479628492d737a677fd49340a25372678e5eb764d1"
+      "sha": "0e2d74e69b5a277564856562a45ce86625832bd193a515b879b48f6b59bee9ca"
     },
     {
       "art": "aenderung",
@@ -309,17 +329,21 @@
     {
       "art": "aenderung",
       "dateEntryInForce": "2018-06-08",
-      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2018/323",
-      "dateDocument": "2018-05-23",
-      "roFundstelle": "AS 2018 2285",
-      "titelDe": "Verordnung über die Arbeitsvermittlung und den Personalverleih (Arbeitsvermittlungsverordnung, AVV)",
-      "titelFr": "Ordonnance sur le service de l'emploi et la location de services (Ordonnance sur le service de l'emploi, OSE)",
-      "titelIt": "Ordinanza sul collocamento e il personale a prestito (Ordinanza sul collocamento, OC)",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2018/439",
+      "dateDocument": "2018-06-08",
+      "roFundstelle": "AS 2018 2857",
+      "titelDe": "Asylverordnung 1 über Verfahrensfragen (Asylverordnung 1, AsylV 1)",
+      "titelFr": "Ordonnance 1 sur l'asile relative à la procédure (Ordonnance 1 sur l'asile, OA 1)",
+      "titelIt": "Ordinanza 1 sull'asilo relativa a questioni procedurali (Ordinanza 1 sull'asilo, OAsi 1)",
       "wirkungen": [
         "aufhebung"
       ],
-      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2018/323/de",
-      "sha": "393a1fe05eb0fd3bf063e961d34f601d6c8e85c6a640f1d991a680b296df2ca5"
+      "etappen": [
+        "2018-06-08",
+        "2019-03-01"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2018/439/de",
+      "sha": "73a6e46e8490842eca5a87451946a718b2f06e2510756753dbc59abf6526a335"
     },
     {
       "art": "aenderung",
@@ -625,5 +649,5 @@
       "sha": "5b6bf5ccbf21388e910aba0c97a0950975456ab97cdb4cd2a7b0ec48b033364f"
     }
   ],
-  "sha": "ea9a2e09ce94d4a62087be46431c4cfbd8b5d5e96b5432d3910e96fd89c9712d"
+  "sha": "6e6c862452892d107d884303f565623ce260216c8457bda5dc003cd21b1bff3e"
 }

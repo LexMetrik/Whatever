@@ -1,6 +1,6 @@
 {
  "zaehler":{"37":[1,0]},
- "erzeugt": "2026-09-14",
+ "erzeugt": "2026-12-24",
  "stand": "2025-11-25",
  "fassungsToken": "20251125",
  "kopf": {
@@ -7169,28 +7169,6 @@
     "Anlagebeschränkungen und Anlagetechniken"
    ]
   },
-  "126_z__2": {
-   "gliederung": [
-    {
-     "ebene": 1,
-     "label": "3a. Titel: Limited Qualified Investor Fund",
-     "eId": "tit_3_a"
-    },
-    {
-     "ebene": 2,
-     "label": "5. Kapitel: Prüfung und Prüfberichte",
-     "eId": "tit_3_a/chap_5"
-    },
-    {
-     "ebene": 3,
-     "label": "2. Abschnitt: Prüfberichte",
-     "eId": "tit_3_a/chap_5/sec_2"
-    }
-   ],
-   "marginalie": [
-    "Wesentliche Mängel"
-   ]
-  },
   "126_z_bis": {
    "gliederung": [
     {
@@ -7586,6 +7564,28 @@
    ],
    "marginalie": [
     "Anforderungen an die Schätzungsexperten und Bewertung von Immobilienanlagen"
+   ]
+  },
+  "126_z_tredecies": {
+   "gliederung": [
+    {
+     "ebene": 1,
+     "label": "3a. Titel: Limited Qualified Investor Fund",
+     "eId": "tit_3_a"
+    },
+    {
+     "ebene": 2,
+     "label": "5. Kapitel: Prüfung und Prüfberichte",
+     "eId": "tit_3_a/chap_5"
+    },
+    {
+     "ebene": 3,
+     "label": "2. Abschnitt: Prüfberichte",
+     "eId": "tit_3_a/chap_5/sec_2"
+    }
+   ],
+   "marginalie": [
+    "Wesentliche Mängel"
    ]
   },
   "126_z_undecies": {

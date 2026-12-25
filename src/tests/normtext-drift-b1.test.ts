@@ -228,7 +228,8 @@ describe('Bestandsprobe gegen public/normtext/bund', () => {
     const { befunde, deckung } = pruefeLabelUrlMitDeckung(alle);
     expect(befunde).toEqual([]);
     expect(deckung.sonstig).toBe(0);
-    // Klassen-Anzahl: Label exakt abgeleitet = alles ausser annex_u/decl/scope und dem einen __n-Eintrag.
-    expect(deckung.labelAbgeleitet + deckung.labelNurFormat + 1).toBe(alle.length);
+    // Klassen-Anzahl: Label exakt abgeleitet = alles ausser annex_u/decl/scope. Der eine Artikel-«__n»-Eintrag
+    // (KKV 126_z__2) entfiel am 24.12.2026: Fedlex führt Art. 126z tredecies seit html-7 unter eigener id.
+    expect(deckung.labelAbgeleitet + deckung.labelNurFormat).toBe(alle.length);
   });
 });

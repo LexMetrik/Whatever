@@ -1,8 +1,8 @@
 {
  "erlass": "KVV",
  "abdeckung": {
-  "fussnoten": 514,
-  "ereignis": 440,
+  "fussnoten": 515,
+  "ereignis": 441,
   "referenz": 74,
   "unparsed": 0
  },
@@ -1535,7 +1535,7 @@
      "quellen": [
       {
        "label": "AS 2026 347",
-       "url": ""
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/347"
       }
      ],
      "absatz": null,
@@ -5687,6 +5687,19 @@
      ],
      "absatz": null,
      "item": null
+    },
+    {
+     "typ": "berichtigt",
+     "datum": null,
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 560",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/560"
+      }
+     ],
+     "absatz": null,
+     "item": "c"
     }
    ]
   },

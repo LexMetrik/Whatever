@@ -1498,7 +1498,8 @@
     "2024-01-01",
     "2024-06-01",
     "2025-04-01",
-    "2026-06-12"
+    "2026-06-12",
+    "2027-01-15"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {},
@@ -1704,6 +1705,16 @@
         "typ": 1,
         "datum": "2026-06-12",
         "fassung": "2026-06-12"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/791",
+        "typ": 1,
+        "datum": "2027-01-15"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/791",
+        "typ": 2,
+        "datum": "2027-01-15"
       }
     ],
     "ocStamm": {
@@ -1790,6 +1801,13 @@
         "titelDe": "Verordnung vom 8. November 2023 über die Informationssicherheit in der Bundesverwaltung und der Armee (Informationssicherheitsverordnung, ISV)",
         "titelFr": "Ordonnance du 8 novembre 2023 sur la sécurité de l’information dans l’administration fédérale et l’armée (Ordonnance sur la sécurité de l’information, OSI)",
         "titelIt": "Ordinanza dell’8 novembre 2023 sulla sicurezza delle informazioni in seno all’Amministrazione federale e all’esercito (Ordinanza sulla sicurezza delle informazioni, OSIn)"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/791": {
+        "dateForce": "2027-01-15",
+        "dateDoc": "2026-12-04",
+        "titelDe": "Verordnung vom 4. Dezember 2026 über das Eurodac-System",
+        "titelFr": "Ordonnance du 4 décembre 2026 sur le système Eurodac",
+        "titelIt": "Ordinanza del 4 dicembre 2026 sul sistema Eurodac"
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "sr": "641.201",
-  "korpusStand": "2025-01-01",
+  "korpusStand": "2026-10-28",
   "bBindings": [
     {
       "sr": {
@@ -2181,6 +2181,42 @@
         "type": "literal",
         "value": "Ordinanza concernente l’imposta sul valore aggiunto (Ordinanza sull’IVA, OIVA)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "641.201"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/570"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-10-28"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-10-28"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Mehrwertsteuerverordnung (MWSTV). Berichtigung (Betrifft nur den französischen Text)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance régissant la taxe sur la valeur ajoutée (OTVA). Erratum"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza concernente l’imposta sul valore aggiunto (Ordinanza sull’IVA, OIVA). Correzione (Concerne soltanto il testo francese)"
+      },
+      "rectifies": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2024/485"
+      }
     }
   ],
   "aStaende": [
@@ -2208,6 +2244,7 @@
     "2024-01-01",
     "2024-07-01",
     "2025-01-01",
+    "2026-10-28",
     "2027-01-01"
   ],
   "belegteOcs": [],
@@ -2221,6 +2258,11 @@
       "fremdeSr": "818.101.1",
       "zielOc": "https://fedlex.data.admin.ch/eli/oc/2021/53",
       "zielFundstelle": "AS 2021 53"
+    },
+    "https://fedlex.data.admin.ch/eli/oc/2026/570": {
+      "fremdeSr": "641.201",
+      "zielOc": "https://fedlex.data.admin.ch/eli/oc/2024/485",
+      "zielFundstelle": "AS 2024 485"
     }
   },
   "kontext": {
@@ -2563,6 +2605,12 @@
         "typ": 2,
         "datum": "2025-01-01",
         "fassung": "2025-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/570",
+        "typ": 6,
+        "datum": "2026-10-28",
+        "fassung": "2026-10-28"
       }
     ],
     "ocStamm": {

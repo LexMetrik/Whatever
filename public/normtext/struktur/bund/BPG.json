@@ -1,6 +1,6 @@
 {
  "zaehler":{"1":[1,0],"2":[1,0],"6":[2,0],"10":[3,0],"12":[1,0],"19":[1,0],"20":[2,0],"21":[1,0],"22":[1,0],"27":[1,0],"28":[1,0],"36":[1,0],"37":[1,0],"38":[2,0],"32k":[1,0],"34b":[3,0],"34c":[2,0]},
- "erzeugt": "2026-10-01",
+ "erzeugt": "2026-12-24",
  "stand": "2024-01-01",
  "fassungsToken": "20240101",
  "kopf": {
@@ -32,7 +32,8 @@
     "links": [
      {
       "label": "SR <b>101</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/1999/404"
+      "url": "https://fedlex.data.admin.ch/eli/cc/1999/404",
+      "rs": "101"
      }
     ],
     "absatz": null,
@@ -41,7 +42,7 @@
    },
    {
     "nr": "2",
-    "text": "<i>BBl <b>1999</b> 1597</i>",
+    "text": "BBl <b>1999</b> 1597",
     "links": [],
     "absatz": null,
     "item": null,
@@ -80,7 +81,8 @@
      "links": [
       {
        "label": "SR <b>172.010</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1997/2022_2022_2022"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1997/2022_2022_2022",
+       "rs": "172.010"
       }
      ],
      "absatz": "1",
@@ -116,7 +118,8 @@
      "links": [
       {
        "label": "SR <b>171.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2003/510"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2003/510",
+       "rs": "171.10"
       }
      ],
      "absatz": "1",
@@ -152,7 +155,8 @@
      "links": [
       {
        "label": "SR <b>742.31</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1998/2847_2847_2847"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1998/2847_2847_2847",
+       "rs": "742.31"
       }
      ],
      "absatz": "1",
@@ -188,7 +192,8 @@
      "links": [
       {
        "label": "SR <b>173.32</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2006/352"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2006/352",
+       "rs": "173.32"
       }
      ],
      "absatz": "1",
@@ -207,7 +212,8 @@
      "links": [
       {
        "label": "SR <b>173.71</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2010/444"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2010/444",
+       "rs": "173.71"
       }
      ],
      "absatz": "1",
@@ -226,7 +232,8 @@
      "links": [
       {
        "label": "SR <b>173.41</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2010/72"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2010/72",
+       "rs": "173.41"
       }
      ],
      "absatz": "1",
@@ -262,7 +269,8 @@
      "links": [
       {
        "label": "SR <b>173.110</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2006/218"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2006/218",
+       "rs": "173.110"
       }
      ],
      "absatz": "1",
@@ -349,7 +357,8 @@
      "links": [
       {
        "label": "SR <b>412.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2003/674"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2003/674",
+       "rs": "412.10"
       }
      ],
      "absatz": "2",
@@ -634,7 +643,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "2",
@@ -824,7 +834,8 @@
      "links": [
       {
        "label": "SR <b>831.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843"
+       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843",
+       "rs": "831.10"
       }
      ],
      "absatz": "1",
@@ -964,7 +975,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "2",
@@ -1088,7 +1100,8 @@
      "links": [
       {
        "label": "SR <b>822.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1966/57_57_57"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1966/57_57_57",
+       "rs": "822.11"
       }
      ],
      "absatz": null,
@@ -1107,7 +1120,8 @@
      "links": [
       {
        "label": "SR <b>822.21</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1972/604_612_536"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1972/604_612_536",
+       "rs": "822.21"
       }
      ],
      "absatz": null,
@@ -1575,7 +1589,7 @@
    "fussnoten": [
     {
      "nr": "80",
-     "text": "Fassung gemäss Anhang Ziff. 1 des Familienzulagengesetzes vom 24. März 2006, in Kraft seit 1. Jan. 2009 (AS <b>2008</b> 131; <i>BBl <b>1999</b> 3220</i>, <b>2000</b> 4784, <b>2004</b> 6887 6941).",
+     "text": "Fassung gemäss Anhang Ziff. 1 des Familienzulagengesetzes vom 24. März 2006, in Kraft seit 1. Jan. 2009 (AS <b>2008</b> 131; BBl <b>1999</b> 3220, <b>2000</b> 4784, <b>2004</b> 6887 6941).",
      "links": [
       {
        "label": "AS <b>2008</b> 131",
@@ -1633,7 +1647,8 @@
      "links": [
       {
        "label": "SR <b>822.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1966/57_57_57"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1966/57_57_57",
+       "rs": "822.11"
       }
      ],
      "absatz": "2",
@@ -1814,7 +1829,8 @@
      "links": [
       {
        "label": "SR <b>173.32</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2006/352"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2006/352",
+       "rs": "173.32"
       }
      ],
      "absatz": "2",
@@ -1890,7 +1906,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "4",
@@ -2468,7 +2485,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "3",
@@ -2564,7 +2582,8 @@
      "links": [
       {
        "label": "SR <b>128</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2022/232"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2022/232",
+       "rs": "128"
       }
      ],
      "absatz": "3",
@@ -2613,7 +2632,8 @@
      "links": [
       {
        "label": "SR <b>312.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2010/267"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2010/267",
+       "rs": "312.0"
       }
      ],
      "absatz": "3",
@@ -2699,7 +2719,8 @@
      "links": [
       {
        "label": "SR <b>172.222.023</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2003/58"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2003/58",
+       "rs": "172.222.023"
       }
      ],
      "absatz": "1",
@@ -2866,7 +2887,8 @@
      "links": [
       {
        "label": "SR <b>172.222.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/313"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/313",
+       "rs": "172.222.1"
       }
      ],
      "absatz": "1",
@@ -2898,7 +2920,8 @@
      "links": [
       {
        "label": "SR <b>172.222.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/313"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/313",
+       "rs": "172.222.1"
       }
      ],
      "absatz": "1",
@@ -3091,7 +3114,8 @@
      "links": [
       {
        "label": "SR <b>831.40</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1983/797_797_797"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1983/797_797_797",
+       "rs": "831.40"
       }
      ],
      "absatz": "4",
@@ -3109,7 +3133,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "4",
@@ -3175,7 +3200,8 @@
      "links": [
       {
        "label": "SR <b>831.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843"
+       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843",
+       "rs": "831.10"
       }
      ],
      "absatz": "1",
@@ -3207,7 +3233,8 @@
      "links": [
       {
        "label": "SR <b>831.40</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1983/797_797_797"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1983/797_797_797",
+       "rs": "831.40"
       }
      ],
      "absatz": "2",
@@ -3269,7 +3296,8 @@
      "links": [
       {
        "label": "SR <b>831.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843"
+       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843",
+       "rs": "831.10"
       }
      ],
      "absatz": "3",
@@ -3340,7 +3368,8 @@
      "links": [
       {
        "label": "SR <b>831.10</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843"
+       "url": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843",
+       "rs": "831.10"
       }
      ],
      "absatz": "1",
@@ -3372,7 +3401,8 @@
      "links": [
       {
        "label": "SR <b>172.222.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/313"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/313",
+       "rs": "172.222.1"
       }
      ],
      "absatz": "2",
@@ -3421,7 +3451,8 @@
      "links": [
       {
        "label": "SR <b>172.222.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/313"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/313",
+       "rs": "172.222.1"
       }
      ],
      "absatz": "2",
@@ -3533,7 +3564,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "1",
@@ -3552,7 +3584,8 @@
      "links": [
       {
        "label": "SR <b>151.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1996/1498_1498_1498"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1996/1498_1498_1498",
+       "rs": "151.1"
       }
      ],
      "absatz": "1",
@@ -3637,7 +3670,8 @@
      "links": [
       {
        "label": "SR <b>172.222.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/313"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/313",
+       "rs": "172.222.1"
       }
      ],
      "absatz": "1",
@@ -3746,7 +3780,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "6",
