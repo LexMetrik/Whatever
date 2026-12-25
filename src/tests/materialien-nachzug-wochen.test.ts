@@ -128,7 +128,7 @@ async function fahre(wochen: Woche[]): Promise<Bericht[]> {
       // Zeitbudget der CLI: hier 2 Abrufe je Minute (Vollabruf 194 Abrufe, echt rund 180 min).
       const minuten = Number(args.find((a) => a.startsWith('--budget-minuten='))!.split('=')[1]);
       const e = await crawleEstvMwst({
-        abgerufen: '2026-12-25', delayMs: 0, warte: async () => {},
+        abgerufen: datum, delayMs: 0, warte: async () => {},
         fetchImpl: (async (u: unknown) => {
           abrufe++;
           const k = /public\/(MI|MBI)\/\d+$/.exec(String(u));
@@ -145,6 +145,7 @@ async function fahre(wochen: Woche[]): Promise<Bericht[]> {
         defekt: (id, g) => stderr.push(`soft-law-snapshot DEFEKT: ${id}: ${g}`),
       });
       geladen = e.dokumente.map((d) => d.id);
+      if (geladen.length === 0) stderr.push('soft-law-snapshot LEER: keine Publikation geladen');
       const doks = geladen.filter((id) => live.get(id) !== committet.get(id)).map((id) => JSON.stringify({ typ: 'dok', id, status: 'gelistet' }));
       const lauf = serialisiereLauf({ typ: 'lauf', quelle: 'estv-mwst', abgerufen: '2026-12-25', indexSha: e.indexSha, offen: e.offen });
       return { stderr: stderr.join('\n') + '\n', zeilen: [lauf, ...doks].join('\n') + '\n' };
@@ -188,10 +189,10 @@ async function fahre(wochen: Woche[]): Promise<Bericht[]> {
     if (rot) {
       rueck = rueckstellungNach(rotZettel, rueck, {
         ROT: rotGrund(e), TORE: e.status === 'keine' ? '' : toreRot ? '1' : '0', PR: e.status === 'keine' ? 'skipped' : pr ? 'success' : 'failure',
-        MWST: e.widerspruch.includes('estv-mwst') ? 'widerspruch' : e.quellen.includes('estv-mwst') ? 'geladen' : '',
+        MWST: e.widerspruch.includes('estv-mwst') ? 'widerspruch' : e.quellen.includes('estv-mwst') && !(rueck && e.mwstLeer) ? 'geladen' : '',
       });
       rotZettel = true;
-    } else if (echtesErgebnis(e)) rotZettel = rueck = false;
+    } else if (echtesErgebnis(e, rueck)) rotZettel = rueck = false;
     if (pr) {
       if (wo.prBleibtOffen) prOffen = `chore/materialien-nachzug-${datum} ${datum}`;
       head += snapshot!.zeilen;
@@ -339,6 +340,40 @@ describe('Nachzug über sechs und mehr Wochen', () => {
     expect(spalte(b, 'rot')).toEqual([true, true, true, true, true, true, false, false]);
     expect(spalte(b, 'pr')).toEqual([true, false, false, false, false, false, true, false]);
     expect(b.some((x) => x.rueck || x.zettel)).toBe(false);
+  });
+
+  it('A1: Programmfehler in den ersten fünf eines Rests ⇒ die gesunden dahinter landen im selben Lauf, danach nur die fünf', async () => {
+    const defekt = new Set(ALLE.slice(0, 5));
+    // W1: jede Ziffern-Seite gestört ⇒ Rest 48 in Menü-Reihenfolge; ab W2 der Defekt an seinem Anfang.
+    const b = await fahre([{ neu: [X], tot: new Set(ALLE) }, ...wochen(5, { defekt })]);
+    expect(spalte(b, 'offen')).toEqual([48, 5, 5, 5, 5, 5]);
+    expect(spalte(b, 'geladen')).toEqual([0, 43, 0, 0, 0, 0]);
+    expect(spalte(b, 'versucht').slice(2)).toEqual([5, 5, 5, 5]);
+    expect(spalte(b, 'rot')).toEqual([false, true, true, true, true, true]);
+  });
+
+  it('A1: ein ganzer Bereich defekt ⇒ die Einstiegsstelle rückt je Woche vor, bis alle gesunden da sind; je Lauf höchstens zehn Fehlversuche in Folge', async () => {
+    for (const [n, abWoche] of [[12, 3], [21, 5]] as const) {
+      const b = await fahre([{ neu: [X], tot: new Set(ALLE) }, ...wochen(11, { defekt: new Set(ALLE.slice(0, n)) })]);
+      expect(spalte(b, 'geladen').reduce((s, x) => s + x, 0), `${n}`).toBe(48 - n);
+      expect(b[abWoche].offen, `${n}`).toBeLessThan(48);
+      expect(b.at(-1), `${n}`).toMatchObject({ offen: n, versucht: 10, pr: false, rot: true });
+    }
+  });
+
+  it('A1: Programmfehler an jeder Publikation ⇒ je Woche zehn Versuche, nie ein Vollabruf', async () => {
+    const b = await fahre(wochen(6, { defekt: new Set(ALLE) }, { neu: [X] }));
+    expect(spalte(b, 'versucht')).toEqual([10, 10, 10, 10, 10, 10]);
+    expect(b.every((x) => x.rot && x.geladen === 0)).toBe(true);
+  });
+
+  it('A2: kurzer Versuch lädt wegen einer Störung nichts ⇒ grün, aber Rückstellung und Rot-Zettel bleiben; danach wieder nur ein kurzer Versuch', async () => {
+    const b = await fahre([{ neu: [X], absturz: true }, { tot: new Set(ALLE) }, { absturz: true }, {}, {}]);
+    expect(spalte(b, 'rot')).toEqual([true, false, true, false, false]);
+    expect(spalte(b, 'rueck')).toEqual([true, true, true, false, false]);
+    expect(b[1]).toMatchObject({ geladen: 0, zettel: 'anlegen' });
+    expect(spalte(b, 'abrufe')[2]).toBeLessThanOrEqual(KURZ); // vorher 194: ungeprüfter Vollabruf
+    expect(b[3].geladen + b[4].geladen).toBe(48);
   });
 
   it('Bot-PR vier Wochen offen ⇒ kein Abruf, kein zweiter PR, aber jede Woche sein Alter im Störungs-Zettel; nach der Landung geht es weiter', async () => {

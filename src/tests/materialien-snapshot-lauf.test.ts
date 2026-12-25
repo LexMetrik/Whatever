@@ -54,7 +54,7 @@ function fahre(skript: string, args: string[], o: { doks: DokZeile[]; offen?: st
 /** Rot-Grund des Nachzugs, wenn das Netz-Tor genau diesen Befund meldet. */
 const netzRotGrund = (befund: string): string => rotGrund({
   status: 'keine', quellen: [], hinweise: werteNetzAus(`ROT   materialien-netz: ${befund}\ncheck:materialien-netz — 1 Drift-Befund(e)`).hinweise,
-  ausgelassen: [], widerspruch: [], befunde: new Map(), klassifikation: null, defekte: [], gestoert: null, offen: [],
+  ausgelassen: [], widerspruch: [], befunde: new Map(), klassifikation: null, defekte: [], gestoert: null, offen: [], mwstLeer: false,
 });
 const snapshot = (args: string[], o: Parameters<typeof fahre>[2]) =>
   fahre('scripts/materialien/soft-law-snapshot.ts', ['--datum=2026-12-25', ...args], o);
@@ -112,6 +112,7 @@ describe('materialien:snapshot --quelle=estv-mwst als Prozess', () => {
     expect(r.status).toBe(0);
     expect(r.abrufe).toHaveLength(2);
     expect(r.zustand.laeufe.at(-1)?.offen).toHaveLength(48);
+    expect(r.stderr).toBe('soft-law-snapshot LEER: keine Publikation geladen\n'); // Vertrag mit nachzug.ts (A2)
     expect(r.zustand.letzterZustand.get(A)).toEqual(dok(A));
   }, 60_000);
 });

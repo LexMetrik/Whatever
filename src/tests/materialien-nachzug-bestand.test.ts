@@ -84,7 +84,7 @@ describe('Nachzug-Kaskade auf dem echten Bestand, Abrufdatum ≠ Stempel', () =>
   }, 180_000);
 
   it('(a) neues Dokument: alle drei Register-Projektionen tragen das neue Datum, das Tor ist grün', () => {
-    const vorlage = mwst.find((z) => z.id === 'ESTV-MWST-INFO-04')!;
+    const vorlage = mwst[0];
     const neu = alsDok(vorlage, { id: 'ESTV-MWST-INFO-98', nummer: 'Nr. 98', titel: 'MWST-Info 98 Testfall', sha: 'a'.repeat(64) });
     nachzug('estv-mwst', mwst, [neu], [{
       quelldok_id: neu.id, erlass_key: 'MWSTG', artikel: '10', zitat_key: 'mwstg art. 10', roh_zitat: 'x', konfidenz: 'regex-hoch',

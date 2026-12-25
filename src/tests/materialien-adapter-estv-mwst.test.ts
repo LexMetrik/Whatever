@@ -384,7 +384,7 @@ describe('crawleEstvMwst — Portionen', () => {
     const e = crawle({ ...s, fetchImpl: ((u: string) => (/cipherDisplay/.test(u) ? Promise.resolve({ ok: true, headers: null }) : s.fetchImpl(u))) as unknown as typeof fetch });
     await expect(e).rejects.toThrow(TypeError);
   });
-  it('mit Empfänger `defekt`: die Publikation bleibt offen, die übrigen werden geladen; scheitert es an jeder, ist nach fünf Schluss', async () => {
+  it('mit Empfänger `defekt`: die Publikation bleibt offen, die übrigen werden geladen; scheitert es an jeder, ist nach zweimal fünf Schluss', async () => {
     const kaputt = (re: RegExp, s: ReturnType<typeof server>) =>
       ({ ...s, fetchImpl: ((u: string) => (re.test(u) ? (s.abrufe.push(u), Promise.resolve({ ok: true, headers: null })) : s.fetchImpl(u))) as unknown as typeof fetch });
     const defekt: string[] = [], gestoert: string[] = [];
@@ -393,9 +393,10 @@ describe('crawleEstvMwst — Portionen', () => {
     expect(e.dokumente).toHaveLength(47);
     const s = server();
     const alle = await crawle(kaputt(/componentId/, s), { defekt: (id) => defekt.push(id) });
-    expect(defekt).toHaveLength(1 + 5);
+    expect(defekt).toHaveLength(1 + 10);
+    expect(new Set(defekt.slice(1)).size).toBe(10);
     expect(alle.offen).toHaveLength(48);
-    expect(s.abrufe).toHaveLength(2 + 5 * 4);
+    expect(s.abrufe).toHaveLength(2 + 10 * 4);
   });
   it('Programmfehler geht einer gleichzeitigen Störung derselben Publikation vor', async () => {
     const s = server();

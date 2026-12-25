@@ -432,6 +432,17 @@ describe('nachzug — Reihenfolge und Fehlerpfade', () => {
       expect(echtesErgebnis(mitHinweis('ESTV-MWST: Live-Inventar ROT — Timeout'))).toBe(false);
       expect(echtesErgebnis(nachzug('2026-10-12', ['edoeb'], attrappe({ netz: DRIFT2 })))).toBe(false);
     });
+    it('A2: bei Rückstellung zählt ein Versuch ohne geladene Publikation nicht als Ergebnis, auch neben einer anderen Quelle', () => {
+      const leer = { 'materialien:snapshot --quelle=estv-mwst': 'soft-law-snapshot NETZ: ESTV-MWST-INFO-04: x\nsoft-law-snapshot LEER: keine Publikation geladen\n' };
+      const o = { netz: DRIFT_OHNE_STOERUNG, angehaengt: [lauf('seco'), dok('SECO-NEU'), lauf('estv-mwst', ['ESTV-MWST-INFO-04'])].join('\n') + '\n' };
+      for (const w of [attrappe({ ...o, stderr: leer }), attrappe({ ...o, exit: NF, stderr: NF_ERR })]) {
+        const e = nachzug('2026-10-12', null, w);
+        expect(e.mwstLeer).toBe(true);
+        expect([echtesErgebnis(e, true), echtesErgebnis(e, false)]).toEqual([false, true]);
+      }
+      const geladen = nachzug('2026-10-12', null, attrappe({ netz: DRIFT_OHNE_STOERUNG, angehaengt: ANGEHAENGT2 }));
+      expect(echtesErgebnis(geladen, true)).toBe(true);
+    });
     it('jeder Hinweis des Netz-Tors ist eine Störung — auch neben erfolgreich nachgezogenen Quellen', () => {
       for (const t of ['ESTV-MWST: Live-Inventar ROT — Timeout', 'SECO: Live-Crawl ROT — x', "ESTV-MWST: Publikation 'ESTV-MWST-INFO-02' nicht lesbar — x", 'ESTV-MWST: Stand-Probe ESTV-MWST-INFO-04 tot (HTTP 500) — Snapshot neu ziehen.']) {
         expect(stoerung(mitHinweis(t))).toBe(t);
@@ -531,6 +542,16 @@ describe('CLI nachzug-run.ts — Werkzeugfehler ⇒ Exit ≠ 0', () => {
     expect(minuten({ AUSLOESER: 'schedule', RUECKSTELLUNG: '23' })).toBe(MWST_PROBE_MINUTEN);
     expect(minuten({ AUSLOESER: 'schedule', RUECKSTELLUNG: '' })).toBeGreaterThan(200);
     expect(minuten({ AUSLOESER: 'workflow_dispatch', RUECKSTELLUNG: '23' })).toBeGreaterThan(200);
+  }, 60_000);
+  it('A2: leerer kurzer Versuch ⇒ ergebnis leer (kein zettel-gruen) und mwst leer (zettel-rot lässt die Rückstellung stehen)', () => {
+    const rest = JSON.stringify({ typ: 'lauf', quelle: 'estv-mwst', abgerufen: '2026-10-05', indexSha: 'x', offen: ['ESTV-MWST-INFO-07'] }) + '\n';
+    const leer = '$([ "$2" = materialien:snapshot ] && echo "soft-law-snapshot LEER: keine Publikation geladen" >&2; echo 0)';
+    for (const [rueck, ergebnis, mwst] of [['23', '', ''], ['', 'echt', 'geladen']]) {
+      const { r, out } = runner({ AUSLOESER: 'schedule', OFFENE_PRS: '', ROT_ZETTEL: '23', RUECKSTELLUNG: rueck, NETZ_ZETTEL: '' }, leer, rest);
+      expect(r.status).toBe(0);
+      expect(out).toContain(`\nergebnis=${ergebnis}\n`);
+      expect(out.trimEnd().split('\n').at(-1)).toBe(`mwst=${mwst}`);
+    }
   }, 60_000);
   it('stürzt der MWST-Snapshot ab, steht mwst=begonnen als letzte Angabe (Grundlage der Rückstellung)', () => {
     const rest = JSON.stringify({ typ: 'lauf', quelle: 'estv-mwst', abgerufen: '2026-10-05', indexSha: 'x', offen: ['ESTV-MWST-INFO-07'] }) + '\n';
