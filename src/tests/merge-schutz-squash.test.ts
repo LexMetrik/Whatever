@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { leseGegenpruefungAusSquash, pruefeVerdiktForm, vereinigeVerdikte } from '../../scripts/gegenpruefung/squash-trailer';
+import { leseGegenpruefungAusRohLog, leseGegenpruefungAusSquash, pruefeVerdiktForm, vereinigeVerdikte } from '../../scripts/gegenpruefung/squash-trailer';
 
 const FIXTURE_921 = readFileSync(
   resolve(__dirname, 'fixtures/merge-schutz-squash-921.txt'),
@@ -261,6 +261,69 @@ describe('pruefeVerdiktForm — Mutationsprobe M4 (BEFUNDE-Regel)', () => {
 });
 
 // ── H2 (Spec-Zusage): trailing Whitespace und CRLF symmetrisch ──────────────
+// ── Trenner erst hinter der Zuschreibung (25.12.2026): bis dahin galt jeder
+// Bindestrich als Trenner, auch einer in den Linsen oder in einem Wort.
+describe('pruefeVerdiktForm — Trenner hinter der schliessenden Klammer', () => {
+  it.each([
+    'bestanden (Opus, Extraktions-Identitaet) — ok',
+    'bestanden (Opus, Linsen (a/b), Extraktions-Identitaet) — ok',
+    'bestanden (Opus, Linsen) ohne Extraktions-Identitaetspruefung',
+    'bestanden (Opus, Norm - Diff) — ok',
+    // Lang genug, dass «Diff aller Tarife) — ok» als Befund durchginge, läse das Tor ab der Klammer-Innenseite.
+    'bestanden (Opus, Norm - Diff aller Tarife) — ok',
+  ])('kurzer oder fehlender Befund ⇒ mangel: %s', (t) => {
+    const p = pruefeVerdiktForm(t);
+    expect(p.art).toBe('mangel');
+    if (p.art === 'mangel') expect(p.grund).toContain('Befund-Teil');
+  });
+
+  it.each([
+    'bestanden (Opus, Extraktions-Identitaet) — 13 Stichproben blind',
+    'bestanden (Opus, Linsen (a/b)) – 13 Stichproben blind',
+    'bestanden (Opus, Linsen) mit Auflagen -- 13 Stichproben blind',
+    'bestanden (Opus, Linsen)— 13 Stichproben blind',
+  ])('voller Befund ⇒ gueltig: %s', (t) => {
+    expect(pruefeVerdiktForm(t)).toEqual({ art: 'gueltig' });
+  });
+});
+
+// ── Widerspruch in EINER Nachricht (25.12.2026): bis dahin genügte eine gültige
+// Zeile, auch neben «widerlegt». Weg wie in check-merge-schutz.ts nachgebaut.
+describe('Gegenpruefung-Zeilen mit widersprechendem Verdikt', () => {
+  const GUT = 'bestanden (Opus, Test) — 13 Stichproben blind';
+  const msg = (...v: string[]) => `fix: x\n\nRoadmap: X\n${v.map((z) => `Gegenpruefung: ${z}`).join('\n')}\n`;
+  const gueltige = (klassisch: string[], ...m: string[]) =>
+    vereinigeVerdikte(klassisch, leseGegenpruefungAusRohLog(m.join('\0')))
+      .filter((t) => pruefeVerdiktForm(t).art === 'gueltig');
+
+  it.each([
+    ['widerlegt danach', [GUT, 'widerlegt (Sonnet, Test) — A1 ist offen geblieben']],
+    ['widerlegt davor', ['widerlegt (Sonnet, Test) — A1 ist offen geblieben', GUT]],
+    ['ausstehend', [GUT, 'ausstehend']],
+    ['nicht bestanden', [GUT, 'nicht bestanden (Sonnet, Test) — A1 offen']],
+    ['teilweise', ['teilweise — nicht quittiert', GUT]],
+    ['offen', [GUT, 'offen (Sonnet, Test) — A1 noch nicht behoben']],
+  ])('%s ⇒ kein gültiges Verdikt', (_n, v) => {
+    expect(gueltige(v, msg(...v))).toEqual([]);
+    expect(leseGegenpruefungAusSquash(msg(...v)).filter((t) => pruefeVerdiktForm(t).art === 'gueltig')).toEqual([]);
+  });
+
+  it('eingerückt gefaltete Zeile: auch die klassische Lesung zählt nicht', () => {
+    const roh = `${GUT}\n  und mehr`;
+    expect(gueltige([GUT, 'und mehr', 'widerlegt'], msg(roh, 'widerlegt'))).toEqual([]);
+  });
+
+  it('Widerspruch in einer ANDEREN Nachricht sperrt das neue Verdikt nicht', () => {
+    expect(gueltige(['widerlegt', GUT], msg('widerlegt'), msg(GUT))).toEqual([GUT]);
+    expect(gueltige([GUT, 'widerlegt'], msg(GUT, 'widerlegt'), msg(GUT))).toEqual([GUT]);
+  });
+
+  it('zwei gültige oder gültig neben n/a bleiben gültig', () => {
+    expect(gueltige([], msg(GUT, 'behoben (Sonnet, Test) — A1 und A2 behoben'))).toHaveLength(2);
+    expect(gueltige([], msg(GUT, 'n/a — reine Prüflogik'))).toEqual([GUT]);
+  });
+});
+
 describe('leseGegenpruefungAusSquash — H2 CRLF/Whitespace-Symmetrie', () => {
   it('CRLF-Variante der echten Fixture #921 liefert denselben Wert wie LF', () => {
     const crlf = FIXTURE_921.replace(/\n/g, '\r\n');

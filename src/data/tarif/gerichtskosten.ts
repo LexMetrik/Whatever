@@ -8,9 +8,19 @@
 // reiner Rahmen. %-Tails als minProzent/maxProzent des Streitwerts.
 
 import type { KantonCode, KantonalerTarif } from './typen';
-import { GK_HINWEIS } from './hinweistexte';
+import { GK_HINWEIS, VS_VERDOPPELUNG } from './hinweistexte';
+import type { StreitwertFaktor } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
+
+/** RV-21: Erhöhung der Obergrenze nach Streitwert, in drei Erlassen gleich gestuft: SG Art. 11 Abs. 1 GKV (sGS 941.12,
+ *  Fassung 1.7.2026), AI Art. 15 Abs. 1 GGV (GS 173.810, 1.1.2024), AR Art. 20 Abs. 1 Gebührenordnung (bGS 233.3,
+ *  1.12.2017); am Wortlaut gelesen 25.12.2026. Über 50'000 ×2, über 100'000 bis 250'000 ×3, je weitere 250'000 +1.
+ *  Angefangene Stufe zählt ganz: Entscheid 25.12.2026 (plan/ENTSCHEIDE.md), Wortlaut offen, im Hinweis genannt. */
+const ERHOEHUNG_NACH_STREITWERT: StreitwertFaktor = {
+  stufen: [{ ueberChf: 50000, faktor: 2 }, { ueberChf: 100000, faktor: 3 }, { ueberChf: 250000, faktor: 3 }],
+  jeWeitereChf: 250000, plusFaktor: 1, stufenZaehlung: 'angefangen', seite: 'bis',
+};
 
 export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
   ZH: {
@@ -257,7 +267,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     verifiziert: 'doppelt',
     quelleUrl: 'https://ar.clex.ch/app/de/texts_of_law/233.3',
     hinweis: GK_HINWEIS.AR.v,
-    regel: { typ: 'rahmen', vonChf: 100, bisChf: 5000 },
+    regel: { typ: 'rahmen', vonChf: 100, bisChf: 5000, streitwertFaktor: ERHOEHUNG_NACH_STREITWERT }, // Art. 17 Abs. 1 lit. b, Art. 20 Abs. 1
   },
   AI: {
     kanton: 'AI', erlassName: 'Gerichtsgebührenverordnung (GGV)', erlassNr: 'GS 173.810',
@@ -266,7 +276,9 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     verifiziert: 'doppelt',
     quelleUrl: 'https://ai.clex.ch/app/de/texts_of_law/173.810',
     hinweis: GK_HINWEIS.AI.v,
-    regel: { typ: 'rahmen', vonChf: 500, bisChf: 6000 },
+    // Art. 11 lit. a, Art. 15 Abs. 1. Höchstrahmen Art. 45 GOG (GS 173.000, Fassung 1.1.2024): 90'000 (Abs. 1), bei
+    // Streitwert über 1 Mio das Vierfache (Abs. 2). Bis 1 Mio sind höchstens 36'000 möglich, darum genügt der Deckel 360'000.
+    regel: { typ: 'rahmen', vonChf: 500, bisChf: 6000, streitwertFaktor: { ...ERHOEHUNG_NACH_STREITWERT, hoechstChf: 360000 } },
   },
   SG: {
     kanton: 'SG', erlassName: 'Gerichtskostenverordnung (GKV)', erlassNr: 'sGS 941.12',
@@ -275,7 +287,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/941.12',
     hinweis: GK_HINWEIS.SG.v,
-    regel: { typ: 'rahmen', vonChf: 500, bisChf: 6000 },
+    regel: { typ: 'rahmen', vonChf: 500, bisChf: 6000, streitwertFaktor: ERHOEHUNG_NACH_STREITWERT }, // Art. 10 Ziff. 121, Art. 11 Abs. 1
   },
   GR: {
     kanton: 'GR', erlassName: 'V. über die Gerichtsgebühren in Zivilverfahren (VGZ)', erlassNr: 'BR 320.210',
@@ -358,12 +370,12 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   VS: {
-    kanton: 'VS', erlassName: 'Gebührentarif (GTar/LTar)', erlassNr: 'SR 173.8',
+    kanton: 'VS', erlassName: 'Gebührentarif (GTar/LTar)', erlassNr: 'RS 173.8',
     artikel: 'Art. 16', stand: '1.1.2025', kriterien: ['Streitwert', 'Umfang der Sache', 'Schwierigkeit', 'Prozessverhalten der Parteien', 'finanzielle Lage der Parteien'],
     kriterienNorm: 'Art. 13 LTar',
     verifiziert: 'doppelt',
     quelleUrl: 'https://lex.vs.ch/app/de/texts_of_law/173.8',
-    hinweis: 'Rahmen je Band.',
+    hinweis: `Rahmen je Streitwertstufe (Art. 16 Abs. 1). Er gilt auch im summarischen Verfahren, wenn es um eine geldwerte Streitigkeit geht und mit einem Endurteil endet (Art. 16 Abs. 3); sonst gilt dort 90–4800 (Art. 18). ${VS_VERDOPPELUNG}`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 180, maxChf: 1200 },
       { grenzeChf: 8000, minChf: 650, maxChf: 1800 },

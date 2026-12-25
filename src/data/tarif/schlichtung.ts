@@ -217,10 +217,10 @@ export const SCHLICHTUNG: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   VS: {
-    kanton: 'VS', erlassName: 'Loi fixant le tarif des frais et dépens (LTar)', erlassNr: 'SGS/VS 173.8',
+    kanton: 'VS', erlassName: 'Loi fixant le tarif des frais et dépens (LTar)', erlassNr: 'RS 173.8',
     artikel: 'Art. 15', stand: '1.1.2025', verifiziert: 'recherche',
     quelleUrl: 'https://lex.vs.ch/app/de/texts_of_law/173.8',
-    hinweis: 'Art. 15 LTar: citation en conciliation 50–100 (je nach Zahl Beklagter, Abs. 1a) + tenue de la séance 120–250 (Abs. 1b) → Normalfall 170–350; Streitwert ≤ 2000 oder proposition de décision 60–500 (Abs. 2). Re-Verifikation 21.6.: amtlich bestätigt (Fassung 1.1.2025).',
+    hinweis: 'Vorladung 50–100, je nach Zahl der Beklagten (Art. 15 Abs. 1 lit. a), und Schlichtungssitzung 120–250 (lit. b), zusammen 170–350; bei Streitwerten bis 2000 und für Entscheidvorschläge 60–500 (Abs. 2).',
     regel: { typ: 'rahmen', vonChf: 50, bisChf: 500 },
   },
   NE: {

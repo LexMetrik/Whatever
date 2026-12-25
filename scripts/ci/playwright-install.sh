@@ -270,10 +270,19 @@ chromium_startet() {
 }
 
 # Weg 1 (kein apt): Browser nur laden, wenn der Cache fehlt, dann Startprobe.
-# Ein Fehlschlag hier ist nie fatal — er führt nur in den apt-Weg unten.
+# Ein Fehlschlag hier führt nur in den apt-Weg unten — ausser Playwright kennt das
+# Betriebssystem nicht.
 read -ra nodeps_arr <<< "$nodeps_cmd"
 nodeps_status=0
-laufe_mit_wache "$nodeps_timeout" "${nodeps_arr[@]}" || nodeps_status=$?
+nodeps_log=$(mktemp)
+laufe_mit_wache "$nodeps_timeout" "${nodeps_arr[@]}" > "$nodeps_log" 2>&1 || nodeps_status=$?
+cat "$nodeps_log"
+# Kein Netzfehler: Wiederholen und apt helfen nicht (10.11.2026, Lauf 42792979151:
+# ubuntu-latest wurde 26.04, gemeldet wurde fälschlich «Paketspiegel gestört»).
+if [ "$nodeps_status" -ne 0 ] && grep -q 'does not support chromium on' "$nodeps_log"; then
+  echo "::error::Playwright $(npx playwright --version | awk '{print $NF}') unterstützt dieses Runner-Betriebssystem nicht: runs-on pinnen oder Playwright heben."
+  exit 1
+fi
 if [ "$nodeps_status" -eq 0 ]; then
   probe_status=0
   chromium_startet || probe_status=$?

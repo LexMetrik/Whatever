@@ -85,12 +85,12 @@ Quelle → nie quittieren.
 ## 3 Ergebnis
 
 - **bestanden:** auf dem PR-Branch
-  `npm run gegenpruefung:ok -- --bereich --verdikt=bestanden --engine="<Bot>" --quelle="<Quelle Stand>" --notiz="<was gegen welche Fassung>"`;
+  `npm run gegenpruefung:ok -- --bereich --verdikt=bestanden --engine="<Bot>" --quelle="<Quelle Stand>" --notiz="<was gegen welche Fassung>" --modell=Opus --linsen="<Linsen>" --befunde="<Befund mit Beleg>"`;
   nur `bibliothek/register/gegenpruefung-register.md` committen, Message
-  `docs(gegenpruefung): <Bot> <Datum> quittiert` + Leerzeile + Trailer
-  `Gegenpruefung: bestanden (Opus, <Linsen>) — <Befund ≥ 15 Zeichen mit Beleg>`;
+  `docs(gegenpruefung): <Bot> <Datum> quittiert` + Leerzeile + die
+  ausgegebene `Gegenpruefung:`-Zeile;
   `git push origin HEAD:<branch>` (scheitert er: `push_files` auf den Branch).
-  Im PR-Body die Zeile `Gegenpruefung: ausstehend …` durch denselben Trailer
+  Im PR-Body die Zeile `Gegenpruefung: ausstehend …` durch dieselbe Zeile
   ersetzen (Queue-Squash liest den Body). Dann Auto-Merge (Squash) setzen.
   Meldet GitHub danach einen Merge-Konflikt (mergeable_state `dirty`):
   `origin/main` einmergen (nie rebase oder force-push), `npm run check:merge-schutz`

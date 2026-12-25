@@ -94,6 +94,9 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
       'grundbuch.GRUNDBUCH_EINTRAG.grundpfand.VS': 'promille 1: basis auf 1000',
       // RV-21: NE LTFrais Art. 12 al. 1 «arrondi à la dizaine inférieure»
       'gerichtskosten.GERICHTSKOSTEN.NE': 'staffel_sockel_prozent: ergebnis ab 10',
+      // RV-21 (25.12.2026): Obergrenze nach Streitwert, SG Art. 11 GKV, AI Art. 15 GGV (Deckel Art. 45 Abs. 2 GOG), AR Art. 20 GebO
+      ...Object.fromEntries((['SG', 'AI', 'AR'] as const).map((k) => [`gerichtskosten.GERICHTSKOSTEN.${k}`,
+        `rahmen: faktor {"stufen":[{"ueberChf":50000,"faktor":2},{"ueberChf":100000,"faktor":3},{"ueberChf":250000,"faktor":3}],"jeWeitereChf":250000,"plusFaktor":1,"stufenZaehlung":"angefangen","seite":"bis"${k === 'AI' ? ',"hoechstChf":360000' : ''}}`])),
       // RV-21: TG AnwT § 5 Abs. 2 «nach dem Streitwert interpoliert»; oberstes Band offen, ohne Richtpunkt
       'parteientschaedigung.PARTEIENTSCHAEDIGUNG.TG': 'staffel_rahmen: interpoliert bis 2000/5000/10000/30000/100000/500000/2000000',
     });

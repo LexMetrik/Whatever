@@ -10,13 +10,18 @@ import type { KantonCode } from './typen';
 export const zahlText = (n: number): string => (n < 10000 ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, ' '));
 
 const NICHT_EINGERECHNET = 'Im ausgewiesenen Rahmen ist das nicht eingerechnet.';
+/** Ordentliches Verfahren erster Instanz (RV-21): Erhöhung in gerichtskosten.ts gerechnet. Zählung der
+ *  angefangenen Stufe: Entscheid 25.12.2026 (plan/ENTSCHEIDE.md); der Wortlaut lässt sie offen (§8). */
+const EINGERECHNET = 'Im ausgewiesenen Rahmen ist die Obergrenze bei Streitwerten über 50 000 so erhöht. Eine angefangene Stufe von 250 000 zählt dabei als ganze; ob nur volle Stufen zählen, lässt der Wortlaut offen, dann läge die Obergrenze zwischen den Stufen um einen einfachen Höchstansatz tiefer.';
+/** AI: Deckel 360 000 = 60 × 6000. Über 14 500 000 erreichen ihn beide Zählungen. */
+const EINGERECHNET_AI = `${EINGERECHNET} Über 14 500 000 ergeben beide Lesarten denselben Höchstbetrag von 360 000.`;
 /** SG Art. 11 GKV, AI Art. 15 GGV: gleicher Wortlaut. `hoechst` = Höchstansatz ohne Erhöhung. */
-export const erhoehungNachStreitwert = (norm: string, hoechst: number): string =>
-  `Nach Streitwert wird die Gebühr erhöht: über 50 000 auf höchstens 200 % (Obergrenze ${zahlText(2 * hoechst)}), über 100 000 auf höchstens 300 % (Obergrenze ${zahlText(3 * hoechst)}), für je weitere 250 000 um je weitere 100 % (${norm}). ${NICHT_EINGERECHNET}`;
+export const erhoehungNachStreitwert = (norm: string, hoechst: number, schluss = NICHT_EINGERECHNET): string =>
+  `Nach Streitwert wird die Gebühr erhöht: über 50 000 auf höchstens 200 % (Obergrenze ${zahlText(2 * hoechst)}), über 100 000 auf höchstens 300 % (Obergrenze ${zahlText(3 * hoechst)}), für je weitere 250 000 um je weitere 100 % (${norm}). ${schluss}`;
 export const AI_HOECHSTRAHMEN = 'Höchstrahmen 90 000; bei Streitwerten über 1 000 000 oder in besonders aufwendigen Fällen 360 000, an den Landesindex gebunden (Art. 45 GOG, GS 173.000).';
 /** AR Art. 20 Gebührenordnung. */
-export const erhoehungAR = (hoechst: number): string =>
-  `Nach Streitwert kann die Gebühr erhöht werden: über 50 000 auf das Doppelte (Obergrenze ${zahlText(2 * hoechst)}), über 100 000 auf das Dreifache (Obergrenze ${zahlText(3 * hoechst)}), für je weitere 250 000 um 100 % des einfachen Ansatzes (Art. 20 Abs. 1); in anderen besonders aufwendigen Fällen auf das Vierfache (Art. 20 Abs. 2). ${NICHT_EINGERECHNET}`;
+export const erhoehungAR = (hoechst: number, schluss = NICHT_EINGERECHNET): string =>
+  `Nach Streitwert kann die Gebühr erhöht werden: über 50 000 auf das Doppelte (Obergrenze ${zahlText(2 * hoechst)}), über 100 000 auf das Dreifache (Obergrenze ${zahlText(3 * hoechst)}), für je weitere 250 000 um 100 % des einfachen Ansatzes (Art. 20 Abs. 1); in anderen besonders aufwendigen Fällen auf das Vierfache (Art. 20 Abs. 2). ${schluss}`;
 
 const SG_GERICHT = '500–6000 gilt vor dem Kreisgericht als Kollegialgericht (Art. 10 Ziff. 121); entscheidet die Einzelrichterin oder der Einzelrichter, gilt 500–5000 (Art. 10 Ziff. 111).';
 const AI_GERICHT = '500–6000 gilt vor dem Bezirksgericht als Kollegialgericht (Art. 11 lit. a); entscheidet der Bezirksgerichtspräsident oder Einzelrichter, gilt 300–5000 (Art. 10 lit. a).';
@@ -31,12 +36,16 @@ export const SZ_GEBUEHR_ZUSCHLAG = 'Erfordert eine Amtshandlung so grossen Aufwa
 export const SZ_HONORAR_ZUSCHLAG = 'Beansprucht das Verfahren aussergewöhnlich viel Arbeit oder muss die Anwältin oder der Anwalt an besonders zeitraubenden Beweiserhebungen oder vor einer Instanz an mehreren Verhandlungen teilnehmen, dürfen die Höchstansätze um bis zu 100 % überschritten werden (§ 16 Abs. 1); bei einem offenbaren Missverhältnis dürfen die Mindestansätze unterschritten werden (§ 16 Abs. 2).';
 const SZ_GERICHT = `Rahmen ohne Streitwertstufen, bemessen nach Bedeutung der Sache und Zeitaufwand, höchstens 180 je Stunde (§ 3 Abs. 2). 100–100 000 gilt vor dem Bezirksgericht (§ 33 Ziff. 6). Entscheidet der Einzelrichter, gilt 100–50 000 (§ 33 Ziff. 4); er ist zuständig für Familien- und Partnerschaftssachen, für Miet-, Arbeits- und Konsumentensachen sowie für vereinfachte und summarische Verfahren (§ 31 Abs. 2 JG, SRSZ 231.110). ${SZ_GEBUEHR_ZUSCHLAG}`;
 
+/** VS Art. 13 Abs. 3 LTar: gilt für jeden Rahmen der Gerichtsgebühr. */
+export const VS_VERDOPPELUNG = 'Rechtfertigen es besondere Umstände, können die Grenzwerte bis zum Doppelten erhöht werden (Art. 13 Abs. 3).';
+export const VS_RECHTSBEISTAND = 'Unentgeltlicher Rechtsbeistand: 70 % des Honorars, mindestens aber eine angemessene Entschädigung nach der Rechtsprechung des Bundesgerichts (Art. 30 Abs. 1).';
+
 /** Gerichtskosten erster Instanz: v = nach Streitwert, nv = ohne Vermögensinteresse. */
 export const GK_HINWEIS = {
   SZ: { v: SZ_GERICHT, nv: SZ_GERICHT },
-  SG: { v: `${SG_GERICHT} ${erhoehungNachStreitwert('Art. 11', 6000)}`, nv: SG_GERICHT },
-  AI: { v: `${AI_GERICHT} ${erhoehungNachStreitwert('Art. 15', 6000)} ${AI_HOECHSTRAHMEN}`, nv: AI_GERICHT },
-  AR: { v: `${AR_GERICHT} ${erhoehungAR(5000)}`, nv: `${AR_GERICHT} In besonders aufwendigen Fällen kann die Gebühr vervierfacht werden (Art. 20 Abs. 2).` },
+  SG: { v: `${SG_GERICHT} ${erhoehungNachStreitwert('Art. 11', 6000, EINGERECHNET)} Sind die Umtriebe oder die Schwierigkeiten des Falls aussergewöhnlich, kann die Gebühr weiter erhöht werden (Art. 11 Abs. 2 mit Art. 6); das ist nicht eingerechnet.`, nv: SG_GERICHT },
+  AI: { v: `${AI_GERICHT} ${erhoehungNachStreitwert('Art. 15', 6000, EINGERECHNET_AI)} Sind der Aufwand oder die Schwierigkeiten des Falls aussergewöhnlich gross, kann die Gebühr weiter erhöht werden (Art. 15 Abs. 2 mit Art. 2 Abs. 2); das ist nicht eingerechnet. ${AI_HOECHSTRAHMEN} Die Obergrenze ist deshalb auf 360 000 begrenzt, ohne Anpassung an den Index.`, nv: AI_GERICHT },
+  AR: { v: `${AR_GERICHT} ${erhoehungAR(5000, `${EINGERECHNET} Die Erhöhung in anderen besonders aufwendigen Fällen ist nicht eingerechnet.`)}`, nv: `${AR_GERICHT} In besonders aufwendigen Fällen kann die Gebühr vervierfacht werden (Art. 20 Abs. 2).` },
   GR: { v: GR_GERICHT, nv: GR_GERICHT },
   BE: {
     v: `Bis 30 000 Streitwert gilt der Tarif des vereinfachten Verfahrens (Art. 38), darüber der des ordentlichen (Art. 36); über 2 000 000 sind es 0,5–7 % des Streitwerts. Ab 100 000 nennt der Tarif den gemeinsamen Grenzbetrag bei beiden Stufen; ausgewiesen ist dort die tiefere. Ist der Streitwert nicht schätzbar, gilt 1000–40 000 (Art. 36 Abs. 1 lit. f). In miet- und arbeitsrechtlichen Streitigkeiten kann die Mindestgebühr unterschritten werden, wenn der Streitwert nach Art. 92 Abs. 2 ZPO ermittelt wurde (Art. 36 Abs. 2). ${BE_SCHEIDUNG} ${BE_ERHOEHUNG}`,
