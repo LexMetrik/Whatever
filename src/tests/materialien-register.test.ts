@@ -234,6 +234,10 @@ describe('Tor 4 — Norm↔Material-Brücke (additiv, kein toter Bezug)', () => 
       const reg = MATERIAL_REGISTER.find((m) => m.key === ref.key)!;
       expect((reg.normKeys ?? []).includes('DSG')).toBe(true);
     }
+    // KS 5a: der Verweis auf die neuere Fassung kommt beim Leser an (DBG und FusG).
+    for (const erlass of ['DBG', 'FUSG']) {
+      expect(materialienFuerNorm(erlass).find((m) => m.key === 'ESTV-KS-DBG-5A')?.neuereFassung?.stand).toBe('2026-12-22');
+    }
     // Ein Erlass ohne Material-Verzahnung liefert leer (kein erfundener Bezug).
     expect(materialienFuerNorm('NICHT_EXISTENT')).toEqual([]);
   });
