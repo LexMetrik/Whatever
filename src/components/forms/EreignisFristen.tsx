@@ -108,7 +108,7 @@ function ZeileAnzeige({ z, aktenzeichen, query }: { z: SpiegelZeile; aktenzeiche
 }
 
 /** Ereignisdatum aus dem Rechner derselben Seite; eine höhere `runde` heisst: übernehmen. */
-export interface EreignisVorgabe { ende: string | null; runde: number }
+interface EreignisVorgabe { ende: string | null; runde: number }
 
 /** Karten-Sektion für die Fach-Rechner-Seiten: Überschrift + Ereignis-Block.
  *  `id` dient als Sprungziel (z. B. #ereignis-336b aus dem Sperrfristen-
@@ -155,6 +155,7 @@ function EreignisFristen({ ereignisse, vorgabe }: {
   const [zustellung, setZustellung] = useState<string>(start.zustellung ?? '');
   // Live-Vorgabe vom Rechner derselben Seite: Jede neue Runde setzt das Datum, auch auf leer, wenn der Rechner keines
   // mehr zeigt. Sync während des Renderns («adjusting state»); dazwischen gilt, was hier von Hand steht.
+  // `key={runde}` am Feld: Auch ein angefangener oder unmöglicher Text verschwindet dann.
   const [runde, setRunde] = useState(0);
   if (vorgabe && vorgabe.runde !== runde) {
     setRunde(vorgabe.runde);
@@ -312,7 +313,7 @@ function EreignisFristen({ ereignisse, vorgabe }: {
                   : 'Beendigung des Arbeitsverhältnisses — im Sperrfristen-Rechner berechnen')
                 : erbenstellung === 'gesetzlich' ? 'Kenntnis vom Tod des Erblassers (Art. 567 Abs. 2 ZGB)'
                 : 'Zugang der amtlichen Mitteilung von der Verfügung (Art. 567 Abs. 2 ZGB)'}>
-              <DatumsFeld value={zustellung} onChange={(_, v) => setZustellung(v)} aria-label="Ereignisdatum" />
+              <DatumsFeld key={runde} value={zustellung} onChange={(_, v) => setZustellung(v)} aria-label="Ereignisdatum" />
             </Field>
             {ereignis === 'klagebewilligung' && (
               <Field label="Streitsache">

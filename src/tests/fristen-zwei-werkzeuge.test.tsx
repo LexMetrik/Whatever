@@ -440,6 +440,13 @@ describe('Kündigung: Ein Reiterwechsel verliert und verändert keine Angabe', (
     expect(wert(datum(d, 'block'))).toBe('15.08.2026');
     expect(blockText(d)).toContain('Eigenes Datum; nach dem Reiter «B+C – Kündigung» endet das Arbeitsverhältnis am 31.07.2026');
   });
+  it('Block 336b: Zeigt der Rechner kein Ende mehr, verschwindet auch ein unmögliches eigenes Datum', async () => {
+    const d = await oeffne('kuendigung', BASIS);
+    await setze(datum(d, 'block'), '31.02.2026');
+    await tippe(datum(d, 'formular', 1), '');
+    await pruefe(d, 'kuendigung', 'Zugang geleert');
+    expect([wert(datum(d, 'block')), blockText(d).includes('Dieses Datum gibt es nicht')]).toEqual(['', false]);
+  });
   it('Block 336b: Die blossen Beispielwerte füllen ihn nicht', async () => {
     const d = await oeffne('kuendigung');
     for (const r of ['B+C', 'Kombiniert', 'A –', 'B+C'] as const) { await gehe(d, r); await warte(); expect(wert(datum(d, 'block'))).toBe(''); }

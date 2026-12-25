@@ -62,7 +62,7 @@ export function RechnerKuendigung() {
   // ändert; beim Öffnen nur, wenn der Block keinen eigenen Stand mitbringt (RV-156). Beispielwerte zählen erst danach.
   const [kuendigung, setKuendigung] = useState(() => {
     const k = kuendigungAusAdresse(search);
-    return { ...k, runde: k.angaben && !adressTeil(search, 'block') ? 1 : 0 };
+    return { ...k, angaben: k.angaben && !adressTeil(search, 'block') ? 'beim Öffnen' : k.angaben, runde: 0 };
   });
   const reiterAdresse = useMemo(() => ({
     fremd: fremdFuer(tab),
