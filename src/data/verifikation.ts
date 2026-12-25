@@ -86,6 +86,12 @@ export const VERIFIKATION: Record<string, VerifikationsEintrag> = {
       'Dienstjahreswechsel während laufender Sperrfrist: längere Sperrfrist ab erstem AUF-Tag, alte Tage angerechnet.',
     verifiziert: false,
   },
+  BGer_4A_517_2010: {
+    aktenzeichen: 'BGer 4A_517/2010',
+    aussage: 'Krank ab 2.1.2009: Die Sperrfrist von 30 Tagen lief bis zum 1.2.2009, der erste Krankheitstag ist nicht mitgezählt.',
+    verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, E. 4.2, Urteil vom 11.11.2010',
+  },
   BGE_124_III_474: {
     aktenzeichen: 'BGE 124 III 474',
     aussage:
@@ -277,8 +283,9 @@ export const VERIFIKATION: Record<string, VerifikationsEintrag> = {
   BGE_137_III_208: {
     aktenzeichen: 'BGE 137 III 208',
     aussage:
-      'Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind.',
+      'Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); keine Nichtigkeit, wenn der Mieter dem Vermieter den Einzug der Familie nicht angezeigt hat (E. 2.4 und 2.5, Rechtsmissbrauch).',
     verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, E. 2.3–2.5',
   },
   BGE_140_III_244: {
     aktenzeichen: 'BGE 140 III 244',

@@ -385,25 +385,30 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
 
   // §8: Wo eine offene Zählfrage das Ergebnis kippt, steht das Gegenergebnis dabei.
   const datum = (d?: string) => (d ? formatDatum(parseISO(d)) : '');
+  const folge = (e: SperrfristenErgebnis) => (e.status === 'nichtig'
+    ? `ist die Kündigung nichtig und frühestens am ${datum(e.fruehesteNeueKuendigungISO)} zu wiederholen`
+    : `ist die Kündigung gültig und das Arbeitsverhältnis endet am ${datum(e.beendigungISO)}`);
+  const offen = (text: string) => {
+    ergebnis.warnungen.push(text);
+    (ergebnis.offeneRechtsfragen ??= []).push(text);
+  };
   const gegenprobe = (lesart: Lesart): string | null => {
     const alt = rechneSperrfristen(input, lesart);
     if (alt.status === ergebnis.status && alt.beendigungISO === ergebnis.beendigungISO
       && alt.fruehesteNeueKuendigungISO === ergebnis.fruehesteNeueKuendigungISO) return null;
-    return alt.status === 'nichtig'
-      ? `ist die Kündigung nichtig und frühestens am ${datum(alt.fruehesteNeueKuendigungISO)} zu wiederholen`
-      : `ist die Kündigung gültig und das Arbeitsverhältnis endet am ${datum(alt.beendigungISO)}`;
+    return folge(alt);
   };
   const mitErstemTag = gegenprobe({ ersterTagZaehlt: true });
   if (mitErstemTag) {
-    ergebnis.warnungen.push(
-      'Zählung der Sperrfrist bei Krankheit/Unfall: Gerechnet ist ohne den ersten Tag der Verhinderung (Art. 77 OR). Die Gerichte zählen uneinheitlich; ' +
-      `BGE 133 III 517 E. 3.3 und 3.4 rechnet ab dem ersten Tag der Verhinderung und zählt ihn mit. Zählt er mit, ${mitErstemTag}.`,
+    offen(
+      'Erster Tag der Krankheit oder des Unfalls: Das Bundesgericht zählt ihn uneinheitlich. BGer 4A_517/2010 E. 4.2 zählt ihn nicht zur Sperrfrist, ' +
+      `BGE 133 III 517 E. 3.3 und 3.4 zählt ihn mit. Gerechnet ist ohne ihn (Art. 77 OR): Danach ${folge(ergebnis)}. Zählt er mit, ${mitErstemTag}.`,
     );
   }
   const abProbezeitende = gegenprobe({ abProbezeitende: true });
   if (abProbezeitende) {
-    ergebnis.warnungen.push(
-      'Verhinderung schon in der Probezeit: Die Tage der Sperrfrist (Art. 336c Abs. 1 lit. b OR) sind ab dem ersten Tag der Verhinderung gezählt. ' +
+    offen(
+      `Verhinderung schon in der Probezeit: Die Tage der Sperrfrist (Art. 336c Abs. 1 lit. b OR) sind ab Beginn der Verhinderung gezählt; danach ${folge(ergebnis)}. ` +
       `Ob sie erst ab Ablauf der Probezeit zählen, ist, soweit ersichtlich, nicht entschieden. Zählen sie erst ab dann, ${abProbezeitende}.`,
     );
   }
@@ -432,6 +437,7 @@ function kuendigungArbeitnehmer(input: SperrfristenInput): SperrfristenErgebnis 
   // OR) erreichen das Formular nur über dieses Ergebnis — vorher verloren.
   const annahmen = [...kb.ergebnis.annahmen];
   const warnungen = [...kb.ergebnis.warnungen];
+  const offeneRechtsfragen: string[] = [];
   const basis = {
     rechenweg, annahmen, warnungen,
     normverweise: [N_336c_1, N_336d, ...kb.ergebnis.normverweise],
@@ -468,16 +474,22 @@ function kuendigungArbeitnehmer(input: SperrfristenInput): SperrfristenErgebnis 
 
   const alt = rechne336d(input, kb, true);
   if (alt.nichtig !== r.nichtig || iso(alt.ende) !== iso(r.ende) || alt.neuAb?.getTime() !== r.neuAb?.getTime()) {
-    warnungen.push(
-      'Dienst von mehr als elf Tagen: Gerechnet ist nur die Zeit der Verhinderung selbst (Wortlaut von Art. 336d Abs. 1 OR). Ob auch die vier Wochen vorher und nachher ' +
+    const frage =
+      'Dienst von mehr als elf Tagen: Gerechnet ist nur die Zeit der Verhinderung selbst (Wortlaut von Art. 336d Abs. 1 OR); danach ' +
+      (r.nichtig
+        ? `ist die Kündigung nichtig und frühestens am ${formatDatum(r.neuAb!)} zu wiederholen`
+        : `endet das Arbeitsverhältnis am ${formatDatum(r.ende)}`) +
+      '. Ob auch die vier Wochen vorher und nachher ' +
       '(Art. 336c Abs. 1 lit. a OR) gesperrt sind, ist, soweit ersichtlich, nicht entschieden. Sind sie es, ' +
       (alt.nichtig
         ? `ist die Kündigung nichtig und frühestens am ${formatDatum(alt.neuAb!)} zu wiederholen.`
-        : `endet das Arbeitsverhältnis am ${formatDatum(alt.ende)}.`),
-    );
+        : `endet das Arbeitsverhältnis am ${formatDatum(alt.ende)}.`);
+    warnungen.push(frage);
+    offeneRechtsfragen.push(frage);
   }
 
   const anzeige = {
+    ...(offeneRechtsfragen.length > 0 ? { offeneRechtsfragen } : {}),
     sperrIntervalle: r.zeiten.map((z) => ({ von: iso(z.von), bis: iso(z.bis), typ: 'dienst_vorgesetzter' })),
     sperrtage: r.zeiten.map((z) => ({
       ereignis: z.ereignis, typ: 'dienst_vorgesetzter', vonISO: iso(z.von), bisISO: iso(z.bis),

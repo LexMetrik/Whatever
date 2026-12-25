@@ -106,10 +106,11 @@ export function KuendigungSperrForm({ onBeendigung }: {
   const [aktenzeichen, setAktenzeichen] = useState('');
   // Geteilte Permalink-Closure für «Link teilen» UND Kalender-Eintrag (§5).
   const kspQuery = () => permalinkKodieren(KSP_LINK_SPEC, form as SperrfristenInput & Record<string, unknown>);
+  const normen = form.kuendigendePartei === 'arbeitnehmer' ? 'Art. 335c / 336d OR' : 'Art. 335c / 336c OR';
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
     title: 'Kündigungs- und Sperrfristen',
-    rechtsgrundlage: 'Berechnung nach Art. 335c / 336c OR',
+    rechtsgrundlage: `Berechnung nach ${normen}`,
     domain: 'arbeitsrecht',
     fileBase: 'Kuendigung-Sperrfristen',
     inputs: eingaben,
@@ -125,7 +126,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
           hauptwert: datumOderStrich(gesamt.beendigungISO),
           nebenwerte: [{ label: 'Hemmung', wert: gesamt.gehemmtTage ? `${gesamt.gehemmtTage} Tage` : 'keine' }],
         }) : undefined,
-    sections: gesamt ? [{ titel: 'Kündigung & Sperrfristen (Art. 335c / 336c OR)', ergebnis: gesamt }] : [],
+    sections: gesamt ? [{ titel: `Kündigung & Sperrfristen (${normen})`, ergebnis: gesamt }] : [],
     disclaimer: KSP_DISCLAIMER,
   };
 
@@ -279,7 +280,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
             </div>
           )}
 
-          <ErgebnisAnzeige titel="Kündigung & Sperrfristen (Art. 335c / 336c OR)" ergebnis={gesamt} />
+          <ErgebnisAnzeige titel={`Kündigung & Sperrfristen (${normen})`} ergebnis={gesamt} />
           <KuendigungTimeline e={gesamt} />
           {gesamt.sperrtage && gesamt.sperrtage.length > 0 && <SperrtageZaehler sperrtage={gesamt.sperrtage} />}
           <BegruendungSlot ergebnis={gesamt} />
@@ -288,7 +289,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
               /* «Frühestens neu kündbar» = FRÜHESTMÖGLICHER Termin: keine
                  3-Tage-VORfrist-Erinnerung (richtungsverkehrt, Nichtigkeits-
                  risiko 336c — Code-Review #2, 7.6.2026) → vorfristTage 0. */
-              ? { endISO: gesamt.fruehesteNeueKuendigungISO, titel: 'Frühestens neu kündbar (Art. 336c OR)',
+              ? { endISO: gesamt.fruehesteNeueKuendigungISO, titel: `Frühestens neu kündbar (Art. ${form.kuendigendePartei === 'arbeitnehmer' ? '336d' : '336c'} OR)`,
                   vorfristTage: 0, beschreibung: gesamt.ergebnis, dateiName: 'Neue-Kuendigung-fruehestens.ics' }
               : { endISO: gesamt.beendigungISO, titel: 'Beendigung Arbeitsverhältnis',
                   beschreibung: gesamt.ergebnis, dateiName: 'Beendigung-Arbeitsverhaeltnis.ics' }]}>

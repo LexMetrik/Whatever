@@ -17,7 +17,8 @@ import { berechneAgKuendigungsSpiegel } from '../lib/fristenspiegel/agKuendigung
 import { formatDatum, formatISO } from '../lib/datumsUtils';
 import { berechneMietkuendigung } from '../lib/mietrecht';
 import { berechneSperrfristen } from '../lib/sperrfristen';
-import { KM_DEFAULTS, kmZusammenstellen, pruefeKmGates, type KmAntworten } from '../lib/vorlagen/kuendigungMieter';
+import { statusLabel } from '../lib/pdf/pdfModel';
+import { KM_DEFAULTS, kmBrauchtMietbeginn, kmZusammenstellen, pruefeKmGates, type KmAntworten } from '../lib/vorlagen/kuendigungMieter';
 import { dokumentAlsText } from '../lib/vorlagen/vorlagenText';
 import type { SperrfristenInput } from '../types/legal';
 import type { MietInput } from '../types/mietrecht';
@@ -73,7 +74,9 @@ describe('Mietrecht: Schutz der Wohnung der Familie (RV-33)', () => {
     ['einstellplatz', 'ok'], ['unbewegliche_sache', 'ok']] as const)(
     'Art. 266m/266n OR: %s als Familienwohnung angegeben, ohne Zustellung bzw. Zustimmung → %s', (objekt, status) => {
       const e = { objekt, familienwohnung: true, mietbeginn: '2024-01-01', terminQuelle: 'gesetzlich' } as const;
-      expect(berechneMietkuendigung(miete({ ...e, partei: 'vermieter', amtlichesFormular: true, separateZustellung: false })).status).toBe(status);
+      // Geschäftsräume, Vermieter: Nichtigkeit nur unter Vorbehalt (BGE 137 III 208 E. 2.4/2.5; RV-149).
+      expect(berechneMietkuendigung(miete({ ...e, partei: 'vermieter', amtlichesFormular: true, separateZustellung: false })).status)
+        .toBe(objekt === 'geschaeftsraum' ? 'unzulaessig' : status);
       expect(berechneMietkuendigung(miete({ ...e, partei: 'mieter', zustimmungEhegatte: false })).status).toBe(status);
     });
 
@@ -90,6 +93,38 @@ describe('Mietrecht: Schutz der Wohnung der Familie (RV-33)', () => {
     expect(land).not.toContain('Sonderschutz');
     expect(land).not.toContain('Ausdrückliche Zustimmung');
     expect(land).toContain('Das Mietverhältnis endet am 30.04.2025.');
+  });
+
+  // BGE 137 III 208 E. 2.4/2.5: Einzug der Familie nicht angezeigt → Nichtigkeit verneint.
+  // Zugang 10.1.2025 + 30 Tage = So 9.2. → Mo 10.2.2025 (Art. 78 OR); 6 Monate, Monatsende → 31.7.2025.
+  it('Art. 266n, 266o, 273 OR: Geschäftsraum mit Familie ohne separate Zustellung → weder sicher nichtig noch sicheres Ende (RV-149)', () => {
+    const e = { objekt: 'geschaeftsraum', partei: 'vermieter', amtlichesFormular: true, familienwohnung: true, terminQuelle: 'jedes_monatsende' } as const;
+    const r = berechneMietkuendigung(miete({ ...e, separateZustellung: false }));
+    expect(r).toMatchObject({ status: 'unzulaessig', anfechtungBis: '10.02.2025' });
+    expect([r.endtermin, r.endterminISO, r.spaetesterZugang, r.verfehlterTermin]).toEqual([undefined, undefined, undefined, undefined]);
+    expect(r.ergebnis).toContain('hat der Mieter das nicht angezeigt, kann es rechtsmissbräuchlich sein');
+    expect(r.ergebnis).toContain('vorsorglich bis 10.02.2025 anfechten (Art. 273 OR)');
+    expect(r.ergebnis).toContain('Falls die Kündigung gültig ist: Das Mietverhältnis endet am 31.07.2025.');
+    expect(weg(r)).toContain('Die separate Zustellung an beide Ehegatten/Partner fehlt');
+    expect(berechneMietkuendigung(miete({ ...e, separateZustellung: true }))).toMatchObject({ status: 'ok', endtermin: '31.07.2025' });
+    // Fehlt auch das amtliche Formular, ist sie ohne Vorbehalt nichtig; verfrüht nach Art. 257d OR bleibt unwirksam.
+    expect(berechneMietkuendigung(miete({ ...e, separateZustellung: false, amtlichesFormular: false })).status).toBe('nichtig');
+    expect(berechneMietkuendigung(miete({ ...e, separateZustellung: false, kuendigungsart: 'zahlungsverzug', zahlungsaufforderungZugang: '2025-01-02' })).status).toBe('unwirksam');
+  });
+
+  it('Art. 266n OR: das Formular zeigt dafür «Gültigkeit offen» und die Anfechtungsfrist, kein Mietende', () => {
+    const t = mietSeite('?a=ordentlich&o=geschaeftsraum&q=jedes_monatsende&od=0&z=2025-01-10&k=AG&pa=vermieter&fo=1&fw=1&se=0');
+    expect(t).toContain('Gültigkeit offen (Art. 266n, 266o OR)');
+    expect(t).toMatch(/Anfechtung\/Erstreckung bis\s+10\.02\.2025/);
+    expect(t).not.toContain('NICHTIG');
+    expect(t).toMatch(/Kündigung\s+Gültigkeit offen/); // Kachel ohne Mietende
+  });
+
+  it('Art. 266n OR: bei der Wohnung bleibt es bei «nichtig», mit Rat zur Anfechtungsfrist bei nicht angezeigtem Einzug', () => {
+    const r = berechneMietkuendigung(miete({ partei: 'vermieter', amtlichesFormular: true, familienwohnung: true, separateZustellung: false }));
+    expect(r.status).toBe('nichtig');
+    expect(r.warnungen.join(' ')).toContain('Vorsorglich die Kündigung bis 10.02.2025 anfechten');
+    expect(berechneMietkuendigung(miete({ partei: 'vermieter', amtlichesFormular: false })).warnungen.join(' ')).not.toContain('Vorsorglich');
   });
 
   it('Art. 273a OR: bei Familienwohnung und Vermieterkündigung nennt der Rechenweg das Recht des Ehegatten (RV-41)', () => {
@@ -115,6 +150,11 @@ describe('Mietrecht: Schutz der Wohnung der Familie (RV-33)', () => {
     expect(blocker(a({ objekt: 'geschaeftsraum' }))).toBe(1);
     expect(blocker(a({ objekt: 'geschaeftsraum', familienwohnung: false }))).toBe(0);
   });
+
+  it('Art. 266e OR, Vorlage: Zimmer und Einstellplatz verlangen den Mietbeginn, die Wohnung nicht', () => {
+    const a = (objekt: KmAntworten['objekt']) => kmBrauchtMietbeginn({ ...KM_DEFAULTS, terminQuelle: 'ortsueblich', objekt });
+    expect([a('moebliertes_zimmer'), a('einstellplatz'), a('wohnung')]).toEqual([true, true, false]);
+  });
 });
 
 describe('Mietrecht: Zahlungsverzug (Art. 257d OR, RV-141)', () => {
@@ -131,6 +171,23 @@ describe('Mietrecht: Zahlungsverzug (Art. 257d OR, RV-141)', () => {
     expect(r.zahlungsfristEnde).toBe('01.07.2025');
     expect(r.ergebnis).toContain('eine neue Kündigung ist ab dem 02.07.2025 möglich');
     expect(weg(r)).toContain('ohne Anfechtung innert 30 Tagen');
+  });
+
+  it('Art. 257d OR: die Annahmen widersprechen dem Ergebnis «unwirksam» nicht (RV-150)', () => {
+    const verfrueht = verzug('2025-06-01', '2025-06-10').annahmen.join(' ');
+    expect(verfrueht).toContain('vor Ablauf der Zahlungsfrist ausgesprochen');
+    expect(verfrueht).not.toContain('erst nach ihrem Ablauf');
+    expect(verzug('2025-06-01', '2025-07-02').annahmen.join(' ')).toContain('erst nach ihrem Ablauf ausgesprochen');
+  });
+
+  it('Art. 2 ZGB (BGer 4A_333/2022 E. 4.3): der Missbrauchsvorbehalt steht nur bei der verfrühten Kündigung', () => {
+    expect(verzug('2025-06-01', '2025-06-10').warnungen.join(' ')).toContain('rechtsmissbräuchlich sein, sich auf die verfrühte Kündigung zu berufen');
+    expect(verzug('2025-06-01', '2025-07-02').warnungen.join(' ')).not.toContain('verfrühte');
+  });
+
+  it('Art. 266n OR: die separate Zustellung steht im Schritt Zahlungsfrist nur bei Wohn- und Geschäftsräumen', () => {
+    expect(weg(verzug('2025-03-01', '2025-04-10'))).toContain('Art. 266n OR');
+    expect(weg(verzug('2025-03-01', '2025-04-10', { objekt: 'einstellplatz' }))).not.toContain('Art. 266n OR');
   });
 
   // Tag nach Ablauf: 2.7. + 30 Tage = 1.8. → Ende August.
@@ -164,6 +221,8 @@ describe('Mietrecht: Zahlungsverzug (Art. 257d OR, RV-141)', () => {
   it('Art. 257d OR: das Formular zeigt «UNWIRKSAM» statt eines Mietendes und rechnet immer für den Vermieter', () => {
     const t = mietSeite('?a=zahlungsverzug&o=wohnung&zz=2025-06-01&z=2025-06-10&k=ZH&pa=mieter');
     expect(t).toContain('UNWIRKSAM (Art. 257d OR)');
+    expect(t).toMatch(/UNWIRKSAM\s+Die Kündigung ist UNWIRKSAM/); // Status-Etikett vor dem Ergebnissatz
+    expect(statusLabel('unwirksam')).toBe('UNWIRKSAM'); // PDF
     expect(t).not.toContain('Mietverhältnis endet am');
     expect(t).toContain('Amtlich genehmigtes Kündigungsformular');
   });
@@ -403,6 +462,42 @@ describe('Sperrfristen: zählt der erste Tag der Krankheit mit? (RV-147)', () =>
     expect(r.warnungen.join(' ')).toContain('Zählt er mit, ist die Kündigung gültig und das Arbeitsverhältnis endet am 30.09.2025.');
     const kurz = berechneSperrfristen(sperr({ zugangKuendigung: '2025-07-10', sperrereignisse: [krank('2025-08-01', '2025-08-05')] }));
     expect(kurz.warnungen.join(' ')).not.toContain('Zählt er mit');
+    expect(kurz.offeneRechtsfragen).toBeUndefined();
+  });
+
+  // Gültig gegen nichtig: krank ab 1.8. im 1. Dienstjahr, Zugang 31.8. = letzter Sperrtag ohne den ersten Tag
+  // (BGer 4A_517/2010 E. 4.2: 2.1. + 30 = 1.2.); zählt er mit, endet die Sperre am 30.8. → Ende 30.9.2025.
+  it('Art. 336c Abs. 1 lit. b OR: beide Ansichten zeigen beide Ergebnisse und Fundstellen offen beim Ergebnis', () => {
+    const se = [krank('2025-08-01', '2025-12-31')];
+    const formular = (z: string) => {
+      mitAdresse(`?vb=2025-03-01&z=${z}&kp=arbeitgeber&pm=1&se=` + encodeURIComponent(JSON.stringify(se)));
+      return renderToString(<LocaleProvider><MemoryRouter><KuendigungSperrForm /></MemoryRouter></LocaleProvider>);
+    };
+    const kombi = renderToString(<LocaleProvider><MemoryRouter><KombinierteAnsicht startwerte={{
+      vertragsbeginn: '2025-03-01', zugangKuendigung: '2025-08-31', kuendigendePartei: 'arbeitgeber', probezeitMonate: 1, sperrereignisse: se,
+    }} /></MemoryRouter></LocaleProvider>);
+    for (const html of [formular('2025-08-31'), kombi]) {
+      const t = text(html);
+      expect(html.match(/data-offene-rechtsfragen/g)).toHaveLength(1);
+      expect(t).toContain('Danach ist die Kündigung nichtig und frühestens am 01.09.2025 zu wiederholen. Zählt er mit, ist die Kündigung gültig und das Arbeitsverhältnis endet am 30.09.2025.');
+      expect(t).toContain('4A_517/2010');
+      expect(t).toContain('133 III 517');
+      expect(t.split('Zählt er mit')).toHaveLength(2); // nicht nochmals unter «Hinweise / Vorbehalte»
+    }
+    // Status «gültig» (die übrigen Hinweise sind zugeklappt): Zugang 10.7. → 31.10. gegen 30.9.2025.
+    const gueltig = formular('2025-07-10');
+    expect(text(gueltig)).toContain('Zählt er mit, ist die Kündigung gültig');
+    expect(text(gueltig)).not.toContain('voneinander unabhängig. Eine Sperrfrist');
+  });
+
+  // Probezeit bis 1.6. (verlängert); krank 10.–24.3. verbraucht 14 von 30 Tagen. Rückfall ab 1.9.: Rest 16 → bis 16.9.,
+  // Zugang 20.9. gültig. Zählen Tage der Probezeit nicht, bleiben 30 → bis 30.9. → nichtig, neu ab 1.10.
+  it('Art. 336c Abs. 1 lit. b OR: Gegenergebnis auch, wenn Krankheitstage der Probezeit das Kontingent des Rückfalls mindern', () => {
+    const r = berechneSperrfristen(sperr({ probezeitMonate: 3, zugangKuendigung: '2025-09-20', sperrereignisse: [
+      krank('2025-03-10', '2025-03-24'), { ...krank('2025-09-01', '2025-10-31'), gleicheUrsacheWieEreignis: 0 },
+    ] }));
+    expect(r.status).toBe('ok');
+    expect((r.offeneRechtsfragen ?? []).join(' ')).toContain('Zählen sie erst ab dann, ist die Kündigung nichtig und frühestens am 01.10.2025 zu wiederholen.');
   });
 
   // Krank ab 10.2.2025 im 1. Dienstjahr: Sperre bis 12.3. bzw. (erster Tag zählt) 11.3.
@@ -434,6 +529,7 @@ describe('Kündigung durch den Arbeitnehmer: Ereignisse sind nicht bedeutungslos
     const r = an({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-11')] });
     expect(r).toMatchObject({ status: 'ok', gehemmtTage: 5, beendigungISO: '2025-09-30' });
     expect(r.warnungen.join(' ')).not.toContain('vier Wochen');
+    expect(r.annahmen.join(' ')).toContain('muss dessen Tätigkeit während des Dienstes übernehmen (Art. 336d Abs. 1 OR)');
     expect(an(dj2).beendigungISO).toBe('2025-08-31');
     expect(berechneSperrfristen(sperr({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-11')] })).beendigungISO).toBe('2025-08-31');
   });
@@ -461,6 +557,7 @@ describe('Kündigung durch den Arbeitnehmer: Ereignisse sind nicht bedeutungslos
     const r = an({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-25')] });
     expect(r).toMatchObject({ gehemmtTage: 19, beendigungISO: '2025-09-30' });
     expect(r.warnungen.join(' ')).toContain('ist die Kündigung nichtig und frühestens am 23.08.2025 zu wiederholen');
+    expect(r.offeneRechtsfragen?.join(' ')).toContain('danach endet das Arbeitsverhältnis am 30.09.2025');
     // genau elf Tage: keine vier Wochen (Art. 336c Abs. 1 lit. a OR: «mehr als elf»)
     expect(an({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-17')] }).warnungen.join(' ')).not.toContain('vier Wochen');
     expect(an({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-18')] }).warnungen.join(' ')).toContain('vier Wochen');
@@ -480,6 +577,14 @@ describe('Kündigung durch den Arbeitnehmer: Ereignisse sind nicht bedeutungslos
     expect(form).toContain('12.04.2025');
     expect(kombi('arbeitgeber')).not.toContain('Vertretungspflicht');
   });
+});
+
+it('Art. 336d OR: der geteilte Link übernimmt den Dienst des Vorgesetzten, Titel und Ergebnis nennen Art. 336d', () => {
+  const se = [{ typ: 'dienst_vorgesetzter', von: '2025-07-07', bis: '2025-07-11' }];
+  mitAdresse('?vb=2024-01-01&z=2025-06-10&kp=arbeitnehmer&se=' + encodeURIComponent(JSON.stringify(se)));
+  const t = text(renderToString(<LocaleProvider><MemoryRouter><KuendigungSperrForm /></MemoryRouter></LocaleProvider>));
+  expect(t).toContain('gehemmt um 5 Tage (Art. 336d OR)');
+  expect(t).toContain('Kündigung & Sperrfristen (Art. 335c / 336d OR)'.replace('&', '&amp;'));
 });
 
 describe('Fristen bei missbräuchlicher Kündigung für beide Parteien (RV-33)', () => {

@@ -37,6 +37,9 @@ export type Berechnungsergebnis = {
   annahmen: string[];
   warnungen: string[];
   normverweise: Normverweis[];
+  /** Auszug aus `warnungen` (gleicher Wortlaut): offene Rechtsfragen, bei denen das
+   *  Ergebnis je nach Lesart kippt. Die Anzeige stellt sie offen direkt unter das Ergebnis (§8). */
+  offeneRechtsfragen?: string[];
 };
 
 // ─── Module A: Lohnfortzahlung ────────────────────────────────────────────

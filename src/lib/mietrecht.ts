@@ -188,6 +188,34 @@ const UNGEPRUEFT = ' Vorausgesetzt ist, dass die Zahlungsfrist beim Aussprechen 
 // ─── Hauptfunktion ────────────────────────────────────────────────────────
 
 export function berechneMietkuendigung(eingabe: MietInput): MietErgebnis {
+  const r = rechneMietkuendigung(eingabe);
+  if (r.status !== 'ok' || !geschaeftsraumOhneSeparateZustellung(eingabe)) return r;
+  // Weder das Mietende noch die Nichtigkeit steht fest: kein Datum als Feld (Kachel,
+  // Kalender, Export), das bedingte Ende nur im Satz.
+  return {
+    ...r,
+    status: 'unzulaessig',
+    ergebnis:
+      'Die Kündigung wurde den Ehegatten oder Partnern nicht separat zugestellt (Art. 266n OR). ' + NICHTIG_JE_NACH_ANZEIGE +
+      ` Der Mieter sollte sie vorsorglich bis ${r.anfechtungBis} anfechten (Art. 273 OR). Falls die Kündigung gültig ist: ${r.ergebnis}`,
+    normverweise: [N_266n, N_266o, N_273, ...r.normverweise.filter((n) => n !== N_273)],
+    endtermin: undefined, endterminISO: undefined, spaetesterZugang: undefined, verfehlterTermin: undefined,
+  };
+}
+
+// BGE 137 III 208 E. 2.4/2.5: Die Kündigung ohne separate Zustellung ist nach Art. 266o
+// OR nichtig. Wer die Familienwohnung während der Mietdauer verlegt, muss das dem
+// Vermieter anzeigen; ohne Anzeige war die Berufung auf die Nichtigkeit im beurteilten
+// Fall (Geschäftsräume, Erwerb in der Zwangsversteigerung) rechtsmissbräuchlich.
+const NICHTIG_JE_NACH_ANZEIGE =
+  'Wusste der Vermieter, dass die Familie in den Räumen wohnt, ist sie nichtig (Art. 266o OR). Ist die Familie erst während der Mietdauer eingezogen und hat der Mieter ' +
+  'das nicht angezeigt, kann es rechtsmissbräuchlich sein, sich auf die Nichtigkeit zu berufen (BGE 137 III 208 E. 2.4 und 2.5).';
+
+const geschaeftsraumOhneSeparateZustellung = (input: MietInput): boolean =>
+  input.objekt === 'geschaeftsraum' && input.familienwohnung === true && input.separateZustellung === false
+  && (KUENDIGENDE_PARTEI[input.kuendigungsart] ?? input.partei) === 'vermieter';
+
+function rechneMietkuendigung(eingabe: MietInput): MietErgebnis {
   // Kündigt nach Gesetz nur eine Partei, gilt sie — auch bei anderer Eingabe.
   const input: MietInput = { ...eingabe, partei: KUENDIGENDE_PARTEI[eingabe.kuendigungsart] ?? eingabe.partei };
   const rechenweg: Rechenschritt[] = [];
@@ -208,7 +236,10 @@ export function berechneMietkuendigung(eingabe: MietInput): MietErgebnis {
     if (input.partei === 'vermieter' && input.amtlichesFormular === false) {
       maengel.push('Vermieterkündigung ohne amtlich genehmigtes Formular (Art. 266l Abs. 2 OR)');
     }
-    if (istFamilienwohnung && input.partei === 'vermieter' && input.separateZustellung === false) {
+    // Bei Geschäftsräumen steht die Nichtigkeit unter Vorbehalt (berechneMietkuendigung).
+    const zustellungOffen = geschaeftsraumOhneSeparateZustellung(input);
+    const ohneSeparateZustellung = istFamilienwohnung && input.partei === 'vermieter' && input.separateZustellung === false;
+    if (ohneSeparateZustellung && !zustellungOffen) {
       maengel.push('Familienwohnung: keine separate Zustellung an beide Ehegatten/Partner (Art. 266n OR)');
     }
     if (istFamilienwohnung && input.partei === 'mieter' && input.zustimmungEhegatte === false) {
@@ -222,6 +253,12 @@ export function berechneMietkuendigung(eingabe: MietInput): MietErgebnis {
         rechtsprechung: [rechtsprechung('BGE_137_III_208')],
       });
       warnungen.push('Eine nichtige Kündigung kann formgerecht wiederholt werden; Fristen laufen erst ab der neuen, gültigen Kündigung.');
+      if (ohneSeparateZustellung && maengel.length === 1 && !zustellungOffen) {
+        warnungen.push(
+          'Ist die Familie erst während der Mietdauer eingezogen und hat der Mieter das dem Vermieter nicht angezeigt, kann es rechtsmissbräuchlich sein, sich auf die Nichtigkeit zu berufen ' +
+          `(BGE 137 III 208 E. 2.4 und 2.5, zu Geschäftsräumen). Vorsorglich die Kündigung bis ${fmt(werktagOderNaechster(addDays(zugang, 30), input.kanton).tag)} anfechten (Art. 273 OR).`,
+        );
+      }
       return {
         ergebnis: 'Die Kündigung ist NICHTIG (Art. 266o OR): ' + maengel.join('; ') + '.',
         status: 'nichtig',
@@ -229,6 +266,16 @@ export function berechneMietkuendigung(eingabe: MietInput): MietErgebnis {
         normverweise: [N_266l, N_266o],
         zugangISO: iso(zugang),
       };
+    }
+    if (zustellungOffen) {
+      rechenweg.push({
+        beschreibung: 'Formprüfung (Art. 266l–266o OR)',
+        zwischenergebnis:
+          'Die Familie wohnt in den Geschäftsräumen; der Schutz der Familienwohnung gilt auch dort (BGE 137 III 208 E. 2.3). Die separate Zustellung an beide Ehegatten/Partner fehlt (Art. 266n OR). ' +
+          NICHTIG_JE_NACH_ANZEIGE + ' Die folgenden Schritte gelten für den Fall, dass die Kündigung gültig ist.',
+        normen: [N_266n, N_266o],
+        rechtsprechung: [rechtsprechung('BGE_137_III_208')],
+      });
     }
   }
 
@@ -277,13 +324,15 @@ export function berechneMietkuendigung(eingabe: MietInput): MietErgebnis {
         zwischenergebnis:
           `Zugang der Zahlungsaufforderung am ${fmt(za)} (RELATIVE Empfangstheorie – der ganze Fristbeginn muss dem Mieter zugutekommen). ` +
           `Zahlungsfrist mindestens ${zfTage} Tage: läuft bis ${fmt(zahlungsfristEnde)}${zf.verschoben ? ' (Art. 78 OR: Verschiebung auf den nächsten Werktag)' : ''}. ` +
-          'Mit Androhung der Kündigung; bei Familienwohnung separat an beide Ehegatten (Art. 266n OR).',
+          `Mit Androhung der Kündigung${istRaum ? '; bei Familienwohnung separat an beide Ehegatten (Art. 266n OR)' : ''}.`,
         normen: [N_257d, N_77, N_78],
         rechtsprechung: [rechtsprechung('BGE_119_II_147')],
       });
       annahmen.push(
         `Gerechnet ist die gesetzliche Mindestfrist von ${zfTage} Tagen; hat der Vermieter eine längere Zahlungsfrist gesetzt, gilt diese.`,
-        'Der Mieter hat innert der Zahlungsfrist nicht bezahlt, und der Vermieter hat die Kündigung erst nach ihrem Ablauf ausgesprochen, nicht nur zugestellt.',
+        leq(zugang, zahlungsfristEnde)
+          ? 'Der Vermieter hat die Kündigung vor Ablauf der Zahlungsfrist ausgesprochen; das folgt aus den eingegebenen Daten.'
+          : 'Der Mieter hat innert der Zahlungsfrist nicht bezahlt, und der Vermieter hat die Kündigung erst nach ihrem Ablauf ausgesprochen, nicht nur zugestellt.',
       );
       if (input.objekt === 'moebliertes_zimmer') {
         annahmen.push('Möbliertes Zimmer: Als Wohnraum gilt die Zahlungsfrist von 30 Tagen (Art. 257d Abs. 1 OR). Ob wegen der kurzen Kündigungsfrist von Art. 266e OR zehn Tage genügen, hat ein kantonales Gericht offengelassen; höchstrichterlich geklärt ist es, soweit ersichtlich, nicht.');
@@ -303,6 +352,7 @@ export function berechneMietkuendigung(eingabe: MietInput): MietErgebnis {
         zwischenergebnis:
           `Zugang der Kündigung ${fmt(zugang)}, Zahlungsfrist bis ${fmt(zahlungsfristEnde)}: Der Vermieter muss den Ablauf der Zahlungsfrist abwarten, bevor er kündigt. ` +
           'Die verfrühte Kündigung ist unwirksam und gilt auch nicht für einen späteren Termin. Der Mieter kann das ohne Anfechtung innert 30 Tagen geltend machen. ' +
+          (istRaum ? 'Die Anfechtungsfrist im nächsten Schritt gilt für andere Einwände und ist vorsorglich zu beachten. ' : '') +
           `Hat er bis zum Ablauf der Frist nicht bezahlt, kann der Vermieter ab dem ${ab} neu kündigen.`,
         normen: [N_257d],
         rechtsprechung: [rechtsprechung('BGE_119_II_147'), rechtsprechung('BGE_121_III_156')],
