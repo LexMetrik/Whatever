@@ -13,6 +13,7 @@ import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
 import { permalinkKodieren, permalinkLesen, istISO, istKanton, einerVon, type PermalinkSpec } from '../../lib/permalink';
 import { useAdresse } from '../../hooks/useAdresse';
+import { useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { FristenKalender } from '../FristenKalender';
 import { getStandardKanton } from '../../lib/einstellungen';
 
@@ -170,9 +171,10 @@ export function LohnfortzahlungForm() {
 
   const lfQuery = () => permalinkKodieren(LF_LINK_SPEC, form as LohnfortzahlungInput & Record<string, unknown>);
   useAdresse(ergebnis ? null : lfQuery());
+  const standAusAdresse = useStandAusAdresse();
 
   return (
-    <BeruehrtRahmen>
+    <BeruehrtRahmen start={standAusAdresse}>
     <div className="space-y-6 lc-rechner-spalten">
       {/* Skalen-Hinweis – kompakt, aufklappbar */}
       <PflichtDisclaimer kurz="Skalen = Gerichtspraxis, nicht gerichtsverbindlich (Art. 324a Abs. 2 OR)." text={SKALEN_HINWEIS} />

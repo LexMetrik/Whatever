@@ -65,13 +65,15 @@ export async function daneben<T>(search: string, hash: string, inhalt: ReactNode
   }
 }
 
-export type Props = { value?: unknown; checked?: boolean; type?: string; onChange?: (e: unknown) => void; onBlur?: () => void };
+export type Props = { value?: unknown; checked?: boolean; type?: string; onChange?: (e: unknown) => void; onBlur?: () => void; onInput?: () => void };
 export const props = (e: Element): Props => {
   const k = Object.keys(e).find((x) => x.startsWith('__reactProps'));
   return k ? (e as unknown as Record<string, Props>)[k] : {};
 };
 /** React erkennt «input»-Ereignisse nur, wenn beim Laden ein DOM da ist (hier: node). Darum der onChange-Handler direkt. */
 export const setze = (e: Element, value: string) => act(async () => { props(e).onChange!({ target: { value } }); });
+/** Im Browser meldet jede Eingabe das Formular als berührt (`BeruehrtRahmen`); erst dann steht eine Fehlermeldung da. */
+export const beruehre = (e: Element | undefined) => act(async () => { const r = e?.closest('.contents'); if (r) props(r).onInput?.(); });
 export const klickEl = (d: Dom, e: Element) => act(async () => { e.dispatchEvent(new d.defaultView.Event('click', { bubbles: true })); });
 export const knopf = (d: Dom, t: string) => [...d.querySelectorAll('button')].find((x) => x.textContent?.trim() === t);
 export const klick = (d: Dom, t: string) => klickEl(d, knopf(d, t)!);

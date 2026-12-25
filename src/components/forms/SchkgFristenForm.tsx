@@ -20,7 +20,7 @@ import { LinkTeilenButton } from '../LinkTeilenButton';
 import { BegruendungSlot } from '../BegruendungSlot';
 import { fristbeginnZusatz } from '../../lib/begruendung';
 import { permalinkKodieren } from '../../lib/permalink';
-import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
+import { usePermalinkFelder, useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { useAdresse } from '../../hooks/useAdresse';
 import { SCHKG_LINK_SPEC, type SchkgLink } from '../../lib/rechnerPermalinks';
 import { IcsExportButton } from '../IcsExportButton';
@@ -267,9 +267,10 @@ export function SchkgFristenForm({ oben, wahl }: {
   const [obenRegime] = useState(oben?.ferien ?? null); // beim Öffnen; danach wirkt oben nicht mehr
   const satz = regimeSatz(obenRegime, istInfo ? null : form.modus === 'zpo_stillstand' ? 'schkg_zpo' : 'schkg');
   useAdresse(fehler.length === 0 ? null : schkgQuery());
+  const standAusAdresse = useStandAusAdresse();
 
   return (
-    <BeruehrtRahmen>
+    <BeruehrtRahmen start={standAusAdresse}>
     {satz && <p role="status" className="lc-notice text-body-s text-ink-600 mb-5">{satz}</p>}
     <div className="space-y-6 lc-rechner-spalten">
       {/* Pflicht-Disclaimer */}

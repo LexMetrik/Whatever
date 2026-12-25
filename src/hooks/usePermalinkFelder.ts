@@ -53,3 +53,11 @@ export function usePermalinkFelder<T extends Record<string, unknown>>(
   });
   return ausLink;
 }
+
+/** Trug die Adresse beim Öffnen einen Stand dieses Formulars? Dann gehört auch seine Fehlermeldung dazu. */
+export function useStandAusAdresse(): boolean {
+  const [ja] = useState(() => {
+    try { return typeof window !== 'undefined' && adressTeil(window.location.search, 'formular') !== ''; } catch { return false; }
+  });
+  return ja;
+}

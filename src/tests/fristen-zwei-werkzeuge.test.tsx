@@ -12,7 +12,7 @@ import { RechnerSchkg } from '../pages/RechnerSchkg';
 import { RechnerErbFristen } from '../pages/RechnerErbFristen';
 import { RechnerKuendigung } from '../pages/RechnerKuendigung';
 import { adresseMitTeil, adressTeil } from '../lib/permalink';
-import { type Dom, daneben, hake, klickEl, props, seite, setze, wert } from './fristenSeite.helfer';
+import { type Dom, beruehre, daneben, hake, klickEl, props, seite, setze, wert } from './fristenSeite.helfer';
 
 const { standard, geteilt } = vi.hoisted(() => ({ standard: { kanton: 'ZH' }, geteilt: { link: '' } }));
 vi.mock('../lib/einstellungen', async (orig) => ({ ...await orig<object>(), getStandardKanton: () => standard.kanton }));
@@ -200,7 +200,8 @@ describe('Zufallsfolgen über beide Werkzeuge', () => {
             spur.push(`${teil} Haken ${i}`); await hake(e, !props(e).checked);
           } else if (e.getAttribute('placeholder') === 'TT.MM.JJJJ') {
             const x = aus(TAGE); spur.push(`${teil} Datum ${i} ${x}`); await tippe(e, x);
-          } else { const x = aus(['', '0', '1', '3', '30', '1.5', '20000']); spur.push(`${teil} Zahl ${i} ${x}`); await setze(e, x); }
+          } else { const x = aus(['', '0', '1', '3', '30', '1.5', ...(typ === 'number' ? ['90'] : ['20000'])]); spur.push(`${teil} Zahl ${i} ${x}`); await setze(e, x); }
+          if (teil === 'formular') await beruehre(felder(d, teil)[0]);
           zahl[teil]++;
           await pruefe(d, name, spur.join(' | '));
           if (!stand(d, 'formular').includes('Link teilen')) zahl.fehler++;

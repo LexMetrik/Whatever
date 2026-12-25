@@ -23,7 +23,7 @@ import { IcsExportButton } from '../IcsExportButton';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { KANTONE } from '../../lib/kantone';
 import { permalinkKodieren } from '../../lib/permalink';
-import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
+import { usePermalinkFelder, useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { useAdresse } from '../../hooks/useAdresse';
 import { ALLG_HILFE_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { getStandardKanton } from '../../lib/einstellungen';
@@ -241,9 +241,10 @@ export function AllgemeineFristForm({ oben, wahl }: {
   const [obenRegime] = useState(oben?.ferien ?? null); // beim Öffnen; danach wirkt oben nicht mehr
   const satz = regimeSatz(obenRegime, tab === 'zwischen' ? null : stpo ? 'stpo' : 'keine');
   useAdresse((tab === 'frist' ? ergebnis : tab === 'rueckwaerts' ? rueckErgebnis : zwischen) ? null : fehlerQuery());
+  const standAusAdresse = useStandAusAdresse();
 
   return (
-    <BeruehrtRahmen>
+    <BeruehrtRahmen start={standAusAdresse}>
     {satz && <p role="status" className="lc-notice text-body-s text-ink-600 mb-5">{satz}</p>}
     <div className="space-y-6 lc-rechner-spalten">
       <PflichtDisclaimer

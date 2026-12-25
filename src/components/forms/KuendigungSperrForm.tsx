@@ -11,6 +11,7 @@ import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
 import { adressTeil, permalinkKodieren, permalinkLesen } from '../../lib/permalink';
 import { useAdresse } from '../../hooks/useAdresse';
+import { useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { KSP_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { KuendigungTimeline } from '../KuendigungTimeline';
 import { SperrtageZaehler } from '../SperrtageZaehler';
@@ -132,9 +133,10 @@ export function KuendigungSperrForm({ onBeendigung }: {
   };
 
   useAdresse(gesamt ? null : kspQuery());
+  const standAusAdresse = useStandAusAdresse();
 
   return (
-    <BeruehrtRahmen>
+    <BeruehrtRahmen start={standAusAdresse}>
     <div className="space-y-6 lc-rechner-spalten">
       <PflichtDisclaimer
         kurz="Kündigungsfrist und Sperrfristen nach Art. 335c / 336c OR; massgeblich sind GAV und Einzelvertrag."

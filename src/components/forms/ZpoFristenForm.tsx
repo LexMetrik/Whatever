@@ -18,7 +18,7 @@ import { LinkTeilenButton } from '../LinkTeilenButton';
 import { BegruendungSlot } from '../BegruendungSlot';
 import { fristbeginnZusatz } from '../../lib/begruendung';
 import { permalinkKodieren } from '../../lib/permalink';
-import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
+import { usePermalinkFelder, useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { useAdresse } from '../../hooks/useAdresse';
 import { ZPO_LINK_SPEC, type ZpoLink } from '../../lib/rechnerPermalinks';
 import { FristenKalender } from '../FristenKalender';
@@ -225,9 +225,10 @@ export function ZpoFristenForm({ oben, wahl }: {
   const [obenRegime] = useState(oben?.ferien ?? null); // beim Öffnen; danach wirkt oben nicht mehr
   const satz = regimeSatz(obenRegime, phase === 'materiell' ? null : bgg ? 'bgg' : 'zpo');
   useAdresse(fehler.length === 0 || phase === 'materiell' ? null : zpoQuery());
+  const standAusAdresse = useStandAusAdresse();
 
   return (
-    <BeruehrtRahmen>
+    <BeruehrtRahmen start={standAusAdresse}>
     {satz && <p role="status" className="lc-notice text-body-s text-ink-600 mb-5">{satz}</p>}
     <div className="space-y-6 lc-rechner-spalten">
       {/* Pflicht-Disclaimer (Ziff. 9) – immer sichtbar, kompakt. Volltext im Ergebnis-Panel. */}

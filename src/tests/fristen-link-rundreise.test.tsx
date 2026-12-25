@@ -20,7 +20,7 @@ import { SCHKG_LINK_SPEC } from '../lib/rechnerPermalinks';
 import { ErbFristenForm } from '../components/forms/ErbFristenForm';
 import { layoutPermalink } from '../components/layout/usePaneLayout';
 import {
-  type Dom, REITER, daneben, daten, deutsch, enden, feld, hake, haken, HEMMUNG_LABEL, hemmungsFeld, klick, klickEl, oben, props, reiter, seite, setze, suche,
+  type Dom, REITER, beruehre, daneben, daten, deutsch, enden, feld, hake, haken, HEMMUNG_LABEL, hemmungsFeld, klick, klickEl, oben, props, reiter, seite, setze, suche,
   uebernimm, wert,
 } from './fristenSeite.helfer';
 
@@ -59,12 +59,15 @@ async function rundreise(d: Dom, spur: string, einzeln: boolean): Promise<boolea
   if (search === null) {
     expect(enden(d), spur).toEqual([]);
     expect(formular(d).querySelector('pre, code'), spur).toBeNull();
-    const adresse = ohneErgebnis;
-    expect(adresse, spur).not.toBeNull();
-    // Leer = nennt nichts. Sonst zeigt das Neuladen dieselben Felder und ebenfalls kein Ergebnis («31.02.» wird ein leeres Feld).
+    expect(ohneErgebnis, spur).toMatch(/^\?./);
+    // Das Neuladen zeigt dieselben Felder und dieselbe Fehlermeldung, ebenfalls ohne Ergebnis («31.02.» wird ein leeres Feld).
     const felder = (x: Dom) => bedienbar(x).map((e) => props(e).checked ?? String(wert(e)).replace('31.02.2026', ''));
-    if (adresse) await daneben(adresse, `#${reiter(d)}`, <RechnerTagerechner />, async (n) => {
-      expect([enden(n), felder(n)], `${spur}\n${adresse}`).toEqual([[], felder(d)]);
+    const meldung = (x: Dom) => [...formular(x).querySelectorAll('[data-fehlerbox]')].map((e) => e.textContent);
+    await beruehre(formular(d));
+    const [soll, auf] = [[[], felder(d), meldung(d)], offen(d)];
+    await daneben(ohneErgebnis!, reiter(d) === 'allgemein' ? '' : `#${reiter(d)}`, <RechnerTagerechner />, async (n) => {
+      if (auf !== offen(n)) await klickEl(n, optional(n)!);
+      expect([enden(n), felder(n), meldung(n)], `${spur}\n${ohneErgebnis}`).toEqual(soll);
     });
     return false;
   }
