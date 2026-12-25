@@ -54,6 +54,11 @@ describe('gegenpruefung:ok — Trailer-Zeile aus dem Werkzeug', () => {
     ['Verdikt doppelt', ['--verdikt=bestanden', '--verdikt=widerlegt', ...GUT]],
     ['unbekanntes Argument', ['--verdict=widerlegt', ...GUT]],
     ['verwaister Wert', ['widerlegt', ...GUT]],
+    // Vier Fälle, die nur je EINE Sperre abfängt (Delta-Prüfung #1473, 25.12.2026).
+    ['Verdikt behoben', ['--verdikt=behoben', ...GUT]],
+    ['Verdikt doppelt, bestanden zuletzt', ['--verdikt=widerlegt', '--verdikt=bestanden', ...GUT]],
+    ['--linsen fehlt', ['--modell=Sonnet', '--befunde=2 Auflagen, siehe Verdikt']],
+    ['--modell fehlt', ['--linsen=Tor', '--befunde=2 Auflagen, siehe Verdikt']],
   ])('%s ⇒ Exit 1, weder Pending noch Register geschrieben', (_n, args) => {
     const r = ok(...args);
     expect(r.out).toContain('nichts geschrieben');
