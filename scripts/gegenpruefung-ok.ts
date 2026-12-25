@@ -11,7 +11,7 @@
 //   npm run gegenpruefung:ok -- --verdikt=bestanden \
 //     --engine="OR.json" --quelle="fedlex or 20260701" --notiz="15/15 Werte nachgerechnet"
 //
-// --verdikt  Default «bestanden» (Tor akzeptiert nur «bestanden»).
+// --verdikt  nur «bestanden» (Default); jedes andere ⇒ Exit 1, nichts geschrieben.
 // --engine   frei, Default = die geänderten Risiko-Dateien.
 // --quelle   Quelle-Pin, Form «fedlex <name> <YYYYMMDD>» (für den WARN-Burn-down).
 // --notiz    Beleg/Notiz fürs Register.
@@ -50,26 +50,27 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PENDING = resolve(ROOT, 'bibliothek/.gegenpruefung-pending');
 const REGISTER = resolve(ROOT, 'bibliothek/register/gegenpruefung-register.md');
 
-function arg(name: string): string | undefined {
-  const pre = `--${name}=`;
-  const treffer = process.argv.find((a) => a.startsWith(pre));
-  return treffer?.slice(pre.length);
-}
+const ARGUMENTE = ['bereich', 'verdikt', 'engine', 'quelle', 'notiz', 'modell', 'linsen', 'befunde'];
 
 /**
- * Flag mit optionalem Wert: `--bereich`, `--bereich=X`, `--bereich X`.
- * Rückgabe: undefined = nicht gesetzt · '' = gesetzt ohne Wert (Default-Bereich).
- * Die Leerzeichen-Form ist mitgedacht, weil die Spec sie so schreibt
- * (`--bereich <A>..<B>`) — ein still ignoriertes Argument wäre hier fatal:
- * das Werkzeug quittierte dann klaglos den FALSCHEN Diff.
+ * EIN Leser für alle Argumente: `--x=wert` und `--x wert` gelten gleich. Nur
+ * `--bereich` darf ohne Wert stehen ('' = Default-Bereich). Unbekanntes, Doppeltes
+ * und lose Werte werfen: ein still ignoriertes Argument quittierte sonst den
+ * falschen Diff oder machte aus `--verdikt widerlegt` ein «bestanden»
+ * (Gegenprüfung #1473, 25.12.2026).
  */
-function flagMitWert(name: string): string | undefined {
-  const i = process.argv.findIndex((a) => a === `--${name}` || a.startsWith(`--${name}=`));
-  if (i < 0) return undefined;
-  const a = process.argv[i];
-  if (a.includes('=')) return a.slice(a.indexOf('=') + 1);
-  const next = process.argv[i + 1];
-  return next && !next.startsWith('--') ? next : '';
+function leseArgumente(argv: string[]): Map<string, string> {
+  const aus = new Map<string, string>();
+  for (let i = 0; i < argv.length; i++) {
+    const [, name, mitGleich] = /^--([a-z]+)(?:=([\s\S]*))?$/.exec(argv[i]) ?? [];
+    if (!name || !ARGUMENTE.includes(name)) throw new Error(`unbekanntes Argument «${argv[i]}»`);
+    if (aus.has(name)) throw new Error(`--${name} doppelt`);
+    let wert = mitGleich;
+    if (wert === undefined && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--')) wert = argv[++i];
+    if (wert === undefined && name !== 'bereich') throw new Error(`--${name} ohne Wert`);
+    aus.set(name, wert ?? '');
+  }
+  return aus;
 }
 
 function heute(): string {
@@ -82,21 +83,25 @@ function zelle(s: string): string {
   return s.replace(/\r?\n/g, ' ').replace(/\|/g, '\\|').trim() || '—';
 }
 
-const verdikt = arg('verdikt') ?? 'bestanden';
-const trailerTeile = ['modell', 'linsen', 'befunde'].map(flagMitWert);
+const verdikt = 'bestanden';
+let args: Map<string, string>;
 let trailerZeile: string | null = null;
-if (trailerTeile.some((t) => t !== undefined)) {
-  try {
-    const [modell, linsen, befunde] = trailerTeile.map((t) => t?.trim());
+try {
+  args = leseArgumente(process.argv.slice(2));
+  const eingabe = args.get('verdikt') ?? verdikt;
+  if (eingabe !== verdikt) throw new Error(`Verdikt «${eingabe}» wird nicht quittiert, nur «${verdikt}»`);
+  const teile = ['modell', 'linsen', 'befunde'].map((n) => args.get(n)?.trim());
+  if (teile.some((t) => t !== undefined)) {
+    const [modell, linsen, befunde] = teile;
     if (!modell || !linsen || !befunde) throw new Error('--modell, --linsen und --befunde nur zusammen und nicht leer');
     trailerZeile = baueVerdiktZeile(verdikt, modell, linsen, befunde);
-  } catch (e) {
-    console.error(`gegenpruefung:ok: Trailer untauglich, nichts geschrieben — ${(e as Error).message}.`);
-    process.exit(1);
   }
+} catch (e) {
+  console.error(`gegenpruefung:ok: nichts geschrieben — ${(e as Error).message}.`);
+  process.exit(1);
 }
 
-const bereichArg = flagMitWert('bereich');
+const bereichArg = args.get('bereich');
 const modus: 'baum' | 'bereich' = bereichArg === undefined ? 'baum' : 'bereich';
 
 let r: DiffErgebnis;
@@ -155,9 +160,9 @@ if (modus === 'bereich') {
   }
 }
 
-const engine = arg('engine') ?? r.dateien.join(', ');
-const quelle = arg('quelle') ?? '';
-const notiz = arg('notiz') ?? '';
+const engine = args.get('engine') ?? r.dateien.join(', ');
+const quelle = args.get('quelle') ?? '';
+const notiz = args.get('notiz') ?? '';
 const datum = heute();
 
 // (1) Pending-Türsteher schreiben (vom Tor gelesen) — LISTE, ein Eintrag je Eingang.
@@ -238,7 +243,4 @@ if (modus === 'bereich') {
 }
 if (trailerZeile) {
   console.log(`  Wortgleich in den letzten Absatz von Commit UND PR-Body:\n${trailerZeile}`);
-}
-if (verdikt !== 'bestanden') {
-  console.log('  Hinweis: Das Tor akzeptiert nur Verdikt «bestanden» als grün.');
 }

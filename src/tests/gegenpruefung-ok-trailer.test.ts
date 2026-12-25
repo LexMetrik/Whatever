@@ -7,7 +7,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, write
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { baueVerdiktZeile, leseGegenpruefungAusSquash, TRAILER_MAX } from '../../scripts/gegenpruefung/squash-trailer';
+import { baueVerdiktZeile, leseGegenpruefungAusSquash } from '../../scripts/gegenpruefung/squash-trailer';
 
 const WURZEL = process.cwd();
 const REGISTER = 'bibliothek/register/gegenpruefung-register.md';
@@ -21,6 +21,7 @@ function ok(...args: string[]) {
     { cwd: repo, env, encoding: 'utf8', timeout: 60_000 });
   return { status: r.status, out: `${r.stdout}${r.stderr}` };
 }
+const GUT = ['--modell=Sonnet', '--linsen=Tor', '--befunde=2 Auflagen, siehe Verdikt'];
 const register = () => readFileSync(join(repo, REGISTER), 'utf8');
 
 beforeAll(() => {
@@ -46,9 +47,16 @@ describe('gegenpruefung:ok — Trailer-Zeile aus dem Werkzeug', () => {
     ['Befund mit 14 Zeichen (#1459)', ['--modell=Sonnet', '--linsen=Blindwerte/Sweep', '--befunde=A1, A2 behoben']],
     ['eine Angabe fehlt', ['--modell=Sonnet', '--linsen=Sweep']],
     ['Zeile zu lang', ['--modell=Sonnet', '--linsen=Sweep', `--befunde=${'x'.repeat(40)}`]],
+    ['Verdikt widerlegt, Leerzeichen-Form', ['--verdikt', 'widerlegt', ...GUT]],
+    ['Verdikt widerlegt, Gleichheitszeichen', ['--verdikt=widerlegt', ...GUT]],
+    ['Verdikt widerlegt ohne Trailer-Angaben', ['--verdikt', 'widerlegt']],
+    ['Verdikt ohne Wert', ['--verdikt', ...GUT]],
+    ['Verdikt doppelt', ['--verdikt=bestanden', '--verdikt=widerlegt', ...GUT]],
+    ['unbekanntes Argument', ['--verdict=widerlegt', ...GUT]],
+    ['verwaister Wert', ['widerlegt', ...GUT]],
   ])('%s ⇒ Exit 1, weder Pending noch Register geschrieben', (_n, args) => {
     const r = ok(...args);
-    expect(r.out).toContain('Trailer untauglich, nichts geschrieben');
+    expect(r.out).toContain('nichts geschrieben');
     expect(r.status).toBe(1);
     expect(existsSync(join(repo, PENDING))).toBe(false);
     expect(register()).toBe('| Datum |\n');
@@ -62,18 +70,24 @@ describe('gegenpruefung:ok — Trailer-Zeile aus dem Werkzeug', () => {
   });
 
   it('Aufruf ohne die neuen Angaben bleibt gültig und nennt keine Zeile', () => {
-    const r = ok('--verdikt=bestanden', '--notiz=alt');
+    const r = ok('--verdikt', 'bestanden', '--engine=E', '--quelle', 'fedlex or 20260701', '--notiz=alt');
     expect(r.status, r.out).toBe(0);
+    expect(register()).toMatch(/\| E \| [0-9a-f]{64} \| bestanden \| fedlex or 20260701 \| alt \|\n$/);
     expect(r.out).not.toContain('Gegenpruefung: ');
   });
 });
 
 describe('baueVerdiktZeile — Länge', () => {
-  it(`${TRAILER_MAX} Zeichen gehen, ${TRAILER_MAX + 1} nicht`, () => {
+  // Als Zahl, nicht über TRAILER_MAX: eine geänderte Konstante muss hier rot werden.
+  it('71 Zeichen gehen, 72 nicht', () => {
     const kopf = 'Gegenpruefung: bestanden (Sonnet, Sweep) — '.length;
-    const zeile = baueVerdiktZeile('bestanden', 'Sonnet', 'Sweep', 'x'.repeat(TRAILER_MAX - kopf));
-    expect(zeile).toHaveLength(TRAILER_MAX);
-    expect(() => baueVerdiktZeile('bestanden', 'Sonnet', 'Sweep', 'x'.repeat(TRAILER_MAX - kopf + 1))).toThrow('höchstens');
+    const zeile = baueVerdiktZeile('bestanden', 'Sonnet', 'Sweep', 'x'.repeat(71 - kopf));
+    expect(zeile).toHaveLength(71);
+    expect(() => baueVerdiktZeile('bestanden', 'Sonnet', 'Sweep', 'x'.repeat(72 - kopf))).toThrow('höchstens');
+  });
+
+  it('Zeilenumbruch in einer Angabe ⇒ abgelehnt', () => {
+    expect(() => baueVerdiktZeile('bestanden', 'Sonnet', 'Sweep', 'A1 und A2\nbehoben')).toThrow('Zeilenumbruch');
   });
 
   // Warum die Länge geprüft wird: ein Umbruch vor einem Wort mit Doppelpunkt ist nicht heilbar.

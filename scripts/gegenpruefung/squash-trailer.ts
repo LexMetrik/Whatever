@@ -159,8 +159,19 @@ const GEGENPRUEFUNG_KOPF = /^gegenpruefung:\s*/i;
  * Sektion — kein Treffer in früheren Absätzen, keine Suche im Fliesstext.
  */
 export function leseGegenpruefungAusSquash(message: string): string[] {
-  return leseTrailerAusSquash(message, GEGENPRUEFUNG_KOPF);
+  const werte = leseTrailerAusSquash(message, GEGENPRUEFUNG_KOPF);
+  const gegen = werte.find((t) => !VERDIKT.test(t) && !/^n\/a\b/i.test(t));
+  return gegen ? werte.map((t) => (VERDIKT.test(t) ? `${WIDERSPRUCH}«${gegen}» — ${t}` : t)) : werte;
 }
+
+/**
+ * Steht in DERSELBEN Nachricht eine Gegenpruefung-Zeile mit einem anderen Verdikt
+ * (widerlegt, ausstehend …), zählt keine: die gültige kommt mit diesem Vorsatz
+ * zurück und fällt in pruefeVerdiktForm durch. Bis 25.12.2026 reichte eine gültige
+ * daneben. Ein späterer, sauberer Quittungs-Commit gilt weiterhin; 'n/a' ist kein
+ * Verdikt und widerspricht nicht.
+ */
+const WIDERSPRUCH = 'widersprochen durch ';
 
 /** Dieselbe Lesung für einen beliebigen Trailer-Kopf (RL-03: 'Fachaenderung:'). */
 export function leseTrailerAusSquash(message: string, kopf: RegExp): string[] {
@@ -183,16 +194,19 @@ export function leseTrailerAusSquash(message: string, kopf: RegExp): string[] {
  * (check-merge-schutz.ts), diese Funktion bekommt nur die fertige Ausgabe.
  */
 export function leseGegenpruefungAusRohLog(rohNulGetrennt: string): string[] {
-  return leseTrailerAusRohLog(rohNulGetrennt, GEGENPRUEFUNG_KOPF);
+  return nachrichten(rohNulGetrennt).flatMap(leseGegenpruefungAusSquash);
+}
+
+function nachrichten(rohNulGetrennt: string): string[] {
+  return rohNulGetrennt
+    .split('\0')
+    .map((m) => m.replace(/^\n+/, '').replace(/\n+$/, ''))
+    .filter(Boolean);
 }
 
 /** Dieselbe Rohlog-Lesung für einen beliebigen Trailer-Kopf. */
 export function leseTrailerAusRohLog(rohNulGetrennt: string, kopf: RegExp): string[] {
-  return rohNulGetrennt
-    .split('\0')
-    .map((m) => m.replace(/^\n+/, '').replace(/\n+$/, ''))
-    .filter(Boolean)
-    .flatMap((m) => leseTrailerAusSquash(m, kopf));
+  return nachrichten(rohNulGetrennt).flatMap((m) => leseTrailerAusSquash(m, kopf));
 }
 
 /**
@@ -203,12 +217,17 @@ export function leseTrailerAusRohLog(rohNulGetrennt: string, kopf: RegExp): stri
  * Deduplizierung listet die Rot-Meldung einen Mangel doppelt, und die
  * Grün-Meldung zählt «2 formal taugliche(s) Verdikt(e)» statt der tatsächlich
  * einen. Reihenfolge bleibt STABIL (erster Treffer gewinnt) — reine
- * Funktion, kein git/fs.
+ * Funktion, kein git/fs. Ein widersprochener Wert (WIDERSPRUCH) entfällt auch
+ * aus der klassischen Lesung, die Nachrichten nicht unterscheidet; Anfang statt
+ * Gleichheit, weil sie von einer gefalteten Zeile nur das erste Stück liefert.
  */
 export function vereinigeVerdikte(klassisch: string[], ausSquash: string[]): string[] {
+  const widersprochen = ausSquash.filter((t) => t.startsWith(WIDERSPRUCH));
+  const klassischOffen = klassisch.filter((k) =>
+    !VERDIKT.test(k) || ausSquash.includes(k) || !widersprochen.some((w) => w.includes(`» — ${k}`)));
   const gesehen = new Set<string>();
   const ergebnis: string[] = [];
-  for (const wert of [...klassisch, ...ausSquash]) {
+  for (const wert of [...klassischOffen, ...ausSquash]) {
     if (gesehen.has(wert)) continue;
     gesehen.add(wert);
     ergebnis.push(wert);

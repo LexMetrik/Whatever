@@ -203,13 +203,17 @@ jobs:
           trap 'echo "::warning::Zettel-Pflege gescheitert (Z. $LINENO), Lauf unberührt"; exit 0' ERR
           offen=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=alarm:waechter&state=open&creator=github-actions%5Bbot%5D" -q '[.[]|select(.pull_request|not)][0].number // empty')
           {
-            echo "Der tägliche Wächter (.github/workflows/waechter.yml) ist rot. Stand $(date -u +'%F %H:%M') UTC, wird bei jedem roten Lauf überschrieben. Lauf: ${RUN_URL}"
+            echo "Der tägliche Wächter (.github/workflows/waechter.yml) ist rot. Stand $(date -u +'%F %H:%M') UTC. Lauf: ${RUN_URL}"
             echo
             if grep -qs 'check:ci-laeufe ROT' laeufe.txt; then
               sed -n '/check:ci-laeufe ROT/,/^$/p' laeufe.txt
+            elif ! grep -qs 'check:ci-laeufe OK' laeufe.txt; then
+              echo "Wächter-Lauf ohne Ergebnis (\`check:ci-laeufe\` nicht gelaufen, abgebrochen oder ohne Urteil): ${RUN_URL}"
             else
               echo "\`check:ci-laeufe\` meldet keinen roten Workflow: ein anderer Schritt ist gescheitert (Einrichtung oder PR-Kontext-Nachzug K2/K11), Lauf-Log prüfen."
             fi
+            echo
+            echo "Dieser Text wird bei jedem roten Lauf neu geschrieben; Notizen als Kommentar."
           } > zettel.md
           if [ -n "$offen" ]; then
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$offen" -F body=@zettel.md --silent

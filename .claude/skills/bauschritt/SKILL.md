@@ -36,8 +36,8 @@ gestrichen. Davids einziger Input ist der Bau-Prompt.
    `git worktree list` · `gh issue list --state open --author
    "github-actions[bot]"` (Bot-Alarme); dann `ROADMAP.md`. Ein offener
    Alarm-Zettel, der älter als 7 Tage ist oder die Landung blockiert (Queue,
-   Wächter), wird vor dem Bau behoben oder steht im ersten Satz des Berichts an
-   David; eine EINGANG-Zeile allein genügt nicht (#1425).
+   Wächter), wird vor dem Bau behoben oder steht im Bericht an David direkt
+   nach der Fortschrittszeile; eine EINGANG-Zeile allein genügt nicht (#1425).
 2. **Was gebaut wird:** Davids Chat-Auftrag, sonst das oberste freie
    JETZT-Vorhaben. Belegt (Zweig, Worktree oder PR beginnt mit dem Kürzel;
    Remote ohne PR: `git branch -r | grep -iE '^ *origin/<Kürzel>(/|-|$)'`)
@@ -103,7 +103,8 @@ gestrichen. Davids einziger Input ist der Bau-Prompt.
   dispatchen, nicht fortsetzen; vor einem Nachzug auf denselben Zweig den alten
   Worktree entfernen. Kein Fixer in einen Worktree mit laufender Prüfung, keine
   Orchestrator-Commits, wo ein Agent baut (geteilter Index). Scratchpad-Namen
-  agentenspezifisch. Prüfaufträge zitieren den Baubericht wörtlich. Parallele
+  agentenspezifisch. Prüfaufträge zitieren den Baubericht wörtlich;
+  `lex-pruefung` fährt keine e2e — Browser-Belege im Bau verlangen. Parallele
   PRs: beim Dispatch FB-Zeilen-Inhalte vergleichen, nicht nur Dateien. Jeder
   Auftrag endet mit «nach dem Push sofort zurückgeben, keine
   Warte-/Poll-Schleifen, keine offenen Hintergrundprozesse». CI-Wächter aus
@@ -144,15 +145,19 @@ nachgerückt.
   `gegenpruefung:ok` sie ausgibt (Skill `gegenpruefung`) · geänderte Assertion
   in Risiko-Engine-Tests oder Golden-Diff: `Fachaenderung: <Norm> —
   <Begründung ≥ 15 Zeichen>`.
-- Block-Form, in Commit und PR-Body gleich: letzter Absatz (im PR-Body nach
-  «🤖 Generated with …»), eine Leerzeile davor, keine darin (auch nicht vor
-  `Co-Authored-By`), jede Zeile einzeilig und < 72 Zeichen: länger bricht die
-  Queue sie um, und der Rest kann verloren gehen. Prüfen:
-  `npm run check:merge-schutz`.
+- Block-Form, in Commit und PR-Body gleich: letzter Absatz, nur Trailer-Zeilen
+  dort (im PR-Body nach «🤖 Generated with …»), eine Leerzeile davor, keine darin
+  (auch nicht vor `Co-Authored-By`), jede Zeile einzeilig und < 72 Zeichen:
+  länger bricht die Queue sie um, und der Rest kann verloren gehen. Prüfen:
+  `git log -1 --format='%(trailers:key=Roadmap,valueonly)'` und
+  `npm run check:merge-schutz` (prüft `Roadmap:` nicht).
 
 ## D — Landung · W — Weiterbau
 
-Skill `landung`.
+Skill `landung`. Begleitet die Session eine Landekette: Stillstands-Anker als
+Hintergrund-`until`-Schleife (alle 5 min `git fetch`; 60 min kein main-Merge
+bei Queue-Einträgen ⇒ «STILLSTAND»), dann selbst eingreifen; keine
+Monitor-Streams.
 
 Gelandet und Kontext tragfähig ⇒ weiterbauen: nächster Teil desselben
 Vorhabens, sonst oberstes freies JETZT-Vorhaben **gleicher Risikoklasse**

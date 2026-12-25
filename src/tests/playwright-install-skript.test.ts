@@ -87,6 +87,20 @@ describe('playwright-install.sh — apt nur wenn nötig', () => {
     }
   });
 
+  it('Meldung als blosse Warnung, Installation gelingt → Exit 0, keine Runner-Diagnose', () => {
+    const ordner = mkdtempSync(join(tmpdir(), 'pw-install-'));
+    try {
+      const fake = join(ordner, 'fake.sh');
+      writeFileSync(fake, "echo 'Playwright does not support chromium on ubuntu26.04-x64' >&2\nexit 0\n");
+      const r = fahre({ LEXMETRIK_NODEPS_CMD: `bash ${fake}`, LEXMETRIK_PROBE_CMD: 'true' });
+      expect(r.status).toBe(0);
+      expect(r.out).toContain('apt übersprungen');
+      expect(r.out).not.toContain('unterstützt dieses Runner-Betriebssystem nicht');
+    } finally {
+      rmSync(ordner, { recursive: true, force: true });
+    }
+  });
+
   it('B2-Riegel: neue Testmodus-Variablen sind in echter CI gesperrt', () => {
     for (const v of ['LEXMETRIK_PROBE_CMD', 'LEXMETRIK_NODEPS_CMD', 'LEXMETRIK_PROBE_TIMEOUT']) {
       const r = spawnSync('bash', [SKRIPT], {

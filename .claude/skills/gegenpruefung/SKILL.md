@@ -115,8 +115,8 @@ Feiertags-/Computus-Verschiebung, Regime-Wechsel (Regimes nie kollabiert).
   Quittungs-Commit UND den PR-Body (Block-Form: Skill `bauschritt` «Trailer»):
   der CI-Job `merge-schutz` hat keinen `gh`-Zugang und liest nur die Commits
   (#1392 rot, 15.10.2026); der PR-Body zählt für Hook und Squash.
-  `Gegenpruefung: n/a — reine Prüflogik` macht das Tor nie grün: Tor-Pfade
-  (`istTorPfad` in `kern.ts`) brauchen ein echtes Verdikt.
+  `Gegenpruefung: n/a — reine Prüflogik` macht das Tor nie grün: Tor- und
+  Risikopfade (`kern.ts`) brauchen ein echtes Verdikt.
 
 Kein Aufweichen eines anderen Tors; alte Nachweise sind nicht recyclebar.
 
