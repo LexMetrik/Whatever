@@ -239,7 +239,7 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
   if (planOffen) {
     warnungen.push(`Beginn der Rügefrist beim Plan nicht geklärt: Gerechnet ist vorsichtshalber ab Ablieferung des Plans (${fmt(planAblieferung!)}). ${
       sechzig ? `Läuft sie erst ab Abnahme des Bauwerks, endet sie am ${fmt(werktagsEnde(addDays(uebergabe, 60), input.kanton))}.` : `Nach anderer Lesart ist erst ab Abnahme des Bauwerks (${fmt(uebergabe)}) sofort zu rügen.`
-    } «Offen erkennbar» meint einen Mangel, der im Plan selbst erkennbar war; zeigte er sich erst am Bauwerk, «versteckt» mit dem Datum der Entdeckung wählen.`);
+    } «Offen erkennbar» meint einen Mangel, der bei ordnungsmässiger Prüfung des Plans erkennbar war; war er es nicht, «versteckt» mit dem Datum der Entdeckung wählen.`);
   }
 
   // Beurteilung einer erhobenen Rüge
@@ -416,7 +416,7 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
     ...(input.vertragstyp === 'fahrniskauf' ? [N('Art. 197 OR', 'Sachgewährleistung'), N('Art. 201 OR', 'Prüf-/Rügeobliegenheit'), N('Art. 210 OR', 'Verjährung')] : []),
     ...(istWerk ? [N('Art. 367 OR', 'Prüfung/Rüge'), N('Art. 368 OR', 'Mängelrechte'), N('Art. 370 OR', 'Genehmigung'), N('Art. 371 OR', 'Verjährung')] : []),
     ...(istGrundstueck ? (neu ? [N('Art. 219a OR', 'Rüge/Nachbesserung/Verjährung (neu)')] : [N('Art. 219 OR', 'Gewährleistung Grundstückkauf'), N('Art. 201 OR', 'Rüge analog')]) : []),
-    ...(input.arglist ? [N('Art. 203 OR'), N('Art. 210 Abs. 6 OR')] : []),
+    ...(input.arglist ? [N(istWerk ? 'Art. 370 Abs. 1 OR' : 'Art. 203 OR'), N('Art. 210 Abs. 6 OR')] : []),
     N('Art. 132 OR'), N('Art. 142 OR'),
   ];
 

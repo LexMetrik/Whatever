@@ -207,7 +207,7 @@ export function GewaehrleistungForm() {
 
       {/* Mangel */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label="Art des Mangels" hint={istPlan ? 'offen: im Plan selbst erkennbar; versteckt: erst später entdeckt, z. B. am Bauwerk' : undefined}>
+        <Field label="Art des Mangels" hint={istPlan ? 'offen: bei der Prüfung des Plans erkennbar; versteckt: dabei nicht erkennbar' : undefined}>
           {/* E-2 (Design-Konsistenz 31.8.2026): war eine wortgleiche Kopie der
               Segmented-Control aus `ui/Tabs` (dieselben Zustands-Klassen).
               Jetzt der geteilte Baustein in derselben Semantik wie zuvor
@@ -231,7 +231,7 @@ export function GewaehrleistungForm() {
 
       {/* Schalter */}
       <div className="space-y-2">
-        <Checkbox checked={arglist} onChange={setArglist} label="Absichtliche Täuschung durch Verkäufer/Unternehmer (Art. 203 / 210 Abs. 6 OR)" />
+        <Checkbox checked={arglist} onChange={setArglist} label={`Absichtliche Täuschung durch Verkäufer/Unternehmer (${istWerk ? 'Art. 370 Abs. 1' : 'Art. 203'} / 210 Abs. 6 OR)`} />
         {typ === 'fahrniskauf' && (
           <>
             <Checkbox checked={konsument} onChange={setKonsument} label="Konsumentenkauf (persönlicher/familiärer Gebrauch, gewerblicher Verkäufer – Art. 210 Abs. 4 OR)" />
