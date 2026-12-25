@@ -48,9 +48,9 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
 | 5 Rechner und Vorlagen | 96 | 25 | 0 | 121 |
-| 6 Oberfläche | 7 | 76 | 0 | 83 |
+| 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **239** | **113** | **37** | **389** |
+| **gesamt** | **239** | **114** | **37** | **390** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -347,7 +347,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-217 | N | Handelsgericht: Die Verfahrensart ist ausgeblendet; summarische Entscheide der Präsidentin oder des Präsidenten (SG 300–3000, Art. 10 Ziff. 312 GKV) nennt nur der Tarifhinweis | prozesskosten.ts; SG 1 Mio: 1000–90 000 | ja | – | Gegenprüfung #1495, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
-## 6 · Oberfläche (83 Zeilen)
+## 6 · Oberfläche (84 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -434,6 +434,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | O-83 | N | Tieflink /#merkliste: `ScrollZuHash` (App.tsx) versucht nur ~30 Frames (0,5 s); die Startseite lädt lazy ⇒ bei kaltem Chunk sitzt der Fokus auf der Merkliste, sie steht aber nicht im Bild (Fokus mit `preventScroll`); erneuter Klick «Alle N» auf /#merkliste bewirkt nichts; Verlauf-Flyout «Alle N auf der Startseite» (VerlaufUebersicht.tsx:145) springt weiter nur nach / (Gegenprüfung und Bau #1412) | src/App.tsx; MerklisteFlaeche.tsx; VerlaufUebersicht.tsx | ja (16.10. LESER-NAV, Code-Lesen) | – | – |
 | O-84 | N | Klick in die Gliederung, dann innert 0,5 s ein anderer Sprung: der Korrektur-Scroll des Sektions-Sprungs zieht zurück (läuft nicht über `useSprungZeitplan`). | src/pages/gesetz-leser/inhalt-sprung.tsx:173 | ja (aus dem Code, nicht gemessen) | – | – |
 | O-85 | N | Playwright bleibt auf 1.60: ab 1.63 überschreibt `expect.extend` eingebaute Matcher nicht mehr global; `expectVorwarten` bräuchte einen eigenen `expect`-Import in 225 e2e-Dateien. Runner-Pin 24.04 hängt daran. | e2e/helpers/expectVorwarten.ts | ja (gelesen in 1.65.2) | – | – |
+| O-86 | N | Sichtbarer Text fehlt im zugänglichen Namen (WCAG 2.5.3; axe ab 4.14 rot, darum bleibt 4.11): Startseiten-Kacheln, Kalendertage, Filterknöpfe Rechtsprechung, Textgrösse A−/A+ an drei Stellen. | /, /rechtsprechung, /einstellungen, src/components/DatumsFeld.tsx | ja (68 Routen gemessen 25.12.) | – | – |
 
 ## 7 · Sicherheit und Betrieb (38 Zeilen)
 
