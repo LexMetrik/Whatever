@@ -15,6 +15,9 @@
 // --engine   frei, Default = die geänderten Risiko-Dateien.
 // --quelle   Quelle-Pin, Form «fedlex <name> <YYYYMMDD>» (für den WARN-Burn-down).
 // --notiz    Beleg/Notiz fürs Register.
+// --modell, --linsen, --befunde  (nur zusammen) bauen die Trailer-Zeile
+//            `Gegenpruefung: <verdikt> (<modell>, <linsen>) — <befunde>` für Commit
+//            UND PR-Body; verfehlt sie die Form, Exit 1, bevor etwas geschrieben ist.
 //
 // ZWEITER EINGANG seit 8.8.2026 (QS-GP-BEREICH):
 //   npm run gegenpruefung:ok -- --bereich                 (= origin/main..HEAD)
@@ -41,6 +44,7 @@ import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { risikoDiffHash, risikoBereichHash, type DiffErgebnis } from './gegenpruefung/kern';
+import { baueVerdiktZeile } from './gegenpruefung/squash-trailer';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PENDING = resolve(ROOT, 'bibliothek/.gegenpruefung-pending');
@@ -76,6 +80,20 @@ function heute(): string {
 /** Markdown-Tabellenzelle: Pipes/Zeilenumbrüche entschärfen. */
 function zelle(s: string): string {
   return s.replace(/\r?\n/g, ' ').replace(/\|/g, '\\|').trim() || '—';
+}
+
+const verdikt = arg('verdikt') ?? 'bestanden';
+const trailerTeile = ['modell', 'linsen', 'befunde'].map(flagMitWert);
+let trailerZeile: string | null = null;
+if (trailerTeile.some((t) => t !== undefined)) {
+  try {
+    const [modell, linsen, befunde] = trailerTeile.map((t) => t?.trim());
+    if (!modell || !linsen || !befunde) throw new Error('--modell, --linsen und --befunde nur zusammen und nicht leer');
+    trailerZeile = baueVerdiktZeile(verdikt, modell, linsen, befunde);
+  } catch (e) {
+    console.error(`gegenpruefung:ok: Trailer untauglich, nichts geschrieben — ${(e as Error).message}.`);
+    process.exit(1);
+  }
 }
 
 const bereichArg = flagMitWert('bereich');
@@ -137,7 +155,6 @@ if (modus === 'bereich') {
   }
 }
 
-const verdikt = arg('verdikt') ?? 'bestanden';
 const engine = arg('engine') ?? r.dateien.join(', ');
 const quelle = arg('quelle') ?? '';
 const notiz = arg('notiz') ?? '';
@@ -215,8 +232,12 @@ if (modus === 'bereich') {
   for (const z of vollHinweis) console.log(z);
   console.log(
     '  Hinweis: check:merge-schutz (CI) verlangt zusätzlich einen «Gegenpruefung:»-Trailer\n' +
-      '  im Commit und die committete Register-Zeile — andere Beweisform, gleicher Klassifizierer.',
+      '  im Commit und die committete Register-Zeile — andere Beweisform, gleicher Klassifizierer.' +
+    (trailerZeile ? '' : '\n  Die Zeile baut und prüft dieses Werkzeug mit --modell, --linsen und --befunde.'),
   );
+}
+if (trailerZeile) {
+  console.log(`  Wortgleich in den letzten Absatz von Commit UND PR-Body:\n${trailerZeile}`);
 }
 if (verdikt !== 'bestanden') {
   console.log('  Hinweis: Das Tor akzeptiert nur Verdikt «bestanden» als grün.');

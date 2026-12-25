@@ -232,7 +232,10 @@ export function vereinigeVerdikte(klassisch: string[], ausSquash: string[]): str
 // check-merge-schutz.ts in dieses Modul verloren.)
 export const VERDIKT = /^(bestanden|behoben)\b/i;
 export const ZUSCHREIBUNG = /\(([^)]{5,})\)/; // (Modell, Linsen)
-export const BEFUNDE = /[—–-]{1,2}\s*(\S[\s\S]{14,})$/; // — <Befunde>, ≥15 Zeichen
+// — <Befunde>, ≥15 Zeichen; geprüft wird NUR der Text hinter der Zuschreibung, und
+// der Trenner steht frei (nach Klammer oder Leerraum). Bis 25.12.2026 galt jeder
+// Bindestrich: «(Opus, Extraktions-Identitaet) — ok» war darum gültig.
+export const BEFUNDE = /(?:^|[\s)])[—–-]{1,2}\s*(\S[\s\S]{14,})$/;
 
 export type VerdiktPruefung =
   | { art: 'na' }
@@ -249,8 +252,33 @@ export function pruefeVerdiktForm(t: string): VerdiktPruefung {
   if (!z || z[1].split(',').filter((s) => s.trim().length >= 2).length < 2) {
     return { art: 'mangel', grund: `Zuschreibung '(<Modell>, <Linsen>)' fehlt oder nennt nicht beides` };
   }
-  if (!BEFUNDE.test(t)) {
+  if (!BEFUNDE.test(t.slice(z.index + z[0].length))) {
     return { art: 'mangel', grund: `Befund-Teil nach '—' fehlt oder ist zu kurz (< 15 Zeichen)` };
   }
   return { art: 'gueltig' };
+}
+
+/** GitHub bricht den Squash bei 72 Zeichen um; länger darf eine Trailer-Zeile nicht sein. */
+export const TRAILER_MAX = 71;
+
+/**
+ * Baut die Verdikt-Zeile für Commit und PR-Body (`gegenpruefung:ok`) und wirft,
+ * wenn das Tor sie nicht annähme. Anlass: #1459 rot an «A1, A2 behoben» (14 statt
+ * ≥ 15 Zeichen), obwohl die Regel in drei Skills stand.
+ * Länge: entumbrich() heilt einen Umbruch NICHT immer — fällt er vor ein Wort mit
+ * Doppelpunkt («keine: 13 Stichproben …»), gilt die Folgezeile als neuer Trailer
+ * und der Befund fehlt.
+ */
+export function baueVerdiktZeile(verdikt: string, modell: string, linsen: string, befunde: string): string {
+  const wert = `${verdikt} (${modell}, ${linsen}) — ${befunde}`;
+  const zeile = `Gegenpruefung: ${wert}`;
+  const p = pruefeVerdiktForm(wert);
+  if (p.art !== 'gueltig') {
+    throw new Error(`«${zeile}»: ${p.art === 'mangel' ? p.grund : `'n/a' ist kein Verdikt`}`);
+  }
+  if (/[\r\n]/.test(zeile)) throw new Error(`«${zeile}»: Zeilenumbruch im Trailer`);
+  if (zeile.length > TRAILER_MAX) {
+    throw new Error(`«${zeile}»: ${zeile.length} statt höchstens ${TRAILER_MAX} Zeichen`);
+  }
+  return zeile;
 }

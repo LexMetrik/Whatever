@@ -261,6 +261,29 @@ describe('pruefeVerdiktForm — Mutationsprobe M4 (BEFUNDE-Regel)', () => {
 });
 
 // ── H2 (Spec-Zusage): trailing Whitespace und CRLF symmetrisch ──────────────
+// ── Trenner erst hinter der Zuschreibung (25.12.2026): bis dahin galt jeder
+// Bindestrich als Trenner, auch einer in den Linsen oder in einem Wort.
+describe('pruefeVerdiktForm — Trenner hinter der schliessenden Klammer', () => {
+  it.each([
+    'bestanden (Opus, Extraktions-Identitaet) — ok',
+    'bestanden (Opus, Linsen (a/b), Extraktions-Identitaet) — ok',
+    'bestanden (Opus, Linsen) ohne Extraktions-Identitaetspruefung',
+  ])('kurzer oder fehlender Befund ⇒ mangel: %s', (t) => {
+    const p = pruefeVerdiktForm(t);
+    expect(p.art).toBe('mangel');
+    if (p.art === 'mangel') expect(p.grund).toContain('Befund-Teil');
+  });
+
+  it.each([
+    'bestanden (Opus, Extraktions-Identitaet) — 13 Stichproben blind',
+    'bestanden (Opus, Linsen (a/b)) – 13 Stichproben blind',
+    'bestanden (Opus, Linsen) mit Auflagen -- 13 Stichproben blind',
+    'bestanden (Opus, Linsen)— 13 Stichproben blind',
+  ])('voller Befund ⇒ gueltig: %s', (t) => {
+    expect(pruefeVerdiktForm(t)).toEqual({ art: 'gueltig' });
+  });
+});
+
 describe('leseGegenpruefungAusSquash — H2 CRLF/Whitespace-Symmetrie', () => {
   it('CRLF-Variante der echten Fixture #921 liefert denselben Wert wie LF', () => {
     const crlf = FIXTURE_921.replace(/\n/g, '\r\n');

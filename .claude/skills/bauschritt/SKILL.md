@@ -34,14 +34,16 @@ gestrichen. Davids einziger Input ist der Bau-Prompt.
 
 1. **Startabfrage:** `git fetch --prune` · `gh pr list --state open` ·
    `git worktree list` · `gh issue list --state open --author
-   "github-actions[bot]"` (Bot-Alarme); dann `ROADMAP.md`.
+   "github-actions[bot]"` (Bot-Alarme); dann `ROADMAP.md`. Ein offener
+   Alarm-Zettel, der älter als 7 Tage ist oder die Landung blockiert (Queue,
+   Wächter), wird vor dem Bau behoben oder steht im ersten Satz des Berichts an
+   David; eine EINGANG-Zeile allein genügt nicht (#1425).
 2. **Was gebaut wird:** Davids Chat-Auftrag, sonst das oberste freie
    JETZT-Vorhaben. Belegt (Zweig, Worktree oder PR beginnt mit dem Kürzel;
    Remote ohne PR: `git branch -r | grep -iE '^ *origin/<Kürzel>(/|-|$)'`)
    ⇒ STOPP, melden.
 3. **Sichtbar werden:** Zweig `<Kürzel>/<slug>` anlegen und pushen, BEVOR der
-   Detailplan entsteht (nur so sieht eine zweite Session die Belegung); main
-   nimmt nur die Merge-Queue. Parallel-Session ⇒ eigener Worktree (§12).
+   Detailplan entsteht (nur so sieht eine zweite Session die Belegung).
    Detailplan aus dem Slice `npm run fahrplan -- <datei> <§>`, geprüft gegen
    den Ist-Stand.
 4. **Notizen-Datei** `<Haupt-Checkout>/.claude/notizen/<YYYY-MM-DD>-<slug>.md`
@@ -64,7 +66,6 @@ gestrichen. Davids einziger Input ist der Bau-Prompt.
 
 - Weicht die Spec vom Ist-Code ab: sofort in der Fahrplan-Datei korrigieren,
   dann weiterbauen.
-- WIP-Commit nach jedem Teilschritt.
 - Zusatzpunkte (Prüfer-Befunde, Davids Anmerkungen) bekommen einen frischen
   Agenten als Nachzug, nie den laufenden Bau.
 - Nie mit leerer Antwort enden — sie archiviert die Session.
@@ -94,25 +95,24 @@ gestrichen. Davids einziger Input ist der Bau-Prompt.
   die Gegenprüfung, nie über Klassengrenzen, nicht ab ~300k Token Last.
 - **Agenten-Behauptungen:** «Vorbestand/Flake per Nullprobe» gilt nur mit
   Kommando und Ausgabe; «es gibt kein X» nur nach repo-weiter Suche — auch für
-  den Orchestrator: nie `head` auf einen Negativ-Grep (#1361: Treffer abgeschnitten,
-  Gewinn halbiert); verhaltensneutral an mehreren Stellen ⇒ je Stelle Zusicherung
-  und Rot-Probe.
+  den Orchestrator: nie `head` auf einen Negativ-Grep (#1361);
+  verhaltensneutral an mehreren Stellen ⇒ je Stelle Zusicherung und Rot-Probe.
 - **Fallen:** Bau-Agenten isoliert (`isolation: "worktree"`, eigenes
   `npm ci --prefer-offline`, nie `node_modules`-Symlink); Worktrees als eigener
   Schritt mit absolutem Pfad anlegen. Einen abgebrochenen Isolations-Agenten neu
   dispatchen, nicht fortsetzen; vor einem Nachzug auf denselben Zweig den alten
   Worktree entfernen. Kein Fixer in einen Worktree mit laufender Prüfung, keine
-  Orchestrator-Commits, wo ein Agent baut (geteilter Index). Scratchpad-Namen agentenspezifisch. Prüfaufträge zitieren den Baubericht wörtlich (16.10.: Paraphrase verdrehte eine Aussage); `lex-pruefung` fährt keine e2e — Browser-Belege im Bau verlangen. Parallele PRs: beim Dispatch FB-Zeilen-Inhalte vergleichen, nicht nur Dateien (16.10.: O-26 und O-50a lösten denselben Zustand). Jeder Auftrag endet mit «nach dem Push sofort zurückgeben, keine Warte-/Poll-Schleifen, keine offenen Hintergrundprozesse» (11.10.: Bau-Agent kreiste nach dem Bericht 20 min). Hintergrund-Bash stirbt nach
-  10 min. CI-Wächter aus EINER Abfrage je voller SHA. `gh pr merge` immer als
-  eigenen Befehl (der Hook blockt sonst den ganzen Mehrfach-Befehl). Kein `[skip ci]` in
-  irgendeinem PR-Commit (der Squash trägt alle Betreffe nach main).
-  Tarif-Daten-Aufträge (15.10.): Testliste immer mit Rundungs-Inventar
+  Orchestrator-Commits, wo ein Agent baut (geteilter Index). Scratchpad-Namen
+  agentenspezifisch. Prüfaufträge zitieren den Baubericht wörtlich. Parallele
+  PRs: beim Dispatch FB-Zeilen-Inhalte vergleichen, nicht nur Dateien. Jeder
+  Auftrag endet mit «nach dem Push sofort zurückgeben, keine
+  Warte-/Poll-Schleifen, keine offenen Hintergrundprozesse». CI-Wächter aus
+  EINER Abfrage je voller SHA. Kein `[skip ci]` in irgendeinem PR-Commit.
+  Tarif-Daten-Aufträge: Testliste immer mit Rundungs-Inventar
   (`tarifStaffelErweiterung.property`), Export-Ratsche (`rechner-export-ratsche`)
-  und `grundpfand` (B1/B2); Trailer-Zeilen vorformuliert und gezählt (< 72
-  Zeichen, Form `<Norm> — <Begründung>`); Lesarten als Frage, nie als Vorgabe
-  (drei Orchestrator-Vorgaben waren selbst falsch); «Abschluss-Commit mit
-  Inhalt» = der letzte Änderungs-Commit trägt Betreff und Trailer, nie
-  `--allow-empty` (4× in einer Session).
+  und `grundpfand` (B1/B2); `Fachaenderung:`-Zeilen vorformuliert; Lesarten als
+  Frage, nie als Vorgabe; der letzte Änderungs-Commit trägt Betreff und Trailer,
+  nie `--allow-empty`.
   Normtext-Bewegung ⇒ `npm run projektionen:normtext -- --datum=…`, Materialien
   ⇒ `npm run materialien:kaskade -- --datum=…`, nie Einzelbefehle. Vor dem
   ersten Push eines Daten- oder Bot-PR die Schritte von «Tore · Checks» einzeln
@@ -127,34 +127,32 @@ gestrichen. Davids einziger Input ist der Bau-Prompt.
   dann Probe-Commit — sonst verschluckt `git reset --hard` Untracked.
 - Risiko-Pfad (`istRisikoPfad`) im Diff ⇒ Skill `gegenpruefung`, Merge
   gesperrt bis Verdikt.
+- Zweimal an derselben Stelle widerlegt ⇒ Entwurf ändern statt flicken; dritte
+  Widerlegung ⇒ parken und David vorlegen (#1465).
 
 ## Definition of Done (§14.4)
 
-1. CI grün am Kopf-SHA. 2. Risiko-Pfade: Gegenprüfung gelaufen,
-`npm run gegenpruefung:ok -- --bereich`. 3. Struktur-Umbau: golden byte-gleich (Skill
-`refactoring`). 4. Status-Marker (§8). 5. Regeländerung: alle Stellen
-greppen, die sie zitieren (Reglemente, `.claude/rules/*`, Skills). 6. JETZT
-und EINGANG im abschliessenden PR nachgeführt.
+1. CI grün am Kopf-SHA. 2. Risiko-Pfade: Gegenprüfung quittiert.
+3. Struktur-Umbau: golden byte-gleich (Skill `refactoring`). 4. Status-Marker (§8).
+5. Regeländerung: alle Stellen greppen, die sie zitieren (Reglemente,
+`.claude/rules/*`, Skills). 6. JETZT und EINGANG im abschliessenden PR nachgeführt: Vorhaben gestrichen, nächstes
+nachgerückt.
 
 ## Trailer (§14.5)
 
-- `Roadmap: <Kürzel>` · Risiko-Pfad `Gegenpruefung: <Verdikt> (<Modell>,
-  <Linsen>) — <Befunde ≥ 15 Zeichen>` bzw. `Gegenpruefung: n/a — reine
-  Prüflogik` · geänderte Assertion in Risiko-Engine-Tests oder Golden-Diff:
-  `Fachaenderung: <Norm> — <Begründung ≥ 15 Zeichen>`.
-- Block-Form: eine Leerzeile davor, keine darin, jede Zeile einzeilig (git
-  liest nur den letzten Absatz). Prüfen: `git log -1
-  --format='%(trailers:key=Roadmap,valueonly)'` und `npm run check:merge-schutz`.
-  PR-Body: Prosa → «🤖 Generated with …» → Leerzeile → Trailer-Block (Skill
-  `landung`).
+- `Roadmap: <Kürzel>` · Risiko- und Tor-Pfad: `Gegenpruefung:`-Zeile, wie
+  `gegenpruefung:ok` sie ausgibt (Skill `gegenpruefung`) · geänderte Assertion
+  in Risiko-Engine-Tests oder Golden-Diff: `Fachaenderung: <Norm> —
+  <Begründung ≥ 15 Zeichen>`.
+- Block-Form, in Commit und PR-Body gleich: letzter Absatz (im PR-Body nach
+  «🤖 Generated with …»), eine Leerzeile davor, keine darin (auch nicht vor
+  `Co-Authored-By`), jede Zeile einzeilig und < 72 Zeichen: länger bricht die
+  Queue sie um, und der Rest kann verloren gehen. Prüfen:
+  `npm run check:merge-schutz`.
 
 ## D — Landung · W — Weiterbau
 
-Skill `landung`. Der PR, der das Vorhaben abschliesst, streicht es aus JETZT
-und rückt nach. Begleitet die Session eine Landekette: Stillstands-Anker als
-Hintergrund-`until`-Schleife (alle 5 min `git fetch`; 60 min kein main-Merge
-bei Queue-Einträgen ⇒ «STILLSTAND»), dann selbst eingreifen; keine
-Monitor-Streams.
+Skill `landung`.
 
 Gelandet und Kontext tragfähig ⇒ weiterbauen: nächster Teil desselben
 Vorhabens, sonst oberstes freies JETZT-Vorhaben **gleicher Risikoklasse**
@@ -166,7 +164,6 @@ Schluss, bevor der Kontext knapp wird.
 - Notizen-Datei überführen: Nebenfunde und «Wartet auf David» →
   FEHLERBESTAND/EINGANG, Lehren → Skill `lehren`, Rest verwerfen; Datei
   löschen. Bei Übergabe bleibt sie, Pfad in den Chip.
-- «Fertig» nur mit CI grün und Kopf-SHA, sonst «in Arbeit».
 - Jede Änderung an JETZT als Zeile im Abschlussbericht (Davids Veto); ein
   separater Doku-PR nur bei echtem Rest.
 - Bau-Flächen abräumen (Skill `landung` Session-Ende), eigener Worktree zuletzt.

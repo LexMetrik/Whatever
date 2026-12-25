@@ -6,6 +6,8 @@
 // Fake-Chromium belegt, der «error while loading shared libraries» meldet, Exit 127).
 import { describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const SKRIPT = join(process.cwd(), 'scripts/ci/playwright-install.sh');
@@ -63,6 +65,26 @@ describe('playwright-install.sh — apt nur wenn nötig', () => {
     expect(r.status).toBe(1);
     expect(r.out).not.toContain('apt übersprungen');
     expect(r.out).toContain('Shard rot');
+  });
+
+  // Ausgaben nachgestellt aus Lauf 42792979151 (10.11.2026) bzw. einer apt-Störung.
+  it.each([
+    ['Betriebssystem unbekannt', 'Error: ERROR: Playwright does not support chromium on ubuntu26.04-x64', true],
+    ['Spiegel gestört', 'E: Failed to fetch http://azure.archive.ubuntu.com/ubuntu/pool/f.deb', false],
+  ])('%s → eigene Diagnose, Exit 1', (_n, text, osFall) => {
+    const ordner = mkdtempSync(join(tmpdir(), 'pw-install-'));
+    try {
+      const fake = join(ordner, 'fake.sh');
+      writeFileSync(fake, `echo '${text}' >&2\nexit 1\n`);
+      const r = fahre({ LEXMETRIK_NODEPS_CMD: `bash ${fake}`, LEXMETRIK_INSTALL_CMD: `bash ${fake}` });
+      expect(r.status).toBe(1);
+      expect(r.out).toContain(text);
+      expect(/Playwright \d+\.\d+\S* unterstützt dieses Runner-Betriebssystem nicht/.test(r.out)).toBe(osFall);
+      expect(r.out.includes('Versuch 2/2')).toBe(!osFall);
+      expect(r.out.includes('Paketspiegel gestört')).toBe(!osFall);
+    } finally {
+      rmSync(ordner, { recursive: true, force: true });
+    }
   });
 
   it('B2-Riegel: neue Testmodus-Variablen sind in echter CI gesperrt', () => {
