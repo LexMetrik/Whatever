@@ -375,8 +375,11 @@ function berechneLesart(
       beschreibung: 'Schritt 1a – Zustellung in den Betreibungsferien',
       zwischenergebnis:
         `Die Zustellung am ${fmt(ereignis)} fällt in die Betreibungsferien (${fmt(ferienBeiZustellung.von)}–${fmt(ferienBeiZustellung.bis)}). ` +
-        'Sie ist weder nichtig noch anfechtbar, entfaltet ihre Wirkung aber erst am ersten Tag nach den Ferien; ' +
-        `die Fristen beginnen an diesem Tag zu laufen (BGE 121 III 284 E. 2b/c): ${fmt(wirkungstag)}. ` +
+        'Sie ist weder nichtig noch anfechtbar, entfaltet ihre Wirkung aber erst am ersten Tag nach den Ferien' +
+        // Tagesfrist in der Ereignistag-Lesart: Der Lauf beginnt erst am Tag nach dem Wirkungstag (Schritt 2).
+        (lesart === 'ereignistag' && input.einheit === 'tage'
+          ? ` (BGE 121 III 284 E. 2b): ${fmt(wirkungstag)}. `
+          : `; die Fristen beginnen an diesem Tag zu laufen (BGE 121 III 284 E. 2b/c): ${fmt(wirkungstag)}. `) +
         (lesart === 'ereignistag'
           ? `Gezählt wird nach der Ereignistag-Lesart: Der Wirkungstag (${fmt(referenz)}) gilt als Tag des fristauslösenden Ereignisses; ` +
             'diese Lesart ergibt hier das richtungssichere Datum (siehe Hinweis «Zählweise»).'

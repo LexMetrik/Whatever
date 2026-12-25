@@ -29,6 +29,14 @@ describe('RV-63 — Fristbeginn ist nie der letzte Ferien- oder Stillstandstag',
     expect(r.rechenweg.some((s) => s.zwischenergebnis.includes(`(dies a quo): ${beginn}`))).toBe(true);
   });
 
+  it('Wartefrist in Tagen nach der Ereignistag-Lesart: Schritt 1a behauptet keinen anderen Beginn als die Kachel', () => {
+    const r = rechne({ ereignis: '2026-03-29', einheit: 'tage', laenge: 10, fristnatur: 'wartefrist' });
+    expect(r.diesAQuo).toBe('14.04.2026');
+    const s = r.rechenweg.find((x) => x.beschreibung.startsWith('Schritt 1a'))!.zwischenergebnis;
+    expect(s).toContain('13.04.2026');
+    expect(s).not.toContain('beginnen an diesem Tag');
+  });
+
   it('ausserhalb der Ferien bleibt der Ereignistag (Art. 142 Abs. 2 ZPO, BGE 150 III 367 E. 5)', () => {
     expect(rechne({ ereignis: '2026-05-04', einheit: 'monate' }).diesAQuo).toBe('04.05.2026');
   });
