@@ -214,13 +214,19 @@ describe('Kündigung: Angaben aus der Adresse stehen sichtbar da (achte Gegenpr�
     expect(window.location.search).toContain('kk=');
   });
 
-  it('RV-184: Warnhinweis nur, wo «Kriterien erfüllt» trotz fehlender Angaben der KTG-Checkliste steht', async () => {
-    const voll = { taggeldProzent: 80, leistungsdauerTage: 720, karenzTage: 2, praemienAnteilArbeitgeberProzent: 50, schriftlichVereinbart: true };
-    for (const [kk, hinweis] of [[{}, true], [{ taggeldProzent: 80 }, true], [{ taggeldProzent: 50 }, false], [voll, false], [null, false]] as const) {
-      const d = await auf(`${LF.replace('kt=0', 'kt=1')}${kk ? `&kk=${encodeURIComponent(JSON.stringify(kk))}` : ''}`, '#lohnfortzahlung');
-      expect(d.querySelector('[data-bekannter-fehler]')?.textContent.includes('RV-184') ?? false, JSON.stringify(kk)).toBe(hinweis);
-    }
-  });
+  // DEKLARIERTE ÄNDERUNG (RV-184, 25.12.2026, §6.3): Der Fehler ist behoben; geprüft wird die Aussage statt des Warnhinweises.
+  for (const hash of ['#lohnfortzahlung', '#kombiniert']) {
+    it(`RV-184, ${hash}: «Kriterien erfüllt» nur bei vollständiger KTG-Checkliste, kein Warnhinweis mehr`, async () => {
+      const voll = { taggeldProzent: 80, leistungsdauerTage: 720, karenzTage: 2, praemienAnteilArbeitgeberProzent: 50, schriftlichVereinbart: true };
+      const saetze = ['Kriterien erfüllt', 'Angaben unvollständig', 'Gleichwertigkeit fraglich'];
+      for (const [kk, satz] of [[{}, saetze[1]], [{ taggeldProzent: 80 }, saetze[1]], [{ taggeldProzent: 50 }, saetze[2]], [voll, saetze[0]], [null, null]] as const) {
+        const d = await auf(`${LF.replace('kt=0', 'kt=1')}${kk ? `&kk=${encodeURIComponent(JSON.stringify(kk))}` : ''}`, hash);
+        expect(text(d)).toContain('KTG-Regime');
+        expect(saetze.filter((s) => text(d).includes(s)), JSON.stringify(kk)).toEqual(satz ? [satz] : []);
+        expect(d.querySelector('[data-bekannter-fehler]')).toBeNull();
+      }
+    });
+  }
 
   const KSP = '?vb=2026-01-01&z=2026-09-20&kp=arbeitgeber&me=1';
   // Zugang 20.9.2026, erstes Dienstjahr: 1 Monat, Monatsende (Art. 335c Abs. 1 OR).
@@ -260,6 +266,18 @@ describe('Kündigung: Angaben aus der Adresse stehen sichtbar da (achte Gegenpr�
       expect(felder(d, 'formular').map((e) => String(wert(e)))).toContain(angabe.split('=')[1]);
       expect(d.querySelector('[data-fehlerbox]')!.textContent).toContain(meldung);
       expect(d.querySelector('[data-ergebnisplatz]')).toBeNull();
+    });
+  }
+  for (const [hash, angabe] of [
+    ['#kuendigung', 'af=100000000&ag=1'], ['#kombiniert', 'af=100000000&ag=1'], ['#kombiniert', 'vu=100000000'],
+    ['#lohnfortzahlung', 'vd=100000000'], ['#kombiniert', 'vd=100000000'],
+  ]) {
+    it(`RV-185, ${hash}, ${angabe}: nicht berechenbar wird gemeldet`, async () => {
+      const lohn = angabe.startsWith('vd');
+      const d = await auf(`${KSP}${lohn ? `&${LF.slice(1)}` : ''}&${angabe}`, hash);
+      expect(d.querySelector('[data-fehlerbox]')?.textContent).toContain('Mit diesen Angaben nicht berechenbar');
+      // Der andere Teil von «Kombiniert» rechnet weiter.
+      expect(text(d).includes('Beendigungsdatum: 31.10.2026')).toBe(lohn && hash === '#kombiniert');
     });
   }
   it('Leeres Zugangsdatum: Das Feld bleibt leer, gemeldet, kein Ergebnis aus dem Beispieldatum', async () => {
@@ -561,8 +579,9 @@ describe('Kündigung: Ein Reiterwechsel verliert und verändert keine Angabe', (
       expect(lies(d)).toContain(genannt);
     });
   }
-  it('RV-184: Der Warnhinweis steht auch in «Kombiniert», wenn die KTG-Checkliste unvollständig ist', async () => {
-    const auf = async (x: string) => { const d = await oeffne('kuendigung', `?vb=2024-01-01&a=2026-02-01&k=ZH${x}`, '#kombiniert'); return d.querySelector('[data-bekannter-fehler]')?.textContent.includes('RV-184') ?? false; };
+  // DEKLARIERTE ÄNDERUNG (RV-184, 25.12.2026, §6.3): behoben; statt des Warnhinweises steht die Aussage im Rechenweg.
+  it('RV-184: «Angaben unvollständig» steht auch in «Kombiniert», wenn die KTG-Checkliste unvollständig ist', async () => {
+    const auf = async (x: string) => { const d = await oeffne('kuendigung', `?vb=2024-01-01&a=2026-02-01&k=ZH${x}`, '#kombiniert'); return lies(d).includes('Angaben unvollständig'); };
     expect([await auf(`&kt=1&kk=${encodeURIComponent('{"taggeldProzent":80}')}`), await auf('&kt=1'), await auf('&bz=40')]).toEqual([true, false, false]);
   });
 

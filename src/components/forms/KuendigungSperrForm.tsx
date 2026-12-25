@@ -17,7 +17,8 @@ import { KuendigungTimeline } from '../KuendigungTimeline';
 import { SperrtageZaehler } from '../SperrtageZaehler';
 import { SperrereignisseEditor } from './SperrereignisseEditor';
 import { ArbeitstageFeld } from './ArbeitstageFeld';
-import { fuerAdresse, KSP_VORGABE, kuendigungFehler, probezeitHinweis, sichtbareEingaben, zahlenFehler } from './kuendigungEingaben';
+import { fuerAdresse, KSP_VORGABE, kuendigungFehler, NICHT_BERECHENBAR, probezeitHinweis, sichtbareEingaben } from './kuendigungEingaben';
+import { zahlenFehler } from '../../lib/kuendigungsfrist';
 import { arbeitstageText, STANDARD_ARBEITSTAGE } from '../../lib/kuendigungsfristProbezeit';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import { datumOderStrich } from '../ui/datumText';
@@ -51,7 +52,7 @@ export function KuendigungSperrForm() {
   if (fehler.length === 0) {
     try { gesamt = berechneSperrfristen(sichtbar); } catch {
       // Alle Daten da und trotzdem kein Ergebnis: sagen, statt leer zu bleiben (§8).
-      fehler.push('Mit diesen Angaben nicht berechenbar. Bitte die Daten prüfen.');
+      fehler.push(NICHT_BERECHENBAR);
     }
   }
   const hatEreignisse = (form.sperrereignisse ?? []).length > 0;

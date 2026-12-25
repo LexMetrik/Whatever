@@ -50,7 +50,8 @@ export const KTG_GLEICHWERTIGKEIT = {
 } as const;
 
 // §2.6: Gleichwertigkeits-Indikation aus der KTG-Checkliste (Orientierung, nicht verbindlich).
-function ktgIndikation(k: KtgKriterien): { ok: boolean; befunde: string[] } {
+// `fehlend`: Ohne alle Angaben ist die Gleichwertigkeit nicht geprüft; «erfüllt» wäre falsch (RV-184, Art. 324a Abs. 4 OR).
+function ktgIndikation(k: KtgKriterien): { ok: boolean; befunde: string[]; fehlend: string[] } {
   const befunde: string[] = [];
   let ok = true;
   if (k.taggeldProzent != null && k.taggeldProzent < KTG_GLEICHWERTIGKEIT.taggeldMinProzent) { ok = false; befunde.push(`Taggeld ${k.taggeldProzent} % < 80 %.`); }
@@ -59,7 +60,15 @@ function ktgIndikation(k: KtgKriterien): { ok: boolean; befunde: string[] } {
   if (k.praemienAnteilArbeitgeberProzent != null && k.praemienAnteilArbeitgeberProzent < KTG_GLEICHWERTIGKEIT.praemieGrenzeProzent) { ok = false; befunde.push(`Arbeitgeber-Prämienanteil ${k.praemienAnteilArbeitgeberProzent} % < 50 %.`); }
   if (k.alleRisikenAbgedeckt === false) { ok = false; befunde.push('Nicht alle relevanten Risiken abgedeckt.'); }
   if (k.schriftlichVereinbart === false) { ok = false; befunde.push('Keine schriftliche Abrede – Gültigkeitsvoraussetzung (Art. 324a Abs. 4 OR).'); }
-  return { ok, befunde };
+  const fehlend = [
+    k.taggeldProzent == null ? 'Taggeld' : '',
+    k.leistungsdauerTage == null ? 'Leistungsdauer' : '',
+    k.karenzTage == null ? 'Karenzfrist' : '',
+    k.praemienAnteilArbeitgeberProzent == null ? 'Arbeitgeber-Prämienanteil' : '',
+    k.alleRisikenAbgedeckt == null ? 'abgedeckte Risiken' : '',
+    k.schriftlichVereinbart == null ? 'schriftliche Abrede' : '',
+  ].filter(Boolean);
+  return { ok, befunde, fehlend };
 }
 
 export function berechneLohnfortzahlung(input: LohnfortzahlungInput): Berechnungsergebnis & { zeitraumVonISO?: string; letzterTagISO?: string } {
@@ -118,10 +127,12 @@ export function berechneLohnfortzahlung(input: LohnfortzahlungInput): Berechnung
       'Faustregel der Rechtsprechung: Taggeld ≥ 80 % des Lohnes während max. 720 Tagen, Karenzfrist max. 3 Tage, ' +
       'Prämien mindestens hälftig durch Arbeitgeber. Gleichwertigkeit ist ein abstrakter Gesamtvergleich im Einzelfall.';
     if (ktgKriterien) {
-      const { ok, befunde } = ktgIndikation(ktgKriterien);
-      indikationsText += ok
-        ? ' Checkliste-Indikation: Kriterien erfüllt (Orientierung, keine verbindliche Beurteilung).'
-        : ` Checkliste-Indikation: Gleichwertigkeit fraglich – ${befunde.join(' ')}`;
+      const { ok, befunde, fehlend } = ktgIndikation(ktgKriterien);
+      indikationsText += ok && fehlend.length > 0
+        ? ` Checkliste-Indikation: Angaben unvollständig – Gleichwertigkeit nicht geprüft. Es ${fehlend.length > 1 ? 'fehlen' : 'fehlt'}: ${fehlend.join(', ')}.`
+        : ok
+          ? ' Checkliste-Indikation: Kriterien erfüllt (Orientierung, keine verbindliche Beurteilung).'
+          : ` Checkliste-Indikation: Gleichwertigkeit fraglich – ${befunde.join(' ')}`;
     }
     rechenweg.push({
       beschreibung: 'Schritt 0 – KTG-Gleichwertigkeitsprüfung (Art. 324a Abs. 4 / Art. 324b OR)',

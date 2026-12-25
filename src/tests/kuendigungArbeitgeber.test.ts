@@ -113,3 +113,28 @@ describe('Vorlage Kündigung Arbeitgeber:in (Maske 1b)', () => {
     expect(kagEngine(kaputt)!.status).toBe('ok');
   });
 });
+
+describe('Unzulässige Zahlen werden gemeldet wie im Rechner, statt still gerechnet (RV-183)', () => {
+  const fall = (over: Partial<KagAntworten>) => basis({ vertragsbeginn: '2026-01-01', zugangKuendigung: '2026-09-20', sperrereignisse: [], ...over });
+  const abweichend = { fristQuelle: 'abweichend' as const, abweichendeFristFormGueltig: true, abweichendeFristQuelleGAV: true };
+
+  it.each([
+    [{ zugangKuendigung: '2026-02-10', probezeit: 'vereinbart' as const, probezeitMonate: 1.5 }, 'Probezeit: nur ganze Monate'],
+    [{ ...abweichend, abweichendeFristMonate: -1 }, 'Abweichende Frist: nur ganze oder halbe Monate'],
+    [{ ...abweichend, abweichendeFristMonate: 1.25 }, 'Abweichende Frist: nur ganze oder halbe Monate'],
+    [{ vaterschaftsurlaubResttage: 1.5 }, 'Nicht bezogene Urlaubstage: nur ganze Tage'],
+  ])('%o: Meldung, kein Datum im Brief, Export gesperrt', (over, meldung) => {
+    const a = fall(over);
+    const z = kagZusammenstellen(a);
+    expect(z.engine).toBeNull();
+    expect(dokumentAlsText(z.ergebnis)).not.toMatch(/ordentlich per \d/);
+    expect(pruefeKagGates(a, z.engine, z.nichtBerechenbar).blocker).toEqual([expect.stringContaining(meldung)]);
+  });
+
+  it('ausgeblendete Felder zählen nicht; zulässige halbe Monate rechnen weiter', () => {
+    // Erstes Dienstjahr, 1 Monat auf Monatsende (Art. 335c Abs. 1 OR): 20.10. → 31.10.2026.
+    expect(kagEngine(fall({ probezeitMonate: 1.5, abweichendeFristMonate: -1 }))!.beendigungISO).toBe('2026-10-31');
+    // Art. 77 Abs. 1 Ziff. 3 OR: 10.9. + 15 Tage = 25.9. → 30.9.2026.
+    expect(kagEngine(fall({ ...abweichend, abweichendeFristMonate: 0.5, zugangKuendigung: '2026-09-10' }))!.beendigungISO).toBe('2026-09-30');
+  });
+});

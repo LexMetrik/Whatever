@@ -1,7 +1,6 @@
 import { BeispielChips, BeruehrtRahmen, Checkbox, FehlerBox, Field, GruppenTitel, inputCls } from '../vorlagen/ui';
 import { NormText } from '../NormText';
 import { ErgebnisBlock } from '../ErgebnisBlock';
-import { BekannteFehlerRahmen } from '../BekannterFehler';
 import { useState } from 'react';
 import { BetragsFeld } from '../BetragsFeld';
 import type { LohnfortzahlungInput, Kanton, Verhinderungsgrund } from '../../types/legal';
@@ -89,7 +88,7 @@ export function LohnfortzahlungForm() {
   const ladeBeispiel = (b: Partial<LohnfortzahlungInput>) => setForm({ ...DEFAULTS, ...b });
 
   // Live-Berechnung, dieselbe wie Teil A in «Kombiniert».
-  const { sichtbar, fehler, ergebnis, rv184 } = rechneLohnfortzahlung(form);
+  const { sichtbar, fehler, ergebnis } = rechneLohnfortzahlung(form);
 
   const eingaben = {
     'Vertragsbeginn': form.vertragsbeginn,
@@ -301,7 +300,7 @@ export function LohnfortzahlungForm() {
       <FehlerBox fehler={fehler} />
 
       {ergebnis && (
-        <BekannteFehlerRahmen werkzeug={rv184 ? 'lohnfortzahlung' : ''}><ErgebnisBlock>
+        <ErgebnisBlock>
           <ErgebnisAnzeige titel="Lohnfortzahlung (Art. 324a OR)" ergebnis={ergebnis} />
           {ergebnis.status === 'ok' && ergebnis.zeitraumVonISO && ergebnis.letzterTagISO && (
             <FristenKalender
@@ -317,7 +316,7 @@ export function LohnfortzahlungForm() {
           <BegruendungSlot ergebnis={ergebnis} />
           <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
             query={lfQuery} />
-        </ErgebnisBlock></BekannteFehlerRahmen>
+        </ErgebnisBlock>
       )}
     </div>
     </BeruehrtRahmen>

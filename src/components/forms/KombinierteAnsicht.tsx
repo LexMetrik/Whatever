@@ -17,9 +17,9 @@ import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import { SperrereignisseEditor } from './SperrereignisseEditor';
 import { kalenderLabels, nurInReiterA, rechneLohnfortzahlung } from './lohnfortzahlungEingaben';
-import { BekannteFehlerRahmen } from '../BekannterFehler';
 import { ArbeitstageFeld } from './ArbeitstageFeld';
-import { fuerAdresse, KSP_VORGABE, kuendigungFehler, probezeitHinweis, sichtbareEingaben, zahlenFehler } from './kuendigungEingaben';
+import { fuerAdresse, KSP_VORGABE, kuendigungFehler, NICHT_BERECHENBAR, probezeitHinweis, sichtbareEingaben } from './kuendigungEingaben';
+import { zahlenFehler } from '../../lib/kuendigungsfrist';
 import { permalinkKodieren } from '../../lib/permalink';
 import { KOMBI_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { useAdresse } from '../../hooks/useAdresse';
@@ -70,7 +70,7 @@ export function KombinierteAnsicht({ startwerte }: {
   if (form.verhinderungBeginn && teilA.ergebnis) ergebnisse.lohnfortzahlung = teilA.ergebnis;
   try {
     if (fehlerBC.length === 0) ergebnisse.kuendigung = berechneSperrfristen(sichtbar);
-  } catch { /* unvollständige Eingabe – Ergebnis ausgelassen */ }
+  } catch { fehlerBC.push(`Kündigung und Sperrfristen: ${NICHT_BERECHENBAR}`); }
 
   const abschnitte = [
     ...(ergebnisse.lohnfortzahlung ? [{ titel: 'Lohnfortzahlung (Art. 324a OR)', ergebnis: ergebnisse.lohnfortzahlung }] : []),
@@ -251,7 +251,7 @@ export function KombinierteAnsicht({ startwerte }: {
       <FehlerBox fehler={[...fehlerBC, ...fehlerA]} />
 
       {hatErgebnis && (
-      <BekannteFehlerRahmen werkzeug={ergebnisse.lohnfortzahlung && teilA.rv184 ? 'lohnfortzahlung' : ''}><ErgebnisBlock>
+      <ErgebnisBlock>
       {ergebnisse.kuendigung?.status === 'nichtig' && (
         <div role="alert" className="lc-notice-danger">
           <p className="lc-overline text-danger-700 mb-1">Kündigung nichtig</p>
@@ -298,7 +298,7 @@ export function KombinierteAnsicht({ startwerte }: {
         )}
         <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig} query={kombiQuery} />
       </div>
-      </ErgebnisBlock></BekannteFehlerRahmen>
+      </ErgebnisBlock>
       )}
     </div>
     </BeruehrtRahmen>
