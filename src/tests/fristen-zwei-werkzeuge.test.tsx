@@ -13,6 +13,7 @@ import { RechnerSchkg } from '../pages/RechnerSchkg';
 import { RechnerErbFristen } from '../pages/RechnerErbFristen';
 import { RechnerKuendigung } from '../pages/RechnerKuendigung';
 import { adresseMitTeil, adressTeil } from '../lib/permalink';
+import { KOMBI_LINK_SPEC, LF_LINK_SPEC } from '../lib/rechnerPermalinks';
 import { type Dom, beruehre, daneben, eingabeUndAusgabe, hake, klickEl, props, seite, setze, wert } from './fristenSeite.helfer';
 
 const { standard, geteilt } = vi.hoisted(() => ({ standard: { kanton: 'ZH' }, geteilt: { link: '' } }));
@@ -208,6 +209,14 @@ describe('Kündigung: Angaben aus der Adresse stehen sichtbar da (achte Gegenpr�
     expect(window.location.search).toContain('kk=');
   });
 
+  it('RV-184: Warnhinweis nur, wo «Kriterien erfüllt» trotz fehlender Angaben der KTG-Checkliste steht', async () => {
+    const voll = { taggeldProzent: 80, leistungsdauerTage: 720, karenzTage: 2, praemienAnteilArbeitgeberProzent: 50, schriftlichVereinbart: true };
+    for (const [kk, hinweis] of [[{}, true], [{ taggeldProzent: 80 }, true], [{ taggeldProzent: 50 }, false], [voll, false], [null, false]] as const) {
+      const d = await auf(`${LF.replace('kt=0', 'kt=1')}${kk ? `&kk=${encodeURIComponent(JSON.stringify(kk))}` : ''}`, '#lohnfortzahlung');
+      expect(d.querySelector('[data-bekannter-fehler]')?.textContent.includes('RV-184') ?? false, JSON.stringify(kk)).toBe(hinweis);
+    }
+  });
+
   const KSP = '?vb=2026-01-01&z=2026-09-20&kp=arbeitgeber&me=1';
   // Zugang 20.9.2026, erstes Dienstjahr: 1 Monat, Monatsende (Art. 335c Abs. 1 OR).
   it('Vergleichswert ohne besondere Angaben: Ende 31.10.2026, im Block 336b schon eingetragen', async () => {
@@ -312,6 +321,72 @@ describe('Unmögliches Datum (31.02.): Text und Meldung überstehen das Neuladen
     expect([wert(datum(d, 'formular')), datum(d, 'formular').getAttribute('aria-invalid')]).toEqual(['', 'false']);
     await setze(datum(d, 'formular'), '01.02.2026');
     expect(stand(d, 'formular').join(' ')).toContain('Beendigungsdatum');
+  });
+});
+
+// ── Reiterwechsel der Kündigungsseite (neunte Gegenprüfung) ──────────────────────────────────────
+// Regel: Wer in andere Reiter geht und zurückkehrt, findet jede Angabe und das Ergebnis wieder, auch nach blossem Ansehen.
+describe('Kündigung: Ein Reiterwechsel verliert und verändert keine Angabe', () => {
+  const REITER = ['A –', 'B+C', 'Kombiniert'] as const;
+  type R = typeof REITER[number];
+  const HASH: Record<R, string> = { 'A –': '#lohnfortzahlung', 'B+C': '#kuendigung', Kombiniert: '#kombiniert' };
+  const gehe = (d: Dom, r: R) => klickEl(d, [...d.querySelectorAll('[role="tab"]')].find((t) => t.textContent!.startsWith(r))!);
+  const bild = async (d: Dom) => { await oeffneAlles(d); return { formular: stand(d, 'formular'), block: stand(d, 'block') }; };
+  const paare = () => adressTeil(window.location.search, 'formular').slice(1).split('&');
+
+  const LF = 'vb=2024-01-01&a=2026-02-01&g=krankheit&ve=2026-12-01&au=100&pp=90&k=ZH&ml=6000&bz=3&ave=2026-12-31&kf=2&vd=2&bf=0&dm=0';
+  const KSP = `vb=2024-01-01&z=2026-04-10&kp=arbeitgeber&pm=1&af=2&ag=1&aq=0&me=1&vu=2&at=${encodeURIComponent('[1,2,3,4,5]')}&se=${encodeURIComponent('[{"typ":"schwangerschaft","von":"2026-04-20","bis":"2026-05-20"}]')}`;
+  const kk = encodeURIComponent('{"taggeldProzent":70,"leistungsdauerTage":720,"karenzTage":2,"praemienAnteilArbeitgeberProzent":50,"alleRisikenAbgedeckt":true}');
+  const START: [R, string][] = [['A –', `${LF}&kt=0`], ['A –', `${LF}&kt=1&kk=${kk}`], ['B+C', KSP], ['Kombiniert', `${KSP}&a=2026-02-01&au=100&k=ZH`]];
+  const geaendert = new Set<string>();
+
+  for (const [von, start] of START) {
+    it(`${von} (${start.includes('kt=1') ? 'KTG-Regime' : 'Grundfall'}): jedes Feld einzeln geändert, alle Wege, mit und ohne Wartezeit`, { timeout: 300_000 }, async () => {
+      const [x, y] = REITER.filter((r) => r !== von);
+      const neu = () => oeffne('kuendigung', `?${start}`, HASH[von]);
+      const alle = (d: Dom) => [...felder(d, 'formular'), ...felder(d, 'formular', 'button[aria-pressed]')];
+      const anzahl = alle(await neu()).length;
+      expect(anzahl).toBeGreaterThan(8);
+      for (let i = 0; i < anzahl; i++) {
+        const d = await neu();
+        await warte();
+        const vorher = paare();
+        const e = alle(d)[i];
+        const typ = e.getAttribute('type');
+        if (e.tagName === 'BUTTON') await klickEl(d, e);
+        else if (e.tagName === 'SELECT') await setze(e, [...e.querySelectorAll('option')].map((o) => o.getAttribute('value')!).find((o) => o !== '' && o !== wert(e))!);
+        else if (typ === 'checkbox' || typ === 'radio') await hake(e, !props(e).checked);
+        else await setze(e, e.getAttribute('placeholder') === 'TT.MM.JJJJ' ? '15.03.2026' : '40');
+        await beruehre(felder(d, 'formular')[0]);
+        const soll = await bild(d);
+        for (const ruhe of [false, true]) {
+          for (const weg of [[x], [y], [x, y], [y, x]]) {
+            for (const r of [...weg, von]) { await gehe(d, r); if (ruhe) await warte(); }
+            expect(await bild(d), `Feld ${i}: ${von} → ${weg.join(' → ')} → ${von}, Wartezeit: ${ruhe}\n${window.location.search}`).toEqual(soll);
+          }
+        }
+        for (const p of paare()) if (!vorher.includes(p)) geaendert.add(p.split('=')[0]);
+      }
+    });
+  }
+  it('Die Fälle oben haben jede Angabe aller Reiter einmal geändert', () => {
+    expect([...geaendert].sort()).toEqual([...new Set([LF_LINK_SPEC, KOMBI_LINK_SPEC].flatMap((s) => Object.values(s).map((f) => f!.p)))].sort());
+  });
+  it('40 bezogene Tage: nach einem Blick auf «Kombiniert» weiter bis und mit 23.02.2026, auch nach Neuladen dort', async () => {
+    let d = await oeffne('kuendigung', '?vb=2024-01-01&a=2026-02-01&au=100&k=ZH&kt=0&bz=40', '#lohnfortzahlung');
+    const text = () => stand(d, 'formular').join(' ');
+    expect(text()).toContain('bis und mit 23.02.2026');
+    await gehe(d, 'Kombiniert'); await warte();
+    d = await oeffne('kuendigung', window.location.search, window.location.hash);
+    await gehe(d, 'A –'); await warte();
+    expect(text()).toContain('bis und mit 23.02.2026');
+  });
+  it('«Link teilen» trägt nur die Angaben des offenen Reiters', async () => {
+    const d = await oeffne('kuendigung', '?vb=2024-01-01&a=2026-02-01&au=100&k=ZH&kt=0&bz=40', '#lohnfortzahlung');
+    await gehe(d, 'Kombiniert'); await warte();
+    await klickEl(d, felder(d, 'formular', 'button').find((b) => b.textContent === 'Link teilen')!);
+    expect(window.location.search).toContain('bz=40');
+    expect(geteilt.link).not.toMatch(/[?&](bz|kt)=/);
   });
 });
 

@@ -116,9 +116,11 @@ const alsSearch = (paare: string[]) => (paare.length ? `?${paare.join('&')}` : '
 /** Der Teil der Seiten-Adresse, der diesem Werkzeug gehört, ohne Vorsatz. */
 export const adressTeil = (search: string, teil: AdressTeil): string => alsSearch(zerlege(search)[teil]);
 
-/** Seiten-Adresse mit neuem Stand (`query`) des einen Werkzeugs; der Teil des anderen bleibt. */
-export function adresseMitTeil(search: string, teil: AdressTeil, query: string): string {
+/** Seiten-Adresse mit neuem Stand (`query`) des einen Werkzeugs; der Teil des anderen bleibt.
+ *  `fremd`: Parameter der übrigen Reiter desselben Formulars; sie bleiben hinter dem eigenen Stand stehen. */
+export function adresseMitTeil(search: string, teil: AdressTeil, query: string, fremd?: ReadonlySet<string>): string {
   const teile = zerlege(search);
-  teile[teil] = query.replace(/^\?/, '').split('&').filter(Boolean);
+  const bleibt = teile[teil].filter((x) => fremd?.has(x.split('=')[0]));
+  teile[teil] = [...query.replace(/^\?/, '').split('&').filter(Boolean), ...bleibt];
   return alsSearch([...teile.formular, ...teile.block.map((x) => VORSATZ + x)]);
 }

@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 110 | 26 | 0 | 136 |
+| 5 Rechner und Vorlagen | 111 | 27 | 0 | 138 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **253** | **114** | **37** | **404** |
+| **gesamt** | **254** | **115** | **37** | **406** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (136 Zeilen)
+## 5 · Rechner und Vorlagen (138 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -359,6 +359,8 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-180 | R | Verjährung nach Unterbrechung: spätere Anerkennung oder Betreibung an der ursprünglichen absoluten Frist gekappt (Unterbrechung erfasst auch sie: BGE 112 II 231 E. 3e/aa, BGE 123 III 213 E. 6a), nach Urteil/Urkunde wieder kurze Frist statt 10 Jahre (Art. 137 OR); Handlung vor Kenntnis, Fälligkeit oder Verfahrensabschluss verlegte den Beginn vor: «verjährt» zu früh. Urteil vor Fälligkeit bei 5-Jahres-Frist: 10 statt 5 Jahre, zu spät (BGer 5C.171/2000 E. 6a; für die Urkunde nicht geklärt, beide Daten genannt). Kacheln nannten «ab Kenntnis»/«ab Fälligkeit» statt Neubeginn | verjaehrung.ts; Delikt 1.6.2020/1.1.2020, Klage 10.1.2022, Urteil 1.3.2023, Betreibung 6.1.2031: 03.01.2030 statt 07.01.2041 | erledigt RECHTSLOGIK (PR folgt) | – | Gegenprüfung #1483, 25.12.2026 |
 | RV-181 | R | Verjährung: steht die Frist schon am ersten Tag still, beginnt sie erst nach dem Stillstand (Art. 134 Abs. 1 und 2 OR); über einen 29.2. war das Ende einen Tag zu spät oder zu früh | verjaehrung.ts; 10 Jahre ab 10.1.2024, Stillstand 1.1.–31.3.2024: 03.04.2034 statt 31.03.2034 | erledigt RECHTSLOGIK (PR folgt) | – | Eigenschaftstest zu RV-180, 25.12.2026 |
 | RV-182 | R | Verjährung, Übergangsrecht (Art. 49 SchlT ZGB): Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet; das Ende mit ihnen fehlt. Ergebnis lautet «Unsicher» und sagt es, das genannte alte Ende kann zu früh sein. Dazu behauptet ein Hinweissatz (Anzeige, Kopie, PDF) in solchen Fällen, eine Unterbrechungshandlung liege «nach dem Verjährungseintritt» und bleibe «wirkungslos – eine verjährte Forderung wird nicht wiederbelebt», obwohl sie vor dem Ende nach bisherigem Recht liegen kann (vertraglicher Personenschaden, 2.3.2015, Betreibung 1.2.2019; 496 von 11 793 unsicheren Rasterfällen); selten ebenso der Satz «Am Stichtag ist die Frist nach beiden Lesarten abgelaufen» | verjaehrung.ts pruefeAltrecht und Warnsatz in der Unterbrechungsschleife; vertraglicher Personenschaden, Pflichtverletzung und Kenntnis 2.3.2015, Klage 1.2.2016–3.6.2019 ohne Urteil, Stichtag 25.12.2026, ZH: 03.03.2025; mit Klage 04.06.2029 (10 Jahre ab 3.6.2019, Art. 127, 137, 138 OR) | ja | – | Gegenprüfung 2 und 3 #1483, 25.12.2026 |
+| RV-184 | R | Leere oder unvollständige KTG-Checkliste meldet «Kriterien erfüllt»; das Regime selbst ändert sich nicht | lohnfortzahlung.ts, ktgIndikation; Kriterien {} | ja | – | Gegenprüfung Runde 9, 25.12.2026 #1465 |
+| RV-185 | N | Riesige Zahlen (Frist oder Urlaubstage 100000000): weder Datum noch Meldung | sperrfristen.ts wirft «Invalid time value», Formular schweigt; ebenso Vordienstzeit | ja | – | Gegenprüfung Runde 9, 25.12.2026 #1465 |
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 

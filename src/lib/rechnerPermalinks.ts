@@ -1,5 +1,5 @@
 import { permalinkKodieren, istISO, istDatumsEingabe, istKanton, einerVon, type PermalinkSpec } from './permalink';
-import type { ArbeitsrechtInput, SperrfristenInput } from '../types/legal';
+import type { ArbeitsrechtInput, LohnfortzahlungInput, SperrfristenInput } from '../types/legal';
 import { istGueltigeArbeitstage } from './kuendigungsfristProbezeit';
 import { PHASEN as ZPO_PHASEN, PRESETS as ZPO_PRESETS } from './zpoPresets';
 import { PHASEN_SCHKG, PRESETS_SCHKG } from './schkgPresets';
@@ -136,6 +136,28 @@ export const KOMBI_LINK_SPEC: PermalinkSpec<ArbeitsrechtInput & Record<string, u
   verhinderungBeginn: { p: 'a', typ: 'str', gueltig: istDatumsEingabe, leer: true },
   arbeitsunfaehigkeitProzent: { p: 'au', typ: 'num' },
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
+};
+
+/** Reiter «Lohnfortzahlung» (FAHRPLAN-PRAXIS 1.3). */
+export const LF_LINK_SPEC: PermalinkSpec<LohnfortzahlungInput & Record<string, unknown>> = {
+  vertragsbeginn: { p: 'vb', typ: 'str', gueltig: istDatumsEingabe, leer: true },
+  verhinderungBeginn: { p: 'a', typ: 'str', gueltig: istDatumsEingabe, leer: true },
+  verhinderungsgrund: { p: 'g', typ: 'str', gueltig: einerVon('krankheit', 'unfall', 'schwangerschaft', 'dienst', 'amt', 'uebrige') },
+  verhinderungEnde: { p: 've', typ: 'str', gueltig: istDatumsEingabe },
+  arbeitsunfaehigkeitProzent: { p: 'au', typ: 'num' },
+  pensumProzent: { p: 'pp', typ: 'num' },
+  kanton: { p: 'k', typ: 'str', gueltig: istKanton },
+  ktgGleichwertigVorhanden: { p: 'kt', typ: 'bool' },
+  monatslohnBrutto: { p: 'ml', typ: 'num', gueltig: (n) => n >= 0 },
+  // B3/B4-Fix 10.6.2026 (SHK-Abgleich): Vorabsenzen-Verrechnung + AV-Ende-Kappung
+  bereitsBezogeneTageImDienstjahr: { p: 'bz', typ: 'num' },
+  arbeitsverhaeltnisEnde: { p: 'ave', typ: 'str', gueltig: istDatumsEingabe },
+  // Rechnen mit und fehlten in der Adresse; nur kodiert, wenn erfasst — übrige Links bleiben byte-gleich.
+  vereinbarteKuendigungsfristMonate: { p: 'kf', typ: 'num' },
+  anrechenbareVordienstzeitMonate: { p: 'vd', typ: 'num' },
+  befristetFest: { p: 'bf', typ: 'bool' },
+  dreizehnterMonatslohn: { p: 'dm', typ: 'bool' },
+  ktgKriterien: { p: 'kk', typ: 'json', gueltig: (v) => !!v && !Array.isArray(v) && Object.values(v).every((x) => typeof x === 'number' || typeof x === 'boolean') },
 };
 
 /** Vorbefüllter Link in den Kündigungs-/Sperrfristen-Rechner (Brücke 2.1c).

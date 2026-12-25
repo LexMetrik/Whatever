@@ -1,6 +1,7 @@
 import { BeispielChips, BeruehrtRahmen, Checkbox, FehlerBox, Field, GruppenTitel, inputCls } from '../vorlagen/ui';
 import { NormText } from '../NormText';
 import { ErgebnisBlock } from '../ErgebnisBlock';
+import { BekannteFehlerRahmen } from '../BekannterFehler';
 import { useState } from 'react';
 import { BetragsFeld } from '../BetragsFeld';
 import type { LohnfortzahlungInput, Kanton, Verhinderungsgrund } from '../../types/legal';
@@ -11,7 +12,8 @@ import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
-import { permalinkKodieren, permalinkLesen, istISO, istDatumsEingabe, istKanton, einerVon, type PermalinkSpec } from '../../lib/permalink';
+import { permalinkKodieren, permalinkLesen, istISO } from '../../lib/permalink';
+import { LF_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { useAdresse } from '../../hooks/useAdresse';
 import { useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { FristenKalender } from '../FristenKalender';
@@ -89,28 +91,6 @@ const BEISPIELE: { label: string; form: Partial<LohnfortzahlungInput> }[] = [
   { label: 'KTG vorhanden', form: { ktgGleichwertigVorhanden: true, kanton: 'ZH' } },
 ];
 
-// Permalink (FAHRPLAN-PRAXIS 1.3)
-const LF_LINK_SPEC: PermalinkSpec<LohnfortzahlungInput & Record<string, unknown>> = {
-  vertragsbeginn: { p: 'vb', typ: 'str', gueltig: istDatumsEingabe, leer: true },
-  verhinderungBeginn: { p: 'a', typ: 'str', gueltig: istDatumsEingabe, leer: true },
-  verhinderungsgrund: { p: 'g', typ: 'str', gueltig: einerVon('krankheit', 'unfall', 'schwangerschaft', 'dienst', 'amt', 'uebrige') },
-  verhinderungEnde: { p: 've', typ: 'str', gueltig: istDatumsEingabe },
-  arbeitsunfaehigkeitProzent: { p: 'au', typ: 'num' },
-  pensumProzent: { p: 'pp', typ: 'num' },
-  kanton: { p: 'k', typ: 'str', gueltig: istKanton },
-  ktgGleichwertigVorhanden: { p: 'kt', typ: 'bool' },
-  monatslohnBrutto: { p: 'ml', typ: 'num', gueltig: (n) => n >= 0 },
-  // B3/B4-Fix 10.6.2026 (SHK-Abgleich): Vorabsenzen-Verrechnung + AV-Ende-Kappung
-  bereitsBezogeneTageImDienstjahr: { p: 'bz', typ: 'num' },
-  arbeitsverhaeltnisEnde: { p: 'ave', typ: 'str', gueltig: istDatumsEingabe },
-  // Rechnen mit und fehlten in der Adresse; nur kodiert, wenn erfasst — übrige Links bleiben byte-gleich.
-  vereinbarteKuendigungsfristMonate: { p: 'kf', typ: 'num' },
-  anrechenbareVordienstzeitMonate: { p: 'vd', typ: 'num' },
-  befristetFest: { p: 'bf', typ: 'bool' },
-  dreizehnterMonatslohn: { p: 'dm', typ: 'bool' },
-  ktgKriterien: { p: 'kk', typ: 'json', gueltig: (v) => !!v && !Array.isArray(v) && Object.values(v).every((x) => typeof x === 'number' || typeof x === 'boolean') },
-};
-
 // RL-25b (rechtslogik-rest-01/-05): Kalender-Beschriftung. Nach Karenzfrist
 // beginnt der Zeitraum nicht mit der Verhinderung; bei Unfall/Dienst ist er
 // nur die «beschränkte Zeit» einer Differenzpflicht (Art. 324b Abs. 2 OR).
@@ -162,6 +142,11 @@ export function LohnfortzahlungForm() {
   const fehler = validiere(form);
   let ergebnis: ReturnType<typeof berechneLohnfortzahlung> | null = null;
   if (fehler.length === 0) { try { ergebnis = berechneLohnfortzahlung(sichtbar); } catch { ergebnis = null; } }
+
+  // RV-184: Hinweis nur, wo der Rechenweg «Kriterien erfüllt» meldet, obwohl Angaben der Checkliste fehlen.
+  const kk = sichtbar.ktgKriterien;
+  const rv184 = !!kk && [kk.taggeldProzent, kk.leistungsdauerTage, kk.karenzTage, kk.praemienAnteilArbeitgeberProzent, kk.schriftlichVereinbart].includes(undefined)
+    && !!ergebnis?.rechenweg.some((s) => s.zwischenergebnis?.includes('Kriterien erfüllt'));
 
   const eingaben = {
     'Vertragsbeginn': form.vertragsbeginn,
@@ -373,7 +358,7 @@ export function LohnfortzahlungForm() {
       <FehlerBox fehler={fehler} />
 
       {ergebnis && (
-        <ErgebnisBlock>
+        <BekannteFehlerRahmen werkzeug={rv184 ? 'lohnfortzahlung' : ''}><ErgebnisBlock>
           <ErgebnisAnzeige titel="Lohnfortzahlung (Art. 324a OR)" ergebnis={ergebnis} />
           {ergebnis.status === 'ok' && ergebnis.zeitraumVonISO && ergebnis.letzterTagISO && (
             <FristenKalender
@@ -389,7 +374,7 @@ export function LohnfortzahlungForm() {
           <BegruendungSlot ergebnis={ergebnis} />
           <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
             query={lfQuery} />
-        </ErgebnisBlock>
+        </ErgebnisBlock></BekannteFehlerRahmen>
       )}
     </div>
     </BeruehrtRahmen>

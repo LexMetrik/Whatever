@@ -74,6 +74,10 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-29', text: 'Weitere offene Befunde der Erbteilung aus der Rechtslogik-Prüfung.' },
     { fb: 'RV-38', text: 'Überschuldeter Nachlass: negative Erb- und Pflichtteile ohne Warnung und ohne Hinweis auf die Ausschlagung (Art. 566 ZGB).' },
   ],
+  // Nur bei betroffenen Eingaben gezeigt (LohnfortzahlungForm, `rv184`).
+  lohnfortzahlung: [
+    { fb: 'RV-184', text: 'KTG-Checkliste leer oder unvollständig: Der Rechenweg meldet trotzdem «Kriterien erfüllt», obwohl Angaben fehlen (Art. 324a Abs. 4 OR).' },
+  ],
   // Der Rechner zeigt den Eintrag nur bei betroffenen Eingaben (VerjaehrungForm, `rv182`).
   verjaehrung: [
     { fb: 'RV-182', text: 'Fristbeginn vor dem 1.1.2020 mit Unterbrechung oder Stillstand: Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet und kann deshalb zu früh sein; das Ende mit ihnen fehlt (Art. 49 SchlT ZGB).' },
