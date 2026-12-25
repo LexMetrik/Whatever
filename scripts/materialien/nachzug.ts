@@ -1,6 +1,6 @@
 // scripts/materialien/nachzug.ts — Kern des Materialien-Nachzug-Bots (MONITOR, Auftrag David
 // 6.10.2026 «mach die materialien»). Aufrufer: nachzug-run.ts (CLI) ← .github/workflows/
-// materialien-nachzug.yml (montags 05:43 UTC). Rein bis auf die injizierten Werkzeuge
+// materialien-nachzug.yml (montags 02:43 UTC). Rein bis auf die injizierten Werkzeuge
 // (Muster lik/vergleich-kern.ts), damit Reihenfolge, Rauschschutz und Fehlerpfade testbar sind.
 //
 // ABLAUF (Bauplan .claude/notizen/2026-10-06-materialien-bot-bauplan.md, Befunde 1–4):
@@ -35,21 +35,26 @@
 //      Publikationen laufen weiter, der committete Stand bleibt, EIN Störungs-Zettel wird angelegt,
 //      je Lauf fortgeschrieben und beim ersten Lauf ohne Störung geschlossen. DEFEKT = Programmfehler,
 //      Schlüssel-Kollision («Arbiter-Fehler» des Netz-Tors), Widerspruch, rote Tore ⇒ Lauf rot und
-//      Rot-Zettel.
+//      Rot-Zettel. Trifft ein Programmfehler nur einzelne ESTV-MWST-Publikationen, bleiben sie offen und
+//      der Lauf wird rot, die übrigen landen; je Lauf wird nur dieser Rest neu versucht.
 //   8. ESTV-MWST-VOLLABRUF nur bei NEUER Drift (Grenze David 6.10.2026). Er braucht über zwei Stunden
 //      (Lauf 43880908675, 16.11.2026: Schritt-Timeout nach 34 von 48 Publikationen, alles verworfen).
 //      MWST_LADEN_BIS_MINUTE lässt ihn in EINEM Lauf fertig werden (ein PR). Was wegen Zeit oder
 //      Störung fehlt, steht als `offen` in der lauf-Zeile und landet auch ohne geändertes Dokument;
 //      der nächste Lauf lädt nur diesen Rest. Bleibt der Rest gleich, entsteht kein PR.
-//   9. ROT-ZETTEL statt Pause (bis 25.12.2026 übersprang er jeden geplanten Lauf, und diese Läufe
-//      waren grün: fünf Wochen Stillstand, #1440). Er hält nur noch ESTV-MWST zurück, sonst lüde ein
-//      Defekt jede Woche alles neu, ohne dass etwas landet; der Lauf ist dann ROT, bis ein
-//      workflow_dispatch nach der Reparatur grün endet. Alle anderen Quellen versuchen es jede Woche
-//      wieder; war der Defekt vorübergehend, schliesst der nächste grüne Lauf den Zettel selbst.
+//   9. RÜCKSTELLUNG von ESTV-MWST (bis 25.12.2026 übersprang ein roter Lauf alle folgenden, und diese
+//      waren grün: fünf Wochen Stillstand, #1440). Ging ein begonnener MWST-Abruf durch einen Defekt
+//      verloren (Abruf, Vergleich, Projektion, Tore), trägt der Rot-Zettel zusätzlich das Label
+//      RUECKSTELL_LABEL (nachzug-stufen.sh, zettel-rot). Der nächste geplante Lauf versucht es genau
+//      einmal, aber höchstens MWST_PROBE_MINUTEN lang: Drift und Rest zuerst. Gelingt es, fällt die
+//      Rückstellung weg, der Zettel schliesst sich, und der Rest folgt im Lauf danach; misslingt es,
+//      bleibt der Lauf rot. Ein Fehler, der den MWST-Abruf nicht berührt (gh, npm ci, andere Quelle),
+//      stellt nichts zurück. Kein Zustand braucht einen Handlauf.
 //
 // VORPRÜFUNG (Gegenprüfung 6.10.2026, B1) — vor JEDEM Netz-Abruf, im Runner: offener Bot-PR
 // (Kopf-Präfix NACHZUG_ZWEIG_PRAEFIX) ⇒ kein Abruf, sonst meldete das Netz-Tor dieselbe Drift jede
-// Woche erneut (Vollcrawl ESTV-MWST + zweiter, kollidierender PR). Ein geschlossener, nicht
+// Woche erneut (Vollcrawl ESTV-MWST + zweiter, kollidierender PR). Der Lauf ist dann grün, schreibt aber
+// das Alter des PR in den Störungs-Zettel und die Lauf-Zusammenfassung. Ein geschlossener, nicht
 // gemergter Bot-PR gibt frei (Schliessen = Entscheid). Ist zugleich der Rot-Zettel offen, endet
 // auch der übersprungene Lauf ROT: ein PR mit roten Toren darf den Bot nicht grün stilllegen.
 
@@ -89,12 +94,15 @@ const MWST_BLIND = /^estv-mwst: (?:Live-Inventar ROT|Arbiter-Fehler) — /i;
 const MWST_ID = /\bESTV-MWST-(?:BRANCHEN-)?INFO-\d+\b/;
 
 /**
- * Minuten ab Laufbeginn, bis zu denen ESTV-MWST laden darf (Schritt-Timeout 190, Rest für die Kaskade).
- * Ein Vollabruf braucht rund 140 min (gemessen 25.12.2026: 1650 von ~3100 Seiten in 68 min, dazu die
- * Netz-Prüfung). Der Normen-Monitor fragt dieselbe Quelle ab und startete seit Oktober nie weniger als
- * 167 min nach dem Nachzug: vorher aufhören, damit nie mehr als zwei Abrufe gleichzeitig laufen.
+ * Minuten ab Laufbeginn, bis zu denen ESTV-MWST laden darf (Schritt-Timeout 270, Rest für die Kaskade).
+ * Bedarf eines Vollabrufs rund 190 min (Lauf 43880908675, 16.11.2026: Netz-Prüfung 11,5 min, 1819 von
+ * 3118 Abrufen in 94 min; der Rest sind Branchen-Infos zu 15,3 Abrufen/min, also weitere 85 min). Der
+ * Normen-Monitor fragt dieselbe Quelle ab; darum startet der Nachzug 4 h 34 min vor ihm.
  */
-export const MWST_LADEN_BIS_MINUTE = 165;
+export const MWST_LADEN_BIS_MINUTE = 240;
+
+/** Dauer des einen Versuchs bei Rückstellung (Ziff. 9): rund 600 Abrufe statt 3118. */
+export const MWST_PROBE_MINUTEN = 30;
 
 const ROT_ZEILE = /^ROT\s+materialien-netz: (.*)$/;
 const QUELL_KOPF = /^(ESTV-MWST|ESTV-KS|SECO|EDÖB|estv-mwst|estv-ks|seco|edoeb): (.*)$/;
@@ -168,15 +176,20 @@ export function werteNetzAus(ausgabe: string): NetzAuswertung {
 
 /** Kopf-Präfix der Bot-Zweige; der Workflow hängt das Abrufdatum an (Test koppelt). */
 export const NACHZUG_ZWEIG_PRAEFIX = 'chore/materialien-nachzug-';
-/** Label des Rot-Zettels (Kopf Ziff. 9; Workflow fragt/legt an/schliesst; Test koppelt). */
+/** Label des Rot-Zettels (Workflow fragt/legt an/schliesst; Test koppelt). */
 export const ROT_ZETTEL_LABEL = 'alarm:materialien-nachzug';
+/** Zweites Label am Rot-Zettel: ESTV-MWST zurückgestellt (Kopf Ziff. 9; Test koppelt). */
+export const RUECKSTELL_LABEL = 'materialien-nachzug:mwst-zurueckgestellt';
 
-/** Abbruchgrund (kein Netz-Abruf) oder null = Nachzug fahren. `offeneKoepfe`: headRefName aller offenen PRs. */
-export function vorpruefung(offeneKoepfe: string[]): string | null {
-  const offen = offeneKoepfe.map((k) => k.trim()).filter((k) => k.startsWith(NACHZUG_ZWEIG_PRAEFIX));
-  return offen.length
-    ? `Nachzug-PR noch offen (${offen.join(', ')}) — erst prüfen und landen oder schliessen; kein erneuter Abruf.`
-    : null;
+/**
+ * Abbruchgrund (kein Netz-Abruf) oder null = Nachzug fahren. `offenePrs`: je offenem PR
+ * «<headRefName> <Anlagedatum>»; `datum`: Lauftag.
+ */
+export function vorpruefung(offenePrs: string[], datum: string): string | null {
+  const offen = offenePrs.map((k) => k.trim().split(' ')).filter(([kopf]) => kopf.startsWith(NACHZUG_ZWEIG_PRAEFIX));
+  if (offen.length === 0) return null;
+  const je = offen.map(([kopf, seit]) => `${kopf}, seit ${Math.round((Date.parse(datum) - Date.parse(seit)) / 86_400_000)} Tagen`);
+  return `Nachzug-PR noch offen (${je.join('; ')}) — erst prüfen und landen oder schliessen; bis dahin ruht der Nachzug aller Quellen.`;
 }
 
 // ── Störung im Snapshot (K1) ─────────────────────────────────────────────────────────────────
@@ -199,6 +212,8 @@ export function stoerungAus(stderr: string): string | null {
 
 /** Übersprungene Publikationen eines sonst grünen ESTV-MWST-Snapshots (stderr; Test koppelt). */
 const SNAPSHOT_NETZ = /^soft-law-snapshot NETZ: (.*)$/gm;
+/** Publikationen, an denen das Programm scheiterte (stderr; Test koppelt) ⇒ rot, die übrigen landen. */
+const SNAPSHOT_DEFEKT = /^soft-law-snapshot DEFEKT: (.*)$/gm;
 
 // ── Rauschschutz: angehängte Zustandszeilen klassifizieren ────────────────────────────────────
 
@@ -357,14 +372,14 @@ export interface NachzugErgebnis {
   /** Quellen, für die ein Snapshot gefahren wurde. */
   quellen: Quelle[];
   hinweise: Hinweis[];
-  /** Fällig, aber ausgelassen: Filter (workflow_dispatch-Eingabe «quellen») oder Rot-Zettel (Ziff. 9). */
+  /** Fällig, aber ausgelassen: Filter (workflow_dispatch-Eingabe «quellen»). */
   ausgelassen: Quelle[];
   /** Drift gemeldet, Snapshot ohne dok-Zeile ⇒ Lauf rot (Kopf Ziff. 6). */
   widerspruch: Quelle[];
   befunde: Map<Quelle, string[]>;
   klassifikation: Klassifikation | null;
-  /** ESTV-MWST wegen des offenen Rot-Zettels zurückgehalten ⇒ Lauf rot (Ziff. 9). */
-  gesperrt: boolean;
+  /** Programmfehler an einzelnen ESTV-MWST-Publikationen ⇒ Lauf rot (Ziff. 7). */
+  defekte: string[];
   /** Beim Nachladen gestörte Quelle(n) oder Publikation(en) (K1) ⇒ nächster Lauf erneut. */
   gestoert: string | null;
   /** ESTV-MWST-Publikationen, die der begonnene Vollabruf noch nicht erreicht hat (Ziff. 8). */
@@ -380,11 +395,11 @@ export function parseQuellenFilter(roh: string | undefined): Quelle[] | null {
   return teile as Quelle[];
 }
 
-export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mwstSperre = false): NachzugErgebnis {
+export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mwstZurueckgestellt = false): NachzugErgebnis {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) throw new Werkzeugfehler('--datum=YYYY-MM-DD erforderlich (§2, kein Date.now).');
   const leer: NachzugErgebnis = {
     status: 'keine', quellen: [], hinweise: [], ausgelassen: [], widerspruch: [], befunde: new Map(), klassifikation: null,
-    gesperrt: false, gestoert: null, offen: [],
+    defekte: [], gestoert: null, offen: [],
   };
   const vorher = w.gitStatus();
   if (vorher.trim() !== '') throw new Werkzeugfehler(`Arbeitsbaum nicht sauber vor dem Nachzug:\n${vorher}`);
@@ -402,11 +417,10 @@ export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mw
   // Begonnener ESTV-MWST-Vollabruf: Rest holen, sofern die Quelle antwortet (Ziff. 8).
   const fortsetzen = restVorher.length > 0 && !a.hinweise.some((h) => MWST_BLIND.test(h.text));
   const faellig = QUELLEN.filter((q) => a.drift.includes(q) || (q === 'estv-mwst' && fortsetzen));
-  const gesperrt = mwstSperre && faellig.includes('estv-mwst');
-  const quellen = faellig.filter((q) => (!filter || filter.includes(q)) && !(gesperrt && q === 'estv-mwst'));
+  const quellen = faellig.filter((q) => !filter || filter.includes(q));
   const ausgelassen = faellig.filter((q) => !quellen.includes(q));
-  for (const q of ausgelassen) w.warnung(`${q} fällig, aber ausgelassen (${gesperrt && q === 'estv-mwst' ? 'Rot-Zettel offen' : 'Eingabe «quellen»'}).`);
-  const basis: NachzugErgebnis = { ...leer, hinweise: a.hinweise, ausgelassen, gesperrt, befunde: a.befunde, offen: restVorher };
+  for (const q of ausgelassen) w.warnung(`${q} fällig, aber ausgelassen (Eingabe «quellen»).`);
+  const basis: NachzugErgebnis = { ...leer, hinweise: a.hinweise, ausgelassen, befunde: a.befunde, offen: restVorher };
   if (quellen.length === 0) {
     w.log('Keine per Snapshot heilbare Drift — kein PR.');
     return basis;
@@ -415,10 +429,12 @@ export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mw
   const zuerst = (a.befunde.get('estv-mwst') ?? []).flatMap((t) => MWST_ID.exec(t)?.[0] ?? []);
   const geladen: Quelle[] = [];
   const gestoert: string[] = [];
+  const defekte: string[] = [];
   for (const q of quellen) {
+    const ladezeit = Math.max(5, Math.floor(MWST_LADEN_BIS_MINUTE - w.minutenSeitStart()));
     w.log(`── Quelle ${q}: materialien:snapshot, dann materialien ──`);
     const portion = q === 'estv-mwst'
-      ? [`--budget-minuten=${Math.max(5, Math.floor(MWST_LADEN_BIS_MINUTE - w.minutenSeitStart()))}`, ...(zuerst.length ? [`--zuerst=${[...new Set(zuerst)].join(',')}`] : [])]
+      ? [`--budget-minuten=${mwstZurueckgestellt ? Math.min(MWST_PROBE_MINUTEN, ladezeit) : ladezeit}`, ...(zuerst.length ? [`--zuerst=${[...new Set(zuerst)].join(',')}`] : [])]
       : [];
     const s = w.npm('materialien:snapshot', [`--datum=${datum}`, `--quelle=${q}`, ...portion]);
     if (s.status !== 0) {
@@ -432,6 +448,7 @@ export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mw
       w.warnung(`Störung beim Nachladen (${q}) — Publikation bleibt offen, nächster Lauf versucht erneut: ${m[1]}`);
       gestoert.push(`${q}: ${m[1]}`);
     }
+    for (const m of s.ausgabe.matchAll(SNAPSHOT_DEFEKT)) defekte.push(`${q}: ${m[1]}`);
     const p = w.npm('materialien', [`--datum=${datum}`]);
     if (p.status !== 0) throw new Werkzeugfehler(`materialien (Projektion nach ${q}) rot (Exit ${p.status}).`);
     geladen.push(q);
@@ -453,7 +470,7 @@ export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mw
   if (offen.length) w.warnung(`ESTV-MWST: ${offen.length} Publikation(en) noch nicht nachgeladen, folgen im nächsten Lauf: ${offen.join(', ')}`);
   // Gleicher Rest in anderer Reihenfolge landet nicht, sonst entstünde bei Dauerstörung jede Woche ein PR.
   const restBewegt = offen.length !== restVorher.length || offen.some((id) => !restVorher.includes(id));
-  if (geladen.includes('estv-mwst') && offen.length && !restBewegt && gestoert.length === 0) {
+  if (geladen.includes('estv-mwst') && offen.length && !restBewegt && gestoert.length + defekte.length === 0) {
     gestoert.push('estv-mwst: Zeitbudget reichte für keine offene Publikation');
   }
   const widerspruch = geladen.filter((q) => {
@@ -471,7 +488,7 @@ export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mw
     verwirf(w);
     w.log('Nur Lauf-Kopfzeilen/Datumsstempel — Arbeitsbaum verworfen, kein PR.');
   }
-  return { ...basis, status, quellen: geladen, widerspruch, klassifikation: kl, gestoert: gestoert.join(' · ') || null, offen };
+  return { ...basis, status, quellen: geladen, widerspruch, klassifikation: kl, defekte, gestoert: gestoert.join(' · ') || null, offen };
 }
 
 // ── Störungs-Zettel und Rot-Gründe (Kopf Ziff. 7 und 9) ───────────────────────────────────────
@@ -490,7 +507,7 @@ export function rotGrund(e: NachzugErgebnis): string {
   return [
     ...e.hinweise.filter((h) => DEFEKT.test(h.text)).map((h) => h.text),
     ...(e.widerspruch.length ? [`Widerspruch ${e.widerspruch.join(', ')}: Drift gemeldet, aber keine Zustandsänderung geschrieben — Detektor oder Snapshot defekt`] : []),
-    ...(e.gesperrt ? ['ESTV-MWST ist fällig, bleibt aber wegen des offenen Rot-Zettels zurückgestellt — nach der Reparatur workflow_dispatch'] : []),
+    ...e.defekte.map((d) => `Programmfehler ${d}`),
   ].join(' · ').replace(/\s+/g, ' ');
 }
 
@@ -544,6 +561,10 @@ export function prText(e: NachzugErgebnis, datum: string): string {
   if (e.gestoert) {
     z.push('');
     z.push(`**Nicht nachgeladen (Störung, nächster Lauf erneut):** ${e.gestoert}`);
+  }
+  if (e.defekte.length) {
+    z.push('');
+    z.push(`**Programmfehler (Lauf rot, Publikation bleibt offen):** ${e.defekte.join(' · ')}`);
   }
   if (e.offen.length) {
     z.push('');

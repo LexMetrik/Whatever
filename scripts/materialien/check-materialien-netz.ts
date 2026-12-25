@@ -17,7 +17,7 @@ import { baueKorpusInfo, KANTEN_DIR } from './soft-law-projektion.ts';
 import { crawleSeco, SECO_QUELLEN } from './adapter-seco.ts';
 import { crawleEdoeb, EDOEB_ID_PREFIX } from './adapter-edoeb.ts';
 import { crawleEstvKs, bekannteDateinamen, ESTV_KS_ID_PREFIXE } from './adapter-estv-ks.ts';
-import { inventarEstvMwst, ladeSeite as ladeMwstSeite, pruefeKurzUrl, kurzUrl, type InventarEintrag } from './adapter-estv-mwst.ts';
+import { inventarEstvMwst, ladeSeite as ladeMwstSeite, pruefeKurzUrl, kurzUrl, versucheNach, weiterNachStoerung, type InventarEintrag } from './adapter-estv-mwst.ts';
 import { istStoerung } from './adapter-typen.ts';
 import { ESTV_MWST_ID_PREFIX } from './estv-mwst-ids.ts';
 import { leseShards, planeStandProben, pruefeStandProbe } from './estv-mwst-stand-probe.ts';
@@ -217,25 +217,28 @@ const estvMwstArbiter: QuelleArbiter = {
     }
     let erste = true;
     let inFolge = 0;
+    let abgebrochen = false;
     for (const probe of proben2) {
       if (!erste) await new Promise<void>((r) => setTimeout(r, 300));
       erste = false;
       try {
-        const html = await ladeMwstSeite(probe.url);
+        const html = await ladeMwstSeite(probe.url, undefined, versucheNach(inFolge));
         inFolge = 0;
         const f = pruefeStandProbe(probe, html);
         if (f) fehler.push(f);
       } catch (err) {
         if (!istStoerung(err)) throw err;
         fehler.push(`ESTV-MWST: Stand-Probe ${probe.dok} tot (${(err as Error).message}) — Snapshot neu ziehen.`);
-        // Antwortet der Server nicht, kostet jede Probe 4 × 60 s — 46 davon sprengten den Schritt.
-        if (++inFolge >= 5) {
-          fehler.push(`ESTV-MWST: Stand-Proben nach ${inFolge} Störungen hintereinander abgebrochen.`);
+        // Ein toter Server kostet je Probe 4 × 60 s — 46 davon sprengten den Schritt. Ist nur ein Bereich
+        // gestört, laufen die Proben der übrigen weiter (sonst bliebe deren Änderung unerkannt).
+        if (!(await weiterNachStoerung(++inFolge))) {
+          abgebrochen = true;
+          fehler.push(`ESTV-MWST: Stand-Proben nach ${inFolge} Störungen hintereinander abgebrochen, Server antwortet nicht.`);
           break;
         }
       }
     }
-    if (inFolge < 5) console.log(`  ESTV-MWST: ${proben2.length} Stand-Proben (je Dokument eine Ziffer) gefahren.`);
+    if (!abgebrochen) console.log(`  ESTV-MWST: ${proben2.length} Stand-Proben (je Dokument eine Ziffer) gefahren.`);
     return fehler;
   },
 };

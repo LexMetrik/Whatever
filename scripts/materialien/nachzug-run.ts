@@ -3,12 +3,12 @@
 //
 // Aufruf: npm run materialien:nachzug -- --datum=$(date +%F) [--quellen=seco,estv-mwst]
 // Vorprüfung (B1, nachzug.ts Kopf): gesetzt `AUSLOESER` (github.event_name) ⇒ Pflicht auch
-// `OFFENE_KOEPFE` (headRefName je Zeile), `ROT_ZETTEL` und `NETZ_ZETTEL` (Nummer oder leer). Offener
-// Bot-PR ⇒ Abbruch VOR jedem Netz-Abruf: ::notice::, status=keine, Exit 0 — bei offenem Rot-Zettel
-// Exit 1. Ohne AUSLOESER (Handlauf) entfällt sie.
-// Rot-Zettel + Auslöser `schedule` ⇒ ESTV-MWST bleibt zurückgestellt (nachzug.ts Kopf Ziff. 9).
+// `OFFENE_PRS` («headRefName Anlagedatum» je Zeile), `ROT_ZETTEL`, `RUECKSTELLUNG` und `NETZ_ZETTEL`
+// (Nummer oder leer). Offener Bot-PR ⇒ Abbruch VOR jedem Netz-Abruf: ::warning::, status=keine, Eintrag
+// im Störungs-Zettel, Exit 0 — bei offenem Rot-Zettel Exit 1. Ohne AUSLOESER (Handlauf) entfällt sie.
+// RUECKSTELLUNG + Auslöser `schedule` ⇒ nur ein kurzer ESTV-MWST-Versuch (nachzug.ts Kopf Ziff. 9).
 // Ausgaben auf stdout und nach $GITHUB_OUTPUT: status, quellen, rot=<Grund|''>, zettel=<netzZettelAktion>,
-// netzzettel, stoerung, ergebnis=echt|'', rotzettel. Der Workflow pflegt die Zettel;
+// netzzettel, stoerung, ergebnis=echt|'', rotzettel, rueckstellung, mwst=begonnen|widerspruch|geladen|'' (für zettel-rot). Der Workflow pflegt die Zettel;
 // PR-Text nach $NACHZUG_TMP/pr-body.md (Default .gate/materialien-nachzug, gitignoriert).
 // Exit 1 = Werkzeugfehler (Lauf rot). Drift, Hinweise und «nichts zu tun» = Exit 0.
 // KEIN lokaler Voll-Lauf nötig, um die Logik zu prüfen: src/tests/materialien-nachzug.test.ts.
@@ -30,6 +30,8 @@ function git(args: string[]): string {
 
 const werkzeuge: Werkzeuge = {
   npm(skript, args, erfasst = false) {
+    // Vor dem Abruf: die Ausgabe bleibt stehen, wenn der Lauf danach abstürzt oder die Zeit überschreitet.
+    if (skript === 'materialien:snapshot' && args.includes('--quelle=estv-mwst')) ausgabe('mwst', 'begonnen');
     const voll = ['run', skript, ...(args.length ? ['--', ...args] : [])];
     if (!erfasst) {
       // stdout live (langer ESTV-Crawl), stderr erfasst und danach ausgegeben (stoerungAus, K1).
@@ -64,24 +66,27 @@ try {
   const filter = parseQuellenFilter(arg('quellen'));
   const ausloeser = process.env.AUSLOESER;
   if (ausloeser !== undefined) {
-    const { OFFENE_KOEPFE: koepfe, ROT_ZETTEL: rot, NETZ_ZETTEL: zettel } = process.env;
-    if (koepfe === undefined || rot === undefined || zettel === undefined) {
-      throw new Werkzeugfehler('AUSLOESER gesetzt, aber OFFENE_KOEPFE, ROT_ZETTEL oder NETZ_ZETTEL fehlt — Vorprüfung nicht verdrahtet.');
+    const { OFFENE_PRS: prs, ROT_ZETTEL: rot, RUECKSTELLUNG: rueck, NETZ_ZETTEL: zettel } = process.env;
+    if (prs === undefined || rot === undefined || rueck === undefined || zettel === undefined) {
+      throw new Werkzeugfehler('AUSLOESER gesetzt, aber OFFENE_PRS, ROT_ZETTEL, RUECKSTELLUNG oder NETZ_ZETTEL fehlt — Vorprüfung nicht verdrahtet.');
     }
-    const grund = vorpruefung(koepfe.split('\n'));
+    const grund = vorpruefung(prs.split('\n'), datum);
     if (grund !== null) {
       if (rot.trim() !== '') throw new Werkzeugfehler(`Rot-Zettel #${rot.trim()} offen und ${grund}`);
-      console.log(`::notice::Materialien-Nachzug übersprungen — ${grund}`);
+      console.log(`::warning::Materialien-Nachzug übersprungen — ${grund}`);
       ausgabe('status', 'keine');
       ausgabe('quellen', '');
       ausgabe('rot', '');
-      ausgabe('zettel', '');
+      ausgabe('zettel', zettel.trim() === '' ? 'anlegen' : 'kommentieren');
+      ausgabe('netzzettel', zettel.trim());
+      ausgabe('stoerung', grund);
       ausgabe('ergebnis', '');
+      if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Materialien-Nachzug ${datum}: nichts abgerufen\n\n${grund}\n`);
       process.exit(0);
     }
   }
   const rotZettel = (process.env.ROT_ZETTEL ?? '').trim();
-  const e = nachzug(datum, filter, werkzeuge, ausloeser === 'schedule' && rotZettel !== '');
+  const e = nachzug(datum, filter, werkzeuge, ausloeser === 'schedule' && (process.env.RUECKSTELLUNG ?? '').trim() !== '');
   const tmp = process.env.NACHZUG_TMP || join('.gate', 'materialien-nachzug');
   mkdirSync(tmp, { recursive: true });
   if (e.status !== 'keine') writeFileSync(join(tmp, 'pr-body.md'), prText(e, datum), 'utf8');
@@ -94,6 +99,8 @@ try {
   ausgabe('stoerung', stoerung(e) ?? '');
   ausgabe('ergebnis', echtesErgebnis(e) ? 'echt' : '');
   ausgabe('rotzettel', rotZettel);
+  ausgabe('rueckstellung', (process.env.RUECKSTELLUNG ?? '').trim());
+  ausgabe('mwst', e.widerspruch.includes('estv-mwst') ? 'widerspruch' : e.quellen.includes('estv-mwst') ? 'geladen' : '');
   if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,

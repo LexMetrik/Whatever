@@ -77,6 +77,7 @@ function mwstPortion(): MwstPortion {
     rest: offenerRest(ladeZustand().laeufe, 'estv-mwst'),
     zeitUm: () => performance.now() >= ende,
     gestoert: (id, grund) => console.error(`soft-law-snapshot NETZ: ${id}: ${grund}`),
+    defekt: (id, grund) => console.error(`soft-law-snapshot DEFEKT: ${id}: ${grund.replace(/\s+/g, ' ')}`),
   };
 }
 

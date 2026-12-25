@@ -20,7 +20,7 @@ const dok = (id: string, p: Partial<DokZeile> = {}): DokZeile => ({
 });
 
 /** Skript in einem frischen Ordner mit eigenem Manifest; `fetch` antwortet der Ersatz-Server. */
-function fahre(skript: string, args: string[], o: { doks: DokZeile[]; offen?: string[]; tot?: string[]; tocTot?: string[]; ks?: string[]; kanten?: object }) {
+function fahre(skript: string, args: string[], o: { doks: DokZeile[]; offen?: string[]; tot?: string[]; tocTot?: string[]; ks?: string[]; kanten?: object; wegAbZiffer?: boolean; defekt?: string }) {
   const dir = mkdtempSync(join(tmpdir(), 'mat-sn-'));
   mkdirSync(join(dir, 'bibliothek/register'), { recursive: true });
   mkdirSync(join(dir, 'public/materialien/kanten'), { recursive: true });
@@ -33,10 +33,13 @@ function fahre(skript: string, args: string[], o: { doks: DokZeile[]; offen?: st
     const echt = globalThis.setTimeout;
     globalThis.setTimeout = ((f: () => void) => echt(f, 0)) as typeof setTimeout;
     const z = { tot: new Set(${JSON.stringify(o.tot ?? [])}), tocTot: new Set(${JSON.stringify(o.tocTot ?? [])}) };
+    let weg = false;
     globalThis.fetch = (async (u: unknown) => {
       const url = String(u);
       appendFileSync('abrufe.log', url + '\\n');
-      if (url.includes('gate.estv.admin.ch')) return mwstAntwort(url, z);
+      if (${!!o.wegAbZiffer}) weg ||= url.includes('componentId=');
+      if (${JSON.stringify(o.defekt ?? '-')} !== '-' && url.includes(${JSON.stringify(`${o.defekt}&componentId`)})) return { ok: true, headers: null } as unknown as Response;
+      if (url.includes('gate.estv.admin.ch')) return mwstAntwort(url, { ...z, weg });
       if (url.includes('www.estv.admin.ch')) return new Response(${JSON.stringify((o.ks ?? []).join(''))} + FUELL, { headers: { 'content-type': 'text/html' } });
       throw new Error('kein Netz');
     }) as typeof fetch;
@@ -78,6 +81,24 @@ describe('materialien:snapshot --quelle=estv-mwst als Prozess', () => {
     expect(r.zustand.laeufe.at(-1)?.offen).toEqual([A]);
     expect(r.zustand.letzterZustand.get(A)).toEqual(dok(A));
     expect(r.zustand.letzterZustand.get(B)?.status).toBe('gelistet');
+  }, 60_000);
+
+  it('M4: --zuerst kommt an — neue Drift neben einem Rest wird zuerst geladen und löst den Vollabruf aus', () => {
+    const r = snapshot(['--quelle=estv-mwst', `--zuerst=${B}`], { doks: [dok(A), dok(B)], offen: [A] });
+    expect(r.status).toBe(0);
+    const versucht = r.abrufe.filter((u) => /public\/M/.test(u)).map((u) => u.slice(-5));
+    expect(versucht.slice(0, 2)).toEqual(['MI/05', 'MI/02']);
+    expect(versucht).toHaveLength(48);
+    expect(r.zustand.letzterZustand.get(B)?.stand).toBe('2026-02-01');
+  }, 60_000);
+
+  it('Programmfehler an einer Publikation: Exit 0 mit DEFEKT-Zeile, sie bleibt offen, die andere landet', () => {
+    const r = snapshot(['--quelle=estv-mwst'], { doks: [dok(A), dok(B)], offen: [A, B], defekt: 'publicationId=1002' });
+    expect(r.status).toBe(0);
+    expect(r.stderr).toMatch(/^soft-law-snapshot DEFEKT: ESTV-MWST-INFO-02: .+$/m);
+    expect(r.zustand.laeufe.at(-1)?.offen).toEqual([A]);
+    expect(r.zustand.letzterZustand.get(A)).toEqual(dok(A));
+    expect(r.zustand.letzterZustand.get(B)?.stand).toBe('2026-02-01');
   }, 60_000);
 
   it('--budget-minuten greift: nur die zwei Menüs, alles bleibt offen, nichts entlistet', () => {
@@ -142,9 +163,16 @@ describe('check:materialien-netz — gestörte ESTV-MWST-Publikationen', () => {
     expect(r.stdout).toContain('8 Stand-Proben (je Dokument eine Ziffer) gefahren');
     expect(r.stderr).not.toMatch(/ESTV-MWST: Live-Inventar ROT|Arbiter-Fehler/);
   }, 60_000);
-  it('nach fünf toten hintereinander hört die Probe auf und sagt es', () => {
+  it('M1: acht tote hintereinander, Server antwortet ⇒ alle Proben laufen, ab der sechsten mit einem Versuch', () => {
     const r = netz(ids);
+    expect(r.stderr.match(/Stand-Probe \S+ tot/g)).toHaveLength(8);
+    expect(r.stdout).toContain('8 Stand-Proben (je Dokument eine Ziffer) gefahren');
+    expect(r.abrufe.filter((u) => u.includes('componentId='))).toHaveLength(5 * 4 + 3);
+  }, 60_000);
+  it('fällt der Server aus, hört die Probe nach fünf Störungen auf und sagt es', () => {
+    const r = fahre('scripts/materialien/check-materialien-netz.ts', [], { doks: ids.map((id) => dok(id)), kanten, wegAbZiffer: true });
     expect(r.stderr.match(/Stand-Probe \S+ tot/g)).toHaveLength(5);
-    expect(r.stderr).toContain('ESTV-MWST: Stand-Proben nach 5 Störungen hintereinander abgebrochen.');
+    expect(r.stderr).toContain('ESTV-MWST: Stand-Proben nach 5 Störungen hintereinander abgebrochen, Server antwortet nicht.');
+    expect(r.stdout).not.toContain('Stand-Proben (je Dokument');
   }, 60_000);
 });

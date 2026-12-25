@@ -342,14 +342,40 @@ describe('crawleEstvMwst — Portionen', () => {
     expect(gemeldet[0]).toMatch(/^ESTV-MWST-INFO-02: .*HTTP 503/);
     expect(gemeldet[1]).toMatch(/^ESTV-MWST-INFO-03: .*keine Ziffer trägt/);
   });
-  it('Server fällt aus: nach fünf Störungen hintereinander ist Schluss', async () => {
+  // MI/09 ist kuratiert und wird nie abgerufen: 21 gestörte.
+  const ALLE_MI = new Set(Array.from({ length: 22 }, (_, i) => `ESTV-MWST-INFO-${String(i + 1).padStart(2, '0')}`));
+  /** Server, der nach `n` Abrufen ganz ausfällt. */
+  const faelltAus = (s: ReturnType<typeof server>, n: number) =>
+    ({ ...s, fetchImpl: (async (u: string) => (s.abrufe.length < n ? s.fetchImpl(u) : (s.abrufe.push(u), mwstAntwort(u, { weg: true })))) as unknown as typeof fetch });
+  it('Server fällt aus: nach fünf Störungen hintereinander antwortet auch kein Menü ⇒ Schluss', async () => {
     const gemeldet: string[] = [];
-    const s = server({ umgebaut: new Set(Array.from({ length: 22 }, (_, i) => `ESTV-MWST-INFO-${String(i + 1).padStart(2, '0')}`)) });
-    const e = await crawle(s, { gestoert: (id) => gemeldet.push(id) });
+    const s = server();
+    const e = await crawle(faelltAus(s, 2), { gestoert: (id) => gemeldet.push(id) });
     expect(gemeldet).toHaveLength(5);
-    expect(s.abrufe).toHaveLength(2 + 5 * 4);
+    expect(s.abrufe).toHaveLength(2 + 5 * 4 + 2); // vier Versuche je Kurz-URL, dann ein Versuch je Menü
     expect(e.offen).toHaveLength(48);
     expect(e.offen!.slice(-5)).toEqual(gemeldet);
+  });
+  it('M1: ein ganzer Bereich gestört, Server antwortet ⇒ die 27 Branchen-Infos werden fertig; ab der sechsten Störung ein Versuch je Seite', async () => {
+    const s = server({ tot: ALLE_MI });
+    const e = await crawle(s, { gestoert: () => {} });
+    expect(e.dokumente).toHaveLength(27);
+    expect(e.offen).toHaveLength(21);
+    const ziffern = (nr: string) => s.abrufe.filter((u) => u.includes(`publicationId=10${nr}&componentId`)).length;
+    expect([ziffern('01'), ziffern('05'), ziffern('06'), ziffern('22')]).toEqual([8, 8, 2, 2]);
+    expect(s.abrufe.filter((u) => u.endsWith('label=true'))).toHaveLength(2 + 4); // Menü-Probe nach 5, 10, 15, 20
+  });
+  it('M1: antwortet eine Publikation nach fünf Störungen wieder, verwirft ein einzelner Aussetzer sie nicht', async () => {
+    const s = server({ tot: new Set([...ALLE_MI].slice(0, 5)) });
+    let dritte = 0;
+    const f = async (u: string): Promise<Response> => {
+      if (/publicationId=1006&componentId=10063$/.test(u) && dritte++ === 0) return new Response('', { status: 503 });
+      const r = await s.fetchImpl(u);
+      return /tableOfContent.*=1006$/.test(u) ? new Response((await r.text()) + '<a href="cipherDisplay.xhtml?publicationId=1006&amp;componentId=10063">3 Z</a>', r) : r;
+    };
+    const e = await crawle({ ...s, fetchImpl: f as unknown as typeof fetch }, { gestoert: () => {} });
+    expect(dritte).toBe(2);
+    expect(e.offen).toEqual([...ALLE_MI].slice(0, 5));
   });
   it('Programmfehler bricht ganz ab und gilt nicht als Störung', async () => {
     const f = (async () => new Response(null, { status: 302 })) as unknown as typeof fetch;
@@ -357,6 +383,19 @@ describe('crawleEstvMwst — Portionen', () => {
     const s = server();
     const e = crawle({ ...s, fetchImpl: ((u: string) => (/cipherDisplay/.test(u) ? Promise.resolve({ ok: true, headers: null }) : s.fetchImpl(u))) as unknown as typeof fetch });
     await expect(e).rejects.toThrow(TypeError);
+  });
+  it('mit Empfänger `defekt`: die Publikation bleibt offen, die übrigen werden geladen; scheitert es an jeder, ist nach fünf Schluss', async () => {
+    const kaputt = (re: RegExp, s: ReturnType<typeof server>) =>
+      ({ ...s, fetchImpl: ((u: string) => (re.test(u) ? (s.abrufe.push(u), Promise.resolve({ ok: true, headers: null })) : s.fetchImpl(u))) as unknown as typeof fetch });
+    const defekt: string[] = [], gestoert: string[] = [];
+    const e = await crawle(kaputt(/publicationId=1002&componentId/, server()), { defekt: (id) => defekt.push(id), gestoert: (id) => gestoert.push(id) });
+    expect([defekt, gestoert, e.offen]).toEqual([['ESTV-MWST-INFO-02'], [], ['ESTV-MWST-INFO-02']]);
+    expect(e.dokumente).toHaveLength(47);
+    const s = server();
+    const alle = await crawle(kaputt(/componentId/, s), { defekt: (id) => defekt.push(id) });
+    expect(defekt).toHaveLength(1 + 5);
+    expect(alle.offen).toHaveLength(48);
+    expect(s.abrufe).toHaveLength(2 + 5 * 4);
   });
   it('istStoerung: Netz, HTTP-Status und Umbau ja; Schlüssel-Kollision und Programmfehler nein', () => {
     expect(istStoerung(new DOMException('x', 'TimeoutError'))).toBe(true);
@@ -369,7 +408,7 @@ describe('crawleEstvMwst — Portionen', () => {
     }
     expect(istStoerung(null)).toBe(false);
   });
-  it('Inventar: ein totes Inhaltsverzeichnis wird gemeldet und fehlt, die übrigen 47 stehen; viele hintereinander werfen', async () => {
+  it('Inventar: ein totes Inhaltsverzeichnis wird gemeldet und fehlt, die übrigen stehen; nichts lesbar oder Server weg wirft', async () => {
     const inventar = (z: MwstZustand, gemeldet: string[]) =>
       inventarEstvMwst({ abgerufen: '2026-12-25', fetchImpl: server(z).fetchImpl, delayMs: 0, warte: async () => {} }, (id) => gemeldet.push(id));
     const g: string[] = [];
@@ -377,6 +416,14 @@ describe('crawleEstvMwst — Portionen', () => {
     expect(g).toEqual(['ESTV-MWST-INFO-02']);
     expect(inv.size).toBe(47);
     expect(inv.has('ESTV-MWST-INFO-02')).toBe(false);
-    await expect(inventar({ tocTot: new Set(['04', '05', '06', '07', '08'].map((n) => `ESTV-MWST-INFO-${n}`)) }, [])).rejects.toThrow(/HTTP 503/);
+    const bereich: string[] = [];
+    expect((await inventar({ tocTot: ALLE_MI }, bereich)).size).toBe(27); // M1: ein toter Bereich verdeckt den anderen nicht
+    expect(bereich).toHaveLength(21);
+    const alle = new Set([...ALLE_MI, ...Array.from({ length: 27 }, (_, i) => `ESTV-MWST-BRANCHEN-INFO-${String(i + 1).padStart(2, '0')}`)]);
+    await expect(inventar({ tocTot: alle }, [])).rejects.toThrow(/HTTP 503/);
+    const s = server(), g2: string[] = [];
+    await expect(inventarEstvMwst({ abgerufen: '2026-12-25', fetchImpl: faelltAus(s, 3).fetchImpl, delayMs: 0, warte: async () => {} }, (id) => g2.push(id))).rejects.toThrow(/HTTP 503/);
+    expect(g2).toHaveLength(4);
+    expect(s.abrufe).toHaveLength(3 + 5 * 4 + 2);
   });
 });

@@ -10,9 +10,9 @@ import { describe, expect, it, beforeAll } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import {
-  ERLAUBTE_PFADE, MWST_LADEN_BIS_MINUTE, NACHZUG_ZWEIG_PRAEFIX, NETZ_ZETTEL_LABEL, ROT_ZETTEL_LABEL, Werkzeugfehler, echtesErgebnis, netzZettelAktion, rotGrund, stoerung,
+  ERLAUBTE_PFADE, MWST_LADEN_BIS_MINUTE, MWST_PROBE_MINUTEN, NACHZUG_ZWEIG_PRAEFIX, NETZ_ZETTEL_LABEL, ROT_ZETTEL_LABEL, RUECKSTELL_LABEL, Werkzeugfehler, echtesErgebnis, netzZettelAktion, rotGrund, stoerung,
   fremdePfade, klassifiziereZustand, nachzug, stoerungAus,
   parseQuellenFilter, prText, vorpruefung, werteNetzAus, type Lauf, type Werkzeuge,
 } from '../../scripts/materialien/nachzug';
@@ -171,10 +171,10 @@ describe('stoerungAus — Störung der Quelle oder Werkzeugfehler (K1)', () => {
 
 describe('vorpruefung — kein Wiederholungs-Vollcrawl (B1)', () => {
   it('offener Nachzug-PR ⇒ Abbruch, gleich welches Datum', () => {
-    expect(vorpruefung(['feat/x', 'chore/materialien-nachzug-2026-09-28'])).toMatch(/Nachzug-PR noch offen \(chore\/materialien-nachzug-2026-09-28\)/);
+    expect(vorpruefung(['feat/x 2026-01-01', 'chore/materialien-nachzug-2026-09-28 2026-09-28'], '2026-10-26')).toMatch(/Nachzug-PR noch offen \(chore\/materialien-nachzug-2026-09-28, seit 28 Tagen\)/);
   });
   it('fremde Köpfe (auch ähnlich benannt) ⇒ kein Abbruch', () => {
-    expect(vorpruefung(['chore/materialien-nachzugX', 'feat/chore/materialien-nachzug-1', ''])).toBeNull();
+    expect(vorpruefung(['chore/materialien-nachzugX', 'feat/chore/materialien-nachzug-1', ''], '2026-10-26')).toBeNull();
   });
 });
 
@@ -248,7 +248,7 @@ describe('nachzug — Reihenfolge und Fehlerpfade', () => {
       'check:materialien-netz',
       'materialien:snapshot --datum=2026-10-12 --quelle=seco',
       'materialien --datum=2026-10-12',
-      'materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst --budget-minuten=153 --zuerst=ESTV-MWST-INFO-04',
+      'materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst --budget-minuten=228 --zuerst=ESTV-MWST-INFO-04',
       'materialien --datum=2026-10-12',
       'materialien:kaskade --datum=2026-10-12 --ohne-revisionen',
     ]);
@@ -327,7 +327,7 @@ describe('nachzug — Reihenfolge und Fehlerpfade', () => {
     it('Rest bleibt offen: Warnung und PR-Text nennen ihn, kein Widerspruch', () => {
       const w = attrappe({ netz: MWST, angehaengt: [lauf('estv-mwst', ['ESTV-MWST-INFO-07']), dok('ESTV-MWST-BRANCHEN-INFO-24')].join('\n') + '\n' });
       const e = nachzug('2026-10-12', null, w);
-      expect(w.aufrufe).toContain('materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst --budget-minuten=153 --zuerst=ESTV-MWST-BRANCHEN-INFO-24');
+      expect(w.aufrufe).toContain('materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst --budget-minuten=228 --zuerst=ESTV-MWST-BRANCHEN-INFO-24');
       expect(e).toMatchObject({ status: 'anfuegung', offen: ['ESTV-MWST-INFO-07'], widerspruch: [], gestoert: null });
       expect(w.warnungen.at(-1)).toContain('1 Publikation(en) noch nicht nachgeladen');
       expect(prText(e, '2026-10-12')).toMatch(/ESTV-MWST noch offen.*ESTV-MWST-INFO-07/);
@@ -335,7 +335,7 @@ describe('nachzug — Reihenfolge und Fehlerpfade', () => {
     it('begonnener Vollabruf wird ohne neue Drift fortgesetzt; der kürzere Rest landet auch ohne Dokument-Änderung', () => {
       const w = attrappe({ head: HEAD_OFFEN, angehaengt: lauf('estv-mwst', ['ESTV-MWST-INFO-08']) + '\n' });
       const e = nachzug('2026-10-12', null, w);
-      expect(w.aufrufe[1]).toBe('materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst --budget-minuten=153');
+      expect(w.aufrufe[1]).toBe('materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst --budget-minuten=228');
       expect(e).toMatchObject({ status: 'anfuegung', offen: ['ESTV-MWST-INFO-08'], widerspruch: [] });
     });
     it('Fortsetzung ohne Fortschritt ⇒ verworfen; Quelle blind ⇒ kein Abruf', () => {
@@ -370,16 +370,28 @@ describe('nachzug — Reihenfolge und Fehlerpfade', () => {
     expect(rotGrund(e)).toMatch(/^Widerspruch estv-mwst: /);
   });
 
-  it('Rot-Zettel offen: ESTV-MWST wird zurückgestellt und färbt rot, die übrigen Quellen laufen', () => {
-    const w = attrappe({ netz: DRIFT_OHNE_STOERUNG, angehaengt: [lauf('seco'), dok('SECO-NEU')].join('\n') + '\n' });
+  it('M2: ESTV-MWST zurückgestellt ⇒ ein kurzer Versuch, Drift zuerst; gelingt er, ist der Lauf grün und der Zettel schliesst', () => {
+    const w = attrappe({ netz: DRIFT_OHNE_STOERUNG, angehaengt: ANGEHAENGT2 });
     const e = nachzug('2026-10-12', null, w, true);
-    expect(w.aufrufe.filter((x) => x.startsWith('materialien:snapshot'))).toEqual(['materialien:snapshot --datum=2026-10-12 --quelle=seco']);
-    expect(e).toMatchObject({ status: 'anfuegung', ausgelassen: ['estv-mwst'], gesperrt: true });
-    expect(rotGrund(e)).toMatch(/^ESTV-MWST ist fällig, bleibt aber/);
-    // auch ein offener Rest ist fällig; ohne Fälliges ist der Lauf grün und schliesst den Zettel
-    expect(nachzug('2026-10-12', null, attrappe({ head: ALT + lauf('estv-mwst', ['ESTV-MWST-INFO-07']) + '\n' }), true).gesperrt).toBe(true);
-    const ruhig = nachzug('2026-10-12', null, attrappe({}), true);
+    expect(w.aufrufe).toContain(`materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst --budget-minuten=${MWST_PROBE_MINUTEN} --zuerst=ESTV-MWST-INFO-04`);
+    expect(MWST_PROBE_MINUTEN).toBeLessThanOrEqual(30);
+    expect([rotGrund(e), echtesErgebnis(e)]).toEqual(['', true]);
+    // nichts fällig ⇒ gar kein Abruf, Lauf grün, Zettel schliesst
+    const leer = attrappe({});
+    const ruhig = nachzug('2026-10-12', null, leer, true);
+    expect(leer.aufrufe).toEqual(['check:materialien-netz']);
     expect([rotGrund(ruhig), echtesErgebnis(ruhig)]).toEqual(['', true]);
+  });
+
+  it('Programmfehler an einer Publikation (Snapshot Exit 0) ⇒ rot mit Grund, die übrigen landen, keine Störung', () => {
+    const e = nachzug('2026-10-12', null, attrappe({
+      netz: NUR_MWST, angehaengt: [lauf('estv-mwst', ['ESTV-MWST-INFO-07']), dok('ESTV-MWST-INFO-04')].join('\n') + '\n',
+      stderr: { 'materialien:snapshot --quelle=estv-mwst': 'soft-law-snapshot DEFEKT: ESTV-MWST-INFO-07: x is not a function\n' },
+    }));
+    expect(e).toMatchObject({ status: 'anfuegung', widerspruch: [], gestoert: null });
+    expect(rotGrund(e)).toBe('Programmfehler estv-mwst: ESTV-MWST-INFO-07: x is not a function');
+    expect(stoerung(e)).toBeNull();
+    expect(prText(e, '2026-10-12')).toContain('**Programmfehler (Lauf rot, Publikation bleibt offen):** estv-mwst: ESTV-MWST-INFO-07');
   });
 
   it('K1: Count-Gate im Snapshot ist eine Störung der Quelle, Schlüssel-Kollision ein Werkzeugfehler', () => {
@@ -455,14 +467,18 @@ describe('CLI nachzug-run.ts — Werkzeugfehler ⇒ Exit ≠ 0', () => {
    * cwd = frisches, sauberes git-Repo — unabhängig vom Arbeitsbaum (die Tor-Stufe des Bots fährt
    * diese Datei auf einem nachgeführten, also schmutzigen Stand).
    */
-  function runner(env: Record<string, string>, npmExit = 2, zustand = '') {
+  function runner(env: Record<string, string>, npmExit: number | string = 2, zustand = '') {
     const dir = mkdtempSync(join(tmpdir(), 'mat-nr-'));
     const log = join(dir, 'log');
     writeFileSync(join(dir, 'npm'), `#!/usr/bin/env bash\necho "$*" >> "${log}"\nexit ${npmExit}\n`);
     chmodSync(join(dir, 'npm'), 0o755);
     const repo = join(dir, 'repo');
     mkdirSync(repo);
-    mkdirSync(join(repo, 'bibliothek/register'), { recursive: true });
+    for (const p of ERLAUBTE_PFADE) {
+      const datei = join(repo, p.endsWith('/') ? `${p}x.json` : p);
+      mkdirSync(dirname(datei), { recursive: true });
+      writeFileSync(datei, '');
+    }
     writeFileSync(join(repo, 'bibliothek/register/soft-law-zustand.jsonl'), zustand);
     for (const a of [['init', '-q'], ['add', '-A'], ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 't']]) spawnSync('git', a, { cwd: repo });
     const r = spawnSync(join(ROOT, 'node_modules/.bin/vite-node'), [join(ROOT, 'scripts/materialien/nachzug-run.ts'), '--', '--datum=2026-10-12'], {
@@ -471,44 +487,59 @@ describe('CLI nachzug-run.ts — Werkzeugfehler ⇒ Exit ≠ 0', () => {
     });
     return { r, npm: existsSync(log) ? readFileSync(log, 'utf8') : '', out: existsSync(join(dir, 'out')) ? readFileSync(join(dir, 'out'), 'utf8') : '' };
   }
-  it('B1: Vorprüfung bricht VOR jedem npm-/Netz-Aufruf ab — Exit 0, ::notice::, status=keine', () => {
-    for (const env of [
-      { AUSLOESER: 'schedule', OFFENE_KOEPFE: 'chore/materialien-nachzug-2026-10-05', ROT_ZETTEL: '', NETZ_ZETTEL: '7' },
-      { AUSLOESER: 'workflow_dispatch', OFFENE_KOEPFE: 'feat/x\nchore/materialien-nachzug-2026-10-05', ROT_ZETTEL: '', NETZ_ZETTEL: '' },
-    ]) {
-      const { r, npm, out } = runner(env);
+  it('B1: offener Bot-PR ⇒ Abbruch VOR jedem npm-/Netz-Aufruf, Exit 0, aber sichtbar: Alter des PR in Zettel und Zusammenfassung', () => {
+    for (const [zettel, env] of [
+      ['kommentieren\nnetzzettel=7', { AUSLOESER: 'schedule', OFFENE_PRS: 'chore/materialien-nachzug-2026-10-05 2026-10-05', NETZ_ZETTEL: '7' }],
+      ['anlegen\nnetzzettel=', { AUSLOESER: 'workflow_dispatch', OFFENE_PRS: 'feat/x 2026-01-01\nchore/materialien-nachzug-2026-10-05 2026-10-05', NETZ_ZETTEL: '' }],
+    ] as const) {
+      const summe = join(mkdtempSync(join(tmpdir(), 'mat-su-')), 's.md');
+      const { r, npm, out } = runner({ ROT_ZETTEL: '', RUECKSTELLUNG: '', GITHUB_STEP_SUMMARY: summe, ...env });
       expect(r.status).toBe(0);
-      expect(r.stdout).toContain('::notice::Materialien-Nachzug übersprungen');
+      const grund = 'Nachzug-PR noch offen (chore/materialien-nachzug-2026-10-05, seit 7 Tagen) — erst prüfen und landen oder schliessen; bis dahin ruht der Nachzug aller Quellen.';
+      expect(r.stdout).toContain(`::warning::Materialien-Nachzug übersprungen — ${grund}`);
       expect(npm).toBe('');
-      expect(out).toBe('status=keine\nquellen=\nrot=\nzettel=\nergebnis=\n');
+      expect(out).toBe(`status=keine\nquellen=\nrot=\nzettel=${zettel}\nstoerung=${grund}\nergebnis=\n`);
+      expect(readFileSync(summe, 'utf8')).toContain(grund);
     }
   }, 60_000);
   it('Zettel: Runner gibt Nummern und Aktion aus — keine Drift ⇒ zettel=schliessen, ergebnis=echt', () => {
-    const { r, npm, out } = runner({ AUSLOESER: 'workflow_dispatch', OFFENE_KOEPFE: '', ROT_ZETTEL: '23', NETZ_ZETTEL: '17' }, 0);
+    const { r, npm, out } = runner({ AUSLOESER: 'schedule', OFFENE_PRS: '', ROT_ZETTEL: '23', RUECKSTELLUNG: '23', NETZ_ZETTEL: '17' }, 0);
     expect(r.status).toBe(0);
     expect(npm.trim()).toBe('run check:materialien-netz');
     expect(out).toContain('status=keine\n');
-    expect(out).toContain('rot=\nzettel=schliessen\nnetzzettel=17\nstoerung=\nergebnis=echt\nrotzettel=23\n');
+    expect(out).toContain('rot=\nzettel=schliessen\nnetzzettel=17\nstoerung=\nergebnis=echt\nrotzettel=23\nrueckstellung=23\nmwst=\n');
   }, 60_000);
   it('offener Bot-PR UND offener Rot-Zettel ⇒ übersprungen, aber ROT (nie grün stillgelegt), kein npm', () => {
-    const { r, npm } = runner({ AUSLOESER: 'schedule', OFFENE_KOEPFE: 'chore/materialien-nachzug-2026-10-05', ROT_ZETTEL: '23', NETZ_ZETTEL: '' });
+    const { r, npm } = runner({ AUSLOESER: 'schedule', OFFENE_PRS: 'chore/materialien-nachzug-2026-10-05 2026-10-05', ROT_ZETTEL: '23', RUECKSTELLUNG: '', NETZ_ZETTEL: '' });
     expect(r.status).toBe(1);
     expect(r.stderr).toContain('Rot-Zettel #23 offen und Nachzug-PR noch offen');
     expect(npm).toBe('');
   }, 60_000);
-  it('Rot-Zettel sperrt ESTV-MWST nur bei schedule, nicht bei workflow_dispatch', () => {
+  it('Rückstellung verkürzt ESTV-MWST nur bei schedule; ein Rot-Zettel ohne sie verkürzt nichts; begonnener Abruf steht als Ausgabe', () => {
     const rest = JSON.stringify({ typ: 'lauf', quelle: 'estv-mwst', abgerufen: '2026-10-05', indexSha: 'x', offen: ['ESTV-MWST-INFO-07'] }) + '\n';
-    const env = { OFFENE_KOEPFE: '', ROT_ZETTEL: '23', NETZ_ZETTEL: '' };
-    const geplant = runner({ ...env, AUSLOESER: 'schedule' }, 0, rest);
-    expect(geplant.npm.trim()).toBe('run check:materialien-netz');
-    expect(geplant.out).toMatch(/^rot=ESTV-MWST ist fällig/m);
-    expect(runner({ ...env, AUSLOESER: 'workflow_dispatch' }, 0, rest).npm).toContain('run materialien:snapshot -- --datum=2026-10-12 --quelle=estv-mwst');
+    const env = { OFFENE_PRS: '', ROT_ZETTEL: '23', NETZ_ZETTEL: '' };
+    const minuten = (e: Record<string, string>) => {
+      const { npm, out } = runner({ ...env, ...e }, 0, rest);
+      expect(out).toMatch(/^mwst=begonnen$/m);
+      expect(out.trim().split('\n').at(-1)).toBe('mwst=geladen'); // GitHub nimmt die letzte Angabe
+      return Number(/--quelle=estv-mwst --budget-minuten=(\d+)/.exec(npm)![1]);
+    };
+    expect(minuten({ AUSLOESER: 'schedule', RUECKSTELLUNG: '23' })).toBe(MWST_PROBE_MINUTEN);
+    expect(minuten({ AUSLOESER: 'schedule', RUECKSTELLUNG: '' })).toBeGreaterThan(200);
+    expect(minuten({ AUSLOESER: 'workflow_dispatch', RUECKSTELLUNG: '23' })).toBeGreaterThan(200);
   }, 60_000);
-  it('B1: AUSLOESER ohne OFFENE_KOEPFE/ROT_ZETTEL/NETZ_ZETTEL ⇒ Werkzeugfehler (Verdrahtung kaputt), kein npm', () => {
+  it('stürzt der MWST-Snapshot ab, steht mwst=begonnen als letzte Angabe (Grundlage der Rückstellung)', () => {
+    const rest = JSON.stringify({ typ: 'lauf', quelle: 'estv-mwst', abgerufen: '2026-10-05', indexSha: 'x', offen: ['ESTV-MWST-INFO-07'] }) + '\n';
+    const { r, out } = runner({ AUSLOESER: 'schedule', OFFENE_PRS: '', ROT_ZETTEL: '', RUECKSTELLUNG: '', NETZ_ZETTEL: '' }, '$([ "$2" = materialien:snapshot ] && echo 1 || echo 0)', rest);
+    expect(r.status).toBe(1);
+    expect(out).toBe('mwst=begonnen\n');
+  }, 60_000);
+  it('B1: AUSLOESER ohne OFFENE_PRS/ROT_ZETTEL/RUECKSTELLUNG/NETZ_ZETTEL ⇒ Werkzeugfehler (Verdrahtung kaputt), kein npm', () => {
     const faelle: Record<string, string>[] = [
       { AUSLOESER: 'schedule' },
-      { AUSLOESER: 'schedule', OFFENE_KOEPFE: '', ROT_ZETTEL: '' },
-      { AUSLOESER: 'schedule', OFFENE_KOEPFE: '', NETZ_ZETTEL: '' },
+      { AUSLOESER: 'schedule', OFFENE_PRS: '', ROT_ZETTEL: '', RUECKSTELLUNG: '' },
+      { AUSLOESER: 'schedule', OFFENE_PRS: '', RUECKSTELLUNG: '', NETZ_ZETTEL: '' },
+      { AUSLOESER: 'schedule', OFFENE_PRS: '', ROT_ZETTEL: '', NETZ_ZETTEL: '' },
     ];
     for (const env of faelle) {
       const { r, npm } = runner(env);
@@ -582,15 +613,17 @@ describe('Workflow materialien-nachzug.yml', () => {
   const yml = readFileSync(WORKFLOW, 'utf8');
 
   it('Takt, Eingaben, Concurrency, minimale Rechte, Timeout', () => {
-    expect(yml).toContain("- cron: '43 5 * * 1'");
+    expect(yml).toContain("- cron: '43 2 * * 1'");
     expect(yml).toMatch(/workflow_dispatch:\n\s+inputs:\n\s+quellen:/);
     expect(yml).toMatch(/trockenlauf:[\s\S]*?type: boolean/);
     expect(yml).toMatch(/concurrency:\n\s+group: materialien-nachzug\n\s+cancel-in-progress: false/);
     expect(yml).toMatch(/^permissions: \{\}$/m);
     expect(yml).toMatch(/permissions:\n\s+contents: write\n\s+pull-requests: write\n[\s\S]*?actions: write\n[\s\S]*?issues: write\n/);
-    expect(yml).toContain('timeout-minutes: 210');
-    expect(yml).toMatch(/name: Nachzug \+ Rauschschutz\n\s+id: lauf\n(?:\s+#.*\n)*\s+timeout-minutes: 190\n/);
-    expect(MWST_LADEN_BIS_MINUTE).toBeLessThan(190);
+    expect(yml).toContain('timeout-minutes: 300');
+    expect(yml).toMatch(/name: Nachzug \+ Rauschschutz\n\s+id: lauf\n(?:\s+#.*\n)*\s+timeout-minutes: 270\n/);
+    expect(MWST_LADEN_BIS_MINUTE).toBeLessThan(270);
+    expect(MWST_LADEN_BIS_MINUTE).toBeGreaterThanOrEqual(190 + 30); // Bedarf eines Vollabrufs samt Reserve
+    expect(300).toBeLessThan(360); // GitHub-Grenze je Job
     expect(zweig(stufe(yml, 'Nachzug + Rauschschutz'))).toContain('npm run materialien:nachzug -- --datum=');
   });
 
@@ -645,19 +678,20 @@ describe('Workflow materialien-nachzug.yml', () => {
     const log = join(dir, 'log');
     writeFileSync(join(dir, 'gh'), `#!/usr/bin/env bash
 echo "gh $*" >> "${log}"
-if [ "$1 $2" = "pr list" ]; then printf 'feat/x\\nchore/materialien-nachzug-2026-10-05\\n'; fi
-case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=alarm:materialien-nachzug&'*) echo 23 ;; esac
+if [ "$1 $2" = "pr list" ]; then printf 'feat/x 2026-10-01\\nchore/materialien-nachzug-2026-10-05 2026-10-05\\n'; fi
+case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=alarm:materialien-nachzug&'*) echo 23 ;; *'labels=alarm:materialien-nachzug,${RUECKSTELL_LABEL}&'*) echo 24 ;; esac
 `);
-    writeFileSync(join(dir, 'npm'), `#!/usr/bin/env bash\necho "npm $* | $AUSLOESER | $ROT_ZETTEL | $NETZ_ZETTEL | $OFFENE_KOEPFE" >> "${log}"\n`);
+    writeFileSync(join(dir, 'npm'), `#!/usr/bin/env bash\necho "npm $* | $AUSLOESER | $ROT_ZETTEL | $RUECKSTELLUNG | $NETZ_ZETTEL | $OFFENE_PRS" >> "${log}"\n`);
     for (const n of ['gh', 'npm']) chmodSync(join(dir, n), 0o755);
     const r = fahreSchritt(yml, 'Nachzug + Rauschschutz', { PATH: `${dir}:${process.env.PATH}`, QUELLEN: '', AUSLOESER: 'schedule', DATUM: '2026-10-12', GITHUB_REPOSITORY: 'o/r' });
     expect(r.status).toBe(0);
     const z = readFileSync(log, 'utf8').trim().split('\n');
-    expect(z[0]).toMatch(/^gh pr list --state open --limit \d+ --json headRefName /);
+    expect(z[0]).toMatch(/^gh pr list --state open --limit \d+ --json headRefName,createdAt --jq \.\[\]\|\.headRefName\+" "\+\.createdAt\[0:10\]$/);
     expect(z[1]).toBe(`gh api repos/o/r/issues?labels=${ROT_ZETTEL_LABEL}&state=open&creator=github-actions%5Bbot%5D -q [.[]|select(.pull_request|not)][0].number // empty`);
-    expect(z[2]).toBe(`gh api repos/o/r/issues?labels=${NETZ_ZETTEL_LABEL}&state=open&creator=github-actions%5Bbot%5D -q [.[]|select(.pull_request|not)][0].number // empty`);
-    expect(z[3]).toBe('npm run materialien:nachzug -- --datum=2026-10-12 --quellen= | schedule | 23 | 17 | feat/x');
-    expect(z[4]).toBe('chore/materialien-nachzug-2026-10-05');
+    expect(z[2]).toContain(`labels=${ROT_ZETTEL_LABEL},${RUECKSTELL_LABEL}&state=open&creator=github-actions%5Bbot%5D `);
+    expect(z[3]).toBe(`gh api repos/o/r/issues?labels=${NETZ_ZETTEL_LABEL}&state=open&creator=github-actions%5Bbot%5D -q [.[]|select(.pull_request|not)][0].number // empty`);
+    expect(z[4]).toBe('npm run materialien:nachzug -- --datum=2026-10-12 --quellen= | schedule | 23 | 24 | 17 | feat/x 2026-10-01');
+    expect(z[5]).toBe('chore/materialien-nachzug-2026-10-05 2026-10-05');
     expect(yml).toMatch(/AUSLOESER: \$\{\{ github\.event_name \}\}/);
     expect(zweig(stufe(yml, 'PR eröffnen'))).toContain(`branch="${NACHZUG_ZWEIG_PRAEFIX}\${DATUM}"`);
   });
@@ -671,11 +705,13 @@ case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=ala
       const r = fahreSchritt(yml, 'Störungs-Zettel pflegen', { PATH: `${dir}:${process.env.PATH}`, AKTION: aktion, NR: '17', STOERUNG: 'estv-mwst: x', RUN_URL: 'https://x/1' });
       return { status: r.status, out: r.stdout, aufrufe: existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n') : [] };
     }
-    it('Stufe läuft genau bei gesetzter Aktion, mit github.token', () => {
-      const zeilen = yml.split('\n');
-      const i = zeilen.findIndex((z) => z.includes('- name: Störungs-Zettel pflegen'));
-      expect(zeilen[i + 1]).toBe("        if: steps.lauf.outputs.zettel != '' && !inputs.trockenlauf");
-      expect(zeilen[i + 3]).toContain('GH_TOKEN: ${{ github.token }}');
+    it('M3: Stufe läuft nach dem PR und auch, wenn er scheitert; scheitert sie selbst, ist der Abruf schon gelandet und der Lauf rot', () => {
+      const namen = [...yml.matchAll(/- name: (.+)$/gm)].map((m) => m[1].split(' ')[0]);
+      expect(namen.indexOf('Störungs-Zettel')).toBeGreaterThan(namen.indexOf('PR'));
+      expect(namen.indexOf('Bei')).toBeGreaterThan(namen.indexOf('Störungs-Zettel'));
+      const s = schritt(yml, 'Störungs-Zettel pflegen');
+      expect(s).toContain("        if: ${{ !cancelled() && steps.lauf.outputs.zettel != '' && !inputs.trockenlauf }}\n");
+      expect(s).toContain('GH_TOKEN: ${{ github.token }}');
     });
     it('anlegen ⇒ Label + Zettel mit Label; kommentieren ⇒ Kommentar auf #NR; schliessen ⇒ close #NR', () => {
       const a = zettel('anlegen');
@@ -684,7 +720,7 @@ case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=ala
       expect(a.aufrufe[1]).toBe(`gh issue create --label ${NETZ_ZETTEL_LABEL} --title`);
       const k = zettel('kommentieren').aufrufe;
       expect(k).toHaveLength(1);
-      expect(k[0]).toMatch(/^gh issue comment 17 --body Weiterhin gestört am \d{4}-\d{2}-\d{2}, das Übrige läuft weiter: estv-mwst: x\. Lauf: https:\/\/x\/1$/);
+      expect(k[0]).toMatch(/^gh issue comment 17 --body Weiterhin nicht nachgeführt am \d{4}-\d{2}-\d{2}: estv-mwst: x\. Lauf: https:\/\/x\/1$/);
       expect(zettel('schliessen').aufrufe[0]).toBe('gh issue close 17 --reason completed');
     });
     it('FAIL-SAFE: Anlegen/Kommentieren scheitert ⇒ rot; Schliessen scheitert ⇒ Warnung; unbekannte Aktion ⇒ rot', () => {
@@ -757,10 +793,28 @@ case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=ala
       expect(a.status).toBe(0);
       expect(a.aufrufe[1]).toBe(`gh label create ${ROT_ZETTEL_LABEL} --color D93F0B`);
       expect(a.aufrufe[2]).toBe(`gh issue create --label ${ROT_ZETTEL_LABEL} --title`);
-      const b = zweig(stufe(yml, ROT));
-      expect(b).toContain('Nach Reparatur: workflow_dispatch; ein grüner Lauf schliesst den Zettel.');
       const k = fahre(ROT, { ROT: 'Widerspruch seco' }, 0, '41');
       expect(k.aufrufe[1]).toMatch(/^gh issue comment 41 --body Lauf ROT am \d{4}-\d{2}-\d{2}: Widerspruch seco; Der nächste geplante Lauf versucht es wieder/);
+    });
+    it('M2: Rückstell-Label nur, wenn ein begonnener MWST-Abruf am Defekt verloren ging; sonst weg oder unverändert', () => {
+      const label = (env: Record<string, string>, offen = '41') =>
+        fahre(ROT, env, 0, offen).aufrufe.filter((a) => a.startsWith('gh issue edit')).map((a) => a.replace(`-label ${RUECKSTELL_LABEL}`, ''));
+      const setzt = ['gh issue edit 41 --add'], entfernt = ['gh issue edit 41 --remove'];
+      expect(label({ LAUF: 'failure', MWST: 'begonnen' })).toEqual(setzt);
+      expect(label({ LAUF: 'cancelled', MWST: 'begonnen' })).toEqual(setzt);
+      expect(label({ MWST: 'widerspruch', PR: 'success' })).toEqual(setzt);
+      expect(label({ MWST: 'geladen', TORE: '1', PR: 'failure' })).toEqual(setzt);
+      // gh, npm ci, andere Quelle: MWST nie begonnen ⇒ Label unverändert
+      expect(label({ LAUF: 'failure', MWST: '', RUECKSTELLUNG: '41' })).toEqual([]);
+      expect(label({ LAUF: 'skipped' })).toEqual([]);
+      // PR-Schritt: erst beim zweiten roten Lauf in Folge
+      expect(label({ MWST: 'geladen', TORE: '0', PR: 'failure' }, '')).toEqual([]);
+      expect(label({ MWST: 'geladen', TORE: '0', PR: 'failure' })).toEqual(setzt);
+      // geladen und gelandet, rot aus anderem Grund (Entwurf mit roten Toren, Zettel-Stufe): Rückstellung endet
+      expect(label({ MWST: 'geladen', TORE: '1', PR: 'success', RUECKSTELLUNG: '41' })).toEqual(entfernt);
+      expect(label({ MWST: 'geladen', TORE: '0', PR: 'success' })).toEqual([]);
+      for (const k of ['PR: ${{ steps.pr.outcome }}', 'MWST: ${{ steps.lauf.outputs.mwst }}', 'RUECKSTELLUNG: ${{ steps.lauf.outputs.rueckstellung }}']) expect(schritt(yml, ROT)).toContain(k);
+      expect(schritt(yml, 'PR eröffnen')).toMatch(/^\s+id: pr$/m);
     });
     it('FAIL-SAFE: Pflege scheitert ⇒ rot; Schliessen scheitert ⇒ Warnung', () => {
       expect(fahre(ROT, { LAUF: 'failure' }, 1).status).toBe(1);

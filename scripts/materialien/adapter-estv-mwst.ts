@@ -383,11 +383,11 @@ export function istFehlerSeite(urlEffective: string, html: string): boolean {
 const ESTV_MWST_TIMEOUT_MS = 60_000;
 
 /** Höflicher GET; Content-Type-Arbiter + Mindestlänge (Soft-404, §Skill). */
-export async function ladeSeite(url: string, fetchImpl?: typeof fetch): Promise<string> {
+export async function ladeSeite(url: string, fetchImpl?: typeof fetch, versuche?: number): Promise<string> {
   const res = await fetchMitWiederholung(
     url,
     { headers: { 'User-Agent': ESTV_MWST_USER_AGENT, Accept: 'text/html' } },
-    { fetchImpl, timeoutMs: ESTV_MWST_TIMEOUT_MS },
+    { fetchImpl, timeoutMs: ESTV_MWST_TIMEOUT_MS, versuche },
   );
   const ct = res.headers.get('content-type') ?? '';
   if (!res.ok) {
@@ -412,11 +412,12 @@ export async function pruefeKurzUrl(
   url: string,
   erwartetePublicationId: string,
   fetchImpl?: typeof fetch,
+  versuche?: number,
 ): Promise<void> {
   const res = await fetchMitWiederholung(
     url,
     { headers: { 'User-Agent': ESTV_MWST_USER_AGENT }, redirect: 'manual' },
-    { fetchImpl },
+    { fetchImpl, versuche },
   );
   // 302-Body IMMER freigeben — ein unkonsumierter Body blockiert den undici-Connection-Pool
   // (live diagnostiziert 4.7.2026: Crawl hing deterministisch an der 3. Kurz-URL).
@@ -455,10 +456,34 @@ export interface MwstPortion {
   zeitUm?: () => boolean;
   /** Störung an einer Publikation (übersprungen, bleibt offen). */
   gestoert?: (id: string, grund: string) => void;
+  /** Programmfehler an einer Publikation: sie bleibt offen, der Lauf wird rot, die übrigen landen.
+   *  Ohne diesen Empfänger bricht der Abruf ganz ab. */
+  defekt?: (id: string, grund: string) => void;
 }
 
-/** Nach so vielen gestörten Publikationen hintereinander gilt der Server als gestört: Rest bleibt offen. */
-const MAX_STOERUNGEN_IN_FOLGE = 5;
+/** Je so viele Störungen hintereinander wird gefragt, ob der Server überhaupt noch antwortet. */
+const STOERUNGEN_BIS_PROBE = 5;
+
+/**
+ * Toter Server oder nur gestörte Publikationen? Alle fünf Störungen hintereinander ein Versuch je Menü:
+ * antwortet keines, hören wir auf (höflich, früh); antwortet eines, geht es weiter, sonst hielte ein
+ * gestörter Bereich (22 am Stück) die gesunden dauerhaft auf (Gegenprüfung #1486, M1).
+ */
+export async function weiterNachStoerung(inFolge: number, opt: Pick<CrawlOptionen, 'fetchImpl'> = {}, hole = <T>(f: () => Promise<T>): Promise<T> => f()): Promise<boolean> {
+  if (inFolge === 0 || inFolge % STOERUNGEN_BIS_PROBE !== 0) return true;
+  for (const bereich of ESTV_MWST_BEREICHE) {
+    try {
+      await hole(() => ladeSeite(menuUrl(bereich), opt.fetchImpl, 1));
+      return true;
+    } catch (e) {
+      if (!istStoerung(e)) throw e;
+    }
+  }
+  return false;
+}
+
+/** Solange die Störung anhält, nur noch ein Versuch je Abruf (sonst vier): weniger Last, weniger Wartezeit. */
+export const versucheNach = (inFolge: number): number | undefined => (inFolge >= STOERUNGEN_BIS_PROBE ? 1 : undefined);
 
 class ZeitUm extends Error {}
 
@@ -472,7 +497,8 @@ class ZeitUm extends Error {}
  * 34 von 48 Publikationen geladen, alles verworfen). Jede Publikation ist für sich vollständig, darum
  * darf ein Lauf nach ganzen Publikationen aufhören; was fehlt, steht in `offen` (nie halbe
  * Publikationen, nie still). Eine gestörte Publikation (istStoerung) wird übersprungen und in `offen`
- * hinten angestellt, damit sie die übrigen nicht aufhält.
+ * hinten angestellt, damit sie die übrigen nicht aufhält; aufgehört wird nur, wenn der Server nicht mehr
+ * antwortet (weiterNachStoerung).
  */
 export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = {}): Promise<AdapterErgebnis> {
   const warte = opt.warte ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
@@ -520,15 +546,15 @@ export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = 
     return hole(f);
   };
   let inFolge = 0;
+  let defekteInFolge = 0;
   for (const { id, bereich, eintrag } of plan) {
-    // Ein kurzer Rest wird immer ganz versucht: sonst käme hinter fünf dauerhaft Gestörten nichts mehr dran.
-    if (inFolge >= MAX_STOERUNGEN_IN_FOLGE && plan.length > 2 * MAX_STOERUNGEN_IN_FOLGE) break;
-    if (portion.zeitUm?.()) break;
+    if (portion.zeitUm?.() || !(await weiterNachStoerung(inFolge, opt, hole))) break;
+    let versuche = versucheNach(inFolge);
     try {
       // Kurz-URL-302 (Zweitsignal): Inventar-publicationId muss dem 302-Ziel entsprechen.
-      await holeSeite(() => pruefeKurzUrl(kurzUrl(bereich, eintrag.nummer), eintrag.publicationId, opt.fetchImpl));
+      await holeSeite(() => pruefeKurzUrl(kurzUrl(bereich, eintrag.nummer), eintrag.publicationId, opt.fetchImpl, versuche));
       // ToC (Drift-Arbiter + Ziffern-Baum + Substrat §2.2).
-      const tocHtml = await holeSeite(() => ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl));
+      const tocHtml = await holeSeite(() => ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl, versuche));
       const baum = parseTocBaum(tocHtml);
       // Alle Ziffern (Fedlex-Anker + Publiziert-am) — Concurrency 2 (Fahrplan §8: 1–2 + Delay;
       // jeder Worker wartet delayMs zwischen SEINEN Requests). Ergebnis-Reihenfolge = Baum-
@@ -544,8 +570,10 @@ export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = 
             const zifferHtml = await holeSeite(() => ladeSeite(
               `${urlBasis(bereich, eintrag.publicationId)}&componentId=${knoten.componentId}`,
               opt.fetchImpl,
+              versuche,
             ));
             ziffern[i] = { knoten, befund: parseZifferSeite(zifferHtml) };
+            versuche = undefined; // sie antwortet wieder: ein einzelner Aussetzer verwirft sie nicht
           } catch (e) {
             abbruch = true;
             throw e;
@@ -560,11 +588,18 @@ export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = 
       opt.substrat?.(`${bereich.tag}:${eintrag.nummer}`, tocHtml);
       geladen.set(id, { dok, kanten: ks });
       inFolge = 0;
+      defekteInFolge = 0;
       log(`  ${dok.id}: ${baum.knoten.length} Ziffern · ${ks.length} Kanten · Stand ${dok.stand} · drift ${dok.drift_token}${disambiguiert > 0 ? ` · ${disambiguiert} Fundstelle(n) disambiguiert (§2.1)` : ''}.`);
     } catch (e) {
       gescheitert.push(id);
       if (e instanceof ZeitUm) break;
-      if (!istStoerung(e)) throw e;
+      if (!istStoerung(e)) {
+        if (!portion.defekt) throw e;
+        portion.defekt(id, (e as Error).message);
+        // Scheitert das Programm an jeder Publikation, genügen fünf: weitere Abrufe wären umsonst.
+        if (++defekteInFolge >= STOERUNGEN_BIS_PROBE) break;
+        continue;
+      }
       inFolge++;
       portion.gestoert?.(id, (e as Error).message);
     }
@@ -595,7 +630,8 @@ export interface InventarEintrag {
  * Drift-Inventar für check:materialien-netz: 2 Menü-GETs + je Publikation 1 ToC-GET →
  * (id → ToC-Drift-Token). Kuratiert-bekannte übersprungen (wie der Voll-Crawl). Sequentiell,
  * Delay — robots-höflich (~51 GETs). Count-Gates wie der Voll-Crawl (werfen bei ROT). Eine einzelne
- * gestörte Publikation meldet `gestoert` und fehlt im Ergebnis; mehrere hintereinander werfen.
+ * gestörte Publikation meldet `gestoert` und fehlt im Ergebnis; antwortet der Server nicht mehr oder ist
+ * keine einzige lesbar, wirft es.
  */
 export async function inventarEstvMwst(opt: CrawlOptionen, gestoert: (id: string, grund: string) => void): Promise<Map<string, InventarEintrag>> {
   const warte = opt.warte ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
@@ -607,6 +643,7 @@ export async function inventarEstvMwst(opt: CrawlOptionen, gestoert: (id: string
   };
   const out = new Map<string, InventarEintrag>();
   let inFolge = 0;
+  let letzte: unknown;
   for (const bereich of ESTV_MWST_BEREICHE) {
     await pause();
     const menuHtml = await ladeSeite(menuUrl(bereich), opt.fetchImpl);
@@ -619,15 +656,17 @@ export async function inventarEstvMwst(opt: CrawlOptionen, gestoert: (id: string
       await pause();
       const id = mwstDokId(bereich.art, eintrag.nummer);
       try {
-        const tocHtml = await ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl);
+        const tocHtml = await ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl, versucheNach(inFolge));
         // tocDriftToken wirft bei leerem Baum (Struktur-Probe).
         out.set(id, { drift_token: tocDriftToken(tocHtml), publicationId: eintrag.publicationId, bereich, nummer: eintrag.nummer });
         inFolge = 0;
       } catch (e) {
-        if (!istStoerung(e) || ++inFolge >= MAX_STOERUNGEN_IN_FOLGE) throw e;
+        if (!istStoerung(e) || !(await weiterNachStoerung(++inFolge, opt))) throw e;
+        letzte = e;
         gestoert(id, (e as Error).message);
       }
     }
   }
+  if (out.size === 0) throw letzte;
   return out;
 }

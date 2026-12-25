@@ -1,12 +1,18 @@
 // Materialien-Nachzug über mehrere Montage (MONITOR 25.12.2026, Gegenprüfung #1486 F1/F2): echter
 // ESTV-MWST-Abruf gegen den Ersatz-Server, echter nachzug(), echte Zettel-Regeln. Bewiesen wird:
 //   E1 kein Vollabruf ohne NEUE Drift · E2 keine gestörte Publikation hält die übrigen auf ·
-//   E3 Störung = grün mit EINEM Zettel, Defekt = rot, nie still pausiert.
+//   E3 Störung = grün mit EINEM Zettel, Defekt = rot, nie still pausiert ·
+//   M2 Rückstellung nur nach verlorenem MWST-Abruf, ein kurzer Versuch je Woche, endet von selbst
+//   (die Regel fährt der echte Bash-Rumpf `zettel-rot` gegen ein Ersatz-gh).
+import { spawnSync } from 'node:child_process';
+import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { crawleEstvMwst, inventarEstvMwst } from '../../scripts/materialien/adapter-estv-mwst';
-import { echtesErgebnis, nachzug, netzZettelAktion, rotGrund, vorpruefung, type Werkzeuge } from '../../scripts/materialien/nachzug';
+import { echtesErgebnis, nachzug, netzZettelAktion, RUECKSTELL_LABEL, rotGrund, vorpruefung, type Werkzeuge } from '../../scripts/materialien/nachzug';
 import { offenerRest, serialisiereLauf } from '../../scripts/materialien/soft-law-zustand';
-import { mwstAntwort, type MwstZustand } from './materialien-ersatzserver';
+import { idVonPid, mwstAntwort, type MwstZustand } from './materialien-ersatzserver';
 
 // netz-retry wartet zwischen den Versuchen echt (3,5 s je toter Seite) — hier ohne Wartezeit.
 beforeAll(() => {
@@ -32,12 +38,38 @@ interface Woche extends Omit<MwstZustand, 'stand'> {
   ausloeser?: 'schedule' | 'workflow_dispatch';
   /** Der Bot-PR dieser Woche wird nicht gelandet. */
   prBleibtOffen?: boolean;
+  /** Der liegengebliebene Bot-PR landet vor diesem Lauf. */
+  prLandet?: boolean;
+  /** Lauf scheitert vor jedem Abruf (gh, npm ci). */
+  ghFehler?: boolean;
+  /** Das Anlegen des PR scheitert: der Abruf geht verloren. */
+  prFehler?: boolean;
+  /** Programmfehler an diesen Publikationen. */
+  defekt?: ReadonlySet<string>;
+  /** Snapshot bricht nach dem Abruf ab (Werkzeugdefekt), alles Geladene geht verloren. */
+  absturz?: boolean;
+}
+
+/** Rumpf `zettel-rot` gegen Ersatz-gh: was tut er mit dem Rückstell-Label? */
+function rueckstellungNach(zettelOffen: boolean, gestellt: boolean, env: Record<string, string>): boolean {
+  const dir = mkdtempSync(join(tmpdir(), 'mat-wo-'));
+  writeFileSync(join(dir, 'gh'), `#!/usr/bin/env bash\necho "$*" >> "${dir}/log"\nif [ "$1" = api ]; then echo "${zettelOffen ? 7 : ''}"; fi\nif [ "$1 $2" = "issue create" ]; then echo 7; fi\n`);
+  chmodSync(join(dir, 'gh'), 0o755);
+  const r = spawnSync('bash', [resolve(__dirname, '../../scripts/materialien/nachzug-stufen.sh'), 'zettel-rot'], {
+    encoding: 'utf8', env: { PATH: `${dir}:${process.env.PATH}`, GITHUB_REPOSITORY: 'o/r', RUN_URL: 'x', LAUF: 'success', ROT: '', TORE: '', PR: '', MWST: '', RUECKSTELLUNG: gestellt ? '7' : '', ...env },
+  });
+  expect(r.status, r.stdout + r.stderr).toBe(0);
+  const log = readFileSync(join(dir, 'log'), 'utf8');
+  if (log.includes(`issue edit 7 --add-label ${RUECKSTELL_LABEL}`)) return true;
+  return log.includes(`issue edit 7 --remove-label ${RUECKSTELL_LABEL}`) ? false : gestellt;
 }
 interface Bericht {
   /** Versuchte Publikationen und Abrufe beim Nachladen (ohne Netz-Prüfung). */
   versucht: number; abrufe: number;
   geladen: number; offen: number;
   pr: boolean; rot: boolean; zettel: string;
+  /** ESTV-MWST nach dem Lauf zurückgestellt. */
+  rueck: boolean;
 }
 class Brauche extends Error {
   readonly args: string[];
@@ -46,15 +78,26 @@ class Brauche extends Error {
 
 async function fahre(wochen: Woche[]): Promise<Bericht[]> {
   let head = '';
-  let prOffen = false, netzZettel = false, rotZettel = false;
+  let prOffen = '', netzZettel = false, rotZettel = false, rueck = false;
   const live = new Map<string, string>();
   const committet = new Map<string, string>(); // Stand je Dokument laut Manifest
   const out: Bericht[] = [];
   for (const [i, wo] of wochen.entries()) {
     for (const id of wo.neu ?? []) live.set(id, `${String(i + 1).padStart(2, '0')}.03.2026`);
     const ausloeser = wo.ausloeser ?? 'schedule';
-    if (vorpruefung(prOffen ? ['chore/materialien-nachzug-x'] : []) !== null) {
-      out.push({ versucht: 0, abrufe: 0, geladen: 0, offen: 0, pr: false, rot: rotZettel, zettel: '' });
+    const datum = new Date(Date.UTC(2027, 0, 4 + 7 * i)).toISOString().slice(0, 10);
+    const leer = { versucht: 0, abrufe: 0, geladen: 0, offen: 0, pr: false };
+    if (wo.prLandet) prOffen = '';
+    if (wo.ghFehler) {
+      rueck = rueckstellungNach(rotZettel, rueck, { LAUF: 'failure' });
+      rotZettel = true;
+      out.push({ ...leer, rot: true, zettel: '', rueck });
+      continue;
+    }
+    const ruht = vorpruefung([prOffen], datum);
+    if (ruht !== null) {
+      if (!rotZettel) netzZettel = true; // nachzug-run.ts: anlegen oder kommentieren
+      out.push({ ...leer, rot: rotZettel, zettel: rotZettel ? '' : ruht, rueck });
       continue;
     }
     // Netz-Prüfung in den Formen von check-materialien-netz.ts.
@@ -82,19 +125,24 @@ async function fahre(wochen: Woche[]): Promise<Bericht[]> {
     let snapshot: { stderr: string; zeilen: string } | null = null;
     const snapshotFahren = async (args: string[]): Promise<{ stderr: string; zeilen: string }> => {
       const stderr: string[] = [];
+      // Zeitbudget der CLI: hier 2 Abrufe je Minute (Vollabruf 194 Abrufe, echt rund 180 min).
+      const minuten = Number(args.find((a) => a.startsWith('--budget-minuten='))!.split('=')[1]);
       const e = await crawleEstvMwst({
         abgerufen: '2026-12-25', delayMs: 0, warte: async () => {},
         fetchImpl: (async (u: unknown) => {
           abrufe++;
           const k = /public\/(MI|MBI)\/\d+$/.exec(String(u));
           if (k) versucht.add(k[0]);
+          const pid = /publicationId=(\d+)&componentId/.exec(String(u))?.[1];
+          if (pid && wo.defekt?.has(idVonPid(pid))) return { ok: true, headers: null };
           return mwstAntwort(String(u), { ...wo, stand: live, weg: wo.weg || abrufe > (wo.ausfallNach ?? Infinity) });
         }) as typeof fetch,
       }, {
         zuerst: args.find((a) => a.startsWith('--zuerst='))?.slice(9).split(','),
         rest: offenerRest(head.split('\n').filter(Boolean).map((z) => JSON.parse(z) as { quelle?: string; offen?: string[] }), 'estv-mwst'),
-        zeitUm: () => abrufe >= (wo.budget ?? Infinity),
+        zeitUm: () => abrufe >= (wo.budget ?? minuten * 2),
         gestoert: (id, g) => stderr.push(`soft-law-snapshot NETZ: ${id}: ${g}`),
+        defekt: (id, g) => stderr.push(`soft-law-snapshot DEFEKT: ${id}: ${g}`),
       });
       geladen = e.dokumente.map((d) => d.id);
       const doks = geladen.filter((id) => live.get(id) !== committet.get(id)).map((id) => JSON.stringify({ typ: 'dok', id, status: 'gelistet' }));
@@ -108,7 +156,8 @@ async function fahre(wochen: Woche[]): Promise<Bericht[]> {
           if (skript === 'check:materialien-netz') return netz;
           if (skript === 'materialien:snapshot' && snapshot === null) throw new Brauche(args);
           schmutzig = true;
-          return { status: 0, ausgabe: skript === 'materialien:snapshot' ? snapshot!.stderr : '' };
+          if (skript !== 'materialien:snapshot') return { status: 0, ausgabe: '' };
+          return wo.absturz ? { status: 1, ausgabe: 'soft-law-snapshot ROT: UNIQUE constraint failed\n' } : { status: 0, ausgabe: snapshot!.stderr };
         },
         gitStatus: () => (schmutzig ? ' M bibliothek/register/soft-law-zustand.jsonl\n' : ''),
         zustandHead: () => head, zustandArbeitsbaum: () => head + (snapshot?.zeilen ?? ''),
@@ -116,27 +165,39 @@ async function fahre(wochen: Woche[]): Promise<Bericht[]> {
       };
     };
     // nachzug() ist synchron, der Abruf nicht: beim ersten Snapshot-Aufruf abrufen, dann neu fahren.
-    const lauf = () => nachzug('2026-12-25', null, werkzeuge(), ausloeser === 'schedule' && rotZettel);
+    const lauf = () => nachzug('2026-12-25', null, werkzeuge(), ausloeser === 'schedule' && rueck);
     let e;
     try { e = lauf(); } catch (x) {
       if (!(x instanceof Brauche)) throw x;
       snapshot = await snapshotFahren(x.args);
+      if (wo.absturz) {
+        expect(lauf).toThrow(/snapshot --quelle=estv-mwst rot/);
+        rueck = rueckstellungNach(rotZettel, rueck, { LAUF: 'failure', MWST: 'begonnen' });
+        rotZettel = true;
+        out.push({ ...leer, versucht: versucht.size, abrufe, rot: true, zettel: '', rueck });
+        continue;
+      }
       e = lauf();
     }
     const zettel = netzZettelAktion(e, netzZettel);
     if (zettel === 'anlegen') netzZettel = true;
     if (zettel === 'schliessen') netzZettel = false;
     const toreRot = e.status !== 'keine' && !!wo.toreRot;
-    const rot = rotGrund(e) !== '' || toreRot;
-    const pr = e.status !== 'keine' && !toreRot;
-    if (rot) rotZettel = true;
-    else if (echtesErgebnis(e)) rotZettel = false;
+    const rot = rotGrund(e) !== '' || toreRot || !!wo.prFehler;
+    const pr = e.status !== 'keine' && !toreRot && !wo.prFehler;
+    if (rot) {
+      rueck = rueckstellungNach(rotZettel, rueck, {
+        ROT: rotGrund(e), TORE: e.status === 'keine' ? '' : toreRot ? '1' : '0', PR: e.status === 'keine' ? 'skipped' : pr ? 'success' : 'failure',
+        MWST: e.widerspruch.includes('estv-mwst') ? 'widerspruch' : e.quellen.includes('estv-mwst') ? 'geladen' : '',
+      });
+      rotZettel = true;
+    } else if (echtesErgebnis(e)) rotZettel = rueck = false;
     if (pr) {
-      if (wo.prBleibtOffen) prOffen = true;
+      if (wo.prBleibtOffen) prOffen = `chore/materialien-nachzug-${datum} ${datum}`;
       head += snapshot!.zeilen;
       for (const id of geladen) if (live.has(id)) committet.set(id, live.get(id)!);
     }
-    out.push({ versucht: versucht.size, abrufe, geladen: geladen.length, offen: e.offen.length, pr, rot, zettel });
+    out.push({ versucht: versucht.size, abrufe, geladen: geladen.length, offen: e.offen.length, pr, rot, zettel, rueck });
   }
   return out;
 }
@@ -180,19 +241,28 @@ describe('Nachzug über sechs und mehr Wochen', () => {
     expect(spalte(b, 'pr')).toEqual([true, false, false, false, false, false]);
   });
 
-  it('alle Seiten umgebaut ⇒ fünf Versuche je Woche, kein PR je Woche; nach der Anpassung ein Vollabruf', async () => {
+  it('alle Seiten umgebaut ⇒ je Woche ein Versuch je Publikation (4 Abrufe), kein PR je Woche; nach der Anpassung ein Vollabruf', async () => {
     const b = await fahre([...wochen(6, { umgebaut: new Set(ALLE) }, { neu: [X] }), {}, {}]);
-    expect(spalte(b, 'versucht')).toEqual([5, 5, 5, 5, 5, 5, 48, 0]);
+    expect(spalte(b, 'versucht')).toEqual([48, 48, 48, 48, 48, 48, 48, 0]);
     expect(spalte(b, 'pr')).toEqual([true, false, false, false, false, false, true, false]);
     expect(b.some((x) => x.rot)).toBe(false);
   });
 
-  it('fünf gestörte hintereinander: Abbruch, aber hinten angestellt ⇒ der Rest wird im nächsten Lauf fertig', async () => {
-    const b = await fahre(wochen(6, { tot: new Set(ALLE.slice(0, 5)) }, { neu: ['ESTV-MWST-INFO-20'] }));
-    // Woche 1 beginnt mit der Drift, dann folgen fünf tote ⇒ Schluss.
-    expect(spalte(b, 'geladen')).toEqual([1, 42, 0, 0, 0, 0]);
-    expect(spalte(b, 'versucht')).toEqual([6, 47, 5, 5, 5, 5]);
-    expect(b.at(-1)).toMatchObject({ offen: 5, pr: false, rot: false, zettel: 'kommentieren' });
+  it('M1: fünf, zwölf oder ein ganzer Bereich hintereinander gestört ⇒ alle gesunden im selben Lauf, danach nur die gestörten', async () => {
+    for (const [n, abrufeDanach] of [[5, 52], [12, 82], [21, 120]]) {
+      const b = await fahre(wochen(6, { tot: new Set(ALLE.slice(0, n)) }, { neu: ['ESTV-MWST-BRANCHEN-INFO-05'] }));
+      expect(spalte(b, 'geladen'), `${n}`).toEqual([48 - n, 0, 0, 0, 0, 0]);
+      expect(spalte(b, 'versucht'), `${n}`).toEqual([48, n, n, n, n, n]);
+      expect(spalte(b, 'abrufe').slice(1), `${n}`).toEqual(Array<number>(5).fill(abrufeDanach));
+      expect(b.at(-1)).toMatchObject({ offen: n, pr: false, rot: false, zettel: 'kommentieren' });
+    }
+  });
+
+  it('M1: neue Änderung, während ein Bereich gestört ist ⇒ sofort geladen, auch wenn sie schon im Rest stand', async () => {
+    const tot = new Set(ALLE.slice(0, 21)), neu = ['ESTV-MWST-BRANCHEN-INFO-20'];
+    const b = await fahre([{ tot, neu: ['ESTV-MWST-BRANCHEN-INFO-05'], budget: 2 + 10 * 4 }, { tot }, { tot, neu }, { tot }]);
+    expect(spalte(b, 'offen')).toEqual([47, 21, 21, 21]);
+    expect(spalte(b, 'geladen')).toEqual([1, 26, 27, 0]);
   });
 
   it('ganze Quelle zwei Wochen weg, dann wieder da ⇒ kein Abruf, ein Zettel, dann ein Vollabruf', async () => {
@@ -224,15 +294,58 @@ describe('Nachzug über sechs und mehr Wochen', () => {
     expect(spalte(b, 'pr')).toEqual([true, true, false, false, false, false]);
   });
 
-  it('Werkzeugdefekt (Tore rot): kein Vollabruf je Woche, aber jeder Lauf rot, bis der dispatch nach der Reparatur grün ist', async () => {
-    const b = await fahre([{ neu: [X], toreRot: true }, {}, {}, {}, { ausloeser: 'workflow_dispatch' }, {}, {}]);
-    expect(spalte(b, 'versucht')).toEqual([48, 0, 0, 0, 48, 0, 0]);
-    expect(spalte(b, 'rot')).toEqual([true, true, true, true, false, false, false]);
+  // Ein kurzer Versuch: 30 min ⇒ hier 60 von 194 Abrufen (zwei Menüs, 14 ganze Publikationen, die 15. angefangen).
+  const KURZ = 60;
+
+  it('M2: einmaliger Fehler ausserhalb des MWST-Abrufs stellt nichts zurück ⇒ nächste Woche der volle Abruf', async () => {
+    const gh = await fahre([{ neu: [X], ghFehler: true }, {}, {}, {}]);
+    expect(spalte(gh, 'geladen')).toEqual([0, 48, 0, 0]);
+    expect(spalte(gh, 'rot')).toEqual([true, false, false, false]);
+    const pr = await fahre([{ neu: [X], prFehler: true }, {}, {}, {}]);
+    expect(spalte(pr, 'rueck')).toEqual([false, false, false, false]);
+    expect(spalte(pr, 'abrufe')).toEqual([194, 194, 0, 0]);
+    expect(spalte(pr, 'rot')).toEqual([true, false, false, false]);
   });
 
-  it('offener Bot-PR ⇒ kein Abruf und kein zweiter PR', async () => {
-    const b = await fahre([{ neu: [X], prBleibtOffen: true }, ...wochen(5, { neu: ['ESTV-MWST-INFO-05'] })]);
-    expect(spalte(b, 'abrufe')).toEqual([194, 0, 0, 0, 0, 0]);
-    expect(spalte(b, 'pr').filter(Boolean)).toHaveLength(1);
+  it('M2: Defekt im Abruf zwei Wochen, dann behoben ⇒ ein kurzer Versuch je Woche, Ende ohne Handlauf', async () => {
+    for (const art of ['absturz', 'toreRot'] as const) {
+      const b = await fahre([{ neu: [X], [art]: true }, { [art]: true }, {}, {}, {}, {}]);
+      expect(spalte(b, 'rot'), art).toEqual([true, true, false, false, false, false]);
+      expect(spalte(b, 'rueck'), art).toEqual([true, true, false, false, false, false]);
+      expect(spalte(b, 'abrufe').slice(0, 3), art).toEqual([194, KURZ, KURZ]);
+      expect(spalte(b, 'offen').slice(2), art).toEqual([34, 0, 0, 0]); // Rest in der Woche darauf, dann Ruhe
+      expect(b[2].geladen + b[3].geladen, art).toBe(48);
+      expect(spalte(b, 'abrufe').slice(4), art).toEqual([0, 0]);
+    }
+  });
+
+  it('M2: Dauerdefekt acht Wochen ⇒ jede Woche rot, genau ein kurzer Versuch', async () => {
+    const b = await fahre(wochen(8, { absturz: true }, { neu: [X] }));
+    expect(spalte(b, 'abrufe')).toEqual([194, ...Array<number>(7).fill(KURZ)]);
+    expect(b.every((x) => x.rot)).toBe(true);
+  });
+
+  it('M2: PR-Schritt dauerhaft kaputt ⇒ ab dem zweiten Mal nur kurze Versuche, kein wöchentlicher Vollabruf', async () => {
+    const b = await fahre([...wochen(5, { prFehler: true }, { neu: [X] }), {}, {}, {}]);
+    expect(spalte(b, 'abrufe')).toEqual([194, 194, KURZ, KURZ, KURZ, KURZ, expect.any(Number), 0]);
+    expect(spalte(b, 'rot')).toEqual([true, true, true, true, true, false, false, false]);
+    expect(b[6].offen).toBe(0);
+  });
+
+  it('Programmfehler an einer Publikation ⇒ die übrigen 47 landen, je Woche ein Versuch an ihr, rot bis zur Reparatur', async () => {
+    const b = await fahre([...wochen(6, { defekt: new Set([X]) }, { neu: ['ESTV-MWST-INFO-20'] }), {}, {}]);
+    expect(spalte(b, 'versucht')).toEqual([48, 1, 1, 1, 1, 1, 1, 0]);
+    expect(spalte(b, 'geladen')).toEqual([47, 0, 0, 0, 0, 0, 1, 0]);
+    expect(spalte(b, 'rot')).toEqual([true, true, true, true, true, true, false, false]);
+    expect(spalte(b, 'pr')).toEqual([true, false, false, false, false, false, true, false]);
+    expect(b.some((x) => x.rueck || x.zettel)).toBe(false);
+  });
+
+  it('Bot-PR vier Wochen offen ⇒ kein Abruf, kein zweiter PR, aber jede Woche sein Alter im Störungs-Zettel; nach der Landung geht es weiter', async () => {
+    const b = await fahre([{ neu: [X], prBleibtOffen: true }, ...wochen(4, { neu: ['ESTV-MWST-INFO-05'] }), { prLandet: true }, {}]);
+    expect(spalte(b, 'abrufe')).toEqual([194, 0, 0, 0, 0, 194, 0]);
+    expect(b.slice(1, 5).map((x) => /seit (\d+) Tagen/.exec(x.zettel)?.[1])).toEqual(['7', '14', '21', '28']);
+    expect(spalte(b, 'zettel').slice(5)).toEqual(['schliessen', '']);
+    expect(b.some((x) => x.rot)).toBe(false);
   });
 });
