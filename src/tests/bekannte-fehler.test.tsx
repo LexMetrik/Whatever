@@ -79,6 +79,12 @@ describe('WARNHINWEIS · Datendatei', () => {
     expect(text).toContain('Parteientschädigung von CHF 250–3300 (Art. 33 LTar)');
   });
 
+  it('RV-134: nennt für VS, Berufung im summarischen Verfahren ohne Endurteil, den richtigen Rahmen und den gezeigten Beginn', () => {
+    const { text } = BEKANNTE_FEHLER.prozesskosten.find((e) => e.fb === 'RV-134')!;
+    expect(text).toContain('gilt für die Parteientschädigung CHF 440–4400 (Art. 32 Abs. 2, 34 und 35 Abs. 1 LTar)');
+    expect(text).toContain('beginnt über CHF 2000 Streitwert erst bei CHF 550');
+  });
+
   it('jede Karten-id ist auf einer Seite verdrahtet (BekannteFehlerRahmen)', () => {
     const quellen = alleQuellen()
       .map((p) => ({ p: rel(p), q: liesOhneKommentare(p) }))
