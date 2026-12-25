@@ -34,10 +34,6 @@ const STAFFEL: BekannterFehler = {
   fb: 'RV-18',
   text: 'Staffeltarife mit Höchstbetrag oder Rundung werden falsch gerechnet (Deckel und Rundung).',
 };
-const VERZUGSZINS: readonly BekannterFehler[] = [
-  { fb: 'RV-29', text: 'Verzugszins: Zinsforderung bei Mahnung falsch gerechnet (Fall V6: Mahnung – kein Zins).' },
-  { fb: 'RV-80', text: 'Verzugszins: Zwischenrundung verschiebt das Ergebnis um bis zu ±5 Rappen.' },
-];
 
 export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {
   'notariat-grundbuch': [
@@ -73,11 +69,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-08', text: 'Stammesteilung über mehrere Generationen fehlt; Hinweis zu Art. 457 Abs. 3 ZGB nur bedingt.' },
     { fb: 'RV-29', text: 'Weitere offene Befunde der Erbteilung aus der Rechtslogik-Prüfung.' },
     { fb: 'RV-38', text: 'Überschuldeter Nachlass: negative Erb- und Pflichtteile ohne Warnung und ohne Hinweis auf die Ausschlagung (Art. 566 ZGB).' },
-  ],
-  verzugszins: VERZUGSZINS,
-  'inkasso-strecke': VERZUGSZINS,
-  teuerungsrechner: [
-    { fb: 'RV-29', text: 'Landesindex-Reihe (LIK) teilweise falsch; das Ergebnis kann abweichen.' },
   ],
   gewaehrleistung: [
     { fb: 'RV-77', text: 'Verjährung bei Plänen (Art. 371 Abs. 2 OR, lit. b; 5 Jahre) ist nicht abgebildet.' },

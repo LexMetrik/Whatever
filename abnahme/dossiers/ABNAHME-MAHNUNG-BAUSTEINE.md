@@ -104,7 +104,7 @@ Schema `mahnung` · Version 1.0.0 (Bauspezifikation or-vertragsvorlagen.md; OR-W
 - [ ] **abgenommen** (David)
 - **Norm:** Art. 102 Abs. 1 OR
 - **Aufnahme:** variante = "zahlung" UND NICHT (verfalltagVereinbart = true)
-- **Begründung (Protokoll):** Verzugseintritt durch Mahnung bei fälliger Verbindlichkeit; der ausdrückliche Satz stellt klar, dass die Zahlungsfrist kein Zuwarten mit den Verzugsfolgen bedeutet (Konsistenz mit dem Verzugszins-Rechner: Zins ab Erhalt der Mahnung).
+- **Begründung (Protokoll):** Verzugseintritt durch Mahnung bei fälliger Verbindlichkeit; der ausdrückliche Satz stellt klar, dass die Zahlungsfrist kein Zuwarten mit den Verzugsfolgen bedeutet (Konsistenz mit dem Verzugszins-Rechner: Zins ab dem Folgetag des Eintreffens).
 
 **Wortlaut:**
 

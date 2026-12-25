@@ -5,7 +5,7 @@ import { BetragsFeld } from '../BetragsFeld';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisBlock } from '../ErgebnisBlock';
 import { Field } from '../vorlagen/ui';
-import { BEGINN, DEFAULTS, GRUENDE, METHODEN, VZ_LINK_SPEC, type VzLink } from './verzugszinsTexte';
+import { BEGINN, DEFAULTS, GRUENDE, METHODEN, VZ_LINK_SPEC, satzAusFeld, satzInsFeld, type VzLink } from './verzugszinsTexte';
 import { datumOderStrich } from '../ui/datumText';
 import { teileWahl } from './schnellFormTexte';
 import { SchnellFormFuss } from './SchnellFormFuss';
@@ -64,8 +64,8 @@ export function VerzugszinsSchnellForm() {
           <BetragsFeld value={form.kapital ? String(form.kapital) : ''} onChange={(v) => set('kapital', Number(v) || 0)} className={inputNum} />
         </Field>
         <Field label="Zinssatz (%)">
-          <input type="number" inputMode="decimal" min={0} step={0.25} value={form.zinssatzProzent ?? 5}
-            onChange={(e) => set('zinssatzProzent', Number(e.target.value))} className={inputNum} />
+          <input type="number" inputMode="decimal" min={0} step={0.25} value={satzInsFeld(form.zinssatzProzent)}
+            onChange={(e) => set('zinssatzProzent', satzAusFeld(e.target.value))} className={inputNum} />
         </Field>
         <div className="@[16.5rem]:col-span-2">
           <Field label="Grundlage des Zinssatzes" hint={teileWahl(GRUENDE.find((g) => g.code === form.satzGrund)?.label ?? '').detail}>
@@ -74,16 +74,16 @@ export function VerzugszinsSchnellForm() {
             </select>
           </Field>
         </div>
-        <Field label="Verzugsbeginn">
+        <Field label="Verzugsbeginn" fehlt={ergebnis?.datumFehler?.verzugsbeginn}>
           <DatumsFeld value={form.verzugsbeginn} onChange={(v) => set('verzugsbeginn', v)} className="lc-input w-full" />
         </Field>
-        <Field label="Stichtag">
+        <Field label="Stichtag" fehlt={ergebnis?.datumFehler?.stichtag}>
           <DatumsFeld value={form.stichtag} onChange={(v) => set('stichtag', v)} className="lc-input w-full" />
         </Field>
         <div className="@[16.5rem]:col-span-2">
           <Field label="Art des Verzugsbeginns" hint={teileWahl(BEGINN.find((b) => b.code === form.beginnTyp)?.label ?? '').detail}>
             <select value={form.beginnTyp} onChange={(e) => set('beginnTyp', e.target.value as VerzugsbeginnTyp)} className="lc-input w-full">
-              {BEGINN.map((b) => <option key={b.code} value={b.code}>{teileWahl(b.label).name}</option>)}
+              {BEGINN.filter((b) => b.code !== 'anhebung').map((b) => <option key={b.code} value={b.code}>{teileWahl(b.label).name}</option>)}
             </select>
           </Field>
         </div>
@@ -110,7 +110,7 @@ export function VerzugszinsSchnellForm() {
 
       <SchnellFormFuss normverweise={ergebnis?.normverweise ?? []} hinweise={ergebnis?.warnungen.length ?? 0}
         annahmen={`Tageszählung «${teileWahl(METHODE_DEFAULT.label).name}», keine Teilzahlungen oder Satzänderungen (Art. 85 OR), keine Zins- oder Rentenforderung (Art. 105 OR)`}
-        rechnerZiel={rechnerZiel} rechnerName="Verzugszinsrechner" />
+        rechnerZiel={ergebnis?.status === 'ok' ? rechnerZiel : undefined} rechnerName="Verzugszinsrechner" />
     </div>
   );
 }

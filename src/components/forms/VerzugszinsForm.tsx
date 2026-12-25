@@ -9,7 +9,7 @@ import type {
 // Beschriftungen, Defaults und Link-Kodierung teilt sich dieses Formular mit der
 // Schnellform der Startseite (§5, W2·29-WERKBANK-START-UEBERARBEITUNG U2).
 import {
-  VERZUGSZINS_DISCLAIMER, METHODEN, GRUENDE, BEGINN, DEFAULTS, VZ_LINK_SPEC,
+  VERZUGSZINS_DISCLAIMER, METHODEN, GRUENDE, BEGINN, DEFAULTS, VZ_LINK_SPEC, satzAusFeld, satzInsFeld,
   type EreignisEingabe, type VzLink,
 } from './verzugszinsTexte';
 import type { PdfDocConfig } from '../../lib/pdf/pdfModel';
@@ -66,6 +66,8 @@ export function VerzugszinsForm() {
   const addRow = (typ: EreignisEingabe['typ']) => setRows((r) => [...r, mitId({ typ, datum: form.verzugsbeginn, wert: typ === 'teilzahlung' ? 1000 : 5 })]);
   const updateRow = (i: number, patch: Partial<EreignisEingabe>) => setRows((r) => r.map((row, j) => (j === i ? { ...row, ...patch } : row)));
   const removeRow = (i: number) => setRows((r) => r.filter((_, j) => j !== i));
+  // Art. 105 Abs. 1 OR: Zinsen, Renten und Schenkungen kennen nur die Anhebung als Beginn, andere Forderungen nie.
+  const waehleZinsforderung = (ja: boolean) => { setZinsforderung(ja); set('beginnTyp', ja ? 'anhebung' : 'mahnung'); };
   const ladeBeispiel = (s: State) => { setForm(s.form); setRows(s.rows.map(mitId)); setZinsforderung(s.zinsforderung); };
 
   // Live-Berechnung
@@ -78,7 +80,7 @@ export function VerzugszinsForm() {
     'Geschuldeter Betrag (CHF)': String(form.kapital),
     'Verzugsbeginn': `${form.verzugsbeginn} (${BEGINN.find((b) => b.code === form.beginnTyp)?.label ?? ''})`,
     'Stichtag': form.stichtag,
-    'Zinssatz (Start)': `${form.zinssatzProzent ?? 5} %`,
+    'Zinssatz (Start)': `${satzInsFeld(form.zinssatzProzent)} %`,
     'Tageszählung': METHODEN.find((m) => m.code === form.methode)?.label ?? '',
     ...(rows.length ? { 'Ereignisse': `${rows.length} (Teilzahlungen/Satzänderungen)` } : {}),
   };
@@ -102,7 +104,7 @@ export function VerzugszinsForm() {
       hauptlabel: 'Verzugszins (gesamt)',
       hauptwert: `CHF ${ergebnis.zinsTotalCHF}`,
       nebenwerte: [{ label: 'Total inkl. Kapital', wert: `CHF ${ergebnis.totalOffenCHF}` }],
-      kontext: `${form.zinssatzProzent ?? 5} % auf CHF ${form.kapital} für ${ergebnis.tageTotal} Tage (${datumOderStrich(ergebnis.ersterZinstag)} – ${datumOderStrich(ergebnis.stichtag)})`,
+      kontext: `${form.zinssatzProzent ?? 5} % auf CHF ${form.kapital} für ${ergebnis.tageTotal} Tage${ergebnis.tageTotal > 0 ? ` (${datumOderStrich(ergebnis.ersterZinstag)} – ${datumOderStrich(ergebnis.stichtag)})` : ''}`,
     } : undefined,
     sections: ergebnis ? [{ titel: 'Verzugszins (Art. 104 OR)', ergebnis }] : [],
     disclaimer: VERZUGSZINS_DISCLAIMER,
@@ -122,19 +124,19 @@ export function VerzugszinsForm() {
           <BetragsFeld value={form.kapital ? String(form.kapital) : ''} onChange={(v) => set('kapital', Number(v) || 0)} className={inputNum} placeholder="z. B. 10'000" />
         </Field>
         <Field label="Zinssatz (%)" hint="Default 5 % (Art. 104 Abs. 1 OR); z. B. ATSG 5 %, Steuern variabel">
-          <input type="number" inputMode="decimal" min={0} step={0.25} value={form.zinssatzProzent ?? 5} onChange={(e) => set('zinssatzProzent', Number(e.target.value))} className={inputNum} />
+          <input type="number" inputMode="decimal" min={0} step={0.25} value={satzInsFeld(form.zinssatzProzent)} onChange={(e) => set('zinssatzProzent', satzAusFeld(e.target.value))} className={inputNum} />
         </Field>
 
-        <Field label="Verzugsbeginn">
+        <Field label="Verzugsbeginn" hint={BEGINN.find((b) => b.code === form.beginnTyp)?.datum} fehlt={ergebnis?.datumFehler?.verzugsbeginn}>
           <DatumsFeld value={form.verzugsbeginn} onChange={(v) => set('verzugsbeginn', v)} className="lc-input" />
         </Field>
         <Field label="Art des Verzugsbeginns">
           <select value={form.beginnTyp} onChange={(e) => set('beginnTyp', e.target.value as VerzugsbeginnTyp)} className="lc-input">
-            {BEGINN.map((b) => <option key={b.code} value={b.code}>{b.label}</option>)}
+            {BEGINN.filter((b) => (b.code === 'anhebung') === zinsforderung || b.code === form.beginnTyp).map((b) => <option key={b.code} value={b.code}>{b.label}</option>)}
           </select>
         </Field>
 
-        <Field label="Stichtag (Berechnung bis)" hint="Zahlung / Urteilstag / heute">
+        <Field label="Stichtag (Berechnung bis)" hint="Letzter Zinstag, zählt mit: Zahlung / Urteilstag / heute" fehlt={ergebnis?.datumFehler?.stichtag}>
           <div className="flex gap-2">
             {/* A11y (HN-D6, Übergabe DK-Bericht): `Field` umschliesst hier ein `div`
                 (Datumsfeld + «heute»-Knopf) — ein `div` ist nicht beschriftbar, das
@@ -163,10 +165,10 @@ export function VerzugszinsForm() {
             {METHODEN.map((m) => <option key={m.code} value={m.code}>{m.label}</option>)}
           </select>
         </Field>
-        <Field label="Rückständige Zins-/Rentenforderung?">
+        <Field label="Zinsen, Renten, Unterhaltsbeiträge oder geschenkte Summe?">
           <Checkbox
             checked={zinsforderung}
-            onChange={setZinsforderung}
+            onChange={waehleZinsforderung}
             label="Ja – Verzinsung erst ab Betreibung/Klage (Art. 105 Abs. 1 OR)"
             className="pt-2"
           />
@@ -197,15 +199,15 @@ export function VerzugszinsForm() {
                   <option value="satzaenderung">Satzänderung (%)</option>
                 </select>
               </Field>
-              <Field label="Datum">
+              <Field label="Datum" fehlt={ergebnis?.datumFehler?.ereignisse[i]}>
                 <DatumsFeld value={row.datum} onChange={(v) => updateRow(i, { datum: v })} className="lc-input" />
               </Field>
               <Field label={row.typ === 'teilzahlung' ? 'Betrag (CHF)' : 'neuer Satz (%)'}>
                 {row.typ === 'teilzahlung' ? (
                   <BetragsFeld value={row.wert ? String(row.wert) : ''} onChange={(v) => updateRow(i, { wert: Number(v) || 0 })} className={inputNum} />
                 ) : (
-                  <input type="number" inputMode="decimal" min={0} step={0.25} value={row.wert}
-                    onChange={(e) => updateRow(i, { wert: Number(e.target.value) })} className={inputNum} />
+                  <input type="number" inputMode="decimal" min={0} step={0.25} value={satzInsFeld(row.wert)}
+                    onChange={(e) => updateRow(i, { wert: satzAusFeld(e.target.value) })} className={inputNum} />
                 )}
               </Field>
             </div>
@@ -236,8 +238,9 @@ export function VerzugszinsForm() {
           <ErgebnisAnzeige titel="Verzugszins (Art. 104 OR)" ergebnis={ergebnis} />
           {ergebnis.status === 'ok' && <VerzugszinsTimeline e={ergebnis} />}
           <BegruendungSlot ergebnis={ergebnis} />
-          <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
-            query={() => permalinkKodieren(VZ_LINK_SPEC, { ...form, rows: rows.map((r): EreignisEingabe => ({ typ: r.typ, datum: r.datum, wert: r.wert })), zinsforderung } as VzLink)} />
+          {/* Nur mit Ergebnis: ein Link trüge fehlende Angaben nicht und rechnete beim Öffnen mit Vorgabewerten. */}
+          {ergebnis.status === 'ok' && <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
+            query={() => permalinkKodieren(VZ_LINK_SPEC, { ...form, rows: rows.map((r): EreignisEingabe => ({ typ: r.typ, datum: r.datum, wert: r.wert })), zinsforderung } as VzLink)} />}
         </ErgebnisBlock>
       )}
     </div>
