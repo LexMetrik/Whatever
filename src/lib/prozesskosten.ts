@@ -826,7 +826,7 @@ export function schlichtungsbefund(
   if (frei.kostenlos) return { status: 'kostenlos', text: `Die Schlichtung ist hier kostenlos (${frei.norm}); ob sie stattfindet, ändert die Summe nicht.` };
   const allgemein = e.materie === 'allgemein';
   const gemeinsam = !nv && e.streitwertCHF >= VERZICHT_GRENZE_CHF;
-  const direkt = [...(allgemein ? ['Art. 5 oder 6'] : []), ...(gemeinsam ? ['Art. 8'] : [])].join(' oder ');
+  const direkt = allgemein ? (gemeinsam ? 'Art. 5, 6 oder 8' : 'Art. 5 oder 6') : gemeinsam ? 'Art. 8' : '';
   return { status: 'offen', text: [
     'Ob eine Schlichtung stattfindet, weiss der Rechner nicht; darum stehen beide Summen da. Grundsätzlich geht dem Gerichtsverfahren ein Schlichtungsversuch voraus (Art. 197 ZPO).',
     `Er entfällt ${allgemein ? 'unter anderem bei Klagen über den Personenstand, bei Kinderbelangen, in der Scheidung, bei der Auflösung einer eingetragenen Partnerschaft, ' : ''}bei bestimmten Klagen aus dem SchKG (z. B. ${allgemein ? 'Aberkennungsklage' : 'Kollokationsklage'}), bei einer Widerklage und wenn das Gericht eine Klagefrist gesetzt hat (Art. 198 ZPO).`,

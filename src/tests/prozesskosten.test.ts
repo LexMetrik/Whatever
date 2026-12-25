@@ -300,7 +300,7 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
     ['arbeit', 'ordentlich', 30_001, false, 'offen', /Art\. 197 ZPO.*Kollokationsklage/],
     ['arbeit', 'ordentlich', 0, true, 'offen', /Art\. 199 Abs\. 2 ZPO/],
     ['allgemein', 'vereinfacht', 20_000, false, 'offen', /Art\. 197 ZPO.*Kinderbelangen, in der Scheidung.*Aberkennungsklage.*Art\. 199 Abs\. 2 ZPO.*Art\. 5 oder 6 ZPO/],
-    ['allgemein', 'ordentlich', 100_000, false, 'offen', /gemeinsam darauf verzichten \(Art\. 199 Abs\. 1 ZPO\).*Art\. 5 oder 6 oder Art\. 8 ZPO/],
+    ['allgemein', 'ordentlich', 100_000, false, 'offen', /gemeinsam darauf verzichten \(Art\. 199 Abs\. 1 ZPO\).*Art\. 5, 6 oder 8 ZPO/],
     ['allgemein', 'ordentlich', 0, true, 'offen', /Art\. 198 ZPO/],
   ])('%s, %s, %i, nv=%s: %s', (materie, verfahren, sw, nv, status, text) => {
     for (const kanton of KANTONE) {
