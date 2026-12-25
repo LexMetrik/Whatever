@@ -42,7 +42,7 @@ export type MietInput = {
 
   // Form-/Nichtigkeitsprüfung (Wohn-/Geschäftsräume, Art. 266l–266o)
   amtlichesFormular?: boolean;       // Vermieterkündigung
-  familienwohnung?: boolean;
+  familienwohnung?: boolean;         // wirkt nur bei Objekt «wohnung» (Art. 266m/266n/273a)
   separateZustellung?: boolean;      // Art. 266n (Vermieter)
   zustimmungEhegatte?: boolean;      // Art. 266m (Mieterkündigung)
 
@@ -53,7 +53,7 @@ export type MietErgebnis = Berechnungsergebnis & {
   endtermin?: string;            // dd.MM.yyyy – wirksames Vertragsende
   endterminISO?: string;
   spaetesterZugang?: string;     // letzter rechtzeitiger Zustelltag für diesen Termin (Art. 78 OR)
-  verfehlterTermin?: string;     // falls Art. 266a Abs. 2 griff
+  verfehlterTermin?: string;     // Termin unmittelbar vor dem Ersatztermin (Art. 266a Abs. 2)
   zahlungsfristEnde?: string;    // Art. 257d Stufe 1
   anfechtungBis?: string;        // Art. 273 Abs. 1 (30 Tage ab Empfang)
   erstreckungBis?: string;       // Art. 273 Abs. 2 lit. a
