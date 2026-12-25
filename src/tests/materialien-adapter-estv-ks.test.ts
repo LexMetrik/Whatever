@@ -328,6 +328,11 @@ describe('vergibIds — nebeneinander gelistete Fassungen (KS 37A, 37, 5a)', () 
   it('der Versions-Key bleibt, auch wenn die alte Fassung verschwindet', () => {
     expect(ids([A2026], new Map([...bekannt, ['ESTV-KS-DBG-37A-V2026', A2026.roh.dateiname]]))).toEqual({ [A2026.roh.dateiname]: 'ESTV-KS-DBG-37A-V2026' });
   });
+  it('Träger laut Manifest ist die jüngere Fassung ⇒ sie behält den Key, die ältere bekommt den Versions-Key', () => {
+    expect(ids([A2018, A2026], new Map([['ESTV-KS-DBG-37A', A2026.roh.dateiname]]))).toEqual({
+      [A2026.roh.dateiname]: 'ESTV-KS-DBG-37A', [A2018.roh.dateiname]: 'ESTV-KS-DBG-37A-V2018',
+    });
+  });
   it('ein kuratierter Key deckt nur seine Fassung — die andere wird nicht still übersprungen', () => {
     expect(ids([K2020, K2012, F2026, F2022])).toEqual({
       [K2020.roh.dateiname]: 'ESTV-KS-DBG-37', [K2012.roh.dateiname]: 'ESTV-KS-DBG-37-V2012',

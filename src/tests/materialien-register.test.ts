@@ -171,6 +171,18 @@ describe('Tor 2 — committetes Manifest == frischer Build (Merge-Modell §2.7, 
     expect(shaEintrag({ ...bsGr, stand: '2026-04-01' })).not.toBe(shaEintrag(bsGr));
   });
 
+  it('kuratierte Einträge mit neuerer Fassung nennen sie; Datum und Link stimmen mit dem Bestand überein', () => {
+    const { materialien } = baueMaterialManifest('2026-12-25');
+    const mit = materialien.filter((m) => m.neuereFassung);
+    expect(mit.map((m) => [m.key, m.nummer, m.stand])).toEqual([['ESTV-KS-DBG-5A', 'Nr. 5a · Version 01.02.2022', '2022-02-01']]);
+    const register = JSON.parse(readFileSync('public/materialien/register.json', 'utf8')) as { materialien: { key: string; stand: string; quelleUrl: string }[] };
+    const neu = register.materialien.find((m) => m.key === 'ESTV-KS-DBG-5A-V2026')!;
+    expect(mit[0].neuereFassung).toEqual({ stand: neu.stand, quelleUrl: neu.quelleUrl });
+    // Vollständig: keine jüngere Versions-Fassung eines kuratierten Eintrags ohne Hinweis.
+    const jung = MATERIAL_REGISTER.filter((k) => register.materialien.some((m) => m.key.startsWith(`${k.key}-V`) && m.stand > k.stand));
+    expect(jung.map((k) => k.key)).toEqual(['ESTV-KS-DBG-5A']);
+  });
+
   it('Register-sha: Feldgrenze ist eindeutig, kein Trenner-Kollisions-Paar (Delta-Prüfung PR #814)', () => {
     // Rot-Beweis des Prüfers: ein blosses Leerzeichen als Feld-Trenner schliesst die
     // Feldgrenze nicht — `titel:'A B', nummer:'N'` und `titel:'A', nummer:'B N'`

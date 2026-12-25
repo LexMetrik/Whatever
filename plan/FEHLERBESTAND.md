@@ -43,18 +43,18 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 
 | Bereich | R | N | S | Zeilen |
 |---|---:|---:|---:|---:|
-| 1 Bundestext und Bundesmaterialien | 88 | 1 | 0 | 89 |
+| 1 Bundestext und Bundesmaterialien | 89 | 1 | 0 | 90 |
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
 | 5 Rechner und Vorlagen | 107 | 23 | 0 | 130 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 38 | 39 |
-| **gesamt** | **251** | **111** | **38** | **400** |
+| **gesamt** | **252** | **111** | **38** | **401** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
-## 1 · Bundestext und Bundesmaterialien (89 Zeilen)
+## 1 · Bundestext und Bundesmaterialien (90 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -147,6 +147,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | B-87 | R | Synopse: Scheinunterschiede und -«entfallen» (SSV 116, «…»/Trennzeichen u. a. BetmKV/FDV 82, BankG 1b, ELV 16cbis Kennung, OR Übergangsbest.@1.1.2022 verschoben; die beiden letzten zeigt der Leser nicht); Anhang-Änderungen (NBV, ChemRRV) und 39 künftige Daten ohne Manifestation (VEV 15.1.2027) fehlen | Entstehungs-Shards | ja | – | GP E0 24.12.2026 |
 | B-88 | R | Bundestext (Vorbestand): ZEMIS-V Anh. 1 zwei Kopfzeilen fehlen; Formelvariablen AsylV 2 27a/31 klein; Absatzzahl doppelt (u. a. ZGB 124e, AIG 59, AsylG 91); Tabellenköpfe VTS Anh. 9/10, RDV Anh. 3, BPV Anh. 1; VRV 96 ohne Klammerverweis; Deep-Links KKV 126_z__2 ungeprüft | Snapshots Bund | ja (zu prüfen) | – | GP E0 24.12.2026 |
 | B-89 | R | ESTV-Kreisschreiben: Fassungen desselben KS nebeneinander erhielten denselben Schlüssel; Abruf brach ab (KS 37A 2018/2026) oder überging die zweite Fassung still (KS 5a vom 22.12.2026, KS 37 vom 22.7.2013); KS 51 fehlte | scripts/materialien/adapter-estv-ks.ts | erledigt mit MONITOR-PR 25.12.2026 (vergibIds, 4 Dokumente nachgezogen); B-15 (Ersetzt-Kennzeichnung) bleibt | – | #1440, Läufe 42633394555, 43880908675 |
+| B-90 | R | Kuratierter Eintrag KS 5a (Umstrukturierungen) gegen die Fassung vom 22.12.2026 nachführen: er steht auf Fassung 1.2.2022 und ist seit 25.12.2026 so beschriftet, mit Link zur neueren; diese hat keinen Bezug zum FusG | src/lib/materialien/register.ts (ESTV-KS-DBG-5A) | ja | – | GP #1486 25.12.2026 |
 
 ## 2 · Kantonstext (24 Zeilen)
 
@@ -485,7 +486,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | S-38 | S | Tarif-Tore blind: verfahrensart-tarife.ts fehlt in inventar-kanton.ts (check:tarif-drift); check:ui-normzitate liest src/data/tarif nicht; AR-Satz «vorsorgliche Massnahmen» ungetestet (prozesskosten.test.ts:1155) | scripts/normtext/inventar-kanton.ts | ja | – | Session 24.12.2026 |
 | S-39 | S | e2e/leser-klapp-sonde.e2e.ts:128 in der Nacht rot (Lauf 42595516926, 9.11.); Soll: Wurzel klären | e2e/ | erledigt E0-BROWSER-NACHT (PR folgt): `useStickAusgleich` scrollte am Seitenanfang | – | Session 24.12.2026 |
 | S-45 | S | Prozess-Lücken 25.12.: `gegenpruefung-register.md` wächst am Dateiende, darum landen quittierte PRs nur einzeln (Soll: Zeile an sortierter Stelle oder Datei je PR); `pr-schutz.ts` überspringt still, wenn `gh` scheitert; Merge-Queue-Stillstand ohne Alarm; Fedlex-Skripte nehmen das lokale Rechnerdatum (Zeitzonenrand); `waechter.yml`-PATCH nie gegen GitHub gelaufen; korpus-werkstatt verlangt `n/a`-Trailer (methodology/normtext.md:176, SKILL.md:287, tools/verifikation.md:169) | scripts/gegenpruefung/, scripts/ci/pr-schutz.ts, .claude/skills/korpus-werkstatt/ | ja | – | Session 25.12.2026 |
-| S-46 | S | Materialien-Nachzug: ESTV-MWST-Vollabruf braucht über zwei Stunden, Schritt-Timeout 110 min verwarf alles und pausierte alle Quellen; blinde Quelle nur Warnung im grünen Lauf | scripts/materialien/nachzug.ts | erledigt mit MONITOR-PR 25.12.2026 (Portionen, `offen`; gestörte Quelle blockiert andere nicht, meldet sich per Zettel) | – | #1440, Lauf 43880908675 |
+| S-46 | S | Materialien-Nachzug: ESTV-MWST-Vollabruf braucht über zwei Stunden, Schritt-Timeout 110 min verwarf alles und pausierte alle Quellen; blinde Quelle nur Warnung im grünen Lauf | scripts/materialien/nachzug.ts | erledigt mit MONITOR-PR 25.12.2026 (Rest als `offen`; Störung: grün mit Zettel; Defekt: rot, nur ESTV-MWST zurückgestellt) | – | #1440, Lauf 43880908675 |
 | N10-02 | S | Nachtrag 10.10.: Merge-Treiber regen für daten-manifest.json behält die EIGENE Seite → nach main-Nachzug eines Daten-PR alter Manifest-Stand (60511 statt 60527 Artikel), check:datenhaltung rot; Hand-Regeneration datenhaltung:manifest + Nach-Verdikt. Wurzel-Fix: Treiber lässt Generator laufen oder Manifest fällt aus dem Hash (gleiche Wurzel wie 2026-09-30-serielle-landung-daten-manifest-json-…) | #1231/#1232/#1233/#1295/#1303 (4.10.) | ja (laut Posten; Zahlen 4.10., vor Bau neu messen) | – | 2026-10-04-merge-treiber-regen-fuer-daten-manifest-json-behaelt-die-eig |
 | N10-03 | S | Nachtrag 10.10.: fünf Werkzeug-/Tor-Defekte aus dem EINGANG 5.–7.10.: (1) tor-schutz.py Quote-Split (Diff 5260e0118), gate-stopp.py, tor-paritaet (GP #1323), Streich-Runde; (2) Rückbau nach Umstieg (flaechenZeile, trendZeile, Rotation, ci.yml:70); (3) **Vorrang:** check-merge-schutz.ts:43 git diff mit Rename-Erkennung — Risiko-Datei auf Nicht-Risiko-Pfad verschoben fällt aus dem Tor, Fix --no-renames wie kern.ts; (4) Daten-Cache-Bruch nach Deploy: Inhalts-Hash je public-Datei statt Deploy-SHA (#1349 verworfen); (5) check:fachaenderung liest PR-Titel aus dem Ereignis, Re-run nach Titelkorrektur bleibt rot → live per API holen | scripts/check-merge-schutz.ts:43; scripts/check-fachaenderung.ts; vercel.json; src/lib/ladeJson.ts | ja (laut Posten, Stand 8.10.) | ja: Posten 8.10. «PLAN_BUCHUNG_TOKEN steht noch in den GitHub-Secrets … Löschen ist Davids Handgriff» | 2026-10-08-werkzeug-defekte-eingang |
 

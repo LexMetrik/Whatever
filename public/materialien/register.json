@@ -9,7 +9,7 @@
       "doktyp": "kreisschreiben",
       "doktypLabel": "Kreisschreiben",
       "titel": "Umstrukturierungen",
-      "nummer": "Nr. 5a",
+      "nummer": "Nr. 5a · Version 01.02.2022",
       "rechtsgebiet": "steuern",
       "sprache": "de",
       "status": "nur-live-link",
@@ -20,7 +20,11 @@
         "DBG",
         "FUSG"
       ],
-      "hinweis": "Verlinkt das amtliche ESTV-Verzeichnis; der Direkt-PDF-Pfad wechselt bei Revision. Dokument über Nummer/Stand identifizieren."
+      "hinweis": "Verlinkt das amtliche ESTV-Verzeichnis; der Direkt-PDF-Pfad wechselt bei Revision. Dokument über Nummer/Stand identifizieren.",
+      "neuereFassung": {
+        "stand": "2026-12-22",
+        "quelleUrl": "https://www.estv.admin.ch/dam/de/sd-web/wojHNykY8Rwh/1-005a-DVS-2026-de.pdf"
+      }
     },
     {
       "key": "ESTV-KS-DBG-37",
