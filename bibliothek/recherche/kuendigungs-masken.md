@@ -172,7 +172,7 @@ KEINE Rechenregel, nur Feld-Umbenennung. Liegt in der Page (wie
 | `vertragsbeginn` | datum | ja | ISO, ≤ heute | '' | Engine (Dienstjahr/Probezeit) |
 | `zugangKuendigung` | datum | ja | ISO | '' | Engine (Stichtag), M3-Hinweis |
 | `probezeit` | select(gesetzlich/vereinbart/keine) | ja | — | 'keine' | Engine `probezeitMonate` |
-| `probezeitMonate` | number | wenn vereinbart | 1–3 | 1 | Engine |
+| `probezeitMonate` | number | wenn vereinbart | 0–3 (0 = wegbedungen) | 1 | Engine |
 | `fristQuelle` | select(gesetzlich/abweichend) | ja | — | 'gesetzlich' | Engine |
 | `abweichendeFristMonate` | number | wenn abweichend | ≥1 | 3 | Engine |
 | `abweichendeFristFormGueltig` | checkbox | wenn abweichend | — | false | Engine (sonst gesetzl. Frist) |
@@ -209,7 +209,7 @@ KEINE Rechenregel, nur Feld-Umbenennung. Liegt in der Page (wie
 - `K1_unterschrift` (unterschrift) — M6 (eine Linie).
 
 ## d) Gates/Blocker
-- **Keine harten Blocker.** Sperrfristen 336c gelten NICHT für
+- **Keine harten Blocker** ausser unzulässigen Zahlen (`zahlenFehler`). Sperrfristen 336c gelten NICHT für
   AN-Kündigungen (so in `sperrfristen.ts`, C7) → kein Sperr-Pfad.
 - **Pflichtfeld-Validierung** je Schritt (wie `fehlerImSchritt`).
 - **Hinweis (kein Blocker):** wenn der Arbeitsvertrag vertragliche Schriftform
@@ -249,7 +249,7 @@ Bindet **beide** Live-Engines ein.
 | `adressatAdresse` | text | ja | nicht leer | '' | M2 (Wohnadresse!) |
 | `vertragsbeginn` | datum | ja | ISO | '' | beide Engines |
 | `zugangKuendigung` | datum | ja | ISO | '' | beide Engines, M5 |
-| `probezeit` / `probezeitMonate` | select/number | ja/bedingt | 1–3 | keine/1 | Engines |
+| `probezeit` / `probezeitMonate` | select/number | ja/bedingt | 0–3 (0 = wegbedungen) | keine/1 | Engines |
 | `fristQuelle` / `abweichendeFristMonate` / `abweichendeFristFormGueltig` / `abweichendeFristQuelleGAV` | select/number/cb/cb | ja/bedingt | ≥1 | gesetzlich | Engines |
 | `kuendigungsterminMonatsende` | checkbox | ja | — | true | Engines |
 | `vaterschaftsurlaubResttage` | number | nein | ≥0 | 0 | `kuendigungsfrist` (335c Abs. 3) |
