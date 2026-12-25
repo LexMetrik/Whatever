@@ -17,6 +17,7 @@
 // eingegrenzt auf die Karte mit der Überschrift «Kalender-Ansicht», damit die
 // Voll-Kalender der Formulare darunter nicht mitgemessen werden.
 import { test, expect } from '@playwright/test'
+import { appGebootet } from './helpers/appGebootet'
 
 const SEITE = '/rechner/tagerechner'
 
@@ -56,6 +57,7 @@ async function kalenderMass(page: import('@playwright/test').Page) {
 test('kompakter Kalender ist zentriert und füllt seine Karte', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1200 })
   await page.goto(SEITE)
+  await appGebootet(page)
   // RL-24/UI-07 (W-12 (c), 24.9.2026): ohne Ferien-Wahl kein Fristende und
   // damit kein Kalender — vorher rechnete die ZPO-Vorbelegung sofort.
   await page.locator('input[name="einfache-frist-ferien"][value="zpo"]').check()
@@ -72,6 +74,7 @@ test('kompakter Kalender ist zentriert und füllt seine Karte', async ({ page })
 test('kompakter Kalender ohne Overflow bei 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(SEITE)
+  await appGebootet(page)
   await page.locator('input[name="einfache-frist-ferien"][value="zpo"]').check() // RL-24/UI-07
   await expect(page.getByText('Kalender-Ansicht', { exact: true })).toBeVisible()
   const b = await page.evaluate(() => ({
