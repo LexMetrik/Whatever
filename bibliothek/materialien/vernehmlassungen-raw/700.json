@@ -232,5 +232,34 @@
       "datatype": "http://www.w3.org/2001/XMLSchema#date",
       "value": "2017-08-31"
     }
+  },
+  {
+    "sr": {
+      "type": "literal",
+      "value": "700"
+    },
+    "cons": {
+      "type": "uri",
+      "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/111/cons_1"
+    },
+    "status": {
+      "type": "uri",
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/1"
+    },
+    "titelDe": {
+      "type": "literal",
+      "xml:lang": "de",
+      "value": "Teilrevision des Raumplanungsgesetzes (RPG; Verfahrensbeschleunigung im Wohnungsbau)"
+    },
+    "titelFr": {
+      "type": "literal",
+      "xml:lang": "fr",
+      "value": "Révision partielle de la loi fédérale sur l’aménagement du territoire (LAT; Accélération des procédures dans le domaine de la construction de logements)"
+    },
+    "titelIt": {
+      "type": "literal",
+      "xml:lang": "it",
+      "value": "Revisione parziale della legge sulla pianificazione del territorio (LPT; Accelerazione delle procedure nella costruzione di alloggi)"
+    }
   }
 ]
