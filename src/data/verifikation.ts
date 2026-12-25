@@ -86,6 +86,12 @@ export const VERIFIKATION: Record<string, VerifikationsEintrag> = {
       'Dienstjahreswechsel während laufender Sperrfrist: längere Sperrfrist ab erstem AUF-Tag, alte Tage angerechnet.',
     verifiziert: false,
   },
+  BGer_4A_517_2010: {
+    aktenzeichen: 'BGer 4A_517/2010',
+    aussage: 'Krank ab 2.1.2009: Die Sperrfrist von 30 Tagen lief bis zum 1.2.2009, der erste Krankheitstag ist nicht mitgezählt.',
+    verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, E. 4.2, Urteil vom 11.11.2010',
+  },
   BGE_124_III_474: {
     aktenzeichen: 'BGE 124 III 474',
     aussage:
@@ -285,8 +291,9 @@ export const VERIFIKATION: Record<string, VerifikationsEintrag> = {
   BGE_137_III_208: {
     aktenzeichen: 'BGE 137 III 208',
     aussage:
-      'Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind.',
+      'Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); im beurteilten Fall keine Nichtigkeit, weil der Mieter den Einzug der Familie nicht angezeigt hatte (E. 2.4 und 2.5, Rechtsmissbrauch).',
     verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, E. 2.3–2.5',
   },
   BGE_140_III_244: {
     aktenzeichen: 'BGE 140 III 244',
@@ -295,8 +302,33 @@ export const VERIFIKATION: Record<string, VerifikationsEintrag> = {
   },
   BGE_119_II_147: {
     aktenzeichen: 'BGE 119 II 147',
-    aussage: 'Die Zahlungsfrist nach Art. 257d OR beginnt nach der relativen Empfangstheorie.',
+    aussage: 'Die Zahlungsfrist nach Art. 257d OR beginnt nach der relativen Empfangstheorie; der Vermieter muss ihren Ablauf abwarten, bevor er kündigt.',
     verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, Regest Ziff. 1–2, E. 2 und E. 3',
+  },
+  BGE_121_III_156: {
+    aktenzeichen: 'BGE 121 III 156',
+    aussage: 'Eine Kündigung, deren gesetzliche oder vertragliche Voraussetzungen fehlen, ist unwirksam; das muss der Mieter nicht innert 30 Tagen anfechten.',
+    verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, Regest und E. 1c/aa',
+  },
+  BGer_4A_333_2022: {
+    aktenzeichen: 'BGer 4A_333/2022',
+    aussage: 'Wer den Mietzinsausstand auch später nicht bezahlt, beruft sich in der Regel rechtsmissbräuchlich auf eine verfrühte Zahlungsverzugskündigung.',
+    verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, E. 4.3, Urteil vom 9.11.2022',
+  },
+  BGE_125_III_231: {
+    aktenzeichen: 'BGE 125 III 231',
+    aussage: 'Ein zusammen mit der Wohnung vermieteter Autoabstellplatz untersteht den Bestimmungen über Wohnräume (Art. 253a Abs. 1 OR).',
+    verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, Regest und E. 2',
+  },
+  BGE_131_III_566: {
+    aktenzeichen: 'BGE 131 III 566',
+    aussage: 'Ohne Ortsgebrauch rechnet sich die dreimonatige Mietdauer ab Beginn des Mietverhältnisses (1. November → 31. Januar, 30. April, 31. Juli, 31. Oktober).',
+    verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, E. 3.3',
   },
   // RESERVE (Audit 5.6.2026): noch unreferenziert.
   BGE_107_II_189: {

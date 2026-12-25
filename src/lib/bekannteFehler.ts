@@ -31,25 +31,6 @@ export const BEKANNTER_FEHLER_SATZ =
   + 'Ob die eigene Eingabe betroffen ist, lässt sich nicht sicher ausschliessen.';
 
 export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {
-  streitwert: [
-    { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
-  ],
-  'bgg-fristen': [
-    { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
-  ],
-  zustaendigkeit: [
-    { fb: 'RV-33', text: 'Bestimmung der Schlichtungsbehörde doppelt vorhanden, die beiden Fassungen weichen voneinander ab.' },
-    { fb: 'RV-79', text: 'Zwischenentscheide: Rechtsmittel als «zulässig» ausgewiesen, obwohl Art. 92/93 BGG es einschränken.' },
-  ],
-  mietrecht: [
-    { fb: 'RV-06', text: 'Werte aus einem verlassenen Eingabe-Zweig gelangen ins Ergebnis (Kündigungstermine, Art. 266e OR).' },
-    { fb: 'RV-33', text: 'Familienwohnung wird auch bei Geschäftsräumen angeboten (Art. 266m/n OR).' },
-    { fb: 'RV-40', text: 'Bei verfehltem Termin nennt das Ergebnis einen falschen Ersatztermin.' },
-  ],
-  'kuendigung-sperrfristen': [
-    { fb: 'RV-33', text: 'Fristen nach Art. 336b OR nur bei Kündigung durch die Arbeitgeberseite berechnet.' },
-    { fb: 'RV-44', text: 'Sperrfrist: angezeigtes Hemmungsfenster weicht am Monatsende vom gerechneten ab (Beispiel: Anzeige 30.08.–30.09., gerechnet ab 31.08.).' },
-  ],
   // Nur bei betroffenen Eingaben gezeigt (LohnfortzahlungForm und KombinierteAnsicht, `rv184`).
   lohnfortzahlung: [
     { fb: 'RV-184', text: 'KTG-Checkliste geleert oder unvollständig: Der Rechenweg meldet trotzdem «Kriterien erfüllt», obwohl Angaben fehlen (Art. 324a Abs. 4 OR).' },

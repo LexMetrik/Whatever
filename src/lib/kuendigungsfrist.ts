@@ -85,6 +85,8 @@ export type KuendigungsfristResultat = {
    *  beim ordentlichen Fristlauf, nicht erst um die Resttage verschoben). */
   ordentlichesEndeDatum?: Date;
   istProbezeit: boolean;
+  /** Letzter Tag der Probezeit samt Verlängerung (Art. 335b Abs. 3 OR); fehlt ohne Probezeit. */
+  probezeitEndeDatum?: Date;
   fristMonate: number;
 };
 
@@ -359,6 +361,7 @@ export function berechneKuendigungsfrist(
     fristLaufendeDatum: fristLaufende,
     ordentlichesEndeDatum: ordentlichesEnde,
     istProbezeit: false,
+    probezeitEndeDatum: pzVerl?.ende ?? pzEnde ?? undefined,
     fristMonate,
   };
 }

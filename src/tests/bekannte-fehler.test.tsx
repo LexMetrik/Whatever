@@ -18,8 +18,8 @@ import { RechnerTagerechner } from '../pages/RechnerTagerechner';
 import { RechnerTeuerung } from '../pages/RechnerTeuerung';
 import { RechnerVerjaehrung } from '../pages/RechnerVerjaehrung';
 import { RechnerVerzugszins } from '../pages/RechnerVerzugszins';
-import { describe, expect, it } from 'vitest';
-import { BEKANNTE_FEHLER, BEKANNTER_FEHLER_TITEL, bekannteFehlerFuer } from '../lib/bekannteFehler';
+import { afterEach, describe, expect, it } from 'vitest';
+import { BEKANNTE_FEHLER, BEKANNTER_FEHLER_TITEL, bekannteFehlerFuer, type BekannterFehler } from '../lib/bekannteFehler';
 import { ALLE_KARTEN } from '../lib/startseiteConfig';
 import { BekannteFehlerRahmen } from '../components/BekannterFehler';
 import { ErgebnisBlock } from '../components/ErgebnisBlock';
@@ -29,6 +29,12 @@ import { alleQuellen, liesOhneKommentare, rel } from './appDateien';
 const FB = readFileSync(join(__dirname, '..', '..', 'plan', 'FEHLERBESTAND.md'), 'utf8');
 const BEREICH_5 = FB.slice(FB.indexOf('\n## 5 · '), FB.indexOf('\n## 6 · '));
 const WERKZEUGE = Object.keys(BEKANNTE_FEHLER);
+
+// DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Mit RV-06, RV-33, RV-40 und RV-44 (Mietrecht, Kündigung) ist die Liste
+// leer. Anzeige und Vereinigung prüfen darum Beispiel-Einträge, die nur im einzelnen Test in der Liste stehen.
+const LISTE = BEKANNTE_FEHLER as Record<string, readonly BekannterFehler[]>;
+const beispiel = (eintraege: Record<string, readonly BekannterFehler[]>) => { Object.assign(LISTE, eintraege); };
+afterEach(() => { for (const w of Object.keys(LISTE)) if (!WERKZEUGE.includes(w)) delete LISTE[w]; });
 
 describe('WARNHINWEIS · Datendatei', () => {
   it('Bereich 5 wurde gefunden (sonst prüft die FB-Sonde ins Leere, §6.7)', () => {
@@ -89,13 +95,12 @@ describe('WARNHINWEIS · Anzeige', () => {
   };
 
   it('zeigt Titel, Rolle und FB-IDs im Ergebnisblock vor dem Ergebnis', () => {
-    const html = block(['streitwert']);
+    beispiel({ 'beispiel-a': [{ fb: 'RV-901', text: 'Beispiel.' }] });
+    const html = block(['beispiel-a']);
     expect(html).toContain(BEKANNTER_FEHLER_TITEL);
     expect(html).toContain('role="status"');
     expect(html).toContain('lc-notice-danger');
-    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Rundung und Höchstbeträge am Notariatsrechner nach Norm (RV-97, 98, 99);
-    // er trägt keinen Eintrag mehr. Beispiel ist jetzt der Streitwertrechner (RV-26).
-    expect(html).toContain('(RV-26)');
+    expect(html).toContain('(RV-901)');
     expect(block(['notariat-grundbuch'])).not.toContain(BEKANNTER_FEHLER_TITEL);
     expect(html.indexOf(BEKANNTER_FEHLER_TITEL)).toBeLessThan(html.indexOf('<p>Ergebnis</p>'));
   });
@@ -111,14 +116,14 @@ describe('WARNHINWEIS · Anzeige', () => {
     expect(block([])).not.toContain('data-bekannter-fehler');
   });
 
-  it('verschachtelte Rahmen vereinigen sich ohne Doppel (Streitwert + eingebetteter BGG-Fristenrechner)', () => {
-    // RV-49/52/53/103 (Tagerechner) sind behoben; am Tagerechner steht kein Eintrag mehr. RV-26 steht an beiden Werkzeugen.
-    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): RV-28 behoben; die Vereinigung prüft RV-33/79 (Zuständigkeit) mit.
-    const bgg = block(['streitwert', 'bgg-fristen', 'zustaendigkeit']);
-    expect(bgg.split('(RV-26)').length - 1).toBe(1);
-    expect(bgg).toContain('(RV-33)');
-    const ids = bekannteFehlerFuer(['streitwert', 'bgg-fristen', 'zustaendigkeit']).map((f) => f.fb);
-    expect(ids).toEqual(['RV-26', 'RV-33', 'RV-79']);
+  it('verschachtelte Rahmen vereinigen sich ohne Doppel', () => {
+    const a = { fb: 'RV-901', text: 'Beispiel.' }, b = { fb: 'RV-902', text: 'Zweites Beispiel.' };
+    beispiel({ 'beispiel-a': [a], 'beispiel-b': [a, b] });
+    const html = block(['beispiel-a', 'beispiel-b']);
+    expect(html.split('(RV-901)').length - 1).toBe(1);
+    expect(html).toContain('(RV-902)');
+    expect(bekannteFehlerFuer(['beispiel-a', 'beispiel-b'])).toEqual([a, b]);
+    for (const w of ['streitwert', 'bgg-fristen', 'zustaendigkeit', 'mietrecht', 'kuendigung-sperrfristen']) expect(bekannteFehlerFuer([w]), w).toEqual([]);
   });
 });
 
@@ -126,16 +131,23 @@ describe('WARNHINWEIS · echte Seiten (Vorgabewerte tragen schon ein Ergebnis)',
   const seite = (C: () => ReactElement, pfad: string) => renderToString(
     <LocaleProvider><MemoryRouter initialEntries={[pfad]}><C /></MemoryRouter></LocaleProvider>);
 
-  it('Mietrecht, Kündigung (B+C) zeigen ihre Fehler; Tagerechner und Verjährung (ohne Eintrag) nicht', () => {
-    const miete = seite(RechnerMietrecht, '/rechner/mietrecht');
-    for (const id of ['RV-06', 'RV-33', 'RV-40']) expect(miete).toContain(`(${id})`);
+  it('echte Seite zeigt den Eintrag ihres Werkzeugs am Ergebnis', () => {
+    beispiel({ mietrecht: [{ fb: 'RV-901', text: 'Beispiel.' }] });
+    expect(seite(RechnerMietrecht, '/rechner/mietrecht')).toContain('(RV-901)');
+  });
+
+  it('Mietrecht, Kündigung (B+C), Tagerechner und Verjährung rechnen und tragen keinen Hinweis mehr', () => {
     // RV-103 behoben (Voll-Formular und Permalink kennen den StPO-Kontext): der Tagerechner trägt keinen Warnhinweis mehr.
     expect(seite(RechnerTagerechner, '/rechner/tagerechner')).not.toContain(BEKANNTER_FEHLER_TITEL);
-    const kuend = seite(RechnerKuendigung, '/rechner/kuendigung#kuendigung');
-    for (const id of ['RV-33', 'RV-44']) expect(kuend).toContain(`(${id})`);
-    const verj = seite(RechnerVerjaehrung, '/rechner/verjaehrung');
-    expect(verj).toContain('id="lc-ergebnis');
-    expect(verj).not.toContain(BEKANNTER_FEHLER_TITEL);
+    for (const [C, pfad] of [
+      [RechnerMietrecht, '/rechner/mietrecht'],
+      [RechnerKuendigung, '/rechner/kuendigung#kuendigung'],
+      [RechnerVerjaehrung, '/rechner/verjaehrung'],
+    ] as const) {
+      const html = seite(C, pfad);
+      expect(html, pfad).toContain('id="lc-ergebnis');
+      expect(html, pfad).not.toContain(BEKANNTER_FEHLER_TITEL);
+    }
   });
 
   it('Verzugszins, Inkasso-Strecke, Teuerung und Erbteilung rechnen und tragen keinen Hinweis mehr (RV-08, RV-29, RV-38, RV-80 behoben)', () => {

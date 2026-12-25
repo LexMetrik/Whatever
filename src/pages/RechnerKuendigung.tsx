@@ -118,7 +118,7 @@ export function RechnerKuendigung() {
       </ReiterAdresse.Provider>
 
       {/* S-5c (Fristenspiegel-Auflösung): die 336b-Fristen (Einsprache &
-          Klagefrist nach der AG-Kündigung) leben auf DIESER Seite; der
+          Klagefrist, beide Parteien) leben auf DIESER Seite; der
           Sperrfristen-Rechner verweist per Anker hierher. */}
       <BekannteFehlerRahmen werkzeug="kuendigung-sperrfristen">
         <EreignisFristenSektion ereignisse={['agkuendigung']} id="ereignis-336b"

@@ -139,6 +139,7 @@ f('zust:gewaltschutz', () => bestimmeZustaendigkeit({ streitsache: 'persoenlichk
 f('zust:ip:gsv', () => bestimmeZustaendigkeit({ streitsache: 'ip_wettbewerb', vermoegensrechtlich: true, streitwertCHF: 12_000, gerichtsstandsvereinbarung: true }));
 f('rm:arbeit:15k', () => bestimmeRechtsmittel({ streitsache: 'arbeit', vermoegensrechtlich: true, streitwertCHF: 15_000 }));
 f('rm:geld:9999', () => bestimmeRechtsmittel({ streitsache: 'geldforderung', vermoegensrechtlich: true, streitwertCHF: 9_999 }));
+f('rm:zwischenentscheid:offen', () => bestimmeRechtsmittel({ streitsache: 'geldforderung', vermoegensrechtlich: true, streitwertCHF: 50_000, rmObjekt: 'zwischenentscheid' }));
 
 // ── BGer-Rechtsweg (FAHRPLAN-BGER-RECHTSWEG R-1, 11.6.2026) ─────────────────
 f('bger:zivil:50k', () => berechneBgerRechtsweg({ weg: 'zivil', zivilGebiet: 'schuldrecht', vermoegensrechtlich: true, streitwertCHF: 50_000 }));
@@ -151,6 +152,7 @@ f('bger:schied', () => berechneBgerRechtsweg({ weg: 'zivil', zivilGebiet: 'schul
 f('bger:marke', () => berechneBgerRechtsweg({ weg: 'zivil', markenwiderspruch: true }));
 f('bger:straf', () => berechneBgerRechtsweg({ weg: 'straf', objekt: 'zwischen_anderer' }));
 f('bger:verwaltung', () => berechneBgerRechtsweg({ weg: 'verwaltung', verwaltungSonderfall: 'rechtshilfe_amtshilfe' }));
+f('bger:kapitalwert:unterhalt', () => berechneBgerRechtsweg({ weg: 'zivil', zivilGebiet: 'familienrecht', wiederkehrend: { betragCHF: 1000, periode: 'monat', dauer: 'unbestimmt' } }));
 f('schkg:einleiten:grundpfand', () => bestimmeSchkgZustaendigkeit({ anliegen: 'betreibung_einleiten', schuldnerTyp: 'jur_person_hr', pfand: 'grundpfand', forderungCHF: 250_000 }));
 f('schkg:ro:prov', () => bestimmeSchkgZustaendigkeit({ anliegen: 'rechtsoeffnung', schuldnerTyp: 'natuerlich_wohnsitz', rechtsoeffnungArt: 'provisorisch' }));
 f('schkg:widerspruch:dritter_ch', () => bestimmeSchkgZustaendigkeit({ anliegen: 'widerspruch', schuldnerTyp: 'natuerlich_wohnsitz', widerspruchKonstellation: 'gewahrsam_dritter_ch' }));

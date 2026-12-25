@@ -404,11 +404,11 @@ describe('Kündigung: Ein Reiterwechsel verliert und verändert keine Angabe', (
   /** Das Ergebnis, das der offene Reiter unter diesem Titel zeigt, oder keines. */
   const ergebnis = (d: Dom, titel: RegExp): { status: string; beendigungISO?: string } | null =>
     [...d.querySelectorAll('pre')].map((p) => JSON.parse(p.textContent!)).find((p) => titel.test(p.titel ?? ''))?.ergebnis ?? null;
-  /** Zeigt der Reiter ein Ende nach Arbeitgeberkündigung, steht im Block 336b genau dieses und die Klagefrist daraus (Art. 336b Abs. 2 OR), sonst nichts. */
+  /** Zeigt der Reiter ein Ende, steht im Block 336b genau dieses und die Klagefrist daraus (Art. 336b Abs. 2 OR), sonst nichts.
+   *  DEKLARIERTE ÄNDERUNG (RV-33 aus #1476, 25.12.2026, §6.3): für beide Parteien, vorher nur nach Arbeitgeberkündigung. */
   const blockFolgt = (d: Dom, spur: string) => {
-    const partei = felder(d, 'formular', 'select').map(wert).find((x) => /^arbeit(geber|nehmer)$/.test(String(x)));
     const e = ergebnis(d, /Sperrfristen/);
-    const ende = partei === 'arbeitgeber' && e && e.status !== 'nichtig' ? deutsch(e.beendigungISO!) : '';
+    const ende = e && e.status !== 'nichtig' ? deutsch(e.beendigungISO!) : '';
     if (ende) expect(lies(d), spur).toContain(ende);
     expect(wert(datum(d, 'block')), spur).toBe(ende);
     expect(blockText(d), spur).toContain(ende ? plus180(ende) : 'Ereignisdatum eingeben');
@@ -480,7 +480,7 @@ describe('Kündigung: Ein Reiterwechsel verliert und verändert keine Angabe', (
     bleibt(d, 'Vertragsbeginn');
     await partei(d, 'arbeitnehmer'); await warte();
     bleibt(d, 'Arbeitnehmer');
-    expect(blockText(d)).not.toContain('Ende von oben übernehmen');
+    expect(blockText(d)).toContain('endet das Arbeitsverhältnis am 31.07.2026'); // RV-33: auch bei Kündigung durch den Arbeitnehmer
     await partei(d, 'arbeitgeber'); await warte();
     bleibt(d, 'Arbeitgeber');
     expect(blockText(d)).toContain('endet das Arbeitsverhältnis am 31.07.2026');
@@ -678,8 +678,7 @@ describe('Block 336b: genau zwei Zustände', () => {
         if (!erfasst) { expect(steht, wo).toBe(''); zahl.leer++; continue; }
         // Was oben steht, liest der Test in B+C ab: die Kachel, nicht die Herleitung des Blocks.
         if (offen === 0) await gehe(d, 'B+C');
-        const vomArbeitgeber = felder(d, 'formular', 'select').some((e) => wert(e) === 'arbeitgeber');
-        const ende = vomArbeitgeber ? /"beendigungISO":"([\d-]+)"/.exec([...d.querySelectorAll('pre')].map((p) => p.textContent!).find((t) => /^\{"titel":"(B\+C – )?Kündigung &/.test(t) && !t.includes('"status":"nichtig"')) ?? '')?.[1] : undefined;
+        const ende = /"beendigungISO":"([\d-]+)"/.exec([...d.querySelectorAll('pre')].map((p) => p.textContent!).find((t) => /^\{"titel":"(B\+C – )?Kündigung &/.test(t) && !t.includes('"status":"nichtig"')) ?? '')?.[1];
         if (offen === 0) await gehe(d, 'A –');
         expect(steht, wo).toBe(ende ? deutsch(ende) : '');
         zahl[ende ? 'folgt' : 'leer']++;

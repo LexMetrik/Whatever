@@ -2131,6 +2131,7 @@
   "fristLaufendeDatum": "2025-10-09T22:00:00.000Z",
   "ordentlichesEndeDatum": "2025-10-31T22:59:59.999Z",
   "istProbezeit": false,
+  "probezeitEndeDatum": "2025-03-31T22:00:00.000Z",
   "fristMonate": 1
  },
  "kuendigung:dj10": {
@@ -2201,6 +2202,7 @@
   "fristLaufendeDatum": "2025-12-09T23:00:00.000Z",
   "ordentlichesEndeDatum": "2025-12-31T22:59:59.999Z",
   "istProbezeit": false,
+  "probezeitEndeDatum": "2015-01-31T23:00:00.000Z",
   "fristMonate": 3
  },
  "sperr:krank": {
@@ -2260,7 +2262,7 @@
    },
    {
     "beschreibung": "C3 – Rückgerechnete Kündigungsfrist (Art. 335c Abs. 1 i.V.m. Art. 336c Abs. 2 OR)",
-    "zwischenergebnis": "Endtermin (ungehemmt): 30.06.2025. Frist 2 Monat/e rückgerechnet → hemmbares Fenster 30.04.2025 – 30.06.2025. Sperrgründe zwischen Zugang (20.04.2025) und Fristbeginn werden NICHT gehemmt.",
+    "zwischenergebnis": "Endtermin (ungehemmt): 30.06.2025. Frist 2 Monat/e rückgerechnet → hemmbares Fenster 01.05.2025 – 30.06.2025. Sperrgründe zwischen Zugang (20.04.2025) und Fristbeginn werden NICHT gehemmt.",
     "normen": [
      {
       "artikel": "Art. 335c Abs. 1 OR",
@@ -2291,7 +2293,7 @@
    },
    {
     "beschreibung": "C3 – Hemmung: Sperrfrist schneidet rückgerechnete Kündigungsfrist",
-    "zwischenergebnis": "Sperrfrist-Abschnitt 01.05.2025 – 20.05.2025 schneidet die (um bisherige Hemmungen verlängerte) Frist 30.04.2025 – 20.07.2025: 20 Hemmungstage.",
+    "zwischenergebnis": "Sperrfrist-Abschnitt 01.05.2025 – 20.05.2025 schneidet die (um bisherige Hemmungen verlängerte) Frist 01.05.2025 – 20.07.2025: 20 Hemmungstage.",
     "normen": [
      {
       "artikel": "Art. 336c Abs. 2 OR",
@@ -2331,7 +2333,7 @@
    "Massgebend ist der Zugang der Kündigung beim Empfänger (Zugangsprinzip), nicht das Datum des Absenders.",
    "Kündigungstermin: Monatsende.",
    "Kündigung durch: Arbeitgeber.",
-   "Hemmung nach Rückrechnungsprinzip: massgeblich ist die rückgerechnete Kündigungsfrist (30.04.2025 – 30.06.2025), nicht das Fenster ab Zugang (20.04.2025). Ein Sperrgrund zwischen Zugang und Fristbeginn löst keine Hemmung aus (Art. 336c N 7, abweichende Lehre vorhanden)."
+   "Hemmung nach Rückrechnungsprinzip: massgeblich ist die rückgerechnete Kündigungsfrist (01.05.2025 – 30.06.2025), nicht das Fenster ab Zugang (20.04.2025). Ein Sperrgrund zwischen Zugang und Fristbeginn löst keine Hemmung aus (Art. 336c N 7, abweichende Lehre vorhanden)."
   ],
   "warnungen": [
    "Sperrfrist (Art. 336c OR) und Lohnfortzahlung (Art. 324a OR) sind voneinander unabhängig. Eine Sperrfrist bedeutet nicht automatisch Lohnfortzahlung in gleicher Dauer (Art. 336c N 2; BGE 115 V 437, zu verifizieren).",
@@ -2478,7 +2480,7 @@
   ]
  },
  "miet:ordentlich": {
-  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Der angestrebte Termin 31.03.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026.",
+  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026. Für den vorangehenden Termin 31.03.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR).",
   "status": "ok",
   "rechenweg": [
    {
@@ -2488,7 +2490,7 @@
     "rechtsprechung": [
      {
       "aktenzeichen": "BGE 137 III 208",
-      "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind.",
+      "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); im beurteilten Fall keine Nichtigkeit, weil der Mieter den Einzug der Familie nicht angezeigt hatte (E. 2.4 und 2.5, Rechtsmissbrauch).",
       "verifiziert": false
      },
      {
@@ -2528,7 +2530,7 @@
    },
    {
     "beschreibung": "Fristwahrung und wirksamer Endtermin",
-    "zwischenergebnis": "Für den Termin 31.03.2026 wäre der Zugang spätestens am 31.12.2025 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
+    "zwischenergebnis": "Für den vorangehenden Termin 31.03.2026 wäre der Zugang spätestens am 31.12.2025 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
     "normen": [
      {
       "artikel": "Art. 266a OR",
@@ -2548,7 +2550,8 @@
   "annahmen": [
    "Unbefristetes Mietverhältnis (befristete enden ohne Kündigung durch Zeitablauf, Art. 266 OR).",
    "Kündigende Partei: Mieter; Kanton ZH (Feiertage für Art. 78 OR).",
-   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich."
+   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich.",
+   "Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR)."
   ],
   "warnungen": [
    "Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.",
@@ -2579,7 +2582,7 @@
   "zugangISO": "2026-02-10"
  },
  "miet:zahlungsverzug": {
-  "ergebnis": "Das Mietverhältnis endet am 31.03.2026.",
+  "ergebnis": "Das Mietverhältnis endet am 31.03.2026. Vorausgesetzt ist, dass die Zahlungsfrist beim Aussprechen der Kündigung abgelaufen war (Art. 257d OR); ohne Zugang der Zahlungsaufforderung ist das nicht geprüft.",
   "status": "ok",
   "rechenweg": [
    {
@@ -2589,7 +2592,7 @@
     "rechtsprechung": [
      {
       "aktenzeichen": "BGE 137 III 208",
-      "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind.",
+      "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); im beurteilten Fall keine Nichtigkeit, weil der Mieter den Einzug der Familie nicht angezeigt hatte (E. 2.4 und 2.5, Rechtsmissbrauch).",
       "verifiziert": false
      },
      {
@@ -2605,7 +2608,7 @@
     "normen": [
      {
       "artikel": "Art. 257d OR",
-      "bemerkung": "Zahlungsverzug: Frist ≥ 30 Tage, dann Kündigung ≥ 30 Tage auf Monatsende"
+      "bemerkung": "Zahlungsverzug: Zahlungsfrist mindestens 10 Tage, bei Wohn- und Geschäftsräumen 30; Kündigung erst nach ihrem Ablauf"
      },
      {
       "artikel": "Art. 77 OR",
@@ -2638,17 +2641,19 @@
   "annahmen": [
    "Unbefristetes Mietverhältnis (befristete enden ohne Kündigung durch Zeitablauf, Art. 266 OR).",
    "Kündigende Partei: Vermieter; Kanton ZH (Feiertage für Art. 78 OR).",
-   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich."
+   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich.",
+   "Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR)."
   ],
   "warnungen": [
    "Die Erstreckung des Mietverhältnisses ist bei Kündigung nach Art. 257d/257f OR ausgeschlossen (Art. 272a OR).",
+   "Ohne den Zugang der Zahlungsaufforderung ist nicht geprüft, ob die Zahlungsfrist von mindestens 30 Tagen abgelaufen war. Eine vorher ausgesprochene Kündigung ist unwirksam (Art. 257d OR; BGE 119 II 147 E. 3, BGE 121 III 156 E. 1c).",
    "Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.",
    "Bei Wohn-/Geschäftsräumen: Schriftform; Vermieterkündigung nur mit amtlich genehmigtem Formular; Familienwohnung mit Sonderschutz (Art. 266l–266n OR) – Verstoss macht die Kündigung nichtig (Art. 266o OR)."
   ],
   "normverweise": [
    {
     "artikel": "Art. 257d OR",
-    "bemerkung": "Zahlungsverzug: Frist ≥ 30 Tage, dann Kündigung ≥ 30 Tage auf Monatsende"
+    "bemerkung": "Zahlungsverzug: Zahlungsfrist mindestens 10 Tage, bei Wohn- und Geschäftsräumen 30; Kündigung erst nach ihrem Ablauf"
    },
    {
     "artikel": "Art. 272a OR",
@@ -2665,7 +2670,7 @@
   "zugangISO": "2026-02-10"
  },
  "miet:geschaeft": {
-  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Der angestrebte Termin 31.03.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 31.03.2026.",
+  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Spätester rechtzeitiger Zugang für diesen Termin: 31.03.2026. Für den vorangehenden Termin 31.03.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR).",
   "status": "ok",
   "rechenweg": [
    {
@@ -2675,7 +2680,7 @@
     "rechtsprechung": [
      {
       "aktenzeichen": "BGE 137 III 208",
-      "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind.",
+      "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); im beurteilten Fall keine Nichtigkeit, weil der Mieter den Einzug der Familie nicht angezeigt hatte (E. 2.4 und 2.5, Rechtsmissbrauch).",
       "verifiziert": false
      },
      {
@@ -2715,7 +2720,7 @@
    },
    {
     "beschreibung": "Fristwahrung und wirksamer Endtermin",
-    "zwischenergebnis": "Für den Termin 31.03.2026 wäre der Zugang spätestens am 30.09.2025 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 31.03.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
+    "zwischenergebnis": "Für den vorangehenden Termin 31.03.2026 wäre der Zugang spätestens am 30.09.2025 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 31.03.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
     "normen": [
      {
       "artikel": "Art. 266a OR",
@@ -4871,6 +4876,58 @@
    }
   ]
  },
+ "rm:zwischenentscheid:offen": {
+  "kantonal": "berufung",
+  "kantonalText": "Streitwert CHF 50'000 ≥ 10'000 → BERUFUNG an die obere kantonale Instanz (Art. 308 Abs. 2 ZPO). Massgeblich sind die zuletzt aufrechterhaltenen Rechtsbegehren.",
+  "kantonalFrist": {
+   "tage": 30,
+   "text": "Berufungsfrist 30 Tage ab Zustellung des begründeten Entscheids bzw. der nachträglichen Begründung (Art. 311 Abs. 1 ZPO).",
+   "stillstand": true,
+   "stillstandText": "Gerichtsferien-Stillstand gilt (Art. 145 Abs. 1 ZPO: Ostern ± 7 Tage · 15.7.–15.8. · 18.12.–2.1.)."
+  },
+  "bger": "voraussetzung",
+  "bgerText": "Streitwert CHF 50'000 ≥ 30'000 (übrige Fälle) → Streitwertgrenze erreicht (Art. 74 Abs. 1 BGG). Massgeblich sind die Begehren, die vor der Instanz streitig sind, wo die Hauptsache hängig ist (Art. 51 Abs. 1 lit. c BGG — Vor- und Zwischenentscheide). Angefochten ist aber kein Endentscheid: Die Beschwerde ist nur unter den Voraussetzungen von Art. 92 oder 93 BGG zulässig.",
+  "bgerFrist": {
+   "tage": 30,
+   "text": "Beschwerdefrist 30 Tage ab Eröffnung der vollständigen Ausfertigung (Art. 100 Abs. 1 BGG); gesetzliche Frist, nicht erstreckbar (Art. 47 Abs. 1 BGG).",
+   "stillstand": true,
+   "stillstandText": "Fristenstillstand gilt (Art. 46 Abs. 1 BGG: Ostern ± 7 Tage · 15.7.–15.8. · 18.12.–2.1.)."
+  },
+  "weichen": [
+   "Betrifft der Entscheid ein AUSSTANDSBEGEHREN, gilt schon kantonal anderes als oben: nur Beschwerde, Frist 10 Tage (Art. 50 Abs. 2 und Art. 321 Abs. 2 ZPO). Dann bei der Frage zum Inhalt des Entscheids «Ausstandsbegehren» wählen.",
+   "Weiterzug eines ZWISCHENENTSCHEIDS ans Bundesgericht: Betrifft er Zuständigkeit oder Ausstand, ist die Beschwerde SOFORT zu erheben (Art. 92 BGG — spätere Anfechtung ausgeschlossen). Andere Zwischenentscheide sind nur anfechtbar, wenn ein nicht wieder gutzumachender Nachteil droht (lit. a) oder die Gutheissung sofort einen Endentscheid herbeiführt und damit einen bedeutenden Aufwand für ein weitläufiges Beweisverfahren erspart (lit. b; Art. 93 Abs. 1 BGG) — sonst erst mit dem Endentscheid (Art. 93 Abs. 3 BGG)."
+  ],
+  "kognitionHinweis": null,
+  "bgerAbteilung": "I. zivilrechtliche Abteilung (Art. 33 BGerR)",
+  "fristHinweis": "Fristauslösend ist kantonal die Zustellung des begründeten Entscheids (Art. 311/321 ZPO), vor Bundesgericht die Eröffnung der vollständigen Ausfertigung (Art. 100 Abs. 1 BGG). Fristende an Sa/So/Feiertag → nächster Werktag (Art. 142 Abs. 3 ZPO / Art. 45 Abs. 1 BGG).",
+  "normverweise": [
+   {
+    "artikel": "Art. 308 Abs. 2 ZPO"
+   },
+   {
+    "artikel": "Art. 145 ZPO"
+   },
+   {
+    "artikel": "Art. 74 Abs. 1 BGG"
+   },
+   {
+    "artikel": "Art. 93 BGG"
+   },
+   {
+    "artikel": "Art. 92 BGG"
+   },
+   {
+    "artikel": "Art. 100 Abs. 1 BGG"
+   },
+   {
+    "artikel": "Art. 46 BGG"
+   },
+   {
+    "artikel": "Art. 33 BGerR",
+    "bemerkung": "Geschäftsverteilung Bundesgericht"
+   }
+  ]
+ },
  "bger:zivil:50k": {
   "ergebnis": "Beschwerde in Zivilsachen: zulässig · Frist 30 Tage mit Stillstand · I. zivilrechtliche Abteilung",
   "status": "ok",
@@ -4928,7 +4985,7 @@
    }
   ],
   "annahmen": [
-   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen ungewisser Dauer mit dem 20-fachen Jahresbetrag (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
+   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen zählen mit dem Kapitalwert, bei ungewisser oder unbeschränkter Dauer mit dem 20-fachen Jahresbetrag, bei Leibrenten mit dem Barwert (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
    "Vor Bundesgericht gilt das Novenverbot: Neue Tatsachen und Beweismittel nur, soweit erst der angefochtene Entscheid dazu Anlass gibt; neue Begehren sind unzulässig (Art. 99 BGG). Die Beschwerde hat in der Regel KEINE aufschiebende Wirkung (Art. 103 Abs. 1 BGG); von Gesetzes wegen besteht sie nur bei Gestaltungsurteilen in Zivilsachen, bei unbedingten Freiheitsstrafen und freiheitsentziehenden Massnahmen sowie in Verfahren der internationalen Rechtshilfe in Strafsachen und der internationalen Amtshilfe in Steuersachen (Abs. 2 lit. a–d).",
    "Formelles (Art. 42 BGG): Begehren, deren Begründung mit Angabe der Beweismittel (inwiefern der Entscheid Recht verletzt) und Unterschrift; wird die Zulässigkeit auf eine Rechtsfrage von grundsätzlicher Bedeutung gestützt, ist dies besonders zu begründen (Abs. 2)."
   ],
@@ -4961,7 +5018,7 @@
  },
  "bger:zivil:schwelle": {
   "ergebnis": "Beschwerde in Zivilsachen: Streitwertgrenze NICHT erreicht – Ausnahmen/Verfassungsbeschwerde prüfen · Frist 30 Tage mit Stillstand · I. zivilrechtliche Abteilung",
-  "status": "ok",
+  "status": "bedingt",
   "rechenweg": [
    {
     "beschreibung": "Beschwerdetyp",
@@ -5034,7 +5091,7 @@
    }
   ],
   "annahmen": [
-   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen ungewisser Dauer mit dem 20-fachen Jahresbetrag (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
+   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen zählen mit dem Kapitalwert, bei ungewisser oder unbeschränkter Dauer mit dem 20-fachen Jahresbetrag, bei Leibrenten mit dem Barwert (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
    "Vor Bundesgericht gilt das Novenverbot: Neue Tatsachen und Beweismittel nur, soweit erst der angefochtene Entscheid dazu Anlass gibt; neue Begehren sind unzulässig (Art. 99 BGG). Die Beschwerde hat in der Regel KEINE aufschiebende Wirkung (Art. 103 Abs. 1 BGG); von Gesetzes wegen besteht sie nur bei Gestaltungsurteilen in Zivilsachen, bei unbedingten Freiheitsstrafen und freiheitsentziehenden Massnahmen sowie in Verfahren der internationalen Rechtshilfe in Strafsachen und der internationalen Amtshilfe in Steuersachen (Abs. 2 lit. a–d).",
    "Formelles (Art. 42 BGG): Begehren, deren Begründung mit Angabe der Beweismittel (inwiefern der Entscheid Recht verletzt) und Unterschrift; wird die Zulässigkeit auf eine Rechtsfrage von grundsätzlicher Bedeutung gestützt, ist dies besonders zu begründen (Abs. 2)."
   ],
@@ -5146,7 +5203,7 @@
    }
   ],
   "annahmen": [
-   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen ungewisser Dauer mit dem 20-fachen Jahresbetrag (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
+   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen zählen mit dem Kapitalwert, bei ungewisser oder unbeschränkter Dauer mit dem 20-fachen Jahresbetrag, bei Leibrenten mit dem Barwert (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
    "Fristauslösend ist die Eröffnung der vollständigen Ausfertigung; bei eingeschriebener Zustellung gilt die Mitteilung spätestens am 7. Tag nach dem ersten erfolglosen Zustellungsversuch als erfolgt (Art. 44 Abs. 2 BGG).",
    "Vor Bundesgericht gilt das Novenverbot: Neue Tatsachen und Beweismittel nur, soweit erst der angefochtene Entscheid dazu Anlass gibt; neue Begehren sind unzulässig (Art. 99 BGG). Die Beschwerde hat in der Regel KEINE aufschiebende Wirkung (Art. 103 Abs. 1 BGG); von Gesetzes wegen besteht sie nur bei Gestaltungsurteilen in Zivilsachen, bei unbedingten Freiheitsstrafen und freiheitsentziehenden Massnahmen sowie in Verfahren der internationalen Rechtshilfe in Strafsachen und der internationalen Amtshilfe in Steuersachen (Abs. 2 lit. a–d).",
    "Formelles (Art. 42 BGG): Begehren, deren Begründung mit Angabe der Beweismittel (inwiefern der Entscheid Recht verletzt) und Unterschrift; wird die Zulässigkeit auf eine Rechtsfrage von grundsätzlicher Bedeutung gestützt, ist dies besonders zu begründen (Abs. 2)."
@@ -5606,8 +5663,8 @@
   "fristende": null
  },
  "bger:straf": {
-  "ergebnis": "Beschwerde in Strafsachen: zulässig · Frist 30 Tage mit Stillstand",
-  "status": "ok",
+  "ergebnis": "Beschwerde in Strafsachen: nur unter den Voraussetzungen von Art. 93 BGG zulässig · Frist 30 Tage mit Stillstand",
+  "status": "bedingt",
   "rechenweg": [
    {
     "beschreibung": "Beschwerdetyp",
@@ -5691,7 +5748,7 @@
    }
   ],
   "beschwerdeTyp": "Beschwerde in Strafsachen",
-  "zulaessigkeit": "zulaessig",
+  "zulaessigkeit": "voraussetzung",
   "abteilung": "Erste oder Zweite strafrechtliche Abteilung (Art. 35/35a BGerR; Zuteilung nach dem Schwergewicht der Entscheidung, Art. 36 BGerR)",
   "fristTage": 30,
   "fristNorm": "Art. 100 Abs. 1 BGG",
@@ -5775,6 +5832,106 @@
   "fristTage": 10,
   "fristNorm": "Art. 100 Abs. 2 lit. b BGG",
   "stillstand": false,
+  "fristende": null
+ },
+ "bger:kapitalwert:unterhalt": {
+  "ergebnis": "Beschwerde in Zivilsachen: zulässig · Frist 30 Tage mit Stillstand · II. zivilrechtliche Abteilung",
+  "status": "ok",
+  "rechenweg": [
+   {
+    "beschreibung": "Beschwerdetyp",
+    "zwischenergebnis": "Zivilsache → Beschwerde in Zivilsachen (Art. 72 Abs. 1 BGG); SchKG- und zivilrechtsnahe Registersachen sind eingeschlossen (Abs. 2).",
+    "normen": [
+     {
+      "artikel": "Art. 72 BGG"
+     }
+    ]
+   },
+   {
+    "beschreibung": "Abteilung (BGerR)",
+    "zwischenergebnis": "Zuständig ist die II. zivilrechtliche Abteilung (Art. 34 BGerR).",
+    "normen": [
+     {
+      "artikel": "Art. 34 BGerR"
+     }
+    ]
+   },
+   {
+    "beschreibung": "Anfechtungsobjekt",
+    "zwischenergebnis": "Endentscheid: Die Beschwerde ist zulässig gegen Entscheide, die das Verfahren abschliessen (Art. 90 BGG).",
+    "normen": [
+     {
+      "artikel": "Art. 90 BGG"
+     }
+    ]
+   },
+   {
+    "beschreibung": "Streitwert (wiederkehrende Leistung)",
+    "zwischenergebnis": "Ungewisse oder unbeschränkte Dauer: CHF 1'000 pro Monat × 12 = CHF 12'000 pro Jahr × 20 = CHF 240'000 (Art. 51 Abs. 4 BGG).",
+    "normen": [
+     {
+      "artikel": "Art. 51 Abs. 4 BGG"
+     }
+    ]
+   },
+   {
+    "beschreibung": "Zulässigkeit (Streitwert)",
+    "zwischenergebnis": "Streitwert CHF 240'000 ≥ CHF 30'000 (Art. 74 Abs. 1 lit. b BGG) → Beschwerde in Zivilsachen zulässig.",
+    "normen": [
+     {
+      "artikel": "Art. 74 BGG"
+     }
+    ]
+   },
+   {
+    "beschreibung": "Beschwerdefrist",
+    "zwischenergebnis": "Grundsatz: 30 Tage nach der Eröffnung der VOLLSTÄNDIGEN Ausfertigung (Art. 100 Abs. 1 BGG). Fristenstillstand gilt (Art. 46 Abs. 1 BGG: Ostern ± 7 Tage · 15.7.–15.8. · 18.12.–2.1.). Die gesetzliche Frist ist NICHT erstreckbar (Art. 47 Abs. 1 BGG); bei unverschuldeter Säumnis bleibt die Wiederherstellung (Gesuch innert 30 Tagen nach Wegfall des Hindernisses, Art. 50 BGG).",
+    "normen": [
+     {
+      "artikel": "Art. 100 Abs. 1 BGG"
+     },
+     {
+      "artikel": "Art. 46 BGG"
+     },
+     {
+      "artikel": "Art. 47 BGG"
+     }
+    ]
+   }
+  ],
+  "annahmen": [
+   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen zählen mit dem Kapitalwert, bei ungewisser oder unbeschränkter Dauer mit dem 20-fachen Jahresbetrag, bei Leibrenten mit dem Barwert (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
+   "Vor Bundesgericht gilt das Novenverbot: Neue Tatsachen und Beweismittel nur, soweit erst der angefochtene Entscheid dazu Anlass gibt; neue Begehren sind unzulässig (Art. 99 BGG). Die Beschwerde hat in der Regel KEINE aufschiebende Wirkung (Art. 103 Abs. 1 BGG); von Gesetzes wegen besteht sie nur bei Gestaltungsurteilen in Zivilsachen, bei unbedingten Freiheitsstrafen und freiheitsentziehenden Massnahmen sowie in Verfahren der internationalen Rechtshilfe in Strafsachen und der internationalen Amtshilfe in Steuersachen (Abs. 2 lit. a–d).",
+   "Formelles (Art. 42 BGG): Begehren, deren Begründung mit Angabe der Beweismittel (inwiefern der Entscheid Recht verletzt) und Unterschrift; wird die Zulässigkeit auf eine Rechtsfrage von grundsätzlicher Bedeutung gestützt, ist dies besonders zu begründen (Abs. 2)."
+  ],
+  "warnungen": [],
+  "normverweise": [
+   {
+    "artikel": "Art. 34 BGerR",
+    "bemerkung": "Geschäftsverteilung Bundesgericht"
+   },
+   {
+    "artikel": "Art. 90 BGG"
+   },
+   {
+    "artikel": "Art. 51 BGG"
+   },
+   {
+    "artikel": "Art. 74 Abs. 1 BGG"
+   },
+   {
+    "artikel": "Art. 100 Abs. 1 BGG"
+   },
+   {
+    "artikel": "Art. 46 BGG"
+   }
+  ],
+  "beschwerdeTyp": "Beschwerde in Zivilsachen",
+  "zulaessigkeit": "zulaessig",
+  "abteilung": "II. zivilrechtliche Abteilung (Art. 34 BGerR)",
+  "fristTage": 30,
+  "fristNorm": "Art. 100 Abs. 1 BGG",
+  "stillstand": true,
   "fristende": null
  },
  "schkg:einleiten:grundpfand": {
@@ -23059,7 +23216,7 @@
  "absatz:zpo:tage10:ZH": "Fristende (dies ad quem): 05.01.2026, 24.00 Uhr. Der Fristenlauf begann am 11.12.2025 (Art. 142 Abs. 1 ZPO). Massgebend sind Art. 142 Abs. 1 ZPO, Art. 142 Abs. 3 ZPO, Art. 145 Abs. 1 ZPO, Art. 143 ZPO, Art. 144 Abs. 1 ZPO, Art. 148 ZPO.",
  "absatz:schkg:rv10": "Letzter zulässiger Tag (Verwirkung): 15.04.2026, 24.00 Uhr. Der Fristenlauf begann am 21.03.2026 (Art. 31 SchKG i.V.m. Art. 142 Abs. 1 ZPO). Massgebend sind Art. 31 SchKG, Art. 142 Abs. 1 ZPO, Art. 142 Abs. 3 ZPO, Art. 56 Abs. 1 SchKG, Art. 63 SchKG, Art. 33 Abs. 4 SchKG.",
  "absatz:kuendigung:sperr:krank": "Kündigung gültig. Kündigungsfrist gehemmt um 20 Tage. Beendigungsdatum nach Hemmung und Erstreckung: 31.07.2025. Massgebend sind Art. 336c Abs. 1 OR, Art. 336c Abs. 2 OR, Art. 336c Abs. 3 OR, Art. 335c Abs. 1 OR, Art. 335a OR, Art. 335b OR u. a.",
- "absatz:miet:ordentlich": "Das Mietverhältnis endet am 30.09.2026. Der angestrebte Termin 31.03.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026. Massgebend sind Art. 266c OR, Art. 266a OR, Art. 77 OR, Art. 78 OR.",
+ "absatz:miet:ordentlich": "Das Mietverhältnis endet am 30.09.2026. Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026. Für den vorangehenden Termin 31.03.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR). Massgebend sind Art. 266c OR, Art. 266a OR, Art. 77 OR, Art. 78 OR.",
  "absatz:verj:or127": "Nicht verjährt: Die Verjährung tritt mit unbenütztem Ablauf des 15.03.2030 ein. Massgebend sind Art. 127 OR, Art. 130 Abs. 1 OR, Art. 132 OR, Art. 78 OR, Art. 142 OR.",
  "absatz:gewaehr:neu": "Mängelrüge «sofort» – Richtwert bis 08.04.2026 (sicher: 04.04.2026, äusserstens: 12.04.2026). Verjährung der Mängelrechte: 2 Jahre, bis 01.03.2028. Massgebend sind Art. 197 OR, Art. 201 OR, Art. 210 OR, Art. 132 OR, Art. 142 OR.",
  "absatz:verzug:einfach": "Verzugszins: CHF 549.32 (5 % auf CHF 10'000.00 für 401 Tage). Total inkl. Kapital: CHF 10'549.32. Massgebend sind Art. 104 Abs. 1 OR, Art. 102 OR, Art. 85 OR, Art. 105 Abs. 3 OR, Art. 106 OR.",
@@ -23177,7 +23334,7 @@
    ]
   },
   "engine": {
-   "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Der angestrebte Termin 30.06.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026.",
+   "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026. Für den vorangehenden Termin 31.08.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR).",
    "status": "ok",
    "rechenweg": [
     {
@@ -23187,7 +23344,7 @@
      "rechtsprechung": [
       {
        "aktenzeichen": "BGE 137 III 208",
-       "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind.",
+       "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); im beurteilten Fall keine Nichtigkeit, weil der Mieter den Einzug der Familie nicht angezeigt hatte (E. 2.4 und 2.5, Rechtsmissbrauch).",
        "verifiziert": false
       },
       {
@@ -23227,7 +23384,7 @@
     },
     {
      "beschreibung": "Fristwahrung und wirksamer Endtermin",
-     "zwischenergebnis": "Für den Termin 30.06.2026 wäre der Zugang spätestens am 31.03.2026 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
+     "zwischenergebnis": "Für den vorangehenden Termin 31.08.2026 wäre der Zugang spätestens am 31.05.2026 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
      "normen": [
       {
        "artikel": "Art. 266a OR",
@@ -23247,7 +23404,8 @@
    "annahmen": [
     "Unbefristetes Mietverhältnis (befristete enden ohne Kündigung durch Zeitablauf, Art. 266 OR).",
     "Kündigende Partei: Mieter; Kanton BS (Feiertage für Art. 78 OR).",
-    "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich."
+    "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich.",
+    "Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR)."
    ],
    "warnungen": [
     "Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.",
@@ -23274,7 +23432,7 @@
    "endtermin": "30.09.2026",
    "endterminISO": "2026-09-30",
    "spaetesterZugang": "30.06.2026",
-   "verfehlterTermin": "30.06.2026",
+   "verfehlterTermin": "31.08.2026",
    "zugangISO": "2026-06-20"
   },
   "gates": {
@@ -23439,7 +23597,7 @@
      "rechtsprechung": [
       {
        "aktenzeichen": "BGE 137 III 208",
-       "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind.",
+       "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); im beurteilten Fall keine Nichtigkeit, weil der Mieter den Einzug der Familie nicht angezeigt hatte (E. 2.4 und 2.5, Rechtsmissbrauch).",
        "verifiziert": false
       },
       {
@@ -23495,7 +23653,8 @@
    "annahmen": [
     "Unbefristetes Mietverhältnis (befristete enden ohne Kündigung durch Zeitablauf, Art. 266 OR).",
     "Kündigende Partei: Mieter; Kanton BS (Feiertage für Art. 78 OR).",
-    "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich."
+    "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich.",
+    "Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR)."
    ],
    "warnungen": [
     "Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.",
@@ -23671,7 +23830,7 @@
      "rechtsprechung": [
       {
        "aktenzeichen": "BGE 137 III 208",
-       "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind.",
+       "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); im beurteilten Fall keine Nichtigkeit, weil der Mieter den Einzug der Familie nicht angezeigt hatte (E. 2.4 und 2.5, Rechtsmissbrauch).",
        "verifiziert": false
       }
      ]
@@ -23706,7 +23865,7 @@
   }
  },
  "vorl:kuendigung-vermieter-auskunft-wohnung": {
-  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Der angestrebte Termin 30.06.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026.",
+  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026. Für den vorangehenden Termin 31.08.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR).",
   "status": "ok",
   "rechenweg": [
    {
@@ -23716,7 +23875,7 @@
     "rechtsprechung": [
      {
       "aktenzeichen": "BGE 137 III 208",
-      "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind.",
+      "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); im beurteilten Fall keine Nichtigkeit, weil der Mieter den Einzug der Familie nicht angezeigt hatte (E. 2.4 und 2.5, Rechtsmissbrauch).",
       "verifiziert": false
      },
      {
@@ -23756,7 +23915,7 @@
    },
    {
     "beschreibung": "Fristwahrung und wirksamer Endtermin",
-    "zwischenergebnis": "Für den Termin 30.06.2026 wäre der Zugang spätestens am 31.03.2026 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
+    "zwischenergebnis": "Für den vorangehenden Termin 31.08.2026 wäre der Zugang spätestens am 31.05.2026 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
     "normen": [
      {
       "artikel": "Art. 266a OR",
@@ -23793,7 +23952,8 @@
   "annahmen": [
    "Unbefristetes Mietverhältnis (befristete enden ohne Kündigung durch Zeitablauf, Art. 266 OR).",
    "Kündigende Partei: Vermieter; Kanton BS (Feiertage für Art. 78 OR).",
-   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich."
+   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich.",
+   "Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR)."
   ],
   "warnungen": [
    "Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.",
@@ -23820,13 +23980,13 @@
   "endtermin": "30.09.2026",
   "endterminISO": "2026-09-30",
   "spaetesterZugang": "30.06.2026",
-  "verfehlterTermin": "30.06.2026",
+  "verfehlterTermin": "31.08.2026",
   "anfechtungBis": "20.07.2026",
   "erstreckungBis": "20.07.2026",
   "zugangISO": "2026-06-20"
  },
  "vorl:kuendigung-vermieter-auskunft-geschaeftsraum": {
-  "ergebnis": "Das Mietverhältnis endet am 31.01.2027. Der angestrebte Termin 30.06.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 31.07.2026.",
+  "ergebnis": "Das Mietverhältnis endet am 31.01.2027. Spätester rechtzeitiger Zugang für diesen Termin: 31.07.2026. Für den vorangehenden Termin 30.11.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR).",
   "status": "ok",
   "rechenweg": [
    {
@@ -23836,7 +23996,7 @@
     "rechtsprechung": [
      {
       "aktenzeichen": "BGE 137 III 208",
-      "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind.",
+      "aussage": "Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); im beurteilten Fall keine Nichtigkeit, weil der Mieter den Einzug der Familie nicht angezeigt hatte (E. 2.4 und 2.5, Rechtsmissbrauch).",
       "verifiziert": false
      },
      {
@@ -23876,7 +24036,7 @@
    },
    {
     "beschreibung": "Fristwahrung und wirksamer Endtermin",
-    "zwischenergebnis": "Für den Termin 30.06.2026 wäre der Zugang spätestens am 31.12.2025 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 31.01.2027. Spätester rechtzeitiger Zugang dafür: 31.07.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
+    "zwischenergebnis": "Für den vorangehenden Termin 30.11.2026 wäre der Zugang spätestens am 31.05.2026 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 31.01.2027. Spätester rechtzeitiger Zugang dafür: 31.07.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
     "normen": [
      {
       "artikel": "Art. 266a OR",
@@ -23940,7 +24100,7 @@
   "endtermin": "31.01.2027",
   "endterminISO": "2027-01-31",
   "spaetesterZugang": "31.07.2026",
-  "verfehlterTermin": "30.06.2026",
+  "verfehlterTermin": "30.11.2026",
   "anfechtungBis": "20.07.2026",
   "erstreckungBis": "20.07.2026",
   "zugangISO": "2026-06-20"
@@ -25049,7 +25209,7 @@
     },
     {
      "beschreibung": "C3 – Rückgerechnete Kündigungsfrist (Art. 335c Abs. 1 i.V.m. Art. 336c Abs. 2 OR)",
-     "zwischenergebnis": "Endtermin (ungehemmt): 05.07.2026. Frist 3 Monat/e rückgerechnet → hemmbares Fenster 30.03.2026 – 05.07.2026. Sperrgründe zwischen Zugang (10.03.2026) und Fristbeginn werden NICHT gehemmt.",
+     "zwischenergebnis": "Endtermin (ungehemmt): 05.07.2026. Frist 3 Monat/e rückgerechnet → hemmbares Fenster 01.04.2026 – 05.07.2026. Sperrgründe zwischen Zugang (10.03.2026) und Fristbeginn werden NICHT gehemmt.",
      "normen": [
       {
        "artikel": "Art. 335c Abs. 1 OR",
@@ -25080,7 +25240,7 @@
     },
     {
      "beschreibung": "C3 – Hemmung: Sperrfrist schneidet rückgerechnete Kündigungsfrist",
-     "zwischenergebnis": "Sperrfrist-Abschnitt 01.04.2026 – 20.04.2026 schneidet die (um bisherige Hemmungen verlängerte) Frist 30.03.2026 – 25.07.2026: 20 Hemmungstage.",
+     "zwischenergebnis": "Sperrfrist-Abschnitt 01.04.2026 – 20.04.2026 schneidet die (um bisherige Hemmungen verlängerte) Frist 01.04.2026 – 25.07.2026: 20 Hemmungstage.",
      "normen": [
       {
        "artikel": "Art. 336c Abs. 2 OR",
@@ -25121,7 +25281,7 @@
     "Kündigungstermin: Monatsende.",
     "Während des Urlaubs des andern Elternteils (Art. 329g OR, vormals «Vaterschaftsurlaub») besteht kein zeitlicher Kündigungsschutz (keine Sperrfrist), die Kündigungsfrist verlängert sich aber um die nicht bezogenen Urlaubstage (Art. 335c Abs. 3 OR). Die Verlängerung läuft taggenau; eine zusätzliche Erstreckung auf das nächste Monatsende gilt nur bei entsprechender vertraglicher Abrede und ist hier nicht berücksichtigt.",
     "Kündigung durch: Arbeitgeber.",
-    "Hemmung nach Rückrechnungsprinzip: massgeblich ist die rückgerechnete Kündigungsfrist (30.03.2026 – 05.07.2026), nicht das Fenster ab Zugang (10.03.2026). Ein Sperrgrund zwischen Zugang und Fristbeginn löst keine Hemmung aus (Art. 336c N 7, abweichende Lehre vorhanden)."
+    "Hemmung nach Rückrechnungsprinzip: massgeblich ist die rückgerechnete Kündigungsfrist (01.04.2026 – 05.07.2026), nicht das Fenster ab Zugang (10.03.2026). Ein Sperrgrund zwischen Zugang und Fristbeginn löst keine Hemmung aus (Art. 336c N 7, abweichende Lehre vorhanden)."
    ],
    "warnungen": [
     "Sperrfrist (Art. 336c OR) und Lohnfortzahlung (Art. 324a OR) sind voneinander unabhängig. Eine Sperrfrist bedeutet nicht automatisch Lohnfortzahlung in gleicher Dauer (Art. 336c N 2; BGE 115 V 437, zu verifizieren).",
@@ -25386,6 +25546,7 @@
    "fristLaufendeDatum": "2026-05-09T22:00:00.000Z",
    "ordentlichesEndeDatum": "2026-05-31T21:59:59.999Z",
    "istProbezeit": false,
+   "probezeitEndeDatum": "2020-01-31T23:00:00.000Z",
    "fristMonate": 2
   },
   "gates": {
@@ -25767,6 +25928,7 @@
    "fristLaufendeDatum": "2026-05-09T22:00:00.000Z",
    "ordentlichesEndeDatum": "2026-05-09T22:00:00.000Z",
    "istProbezeit": false,
+   "probezeitEndeDatum": "2020-01-31T23:00:00.000Z",
    "fristMonate": 2
   },
   "gates": {

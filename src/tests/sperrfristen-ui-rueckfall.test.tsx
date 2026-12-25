@@ -135,13 +135,13 @@ describe('Offenlegung der Rückfall-Lesart (W-04)', () => {
     const r = berechneSperrfristen(RUECKFALL_INPUT);
     const w = r.warnungen.find((x) => x.startsWith('Rückfall (Ereignis 2'));
     expect(w).toBeDefined();
-    expect(w).toContain('gerichtlich bestätigt');
+    expect(w).toContain('Höchstrichterlich bestätigt ist sie nicht');
     expect(w).toMatch(/Anfangstag[^.]*nur beim Ersteintritt/);
   });
 
   it('KuendigungSperrForm-Ergebnisanzeige zeigt den Vorbehalt aus dem Engine-Ergebnis', () => {
     const r = berechneSperrfristen(RUECKFALL_INPUT);
     const t = text(renderToString(<ErgebnisAnzeige titel="Kündigung & Sperrfristen" ergebnis={r} />));
-    expect(t).toContain('Lesart ist nicht gerichtlich bestätigt');
+    expect(t).toContain('Lesart ist nicht höchstrichterlich bestätigt');
   });
 });

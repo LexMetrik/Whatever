@@ -11,7 +11,7 @@ import { einerVon, istKanton, type PermalinkSpec } from '../../lib/permalink';
 import type { Kanton } from '../../types/legal';
 import type {
   Streitsache, MieteUnterfall, DeliktUnterfall, PersoenlichkeitUnterfall, IpUnterfall,
-  RmObjekt, RmVerfahren, RmVorinstanz,
+  RmObjekt, RmZwischen, RmVerfahren, RmVorinstanz,
 } from '../../lib/zustaendigkeit';
 import type {
   SchkgAnliegen, SchkgPfand, SchkgSchuldnerTyp, WiderspruchKonstellation,
@@ -53,6 +53,7 @@ export type ZustFormState = {
   instanz: Instanz;
   // Rechtsmittel-Umbau 6.6.2026 (Auftrag David):
   rmObjekt: RmObjekt;
+  rmZwischen: RmZwischen;
   rmVerfahren: RmVerfahren;
   rmVorinstanz: RmVorinstanz;
   rmFamilienSummarsache: boolean;
@@ -85,6 +86,7 @@ export const ZUST_LINK_SPEC: PermalinkSpec<ZustFormState & { schritt?: number } 
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
   instanz: { p: 'in', typ: 'str', gueltig: einerVon('einleitung', 'rechtsmittel') },
   rmObjekt: { p: 'ro', typ: 'str', gueltig: einerVon('endentscheid', 'zwischenentscheid', 'vorsorgliche_massnahme', 'prozessleitende_verfuegung') },
+  rmZwischen: { p: 'rz', typ: 'str', gueltig: einerVon('offen', 'endentscheid', 'zustaendigkeit', 'ausstand', 'nachteil', 'ersparnis', 'keine') },
   rmVerfahren: { p: 'rv', typ: 'str', gueltig: einerVon('ordentlich_vereinfacht', 'summarisch') },
   rmVorinstanz: { p: 'ri', typ: 'str', gueltig: einerVon('erstinstanz', 'handelsgericht', 'direktklage_oberes_gericht') },
   rmFamilienSummarsache: { p: 'rf', typ: 'bool' },

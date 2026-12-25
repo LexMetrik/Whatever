@@ -54,9 +54,12 @@ export function KombinierteAnsicht({ startwerte }: {
   const set = <K extends keyof ArbeitsrechtInput>(k: K, v: ArbeitsrechtInput[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
 
+  const normen = form.kuendigendePartei === 'arbeitnehmer' ? 'Art. 335c / 336d OR' : 'Art. 335c / 336c OR';
+
   // Live-Berechnung – B+C als EIN kohärentes Ergebnis (Sperrfristen integrieren die Kündigungsfrist).
   const sichtbar = sichtbareEingaben(form);
   const zahlen = zahlenFehler(form);
+  // Auch bei unvollständigem Sperrereignis: Meldung wie im Rechner-Formular (KuendigungSperrForm), kein Kündigungs-Ergebnis (§8).
   const fehlerBC = kuendigungFehler(form);
   // Teil A rechnet wie Reiter A, mit allen Angaben von dort; ohne Beginn der Verhinderung entfällt er. Seine Fehler
   // hindern nur die Lohnfortzahlung.
@@ -71,7 +74,7 @@ export function KombinierteAnsicht({ startwerte }: {
 
   const abschnitte = [
     ...(ergebnisse.lohnfortzahlung ? [{ titel: 'Lohnfortzahlung (Art. 324a OR)', ergebnis: ergebnisse.lohnfortzahlung }] : []),
-    ...(ergebnisse.kuendigung ? [{ titel: 'Kündigung & Sperrfristen (Art. 335c / 336c OR)', ergebnis: ergebnisse.kuendigung }] : []),
+    ...(ergebnisse.kuendigung ? [{ titel: `Kündigung & Sperrfristen (${normen})`, ergebnis: ergebnisse.kuendigung }] : []),
   ];
 
   const eingaben = {
@@ -234,7 +237,7 @@ export function KombinierteAnsicht({ startwerte }: {
       <SperrereignisseEditor unmoeglicheDaten
         wert={form.sperrereignisse ?? []}
         onChange={(liste) => set('sperrereignisse', liste)}
-        hinweis={form.kuendigendePartei === 'arbeitnehmer' ? 'nur bei Arbeitgeberkündigung relevant' : undefined}
+        partei={form.kuendigendePartei}
       />
 
       {ausA.length > 0 && (
@@ -287,7 +290,7 @@ export function KombinierteAnsicht({ startwerte }: {
           />
         )}
         {ergebnisse.kuendigung && (
-          <ErgebnisAnzeige titel="B+C – Kündigung & Sperrfristen (Art. 335c / 336c OR)" ergebnis={ergebnisse.kuendigung} />
+          <ErgebnisAnzeige titel={`B+C – Kündigung & Sperrfristen (${normen})`} ergebnis={ergebnisse.kuendigung} />
         )}
         {ergebnisse.kuendigung && <KuendigungTimeline e={ergebnisse.kuendigung} />}
         {ergebnisse.kuendigung?.sperrtage && ergebnisse.kuendigung.sperrtage.length > 0 && (

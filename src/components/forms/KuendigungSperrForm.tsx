@@ -49,7 +49,10 @@ export function KuendigungSperrForm() {
   const fehler = kuendigungFehler(form);
   let gesamt: SperrfristenErgebnis | null = null;
   if (fehler.length === 0) {
-    try { gesamt = berechneSperrfristen(sichtbar); } catch { gesamt = null; }
+    try { gesamt = berechneSperrfristen(sichtbar); } catch {
+      // Alle Daten da und trotzdem kein Ergebnis: sagen, statt leer zu bleiben (§8).
+      fehler.push('Mit diesen Angaben nicht berechenbar. Bitte die Daten prüfen.');
+    }
   }
   const hatEreignisse = (form.sperrereignisse ?? []).length > 0;
 
@@ -68,10 +71,11 @@ export function KuendigungSperrForm() {
   const [aktenzeichen, setAktenzeichen] = useState('');
   // Geteilte Permalink-Closure für «Link teilen» UND Kalender-Eintrag (§5).
   const kspQuery = () => permalinkKodieren(KSP_LINK_SPEC, fuerAdresse(sichtbar, zugangErfasst) as SperrfristenInput & Record<string, unknown>);
+  const normen = form.kuendigendePartei === 'arbeitnehmer' ? 'Art. 335c / 336d OR' : 'Art. 335c / 336c OR';
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
     title: 'Kündigungs- und Sperrfristen',
-    rechtsgrundlage: 'Berechnung nach Art. 335c / 336c OR',
+    rechtsgrundlage: `Berechnung nach ${normen}`,
     domain: 'arbeitsrecht',
     fileBase: 'Kuendigung-Sperrfristen',
     inputs: eingaben,
@@ -87,7 +91,7 @@ export function KuendigungSperrForm() {
           hauptwert: datumOderStrich(gesamt.beendigungISO),
           nebenwerte: [{ label: 'Hemmung', wert: gesamt.gehemmtTage ? `${gesamt.gehemmtTage} Tage` : 'keine' }],
         }) : undefined,
-    sections: gesamt ? [{ titel: 'Kündigung & Sperrfristen (Art. 335c / 336c OR)', ergebnis: gesamt }] : [],
+    sections: gesamt ? [{ titel: `Kündigung & Sperrfristen (${normen})`, ergebnis: gesamt }] : [],
     disclaimer: KSP_DISCLAIMER,
   };
 
@@ -186,7 +190,7 @@ export function KuendigungSperrForm() {
       <SperrereignisseEditor unmoeglicheDaten
         wert={form.sperrereignisse ?? []}
         onChange={(liste) => set('sperrereignisse', liste)}
-        hinweis={form.kuendigendePartei === 'arbeitnehmer' ? 'nur bei Arbeitgeberkündigung relevant' : undefined}
+        partei={form.kuendigendePartei}
       />
 
       <FehlerBox fehler={fehler} />
@@ -244,7 +248,7 @@ export function KuendigungSperrForm() {
             </div>
           )}
 
-          <ErgebnisAnzeige titel="Kündigung & Sperrfristen (Art. 335c / 336c OR)" ergebnis={gesamt} />
+          <ErgebnisAnzeige titel={`Kündigung & Sperrfristen (${normen})`} ergebnis={gesamt} />
           <KuendigungTimeline e={gesamt} />
           {gesamt.sperrtage && gesamt.sperrtage.length > 0 && <SperrtageZaehler sperrtage={gesamt.sperrtage} />}
           <BegruendungSlot ergebnis={gesamt} />
@@ -253,7 +257,7 @@ export function KuendigungSperrForm() {
               /* «Frühestens neu kündbar» = FRÜHESTMÖGLICHER Termin: keine
                  3-Tage-VORfrist-Erinnerung (richtungsverkehrt, Nichtigkeits-
                  risiko 336c — Code-Review #2, 7.6.2026) → vorfristTage 0. */
-              ? { endISO: gesamt.fruehesteNeueKuendigungISO, titel: 'Frühestens neu kündbar (Art. 336c OR)',
+              ? { endISO: gesamt.fruehesteNeueKuendigungISO, titel: `Frühestens neu kündbar (Art. ${form.kuendigendePartei === 'arbeitnehmer' ? '336d' : '336c'} OR)`,
                   vorfristTage: 0, beschreibung: gesamt.ergebnis, dateiName: 'Neue-Kuendigung-fruehestens.ics' }
               : { endISO: gesamt.beendigungISO, titel: 'Beendigung Arbeitsverhältnis',
                   beschreibung: gesamt.ergebnis, dateiName: 'Beendigung-Arbeitsverhaeltnis.ics' }]}>
@@ -261,7 +265,7 @@ export function KuendigungSperrForm() {
                 als Ereignis-Block UNTEN AUF DIESER SEITE; das Beendigungs-
                 datum (inkl. Sperrfristen-Verschiebung!) fliesst live über die
                 Seite hinein (RechnerKuendigung) — der Anker springt nur hin. */}
-            {gesamt.status !== 'nichtig' && gesamt.beendigungISO && form.kuendigendePartei === 'arbeitgeber' && (
+            {gesamt.status !== 'nichtig' && gesamt.beendigungISO && (
               <a className="lc-btn-outline no-underline" href="#ereignis-336b">
                 336b-Fristen (Einsprache &amp; Klage) unten anzeigen →
               </a>

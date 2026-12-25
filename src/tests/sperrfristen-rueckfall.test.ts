@@ -17,7 +17,8 @@
 // BGE 120 II 124 E. 3d/e (entscheidsuche CH_BGE_004_BGE-120-II-124_1994, gelesen
 // 24.9.2026) entscheidet nur: Ereignisse «n'ayant aucun lien entre eux» lösen je
 // eine NEUE Sperrfrist aus — zum Rückfall sagt er nichts; die Restkontingent-
-// Lesart ist gerichtlich nicht bestätigt und wird darum offengelegt.
+// Lesart ist höchstrichterlich nicht bestätigt und wird darum offengelegt. Berichtigt
+// 25.12.2026: Das Kantonsgericht St. Gallen rechnet ebenso (BO.2016.47 vom 9.6.2017, E. III.3).
 //
 // Zählweise (Engine-Konvention §1.2): Beim Ersteintritt zählt der Anfangstag
 // nicht (Art. 77 OR, beansprucht = Tage nach dem Anfangstag). Im Rückfall läuft
@@ -100,10 +101,12 @@ describe('Rückfall aus Restkontingent (Art. 336c Abs. 1 lit. b, Abs. 2 OR) — 
       ],
     });
     expect(r.status).toBe('ok');
-    // Rückgerechnete Frist 31.8.–30.9. (dies a quo 30.8., Art. 77 Abs. 1 Ziff. 3 OR):
-    // E1 hemmt 31.8.–19.9. = 20 Tage → 30.9. + 20 = 20.10. → Monatsende 31.10.2025.
+    // DEKLARIERTE ÄNDERUNG (RV-44, 25.12.2026, §6.3): vorher 31.8.–30.9. (20 Tage, dies a quo
+    // 30.8.). Eine Monatsfrist auf Ende Juni läuft nach BGE 119 II 449 E. 2b ab dem 1. April,
+    // nicht ab dem 31. März; hier also 1.9.–30.9.
+    // E1 hemmt 1.9.–19.9. = 19 Tage → 30.9. + 19 = 19.10. → Monatsende 31.10.2025.
     expect(r.beendigungISO).toBe('2025-10-31');
-    expect(r.gehemmtTage).toBe(20);
+    expect(r.gehemmtTage).toBe(19);
     const z = r.sperrtage![1];
     expect(z.rueckfall).toBe(true);
     expect(z.beansprucht).toBe(0);
@@ -131,11 +134,11 @@ describe('Rückfall aus Restkontingent (Art. 336c Abs. 1 lit. b, Abs. 2 OR) — 
     expect(r2.kontingent).toBe(30);
   });
 
-  it('Offenlegung (W-04): Ergebnis und Hinweise nennen die gerichtlich nicht bestätigte Lesart', () => {
+  it('Offenlegung (W-04): Ergebnis und Hinweise nennen die höchstrichterlich nicht bestätigte Lesart', () => {
     for (const zugang of ['2025-08-10', '2025-09-18']) {
       const r = berechneSperrfristen({ ...V10, zugangKuendigung: zugang });
       expect(r.ergebnis).toContain('Rückfall aus dem Restkontingent gerechnet');
-      expect(r.ergebnis).toContain('nicht gerichtlich bestätigt');
+      expect(r.ergebnis).toContain('nicht höchstrichterlich bestätigt');
       const w = r.warnungen.find((x) => x.startsWith('Rückfall (Ereignis 2, gleiche Ursache wie Ereignis 1)'));
       expect(w, 'Offenlegungs-Hinweis fehlt').toBeDefined();
       expect(w).toContain('Art. 336c Abs. 1 lit. b OR');
@@ -148,8 +151,11 @@ describe('Rückfall aus Restkontingent (Art. 336c Abs. 1 lit. b, Abs. 2 OR) — 
     expect(r.ergebnis).not.toContain('Restkontingent');
   });
 
-  it('Dienstjahreswechsel zwischen Ersterkrankung und Rückfall wird offengelegt', () => {
-    // E1 im 1. DJ (30 Tage), Rückfall nach dem Jahrestag 1.3.2026 (2. DJ).
+  it('Dienstjahreswechsel zwischen Ersterkrankung und Rückfall: Kontingent des neuen Dienstjahrs, bezogene Tage angerechnet', () => {
+    // E1 im 1. DJ (9 Tage bezogen), Rückfall nach dem Jahrestag 1.3.2026 (2. DJ): 90 − 9 = 81 offen, 30 bezogen.
+    // DEKLARIERTE ÄNDERUNG (RV-175, 25.12.2026, §6.3): vorher 30 Tage (Dienstjahr der Ersterkrankung); BGE 133 III 517
+    // E. 3.3 stellt auf das Dienstjahr ab, in dem die Verhinderung besteht. Das Ende (30.6.2026) ist in beiden
+    // Lesarten gleich (31.5. + 30 = 30.6., 31.5. + 21 = 21.6.), darum kein Gegenergebnis.
     const r = berechneSperrfristen({
       vertragsbeginn: '2025-03-01', zugangKuendigung: '2026-03-10', kuendigendePartei: 'arbeitgeber',
       probezeitMonate: 1, kuendigungsterminMonatsende: true,
@@ -158,8 +164,10 @@ describe('Rückfall aus Restkontingent (Art. 336c Abs. 1 lit. b, Abs. 2 OR) — 
         { typ: 'krankheit_unfall', von: '2026-04-01', bis: '2026-04-30', gleicheUrsacheWieEreignis: 0 },
       ],
     });
-    expect(r.sperrtage![1].kontingent).toBe(30);
-    expect(r.warnungen.some((w) => w.includes('Dienstjahr') && w.includes('Rückfall'))).toBe(true);
+    expect(r.sperrtage![1]).toMatchObject({ kontingent: 90, beansprucht: 30, verbleibend: 51 });
+    expect(r.beendigungISO).toBe('2026-06-30');
+    expect(r.rechenweg.some((s) => s.zwischenergebnis.includes('Der Rückfall beginnt im 2. DJ: Es gilt dessen Kontingent von 90 Tagen'))).toBe(true);
+    expect(r.offeneRechtsfragen).toBeUndefined();
   });
 
   it('Bezug auf ein Ereignis, das keine Krankheit/kein Unfall ist → eigenständige Sperrfrist + Hinweis', () => {

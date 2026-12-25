@@ -7,8 +7,8 @@ import { ErgebnisExport } from '../ErgebnisExport';
 import { permalinkKodieren } from '../../lib/permalink';
 import { ZUST_LINK_SPEC } from './zustaendigkeitLinkSpecs';
 import { zpoFristenLink, bgerRechtswegLink } from '../../lib/rechnerPermalinks';
-import { rechtsmittelBericht, bgerGebietFuerStreitsache } from '../../lib/zustaendigkeit';
-import { DISCLAIMER, STREITSACHEN } from './zustaendigkeitFormDaten';
+import { rechtsmittelBericht, bgerGebietFuerStreitsache, bgerObjektFuer } from '../../lib/zustaendigkeit';
+import { DISCLAIMER, RM_ZWISCHEN, STREITSACHEN } from './zustaendigkeitFormDaten';
 import type { ZustaendigkeitFormModell } from './useZustaendigkeitForm';
 
 // ─── Zuständigkeitsrechner — Ergebnis-Teil «Rechtsmittel» (Zivil) ───────────
@@ -117,7 +117,8 @@ export function ZustErgebnisRechtsmittel({ z }: { z: ZustaendigkeitFormModell })
                     to={zpoFristenLink({
                       ...(rechtsmittel.kantonalFrist.tage != null ? { laenge: rechtsmittel.kantonalFrist.tage } : {}),
                       einheit: 'tage',
-                      verfahren: f.rmVerfahren === 'summarisch' ? 'summarisch' : 'ordentlich',
+                      // Aus der Engine: Massnahmen laufen immer summarisch (kein Stillstand).
+                      verfahren: rechtsmittel.kantonalFrist.stillstand ? 'ordentlich' : 'summarisch',
                       fristnatur: 'gesetzlich',
                       ...(f.kanton !== '' ? { kanton: f.kanton } : {}),
                     })}
@@ -134,11 +135,13 @@ export function ZustErgebnisRechtsmittel({ z }: { z: ZustaendigkeitFormModell })
               <GruppenTitel>{rechtsmittel.kantonalFrist ? '4' : '3'} · Weiterzug ans Bundesgericht</GruppenTitel>
               <p className="text-h3 font-medium text-ink-900 leading-none">
                 {rechtsmittel.bger === 'zulaessig' ? 'Beschwerde in Zivilsachen: zulässig'
+                  : rechtsmittel.bger === 'voraussetzung' ? 'Nur unter Voraussetzungen (Art. 92/93 BGG)'
+                  : rechtsmittel.bger === 'unzulaessig_jetzt' ? 'Erst mit dem Endentscheid anfechtbar'
                   : rechtsmittel.bger === 'schwelle_verfehlt' ? 'Streitwertgrenze nicht erreicht'
                   : 'Vom Streitwert abhängig'}
               </p>
               <p className="text-body-s text-ink-700">{rechtsmittel.bgerText}</p>
-              <div className="border-t border-line pt-3 space-y-1.5">
+              {rechtsmittel.bger !== 'unzulaessig_jetzt' && <div className="border-t border-line pt-3 space-y-1.5">
                 <p className="text-body-s text-ink-900 font-medium">
                   Frist: {rechtsmittel.bgerFrist.tage} Tage
                 </p>
@@ -146,7 +149,7 @@ export function ZustErgebnisRechtsmittel({ z }: { z: ZustaendigkeitFormModell })
                 <p className={`text-body-s ${rechtsmittel.bgerFrist.stillstand ? 'text-ink-700' : 'text-warn-700 font-medium'}`}>
                   {rechtsmittel.bgerFrist.stillstandText}
                 </p>
-              </div>
+              </div>}
               {rechtsmittel.kognitionHinweis && (
                 <div className="lc-notice-warn text-body-s">{rechtsmittel.kognitionHinweis}</div>
               )}
@@ -168,15 +171,15 @@ export function ZustErgebnisRechtsmittel({ z }: { z: ZustaendigkeitFormModell })
                     zivilGebiet: bgerGebietFuerStreitsache(f.streitsache),
                     vermoegensrechtlich,
                     ...(vermoegensrechtlich && streitwert !== null ? { streitwert } : {}),
-                    objekt: f.rmObjekt === 'endentscheid' ? 'endentscheid' : 'zwischen_anderer',
-                    ...(f.rmObjekt === 'vorsorgliche_massnahme' ? { objekt: 'endentscheid', vorsorglich: true } : {}),
+                    ...bgerObjektFuer(f.rmObjekt, f.rmZwischen),
+                    ...(f.rmObjekt === 'vorsorgliche_massnahme' ? { vorsorglich: true } : {}),
                     ...(rechtsmittel.kantonal === 'entfaellt_einzige_instanz' ? { einzigeInstanz: true } : {}),
                     ...(f.kanton !== '' ? { kanton: f.kanton } : {}),
                   })}
                   className="text-brass-700 underline">
                   BGer-Rechner (vorbefüllt)
                 </Link>
-                {' '}— Rechtsgebiet, Streitwert und Konstellation reisen mit; nur noch die Eröffnung des Entscheids eintragen.{f.rmObjekt === 'zwischenentscheid' ? ' Betrifft der Zwischenentscheid Zuständigkeit oder Ausstand, im Rechner das Objekt auf Art. 92 umstellen (sofortige Anfechtung zwingend).' : ''}
+                {' '}— Rechtsgebiet, Streitwert und Konstellation reisen mit; nur noch die Eröffnung des Entscheids eintragen.{f.rmObjekt === 'zwischenentscheid' && f.rmZwischen === 'offen' ? ' Betrifft der Zwischenentscheid Zuständigkeit oder Ausstand, im Rechner das Objekt auf Art. 92 umstellen (sofortige Anfechtung zwingend).' : ''}
               </p>
             </div>
 
@@ -206,6 +209,7 @@ export function ZustErgebnisRechtsmittel({ z }: { z: ZustaendigkeitFormModell })
                   'Streitsache': STREITSACHEN.find((s) => s.code === f.streitsache)?.label ?? f.streitsache,
                   ...(istScheidung ? {} : { 'Streitwert': vermoegensrechtlich && streitwert !== null ? `CHF ${streitwert.toLocaleString('de-CH')}` : 'nicht vermögensrechtlich' }),
                   'Anfechtungsobjekt': f.rmObjekt === 'endentscheid' ? 'Endentscheid' : f.rmObjekt === 'zwischenentscheid' ? 'Zwischenentscheid' : f.rmObjekt === 'vorsorgliche_massnahme' ? 'Vorsorgliche Massnahme' : 'Prozessleitende Verfügung',
+                  ...(f.rmObjekt !== 'endentscheid' ? { 'Vor Bundesgericht (Art. 90/92/93 BGG)': RM_ZWISCHEN.find((x) => x.code === f.rmZwischen)?.label ?? f.rmZwischen } : {}),
                   'Verfahren der Vorinstanz': f.rmVerfahren === 'summarisch' ? 'summarisch' : 'ordentlich/vereinfacht',
                   ...(f.rmVerfahren === 'summarisch' ? { 'Familienrechtliche Summarsache (Art. 271/276/302/305 ZPO)': f.rmFamilienSummarsache ? 'ja' : 'nein' } : {}),
                   'Vorinstanz': f.rmVorinstanz === 'erstinstanz' ? 'Erstinstanzliches Gericht' : f.rmVorinstanz === 'handelsgericht' ? 'Handelsgericht' : 'Oberes Gericht (Direktklage)',
@@ -219,7 +223,7 @@ export function ZustErgebnisRechtsmittel({ z }: { z: ZustaendigkeitFormModell })
                     : 'Entfällt (einzige Instanz)',
                   nebenwerte: [
                     ...(rechtsmittel.kantonalFrist && rechtsmittel.kantonalFrist.tage !== null ? [{ label: 'Frist (kantonal)', wert: `${rechtsmittel.kantonalFrist.tage} Tage` }] : []),
-                    { label: 'Bundesgericht', wert: rechtsmittel.bger === 'zulaessig' ? `zulässig · ${rechtsmittel.bgerFrist.tage} Tage` : rechtsmittel.bger === 'schwelle_verfehlt' ? 'Grenze nicht erreicht' : 'streitwertabhängig' },
+                    { label: 'Bundesgericht', wert: rechtsmittel.bger === 'zulaessig' ? `zulässig · ${rechtsmittel.bgerFrist.tage} Tage` : rechtsmittel.bger === 'voraussetzung' ? `nur unter Voraussetzungen (Art. 92/93 BGG) · ${rechtsmittel.bgerFrist.tage} Tage` : rechtsmittel.bger === 'unzulaessig_jetzt' ? 'erst mit dem Endentscheid' : rechtsmittel.bger === 'schwelle_verfehlt' ? 'Grenze nicht erreicht' : 'streitwertabhängig' },
                   ],
                 },
                 sections: [{ titel: 'Rechtsmittel-Fahrplan', ergebnis: rechtsmittelBericht(rechtsmittel) }],

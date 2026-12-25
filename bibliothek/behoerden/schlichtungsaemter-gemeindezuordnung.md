@@ -20,6 +20,8 @@ Wichtiger Methodenhinweis: Die kantonalen Portale `ai.ch`, `baselland.ch` und te
 
 ## 1. FR — Freiburg: 7 Friedensgerichte (justices de paix) — VOLLSTÄNDIG
 
+**Korrektur 25.12.2026:** Schlichtungsbehörde ist das Präsidium des in der Hauptsache zuständigen Gerichts (Art. 60 Abs. 1 LJ, SGF 130.1), nicht das Friedensgericht (Art. 58 LJ). Die Tabelle dient nur noch der Zuordnung Gemeinde → Bezirk.
+
 Die FR-Gerichtsbezirke sind BFS-kongruent (7 Verwaltungsbezirke = 7 Gerichtsbezirke). Bestätigt über fr.ch.
 
 | Amt | Strasse | PLZ Ort | Gemeinden (Bezirk) |

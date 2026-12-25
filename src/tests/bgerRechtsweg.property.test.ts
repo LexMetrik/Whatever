@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import { parseISO, addDays } from 'date-fns';
 import {
-  berechneBgerRechtsweg, bgerAbteilungZivil, bgerKapitalwert20x, BGER_SCHWELLEN,
+  berechneBgerRechtsweg, bgerAbteilungZivil, BGER_SCHWELLEN,
   type BgerInput, type BgerWeg, type BgerZivilgebiet, type BgerObjekt, type BgerVerwaltungSonderfall,
 } from '../lib/bgerRechtsweg';
 import { istArbeitsfreierTag } from '../data/zpoFeiertage';
@@ -119,7 +119,8 @@ describe('bgerRechtsweg — Zivil: Schwellen-Verdikt folgt Art. 74 Abs. 1 BGG', 
           expect(r.zulaessigkeit, 'ohne Streitwert wurde ein Verdikt gefällt (§8)').toBe('offen');
         } else {
           expect(r.zulaessigkeit, `CHF ${streitwertCHF} gegen Schwelle ${schwelle} (${zivilGebiet}) falsch beurteilt`)
-            .toBe(streitwertCHF >= schwelle ? 'zulaessig' : 'schwelle_verfehlt');
+            // Anderer Zwischenentscheid ohne Angabe zu Art. 93 Abs. 1 BGG: nie «zulässig» (RV-79).
+            .toBe(streitwertCHF < schwelle ? 'schwelle_verfehlt' : objekt === 'zwischen_anderer' ? 'voraussetzung' : 'zulaessig');
         }
       }));
   });
@@ -163,12 +164,12 @@ describe('bgerRechtsweg — Abteilungs-Zuteilung deckt jedes Zivilgebiet ab', ()
 
 // ─── BG-7 · Kapitalisierung Art. 51 Abs. 4 BGG: exakt ×20, monoton ─────────
 describe('bgerRechtsweg — Kapitalwert wiederkehrender Leistungen (Art. 51 Abs. 4 BGG)', () => {
-  it('bgerKapitalwert20x(x) = 20·x, monoton, nie negativ bei x ≥ 0', () => {
-    fc.assert(fc.property(chfArb(1_000_000), chfArb(1_000_000), (a, b) => {
-      expect(bgerKapitalwert20x(a)).toBeCloseTo(a * 20, 6);
-      const [lo, hi] = a <= b ? [a, b] : [b, a];
-      expect(bgerKapitalwert20x(hi) >= bgerKapitalwert20x(lo), 'Kapitalwert nicht monoton').toBe(true);
-      expect(bgerKapitalwert20x(a) >= 0, 'negativer Kapitalwert bei nicht negativer Jahresleistung').toBe(true);
+  it('Kapitalwert (Art. 51 Abs. 4 BGG): ungewisse Dauer = Streitwert 20 × Jahresbetrag, Monat = Jahr / 12', () => {
+    fc.assert(fc.property(fc.integer({ min: 0, max: 100_000 }), fc.constantFrom('endentscheid' as const, 'teilentscheid' as const), (monat, objekt) => {
+      const fall = (extra: object) => berechneBgerRechtsweg({ weg: 'zivil', zivilGebiet: 'familienrecht', objekt, ...extra }).zulaessigkeit;
+      const wd = (betragCHF: number, periode: 'monat' | 'jahr') => fall({ wiederkehrend: { betragCHF, periode, dauer: 'unbestimmt' } });
+      expect(wd(monat, 'monat')).toBe(fall({ streitwertCHF: monat * 240 }));
+      expect(wd(monat * 12, 'jahr')).toBe(wd(monat, 'monat'));
     }));
   });
 });

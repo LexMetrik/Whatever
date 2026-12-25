@@ -1,7 +1,8 @@
 import { NormText } from '../components/NormText';
 import {
-  KM_DEFAULTS, kmZusammenstellen, pruefeKmGates, type KmAntworten,
+  KM_DEFAULTS, kmBrauchtMietbeginn, kmFamilienwohnung, kmZusammenstellen, pruefeKmGates, type KmAntworten,
 } from '../lib/vorlagen/kuendigungMieter';
+import { istWohnOderGeschaeftsraum } from '../lib/mietrecht';
 import { KDG_ZUGANGS_HINWEIS } from '../lib/vorlagen/kuendigungGemeinsam';
 import type { Mietobjekt, TerminQuelle } from '../types/mietrecht';
 import type { Kanton } from '../types/legal';
@@ -43,13 +44,12 @@ const OBJEKTE: { code: Mietobjekt; label: string }[] = [
   { code: 'wohnung', label: 'Wohnung (3 Monate, Art. 266c)' },
   { code: 'geschaeftsraum', label: 'Geschäftsraum (6 Monate, Art. 266d)' },
   { code: 'unbewegliche_sache', label: 'Übrige unbewegliche Sache (3 Monate, Art. 266b)' },
-  { code: 'moebliertes_zimmer', label: 'Möbliertes Zimmer / Einstellplatz (2 Wochen, Art. 266e)' },
+  { code: 'moebliertes_zimmer', label: 'Möbliertes Zimmer (2 Wochen, Art. 266e)' },
+  { code: 'einstellplatz', label: 'Einstellplatz, gesondert vermietet (2 Wochen, Art. 266e)' },
   { code: 'bewegliche_sache', label: 'Bewegliche Sache (3 Tage, Art. 266f)' },
 ];
 
 type KmZusammenstellung = ReturnType<typeof kmZusammenstellen>;
-
-const brauchtMietbeginn = (a: KmAntworten) => a.terminQuelle === 'gesetzlich' || a.objekt === 'moebliertes_zimmer';
 
 function terminKachel(engine: KmZusammenstellung['engine']) {
   const nichtig = engine?.status === 'nichtig';
@@ -108,8 +108,13 @@ function EingabeSchritt({ ctx: { a, set, z }, schritt }: { ctx: SeiteCtx<KmAntwo
       </div>
     );
 
-    case 'familienwohnung': return (
+    case 'familienwohnung': return !istWohnOderGeschaeftsraum(a.objekt) ? (
+      <div className="lc-notice text-body-s"><NormText text="Für diese Objektart nicht nötig: Die Zustimmung nach Art. 266m OR braucht es nur, wenn die Mietsache als Wohnung der Familie dient." /></div>
+    ) : (
       <div className="space-y-4">
+        {a.objekt === 'geschaeftsraum' && (
+          <div className="lc-notice text-body-s"><NormText text="Bei Geschäftsräumen nur ankreuzen, wenn die Familie auch dort wohnt. Nur dann braucht es die Zustimmung (Art. 266m OR; BGE 137 III 208 E. 2.3)." /></div>
+        )}
         <Checkbox
           checked={a.familienwohnung}
           onChange={(v) => set('familienwohnung', v)}
@@ -171,8 +176,8 @@ function EingabeSchritt({ ctx: { a, set, z }, schritt }: { ctx: SeiteCtx<KmAntwo
             onChange={(v) => set('dezemberAusgeschlossen', v)}
             label={<><span>«… ausser auf den 31. Dezember» vereinbart</span></>} />
         )}
-        {brauchtMietbeginn(a) && (
-          <Field label="Mietbeginn" hint={a.objekt === 'moebliertes_zimmer' ? 'Art. 266e: Ende einer einmonatigen Mietdauer' : 'für die gesetzliche Termin-Regel'}>
+        {kmBrauchtMietbeginn(a) && (
+          <Field label="Mietbeginn" hint={a.objekt === 'moebliertes_zimmer' || a.objekt === 'einstellplatz' ? 'Art. 266e: Ende einer einmonatigen Mietdauer' : 'für die gesetzliche Termin-Regel'}>
             <DatumsFeld value={a.mietbeginn} onChange={(v) => set('mietbeginn', v)} className={inputCls} />
           </Field>
         )}
@@ -226,12 +231,12 @@ function fehlerEingabe(a: KmAntworten, schritt: number): string[] {
     if (!a.mietobjektAdresse.trim()) f.push('Adresse des Mietobjekts angeben.');
     if (a.kanton === '') f.push('Kanton des Mietobjekts wählen (ortsübliche Termine, Feiertage).');
   }
-  if (schritt === 1 && a.familienwohnung) {
+  if (schritt === 1 && kmFamilienwohnung(a)) {
     if (!a.ehegatteName.trim()) f.push('Name des Ehegatten / der eingetragenen Partnerin bzw. des Partners angeben (unterschreibt mit).');
   }
   if (schritt === 2) {
     if (!istIsoDatum(a.zugang)) f.push('Erwarteten Zugang der Kündigung angeben.');
-    if (brauchtMietbeginn(a) && !istIsoDatum(a.mietbeginn)) f.push('Mietbeginn angeben (für die gesetzliche Termin-Regel).');
+    if (kmBrauchtMietbeginn(a) && !istIsoDatum(a.mietbeginn)) f.push('Mietbeginn angeben (für die gesetzliche Termin-Regel).');
     if (a.terminQuelle === 'vertraglich_monate' && a.vertragsTermineMonate.length === 0) f.push('Mindestens einen vertraglichen Kündigungstermin (Monat) wählen.');
   }
   if (schritt === 3 && a.ausserterminlich) {
@@ -275,7 +280,7 @@ const CONFIG: VorlagenSeitenConfig<KmAntworten, KmZusammenstellung> = {
     <>
       <p className="lc-overline text-brass-700">Damit die Kündigung trägt</p>
       <ul className="lc-list space-y-2 text-body-s text-ink-700 max-w-reading-s">
-        <li><strong>Schriftform</strong> (<NormLink artikel="Art. 266l OR" />): Brief eigenhändig unterschreiben — alle Mieter:innen{a.familienwohnung ? ', bei der Familienwohnung zusätzlich die zustimmende Person' : ''}.</li>
+        <li><strong>Schriftform</strong> (<NormLink artikel="Art. 266l OR" />): Brief eigenhändig unterschreiben — alle Mieter:innen{kmFamilienwohnung(a) ? ', bei der Familienwohnung zusätzlich die zustimmende Person' : ''}.</li>
         <li><strong>Zugang entscheidet</strong> — eingeschrieben und zusätzlich per A-Post; spätester rechtzeitiger Zustelltag beachten (siehe Endtermin-Kachel).</li>
         <li><strong>Ortsübliche Termine sind eine Tatfrage</strong> des konkreten Ortes — im Zweifel den Mietvertrag und die örtliche Übung prüfen.</li>
       </ul>
