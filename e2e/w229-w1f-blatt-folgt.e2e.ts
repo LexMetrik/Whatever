@@ -24,6 +24,7 @@
 // keine Materialien-Gruppe zum Artikel. Auf dem gebauten Stand 3/3 grün.
 import { test, expect, type Page } from '@playwright/test';
 import { blattFuerArtikel, blattReiter } from './helpers/fassungsRubrik';
+import { panelAufziehen } from './helpers/panelOeffnen';
 
 const gruppe = (page: Page, reiter: string) => page.locator(`[data-v3-blatt-artikelgruppe="${reiter}"]`);
 const kopf = (page: Page) => page.locator('[data-v3-panel] p[id]').first();
@@ -93,5 +94,27 @@ test.describe('S6 W1f · jeder Reiter folgt dem Artikel', () => {
     // 01.01.2021» im Fall (i) oben).
     await expect(gruppe(page, 'materialien')).toContainText('17.019');
     await expect(gruppe(page, 'materialien')).toContainText('AS 2020 641');
+  });
+
+  // Zettel #1498 (25.12.2026): der Scroll-Spy meldet den Artikel 150 ms entprellt. Setzt die Suche ihn in
+  // dieser Frist neu auf, ging die Meldung verloren, und das Blatt blieb beim Vorgänger, auch bei weiterem
+  // Scrollen im selben Artikel. Die Abstände treffen das Fenster auf schnellen wie langsamen Maschinen.
+  // Rot vor der Behebung: 4 von 10 Abständen (40 bis 160 ms).
+  test('(k) Tippen und gleich danach Scrollen: das Blatt bleibt nicht beim vorigen Artikel stehen', async ({ page }) => {
+    test.slow();
+    for (const abstand of [40, 80, 120, 160]) {
+      await page.goto('/gesetze/bund/BGBM');
+      await expect(page.locator('#art-4')).toBeAttached({ timeout: 20_000 });
+      await panelAufziehen(page);
+      const blatt = page.locator('[data-v3-panel-artikel]').first();
+      await expect(blatt).toHaveAttribute('data-v3-panel-artikel', '1');
+      await page.locator('[data-v3-suchsprung] input').first().fill('zzqq');
+      await page.waitForTimeout(abstand);
+      await page.evaluate(() => {
+        document.querySelector('#art-4')!.scrollIntoView({ block: 'start' });
+        window.scrollBy(0, 1);
+      });
+      await expect(blatt, `Abstand ${abstand} ms`).toHaveAttribute('data-v3-panel-artikel', '4');
+    }
   });
 });
