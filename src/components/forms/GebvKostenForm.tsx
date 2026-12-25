@@ -31,8 +31,8 @@ const GK_LINK_SPEC: PermalinkSpec<Record<string, unknown>> = {
   art114: { p: 'a114', typ: 'bool' },
 };
 
-const EXEQUATUR_LABEL = 'Vollstreckbarkeit eines ausländischen Entscheids, Art. 271 Abs. 3 SchKG (Abs. 2)';
-const ART114_LABEL = 'Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO (Abs. 3)';
+const EXEQUATUR_LABEL = 'Vollstreckbarkeit eines ausländischen Entscheids, Art. 271 Abs. 3 SchKG (Art. 48 Abs. 2)';
+const ART114_LABEL = 'Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO (Art. 48 Abs. 3)';
 
 const GK_DISCLAIMER =
   'Amtliche Gebühren nach der GebV SchKG (Stand 1.1.2026): fixe Staffeln als Beträge, Rahmengebühren (z. B. Rechtsöffnung, Art. 48) nur als Bandbreite. ' +

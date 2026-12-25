@@ -11,6 +11,10 @@ import { LocaleProvider } from '../components/locale';
 import { ProzesskostenForm } from '../components/forms/ProzesskostenForm';
 import { GebvKostenForm } from '../components/forms/GebvKostenForm';
 
+// PDF-Konfiguration abgreifen: der Export muss dieselben Texte tragen wie die Karte (§5).
+let pdf = '';
+vi.mock('../components/ErgebnisExport', () => ({ ErgebnisExport: (p: { pdf: unknown }) => { pdf = JSON.stringify(p.pdf); return null; } }));
+
 let root: Root | null = null;
 let doc: Document;
 
@@ -56,6 +60,7 @@ describe('Prozesskosten: Verfahrensart', () => {
     expect(wert('Verfahrensart')).toBe('vereinfacht');
     await waehle('Verfahrensart', 'ordentlich');
     expect(text()).toContain('Gewählt ist «Ordentliches Verfahren», die Vorgabe wäre «Vereinfachtes Verfahren');
+    expect(pdf).toContain('Gewählt ist «Ordentliches Verfahren»');
     await waehle('Materie', 'gleichstellung');
     expect(wert('Verfahrensart')).toBe('ordentlich');
     await klick('Vorgabe übernehmen');
@@ -76,7 +81,8 @@ describe('Prozesskosten: Sicherheit und Bundesgericht', () => {
     await waehle('Instanz', 'bundesgericht');
     await klick('Sicherheit für die Parteientschädigung (Art. 62 BGG)');
     expect(text()).toContain('keinen festen Wohnsitz hat oder nachweislich zahlungsunfähig ist');
-    expect(text()).not.toMatch(/Schlichtungstarif|Im Schlichtungsverfahren|Art\. 99/);
+    for (const t of [text(), pdf]) expect(t).not.toMatch(/Schlichtungstarif|Schlichtungsverfahren|Art\. 99/);
+    expect(pdf).toContain('Gründe nach Art. 62 Abs. 2 BGG');
   });
   it('Ausschlusstext steht einmal', async () => {
     await oeffnen(<ProzesskostenForm />, '?kt=ZH&sw=50000&ma=mitwirkung');

@@ -236,7 +236,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
             </select>
           </Field>
         )}
-        <Field label="Materie" hint="für kostenlose Verfahren (Art. 113/114 ZPO)">
+        <Field label="Materie" hint="für die Verfahrensart (Art. 243 ZPO) und kostenlose Verfahren (Art. 113/114 ZPO)">
           <select value={materie} onChange={(e) => setMaterie(e.target.value as Materie)} className={inputCls} aria-label="Materie">
             {MATERIEN.map((m) => <option key={m.wert} value={m.wert}>{m.label}</option>)}
           </select>
