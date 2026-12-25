@@ -32,6 +32,10 @@
 // byte-gleich. Das Aktenzeichen-Feld steht nur, wenn PDF oder Kalender es
 // tragen (Beurkundung Baurecht BS, Tarif offen: weiter nur «Teilen», wie vor
 // R5a). Fixture neu erzeugt, Diff im Commit-Body.
+//
+// DEKLARIERTE ÄNDERUNG (RV-77, 25.12.2026, §6.3): PDF-SHA von Gewährleistung und
+// Verjährungs-Board neu, weil der Rechtshinweis im PDF die nicht abgebildeten
+// SIA-Ordnungen 102/103 nennt. Sonst byte-gleich.
 import { describe, it, expect, vi, beforeAll, afterAll, afterEach } from 'vitest';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
