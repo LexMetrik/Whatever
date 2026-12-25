@@ -53,6 +53,7 @@ Format: **vereinfacht** GK/PE · **summarisch** GK/PE · **Rechtsmittel** GK/PE 
 **Ergänzung 24.12.2026 (RV-22):** LU, UR und OW rechnen nicht mehr mit diesen Faktoren, sondern mit
 eigenen Tarifen nach Norm (`src/data/tarif/verfahrensart-tarife.ts`); ihre Zeilen oben sind überholt.
 Teil b, gleicher Tag: ebenso SZ, SG, AI, AR, GR und BE; dort bleiben nur die Honorar-Faktoren SG, AI, AR und BE summarisch.
+25.12.2026: ebenso VS Rechtsmittel (LTar RS 173.8 Art. 16–19, 32, 34, 35; «Koeffizient 60 %» = Kürzung um 60 %, C1 23 80 E. 20.2.3).
 
 ## Pass 4 (16.6.2026) — Befunde am amtlichen Wortlaut
 
