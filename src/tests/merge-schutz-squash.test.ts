@@ -269,6 +269,8 @@ describe('pruefeVerdiktForm — Trenner hinter der schliessenden Klammer', () =>
     'bestanden (Opus, Linsen (a/b), Extraktions-Identitaet) — ok',
     'bestanden (Opus, Linsen) ohne Extraktions-Identitaetspruefung',
     'bestanden (Opus, Norm - Diff) — ok',
+    // Lang genug, dass «Diff aller Tarife) — ok» als Befund durchginge, läse das Tor ab der Klammer-Innenseite.
+    'bestanden (Opus, Norm - Diff aller Tarife) — ok',
   ])('kurzer oder fehlender Befund ⇒ mangel: %s', (t) => {
     const p = pruefeVerdiktForm(t);
     expect(p.art).toBe('mangel');
