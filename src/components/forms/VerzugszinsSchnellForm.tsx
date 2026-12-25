@@ -74,10 +74,10 @@ export function VerzugszinsSchnellForm() {
             </select>
           </Field>
         </div>
-        <Field label="Verzugsbeginn">
+        <Field label="Verzugsbeginn" fehlt={ergebnis?.datumFehler?.verzugsbeginn}>
           <DatumsFeld value={form.verzugsbeginn} onChange={(v) => set('verzugsbeginn', v)} className="lc-input w-full" />
         </Field>
-        <Field label="Stichtag">
+        <Field label="Stichtag" fehlt={ergebnis?.datumFehler?.stichtag}>
           <DatumsFeld value={form.stichtag} onChange={(v) => set('stichtag', v)} className="lc-input w-full" />
         </Field>
         <div className="@[16.5rem]:col-span-2">

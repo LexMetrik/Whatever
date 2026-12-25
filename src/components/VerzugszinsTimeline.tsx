@@ -61,7 +61,7 @@ export function VerzugszinsTimeline({ e }: { e: VerzugszinsErgebnis }) {
     // formatieren Engine-Daten (dd.MM.yyyy), reine Anzeige-Geometrie (§3).
     const tagISO = (s: string) => s.split('.').reverse().join('-');
     const spanneTage = e.ersterZinstag && e.stichtag
-      ? Math.round((Date.parse(tagISO(e.stichtag)) - Date.parse(tagISO(e.ersterZinstag))) / 86_400_000)
+      ? Math.round((Date.parse(tagISO(e.stichtag)) - Date.parse(tagISO(e.ersterZinstag))) / 86_400_000) + 1 // beide Tage zählen
       : 0;
     const segmentTage = segmente.reduce((sum, s) => sum + s.tage, 0);
     const fillerTage = e.kapitalOffen <= 0 ? Math.max(0, spanneTage - segmentTage) : 0;
@@ -70,7 +70,7 @@ export function VerzugszinsTimeline({ e }: { e: VerzugszinsErgebnis }) {
         tage: fillerTage,
         label: 'getilgt',
         farbe: GETILGT_FARBE,
-        title: `${segmente[segmente.length - 1].bis} – ${e.stichtag}: Kapital getilgt – kein weiterer Zinslauf`,
+        title: `Nach dem ${segmente[segmente.length - 1].bis} bis ${e.stichtag}: Kapital getilgt – kein weiterer Zinslauf`,
       });
     }
     const gesamtTage = abschnitte.reduce((sum, a) => sum + a.tage, 0) || 1;
@@ -84,7 +84,7 @@ export function VerzugszinsTimeline({ e }: { e: VerzugszinsErgebnis }) {
       const next = segmente[i + 1];
       const texte: string[] = [];
       if (next) {
-        if (next.kapital < s.kapital) texte.push(`Teilzahlung am ${next.von}`);
+        if (next.kapital < s.kapital) texte.push(`Teilzahlung am ${s.bis}`);
         if (next.satz !== s.satz) texte.push(`Zinssatz ${next.satz} % ab ${next.von}`);
       } else if (fillerTage > 0) {
         texte.push(`Kapital vollständig getilgt am ${s.bis}`);

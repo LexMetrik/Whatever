@@ -96,7 +96,7 @@ export function VerzugszinsForm() {
     fileBase: 'Verzugszins',
     inputs: eingaben,
     // Ergebnis-Hero aus bereits berechneten Werten (kein neuer Inhalt)
-    hero: ergebnis?.status === 'ok' ? {
+    hero: ergebnis ? {
       // Gleiche Hauptkennzahl wie die akzentuierte Bildschirm-Kachel
       // («Verzugszins (gesamt)» = zinsTotalCHF); ohne Teilzahlungs-Tilgung
       // ist zinsTotalCHF == zinsOffenCHF. Reine Anzeige-Wahl (§5/§8), der
@@ -104,7 +104,7 @@ export function VerzugszinsForm() {
       hauptlabel: 'Verzugszins (gesamt)',
       hauptwert: `CHF ${ergebnis.zinsTotalCHF}`,
       nebenwerte: [{ label: 'Total inkl. Kapital', wert: `CHF ${ergebnis.totalOffenCHF}` }],
-      kontext: `${form.zinssatzProzent ?? 5} % auf CHF ${form.kapital} für ${ergebnis.tageTotal} Tage (${datumOderStrich(ergebnis.ersterZinstag)} – ${datumOderStrich(ergebnis.stichtag)})`,
+      kontext: `${form.zinssatzProzent ?? 5} % auf CHF ${form.kapital} für ${ergebnis.tageTotal} Tage${ergebnis.tageTotal > 0 ? ` (${datumOderStrich(ergebnis.ersterZinstag)} – ${datumOderStrich(ergebnis.stichtag)})` : ''}`,
     } : undefined,
     sections: ergebnis ? [{ titel: 'Verzugszins (Art. 104 OR)', ergebnis }] : [],
     disclaimer: VERZUGSZINS_DISCLAIMER,
@@ -127,7 +127,7 @@ export function VerzugszinsForm() {
           <input type="number" inputMode="decimal" min={0} step={0.25} value={satzInsFeld(form.zinssatzProzent)} onChange={(e) => set('zinssatzProzent', satzAusFeld(e.target.value))} className={inputNum} />
         </Field>
 
-        <Field label="Verzugsbeginn" hint={BEGINN.find((b) => b.code === form.beginnTyp)?.datum}>
+        <Field label="Verzugsbeginn" hint={BEGINN.find((b) => b.code === form.beginnTyp)?.datum} fehlt={ergebnis?.datumFehler?.verzugsbeginn}>
           <DatumsFeld value={form.verzugsbeginn} onChange={(v) => set('verzugsbeginn', v)} className="lc-input" />
         </Field>
         <Field label="Art des Verzugsbeginns">
@@ -136,7 +136,7 @@ export function VerzugszinsForm() {
           </select>
         </Field>
 
-        <Field label="Stichtag (Berechnung bis)" hint="Zahlung / Urteilstag / heute">
+        <Field label="Stichtag (Berechnung bis)" hint="Letzter Zinstag, zählt mit: Zahlung / Urteilstag / heute" fehlt={ergebnis?.datumFehler?.stichtag}>
           <div className="flex gap-2">
             {/* A11y (HN-D6, Übergabe DK-Bericht): `Field` umschliesst hier ein `div`
                 (Datumsfeld + «heute»-Knopf) — ein `div` ist nicht beschriftbar, das
@@ -199,7 +199,7 @@ export function VerzugszinsForm() {
                   <option value="satzaenderung">Satzänderung (%)</option>
                 </select>
               </Field>
-              <Field label="Datum">
+              <Field label="Datum" fehlt={ergebnis?.datumFehler?.ereignisse[i]}>
                 <DatumsFeld value={row.datum} onChange={(v) => updateRow(i, { datum: v })} className="lc-input" />
               </Field>
               <Field label={row.typ === 'teilzahlung' ? 'Betrag (CHF)' : 'neuer Satz (%)'}>
@@ -238,8 +238,9 @@ export function VerzugszinsForm() {
           <ErgebnisAnzeige titel="Verzugszins (Art. 104 OR)" ergebnis={ergebnis} />
           {ergebnis.status === 'ok' && <VerzugszinsTimeline e={ergebnis} />}
           <BegruendungSlot ergebnis={ergebnis} />
-          <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
-            query={() => permalinkKodieren(VZ_LINK_SPEC, { ...form, rows: rows.map((r): EreignisEingabe => ({ typ: r.typ, datum: r.datum, wert: r.wert })), zinsforderung } as VzLink)} />
+          {/* Nur mit Ergebnis: ein Link trüge fehlende Angaben nicht und rechnete beim Öffnen mit Vorgabewerten. */}
+          {ergebnis.status === 'ok' && <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
+            query={() => permalinkKodieren(VZ_LINK_SPEC, { ...form, rows: rows.map((r): EreignisEingabe => ({ typ: r.typ, datum: r.datum, wert: r.wert })), zinsforderung } as VzLink)} />}
         </ErgebnisBlock>
       )}
     </div>

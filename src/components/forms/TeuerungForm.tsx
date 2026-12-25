@@ -142,7 +142,7 @@ export function TeuerungForm() {
             aria-invalid={!!fehler && /Betrag/.test(fehler)}
             onChange={setBetrag} />
         </Field>
-        <Field label="Rundung" hint={modus === 'indexmiete' ? 'immer abgerundet (Art. 17 Abs. 1 VMWG)' : 'vertrags-/urteilsabhängig'}>
+        <Field label="Rundung" hint={modus === 'indexmiete' ? 'Erhöhungen und Senkungen werden abgerundet' : 'vertrags-/urteilsabhängig'}>
           <select className={inputCls} value={rundung} onChange={(e) => setRundung(e.target.value as TeuerungRundung | '')}>
             <option value="">{modus === 'generisch' ? 'auf den Rappen (Standard)' : 'auf 5 Rappen (Standard)'}</option>
             <option value="0.01">auf den Rappen</option>

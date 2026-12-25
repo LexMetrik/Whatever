@@ -39,7 +39,7 @@ Daten von Sichter X1 stehen in ASCII-Umschrift (ae/oe/ue), wie geliefert.
 
 ### Zählung
 
-Gezählt am 24.12.2026 (Tabellenzeilen mit Nummer je Abschnitt).
+Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt).
 
 | Bereich | R | N | S | Zeilen |
 |---|---:|---:|---:|---:|
@@ -47,10 +47,10 @@ Gezählt am 24.12.2026 (Tabellenzeilen mit Nummer je Abschnitt).
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 101 | 19 | 0 | 120 |
+| 5 Rechner und Vorlagen | 102 | 19 | 0 | 121 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 36 | 37 |
-| **gesamt** | **244** | **107** | **36** | **387** |
+| **gesamt** | **245** | **107** | **36** | **388** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 24.12.2026 (Tabellenzeilen mit Nummer je Abschnitt).
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (120 Zeilen)
+## 5 · Rechner und Vorlagen (121 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -256,7 +256,7 @@ Gezählt am 24.12.2026 (Tabellenzeilen mit Nummer je Abschnitt).
 | RV-32 | R | Stammdaten-Adressen Gerichte/HReg falsch (Postfach-PLZ); Ort (Posten): zivilgerichteErstinstanz.ts:204, handelsregisteraemter.ts:27, obereInstanzen.ts:66 | Yverdon 1401 | ja | – | 2026-09-23-rl-44-stammdaten-adressen |
 | RV-33 | R | Logik in UI: Familienwohnung bei Geschäftsräumen angeboten, 336b-Fristen nur bei AG-Kündigung; Schlichtungsamt-Kaskade doppelt und abweichend; Ort (Posten): useZustaendigkeitForm.ts:125, SgBehoerdenWahl.tsx:82, MietrechtForm.tsx:105-110 … | Art. 266m/n OR; KuendigungSperrForm:89 | ja | – | 2026-09-23-rl-46-logik-aus-ui |
 | RV-34 | R | Datum/Zitier-Helfer: heuteIso UTC (1 Tag falsch), 2025-02-30 akzeptiert, falsche Abteilung in Urteils-URL; Ort (Posten): leserOptionen.ts:374, seiteHelfer.ts:10, EinfacheFristForm.tsx:32 | format.ts:167; 12T_1/2021 | ja | – | 2026-09-23-rl-47-datum-zitier-helfer |
-| RV-35 | R | Rappen-Rundung round2 (1.005 wird 1.00), entschieden: nur offenlegen | verzugszins.ts:69 | ja | – | 2026-09-23-rl-57-round2-gleitkomma |
+| RV-35 | R | Rappen-Rundung round2 (1.005 wird 1.00), früherer Entscheid: nur offenlegen; jetzt exakte Rechnung in Rappen | verzugszins.ts:69 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-23-rl-57-round2-gleitkomma |
 | RV-36 | R | Vorlagen-Offenlegung Rest: BGE-Zitat ungeprüft, Berufungsinstanz/Art. 60 BGG im Rubrum; Ort (Posten): vorlagen/testament.ts:52-91, vorlagenText.ts:9, klageVereinfacht.ts:349, klageOrdentlich.ts:199 … | testament.ts, rubrum.ts:103 | ja | – | 2026-09-23-rl-58-vorlagen-offenlegung-rest |
 | RV-37 | R | Fristen-Rechner: StPO-Hinweis erscheint auch bei OR-Erfüllungsfristen | EinfacheFristForm | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-24-einfachefristform-stpo-frist-hinweis-erscheint-in-jedem-kein |
 | RV-38 | R | Erbteilung: überschuldeter Nachlass ergibt negative Erb-/Pflichtteile ohne Warnung/Ausschlagungshinweis (Code ohne Art. 566 in erbteilung.ts) | Art. 566 ZGB | ja | – | 2026-09-24-erbteilung-ueberschuldeter-nachlass-engine-rechnet-negative |
@@ -308,7 +308,7 @@ Gezählt am 24.12.2026 (Tabellenzeilen mit Nummer je Abschnitt).
 | RV-84 | R | Verjährung: Altfälle vor 2020 wurden nach neuem Recht gerechnet (falsches Verdikt «nicht verjährt», teils ohne Warnung); Weiche gebaut? Schliess-Kandidat; Ort (Posten): verjaehrung.ts:547, src/lib/verjaehrung.ts:71-109 | Delikt Kenntnis 1.3.2018: Engine 2021 statt 2019 | verm. erledigt (RL-08 #1049, verjaehrung.ts pruefeAltrecht Art. 49 SchlT ZGB) | ja (wartet auf David) | 2026-09-20-verjaehrungsrevision-2020-als-echte-weiche-david-fachlich |
 | RV-85 | R | Feiertags-Gegenprobe: 1 Abweichung offen (Näfelser Fahrt GL 2027: Formel 1.4. vs. date-holidays 8.4.). | src/tests/feiertage-gegenprobe.test.ts; src/lib/**/zpoFeiertage.ts | vermutlich erledigt (Beleg: Test Z.176 aktiv «1.4.2027 amtlich korrekt», gl.ch-Regel, kein test.skip per grep 5.10.) | vermerkt: TODO(David) im Posten veraltet | 2026-09-20-v7-feiertags-gegenprobe |
 | RV-86 | N | Mehrere Rechner liefern bei status ok einen leeren Rechenweg ohne Norm-Anker | beurkundung, lohnfortzahlung, grundbuchgebuehren, emissionsabgabe | ja | – | 2026-09-20-rechenweg-vollstaendigkeit-als-invariante |
-| RV-87 | N | Rechner zeigen bei ungültiger Eingabe (z. B. ungültiges Datum) keine Fehlermeldung (Mietrecht, Verjährung, Erbfristen, Gewährleistung, Inkasso, Kündigung, Verzugszins); Ort (Posten): MietrechtForm.tsx:92, EreignisFristen.tsx:193, DatumsFeld.tsx:117 | MietrechtForm, VerjaehrungForm; src/components/forms/* (ErgebnisPlatzhalter fehlt) | ja / ja (laut Posten) | ja: Textfreigabe (B3) | 2026-09-23-rl-45-formular-eingaben, 2026-09-26-6-rechner-zeigen-bei-ungueltiger-eingabe-gar-keine-meldung-e |
+| RV-87 | N | Rechner zeigen bei ungültiger Eingabe (z. B. ungültiges Datum) keine Fehlermeldung (Mietrecht, Verjährung, Erbfristen, Gewährleistung, Inkasso, Kündigung, Verzugszins; bei Verzugszins und Inkasso erledigt RECHTSLOGIK, PR folgt); Ort (Posten): MietrechtForm.tsx:92, EreignisFristen.tsx:193, DatumsFeld.tsx:117 | MietrechtForm, VerjaehrungForm; src/components/forms/* (ErgebnisPlatzhalter fehlt) | ja / ja (laut Posten) | ja: Textfreigabe (B3) | 2026-09-23-rl-45-formular-eingaben, 2026-09-26-6-rechner-zeigen-bei-ungueltiger-eingabe-gar-keine-meldung-e |
 | RV-88 | N | Hinweistext Erbteilung 3-Spalten mobil 320/390 nicht geprüft | ErbteilungForm | unklar | – | 2026-09-25-erbteilungform-tsx-hinweistext-im-3-spalten-raster-20-zeiche |
 | RV-89 | N | Sperrtage-Zähler-Label «Rückfall – kein neues Kontingent» und Editor-Label/Bezug nicht korrekt; Ort (Posten): SperrereignisseEditor.tsx:103, src/types/legal.ts:122 | SperrtageZaehler.tsx:58 | ja | – | 2026-09-25-rl-13-pr-2-ui-nacharbeiten-sperrtagezaehler-sperrereignissee |
 | RV-90 | N | 320-px-Kopf-Etikett und e2e vor Landung prüfen | rl12b | unklar | – | 2026-09-25-rl12b-320-px-kopf-etikett-e2e-kein-abschnitt-qsui-hierarchie |
@@ -344,6 +344,7 @@ Gezählt am 24.12.2026 (Tabellenzeilen mit Nummer je Abschnitt).
 | RV-127 | R | BGer-Klagetarif (RL-30 Teil S3-f) steht weder im Diff #1459 noch hier; Soll: Bedarf klären | RL-30 | zu prüfen | – | GP 24.12.2026 |
 | RV-128 | N | Prozesskosten: Zuschläge ungenannt (BE Art. 9 PKV, SG Art. 8 Abs. 2 GKV, GR Art. 2 Abs. 3 VGZ); Handelsgericht-Satz auch in der Schlichtung; PDF trägt Tarifhinweise nur für neun Kantone; BE-Honorar über 2 Mio (Untergrenze 0) rückt im Kantonsvergleich nach vorn | prozesskosten.ts, ProzesskostenForm.tsx | ja | – | Session 24.12.2026 |
 | RV-129 | N | Register weicht ab: TG «Honorartarif» statt «Anwaltstarif», TG über 2 Mio «60000+ ⚠»; kosten-modifikatoren «deckungsgleich» trotz Abweichung BE/TG | bibliothek/register/*tarife*, kosten-modifikatoren-kantone.md | ja | – | Session 24.12.2026 |
+| RV-140 | R | Verzugszins und Inkasso-Strecke: Teilzahlung oder Satzänderung mit leerem oder unmöglichem Datum gab CHF 0.00 mit Status ok; jetzt Meldung am Feld, kein Betrag | 10'000 zu 5 %, Mahnung 10.3.2025, Stichtag 10.9.2025: 0.00 statt 252.05 (bis und mit Stichtag) | erledigt RECHTSLOGIK (PR folgt) | – | Gegenprüfung #1474, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)

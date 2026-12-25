@@ -118,6 +118,71 @@ describe('Offenlegung der Prozentzahl und der hinterlegten Reihe', () => {
   it('Prozent beruht auf gerundeten Indexständen (Aug 2022 → Aug 2023: 1.5 % statt amtlich 1.6 %)', () => {
     const r = berechneTeuerung({ modus: 'generisch', betrag: 1000, vonMonat: '2022-08', bisMonat: '2023-08' });
     expect(r.prozent).toBe(1.5);
-    expect(r.annahmen.join(' ')).toContain('kann davon um 0.1 Prozentpunkte abweichen');
+    expect(r.annahmen.join(' ')).toContain('veröffentlichte Teuerungsrate kann davon abweichen');
+  });
+});
+
+describe('Indexmiete: Begründung je Fall (Art. 17 Abs. 1 und 2 VMWG, Fassung 1.10.2025; Art. 269b OR)', () => {
+  const fall = (betrag: number, vonMonat: string, bisMonat: string, rundung?: '0.01' | '0.05' | '1') => {
+    const r = berechneTeuerung({ modus: 'indexmiete', betrag, vonMonat, bisMonat, rundung });
+    return { betrag: r.betragNeu, annahmen: r.annahmen.join(' '), schritt: r.rechenweg.at(-1)!.beschreibung };
+  };
+  it('Erhöhung: abgerundet; die Grenze gilt nach dem Wortlaut für Wohnungen, Geschäftsräume sind offengelegt', () => {
+    const f = fall(1234, '2020-12', '2026-07');
+    expect(f.annahmen).toContain('abgerundet, damit die Erhöhung die Zunahme des Landesindexes nicht übersteigt');
+    expect(f.annahmen).toContain('nach dem Wortlaut für Wohnungen (Art. 17 Abs. 1 VMWG)');
+    expect(f.annahmen).toContain('Geschäftsräume');
+  });
+  it('Senkung: mit der Senkung begründet, nicht mit der Erhöhung', () => {
+    const f = fall(1800, '2024-05', '2025-12'); // 107.7 → 106.9: 1786.63
+    expect(f.betrag).toBe(1786.6);
+    expect(f.annahmen).toContain('damit die Senkung ganz weitergegeben wird');
+    expect(f.annahmen).not.toContain('Erhöhung');
+  });
+  it('Erhöhung unter einem Rundungsschritt: der Zins bleibt, von Abrunden ist keine Rede', () => {
+    const f = fall(200.5, '2023-04', '2023-07', '1');
+    expect(f.betrag).toBe(200.5);
+    expect(f.schritt).toContain('bisheriger Mietzins bleibt');
+    expect(f.annahmen).toContain('um weniger als einen Rundungsschritt');
+    expect(`${f.annahmen} ${f.schritt}`).not.toContain('abgerundet');
+  });
+  it('gleicher Index: der Mietzins bleibt unverändert', () => {
+    expect(fall(1234.57, '2024-12', '2025-12').annahmen).toContain('steht in beiden Monaten gleich');
+  });
+  it('aufgehender Betrag: kein Abrunden behauptet', () => {
+    const f = fall(2000, '2020-12', '2026-07');
+    expect(f.schritt).toContain('geht ohne Rundung auf');
+    expect(f.annahmen).not.toContain('abgerundet');
+  });
+});
+
+describe('Ganzzahlige Rechnung (Art. 17 Abs. 1 VMWG; Prüfer-Mutation T04)', () => {
+  // Alle Monatspaare der Basis Dezember 2020 gegen eine unabhängige BigInt-Rechnung.
+  const reihe = LIK_REIHEN['2020-12'];
+  const monate = Object.keys(reihe).filter((m) => m < '2025-12').sort();
+  it.each([['indexmiete', 5n], ['generisch', 1n]] as const)('%s: exakt über alle Monatspaare', (modus, schritt) => {
+    const falsch: string[] = [];
+    for (const von of monate) for (const bis of monate) {
+      if (von >= bis) continue;
+      for (const rp of [99750, 100000, 117750, 119770, 150050, 250000]) {
+        const z = BigInt(rp) * BigInt(Math.round(reihe[bis] * 10));
+        const n = BigInt(Math.round(reihe[von] * 10)) * schritt;
+        const ab = (z / n) * schritt;
+        const soll = modus === 'generisch' ? (2n * z + n) / (2n * n) : reihe[bis] >= reihe[von] && ab < BigInt(rp) ? BigInt(rp) : ab;
+        const ist = berechneTeuerung({ modus, betrag: rp / 100, vonMonat: von, bisMonat: bis }).betragNeu;
+        if (ist !== Number(soll) / 100) falsch.push(`${rp} ${von} ${bis}: ${ist} statt ${soll}`);
+      }
+    }
+    expect(falsch).toEqual([]);
+  }, 120_000);
+});
+
+describe('Indexbasis (BFS-Tabelle): keine falsche Schranke', () => {
+  it('andere Basis kann abweichen; der Text nennt keine Zahl', () => {
+    const r = berechneTeuerung({ modus: 'generisch', betrag: 2000, vonMonat: '2017-03', bisMonat: '2026-04' });
+    expect(r.betragNeu).toBe(2164.85); // Basis 2015-12
+    expect(Math.round(2000 * indexWert('2005-12', '2026-04')! / indexWert('2005-12', '2017-03')! * 100) / 100).toBe(2168.63);
+    expect(r.annahmen.join(' ')).toContain('Auf einer anderen Basis kann ein leicht abweichender Betrag herauskommen');
+    expect(r.annahmen.join(' ')).not.toContain('±');
   });
 });

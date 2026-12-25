@@ -1,6 +1,6 @@
 import { parseISO, addDays, differenceInCalendarDays } from 'date-fns';
 import type { Berechnungsergebnis, Normverweis, Rechenschritt } from '../types/legal';
-import { formatDatum } from './datumsUtils';
+import { formatDatum, istGueltigesISO } from './datumsUtils';
 import { rechtsprechung } from '../data/verifikation';
 
 // ─── Verzugszins (Art. 104 OR) – praxistaugliche, event-basierte Berechnung ──
@@ -13,9 +13,11 @@ import { rechtsprechung } from '../data/verifikation';
 //    Zins läuft ab dem FOLGETAG (BGer 4A_58/2019 E. 4.1);
 //  • Zins-, Renten- und Schenkungsforderungen (Art. 105 Abs. 1 OR): Zins erst vom
 //    Tag der Anhebung der Betreibung oder Klage an, dieser Tag eingeschlossen.
-// Tage = Stichtag − erster Zinstag und Rundung erst am Schluss: so rechnet auch der
-// Zinsrechner der Zürcher Gerichte (gerichte-zh.ch/de/themen/zinsrechner, Skript
-// gelesen 25.12.2026). Normtexte: OR, Fassung 1.10.2026 (Fedlex, 25.12.2026).
+//  • letzter Zinstag ist der Stichtag bzw. der Tag der Zahlung, er zählt mit
+//    (Entscheid 25.12.2026; keine Norm und kein Urteil zum letzten Tag gefunden).
+//    Eine Teilzahlung wirkt darum ab dem Folgetag, eine Satzänderung ab ihrem Tag.
+// Gerechnet wird exakt (Brüche in Rappen), gerundet kaufmännisch und erst am Schluss.
+// Normtexte: OR, Fassung 1.10.2026 (Fedlex, 25.12.2026).
 
 export type VerzugszinsMethode = 'act365' | 'act360' | '30E360';
 // 'klage' = Zustellung (Art. 102); 'anhebung' = Einreichung (nur Art. 105 Abs. 1).
@@ -30,7 +32,7 @@ export type VerzugszinsInput = {
   kapital: number;                 // CHF, > 0 (geschuldeter Betrag)
   verzugsbeginn: string;           // yyyy-MM-dd – Eintreffen der Mahnung, Zustellung, Verfalltag oder Anhebung
   beginnTyp?: VerzugsbeginnTyp;    // default 'mahnung'
-  stichtag: string;                // yyyy-MM-dd – Ende (Zahlung / Urteilstag / heute)
+  stichtag: string;                // yyyy-MM-dd – letzter Zinstag, zählt mit (Zahlung / Urteilstag / heute)
   zinssatzProzent?: number;        // Anfangssatz, default 5
   satzGrund?: SatzGrund;
   methode?: VerzugszinsMethode;    // default 'act365'
@@ -38,6 +40,7 @@ export type VerzugszinsInput = {
   rueckstaendigeZinsforderung?: boolean; // Art. 105 Abs. 1 (Zinsen, Renten, geschenkte Summe)
 };
 
+// `von` und `bis` sind beide Zinstage (bis und mit).
 type VzSegment = {
   von: string; bis: string; tage: number; kapital: number; satz: number; zins: number;
 };
@@ -58,6 +61,8 @@ export type VerzugszinsErgebnis = Berechnungsergebnis & {
   zinsOffenCHF: string;
   kapitalOffenCHF: string;
   totalOffenCHF: string;
+  /** Nur bei fehlendem oder unmöglichem Datum: Meldung je Feld (`ereignisse` wie in der Eingabe). */
+  datumFehler?: { verzugsbeginn?: string; stichtag?: string; ereignisse: (string | undefined)[] };
 };
 
 // ─── Normverweise ─────────────────────────────────────────────────────────
@@ -73,7 +78,26 @@ const N_106:   Normverweis = { artikel: 'Art. 106 OR', bemerkung: 'weiterer Verz
 
 // ─── Helfer ────────────────────────────────────────────────────────────────
 
-const round2 = (x: number) => Math.round(x * 100) / 100;
+// Exakte Rechnung: gekürzte Brüche in Rappen (BigInt). Gleitkomma verfehlt halbe Rappen
+// (1'058.50 zu 5 % für einen Tag = 0.145 → 0.15, nicht 0.14).
+type Q = { z: bigint; n: bigint };
+const q = (z: bigint, n = 1n): Q => {
+  let a = z < 0n ? -z : z;
+  let b = n;
+  while (b) [a, b] = [b, a % b];
+  return a ? { z: z / a, n: n / a } : { z: 0n, n: 1n };
+};
+const plus = (a: Q, b: Q): Q => q(a.z * b.n + b.z * a.n, a.n * b.n);
+const minus = (a: Q, b: Q): Q => q(a.z * b.n - b.z * a.n, a.n * b.n);
+const kleiner = (a: Q, b: Q): boolean => a.z * b.n < b.z * a.n;
+/** Kaufmännisch auf ganze Rappen, ab einem halben Rappen auf (nur Werte ≥ 0). */
+const rund = (a: Q): bigint => (2n * a.z + a.n) / (2n * a.n);
+const inCHF = (rp: bigint): number => Number(rp) / 100;
+/** Dezimaleingabe in ganze 10^-stellen, über die Dezimaldarstellung statt über ein Gleitkomma-Produkt. */
+const ganzzahlig = (x: number, stellen: number): bigint =>
+  BigInt(Math.round(x < 1e15 ? Number(`${x.toFixed(6)}e${stellen}`) : x * 10 ** stellen));
+const inRappen = (chf: number): bigint => ganzzahlig(chf, 2);
+const tageText = (n: number): string => `${n} ${n === 1 ? 'Tag' : 'Tage'}`;
 
 /** Schweizer Betragsformat mit Tausender-Apostroph: 1'234.50 */
 export function formatCHF(x: number): string {
@@ -127,7 +151,7 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
   };
 
   // Validierung
-  if (!(input.kapital > 0)) {
+  if (!(input.kapital > 0) || !Number.isFinite(input.kapital)) {
     return {
       ergebnis: 'Kein Verzugszins: Der geschuldete Betrag muss grösser als 0 sein.',
       status: 'kein_anspruch', rechenweg, annahmen,
@@ -136,9 +160,31 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
     };
   }
 
+  // Ohne gültiges Datum keine Zahl: ein leeres Ereignisdatum ergab still CHF 0.00.
+  const datumText = (iso: string) => (istGueltigesISO(iso) ? undefined : 'Datum fehlt oder ist ungültig.');
+  const datumFehler = {
+    verzugsbeginn: datumText(input.verzugsbeginn),
+    stichtag: datumText(input.stichtag),
+    ereignisse: (input.ereignisse ?? []).map((e) => datumText(e.datum)),
+  };
+  const ohneDatum = [
+    ...(datumFehler.verzugsbeginn ? ['Verzugsbeginn'] : []),
+    ...(datumFehler.stichtag ? ['Stichtag'] : []),
+    ...(input.ereignisse ?? []).flatMap((e, i) => (
+      datumFehler.ereignisse[i] ? [`${e.typ === 'teilzahlung' ? 'Teilzahlung' : 'Satzänderung'} ${i + 1}`] : [])),
+  ];
+  if (ohneDatum.length > 0) {
+    return {
+      ergebnis: `Kein Ergebnis: Datum fehlt oder ist ungültig (${ohneDatum.join(', ')}).`,
+      status: 'unzulaessig', rechenweg, annahmen,
+      warnungen: ['Bitte das Datum prüfen.'],
+      normverweise: [N_104_1], ...leer, datumFehler,
+    };
+  }
+
   const saetze = [startSatz, ...(input.ereignisse ?? []).map((e) => (e.typ === 'satzaenderung' ? e.satz : 0))];
   const zahlungen = (input.ereignisse ?? []).map((e) => (e.typ === 'teilzahlung' ? e.betrag : 0));
-  if (![...saetze, ...zahlungen].every((x) => x >= 0)) {
+  if (![...saetze, ...zahlungen].every((x) => x >= 0 && Number.isFinite(x))) {
     return {
       ergebnis: 'Kein Ergebnis: Zinssatz und Teilzahlungen müssen angegeben sein und dürfen nicht negativ sein.',
       status: 'unzulaessig', rechenweg, annahmen,
@@ -174,9 +220,10 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
   const ersterZinstag = beginnTyp === 'anhebung' ? eingabeBeginn : addDays(eingabeBeginn, 1);
   const stichtag = parseISO(input.stichtag);
 
-  if (differenceInCalendarDays(stichtag, ersterZinstag) < 0) {
+  // Stichtag = Tag der Mahnung, der Zustellung oder Verfalltag: noch kein Zinstag, Zins 0.
+  if (differenceInCalendarDays(stichtag, eingabeBeginn) < 0) {
     return {
-      ergebnis: 'Ungültiger Zeitraum: Der Stichtag liegt vor dem ersten Zinstag.',
+      ergebnis: 'Ungültiger Zeitraum: Der Stichtag liegt vor dem Verzugsbeginn.',
       status: 'unzulaessig', rechenweg, annahmen,
       warnungen: ['Bitte Verzugsbeginn/Verfalltag und Stichtag prüfen.'],
       normverweise: [N_104_1], ...leer,
@@ -246,9 +293,11 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
   });
 
   // ── Event-Timeline aufbauen ──
-  // `datum` = Wirkung im Zinsenlauf, `am` = Tag des Ereignisses. Ein Ereignis am Tag der
-  // Mahnung, der Zustellung oder am Verfalltag liegt vor dem ersten Zinstag und wirkt von Beginn an.
-  type Ev = { datum: Date; am: Date } & ({ typ: 'teilzahlung'; betrag: number } | { typ: 'satzaenderung'; satz: number });
+  // `nach` = letzter Tag, an dem noch der alte Stand gilt: bei der Teilzahlung der Zahlungstag
+  // selbst, bei der Satzänderung der Vortag. `am` = Tag des Ereignisses. Was vor dem ersten
+  // Zinstag liegt (Tag der Mahnung, der Zustellung, Verfalltag), wirkt von Beginn an.
+  const vortag = addDays(ersterZinstag, -1);
+  type Ev = { nach: Date; am: Date } & ({ typ: 'teilzahlung'; betrag: number } | { typ: 'satzaenderung'; satz: number });
   const events: Ev[] = [];
   (input.ereignisse ?? []).forEach((e) => {
     const d = parseISO(e.datum);
@@ -256,59 +305,66 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
       warnungen.push(`Ereignis vom ${fmt(d)} liegt ausserhalb des Zeitraums (${fmt(eingabeBeginn)}–${fmt(stichtag)}) und wird ignoriert.`);
       return;
     }
-    const datum = d < ersterZinstag ? ersterZinstag : d;
+    const letzterAlterTag = e.typ === 'teilzahlung' ? d : addDays(d, -1);
+    const nach = letzterAlterTag < vortag ? vortag : letzterAlterTag;
     events.push(e.typ === 'teilzahlung'
-      ? { datum, am: d, typ: 'teilzahlung', betrag: e.betrag }
-      : { datum, am: d, typ: 'satzaenderung', satz: e.satz });
+      ? { nach, am: d, typ: 'teilzahlung', betrag: e.betrag }
+      : { nach, am: d, typ: 'satzaenderung', satz: e.satz });
   });
   events.sort((a, b) => a.am.getTime() - b.am.getTime());
 
-  // Grenzpunkte = Event-Daten + Stichtag (in Reihenfolge)
+  // Grenzen = letzte Tage der Perioden (Ereignisse + Stichtag, in Reihenfolge)
   const grenzen: Date[] = [];
-  events.forEach((e) => { if (!grenzen.some((g) => +g === +e.datum)) grenzen.push(e.datum); });
+  events.forEach((e) => { if (!grenzen.some((g) => +g === +e.nach)) grenzen.push(e.nach); });
   if (!grenzen.some((g) => +g === +stichtag)) grenzen.push(stichtag);
   grenzen.sort((a, b) => a.getTime() - b.getTime());
 
   // ── Timeline ablaufen (Zinseszinsverbot: aufgelaufeneZinsen werden NIE verzinst) ──
-  // Kapital und Zinsen laufen UNGERUNDET mit; gerundet wird erst das Ergebnis (RV-80).
-  let kapital = input.kapital;
+  // Alle Werte exakt in Rappen; gerundet wird erst das Ergebnis (RV-80, RV-35).
+  let kapital = q(inRappen(input.kapital));
   let satz = startSatz;
-  let aufgelaufeneZinsen = 0;
-  let zinsTotal = 0;
-  let zinsGetilgt = 0;
+  let aufgelaufen = q(0n);
+  let total = q(0n);
+  let getilgt = q(0n);
   const segmente: VzSegment[] = [];
-  let cursor = ersterZinstag;
+  let bisher = vortag; // letzter bereits verzinster Tag
 
   for (const g of grenzen) {
-    const { tage, basis } = segmentTageBasis(methode, cursor, g);
-    if (tage > 0 && kapital > 0) {
-      const zins = (kapital * satz * tage) / (100 * basis);
-      segmente.push({ von: fmt(cursor), bis: fmt(g), tage, kapital: round2(kapital), satz, zins: round2(zins) });
-      aufgelaufeneZinsen += zins;
-      zinsTotal += zins;
+    const { tage, basis } = segmentTageBasis(methode, bisher, g);
+    if (tage > 0 && kapital.z > 0n) {
+      const zins = q(kapital.z * ganzzahlig(satz, 6) * BigInt(tage), kapital.n * 100_000_000n * BigInt(basis));
+      const von = fmt(addDays(bisher, 1));
+      segmente.push({ von, bis: fmt(g), tage, kapital: inCHF(rund(kapital)), satz, zins: inCHF(rund(zins)) });
+      aufgelaufen = plus(aufgelaufen, zins);
+      total = plus(total, zins);
       rechenweg.push({
-        beschreibung: `Periode ${fmt(cursor)} – ${fmt(g)} (${tage} Tage)`,
-        zwischenergebnis: `CHF ${formatCHF(kapital)} × ${satz} % × ${tage}/${basis} = CHF ${formatCHF(zins)} (${METHODE_LABEL[methode]}).`,
+        beschreibung: `Zins vom ${von} bis und mit ${fmt(g)} (${tageText(tage)})`,
+        zwischenergebnis: `CHF ${formatCHF(inCHF(rund(kapital)))} × ${satz} % × ${tage}/${basis} = CHF ${formatCHF(inCHF(rund(zins)))} (${METHODE_LABEL[methode]}).`,
         normen: [N_104_1],
       });
     }
-    // Ereignisse an diesem Grenzpunkt anwenden (Teilzahlung zuerst, dann Satzänderung)
-    const evHier = events.filter((e) => +e.datum === +g);
+    // Ereignisse an dieser Grenze anwenden (Teilzahlung zuerst, dann Satzänderung)
+    const evHier = events.filter((e) => +e.nach === +g);
     for (const e of evHier.filter((e) => e.typ === 'teilzahlung') as Extract<Ev, { typ: 'teilzahlung' }>[]) {
       // Bezahlt werden kann nur auf den Rappen genau: wer die gerundete Schuld zahlt, tilgt sie ganz.
-      const schuld = round2(kapital + aufgelaufeneZinsen);
-      const volltilgung = round2(e.betrag) >= schuld;
-      const tilgtZins = volltilgung ? aufgelaufeneZinsen : Math.min(e.betrag, aufgelaufeneZinsen);
-      const tilgtKapital = volltilgung ? kapital : e.betrag - tilgtZins;
-      aufgelaufeneZinsen -= tilgtZins;
-      zinsGetilgt += tilgtZins;
-      kapital -= tilgtKapital;
-      if (round2(e.betrag) > schuld) warnungen.push(`Teilzahlung vom ${fmt(e.am)} übersteigt die Restschuld; der Überschuss bleibt unberücksichtigt.`);
+      const betrag = inRappen(e.betrag);
+      const schuld = rund(plus(kapital, aufgelaufen));
+      const volltilgung = betrag >= schuld;
+      const tilgtZins = volltilgung || !kleiner(q(betrag), aufgelaufen) ? aufgelaufen : q(betrag);
+      const tilgtKapital = volltilgung ? kapital : minus(q(betrag), tilgtZins);
+      // Angezeigt wird die Differenz der gerundeten Stände: so ergeben Zins- und Kapitalteil
+      // genau die Zahlung, und die Zeilen gehen bis zum Total auf.
+      const zinsVorher = rund(getilgt);
+      const kapitalVorher = rund(kapital);
+      aufgelaufen = minus(aufgelaufen, tilgtZins);
+      getilgt = plus(getilgt, tilgtZins);
+      kapital = minus(kapital, tilgtKapital);
+      if (betrag > schuld) warnungen.push(`Teilzahlung vom ${fmt(e.am)} übersteigt die Restschuld; der Überschuss bleibt unberücksichtigt.`);
       rechenweg.push({
-        beschreibung: `Teilzahlung CHF ${formatCHF(e.betrag)} am ${fmt(e.am)} (Art. 85 OR)`,
+        beschreibung: `Teilzahlung CHF ${formatCHF(inCHF(betrag))} am ${fmt(e.am)} (Art. 85 OR)`,
         zwischenergebnis:
-          `Anrechnung zuerst auf aufgelaufene Zinsen (CHF ${formatCHF(tilgtZins)}), dann auf das Kapital (CHF ${formatCHF(tilgtKapital)}). ` +
-          `Restkapital neu: CHF ${formatCHF(kapital)}. Aufgelaufene Zinsen werden nicht verzinst (Art. 105 Abs. 3 OR).`,
+          `Anrechnung zuerst auf aufgelaufene Zinsen (CHF ${formatCHF(inCHF(rund(getilgt) - zinsVorher))}), dann auf das Kapital (CHF ${formatCHF(inCHF(kapitalVorher - rund(kapital)))}). ` +
+          `Restkapital neu: CHF ${formatCHF(inCHF(rund(kapital)))}. Aufgelaufene Zinsen werden nicht verzinst (Art. 105 Abs. 3 OR).`,
         normen: [N_85, N_105_3],
         rechtsprechung: [rechtsprechung('BGer_4A_514_2007')],
       });
@@ -321,29 +377,32 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
         normen: [N_104_1],
       });
     }
-    cursor = g;
-    if (kapital <= 0 && aufgelaufeneZinsen <= 0) break;
+    bisher = g;
+    if (kapital.z === 0n && aufgelaufen.z === 0n) break;
   }
 
   // Rundung auf den Rappen, einmal am Schluss. Der offene Zins ist die Differenz der
   // gerundeten Werte, damit Kapital + offener Zins = Total und getilgt + offen = gesamt aufgehen.
-  zinsTotal = round2(zinsTotal);
-  zinsGetilgt = round2(zinsGetilgt);
-  const zinsOffen = round2(zinsTotal - zinsGetilgt);
-  const kapitalOffen = round2(kapital);
-  const totalOffen = round2(kapitalOffen + zinsOffen);
+  const zinsTotal = inCHF(rund(total));
+  const zinsGetilgt = inCHF(rund(getilgt));
+  const zinsOffen = inCHF(rund(total) - rund(getilgt));
+  const kapitalOffen = inCHF(rund(kapital));
+  const totalOffen = inCHF(rund(kapital) + rund(total) - rund(getilgt));
   // B8-Fix 6.6.2026: tageTotal = Summe der tatsächlich verzinsten Segment-Tage.
   // Vorher wurde die volle Spanne ersterZinstag–Stichtag gemeldet, auch wenn das
   // Kapital durch Teilzahlungen vorher vollständig getilgt war (Kennzahl ≠ Rechnung).
   const tageTotal = segmente.reduce((s, x) => s + x.tage, 0);
 
   // ── Schritt: Gesamtaufstellung ──
+  const summePerioden = inCHF(segmente.reduce((s, x) => s + inRappen(x.zins), 0n));
   rechenweg.push({
     beschreibung: 'Ergebnis – Aufstellung',
     zwischenergebnis:
       `Aufgelaufener Verzugszins gesamt: CHF ${formatCHF(zinsTotal)}` +
       (zinsGetilgt > 0 ? `, davon durch Teilzahlungen getilgt CHF ${formatCHF(zinsGetilgt)}, offen CHF ${formatCHF(zinsOffen)}.` : '.') +
-      ` Offenes Kapital: CHF ${formatCHF(kapitalOffen)}. Total offen: CHF ${formatCHF(totalOffen)}.`,
+      ` Offenes Kapital: CHF ${formatCHF(kapitalOffen)}. Total offen: CHF ${formatCHF(totalOffen)}.` +
+      ' Gerechnet wird mit ungerundeten Zwischenwerten; erst das Ergebnis wird kaufmännisch auf den Rappen gerundet (ab einem halben Rappen auf).' +
+      (summePerioden !== zinsTotal ? ` Die einzeln gerundeten Zinsen der Perioden ergeben darum zusammen CHF ${formatCHF(summePerioden)}.` : ''),
     normen: [N_104_1, N_85],
   });
 
@@ -377,14 +436,15 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
   );
 
   annahmen.push(
-    `Erster Zinstag: ${fmt(ersterZinstag)}. Er wird mitgezählt, der Stichtag nicht (Anzahl Tage = Stichtag − erster Zinstag).`,
-    'Gerundet wird erst das Ergebnis, auf den Rappen; die gerundet angezeigten Beträge der einzelnen Perioden können in der Summe um Rappen davon abweichen.',
+    `Erster Zinstag: ${fmt(ersterZinstag)}. Letzter Zinstag: der Stichtag bzw. der Tag der Zahlung; er zählt mit. Das Gesetz regelt die Zählung des letzten Tages nicht ausdrücklich.`,
+    ...((input.ereignisse ?? []).length > 0 ? ['Am Tag einer Teilzahlung läuft der Zins noch auf dem bisherigen Kapital, ab dem Folgetag auf dem Restkapital. Ein neuer Zinssatz gilt ab dem angegebenen Tag.'] : []),
+    ...(methode === '30E360' ? ['30E/360: Jeder Monat zählt 30 Tage, der 31. gilt als 30. Die im Februar fehlenden ein bis zwei Tage kommen beim Übergang in den März dazu.'] : []),
     'Geschuldeter Kapitalbetrag als Zinsbasis; aufgelaufene Zinsen werden separat geführt und nicht verzinst.',
   );
 
   const ergebnisText = zinsGetilgt > 0 || (input.ereignisse ?? []).length > 0
     ? `Offener Verzugszins: CHF ${formatCHF(zinsOffen)}; offenes Kapital: CHF ${formatCHF(kapitalOffen)}; Total offen: CHF ${formatCHF(totalOffen)}. Aufgelaufener Verzugszins gesamt: CHF ${formatCHF(zinsTotal)}.`
-    : `Verzugszins: CHF ${formatCHF(zinsTotal)} (${startSatz} % auf CHF ${formatCHF(input.kapital)} für ${tageTotal} Tage). Total inkl. Kapital: CHF ${formatCHF(totalOffen)}.`;
+    : `Verzugszins: CHF ${formatCHF(zinsTotal)} (${startSatz} % auf CHF ${formatCHF(input.kapital)} für ${tageText(tageTotal)}). Total inkl. Kapital: CHF ${formatCHF(totalOffen)}.`;
 
   const normverweise = [
     N_104_1,

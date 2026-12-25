@@ -2138,7 +2138,7 @@ Tagerechner-Rückverweis, **kein** Themen-Einstieg auf dieser Seite — der Eins
 - Art des Verzugsbeginns (Auswahl: Mahnung – ab Folgetag des Eintreffens · Verfalltag –
   Zins ab Folgetag · Klage/Betreibung – ab Folgetag der Zustellung; nur mit Ankreuzfeld
   Art. 105: Anhebung – ab diesem Tag)
-- Stichtag (Berechnung bis) (Datum + Knopf «heute»)
+- Stichtag (Berechnung bis) (Datum + Knopf «heute»; letzter Zinstag, zählt mit)
 - Grundlage des Zinssatzes (Auswahl: Gesetzlich – 5 % (Art. 104 Abs. 1) · Vertraglich
   höher (Art. 104 Abs. 2) · Kaufmännischer Diskonto (Art. 104 Abs. 3))
 - Tageszählung (Auswahl: Tatsächliche Tage/365 (Zürcher Gerichtsrechner) ·
@@ -2156,7 +2156,8 @@ Offenes Kapital · Total offen); bei getilgtem Zins ein Zusatzsatz mit Beträgen
 Tagen; Ergebnis-Anzeige; Verzugszins-Zeitstrahl (Segment je Zinssatz-Abschnitt plus
 Balken mit Überzeile «Total offen: CHF …», der offenes Kapital gegen offenen Verzugszins
 setzt — der Balken selbst trägt keine sichtbare Beschriftung);
-Begründungs-Absatz; Aktenzeichen-Feld; Export-Zeile PDF + Teilen (**kein ICS**).
+Begründungs-Absatz; Aktenzeichen-Feld; Export-Zeile PDF + Teilen (**kein ICS**), nur bei
+Status «ok». Fehlt ein Datum oder ist es ungültig, steht die Meldung am Feld.
 
 **Besondere Zustände.** Farbige Segmentierung des Zeitstrahls pro Zinssatz-Abschnitt
 (kategoriale Farbreihe, **keine** Status-Aussage); «getilgt»-Segment bei vorzeitiger
@@ -2664,7 +2665,7 @@ kein Ereignis-Block.
 - Betrag alt (CHF) (Betragsfeld; das Label wechselt je Modus: «Nettomietzins alt
   (CHF/Monat)» / «Unterhaltsbeitrag gemäss Urteil (CHF)» / «Betrag alt (CHF)»)
 - Rundung (Auswahl: Default je Modus (auf den Rappen / auf 5 Rappen) · auf den Rappen ·
-  auf 5 Rappen · auf ganze Franken; Indexmiete immer abgerundet)
+  auf 5 Rappen · auf ganze Franken; Indexmiete: Erhöhung und Senkung abgerundet)
 - Ausgangsmonat (Index alt) (Monat + Jahr als Doppel-Auswahl, Label je Modus)
 - Zielmonat (Index neu) (Monat + Jahr als Doppel-Auswahl, Vorgabe = letzter
   hinterlegter LIK-Monat; der Hinweis nennt diesen Monat)

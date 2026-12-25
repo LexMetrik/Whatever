@@ -2,11 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { berechneVerzugszins, formatCHF } from '../lib/verzugszins';
 import type { VerzugszinsInput } from '../lib/verzugszins';
 
-// DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Bei der Mahnung ist der erste Zinstag der FOLGETAG des
-// Eintreffens (Art. 102 Abs. 1 OR). Die Eingabedaten liegen darum einen Tag früher; Zinslauf und Soll-Beträge bleiben.
+// Zählweise seit 25.12.2026 (§6.3): der Tag des Eintreffens der Mahnung zählt nicht, der Stichtag zählt mit.
 const base = (over: Partial<VerzugszinsInput>): VerzugszinsInput => ({
   kapital: 10000,
-  verzugsbeginn: '2022-12-31', // erster Zinstag 1.1.2023
+  verzugsbeginn: '2023-01-01',
   stichtag: '2024-01-01', // 365 Tage (2023 kein Schaltjahr)
   zinssatzProzent: 5,
   ...over,
@@ -28,7 +27,7 @@ describe('Verzugszins (Art. 104 OR) – Grundberechnung', () => {
   });
 
   it('30E/360: 10.1.–10.4. → 90 Tage → 125.00', () => {
-    const r = berechneVerzugszins(base({ verzugsbeginn: '2023-01-09', stichtag: '2023-04-10', methode: '30E360' }));
+    const r = berechneVerzugszins(base({ verzugsbeginn: '2023-01-10', stichtag: '2023-04-10', methode: '30E360' }));
     expect(r.tageTotal).toBe(90);
     expect(r.zinsTotal).toBe(125);
   });
@@ -72,8 +71,8 @@ describe('Verzugszins – Teilzahlungen (Art. 85 OR) & Staffelung', () => {
 
   it('Satzänderung erzeugt zwei Perioden mit unterschiedlichem Satz', () => {
     const r = berechneVerzugszins(base({
-      verzugsbeginn: '2022-12-31', stichtag: '2024-06-27', methode: 'act360',
-      ereignisse: [{ typ: 'satzaenderung', datum: '2023-12-27', satz: 10 }],
+      verzugsbeginn: '2023-01-01', stichtag: '2024-06-27', methode: 'act360',
+      ereignisse: [{ typ: 'satzaenderung', datum: '2023-12-28', satz: 10 }], // 2.1.–27.12.: 360 Tage
     }));
     expect(r.segmente.length).toBe(2);
     expect(r.segmente[0].satz).toBe(5);
@@ -150,7 +149,7 @@ describe('Verzugszins – Verzugsbeginn & Validierung', () => {
 
 describe('Verzugszins – Akzeptanzkriterien Zeitstrahl (Segment-Engine)', () => {
   const akzeptanz = (over: Partial<VerzugszinsInput>): VerzugszinsInput => ({
-    kapital: 10000, verzugsbeginn: '2023-12-31', stichtag: '2025-01-01',
+    kapital: 10000, verzugsbeginn: '2024-01-01', stichtag: '2025-01-01',
     zinssatzProzent: 5, methode: 'act365', ...over,
   });
 
@@ -186,10 +185,10 @@ describe('Verzugszins – Akzeptanzkriterien Zeitstrahl (Segment-Engine)', () =>
       ereignisse: [{ typ: 'satzaenderung', datum: '2024-07-01', satz: 8 }],
     }));
     expect(r.segmente).toHaveLength(2);
-    expect(r.segmente[0]).toMatchObject({ tage: 182, satz: 5, zins: 249.32 });
-    expect(r.segmente[1]).toMatchObject({ tage: 184, satz: 8, zins: 403.29 });
-    // Ungerundet (RV-80): 249.31507 + 10'000 × 8 % × 184/365 (= 403.28767) = 652.60274.
-    expect(r.zinsTotal).toBe(652.6);
+    // 5 % vom 2.1. bis 30.6. (181 Tage) 247.94521, 8 % vom 1.7.2024 bis 1.1.2025 (185 Tage) 405.47945: zusammen 653.42466.
+    expect(r.segmente[0]).toMatchObject({ tage: 181, satz: 5, zins: 247.95, bis: '30.06.2024' });
+    expect(r.segmente[1]).toMatchObject({ tage: 185, satz: 8, zins: 405.48, von: '01.07.2024' });
+    expect(r.zinsTotal).toBe(653.42);
   });
 });
 
@@ -241,22 +240,23 @@ describe('Präjudizien-Abgleich-Fixes – Warnungen und Normklammern', () => {
 // Soll-Werte von Hand gerechnet (Rechenweg je Fall im Kommentar).
 
 describe('Erster Zinstag (Art. 102 Abs. 1, Art. 104 Abs. 1 OR; BGer 4A_58/2019 E. 4.1)', () => {
-  // Eingang 10.3.2025, Zins ab 11.3.; bis 31.3. = 20 Tage: 10'000 × 5 % × 20/365 = 27.397 → 27.40 (vorher 21 Tage: 28.77).
+  // Eingang 10.3.2025, Zins vom 11.3. bis und mit 31.3. = 21 Tage: 10'000 × 5 % × 21/365 = 28.767 → 28.77.
   it.each(['mahnung', 'klage'] as const)('%s: Zins ab dem Folgetag des Eintreffens', (beginnTyp) => {
     const r = berechneVerzugszins(base({ beginnTyp, verzugsbeginn: '2025-03-10', stichtag: '2025-03-31' }));
     expect(r.ersterZinstag).toBe('11.03.2025');
-    expect(r.tageTotal).toBe(20);
-    expect(r.zinsTotal).toBe(27.4);
+    expect(r.tageTotal).toBe(21);
+    expect(r.zinsTotal).toBe(28.77);
+    expect(r.rechenweg.some((s) => s.beschreibung === 'Zins vom 11.03.2025 bis und mit 31.03.2025 (21 Tage)')).toBe(true);
   });
 
   it('Zahlung am Tag des Eintreffens mindert das Kapital, statt ignoriert zu werden', () => {
-    // 10'000 − 4'000 = 6'000 × 5 % × 20/365 = 16.438 → 16.44
+    // 10'000 − 4'000 = 6'000 × 5 % × 21/365 = 17.260 → 17.26
     const r = berechneVerzugszins(base({
       verzugsbeginn: '2025-03-10', stichtag: '2025-03-31',
       ereignisse: [{ typ: 'teilzahlung', datum: '2025-03-10', betrag: 4000 }],
     }));
     expect(r.kapitalOffen).toBe(6000);
-    expect(r.zinsTotal).toBe(16.44);
+    expect(r.zinsTotal).toBe(17.26);
     expect(r.rechenweg.some((s) => s.beschreibung.includes('am 10.03.2025'))).toBe(true);
     expect(r.warnungen.some((w) => w.includes('ausserhalb des Zeitraums'))).toBe(false);
   });
@@ -276,11 +276,12 @@ describe('Zins-, Renten- und Schenkungsforderung (Art. 105 Abs. 1 OR; BGE 145 II
   });
 
   it('ab Anhebung: Zins vom Tag der Anhebung selbst an', () => {
-    // 10.3.–31.3. = 21 Tage: 10'000 × 5 % × 21/365 = 28.767 → 28.77
+    // 10.3. bis und mit 31.3. = 22 Tage: 10'000 × 5 % × 22/365 = 30.137 → 30.14
     const r = rueck({ beginnTyp: 'anhebung' });
     expect(r.status).toBe('ok');
     expect(r.ersterZinstag).toBe('10.03.2025');
-    expect(r.zinsTotal).toBe(28.77);
+    expect(r.zinsTotal).toBe(30.14);
+    expect(r.normverweise.map((n) => n.artikel)).toContain('Art. 105 Abs. 1 OR');
   });
 
   it('gewöhnliche Forderung: die Anhebung allein begründet keinen Verzug (Art. 102 Abs. 1 OR)', () => {
@@ -293,7 +294,7 @@ describe('Rundung erst am Schluss (Art. 104 Abs. 1 OR; FB RV-80)', () => {
     // 1'000 × 5 % × 10/365 = 1.3699 → 1.37; einzeln gerundet 10 × 0.14 = 1.40
     const ereignisse = Array.from({ length: 9 }, (_, i) => (
       { typ: 'satzaenderung' as const, datum: `2025-03-${12 + i}`, satz: 5 }));
-    const r = berechneVerzugszins(base({ kapital: 1000, verzugsbeginn: '2025-03-10', stichtag: '2025-03-21', ereignisse }));
+    const r = berechneVerzugszins(base({ kapital: 1000, verzugsbeginn: '2025-03-10', stichtag: '2025-03-20', ereignisse }));
     expect(r.segmente).toHaveLength(10);
     expect(r.zinsTotal).toBe(1.37);
     expect(r.totalOffen).toBe(1001.37);
@@ -311,10 +312,10 @@ describe('Rundung erst am Schluss (Art. 104 Abs. 1 OR; FB RV-80)', () => {
   });
 
   it.each([
-    ["10'000.00 am 11.3.2026", 10000, '2026-03-11', 10500],     // 365 Tage: 500.00
-    ["1'000.00 am 21.3.2025", 1000, '2025-03-21', 1001.37],     // 1.3699: aufgerundet bezahlt
-    ["1'000.00 am 18.3.2025", 1000, '2025-03-18', 1000.96],     // 7 Tage 0.9589: aufgerundet bezahlt
-    ["1'000.00 am 20.3.2025", 1000, '2025-03-20', 1001.23],     // 9 Tage 1.2329: abgerundet bezahlt
+    ["10'000.00 am 10.3.2026", 10000, '2026-03-10', 10500],     // 365 Tage: 500.00
+    ["1'000.00 am 20.3.2025", 1000, '2025-03-20', 1001.37],     // 1.3699: aufgerundet bezahlt
+    ["1'000.00 am 17.3.2025", 1000, '2025-03-17', 1000.96],     // 7 Tage 0.9589: aufgerundet bezahlt
+    ["1'000.00 am 19.3.2025", 1000, '2025-03-19', 1001.23],     // 9 Tage 1.2329: abgerundet bezahlt
   ])('Zahlung der auf den Rappen gerundeten Schuld tilgt ganz: %s', (_n, kapital, datum, betrag) => {
     const r = berechneVerzugszins(base({
       kapital, verzugsbeginn: '2025-03-10', stichtag: '2027-01-01',
@@ -348,5 +349,105 @@ describe('Satz und Normverweise (Art. 104 OR)', () => {
     const r = berechneVerzugszins(base(over));
     expect(r.status).toBe('unzulaessig');
     expect(r.zinsTotal).toBe(0);
+  });
+});
+
+describe('Letzter Zinstag: Stichtag und Zahlungstag zählen mit (Art. 102, 104 OR; Entscheid 25.12.2026)', () => {
+  it.each(['mahnung', 'klage', 'verfalltag'] as const)('%s: Zahlung am Folgetag = 1 Zinstag = 1.37', (beginnTyp) => {
+    const r = berechneVerzugszins(base({ beginnTyp, verzugsbeginn: '2025-03-10', stichtag: '2025-03-11' }));
+    expect([r.tageTotal, r.zinsTotal]).toEqual([1, 1.37]); // 10'000 × 5 % ÷ 365 = 1.3699
+    expect(r.ergebnis).toContain('für 1 Tag)');
+  });
+
+  it('Zahlung am Tag der Mahnung selbst: kein Zinstag, Zins 0; davor ungültig', () => {
+    const r = berechneVerzugszins(base({ verzugsbeginn: '2025-03-10', stichtag: '2025-03-10' }));
+    expect([r.status, r.tageTotal, r.zinsTotal]).toEqual(['ok', 0, 0]);
+    expect(berechneVerzugszins(base({ verzugsbeginn: '2025-03-10', stichtag: '2025-03-09' })).status).toBe('unzulaessig');
+  });
+
+  it('Teilzahlung: der Zahlungstag verzinst den alten, der Folgetag den neuen Saldo; kein Tag fehlt oder zählt doppelt', () => {
+    const r = berechneVerzugszins(base({
+      verzugsbeginn: '2025-03-10', stichtag: '2025-05-31',
+      ereignisse: [{ typ: 'teilzahlung', datum: '2025-04-15', betrag: 4000 }, { typ: 'satzaenderung', datum: '2025-05-01', satz: 8 }],
+    }));
+    expect(r.segmente.map((s) => [s.von, s.bis, s.tage, s.satz])).toEqual([
+      ['11.03.2025', '15.04.2025', 36, 5], ['16.04.2025', '30.04.2025', 15, 5], ['01.05.2025', '31.05.2025', 31, 8],
+    ]);
+    expect(r.tageTotal).toBe(82); // 11.3. bis und mit 31.5.
+  });
+
+  it('gleicher Tag: neuer Satz gilt schon am Zahlungstag, das neue Kapital erst am Folgetag', () => {
+    const r = berechneVerzugszins(base({
+      verzugsbeginn: '2025-03-10', stichtag: '2025-03-31',
+      ereignisse: [{ typ: 'teilzahlung', datum: '2025-03-20', betrag: 4000 }, { typ: 'satzaenderung', datum: '2025-03-20', satz: 8 }],
+    }));
+    expect(r.segmente.map((s) => [s.tage, s.satz, s.kapital > 9000])).toEqual([[9, 5, true], [1, 8, true], [11, 8, false]]);
+  });
+
+  it('30E/360 bleibt auch mit Zwischengrenzen dieselbe Tageszahl', () => {
+    const lauf = (daten: string[]) => berechneVerzugszins(base({
+      methode: '30E360', verzugsbeginn: '2025-01-30', stichtag: '2025-04-30',
+      ereignisse: daten.map((datum) => ({ typ: 'satzaenderung' as const, datum, satz: 5 })),
+    })).tageTotal;
+    expect(lauf([])).toBe(90);
+    expect(lauf(['2025-03-01', '2025-03-31'])).toBe(90);
+  });
+});
+
+describe('Datum fehlt oder ist unmöglich: Meldung statt Betrag (Art. 104 OR; FB RV-140, B3-04)', () => {
+  const zahlung = (datum: string) => ({ typ: 'teilzahlung' as const, datum, betrag: 1000 });
+  it.each([
+    ['Verzugsbeginn', { verzugsbeginn: '' }], ['Verzugsbeginn', { verzugsbeginn: '2025-02-30' }], ['Stichtag', { stichtag: '' }],
+    ['Teilzahlung 1', { ereignisse: [zahlung('')] }],
+    ['Teilzahlung 2', { ereignisse: [zahlung('2023-05-01'), zahlung('2023-02-31')] }],
+    ['Satzänderung 1', { ereignisse: [{ typ: 'satzaenderung' as const, datum: '', satz: 8 }] }],
+  ])('%s: %j', (feld, over) => {
+    const r = berechneVerzugszins(base(over));
+    expect(r.status).toBe('unzulaessig');
+    expect(r.ergebnis).toBe(`Kein Ergebnis: Datum fehlt oder ist ungültig (${feld}).`);
+    expect(r.datumFehler).toBeDefined();
+  });
+});
+
+describe('Exakte Rappen (Art. 104 OR; FB RV-35)', () => {
+  it('halbe Rappen runden auf: 1\'058.50 zu 5 % für einen Tag = 0.145 → 0.15', () => {
+    expect(berechneVerzugszins(base({ kapital: 1058.5, verzugsbeginn: '2025-03-10', stichtag: '2025-03-11' })).zinsTotal).toBe(0.15);
+  });
+
+  it('Raster 1.00–20\'000.00 in 50-Rappen-Schritten, je 1/73/146/365 Tage: jeder halbe Rappen richtig', () => {
+    let faelle = 0;
+    const falsch: number[] = [];
+    for (const [tage, stichtag] of [[1, '2025-01-01'], [73, '2025-03-14'], [146, '2025-05-26'], [365, '2025-12-31']] as const) {
+      for (let rp = 100; rp <= 2_000_000; rp += 50) {
+        if ((rp * 5 * tage) % 36500 !== 18250) continue; // Zins genau auf einem halben Rappen
+        faelle++;
+        const r = berechneVerzugszins(base({ kapital: rp / 100, verzugsbeginn: '2024-12-31', stichtag }));
+        if (Math.round(r.zinsTotal * 100) !== (rp * 5 * tage - 18250) / 36500 + 1) falsch.push(rp);
+      }
+    }
+    expect(faelle).toBe(40272);
+    expect(falsch).toEqual([]);
+  }, 120_000);
+
+  it('Zins- und Kapitalteil ergeben die Zahlung; «Total offen» bezahlt lässt nichts stehen', () => {
+    for (let k = 1000; k < 1400; k += 7.35) {
+      const ereignisse = [{ typ: 'teilzahlung' as const, datum: '2023-04-11', betrag: 146 }, { typ: 'teilzahlung' as const, datum: '2023-08-19', betrag: 333.35 }];
+      const r = berechneVerzugszins(base({ kapital: k, zinssatzProzent: 6.25, ereignisse }));
+      const rp = (t: string) => Math.round(Number(t.replace(/'/g, '')) * 100);
+      const zeilen = r.rechenweg.filter((s) => s.beschreibung.startsWith('Teilzahlung'));
+      const teile = zeilen.map((s) => [...s.zwischenergebnis!.matchAll(/\(CHF ([\d'.]+)\)/g)].map((m) => rp(m[1])));
+      expect(teile.map(([z, kap]) => z + kap)).toEqual([14600, 33335]);
+      expect(teile[0][0] + teile[1][0]).toBe(Math.round(r.zinsGetilgt * 100));
+      const voll = berechneVerzugszins(base({ kapital: k, zinssatzProzent: 6.25, ereignisse: [...ereignisse, { typ: 'teilzahlung', datum: '2024-01-01', betrag: r.totalOffen }] }));
+      expect([voll.kapitalOffen, voll.zinsOffen, voll.totalOffen]).toEqual([0, 0, 0]);
+    }
+  });
+
+  it('Rechenweg nennt die Rundung und, wo nötig, die Summe der einzeln gerundeten Perioden', () => {
+    const ereignisse = Array.from({ length: 9 }, (_, i) => ({ typ: 'satzaenderung' as const, datum: `2025-03-${12 + i}`, satz: 5 }));
+    const r = berechneVerzugszins(base({ kapital: 1000, verzugsbeginn: '2025-03-10', stichtag: '2025-03-20', ereignisse }));
+    expect(r.rechenweg.at(-1)!.zwischenergebnis).toContain('kaufmännisch auf den Rappen');
+    expect(r.rechenweg.at(-1)!.zwischenergebnis).toContain('ergeben darum zusammen CHF 1.40.');
+    expect(berechneVerzugszins(base({})).rechenweg.at(-1)!.zwischenergebnis).not.toContain('ergeben darum zusammen');
   });
 });
