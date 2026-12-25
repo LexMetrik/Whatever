@@ -41,8 +41,8 @@ riskiert verifizierte Kantons-Snapshots).
 **1 — ELI + geltende Konsolidierung auflösen.** `npm run fedlex:eli -- <SR-Nr>`
 fragt den amtlichen Fedlex-SPARQL-Endpoint. *Warum zuerst:* «geltend» ist die
 grösste `dateApplicability` ≤ heute — künftige, noch nicht in Kraft stehende
-Fassungen werden NICHT gepinnt (§7 Build-Regel 3 — in `SKILL.md`; die Funktion
-`loese()` in `scripts/fedlex-eli-aufloesen.ts`). Ohne die richtige Konsolidierung extrahiert alles
+Fassungen werden NICHT gepinnt (§7 Build-Regel 3 — in `SKILL.md`; Regel im Kopf
+von `scripts/fedlex-eli-aufloesen.ts`). Ohne die richtige Konsolidierung extrahiert alles
 Folgende die falsche Fassung.
 
 **2 — Editier-Stellen von Hand setzen (Identität ≠ Normtext).** Drei deklarierte
@@ -66,21 +66,15 @@ Taxonomie» in `src/lib/normtext/register.ts`), nicht für den Normtext (der leb
 im Snapshot, §5). Das Register↔fedlex-Tor und das Tor «Register ⊇ Snapshots»
 (`Tor 1` in `src/tests/normtext-register.test.ts`) brechen sonst.
 
-**Wichtig — `fedlex:eli` liefert nur ein 5-Feld-GERÜST, keine fertige Zeile.** Vor
-dem Einfügen in `scripts/fedlex-cache.sh` nachbearbeiten (exakt in
-`tools/normtext-pipeline.md`):
-- **Feld 1:** Bei der `<SR-Nr>`-Aufrufform steht dort die SR-Nummer selbst
-  (`key=sr` — der Direkt-Argument-Zweig `args.map((sr) => ({ sr, key: sr }))` in
-  `scripts/fedlex-eli-aufloesen.ts`). Auf das lowercase Erlass-Kurzkürzel ==
-  Register-`key` setzen, sonst bricht Tor 1 (Register ⊇ Snapshots; ein blind
-  eingefügter Output ergäbe Snapshot-id `bund/830.1/…` statt `bund/atsg/…`). Für
-  die Promotion bestehender nur-live-link-Stubs die Aufrufform
-  `npm run fedlex:eli -- --register=GRUPPE` bevorzugen — der nur-live-link-Zweig
-  (`.map((r) => ({ sr: String(r.sr), key: r.key }))` in
-  `scripts/fedlex-eli-aufloesen.ts`) setzt `r.key` korrekt.
+**`fedlex:eli` liefert die 6-Feld-Zeile `key|eli|YYYYMMDD|N|art_1|SR`** (N kanonisch;
+Exit 1 = mindestens eine SR OFFEN, von Hand klären). Vor dem Einfügen in
+`scripts/fedlex-cache.sh` zwei Felder nachbearbeiten (`tools/normtext-pipeline.md`):
+- **Feld 1:** Bei der `<SR-Nr>`-Aufrufform steht dort die SR-Nummer. Auf das
+  lowercase Erlass-Kurzkürzel == Register-`key` setzen, sonst bricht Tor 1
+  (Register ⊇ Snapshots). Für bestehende nur-live-link-Stubs setzt
+  `npm run fedlex:eli -- --register` (alle, keine Gruppenwahl) den `key` selbst.
 - **Feld 5 (`art_1`):** Platzhalter-Startwert → durch die echten, gegen Fedlex
   verifizierten Pflicht-Anker ersetzen (§7 Vollabdeckung).
-- **6. Feld:** SR-Nummer als Hauskonvention anhängen; der Parser nutzt sie nicht.
 
 **3 — Cache laden + Pflicht-Anker/SR-Sonde.** Den Fedlex-Cache ziehen und die
 Sonde laufen lassen. *Warum:* Sie schützt vor zwei realen Fehlklassen — der
