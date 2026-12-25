@@ -175,6 +175,15 @@ describe('RV-182 — Unterbrechung und Stillstand vor 2020 (Art. 49 SchlT ZGB)',
     // Ziff. 8 gilt erst seit 2020: kein Stillstand 2019 → 3.6.2019 wie ohne
     ['Stillstand 2019 nach Ziff. 8: zählt nicht', { stillstaende: [{ von: '2019-01-01', bis: '2020-06-30', grund: 'Streitbeilegung (Ziff. 8, schriftlich)' }] },
       '2019-06-03', { art: 'bisheriges_recht', absatz: 1, altrechtEndeISO: '2019-06-03' }],
+    // Letzter Tag der bisherigen Frist (Sa 1.6. → Mo 3.6.2019): rechtzeitig → 3.6.2020 → 3 J = Fr 3.6.2022
+    ['anerkannt am letzten Tag der bisherigen Frist', { unterbrechungen: [u('anerkennung', '2019-06-03')] },
+      '2022-06-03', { art: 'neues_recht', absatz: 1, altrechtEndeISO: '2020-06-03' }],
+    // Das Ende nach bisherigem Recht ist das der am 1.1.2020 laufenden Frist, nicht der späteren
+    ['anerkannt 15.1.2019, Betreibung 3.5.2021', { unterbrechungen: [u('anerkennung', '2019-01-15'), u('betreibungsakt', '2021-05-03')] },
+      '2024-05-03', { art: 'neues_recht', absatz: 1, altrechtEndeISO: '2020-01-15' }],
+    // Ziff. 8 kannte das bisherige Recht nicht: 1.6.2020 (Pfingstmontag) → Di 2.6.2020; neu 1.6.2022 + 121 Tage = Fr 30.9.2022
+    ['Ziff. 8 ab Februar 2020', { beginnRelativ: '2019-06-01', beginnAbsolut: '2019-06-01', stillstaende: [{ von: '2020-02-01', bis: '2020-05-31', grund: 'Streitbeilegung (Ziff. 8, schriftlich)' }] },
+      '2022-09-30', { art: 'neues_recht', absatz: 1, altrechtEndeISO: '2020-06-02' }],
     // Personenschaden: Handlung 5.6.2008, Betreibung 1.3.2018 → absolute Frist neu; Kenntnis 1.3.2021 + 3 J = Fr 1.3.2024
     ['delikt_person: Betreibung setzt die zehnjährige Frist vor 2020 neu an', { regime: 'delikt_person', beginnAbsolut: '2008-06-05', beginnRelativ: '2021-03-01', unterbrechungen: [u('betreibungsakt', '2018-03-01')] },
       '2024-03-01', { art: 'neues_recht', absatz: 1, altrechtEndeISO: '2022-03-01' }],
@@ -220,6 +229,10 @@ describe('RV-182 — vertraglicher Personenschaden, zehnjährige Frist am 1.1.20
     ['Kenntnis 2015: Frist von 3 Jahren ab Inkrafttreten', {}, '2023-01-03', ['03.03.2025', '02.03.2035'], '2025-03-03'],
     ['Betreibung 1.2.2019 ist wirksam (vor 2020 galten 10 Jahre)', { unterbrechungen: [{ typ: 'betreibungsakt', datum: '2019-02-01' }] }, '2023-01-03', ['01.02.2029', '01.02.2039'], '2029-02-01'],
     ['Klage bis 3.6.2019', { unterbrechungen: [{ typ: 'klage_schlichtung', datum: '2016-02-01', prozessEnde: '2019-06-03' }] }, '2023-01-03', ['04.06.2029', '03.06.2039'], '2029-06-04'],
+    // Unterbrechung ab 2020: 3 und 20 J neu; nach Carron/Favre aber nie vor dem Ende der am 1.1.2020 laufenden Frist
+    ['anerkannt 1.2.2020', { unterbrechungen: [{ typ: 'anerkennung', datum: '2020-02-01' }] }, '2023-02-01', ['03.03.2025', '01.02.2040'], '2025-03-03'],
+    // Der 1.1.2020 zählt mit: Sa 31.12.2022 + 10 Tage Stillstand = Di 10.1.2023; 2.3.2025 + 10 = Mi 12.3.; 2.3.2035 + 10 = Mo 12.3.
+    ['Stillstand 2021', { stillstaende: [{ von: '2021-01-01', bis: '2021-01-10', grund: 'Ehegatten (Ziff. 3)' }] }, '2023-01-10', ['12.03.2025', '12.03.2035'], '2025-03-12'],
     // Beispiel Carron/Favre N 173: fällig 1.2.2011, Kenntnis 1.2.2019 → 1.2.2022
     ['Kenntnis 1.2.2019, fällig 1.2.2011', { beginnAbsolut: '2011-02-01', beginnRelativ: '2019-02-01' }, '2022-02-01', ['03.01.2023', '03.02.2031'], '2021-02-01'],
     ['Kenntnis nach 2020', { beginnAbsolut: '2019-05-06', beginnRelativ: '2021-02-01' }, '2024-02-01', ['07.05.2029', '06.05.2039'], '2029-05-07'],
@@ -240,6 +253,13 @@ describe('RV-182 — vertraglicher Personenschaden, zehnjährige Frist am 1.1.20
     expect(r.uebergangsrecht).toEqual({ art: 'bisheriges_recht', absatz: 2, altrechtEndeISO: '2021-02-01' });
     expect(r.ergebnis).toContain('Massgeblich ist die längere bisherige Frist');
     expect(r.ergebnis).toContain('endet die Frist erst am 03.01.2023 oder am 03.02.2031 (Art. 128a OR');
+  });
+
+  it('zweite offene Frage (Stillstand nach dem Wochenende) rechnet auf derselben Auffassung weiter', () => {
+    // fällig 6.2.2011 + 10 J = Sa 6.2.2021 → Mo 8.2.; Stillstand 8.2.–10.3.2021 → nach der anderen Lesart Do 11.3.2021
+    const r = person({ beginnAbsolut: '2011-02-06', beginnRelativ: '2012-03-01', stillstaende: [{ von: '2021-02-08', bis: '2021-03-10', grund: 'Ehegatten (Ziff. 3)' }] });
+    expect(r.verjaehrungISO).toBe('2021-02-08');
+    expect(r.ergebnis).toContain('endet die Frist erst am 11.03.2021');
   });
 
   it('nicht strittig: Urkunde vor 2020 (10 Jahre), Pflichtverletzung ab 2020', () => {

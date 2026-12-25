@@ -535,28 +535,33 @@ function rechne(input: VerjaehrungInput, lesarten: Lesart[] = [], beginne: Frist
   const altfall = !!A && beginnAbs != null
     && (isBefore(beginnAbs, grenze) || (A.relativJahre != null && isBefore(beginn, grenze)));
   type AltFrist = Frist & { norm: string; titel: boolean };
+  // Ziff. 8 kannte das bisherige Recht nicht: für das Ende «nach bisherigem Recht» bleibt sie weg.
+  const hemmungenAlt = normalisiereStillstaende((input.stillstaende ?? []).filter((s) => ziffer(s) !== '8')).intervalle;
   /** Massgebliche Frist nach bisherigem Recht, beim jetzigen Stand der Unterbrechungen. */
-  const altFrist = (): AltFrist => {
-    if (titel) return { ...frist(beginnAbs!, 10), titel, norm: 'Art. 137 Abs. 2 OR: stets 10 Jahre nach Urkunde oder Urteil' };
-    const absolut = frist(beginnAbs!, A!.absolutJahre);
-    const relativ = A!.relativJahre != null ? frist(beginn, A!.relativJahre) : null;
+  const altFrist = (stillstand = hemmungen): AltFrist => {
+    if (titel) return { ...frist(beginnAbs!, 10, stillstand), titel, norm: 'Art. 137 Abs. 2 OR: stets 10 Jahre nach Urkunde oder Urteil' };
+    const absolut = frist(beginnAbs!, A!.absolutJahre, stillstand);
+    const relativ = A!.relativJahre != null ? frist(beginn, A!.relativJahre, stillstand) : null;
     return { ...(relativ && isBefore(relativ.ende, absolut.ende) ? relativ : absolut), titel, norm: A!.norm };
   };
   /** Letzter Tag spätestens am 31.12.2019 unbenützt verstrichen (Art. 132 Abs. 1 OR)? */
   const vorherAbgelaufen = (f: Frist): boolean => isBefore(werktagsEnde(f.ende, input.kanton), grenze);
   let altAbgelaufen: AltFrist | null = null; // vor 2020 eingetretene Verjährung
   let altLaufend: AltFrist | null = null;    // am 1.1.2020 laufende Frist; null = Verfahren hängig
+  let altAnzeige: AltFrist | null = null;    // dieselbe, nur mit Stillstandsgründen des bisherigen Rechts
   let stand2020 = false;
   const haltStand2020 = () => {
     if (!altfall || stand2020) return;
     stand2020 = true;
-    altLaufend = offeneHemmungSeit || (neustart && !isBefore(neustart, grenze)) ? null : altFrist();
+    if (offeneHemmungSeit || (neustart && !isBefore(neustart, grenze))) return;
+    altLaufend = altFrist();
+    altAnzeige = altFrist(hemmungenAlt);
   };
   // aArt. 60 Abs. 2 OR: längere strafrechtliche Frist, hier nicht berechnet → «unsicher» statt verjährt.
   const strafrechtOffen = !!input.strafbareHandlung && (input.regime === 'delikt' || input.regime === 'delikt_person');
 
-  const frist = (start: Date, jahre: number): Frist =>
-    berechneFrist(neustart ? spaeter(start, neustart) : start, jahre, hemmungen, input.kanton, lesarten.includes('stillstandNachWochenende'));
+  const frist = (start: Date, jahre: number, stillstand = hemmungen): Frist =>
+    berechneFrist(neustart ? spaeter(start, neustart) : start, jahre, stillstand, input.kanton, lesarten.includes('stillstandNachWochenende'));
   // Vertraglicher Personenschaden: Altfall, dessen laufende Frist vor 2020 begann (siehe PERSONENSCHADEN).
   const personenschadenAlt = (): boolean => altfall && input.regime === 'vertrag_person' && !titel
     && (!neustart || isBefore(neustart, grenze));
@@ -576,7 +581,9 @@ function rechne(input: VerjaehrungInput, lesarten: Lesart[] = [], beginne: Frist
         return { relativ: zehn, absolut: null, massgeblich: 'relativ' };
       }
     }
-    const bisherige = personenschadenAlt() && lesarten.includes('zehnJahreBleiben') ? altFrist() : undefined;
+    // Auch nach einer Unterbrechung ab 2020 bleibt das Ende der am 1.1.2020 laufenden Frist die Untergrenze.
+    const bisherige = altfall && !titel && lesarten.includes('zehnJahreBleiben')
+      ? (personenschadenAlt() ? altFrist() : altLaufend) : null;
     return {
       relativ, absolut, massgeblich: absolutFrueher ? 'absolut' : 'relativ',
       ...(bisherige && !isBefore(bisherige.ende, (absolutFrueher ? absolut : relativ).ende) ? { bisherige } : {}),
@@ -669,7 +676,7 @@ function rechne(input: VerjaehrungInput, lesarten: Lesart[] = [], beginne: Frist
     rechenweg.push(abschluss
       ? {
         beschreibung: `Unterbrechung – ${TYP_LABEL.klage_schlichtung}`,
-        zwischenergebnis: `Am ${fmt(d)} unterbrochen (Postaufgabe genügt); während des Verfahrens stand die Verjährung still. Mit Abschluss vor der befassten Instanz am ${fmt(abschluss)} ${
+        zwischenergebnis: `Am ${fmt(d)} unterbrochen (Postaufgabe genügt)${isBefore(d, parseISO('2011-01-01')) ? '' : '; während des Verfahrens stand die Verjährung still'}. Mit Abschluss vor der befassten Instanz am ${fmt(abschluss)} ${
           altNeu ?? (beide ? `beginnen die relative Frist von ${jahre} Jahren und die absolute Frist von ${R.absolutJahre} Jahren neu` : `beginnt eine neue Frist von ${jahre} Jahren`)}${
           stelltFest && titel ? ' (gerichtliche Feststellung, Art. 137 Abs. 2 OR)' : ''}.${zusatz}`,
         normen: titel ? [N_135, N_138_1, N_137_2] : [N_135, N_138_1, N_137_1],
@@ -761,8 +768,8 @@ function rechne(input: VerjaehrungInput, lesarten: Lesart[] = [], beginne: Frist
   }
 
   // ── Übergangsrecht: welches Recht gilt (Art. 49 SchlT ZGB) ──
-  // (Zuweisungen in `haltStand2020` sieht die Typverengung nicht.)
-  const alt = altAbgelaufen ?? (altLaufend as AltFrist | null);
+  // (Die Zuweisung in `haltStand2020` sieht die Typverengung nicht.)
+  const alt = altAbgelaufen ?? bisherige ?? (altAnzeige as AltFrist | null);
   const altEnde = alt ? werktagsEnde(alt.ende, input.kanton) : null;
   const ue = !altfall ? null : {
     art: altAbgelaufen && strafrechtOffen ? 'unsicher' as const : bisherige ? 'bisheriges_recht' as const : 'neues_recht' as const,
