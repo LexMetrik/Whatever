@@ -2,6 +2,7 @@
 import type { VorlageSchema, Antworten } from './engine';
 import { assemble } from './engine';
 import { fmtCHF, zahl, fmtIsoStrict } from './datum';
+import { WERK_FRISTEN } from '../werkvertragFristen';
 import { type Detailgrad, DETAILGRAD_DEFAULT, AB_STANDARD, NUR_EXPERTE } from './detailgrad';
 
 // ─── Werkvertrag (Art. 363 ff. OR) ──────────────────────────────────────────
@@ -46,7 +47,10 @@ import { type Detailgrad, DETAILGRAD_DEFAULT, AB_STANDARD, NUR_EXPERTE } from '.
 //   Abs. 2bis OR: Einschränkung/Ausschluss der unentgeltlichen Verbesserung
 //   zum Voraus «ist ungültig, wenn der Mangel eine Baute betrifft».
 // - Art. 371 Abs. 1 (Verjährung 2 Jahre; 5 Jahre für in unbewegliche Werke
-//   integrierte bewegliche Werke), Abs. 2 (unbewegliches Werk: 5 Jahre).
+//   integrierte bewegliche Werke), Abs. 2 (unbewegliches Werk: 5 Jahre, auch
+//   gegen Architekt und Ingenieur). RV-77 (25.12.2026): Plan, der einen Baumangel
+//   verursacht → 5 Jahre seit Abnahme des Bauwerks (BGE 130 III 362 E. 4.2);
+//   die Zahlen kommen aus `../werkvertragFristen` (auch der Rechner, §5).
 // - Art. 372 Abs. 1 (Vergütung bei Ablieferung fällig).
 // - Art. 373 Abs. 1 (Festpreis bindet, keine Erhöhung), Abs. 2 (richterliche
 //   Anpassung bei ausserordentlichen Umständen).
@@ -101,6 +105,9 @@ export const WV_DEFAULTS: WvAntworten = {
   ort: '', datum: '',
 };
 
+const JAHRE_WORT = { 2: 'zwei', 5: 'fünf' } as const;
+const jahreWort = (o: keyof typeof WERK_FRISTEN) => JAHRE_WORT[WERK_FRISTEN[o].jahre];
+
 // ── Gates/Hinweise (deterministisch, normverifiziert) ───────────────────────
 
 export type WvGateErgebnis = { blocker: string[]; warnungen: string[]; hinweise: string[] };
@@ -113,14 +120,16 @@ export function pruefeWvGates(a: WvAntworten): WvGateErgebnis {
     hinweise.push(
       'UNBEWEGLICHES WERK: Die Frist für die Mängelrüge beträgt 60 Tage; die Vereinbarung einer '
       + 'kürzeren Frist ist unwirksam (Art. 367 Abs. 1bis OR). Die Mängelansprüche verjähren in '
-      + 'fünf Jahren nach der Abnahme (Art. 371 Abs. 2 OR).',
+      + `${jahreWort('unbeweglich')} Jahren nach der Abnahme (${WERK_FRISTEN.unbeweglich.verjaehrungsNorm}).`,
     );
   } else {
     hinweise.push(
       'BEWEGLICHES WERK: Mängel sind nach Ablieferung sobald tunlich zu prüfen und zu rügen '
-      + '(Art. 367 Abs. 1 OR); die Mängelansprüche verjähren in zwei Jahren nach der Abnahme '
-      + '(Art. 371 Abs. 1 OR). Wird ein bewegliches Werk bestimmungsgemäss in ein unbewegliches '
-      + 'integriert und verursacht dessen Mangelhaftigkeit, gilt die fünfjährige Frist.',
+      + `(Art. 367 Abs. 1 OR); die Mängelansprüche verjähren in ${jahreWort('beweglich')} Jahren nach der Abnahme `
+      + `(${WERK_FRISTEN.beweglich.verjaehrungsNorm}). Wird ein bewegliches Werk bestimmungsgemäss in ein unbewegliches `
+      + `integriert und verursacht dessen Mangelhaftigkeit, verjähren sie in ${jahreWort('integriert')} Jahren. Verursacht ein `
+      + 'Plan oder ein anderes Werk eines Architekten oder Ingenieurs den Mangel des Bauwerks, '
+      + `verjähren sie in ${jahreWort('plan')} Jahren seit der Abnahme des Bauwerks (${WERK_FRISTEN.plan.verjaehrungsNorm}).`,
     );
   }
   if (bauwerkBezug) {
@@ -313,12 +322,16 @@ export function wvZusammenstellen(a: WvAntworten) {
     : '';
 
   const verjaehrungSatz = unbeweglich
-    ? 'Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von fünf Jahren '
-      + 'nach der Abnahme des Werkes (Art. 371 Abs. 2 OR).'
-    : 'Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren '
+    ? `Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von ${jahreWort('unbeweglich')} Jahren `
+      + `nach der Abnahme des Werkes (${WERK_FRISTEN.unbeweglich.verjaehrungsNorm}).`
+    : `Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von ${jahreWort('beweglich')} Jahren `
       + 'nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein '
       + 'unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die '
-      + 'Frist fünf Jahre (Art. 371 Abs. 1 OR).';
+      + `Frist ${jahreWort('integriert')} Jahre (${WERK_FRISTEN.integriert.verjaehrungsNorm}). Verursachen Mängel eines Plans oder eines anderen `
+      + 'Werks eines Architekten oder Ingenieurs die Mangelhaftigkeit des unbeweglichen Werks, '
+      + 'für dessen Erstellung es bestimmungsgemäss als Grundlage verwendet worden ist, so '
+      + `verjähren die Ansprüche mit Ablauf von ${jahreWort('plan')} Jahren seit der Abnahme des unbeweglichen `
+      + `Werks (${WERK_FRISTEN.plan.verjaehrungsNorm}).`;
 
   const antworten: Antworten = {
     ...a,
