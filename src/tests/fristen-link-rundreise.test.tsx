@@ -7,7 +7,7 @@
 //  Nicht im Link und darum nicht verglichen: Aktenzeichen, die Zustell-Helfer (rechnen kein Fristende), der einfache
 //  Rechner oben, auf- oder zugeklappt.
 import { describe, expect, it, vi } from 'vitest';
-import type { ReactNode } from 'react';
+import { act, type ReactNode } from 'react';
 import { RechnerTagerechner } from '../pages/RechnerTagerechner';
 import { ZpoFristenForm } from '../components/forms/ZpoFristenForm';
 import { SchkgFristenForm } from '../components/forms/SchkgFristenForm';
@@ -285,9 +285,11 @@ describe('Zufallsfolgen', () => {
           }
         } else if (w < 0.62 && felder('[placeholder="TT.MM.JJJJ"]').length) {
           const i = Math.floor(r() * felder('[placeholder="TT.MM.JJJJ"]').length);
-          const x = r() < 0.08 ? '31.02.2026' : r() < 0.6 ? deutsch(aus(DATEN)) : aus(ZEITRAUM);
+          const x = r() < 0.04 ? '' : r() < 0.06 ? '31.02.2026' : r() < 0.6 ? deutsch(aus(DATEN)) : aus(ZEITRAUM);
           spur.push(`Datum ${i} ${x}`);
-          await setze(felder('[placeholder="TT.MM.JJJJ"]')[i], x); zahl.datum++;
+          const e = felder('[placeholder="TT.MM.JJJJ"]')[i];
+          await setze(e, x); if (x === '') await act(async () => { props(e).onBlur?.(); });
+          zahl.datum++;
         } else if (w < 0.7 && felder('[type=number]').length) {
           const [e, x] = [aus(felder('[type=number]')), aus(['', '1', '2', '10', '15', '30', '1.5'])];
           spur.push(`Zahl ${x}`);

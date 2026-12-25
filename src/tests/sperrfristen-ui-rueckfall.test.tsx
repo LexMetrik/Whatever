@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { renderToString } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { berechneSperrfristen } from '../lib/sperrfristen';
 import { SperrtageZaehler } from '../components/SperrtageZaehler';
 import { SperrereignisseEditor } from '../components/forms/SperrereignisseEditor';
@@ -94,34 +95,34 @@ describe('SperrereignisseEditor — Rückfall-Bezug (UI-05)', () => {
 describe('KombinierteAnsicht — reicht alle Eingaben durch (UI-05, §5)', () => {
   it('nicht bezogene Tage Art. 329g: 10 Resttage → Beendigung 10.06.2025', () => {
     const t = text(renderToString(
-      <KombinierteAnsicht startwerte={{ vertragsbeginn: '2024-06-01', vaterschaftsurlaubResttage: 10 }} />,
+      <MemoryRouter><KombinierteAnsicht startwerte={{ vertragsbeginn: '2024-06-01', vaterschaftsurlaubResttage: 10 }} /></MemoryRouter>,
     ));
     expect(t).toContain('10.06.2025');
   });
 
   it('Kündigungstermin frei → Beendigung 15.05.2025 (statt Monatsende 31.05.2025)', () => {
     const t = text(renderToString(
-      <KombinierteAnsicht startwerte={{ vertragsbeginn: '2024-06-01', kuendigungsterminMonatsende: false }} />,
+      <MemoryRouter><KombinierteAnsicht startwerte={{ vertragsbeginn: '2024-06-01', kuendigungsterminMonatsende: false }} /></MemoryRouter>,
     ));
     expect(t).toContain('15.05.2025');
   });
 
   it('abweichende Frist 3 Monate → Beendigung 31.07.2025', () => {
     const t = text(renderToString(
-      <KombinierteAnsicht startwerte={{ vertragsbeginn: '2024-06-01', abweichendeFristMonate: 3, abweichendeFristFormGueltig: true }} />,
+      <MemoryRouter><KombinierteAnsicht startwerte={{ vertragsbeginn: '2024-06-01', abweichendeFristMonate: 3, abweichendeFristFormGueltig: true }} /></MemoryRouter>,
     ));
     expect(t).toContain('Beendigungsdatum: 31.07.2025');
   });
 
   it('Eingabefelder für Kündigungstermin, abweichende Frist und nicht bezogene Tage vorhanden', () => {
-    const t = text(renderToString(<KombinierteAnsicht />));
+    const t = text(renderToString(<MemoryRouter><KombinierteAnsicht /></MemoryRouter>));
     expect(t).toContain('Kündigungstermin');
     expect(t).toContain('Abweichende Frist (Monate)');
     expect(t).toContain('nicht bezogene Tage');
   });
 
   it('Rückfall-Bezug: geteilter Editor + Zähler aus dem Rest', () => {
-    const t = text(renderToString(<KombinierteAnsicht startwerte={{ sperrereignisse: RUECKFALL_INPUT.sperrereignisse }} />));
+    const t = text(renderToString(<MemoryRouter><KombinierteAnsicht startwerte={{ sperrereignisse: RUECKFALL_INPUT.sperrereignisse }} /></MemoryRouter>));
     // Typen-Katalog aus sperrereignisseShared.ts (keine Kopie mehr)
     expect(t).toContain('Krankheit / Unfall (Art. 336c Abs. 1 lit. b)');
     expect(t).toContain('Rückfall wie Ereignis 1 (Rest des Kontingents)');

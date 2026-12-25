@@ -279,7 +279,7 @@ describe('RL-16b Formulare zeigen das Feld «Arbeitstage»', () => {
   });
 
   it('Kombinierte Ansicht: Feld vorhanden, Befund rechnet 12.02.2025', () => {
-    const html = renderToString(<KombinierteAnsicht startwerte={{ ...BEFUND, verhinderungBeginn: '2025-01-10' }} />);
+    const html = renderToString(<MemoryRouter><KombinierteAnsicht startwerte={{ ...BEFUND, verhinderungBeginn: '2025-01-10' }} /></MemoryRouter>);
     const t = text(html);
     expect(t).toContain('Arbeitstage');
     expect(t).toContain('12.02.2025');
