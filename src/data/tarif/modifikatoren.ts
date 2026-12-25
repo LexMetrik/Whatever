@@ -43,6 +43,9 @@
 //    BR 310.250, keine Multiplikatoren); SO/AR keine gk-Faktoren. Detail-Provenance:
 //    bibliothek/register/kosten-modifikatoren-kantone.md (Pass 3).
 
+// ERGÄNZUNG 25.12.2026: VS Rechtsmittel ohne Faktor. Der «Koeffizient von 60 Prozent» (Art. 19, 35 LTar)
+// ist eine Kürzung um 60 %, und die Beschwerde hat eigene Ansätze (Art. 18, 35 Abs. 2): verfahrensart-tarife.ts.
+
 import type { KantonCode, Verifiziert } from './typen';
 
 export interface Faktor { gkMin: number; gkMax: number; peMin: number; peMax: number }
