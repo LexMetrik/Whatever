@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, type MutableRefObject } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { holeLeserAnsicht } from '../leserOptionen';
 import { einzelSprungAdresse, tokenAusHash } from './einzelModus';
@@ -118,15 +118,22 @@ const BROWSER_UHR: ZeitplanUhr = {
 };
 
 /**
- * Der Zeitplan des Artikel-Sprungs, an die Lebenszeit der Fläche gebunden: ein neuer Sprung
- * verwirft den laufenden (PE-B10-B03), und beim Abbau läuft nichts mehr gegen ein abgehängtes
- * Element. Was bei den zwei Schritten passiert (Scroll, Lock lösen), sagt der Aufrufer.
+ * Der EINE Zeitplan aller Artikel- und Fundstellen-Sprünge einer Fläche, an ihre Lebenszeit
+ * gebunden: ein neuer Sprung verwirft den laufenden (PE-B10-B03), und beim Abbau läuft nichts
+ * mehr gegen ein abgehängtes Element. `scrolle` läuft zweimal (Sprung und Korrektur), danach
+ * gibt der Plan den Scroll-Spy frei.
+ *
+ * Fundstellen-Sprung seit 25.12.2026 (Zettel #1403): er lief am Plan vorbei. Wer weniger als
+ * 0,5 s nach einem Artikel-Sprung eine Fundstelle anwählte, wurde vom Korrektur-Scroll des
+ * ersten Sprungs dorthin zurückgezogen (OR «Kündigung», Landkarte: Art. 349 → Art. 322a).
  */
-export function useSprungZeitplan(): (erst: () => void, danach: () => void) => void {
+export function useSprungZeitplan(
+  jumpLockRef: MutableRefObject<boolean>, loeseSpyNachlauf: () => void,
+): (scrolle: () => void) => void {
   const zeitplanRef = useRef<ReturnType<typeof erzeugeSprungZeitplan> | null>(null);
   useEffect(() => () => zeitplanRef.current?.abbrechen(), []);
-  return useCallback((erst: () => void, danach: () => void) => {
+  return useCallback((scrolle: () => void) => {
     zeitplanRef.current ??= erzeugeSprungZeitplan(BROWSER_UHR);
-    zeitplanRef.current.plane(erst, danach);
-  }, []);
+    zeitplanRef.current.plane(scrolle, () => { scrolle(); jumpLockRef.current = false; loeseSpyNachlauf(); });
+  }, [jumpLockRef, loeseSpyNachlauf]);
 }

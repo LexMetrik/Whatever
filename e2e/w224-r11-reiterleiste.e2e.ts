@@ -436,9 +436,13 @@ test.describe('R1 — die Leiste ist nicht trist', () => {
     // GEMESSEN: alle inaktiven Reiter standen auf `bg-ink-400 opacity-30` —
     // die Registerfarbe erschien erst beim Überfahren.
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto(OR)
-    await page.goto(BGE)
-    await page.goto(RECHNER)
+    // Zettel #1324: `goto` kehrt beim Lade-Ereignis zurück, der Reiter entsteht erst im
+    // Effekt nach dem ersten Render. Wer vorher weitergeht, lässt eine Seite ohne Reiter
+    // zurück (gemessen: 1 bzw. 2 statt 3). Darum je Seite auf IHREN Reiter warten.
+    for (const [i, ziel] of [OR, BGE, RECHNER].entries()) {
+      await page.goto(ziel)
+      await expect(page.locator(`${STREIFEN} [data-reiter-schluessel]`)).toHaveCount(i + 1)
+    }
     const striche = await page.$$eval(
       `${STREIFEN} [data-reiter-schluessel]`,
       (els) => els.map((e) => {

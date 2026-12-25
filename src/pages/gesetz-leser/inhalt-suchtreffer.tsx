@@ -99,7 +99,7 @@ export function useMarkenSchalter(sucheFeldLeer: boolean): {
 export function useSuchTreffer({
   erlassKey, eintraege, struktur, sucheTrim, sucheFeldLeer, sektionen, aktivIds,
   internRefs, aktArtikel, offen, setOffen, imPane, wurzel,
-  bereich = 'alles', markenAus = false, einzelSprung,
+  bereich = 'alles', markenAus = false, einzelSprung, planeSprung,
 }: {
   /** Erlass-Schlüssel = Cache-Identität des Index (§4.1: EIN Eintrag je Pane). */
   erlassKey: string | null;
@@ -142,6 +142,9 @@ export function useSuchTreffer({
    *  `false`, wo die Gesamtansicht gilt. Ohne ihn liegt ein Ziel ausserhalb des gezeigten Artikels
    *  nicht im DOM — kein Scroll, kein Wechsel (PE-C3-B02, PE-B12-B03). */
   einzelSprung?: (token: string) => boolean;
+  /** Der Zeitplan ALLER Sprünge dieser Fläche (`v3/sprungWege`): verwirft einen noch laufenden
+   *  Artikel-Sprung und holt die Fundstelle nach, wenn sie nach dem Scroll weggewandert ist. */
+  planeSprung?: (scrolle: () => void) => void;
 }) {
   // Wurzel der Lesespalte — der Bereich, in dem Artikel gemalt werden. Bis S8
   // zeigte dieser Ref auf den (gefilterten) Trefferblock; seit die Lesespalte
@@ -393,7 +396,6 @@ export function useSuchTreffer({
       const el = (start
         ? (start.nodeType === 1 ? start as Element : start.parentElement) as HTMLElement | null
         : kopfEl ?? art);
-      el?.scrollIntoView({ block: 'center', behavior: 'auto' });
       // LESER-NAV, FB O-36 (c): `center` stellt die FUNDSTELLE in die Mitte. Ist
       // der Artikel kurz, liegt seine Oberkante dann UNTER dem Landepunkt, und
       // die Bezugslinie des Scroll-Spys (`inhalt-hooks.tsx`) fällt in den
@@ -409,7 +411,20 @@ export function useSuchTreffer({
       // Bei einer Stelle im Kopf rückt der KOPF an den Landepunkt (er steht über
       // seinem Artikel; dessen Oberkante läge sonst unter dem Kopf).
       const lage = kopfEl ?? art;
-      if (lage.getBoundingClientRect().top > landung + 1) lage.scrollIntoView({ block: 'start', behavior: 'auto' });
+      const scrolle = () => {
+        el?.scrollIntoView({ block: 'center', behavior: 'auto' });
+        if (lage.getBoundingClientRect().top > landung + 1) lage.scrollIntoView({ block: 'start', behavior: 'auto' });
+      };
+      scrolle();
+      // Zettel #1393/#1403 (25.12.2026): die Lesespalte rechnet Ungemaltes mit SCHÄTZHÖHEN
+      // (`content-visibility`). Malt der Browser das neue Bild, schrumpfen sie, und die Stelle
+      // wandert: BGFA «Disziplin», 2. Fundstelle, 212 px → −83 px, also hinter den klebenden Kopf,
+      // und dort blieb sie. Der gemeinsame Zeitplan sieht zweimal nach und scrollt NUR, wenn die
+      // Stelle nicht mehr zu sehen ist — wer inzwischen selbst ein Stück scrollt, wird nicht gestört.
+      planeSprung?.(() => {
+        const r = (ziel ?? el ?? lage).getBoundingClientRect();
+        if (r.top < landung || r.bottom > (sc ? sc.getBoundingClientRect().bottom : window.innerHeight)) scrolle();
+      });
       blinkAus();
       art.classList.add('lc-ziel-blink');
       blink.current = { el: art, id: window.setTimeout(() => blinkAus(), 2400) };
@@ -443,7 +458,7 @@ export function useSuchTreffer({
       const el = finde();
       if (el) zeige(el);
     }));
-  }, [blinkAus, folge, male, sucheTrim, bereich, sektionen, setOffen, einzelSprung, markenAus, highlightInstanz, imPane, wurzel]);
+  }, [blinkAus, folge, male, sucheTrim, bereich, sektionen, setOffen, einzelSprung, planeSprung, markenAus, highlightInstanz, imPane, wurzel]);
 
   // Die aktive Stelle gehört zu EINEM Begriff/Bereich: wechselt er (oder die
   // Hervorhebung wird weggeschaltet, oder der Leser verschwindet), räumt der

@@ -145,6 +145,54 @@ describe('(a) O-58 · ein Ziel ohne Fundstelle gibt die laufende Fundstelle frei
   });
 });
 
+// ── (d) Zettel #1393/#1403 (25.12.2026) · die Fundstelle bleibt im Bild ──────
+// Beide Fehler sah nur der Browser (Schätzhöhen, zwei Sprünge in 0,5 s; `e2e/leser-suche-kopf-o36b`,
+// `e2e/leser-w228-landkarte` (l)). Hier steht die Verdrahtung: jeder Fundstellen-Sprung meldet sich beim
+// gemeinsamen Zeitplan an (der verwirft den laufenden Sprung), und die Nachschau scrollt nur, wenn die
+// Stelle weggewandert ist. Rot zu bekommen: `planeSprung?.(…)` in `inhalt-suchtreffer.tsx` streichen.
+describe('(d) der Fundstellen-Sprung läuft über den gemeinsamen Zeitplan', () => {
+  it('meldet eine Nachschau an; sie scrollt nur, wenn die Stelle nicht mehr zu sehen ist', async () => {
+    const ziel = aufbauen();
+    const { eintraege, struktur } = kunstErlass();
+    const art = document.createElement('article');
+    art.id = 'art-2';
+    art.textContent = 'Kein Wort davon.'; // keine malbare Stelle im DOM ⇒ Ziel ist der Artikel
+    document.body.appendChild(art);
+    let oben = 200;
+    let scrolls = 0;
+    Object.assign(art, {
+      scrollIntoView: () => { scrolls += 1; },
+      getBoundingClientRect: () => ({ top: oben, bottom: oben + 40 }),
+    });
+    vi.stubGlobal('Node', { ELEMENT_NODE: 1, TEXT_NODE: 3 });
+    vi.stubGlobal('getComputedStyle', () => ({ scrollMarginTop: '100px' }));
+    Object.assign(window, { innerHeight: 900, getComputedStyle: () => ({ scrollMarginTop: '100px' }) });
+    const plaene: (() => void)[] = [];
+    const planeSprung = (f: () => void) => { plaene.push(f); };
+    const holder: { api: ReturnType<typeof useSuchTreffer> | null } = { api: null };
+    const sektionen = baueGliederungsbaum(eintraege, struktur).sektionen;
+    function Sonde() {
+      holder.api = useSuchTreffer({
+        erlassKey: 'X', eintraege, struktur, sucheTrim: 'zaunkoenig', sucheFeldLeer: false,
+        sektionen, aktivIds: [], internRefs: undefined, aktArtikel: null,
+        offen: {}, setOffen: () => {}, imPane: false, wurzel: null, planeSprung,
+      });
+      return null;
+    }
+    root = createRoot(ziel);
+    await act(async () => { root!.render(createElement(Sonde)); });
+    await act(async () => { holder.api!.springeZuTreffer('2'); });
+    expect(plaene.length, 'der Sprung lief am Zeitplan vorbei').toBe(1);
+    const nachSprung = scrolls;
+    expect(nachSprung, 'Vorbedingung: der Sprung selbst scrollt').toBeGreaterThan(0);
+    plaene[0]();
+    expect(scrolls, 'Stelle im Bild: die Nachschau greift nicht ein').toBe(nachSprung);
+    oben = -83; // gemessen: BGFA «Disziplin», 2. Fundstelle
+    plaene[0]();
+    expect(scrolls, 'Stelle hinter dem Kopf: die Nachschau holt sie zurück').toBeGreaterThan(nachSprung);
+  });
+});
+
 // ── (a) O-58 + (c) · LandkarteZone ───────────────────────────────────────────
 function zoneMitOrKuendigung() {
   const { eintraege, struktur } = ladeNormFixture('bund', 'OR');
