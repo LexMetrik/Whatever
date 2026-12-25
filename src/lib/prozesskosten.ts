@@ -202,7 +202,7 @@ const MIETE_ABS2 = 'die Hinterlegung von Miet- und Pachtzinsen, den Schutz vor m
  *  (Art. 99 Abs. 3 lit. a ZPO). Die Materie «allgemein» umfasst sie, der Rechner kennt sie nicht einzeln. */
 const KINDERBELANGE = 'Ausnahme: Selbstständige Klagen über Kinderunterhalt und weitere Kinderbelange laufen im vereinfachten Verfahren (Art. 295 ZPO)';
 
-/** `pruefen`: was zu tun ist, wenn der im letzten Satz von `grund` genannte Fall vorliegt (Miete/Pacht, Datenschutz). */
+/** `pruefen`: Bedingung, unter der statt der Vorgabe «vereinfacht» gilt (Miete/Pacht, Datenschutz); der letzte Satz von `grund` nennt sie. */
 export interface VerfahrensartVorgabe { verfahren: Verfahrensart; grund: string; pruefen?: string }
 
 /** Verfahrensart, die Art. 243 ZPO (Fassung 1.7.2026) aus Streitwert und Materie ergibt; nur
@@ -227,18 +227,26 @@ export function verfahrensartVorgabe(
   return { verfahren: 'ordentlich', grund: `${e.nichtVermoegensrechtlich
     ? 'In nicht vermögensrechtlichen Streitigkeiten gilt das ordentliche Verfahren, soweit das Gesetz nichts anderes bestimmt (Art. 219, 243 ZPO).'
     : 'Über CHF 30 000 Streitwert gilt das ordentliche Verfahren (Art. 219, 243 Abs. 1 ZPO).'}${vorinstanz}${ausnahme}`,
-    ...(e.materie === 'miete_pacht' || e.materie === 'datenschutz' ? { pruefen: 'Dann bitte «Vereinfachtes Verfahren» wählen.' } : {}) };
+    ...(e.materie === 'miete_pacht' || e.materie === 'datenschutz' ? { pruefen: e.materie === 'miete_pacht'
+      ? `der Streit ${MIETE_ABS2} betrifft (Art. 243 Abs. 2 lit. c ZPO)`
+      : 'es um die Durchsetzung des Auskunftsrechts nach Art. 25 DSG geht (Art. 243 Abs. 2 lit. d ZPO)' } : {}) };
 }
+
+/** Warnt die Wahl? Nicht, wer dem Rat aus `pruefen` folgt und «vereinfacht» wählt. */
+export const verfahrensartWarnt = (vorgabe: VerfahrensartVorgabe, gewaehlt: Verfahrensart): boolean =>
+  gewaehlt !== vorgabe.verfahren && !(vorgabe.pruefen && gewaehlt === 'vereinfacht');
 
 /** Satz zur gewählten Verfahrensart, für Formular und Bericht derselbe (§5). `nurInstanzenzug`: Phase
  *  «Schlichtung», dort gibt es kein Feld; die Verfahrensart wirkt nur auf den Instanzenzug. */
 export function verfahrensartHinweis(vorgabe: VerfahrensartVorgabe, gewaehlt: Verfahrensart, nurInstanzenzug = false): string {
   if (gewaehlt === vorgabe.verfahren) return nurInstanzenzug
     ? `Verfahrensart des Instanzenzugs, Vorgabe nach Streitwert und Materie: ${vorgabe.grund} Gilt ein anderes Verfahren, bitte die Verfahrensphase «Entscheidverfahren» wählen; dort lässt sich die Verfahrensart ändern.`
-    : `Vorgabe nach Streitwert und Materie: ${vorgabe.grund}${vorgabe.pruefen ? ` ${vorgabe.pruefen}` : ''} Summarische Sachen (Art. 248 ZPO, z. B. Rechtsöffnung) bitte selbst wählen.`;
+    : `Vorgabe nach Streitwert und Materie: ${vorgabe.grund}${vorgabe.pruefen ? ' Dann bitte «Vereinfachtes Verfahren» wählen.' : ''} Summarische Sachen (Art. 248 ZPO, z. B. Rechtsöffnung) bitte selbst wählen.`;
+  const beginn = nurInstanzenzug ? 'Für den Instanzenzug gewählt' : 'Gewählt';
+  if (!verfahrensartWarnt(vorgabe, gewaehlt)) return `${beginn} ist das vereinfachte Verfahren. Es gilt hier nur, wenn ${vorgabe.pruefen}; sonst gilt das ordentliche Verfahren.`;
   const label = (v: Verfahrensart) => VERFAHRENSARTEN.find((x) => x.wert === v)!.label;
   const summarisch = gewaehlt === 'summarisch' ? ' Das summarische Verfahren gilt nur in den Fällen von Art. 248 ZPO (z. B. Rechtsöffnung, Rechtsschutz in klaren Fällen).' : '';
-  return `${nurInstanzenzug ? 'Für den Instanzenzug gewählt' : 'Gewählt'} ist «${label(gewaehlt)}», die Vorgabe wäre «${label(vorgabe.verfahren)}»: ${vorgabe.grund}${summarisch}`;
+  return `${beginn} ist «${label(gewaehlt)}», die Vorgabe wäre «${label(vorgabe.verfahren)}»: ${vorgabe.grund}${summarisch}`;
 }
 
 const pruefeStreitwert = (chf: number): void => {

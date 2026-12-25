@@ -1,6 +1,6 @@
 // ─── Prozesskosten-Engine (Art. 95/96/113/114 ZPO) ─────────────────────────
 import { describe, expect, it } from 'vitest';
-import { berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung, berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, verfahrensartVorgabe, verfahrensartHinweis, vergleichAlleKantone, rahmenVermerke, postenText, WEITERE_KOSTENPOSTEN, KOSTENVERTEILUNG_SONDERFAELLE, KANTONE, type KantonCode, type PostenErgebnis, type ProzesskostenEingabe, type ProzesskostenErgebnis } from '../lib/prozesskosten';
+import { berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung, berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, verfahrensartVorgabe, verfahrensartHinweis, verfahrensartWarnt, vergleichAlleKantone, rahmenVermerke, postenText, WEITERE_KOSTENPOSTEN, KOSTENVERTEILUNG_SONDERFAELLE, KANTONE, type KantonCode, type PostenErgebnis, type ProzesskostenEingabe, type ProzesskostenErgebnis } from '../lib/prozesskosten';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
 import { PARTEIENTSCHAEDIGUNG } from '../data/tarif/parteientschaedigung';
 import { SCHLICHTUNG } from '../data/tarif/schlichtung';
@@ -466,6 +466,17 @@ describe('RV-28: Vorgabe der Verfahrensart (Art. 243 ZPO)', () => {
       expect(verfahrensartHinweis(x, 'vereinfacht')).not.toContain('bitte');
     }
     for (const x of [vor('miete_pacht', 30_000), vor('allgemein', 50_000)]) expect(verfahrensartHinweis(x, x.verfahren)).not.toContain('Dann bitte');
+  });
+  it('Miete und Datenschutz über 30 000: «vereinfacht» folgt dem Rat und warnt nicht; andere Abweichungen warnen', () => {
+    const miete = vor('miete_pacht', 30_001), dsg = vor('datenschutz', 0, { nichtVermoegensrechtlich: true });
+    expect(verfahrensartHinweis(miete, 'vereinfacht')).toBe('Gewählt ist das vereinfachte Verfahren. Es gilt hier nur, wenn der Streit die Hinterlegung von Miet- und Pachtzinsen, den Schutz vor missbräuchlichen Miet- und Pachtzinsen, den Kündigungsschutz oder die Erstreckung des Miet- oder Pachtverhältnisses betrifft (Art. 243 Abs. 2 lit. c ZPO); sonst gilt das ordentliche Verfahren.');
+    expect(verfahrensartHinweis(dsg, 'vereinfacht', true)).toBe('Für den Instanzenzug gewählt ist das vereinfachte Verfahren. Es gilt hier nur, wenn es um die Durchsetzung des Auskunftsrechts nach Art. 25 DSG geht (Art. 243 Abs. 2 lit. d ZPO); sonst gilt das ordentliche Verfahren.');
+    for (const x of [miete, dsg]) expect(verfahrensartWarnt(x, 'vereinfacht')).toBe(false);
+    for (const [x, v] of [[miete, 'summarisch'], [dsg, 'summarisch'], [vor('miete_pacht', 30_000), 'ordentlich'], [vor('allgemein', 50_000), 'vereinfacht'], [vor('gleichstellung', 50_000), 'ordentlich']] as const) {
+      expect(verfahrensartWarnt(x, v)).toBe(true);
+      expect(verfahrensartHinweis(x, v)).toContain('die Vorgabe wäre «');
+      expect(verfahrensartWarnt(x, x.verfahren)).toBe(false);
+    }
   });
   it('Datenschutz über 30 000: nur das Auskunftsrecht läuft vereinfacht (lit. d); allgemein: Kinderbelange (Art. 295)', () => {
     expect(vor('datenschutz', 30_001).grund).toMatch(/Auskunftsrechts nach Art\. 25 DSG.*lit\. d ZPO/);

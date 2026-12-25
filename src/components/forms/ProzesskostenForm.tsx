@@ -13,7 +13,7 @@ import { permalinkKodieren, einerVon, type PermalinkSpec } from '../../lib/perma
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
 import {
   berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung,
-  berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, verfahrensartVorgabe, verfahrensartHinweis, bundestarifHinweis,
+  berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, verfahrensartVorgabe, verfahrensartHinweis, verfahrensartWarnt, bundestarifHinweis,
   vergleichAlleKantone, rahmenVermerke, postenText, richtpunktText, MATERIEN, VERFAHRENSPHASEN, VERFAHRENSARTEN, INSTANZEN, KANTONE, WEITERE_KOSTENPOSTEN,
   VERFAHRENSAUSGAENGE, KOSTENVERTEILUNG_SONDERFAELLE,
   type KantonCode, type Verfahrensphase, type Materie, type Verfahrensart, type Instanz, type Verfahrensausgang, type PostenErgebnis, type ProzesskostenEingabe,
@@ -135,7 +135,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
   // In der Schlichtung ohne Feld; der Instanzenzug rechnet die Gerichte trotzdem mit der Verfahrensart, der Hinweis steht dann dort.
   const verfahrenHinweis = vorgabe && (verfahrenRelevant || (zug && !einzelinstanz)) ? verfahrensartHinweis(vorgabe, verfahren, !verfahrenRelevant) : undefined;
   const verfahrenNotiz = verfahrenHinweis && (
-    <div role="status" className={abweichend ? 'lc-notice-warn text-body-s' : vorgabe?.pruefen && verfahrenRelevant ? 'lc-notice text-body-s' : 'text-xs text-ink-500'}>
+    <div role="status" className={vorgabe && verfahrensartWarnt(vorgabe, verfahren) ? 'lc-notice-warn text-body-s' : vorgabe?.pruefen && verfahrenRelevant ? 'lc-notice text-body-s' : 'text-xs text-ink-500'}>
       <NormText text={verfahrenHinweis} />
       {abweichend && (
         <button type="button" onClick={() => setHandWahl(undefined)} className="lc-btn-mini mt-2 block">Vorgabe übernehmen</button>

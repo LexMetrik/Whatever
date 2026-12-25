@@ -102,6 +102,22 @@ describe('Prozesskosten: Verfahrensart', () => {
     expect([...doc.querySelectorAll('.lc-notice[role="status"]')].map((n) => n.textContent).join()).toContain('(Art. 243 Abs. 2 lit. c ZPO). Dann bitte «Vereinfachtes Verfahren» wählen.');
     await waehle('Verfahrensart', 'vereinfacht');
     expect(text()).not.toContain('Dann bitte «Vereinfachtes Verfahren» wählen');
+    // Wer dem Rat folgt, bekommt keine Warnung; zurück zur Vorgabe bleibt möglich, PDF und Link tragen die Wahl.
+    expect(doc.querySelector('.lc-notice-warn[role="status"]')).toBeNull();
+    for (const t of [text(), pdf]) expect(t).toContain('Gewählt ist das vereinfachte Verfahren. Es gilt hier nur, wenn');
+    expect(link()).toContain('vf=vereinfacht');
+    await waehle('Verfahrensart', 'summarisch');
+    expect(doc.querySelector('.lc-notice-warn[role="status"]')?.textContent).toContain('die Vorgabe wäre «Ordentliches Verfahren»');
+    await waehle('Verfahrensart', 'vereinfacht');
+    await klick('Vorgabe übernehmen');
+    expect(wert('Verfahrensart')).toBe('ordentlich');
+  });
+  it('Rechtsmittel: das Streitwert-Feld sagt, welcher Streitwert für die Verfahrensart zählt', async () => {
+    const zusatz = 'für die Verfahrensart zählt der Streitwert vor der Vorinstanz';
+    await oeffnen(<ProzesskostenForm />, '?kt=ZH&sw=50000');
+    expect(text()).not.toContain(zusatz);
+    await waehle('Instanz', 'rechtsmittel');
+    expect(text()).toContain(zusatz);
   });
   it('Schlichtung mit Instanzenzug: Verfahrensart steht beim Instanzenzug, wirkt auf die Rechnung und reist im Link', async () => {
     await oeffnen(<ProzesskostenForm />, '?kt=LU&sw=20000&ph=schlichtung');
