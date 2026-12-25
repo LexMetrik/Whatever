@@ -33,23 +33,33 @@ export const MV_PARAMETER = {
 // Kantone mit Formularpflicht für den Anfangsmietzins (Art. 270 Abs. 2 OR).
 // Quelle: BWO-Verzeichnis (Stand: MV_PARAMETER.formularpflicht) – DYNAMISCH:
 // Änderungen per 1. November (BS, BE, LU, ZH) oder per 1. Januar (NE, VD).
-// VD 2027: Arrêté ALFOCL vom 16.12.2026, Art. 1 («obligatoire dans tous les
+// VD beschliesst je Kalenderjahr (umfang 'je_jahr'); 2027: Arrêté ALFOCL vom
+// 16.12.2026, Art. 1 («Pour l'année civile 2027 … obligatoire dans tous les
 // districts»), in Kraft 1.1.2027 – jünger als das BWO-Verzeichnis:
 // https://www.vd.ch/fileadmin/user_upload/accueil/fichiers_pdf/2026_d%C3%A9cembre_actus/Arr%C3%AAt%C3%A9_LFOCL_2027.pdf
-export const MV_FORMULARPFLICHT: { kanton: string; umfang: 'ganz' | 'teilweise'; hinweis?: string }[] = [
+// BE: RRB 1195/2025 vom 12.11.2025, Ziff. 3 («im gesamten Kantonsgebiet»):
+// https://www.rrgr-service.apps.be.ch/api/rr/documents/document/fbcd19d26e114ec380ee8bede5b6b21e-332/14/RRB-12.11.2025-de.pdf
+// Alle Jahre mit Zeitraum genannt, damit die Aussage an jedem Lesetag stimmt.
+export const MV_FORMULARPFLICHT_VD = '2026 in allen Bezirken ausser Aigle, 2027 in allen Bezirken (Beschluss des Staatsrats vom 16.12.2026), ab 2028 gemäss dem jeweiligen Jahresbeschluss';
+const FORMULARPFLICHT_UMFANG = {
+  ganz: 'Formularpflicht',
+  teilweise: 'TEILWEISE Formularpflicht',
+  je_jahr: 'Formularpflicht je nach Kalenderjahr',
+} as const;
+export const MV_FORMULARPFLICHT: { kanton: string; umfang: keyof typeof FORMULARPFLICHT_UMFANG; hinweis?: string }[] = [
   { kanton: 'BS', umfang: 'ganz' },
   { kanton: 'BE', umfang: 'ganz', hinweis: 'Miet-Initiative angenommen 28.9.2025; Formularpflicht für ab 1.12.2025 geschlossene Verträge' },
   { kanton: 'FR', umfang: 'ganz' },
   { kanton: 'GE', umfang: 'ganz' },
   { kanton: 'LU', umfang: 'ganz' },
   { kanton: 'NE', umfang: 'teilweise', hinweis: '2–5-Zimmer-Wohnungen in bestimmten Gemeinden' },
-  { kanton: 'VD', umfang: 'teilweise', hinweis: 'bis 31.12.2026 alle Bezirke ausser Aigle, ab 1.1.2027 alle Bezirke' },
+  { kanton: 'VD', umfang: 'je_jahr', hinweis: MV_FORMULARPFLICHT_VD },
   { kanton: 'ZG', umfang: 'ganz' },
   { kanton: 'ZH', umfang: 'ganz' },
 ];
 
 export const MV_OFFENE_VERIFIKATIONEN: string[] = [
-  `Formularpflicht-Kantone (Art. 270 Abs. 2 OR) sind dynamisch (Änderungen per 1. November in BS, BE, LU und ZH, per 1. Januar in NE und VD); Stand BWO-Verzeichnis ${MV_PARAMETER.formularpflicht.stand}, für VD ergänzt um den Beschluss des Staatsrats vom 16.12.2026 (ab 1.1.2027 alle Bezirke). Bern-Diskrepanz aufgelöst (Vertiefungs-Gutachten 5.6.2026): Miet-Initiative am 28.9.2025 angenommen, Formularpflicht ab 1.12.2025.`,
+  `Formularpflicht-Kantone (Art. 270 Abs. 2 OR) sind dynamisch (Änderungen per 1. November in BS, BE, LU und ZH, per 1. Januar in NE und VD); Stand BWO-Verzeichnis ${MV_PARAMETER.formularpflicht.stand}, für VD ergänzt: ${MV_FORMULARPFLICHT_VD}.`,
   'Referenzzinssatz 1.25 % (gültig seit 2.9.2025, unverändert ab 2.12.2026, publiziert 1.12.2026 [Durchschnittszinssatz per 30.9.2026: 1.31 %]; nächste Anpassung erst bei Durchschnittszinssatz < 1.13 % oder > 1.37 %; nächste Publikation 1.3.2027) – quartalsweise auf bwo.admin.ch/de/referenzzinssatz prüfen.',
   'MWST-Normalsatz 8.1 % (seit 1.1.2024) – bei Satzänderung Parameter nachführen.',
   'Geschäftsraum: Umsatzmiete und Konkurrenzschutz sind gesetzlich nicht spezifisch geregelt; Klauselpraxis vor Verwendung anwaltlich prüfen.',
@@ -225,7 +235,7 @@ export function pruefeMvGates(a: MvAntworten): MvGateErgebnis {
   if (wohnung && a.kanton) {
     const fp = MV_FORMULARPFLICHT.find((k) => k.kanton === a.kanton);
     if (fp) {
-      warnungen.push(`Kanton ${fp.kanton}: ${fp.umfang === 'ganz' ? 'Formularpflicht' : 'TEILWEISE Formularpflicht'} für den Anfangsmietzins (Art. 270 Abs. 2 OR)${fp.hinweis ? ` – ${fp.hinweis}` : ''}. Der Anfangsmietzins ist dem Mieter mit dem amtlichen Formular mitzuteilen (Inhalt: Art. 19 VMWG; seit 1.10.2025 inkl. Referenzzins und Teuerung); ohne Formular ist die Mietzinsabrede NICHTIG. Stand BWO-Verzeichnis ${MV_PARAMETER.formularpflicht.stand} – dynamisch, jährlich prüfen.`);
+      warnungen.push(`Kanton ${fp.kanton}: ${FORMULARPFLICHT_UMFANG[fp.umfang]} für den Anfangsmietzins (Art. 270 Abs. 2 OR)${fp.hinweis ? ` – ${fp.hinweis}` : ''}. Der Anfangsmietzins ist dem Mieter mit dem amtlichen Formular mitzuteilen (Inhalt: Art. 19 VMWG; seit 1.10.2025 inkl. Referenzzins und Teuerung); ohne Formular ist die Mietzinsabrede NICHTIG. Stand BWO-Verzeichnis ${MV_PARAMETER.formularpflicht.stand} – dynamisch, jährlich prüfen.`);
     }
   }
 

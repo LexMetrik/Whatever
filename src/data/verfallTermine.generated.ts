@@ -581,8 +581,8 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "datum": "2027-01-15",
     "quelle": "Tabelle",
     "fundstelle": "`src/lib/vorlagen/mietvertrag.ts` (`MV_FORMULARPFLICHT`)",
-    "wert": "BWO 16.9.2026 (https://www.bwo.admin.ch/de/formularpflicht, Abruf 25.12.2026); VD ab 1.1.2027 alle Bezirke (ALFOCL vom 16.12.2026)",
-    "rhythmus": "jährlich; Änderungen per 1. November (BS, BE, LU, ZH) und 1. Januar (NE, VD)"
+    "wert": "BWO 16.9.2026 (https://www.bwo.admin.ch/de/formularpflicht, Abruf 25.12.2026); BE ganzes Kantonsgebiet (RRB 1195/2025 vom 12.11.2025, https://www.rrgr-service.apps.be.ch/api/rr/documents/document/fbcd19d26e114ec380ee8bede5b6b21e-332/14/RRB-12.11.2025-de.pdf; Leerwohnungsziffer 1.6.2026: 1.04 %)",
+    "rhythmus": "jährlich; Änderungen per 1. November (BS, BE, LU, ZH) und 1. Januar (NE, VD: eigene Zeile)"
   },
   {
     "label": "Künftige Fassung AsylV 3 (SR 142.314)",
@@ -679,6 +679,14 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "fundstelle": "`.github/workflows/fedlex-frische.yml`, `normen-monatslauf.yml`, `materialien-nachzug.yml`, `lik-nachzug.yml`, `rechtsprechung-wochenlauf.yml` (Rückfall ohne Secret: `github.token`)",
     "wert": "gültig bis 19.10.2027 (neu ausgestellt 19.10.2026, Angabe David). Läuft er ab, entstehen Bot-PRs mit `github.token` ohne eigene CI; ein abgelaufener, aber gesetzter Wert lässt die Läufe scheitern",
     "rhythmus": "vor Ablauf neu ausstellen («Regenerate token») und Secret ersetzen — nur David (§18); danach Datum hier nachführen"
+  },
+  {
+    "label": "Formularpflicht VD und NE, Jahresbeschlüsse",
+    "datum": "2027-12-27",
+    "quelle": "Tabelle",
+    "fundstelle": "`src/lib/vorlagen/mietvertrag.ts` (`MV_FORMULARPFLICHT_VD`, `MV_FORMULARPFLICHT`)",
+    "wert": "VD nur für das Kalenderjahr 2027: alle Bezirke (ALFOCL vom 16.12.2026, https://www.vd.ch/fileadmin/user_upload/accueil/fichiers_pdf/2026_d%C3%A9cembre_actus/Arr%C3%AAt%C3%A9_LFOCL_2027.pdf); 2026 ohne Aigle; NE für 2026 (Beschluss vom 10.12.2025, https://rsn.ne.ch/DATA/program/books/rsne/htm/846.02.htm)",
+    "rhythmus": "jährlich; Beschluss jeweils Mitte Dezember, Wirkung 1. Januar"
   },
   {
     "label": "Künftige Fassung GSchV (SR 814.201)",
