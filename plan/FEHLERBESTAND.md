@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 112 | 24 | 0 | 136 |
+| 5 Rechner und Vorlagen | 108 | 24 | 0 | 132 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **255** | **112** | **37** | **404** |
+| **gesamt** | **251** | **112** | **37** | **400** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (136 Zeilen)
+## 5 · Rechner und Vorlagen (132 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -232,7 +232,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-05 | R | Wizard: 5 Fälle wo Nutzer feststeckt (Blocker bleibt trotz ausgeblendetem Feld) und 2 irreführende Warnungen in Dokumenten; Ort (Posten): mietvertrag.ts:318, handelsreisendenvertrag.ts:100, klageOrdentlich.ts:185 … | Mietvertrag Konkurrenzschutz; Vollmacht bereiche[]; Testament Scheidungs-Warnung | ja | – | 2026-09-22-5-steckenbleiber-und-2-irrefuehrende-warnungen-im-wizard |
 | RV-06 | R | Geistereinträge: Werte aus verlassenem Wizard-Zweig gelangen ins Dokument/Ergebnis (4 Orte, per Skript belegt; kein Fix-Commit gefunden); Ort (Posten): patientenverfuegung.ts:281, mietvertrag.ts:564, schlichtungsgesuchBs.ts:457, MietrechtForm.tsx:118 | Patientenverfügung Art. 370 ZGB; Mietvertrag Staffel+Index; MietrechtForm Kündigungstermine Art. 266e OR | ja | – | 2026-09-22-geistereintraege-4-rechtlich-relevante-orte |
 | RV-07 | R | Buchhaltungs-Spur: 16 offene Altbefunde S3/S3b/S3c (11 mittel+) ohne eigenen Fix, Heimat je RL-Einheit | S3-a..S3c-c | ja (S3-a erledigt RECHTSLOGIK, PR folgt) | – | 2026-09-23-altbefunde-s3-s3b-s3c-heimat-je-befund |
-| RV-08 | R | Erbteilung: rekursive Stämme fehlen (Enkel-Warnung Art. 457 Abs. 3 nur bedingt) | B3-08 | ja | – | 2026-09-23-b3-08-rekursive-staemme-nur-posten |
 | RV-09 | R | MWST-Tarife der 11 Kantone ohne gelesenen Tarif: am 15.10.2026 gelesen BE LU BL AG GR VS NE (Klausel «zusätzlich», Tabelle `MWST_BEHANDLUNG`); offen UR (kein Tarif), BS VD JU (Tarif schweigt, Zuordnung wartet auf David), ZG-Anwälte, SO-freie Notare | UR, BS, VD, JU | ja | wartet-auf: David (BS/VD/JU) | 2026-09-23-mwst-tarife-der-11-ungeprueften-kantone-w-16-c-nur-posten |
 | RV-10 | R | Dublette zu RL-28: Pfandsteuer-Anteile FR/GE/VS amtlich belegen | FR 635.1.1, GE LDE D 3 30, VS LDM 643.1 | ja | – | 2026-09-23-q-1-pfandsteuer-anteile-fr-ge-vs-vor-rl-28 |
 | RV-11 | R | Dublette zu RL-31: OW summarisch Prozesskosten GOG OW Art. 34/80 klären | OW | erledigt RECHTSLOGIK 24.12.2026 (GOG GDB 134.1 Art. 34 Abs. 1 lit. a/b, Fassung 1.4.2022: Kantonsgerichtspräsidium für alle vereinfachten und summarischen Verfahren, Gebühr Art. 9 GebOR; Art. 80 betrifft den Vollzug) | – | 2026-09-23-q-2-b5-10-ow-summarisch-vor-rl-31 |
@@ -248,7 +247,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-22 | R | Verfahrensart-Tarife falsch (vereinfacht/summarisch); Ort (Posten): modifikatoren.ts:64-68, gerichtskosten.ts:68-83, parteientschaedigung.ts:139-154 | LU 300k; UR 20k; OW 1 Mio | ja (offen: übrige Kantone nicht nachgeprüft; erledigt RECHTSLOGIK (PR folgt): VS Rechtsmittel (Art. 19, 35 LTar), damit offen 16 Kantone und VS erste Instanz (RV-131); erledigt RECHTSLOGIK 24.12.2026 Teil b: SZ, SG, AI, AR, GR, BE, Rechtsmittel mit zwei Ansätzen als gemeinsamer Rahmen (Gerichtskosten BE, GR, SG; Honorar SZ); Teil a: LU, UR, OW mit eigenen Tarifen, `verfahrensart-tarife.ts`; OW-Rechtsmittel als gemeinsamer Rahmen von Berufung und Beschwerde, Art. 14 GebOR, weil der Rechner das zulässige Rechtsmittel nach Art. 308/309 ZPO nicht kennt) | – | 2026-09-23-rl-31-verfahrensart-tarife |
 | RV-23 | R | VS-Parteientschädigung über 1 Mio bis 8200 zu hoch, 41200 falsch; Ort (Posten): parteientschaedigung.ts:401 | VS LTar Art. 32 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-23-rl-32-vs-parteientschaedigung |
 | RV-24 | R | MWST auf Notariatsgebühren: erledigt RECHTSLOGIK (Teil 1 #1388; Teil 2 erledigt 15.10.2026 RL-33 Teil 2, #1399: Hinweis je Kanton in beiden Formularen sichtbar, Hinweistexte nach `MWST_BEHANDLUNG`); Rest-Vermerk W-16 BS/VD/JU (Tarif schweigt, Betrag nach Bundesrecht) wartet auf David, offengelegt im Hinweis | ZH AG-Gründung 500 +40.50 | ja | wartet-auf: David (BS/VD/JU) | 2026-09-23-rl-33-mwst-notariate |
-| RV-29 | R | Erbteilung Rest (B3-07, B3-08, B3-09). Verzugszins (Art. 105 Abs. 1 OR, S3-a, B3-03, B3-04) und Teuerung (B3-06, AV-03, B3-05) erledigt RECHTSLOGIK (PR folgt); Ort (Posten): erbteilung.ts | Todesdatum ungeprüft; Urenkel | ja | – | 2026-09-23-rl-38-erbteilung-verzugszins-teuerung-rest |
 | RV-30 | R | Familienrecht-Vorlagen: volljährige Kinder im Sorge-Antrag, PartG-Frist 2 statt 1 Jahr; Ort (Posten): vorlagen/scheidungsklage.ts:208, scheidungsbegehren.ts:204, eheschutzgesuch.ts:244-251 | Kind geb. 2007 | ja | – | 2026-09-23-rl-40-familienrecht |
 | RV-31 | R | Vorlagen Gesellschaft/Prozess: Kapitalerhöhung dahingefallener Beschluss, Klagefrist mit BS-Feiertagen; Ort (Posten): vorlagen/kapitalerhoehung.ts:101, gruendungsunterlagen.ts:219, gruendungGmbhDokumente.ts:317-319 … | klageVereinfacht.ts:335 | ja | – | 2026-09-23-rl-41-vorlagen-gesellschaft-prozess |
 | RV-32 | R | Stammdaten-Adressen Gerichte/HReg falsch (Postfach-PLZ); Ort (Posten): zivilgerichteErstinstanz.ts:204, handelsregisteraemter.ts:27, obereInstanzen.ts:66 | Yverdon 1401 | ja | – | 2026-09-23-rl-44-stammdaten-adressen |
@@ -258,7 +256,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-35 | R | Rappen-Rundung round2 (1.005 wird 1.00), früherer Entscheid: nur offenlegen; jetzt exakte Rechnung in Rappen | verzugszins.ts:69 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-23-rl-57-round2-gleitkomma |
 | RV-36 | R | Vorlagen-Offenlegung Rest: BGE-Zitat ungeprüft, Berufungsinstanz/Art. 60 BGG im Rubrum; Ort (Posten): vorlagen/testament.ts:52-91, vorlagenText.ts:9, klageVereinfacht.ts:349, klageOrdentlich.ts:199 … | testament.ts, rubrum.ts:103 | ja | – | 2026-09-23-rl-58-vorlagen-offenlegung-rest |
 | RV-37 | R | Fristen-Rechner: StPO-Hinweis erscheint auch bei OR-Erfüllungsfristen | EinfacheFristForm | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-24-einfachefristform-stpo-frist-hinweis-erscheint-in-jedem-kein |
-| RV-38 | R | Erbteilung: überschuldeter Nachlass ergibt negative Erb-/Pflichtteile ohne Warnung/Ausschlagungshinweis (Code ohne Art. 566 in erbteilung.ts) | Art. 566 ZGB | ja | – | 2026-09-24-erbteilung-ueberschuldeter-nachlass-engine-rechnet-negative |
 | RV-39 | R | Kommentar «Voll-Diff gegen 1.1.2022 unverändert» in GebV-Rechner nicht nachgerechnet | gebvKosten.ts:10 | unklar | – | 2026-09-24-gebvkosten-ts-10-voll-diff-gegen-1-1-2022-rechner-tatbestaen |
 | RV-40 | R | Mietrechner nennt bei verfehltem Termin falschen Ersatztermin | Nebenfund RL-04 | ja | – | 2026-09-24-mietrechner-ergebnistext-angestrebter-termin-verfehlt-nennt |
 | RV-41 | R | Mietrechner ohne Hinweis Art. 273a OR (Ehegatte kann Kündigung anfechten); Ort (Posten): src/lib/mietrecht.ts, src/lib/normtext/werkzeuge.ts | Wohnung der Familie | ja | – | 2026-09-24-mietrecht-rechner-hinweis-auf-art-273a-or-bei-wohnung-der-fa |
@@ -297,7 +294,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-74 | R | Vorlage Kündigung durch Arbeitnehmer erfasst keine Sperrereignisse: verlängerte Probezeit zeigt ordentliche statt 7-Tage-Frist; Altentwürfe ohne Arbeitstage-Warnung | localStorage AG-Vorlage | ja | – | 2026-09-25-vorlage-kuendigung-durch-arbeitnehmer-erfasst-keine-sperrere |
 | RV-75 | R | VwVG-Regime ohne Stillstandsnähe-Warnung (David-Frage oder Recherche-Posten) | Art. 20 Abs. 3 / 22a VwVG | ja | ja (wartet auf David) | 2026-09-25-vwvg-regime-art-20-abs-3-22a-vwvg-stillstandsnaehe-warnung-f |
 | RV-76 | R | Werkvertrag: Disclaimer/PDF-Banner und «gilt als genehmigt» nennen Normen unvollständig | Art. 367 Abs. 1bis, 370 Abs. 4 OR | ja | – | 2026-09-25-werkvertrag-normzitate-unvollstaendig-disclaimer-pdf-banner |
-| RV-77 | R | Werkvertrag-Vorlage nennt 2 J. statt 5 J. für Pläne; Gewährleistungs-Rechner kennt lit. b nicht | Art. 371 Abs. 2 OR | ja | – | 2026-09-25-werkvertrag-plaene-lit-b-verjaehren-5-j-vorlage-nennt-2-j |
 | RV-78 | R | Zuständigkeit: Adressen kantonaler Jugendstrafbehörden fehlen | JStPO | ja | – | 2026-09-25-zustaendigkeit-adressen-kantonaler-jugendstrafbehoerden-fehl |
 | RV-80 | R | S3d-a: verzugszins.ts:227-234 Zwischenrundung ±5 Rp (BEFUNDLISTE Z. 532, S3d) — verwandt RL-57 (round2), aber die Stelle ist dort nicht benannt | Verzugszins | erledigt RECHTSLOGIK (PR folgt) | – | kein Posten; Projektordner pruefung-rechtslogik-2026-09-23/BEFUNDLISTE · Nachtrag 10.10.: seit 5.10. Posten 2026-10-05-verzugszins-zwischenrundung-s3d-a |
 | RV-81 | R | S3f: Bundespatentgericht-Nischen (Art. 74 Abs. 2 lit. e, Art. 100 Abs. 2 lit. d / 40d PatG) im BGer-Rechtsweg-Rechner nicht unterschieden (bgerRechtsweg.ts:327, S3f Nr. 4) — Abdeckungslücke, keine Falschaussage | Patentsachen | ja (laut BEFUNDLISTE, kein Posten) | – | kein Posten; Projektordner pruefung-rechtslogik-2026-09-23/BEFUNDLISTE · Nachtrag 10.10.: seit 5.10. Posten 2026-10-05-bger-rechtsweg-bundespatentgericht-nischen-s3f |

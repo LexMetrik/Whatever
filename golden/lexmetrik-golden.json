@@ -3932,7 +3932,8 @@
   "annahmen": [
    "Rechtsstand: neues Recht (Tod ab 1.1.2023) – massgebend ist das Todesdatum (Art. 15/16 SchlT ZGB).",
    "Eingetragene Partner sind Ehegatten erbrechtlich gleichgestellt (Art. 462 ZGB).",
-   "Gleich nahe Verwandte erben zu gleichen Teilen; Eintritt nach Stämmen, subsidiär Anwachsung.",
+   "Geteilt wird nach Seiten und Stämmen: An die Stelle Vorverstorbener treten ihre Nachkommen, jeder Stamm zu gleichen Teilen; fehlen sie, fällt der Anteil an die übrigen (Art. 457–459 ZGB).",
+   "Massgebend ist, wer den Tod des Erblassers erlebt hat: Wer vorher oder gleichzeitig gestorben ist, ist als vorverstorben zu erfassen, wer später gestorben ist, als lebend (Art. 32 Abs. 2, 542 ZGB).",
    "Ohne Vermögensangaben werden nur Quoten (Bruchteile des Nachlasses) berechnet."
   ],
   "warnungen": [
@@ -3940,7 +3941,8 @@
    "Pflichtteilsberechnungsmasse: Hinzurechnungen (lebzeitige Zuwendungen Art. 475 ZGB, Versicherungs-/Säule-3a-Ansprüche Art. 476 ZGB) und die Herabsetzungsreihenfolge (Art. 532 ZGB) werden nicht berechnet – bei solchen Sachverhalten Ergebnis fachlich prüfen.",
    "Ausgleichung von Vorempfängen unter Nachkommen (Art. 626 ff. ZGB) kann die effektive Teilung verschieben und ist hier nicht modelliert.",
    "Internationale Sachverhalte (Art. 86 ff. IPRG, professio iuris) können anderes Recht zur Anwendung bringen.",
-   "Bei Verfügungen von Todes wegen, die VOR dem 1.1.2023 errichtet wurden, ist durch Auslegung zu ermitteln, ob alte oder neue Quoten gemeint sind (abstrakte Pflichtteils-Verweisungen führen im Zweifel zu den neuen Quoten; fixe Bruchangaben bleiben grundsätzlich bestehen)."
+   "Bei Verfügungen von Todes wegen, die VOR dem 1.1.2023 errichtet wurden, ist durch Auslegung zu ermitteln, ob alte oder neue Quoten gemeint sind (abstrakte Pflichtteils-Verweisungen führen im Zweifel zu den neuen Quoten; fixe Bruchangaben bleiben grundsätzlich bestehen).",
+   "Nicht berücksichtigt sind Enterbung (Art. 477 ff. ZGB), Erbverzicht (Art. 495 ZGB), Erbunwürdigkeit (Art. 540 f. ZGB), die Ausschlagung durch einzelne Erben (Art. 572 ZGB) und ein noch nicht geborenes Kind (Art. 544, 605 ZGB)."
   ],
   "normverweise": [
    {
@@ -4068,7 +4070,9 @@
   "annahmen": [
    "Rechtsstand: neues Recht (Tod ab 1.1.2023) – massgebend ist das Todesdatum (Art. 15/16 SchlT ZGB).",
    "Eingetragene Partner sind Ehegatten erbrechtlich gleichgestellt (Art. 462 ZGB).",
-   "Gleich nahe Verwandte erben zu gleichen Teilen; Eintritt nach Stämmen, subsidiär Anwachsung.",
+   "Geteilt wird nach Seiten und Stämmen: An die Stelle Vorverstorbener treten ihre Nachkommen, jeder Stamm zu gleichen Teilen; fehlen sie, fällt der Anteil an die übrigen (Art. 457–459 ZGB).",
+   "Massgebend ist, wer den Tod des Erblassers erlebt hat: Wer vorher oder gleichzeitig gestorben ist, ist als vorverstorben zu erfassen, wer später gestorben ist, als lebend (Art. 32 Abs. 2, 542 ZGB).",
+   "Keine Angabe zu: Vater, Mutter, Grossvater väterlicherseits, Grossmutter väterlicherseits, Grossvater mütterlicherseits, Grossmutter mütterlicherseits. Gerechnet ist, als gäbe es dort weder die lebende Person noch Nachkommen; sonst ändern sich die Quoten.",
    "Ohne Vermögensangaben werden nur Quoten (Bruchteile des Nachlasses) berechnet."
   ],
   "warnungen": [
@@ -4076,7 +4080,8 @@
    "Pflichtteilsberechnungsmasse: Hinzurechnungen (lebzeitige Zuwendungen Art. 475 ZGB, Versicherungs-/Säule-3a-Ansprüche Art. 476 ZGB) und die Herabsetzungsreihenfolge (Art. 532 ZGB) werden nicht berechnet – bei solchen Sachverhalten Ergebnis fachlich prüfen.",
    "Ausgleichung von Vorempfängen unter Nachkommen (Art. 626 ff. ZGB) kann die effektive Teilung verschieben und ist hier nicht modelliert.",
    "Internationale Sachverhalte (Art. 86 ff. IPRG, professio iuris) können anderes Recht zur Anwendung bringen.",
-   "Bei Verfügungen von Todes wegen, die VOR dem 1.1.2023 errichtet wurden, ist durch Auslegung zu ermitteln, ob alte oder neue Quoten gemeint sind (abstrakte Pflichtteils-Verweisungen führen im Zweifel zu den neuen Quoten; fixe Bruchangaben bleiben grundsätzlich bestehen)."
+   "Bei Verfügungen von Todes wegen, die VOR dem 1.1.2023 errichtet wurden, ist durch Auslegung zu ermitteln, ob alte oder neue Quoten gemeint sind (abstrakte Pflichtteils-Verweisungen führen im Zweifel zu den neuen Quoten; fixe Bruchangaben bleiben grundsätzlich bestehen).",
+   "Nicht berücksichtigt sind Enterbung (Art. 477 ff. ZGB), Erbverzicht (Art. 495 ZGB), Erbunwürdigkeit (Art. 540 f. ZGB), die Ausschlagung durch einzelne Erben (Art. 572 ZGB) und ein noch nicht geborenes Kind (Art. 544, 605 ZGB)."
   ],
   "normverweise": [
    {
@@ -16346,7 +16351,7 @@
      {
       "bausteinId": "WV07_verjaehrung",
       "ueberschrift": "Verjährung der Mängelansprüche",
-      "text": "6. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR)."
+      "text": "6. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR). Verursachen Mängel eines Plans oder eines anderen Werks eines Architekten oder Ingenieurs die Mangelhaftigkeit des unbeweglichen Werks, für dessen Erstellung es bestimmungsgemäss als Grundlage verwendet worden ist, so verjähren die Ansprüche mit Ablauf von fünf Jahren seit der Abnahme des unbeweglichen Werks (Art. 371 Abs. 2 OR)."
      },
      {
       "bausteinId": "WV08_ruecktritt",
@@ -16602,7 +16607,7 @@
      {
       "bausteinId": "WV07_verjaehrung",
       "ueberschrift": "Verjährung der Mängelansprüche",
-      "text": "6. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR)."
+      "text": "6. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR). Verursachen Mängel eines Plans oder eines anderen Werks eines Architekten oder Ingenieurs die Mangelhaftigkeit des unbeweglichen Werks, für dessen Erstellung es bestimmungsgemäss als Grundlage verwendet worden ist, so verjähren die Ansprüche mit Ablauf von fünf Jahren seit der Abnahme des unbeweglichen Werks (Art. 371 Abs. 2 OR)."
      },
      {
       "bausteinId": "WV08_ruecktritt",
@@ -16703,7 +16708,7 @@
   "blocker": [],
   "warnungen": [],
   "hinweise": [
-   "BEWEGLICHES WERK: Mängel sind nach Ablieferung sobald tunlich zu prüfen und zu rügen (Art. 367 Abs. 1 OR); die Mängelansprüche verjähren in zwei Jahren nach der Abnahme (Art. 371 Abs. 1 OR). Wird ein bewegliches Werk bestimmungsgemäss in ein unbewegliches integriert und verursacht dessen Mangelhaftigkeit, gilt die fünfjährige Frist.",
+   "BEWEGLICHES WERK: Mängel sind nach Ablieferung sobald tunlich zu prüfen und zu rügen (Art. 367 Abs. 1 OR); die Mängelansprüche verjähren in zwei Jahren nach der Abnahme (Art. 371 Abs. 1 OR). Wird ein bewegliches Werk bestimmungsgemäss in ein unbewegliches integriert und verursacht dessen Mangelhaftigkeit, verjähren sie in fünf Jahren. Verursacht ein Plan oder ein anderes Werk eines Architekten oder Ingenieurs den Mangel des Bauwerks, verjähren sie in fünf Jahren seit der Abnahme des Bauwerks (Art. 371 Abs. 2 OR).",
    "RÜGEOBLIEGENHEIT: Unterlässt der Besteller die Prüfung und Anzeige, gilt das Werk als genehmigt (Art. 370 Abs. 2 OR); verdeckte Mängel sind sofort nach ihrer Entdeckung anzuzeigen (Art. 370 Abs. 3 OR). Die Fristen rechnet der Gewährleistungs-Rechner exakt aus.",
    "RÜCKTRITTSRECHT DES BESTELLERS: Solange das Werk unvollendet ist, kann der Besteller jederzeit vom Vertrag zurücktreten, schuldet dann aber die Vergütung der geleisteten Arbeit und die volle Schadloshaltung des Unternehmers (Art. 377 OR)."
   ]
@@ -16743,7 +16748,7 @@
      {
       "bausteinId": "WV07_verjaehrung",
       "ueberschrift": "Verjährung der Mängelansprüche",
-      "text": "5. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR)."
+      "text": "5. Die Ansprüche des Bestellers wegen Mängel des Werkes verjähren mit Ablauf von zwei Jahren nach der Abnahme des Werkes; für bewegliche Werke, die bestimmungsgemäss in ein unbewegliches Werk integriert werden und dessen Mangelhaftigkeit verursachen, beträgt die Frist fünf Jahre (Art. 371 Abs. 1 OR). Verursachen Mängel eines Plans oder eines anderen Werks eines Architekten oder Ingenieurs die Mangelhaftigkeit des unbeweglichen Werks, für dessen Erstellung es bestimmungsgemäss als Grundlage verwendet worden ist, so verjähren die Ansprüche mit Ablauf von fünf Jahren seit der Abnahme des unbeweglichen Werks (Art. 371 Abs. 2 OR)."
      },
      {
       "bausteinId": "WV08_ruecktritt",

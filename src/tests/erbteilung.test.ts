@@ -91,7 +91,7 @@ describe('Erbteilung & Pflichtteil – Übersichtstabelle (neues Recht, Tod ab 1
 
 describe('Eintritt, Anwachsung, Sonderfälle', () => {
   it('Stammesteilung: Sohn 1/2 (PT 1/4), 2 Enkel des vorverstorbenen Kindes je 1/4 (PT je 1/8)', () => {
-    const inp = base({ kinderLebend: 1, kinderVorverstorben: [{ enkel: 2 }] });
+    const inp = base({ kinderLebend: 1, kinderVorverstorben: [{ lebend: 2 }] });
     const q = quoten(inp);
     expect(q['Kind']).toEqual(['1/2', '1/4']);
     expect(q['Nachkommen des vorverstorbenen Kindes 2 (je)']).toEqual(['1/4', '1/8']);
@@ -106,7 +106,7 @@ describe('Eintritt, Anwachsung, Sonderfälle', () => {
   });
 
   it('Vorverstorbenes Kind ohne Nachkommen zählt nicht als Stamm', () => {
-    const inp = base({ kinderLebend: 2, kinderVorverstorben: [{ enkel: 0 }] });
+    const inp = base({ kinderLebend: 2, kinderVorverstorben: [{ lebend: 0 }] });
     const q = quoten(inp);
     expect(q['Kind 1']).toEqual(['1/2', '1/4']);
   });
