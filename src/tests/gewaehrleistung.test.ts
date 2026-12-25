@@ -296,6 +296,26 @@ describe('Gewährleistung – Entscheidtabelle Art. 201/210/219/219a/367/370/371
     expect(r.warnungen.some((w) => w.includes('01.09.2037'))).toBe(true);
     const spaet = planFall({ arglist: true, uebergabe: '2032-09-01' });
     expect(spaet.verjaehrung).toMatchObject({ jahre: 5, beginnISO: '2032-09-01', endeISO: '2037-09-01' });
+    // Zwischen den beiden Enden kein hartes «VERJÄHRT»
+    const dazwischen = planFall({ arglist: true, stichtag: '2036-06-02' });
+    expect(dazwischen.ergebnis).toContain('nach der vorsichtigen Berechnung verjährt');
+    expect(dazwischen.ergebnis).toContain('01.09.2037');
+    expect(dazwischen.ergebnis).not.toContain('VERJÄHRT');
+  });
+  it('Plan, offener Mangel: ungeklärter Beginn der Rüge samt anderer Lesart sichtbar', () => {
+    const r = planFall({ ruegeErhobenAm: '2027-09-02' });
+    expect(r.warnungen.some((w) => w.includes('nicht geklärt') && w.includes('01.11.2027'))).toBe(true); // 31.10. So → Mo
+    expect(r.ruege.beurteilung).toContain('Beginn nicht geklärt');
+  });
+  it('Bauleitung: keine Rügefrist, 10 Jahre ohne Baumangel (BGE 127 III 543 E. 2a, 102 II 413 E. 3)', () => {
+    for (const objekt of ['plan', 'unbeweglich'] as const) {
+      expect(planFall({ objekt }).annahmen.some((a) => a.includes('BGE 127 III 543') && a.includes('Art. 127 OR'))).toBe(true);
+    }
+  });
+  it('Entdeckung vor Ablieferung und Ablieferung vor 2013 (einjährige Frist) werden abgewiesen', () => {
+    expect(planFall({ mangelTyp: 'versteckt', entdeckung: '2025-01-01' }).status).toBe('unzulaessig');
+    expect(berechneGewaehrleistung(base({ vertragsdatum: '2012-01-05', uebergabe: '2012-12-31' })).status).toBe('unzulaessig');
+    expect(berechneGewaehrleistung(base({ vertragsdatum: '2012-01-05', uebergabe: '2013-01-01' })).status).toBe('ok');
   });
   it('Plan: fehlende oder widersprüchliche Ablieferung und Kauf werden abgewiesen', () => {
     expect(planFall({ planAblieferung: undefined }).status).toBe('unzulaessig');

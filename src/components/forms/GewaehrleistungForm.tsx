@@ -50,7 +50,7 @@ const OBJEKTE: Record<GwVertragstyp, { code: GwObjekt; label: string }[]> = {
   ],
   werkvertrag: [
     { code: 'beweglich', label: 'Bewegliches Werk (auch Plan ohne Folge für ein Bauwerk)' },
-    { code: 'unbeweglich', label: 'Unbewegliches Werk (Baute; auch Bauleitung)' },
+    { code: 'unbeweglich', label: 'Unbewegliches Werk (Baute)' },
     { code: 'integriert', label: 'Bewegliches Werk, in ein unbewegliches integriert' },
     { code: 'plan', label: 'Plan von Architekt/Ingenieur (Mangel des Bauwerks verursacht)' },
   ],
@@ -207,7 +207,7 @@ export function GewaehrleistungForm() {
 
       {/* Mangel */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label="Art des Mangels">
+        <Field label="Art des Mangels" hint={istPlan ? 'offen: im Plan selbst erkennbar; versteckt: erst später entdeckt, z. B. am Bauwerk' : undefined}>
           {/* E-2 (Design-Konsistenz 31.8.2026): war eine wortgleiche Kopie der
               Segmented-Control aus `ui/Tabs` (dieselben Zustands-Klassen).
               Jetzt der geteilte Baustein in derselben Semantik wie zuvor
@@ -267,7 +267,7 @@ export function GewaehrleistungForm() {
                 {ergebnis.ruege.zwingend && <span className="lc-badge lc-badge-warn shrink-0">zwingend</span>}
               </div>
               {ergebnis.ruege.art === 'entfaellt' ? (
-                <p className="text-body-l font-semibold text-ink-900"><NormText text={`entfällt (Arglist, Art. 203 OR)`} /></p>
+                <p className="text-body-l font-semibold text-ink-900"><NormText text={`entfällt (Arglist, ${istWerk ? 'Art. 370 Abs. 1' : 'Art. 203'} OR)`} /></p>
               ) : ergebnis.ruege.art === 'sofort' ? (
                 <>
                   <p className="text-body-l font-semibold text-ink-900 num">«sofort» – Richtwert {datumOderStrich(ergebnis.ruege.richtwertISO)}</p>
@@ -293,7 +293,7 @@ export function GewaehrleistungForm() {
               </p>
               <p className="text-xs text-ink-500 num">ab {datumOderStrich(ergebnis.verjaehrung.beginnISO)} · am Stichtag:{' '}
                 {ergebnis.verjaehrung.verjaehrtAmStichtag
-                  ? <span className="text-danger-700 font-semibold">verjährt</span>
+                  ? <span className="text-danger-700 font-semibold">verjährt{ergebnis.verjaehrung.andereLesartEndeISO ? ' nach vorsichtiger Berechnung' : ''}</span>
                   : <span className="text-ok-text font-semibold">nicht verjährt</span>}
               </p>
               <p className="text-xs text-ink-500">
