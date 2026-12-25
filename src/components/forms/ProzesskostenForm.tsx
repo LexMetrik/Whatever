@@ -31,7 +31,7 @@ import { usePaneKlasse } from '../layout/PaneKontext';
 const DISCLAIMER =
   'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO). ' +
   'Angezeigt werden die Grund-/Entscheidgebühr bzw. das Grundhonorar nach Streitwert. Ermessenstarife erscheinen als Spanne, nie als erfundener Punktwert. ' +
-  'Gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten. Kostenvorschuss höchstens die Hälfte der mutmasslichen Gerichtskosten, in den Fällen von Art. 98 Abs. 2 ZPO und vor Bundesgericht (Art. 62 BGG) bis zur vollen Höhe. Keine Rechtsberatung.';
+  'Gerichtliche Erhöhungen/Ermässigungen über die ausgewiesenen Beträge hinaus, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist es nur, wo der Tarif sie einschliesst. Kostenvorschuss höchstens die Hälfte der mutmasslichen Gerichtskosten, in den Fällen von Art. 98 Abs. 2 ZPO und vor Bundesgericht (Art. 62 BGG) bis zur vollen Höhe. Keine Rechtsberatung.';
 
 /** Bericht vor Bundesgericht: Tarif und Vorschuss nach dem BGG (RV-171). */
 const DISCLAIMER_BGG =

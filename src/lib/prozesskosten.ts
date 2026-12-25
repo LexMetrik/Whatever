@@ -61,7 +61,7 @@ export const VERFAHRENSPHASEN: { wert: Verfahrensphase; label: string }[] = [
 /** Instanz. 'erstinstanz' = kantonale erste Instanz; 'rechtsmittel' = obere
  *  kantonale Instanz (Berufung/Beschwerde, Faktor auf den kant. Tarif);
  *  'handelsgericht' = einzige kantonale Instanz für handelsrechtliche
- *  Streitigkeiten (Art. 6 ZPO; nur ZH/BE/AG/SG), ordentlicher Tarif, direkt → BGer;
+ *  Streitigkeiten (Art. 6 ZPO; nur ZH/BE/AG/SG), in BE und SG eigener Tarif, direkt → BGer;
  *  'bundesgericht' = Beschwerde ans BGer (bundesrechtlicher Tarif, Art. 65/68 BGG). */
 export type Instanz = 'erstinstanz' | 'rechtsmittel' | 'handelsgericht' | 'bundesgericht';
 
@@ -321,11 +321,11 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
 
   const nv = e.nichtVermoegensrechtlich === true;
   // Eigener kantonaler Tarif für Verfahrensart/Rechtsmittel (RV-22) ersetzt den
-  // Faktor. Handelsgericht: ordentliches Verfahren erster Instanz; Schlichtung: Basistarif.
+  // Faktor. Handelsgericht: eigener Tarif, sonst ordentliches Verfahren erster Instanz; Schlichtung: Basistarif.
   const verfahren = e.instanz === 'handelsgericht' ? 'ordentlich' : e.verfahren ?? 'ordentlich';
-  const eigen = e.phase === 'entscheid'
-    ? EIGENE_TARIFE[e.kanton]?.[e.instanz === 'rechtsmittel' ? 'rechtsmittel' : 'erstinstanz'][verfahren]
-    : undefined;
+  const eigene = e.phase === 'entscheid' ? EIGENE_TARIFE[e.kanton] : undefined;
+  const eigen = (e.instanz === 'handelsgericht' ? eigene?.handelsgericht : undefined)
+    ?? eigene?.[e.instanz === 'rechtsmittel' ? 'rechtsmittel' : 'erstinstanz'][verfahren];
   const gegenstand = nv ? 'nichtVermoegensrechtlich' : 'vermoegensrechtlich';
   const eigenGk = eigen?.gerichtskosten?.[gegenstand];
   const eigenPe = eigen?.parteientschaedigung?.[gegenstand];
@@ -353,14 +353,17 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     : { kostenlos: false, ergebnis: auswertenTarif(peTarif.regel, e.streitwertCHF), quelle: quelle(peTarif) };
 
   // Was im Rahmen schon steckt, darf der Standardsatz nicht verneinen (§8).
-  const gkErhoeht = !gkFrei.kostenlos && e.phase === 'entscheid' && e.instanz !== 'rechtsmittel' && gkTarif.regel.typ === 'rahmen'
+  const gkErhoeht = !gkFrei.kostenlos && e.phase === 'entscheid' && gkTarif.regel.typ === 'rahmen'
     && gkTarif.regel.streitwertFaktor !== undefined && e.streitwertCHF > 50000;
   const eingerechnet = gkErhoeht ? ` (ausser der Erhöhung der Gerichtsgebühr nach Streitwert${e.kanton === 'AR' ? ', die das Gericht vornehmen kann' : ''})`
     : e.kanton === 'VS' && e.phase === 'entscheid' && e.instanz === 'rechtsmittel' ? ' (ausser der Kürzung im Rechtsmittelverfahren)' : '';
+  const mwstSatz = !parteientschaedigung.kostenlos && peTarif.mwstInbegriffen
+    ? ', Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.'
+    : ', Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.';
   const hinweise = [
     'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).',
     vorschussHinweis(gkFrei.kostenlos, e.phase, e.instanz, verfahren, e.kanton),
-    `Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen${eingerechnet}, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.`,
+    `Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen${eingerechnet}${mwstSatz}`,
   ];
   if (e.phase === 'entscheid' && verfahren === 'summarisch' && !gkFrei.kostenlos) hinweise.push(bundestarifHinweis(e.instanz));
   if (e.phase === 'schlichtung') {
@@ -382,7 +385,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   }
   if (e.instanz === 'handelsgericht') {
     hinweise.push(HANDELSGERICHT_KANTONE.includes(e.kanton)
-      ? `Handelsgericht ${e.kanton}: einzige kantonale Instanz für handelsrechtliche Streitigkeiten (Art. 6 ZPO; Voraussetzungen Abs. 2). Die klagende Partei kann die Klage direkt beim Gericht einreichen (Art. 199 Abs. 3 ZPO, Fassung seit 1.1.2025) — ein Schlichtungsverfahren ist nicht erforderlich (nicht mehr Art. 198 lit. f, der seit 1.1.2025 die Art.-7-Instanzen betrifft). Weiterzug direkt mit Beschwerde in Zivilsachen ans Bundesgericht (Art. 75 Abs. 2 lit. b BGG). ${HANDELSGERICHT_TARIF[e.kanton] ?? 'Es gilt der ordentliche erstinstanzliche Tarif.'}`
+      ? `Handelsgericht ${e.kanton}: einzige kantonale Instanz für handelsrechtliche Streitigkeiten (Art. 6 ZPO; Voraussetzungen Abs. 2). Die klagende Partei kann die Klage direkt beim Gericht einreichen (Art. 199 Abs. 3 ZPO, Fassung seit 1.1.2025) — ein Schlichtungsverfahren ist nicht erforderlich (nicht mehr Art. 198 lit. f, der seit 1.1.2025 die Art.-7-Instanzen betrifft). Weiterzug direkt mit Beschwerde in Zivilsachen ans Bundesgericht (Art. 75 Abs. 2 lit. b BGG). ${HANDELSGERICHT_TARIF[e.kanton]}`
       : `Der Kanton ${e.kanton} führt kein Handelsgericht (nur ZH/BE/AG/SG, Art. 6 ZPO); angezeigt ist zum Vergleich der ordentliche erstinstanzliche Tarif.`);
   }
 
@@ -392,8 +395,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const vermerkPe = vermerkText(eigen?.parteientschaedigung?.vermerk ?? eigen?.vermerkParteientschaedigung, swVermerk);
   if (vermerkGk) gerichtskosten = { ...gerichtskosten, vermerk: vermerkGk };
   if (vermerkPe) parteientschaedigung = { ...parteientschaedigung, vermerk: vermerkPe };
-  // VS: der Vermerk nennt die Beträge zum eingegebenen Streitwert, darum auch auf der Karte.
-  if (e.kanton === 'VS') hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
+  if (eigen?.vermerkAufKarte) hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
   // Das ordentliche Verfahren erster Instanz ist der Basistarif selbst: kein eigener Satz.
   // Stehen Gebühr und Honorar in zwei Erlassen, trägt jeder Teil seine Nummer.
   const zweiErlasse = !!eigenGk && !!eigenPe && !gkFrei.kostenlos && eigenGk.erlassNr !== eigenPe.erlassNr;

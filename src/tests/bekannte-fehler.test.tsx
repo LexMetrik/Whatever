@@ -62,30 +62,16 @@ describe('WARNHINWEIS · Datendatei', () => {
 
   // DEKLARIERTE ÄNDERUNG (RV-22 Teil b, 24.12.2026, §6.3): SZ, SG, AI, AR, GR und BE haben eigene Tarife; offen bleiben die übrigen Kantone.
   // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): VS Rechtsmittel nach Art. 19 und 35 LTar nachgeprüft.
-  it('RV-22: nennt die nachgeprüften Kantone, dass die übrigen ungeprüft sind, und die Handelsgerichte BE und SG', () => {
+  // DEKLARIERTE ÄNDERUNG (RV-21, RV-111, RV-131, RV-134, 25.12.2026, §6.3): SG/AI/AR, Handelsgericht BE/SG und VS erste Instanz sind behoben.
+  it('RV-22: nennt die nachgeprüften Kantone und dass die übrigen ungeprüft sind', () => {
     const { text } = BEKANNTE_FEHLER.prozesskosten.find((e) => e.fb === 'RV-22')!;
-    expect(text).toContain('Nur BE, LU, UR, SZ, OW, AR, AI, SG und GR sind auf eigene kantonale Tarife nachgeprüft, in VS nur das Rechtsmittelverfahren.');
+    expect(text).toContain('Nur BE, LU, UR, SZ, OW, AR, AI, SG, GR und VS sind auf eigene kantonale Tarife nachgeprüft.');
     expect(text).toContain('In den übrigen Kantonen wird, wo der Rechner abweicht, ein Faktor auf den ordentlichen Tarif gerechnet; ob das stimmt, ist noch nicht nachgeprüft.');
-    expect(text).toContain('Für die Handelsgerichte BE und SG zeigt der Rechner den ordentlichen Tarif statt des eigenen.');
+    expect(text).not.toContain('Handelsgericht');
   });
 
-  it('RV-21: nur noch die Verfahren ohne eingerechnete Erhöhung; RV-23 ist behoben und nicht mehr gewarnt', () => {
-    const text = BEKANNTE_FEHLER.prozesskosten.find((e) => e.fb === 'RV-21')!.text;
-    expect(text).toContain('Im vereinfachten Verfahren und im Rechtsmittelverfahren, in AR auch im summarischen Verfahren');
-    expect(BEKANNTE_FEHLER.prozesskosten.some((e) => e.fb === 'RV-23')).toBe(false);
-  });
-
-  it('RV-131: nennt für VS, erste Instanz, den falschen Gebührenrahmen, den MwSt-Aufschlag und den fehlenden SchKG-Rahmen', () => {
-    const { text } = BEKANNTE_FEHLER.prozesskosten.find((e) => e.fb === 'RV-131')!;
-    expect(text).toContain('Ohne Streitwert zeigt der Rechner im summarischen Verfahren eine Gerichtsgebühr von CHF 280–9600 statt CHF 90–4800 (Art. 18 LTar).');
-    expect(text).toContain('schlägt er auf Wunsch die MwSt. auf die Parteientschädigung, obwohl sie darin schon enthalten ist (Art. 27 Abs. 5 LTar)');
-    expect(text).toContain('Parteientschädigung von CHF 250–3300 (Art. 33 LTar)');
-  });
-
-  it('RV-134: nennt für VS, Berufung im summarischen Verfahren ohne Endurteil, den richtigen und den falsch gezeigten Rahmen (zu tief, zu eng, zu hoch)', () => {
-    const { text } = BEKANNTE_FEHLER.prozesskosten.find((e) => e.fb === 'RV-134')!;
-    expect(text).toContain('gilt für die Parteientschädigung CHF 440–4400 (Art. 32 Abs. 2, 34 und 35 Abs. 1 LTar)');
-    expect(text).toContain('bei 2000 Streitwert CHF 220–560 (zu tief), bei 20 000 CHF 1160–1600 (zu eng), bei 1 Mio CHF 13 240–16 480 (zu hoch)');
+  it('Prozesskosten: nur noch RV-18 und RV-22 offen', () => {
+    expect(BEKANNTE_FEHLER.prozesskosten.map((e) => e.fb)).toEqual(['RV-18', 'RV-22']);
   });
 
   it('jede Karten-id ist auf einer Seite verdrahtet (BekannteFehlerRahmen)', () => {
