@@ -20,7 +20,7 @@ Kanton-Spur haben **getrennte Tor-Blöcke** — sie sind nicht austauschbar.
 ## Bund — Befehlskette in Reihenfolge
 
 ```
-npm run fedlex:eli -- <SR-Nr>                          # → 5-Feld-GERUEST  key|eli|YYYYMMDD|0|art_1  (NACHBEARBEITUNG noetig, s.u.)
+npm run fedlex:eli -- <SR-Nr>                          # → key|eli|YYYYMMDD|N|art_1|SR  (Felder 1 und 5 nachbearbeiten, s.u.)
 # … Zeile von Hand nachbearbeiten + in scripts/fedlex-cache.sh einfuegen (Register-Eintrag inkl. kuerzel ergaenzen — fehlt er, bricht der Snapshot-Lauf ab) …
 bash scripts/fedlex-cache.sh                           # bzw. npm run check:caches — laedt Filestore-HTML nach /tmp + prueft Anker + SR-Sonde
 npm run normtext -- --nur=bund --datum=$(date +%F)     # regeneriert ALLE Bund-Snapshots aus der gepinnten cache.sh
@@ -61,22 +61,20 @@ in `scripts/normtext-snapshot.ts`, Eintritt `if (process.argv.includes('--nur=bu
 
 ## Nachbearbeitung der `fedlex:eli`-Zeile (vor dem Einfügen in `fedlex-cache.sh`)
 
-`npm run fedlex:eli -- <SR-Nr>` (löst SR → ELI + **geltende** Konsolidierung via
-Fedlex-SPARQL auf — geltend = grösste `dateApplicability ≤ heute`, in der
-Funktion `loese()` als `geltend = daten.filter((d) => d <= heute).pop()` in
-`scripts/fedlex-eli-aufloesen.ts`) emittiert **nur ein 5-Feld-GERÜST**, keine
-fertige Zeile, **kein** abschliessendes `|SR`-Feld (`ok.push("…|0|art_1")`):
+`npm run fedlex:eli -- <SR-Nr>` löst SR → ELI, **geltende** Konsolidierung
+(grösste `dateApplicability ≤ heute`) und kanonisches html-N via Fedlex-SPARQL auf
+(Auswahlregel im Kopf von `scripts/fedlex-eli-aufloesen.ts`; nicht eindeutig oder
+nicht geltend ⇒ OFFEN, Exit 1). Ausgabe:
 
 ```
-"<key>|<eli>|<YYYYMMDD>|0|art_1"
+"<key>|<eli>|<YYYYMMDD>|<N>|art_1|<SR>"
 ```
 
-Drei Korrekturen, bevor die Zeile in das `EINTRAEGE`-Array von
+Zwei Korrekturen, bevor die Zeile in das `EINTRAEGE`-Array von
 `scripts/fedlex-cache.sh` kommt:
 
 **(a) Feld 1 (`key`):** Bei der direkten `<SR-Nr>`-Aufrufform steht im
-key-Feld die **SR-Nummer selbst** (die Direkt-Form `args.map((sr) => ({ sr, key: sr }))`
-in `fedlex-eli-aufloesen.ts`, lowercased erst beim `ok.push`). Das ist falsch —
+key-Feld die **SR-Nummer selbst**. Das ist falsch —
 der key muss das **lowercase Erlass-Kurzkürzel == Register-key** sein (z. B.
 `or`, `stgb`, `mwstg`), sonst bricht **Tor 1** (`describe('Tor 1 — Register ⊇
 Bund-Snapshots …')` in `src/tests/normtext-register.test.ts`; die Invariante
@@ -84,24 +82,17 @@ Bund-Snapshots …')` in `src/tests/normtext-register.test.ts`; die Invariante
 deklariert): ein blind eingefügter Output ergäbe sonst eine Snapshot-id wie
 `bund/830.1/…` statt `bund/ATSG/…`.
 **Tipp:** für die Promotion bestehender `nur-live-link`-Stubs die Aufrufform
-`npm run fedlex:eli -- --register=GRUPPE` bevorzugen — die zieht `r.key` korrekt
-aus dem Register (`--register`-Zweig `.map((r) => ({ sr: String(r.sr), key: r.key }))`),
-das Kürzel stimmt dann bereits.
+`npm run fedlex:eli -- --register` bevorzugen (alle Stubs, keine Gruppenwahl) — sie
+zieht `r.key` aus dem Register.
 
-**(b) Feld 5 (`art_1`):** `art_1` ist ein **Platzhalter-Startwert** (so im
-`ok.push`-Gerüst und im Kopfkommentar «html-N=0 + pflicht-anker art_1 sind
-Startwerte» von `fedlex-eli-aufloesen.ts`). Ersetzen durch die echten, **gegen
+**(b) Feld 5 (`art_1`):** `art_1` ist ein **Platzhalter**. Ersetzen durch die echten, **gegen
 Fedlex verifizierten Pflicht-Anker** (kommagetrennt, Anker-Format `art_335_c`,
 §7-Vollabdeckung). Beispiel-Pin OR: `…|art_11,art_32,art_77,art_104,…` (die
 `or|…|220`-Zeile im `EINTRAEGE`-Array von `scripts/fedlex-cache.sh`). Diese Anker
 prüft der Cache-Lauf per `grep -q "id=\"${a}\""` gegen das HTML.
 
-**(c) 6. Feld (SR-Hauskonvention):** Die SR-Nummer als **sechstes Feld**
-anhängen → `key|eli|YYYYMMDD|N|anker|SR` (Muster `…|art_11,…|220` in der
-`or|…`-Zeile von `EINTRAEGE`). Das Feld ist **optional** und der HTML-Parser
-nutzt es nicht (`scripts/normtext/inventar-bund.ts` destrukturiert nur die Felder
-1–5: `const [name, eli, konsolidierung, htmlNStr, ankerStr] = teile`), aber das
-Hausformat erwartet es **und** der Cache-Lauf fährt damit die
+**Feld 6 (SR)** ist bereits enthalten; der HTML-Parser nutzt es nicht, aber der
+Cache-Lauf fährt damit die
 **SR-Identitäts-Sonde** (Erlass-Kollisions-Tor): er prüft die im HTML
 eingebettete `<p class="srnummer">NNN</p>` gegen die erwartete SR (der
 `srnummer`-grep im Prüf-Loop von `fedlex-cache.sh`). Diese Sonde fing am
@@ -121,9 +112,8 @@ name | eli | konsolidierung(YYYYMMDD) | html-N | pflicht-anker(kommagetrennt) | 
 ```
 
 - **`html-N`:** Suffix-Index der Filestore-Variante. **`N=0` → Datei OHNE
-  `-N`-Suffix** (URL-Zusammensetzung im `for e in "${EINTRAEGE[@]}"`-Loop); bei
-  Misserfolg probiert der Lauf `-1 … -5` automatisch durch (der Fallback-Loop
-  «andere html-N-Varianten probieren»).
+  `-N`-Suffix** (URL-Zusammensetzung im `for e in "${EINTRAEGE[@]}"`-Loop). Kein
+  Fallback auf andere N: ein falsches N ist rot.
 - **Grössen-Schwelle 20 kB** (`groesse -lt 20000` im selben Loop): kleinere
   Antworten sind SPA-Shell/Fehlerseiten (~9 kB) ohne Anker; der kleinste echte
   Cache ist GebV-HReg mit ~30 kB.

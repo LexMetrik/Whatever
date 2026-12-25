@@ -170,7 +170,7 @@ Schluss, bevor der Kontext knapp wird.
 - Jede Änderung an JETZT als Zeile im Abschlussbericht (Davids Veto); ein
   separater Doku-PR nur bei echtem Rest.
 - Bau-Flächen abräumen (Skill `landung` Session-Ende), eigener Worktree zuletzt.
-- Vault-Projektseite `Projekt LexMetrik.md` (Ordner `LexMetrik` unter `~/Documents/Main/03_Projekte/`) nachführen («Was läuft gerade», `wartet_auf_david` je ≤ 200 Zeichen; vorher `99_KI/LEITFADEN.md`, danach `99_KI/Werkzeuge/pruefe-vault.py`). Hat sich die Seite für David sichtbar geändert: Bildschirmfoto des Ergebnisses, ein Prüf-Agent prüft es gegen das Vault-Gedächtnis `Allgemein/lesbarkeit-formatierung` (David «ja» 19.10.2026, Kurator-Frage 3).
+- Vault-Projektseite `Projekt LexMetrik.md` (Ordner `LexMetrik` unter `~/Documents/Main/03_Projekte/`) nachführen («Was läuft gerade», `wartet_auf_david` je ≤ 200 Zeichen; vorher `99_KI/LEITFADEN.md`, danach `99_KI/Werkzeuge/pruefe-vault.py`). Form der Punkte und was die Hub-Belege in `rueckmeldung_david` bedeuten (meldet der Start-Hook; zuerst abarbeiten): `99_KI/Werkzeuge/vault-app/projekt-anbinden.md` «Knöpfe», «Rückmeldungen». Hat sich die Seite für David sichtbar geändert: Bildschirmfoto des Ergebnisses, ein Prüf-Agent prüft es gegen das Vault-Gedächtnis `Allgemein/lesbarkeit-formatierung` (David «ja» 19.10.2026, Kurator-Frage 3).
 - Bericht beginnt mit der Fortschrittszeile aus ROADMAP ZIEL samt Änderung;
   Schlusssatz: was live ist, was auf David wartet und warum.
 

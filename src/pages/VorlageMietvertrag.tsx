@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { NormText } from '../components/NormText';
 import { useLocation } from 'react-router-dom';
 import {
-  MV_DEFAULTS, MV_FORMULARPFLICHT, MV_OFFENE_VERIFIKATIONEN, MV_PARAMETER,
+  MV_DEFAULTS, MV_FORMULARPFLICHT, MV_FORMULARPFLICHT_VD, MV_OFFENE_VERIFIKATIONEN, MV_PARAMETER,
   MV_NEBENKOSTEN_WOHNEN, MV_NEBENKOSTEN_GESCHAEFT,
   mvZusammenstellen, pruefeMvGates, mvGesetzlicheFrist,
   type MvAntworten, type MvStaffel,
@@ -454,7 +454,7 @@ const CONFIG: VorlagenSeitenConfig<MvAntworten, MvZ> = {
         <ul className="lc-list space-y-2 text-body-s text-ink-700 max-w-reading-s">
           <li><strong>Beidseitig unterzeichnen</strong> – erfüllt die Schriftform von Index-/Staffelmiete.</li>
           <li><strong>Elektronisch nur mit QES:</strong><NormText text={` Die Schriftform erfüllt elektronisch nur die qualifizierte elektronische Signatur mit qualifiziertem Zeitstempel (Art. 14 Abs. 2bis OR) – einfache E-Signatur oder eingescannte Unterschrift genügen nicht.`} /></li>
-          {wohnung && <li><strong>Formularpflicht prüfen:</strong><NormText text={` In BS, BE, FR, GE, LU, NE*, VD*, ZG und ZH ist der Anfangsmietzins mit dem amtlichen Formular mitzuteilen – sonst ist die Mietzinsabrede nichtig (Art. 270 Abs. 2 OR; Stand 4.2.2026, dynamisch).`} /></li>}
+          {wohnung && <li><strong>Formularpflicht prüfen:</strong><NormText text={` In BS, BE, FR, GE, LU, NE*, VD*, ZG und ZH ist der Anfangsmietzins mit dem amtlichen Formular mitzuteilen – sonst ist die Mietzinsabrede nichtig (Art. 270 Abs. 2 OR; Stand ${MV_PARAMETER.formularpflicht.stand}, dynamisch; * NE nur teilweise; VD ${MV_FORMULARPFLICHT_VD}).`} /></li>}
           <li><strong>Übergabeprotokoll</strong> bei Einzug gemeinsam erstellen (Beweissicherung).</li>
           <li><strong>Kaution</strong><NormText text={` auf ein Sperrkonto auf den Namen des Mieters einzahlen (Art. 257e OR).`} /></li>
           {!wohnung && <li><strong>MWST-Option:</strong> Rechnungsanforderungen (Art. 26 MWSTG) für den Vorsteuerabzug beachten.</li>}
