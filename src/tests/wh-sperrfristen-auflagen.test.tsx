@@ -1,5 +1,5 @@
 // RECHTSLOGIK/warnhinweis-mietrecht-sperrfristen, Nachzug 4 (25.12.2026): Auflagen der vierten Gegenprüfung,
-// RV-174 bis RV-177. Normen: Art. 335b, 336c, 266a, 266e, 266k OR (SR 220), Fassung 1.10.2026,
+// RV-175 bis RV-178. Normen: Art. 335b, 336c, 266a, 266e, 266k OR (SR 220), Fassung 1.10.2026,
 // https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de; BGE 133 III 517 E. 3.3. Soll-Werte von Hand.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
@@ -33,7 +33,7 @@ const RUECKFALL_DJ = 'Rückfall und neues Dienstjahr';
 
 afterEach(() => { vi.unstubAllGlobals(); });
 
-describe('Dienstjahreswechsel ohne Lücke nach der kürzeren Sperrfrist (BGE 133 III 517 E. 3.3, RV-174)', () => {
+describe('Dienstjahreswechsel ohne Lücke nach der kürzeren Sperrfrist (BGE 133 III 517 E. 3.3, RV-178)', () => {
   // Krank ab 27.12.2015: 30 Tage bis 26.1.2016, Jahrestag 27.1.2016.
   const luecke = () => kuendigung('2015-01-27', '2016-02-04', krank(['2015-12-27', '2016-03-11']));
 
@@ -173,7 +173,7 @@ describe('Sehr lange Krankheit ab der Probezeit (Art. 335b Abs. 3 OR, RV-176)', 
       expect(pruefeKagGates(brief(over), z.engine, z.nichtBerechenbar).blocker).toEqual([expect.stringContaining('nicht berechenbar')]);
     }
     // Unvollständige Angaben sind kein Fehler.
-    expect(kagZusammenstellen(KAG_DEFAULTS).nichtBerechenbar).toBe(false);
+    expect(kagZusammenstellen(KAG_DEFAULTS).nichtBerechenbar).toBeUndefined();
     vi.stubGlobal('localStorage', {
       getItem: () => JSON.stringify(brief({ sperrereignisse: krank(['', '2025-04-30']) })), setItem: () => {}, removeItem: () => {},
     });

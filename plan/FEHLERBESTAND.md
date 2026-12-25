@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 125 | 24 | 0 | 149 |
+| 5 Rechner und Vorlagen | 124 | 24 | 0 | 148 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **268** | **112** | **37** | **417** |
+| **gesamt** | **267** | **112** | **37** | **416** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (149 Zeilen)
+## 5 · Rechner und Vorlagen (148 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -354,7 +354,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-170 | R | Instanzenzug zählt die Schlichtung immer mit, auch wo sie entfällt (Art. 198 ZPO, 1.7.2026: lit. a summarisch, abis Gewaltschutz, bbis Kinderbelange, c Scheidung, f einzige Instanz nach Art. 7): Summe zu hoch; offengelegt in Warnzeile RV-170 | prozesskosten.ts, `berechneInstanzenzug`; ProzesskostenForm.tsx:172; ZH 50 000 Gewaltschutz oder summarisch: Schlichtung Ist 420–615, Soll keine | ja | – | Gegenprüfung RV-28 Formular, 25.12.2026 |
 | RV-171 | R | Vor Bundesgericht nennen PDF, Kostenrisiko und UR-Hinweise die ZPO statt des BGG, teils mit anderem Inhalt: Verteilung Art. 106–109 ZPO statt Art. 66, 68 BGG; Nachzahlung mit Verjährung nach 10 Jahren (Art. 123 ZPO), Art. 64 Abs. 4 BGG nennt keine Frist; Vorschuss Art. 98 ZPO statt Art. 62 BGG; Beträge nicht betroffen | prozesskosten.ts, `berechneKostenrisiko`, `prozesskostenBericht`, `verfahrensausgang`; ZH 50 000 Bundesgericht, Kostenrisiko mit UR | ja | – | Bau RV-28 Formular, 25.12.2026 |
 | RV-172 | R | Sicherheit für die Parteientschädigung: Karte nennt die Befreiung durch Staatsverträge nicht (Vorbehalt Art. 2 ZPO; z. B. Haager Übereinkommen über den Zivilprozess); Verträge nicht geprüft | prozesskosten.ts, `berechneSicherheitsleistung`; Kläger mit Wohnsitz in Vertragsstaat | ja | – | Gegenprüfung RV-28 Formular, 25.12.2026 |
-| RV-149 | R | Kaution vor Bundesgericht: Rechner wendet Art. 99 ZPO an (Gründe, Ausschluss Datenschutz); es gilt Art. 62 Abs. 2 BGG (SR 173.110, Fassung 1.4.2026): kein fester Wohnsitz in der Schweiz oder nachweislich zahlungsunfähig | prozesskosten.ts, `berechneSicherheitsleistung` (kennt die Instanz nicht; Aufruf im Formular); ProzesskostenForm.tsx:123: Schlichtung bleibt bei Wechsel auf Bundesgericht gewählt | ja | – | Bau RV-28, 25.12.2026 |
 | RV-141 | R | Mietrecht Zahlungsverzug: Kündigung vor Ablauf der Zahlungsfrist ergab ein Mietende (Zahlungsaufforderung 1.6., Zugang 10.6.2025: 31.07.2025 statt unwirksam); andere Sachen ohne Datum statt fristlos; falsche Partei wählbar | mietrecht.ts, Art. 257d OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
 | RV-142 | R | Mietrecht möbliertes Zimmer nicht als Wohnraum geführt (fristlos, 10 Tage, ohne Formular- und Anfechtungsfrist); Einstellplatz jetzt eigenes Objekt | mietrecht.ts, Art. 253a, 257d, 266l, 273 OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
 | RV-143 | R | Konsumgütermiete rechnete auch für Wohnungen (30 Tage) | mietrecht.ts, Art. 266k OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
@@ -369,10 +368,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-161 | R | Sperrfristen beim Dienstjahreswechsel: am Jahrestag lebte ein Tag zu viel auf (zusammen 91 statt 90 Sperrtage); endete die kürzere Sperrfrist am Vortag des Jahrestags, galt der Jahrestag als frei; Anrechnung und Zugang in der auflebenden Sperrfrist jetzt mit Gegenergebnis offengelegt | sperrfristen.ts, Art. 336c Abs. 1 lit. b OR, BGE 133 III 517 E. 3.3 | erledigt RECHTSLOGIK (#1476) | – | Nachzug 3, 25.12.2026 |
 | RV-162 | R | Mietrecht: Terminsuche brach nach 600 Mietdauern, 60 Monaten oder 24 Terminen ab (Einstellplatz mit Mietbeginn 1.4.1970: kein Ergebnis statt 31.01.2025; vereinbarte Frist ab 24 Monaten ohne Ergebnis); halbe Monate still abgerundet | mietrecht.ts, Art. 266a, 266e, 266k OR | erledigt RECHTSLOGIK (#1476) | – | Nachzug 3, 25.12.2026 |
 | RV-163 | R | Geschäftsräume mit Familie ohne separate Zustellung: Etikett «Unzulässig» in Rot, obwohl die Gültigkeit offen ist; neu eigener Status «Gültigkeit offen» | mietrecht.ts, types/legal.ts, Art. 266n, 266o OR | erledigt RECHTSLOGIK (#1476) | – | GP Delta 2, 25.12.2026 |
-| RV-174 | R | Sperrfrist, neues Dienstjahr unmittelbar nach der kürzeren Sperrfrist: Rechenweg sagte «während laufender Sperrfrist», obwohl sie am Vortag endete (Eintritt 27.1.2015, Zugang 4.2.2016, krank 27.12.2015–11.3.2016); Gegenergebnis nur unter «Erster Tag»; jetzt eigener Hinweis mit beiden Ergebnissen | sperrfristen.ts, BGE 133 III 517 E. 3.3 | erledigt RECHTSLOGIK (#1476) | – | GP Delta 3, 25.12.2026 |
 | RV-175 | R | Sperrfrist beim Rückfall im neuen Dienstjahr: gerechnet mit dem Kontingent des Dienstjahrs der ersten Erkrankung (Eintritt 1.1.2024, Zugang 15.12.2024, krank 1.10.–15.11.2024, Rückfall 1.12.2024–30.4.2025: 31.01.2025 statt 30.04.2025); neu Kontingent des neuen Dienstjahrs unter Anrechnung, andere Lesart als Gegenergebnis (für den Rückfall nicht entschieden); Hinweis «nicht gerichtlich bestätigt» falsch, KGer SG BO.2016.47 rechnet den Rest ebenso | sperrfristen.ts, Art. 336c Abs. 1 lit. b OR, BGE 133 III 517 E. 3.3 | erledigt RECHTSLOGIK (#1476) | – | GP Delta 3, 25.12.2026 |
 | RV-176 | R | Vorlage Arbeitgeberkündigung stürzte ab bei Krankheit über 20 Jahre ab der Probezeit (10.1.2025–31.1.2052) und bei leerem Datum oder sehr langer Frist; Verlängerung der Probezeit jetzt ohne Grenze gerechnet (Ende 17.03.2025), sonst Meldung ohne Datum und Export gesperrt | kuendigungsfristProbezeit.ts, kuendigungArbeitgeber.ts, Art. 335b Abs. 3 OR | erledigt RECHTSLOGIK (#1476) | – | GP Delta 3, 25.12.2026 |
 | RV-177 | N | Mietrecht: vereinbarte Frist ab etwa 4 Mio. Monaten liess den Tab hängen (auch in der Vorlage Mieterkündigung); jetzt höchstens 9999 Monate, Meldung am Feld | mietrecht.ts, MietrechtForm.tsx | erledigt RECHTSLOGIK (#1476) | – | GP Delta 3, 25.12.2026 |
+| RV-178 | R | Sperrfrist, neues Dienstjahr unmittelbar nach der kürzeren Sperrfrist: Rechenweg sagte «während laufender Sperrfrist», obwohl sie am Vortag endete (Eintritt 27.1.2015, Zugang 4.2.2016, krank 27.12.2015–11.3.2016); Gegenergebnis nur unter «Erster Tag»; jetzt eigener Hinweis mit beiden Ergebnissen | sperrfristen.ts, BGE 133 III 517 E. 3.3 | erledigt RECHTSLOGIK (#1476) | – | GP Delta 3, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)

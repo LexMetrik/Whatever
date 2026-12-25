@@ -224,5 +224,5 @@ export function kagZusammenstellen(a: KagAntworten) {
     istProbezeit: engine != null && kagIstProbezeit(a),
     freistellungAbFmt: fmtDatumLang(a.freistellungAb),
   };
-  return { ergebnis: assemble(KAG_SCHEMA, antworten), engine, nichtBerechenbar };
+  return { ergebnis: assemble(KAG_SCHEMA, antworten), engine, nichtBerechenbar: nichtBerechenbar || undefined };
 }

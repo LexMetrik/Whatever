@@ -145,7 +145,7 @@ function berechneSperrfristIntervall(
         // dazwischen wieder läuft («recommence à courir») und «derechef suspendu» wird — ohne
         // Lücke ist das nicht möglich. Gerechnet ist die durchgehende Sperrfrist (längerer
         // Schutz, für den Kündigenden vorsichtiger); das Gegenergebnis steht beim Ergebnis
-        // (RV-161, RV-174).
+        // (RV-161, RV-178).
         const ohneLuecke = isEqual(jahrestag, addDays(kurzeEnde, 1));
         const laeuftNoch =
           !isBefore(jahrestag, von) && !isBefore(bis, jahrestag) &&
