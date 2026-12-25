@@ -40,8 +40,8 @@ deutscher Fassung, ~2150 (David 7.10.).
 > **7.10.2026:** Bundesgesetze 97/348 (dringliche 0/5) · VO der Bundesversammlung 0/25 · Bundesrats-VO
 > 90/926 · Departements-VO 4/340 · Amts-VO 4/303 · **Landesrecht 202/2150** · falsche Rechtsergebnisse
 > offen (FB Klasse A): Rechner/Vorlagen 37 belegt + 12 Verdacht, Urteile 1 + 4 neu (11.10., #1365) · Warnhinweis an 17 Rechnern (11.10., #1364)
-> **25.12.2026:** Bestand unverändert (Bund-Pins nachgeführt, #1462) · Warnhinweis noch an 1 Werkzeug (Lohnfortzahlung, RV-184,
-> in Arbeit), am Morgen 11 · FB Bereich 5: 74 R-Zeilen (Zähler im Dateikopf; Klasse A nicht neu ausgezählt)
+> **25.12.2026:** Bestand unverändert (Bund-Pins nachgeführt, #1462) · kein Werkzeug trägt mehr einen Warnhinweis (#1500), am
+> Morgen 11 · FB Bereich 5: 74 R-Zeilen (Zähler im Dateikopf; Klasse A nicht neu ausgezählt)
 
 *Zählung:* geltend = Fedlex-SPARQL 7.10. je Erlass-Typ (±2 %); bei uns = 231 Pins (`lesePins`):
 202 Landesrecht, 28 Staatsverträge, 1 aufgehoben (BMV `cc/2009/423`).
@@ -85,8 +85,7 @@ Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
    (7) → prozesskosten (4) → Vorlagen (RV-06, RV-30, RV-31, RV-47, RV-74, RV-77); je Werkzeug
    Warnhinweis entfernen (Zeile in `src/lib/bekannteFehler.ts`, #1364). RL-43 berührt `historie-parse.ts`/`revisionen-extrakt.ts` ⇒ seriell zu Spur A.
    *Ort:* FB Bereich 5; `fahrplaene/FAHRPLAN-RECHTSLOGIK.md` §4 (W-01…W-22).
-   *Stand 25.12.:* Alle Rechner-Teile der Reihenfolge gelandet, Warnhinweis nur noch RV-184 (mit RV-183, 185 in Arbeit, Zweig
-   `RECHTSLOGIK/arbeitsrecht-eingaben-melden`); es fehlen die Vorlagen RV-06 (drei Vorlagen), RV-30, RV-31, RV-47, RV-74.
+   *Stand 25.12.:* Alle Rechner-Teile der Reihenfolge gelandet, `BEKANNTE_FEHLER` leer (#1500; offen RV-256…259, 268); es fehlen die Vorlagen RV-06 (drei Vorlagen), RV-30, RV-31, RV-47, RV-74.
    Gelandet: notariat-grundbuch #1496 (offen RV-100…102, 261); Fristen #1465, #1489, #1483 (RV-49 VD-Hinweis wartet auf
    David, RV-64, 104, 117, 235); prozesskosten #1470, #1478, #1485, #1487, #1495 (RV-120 ab 1.1.2027, RV-132, 215, 217, 245,
    260); Kündigung/Miete #1476 (RV-240…243); Verjährung #1491 (RV-84 Abnahme David); Gewährleistung #1488; Erbteilung #1490;

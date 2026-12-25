@@ -1,6 +1,7 @@
 import type { LohnfortzahlungInput, Verhinderungsgrund } from '../../types/legal';
 import { berechneLohnfortzahlung } from '../../lib/lohnfortzahlung';
 import { istISO } from '../../lib/permalink';
+import { NICHT_BERECHENBAR } from './kuendigungEingaben';
 
 // ─── Eingaben der Lohnfortzahlung: Reiter «A» und Teil A von «Kombiniert» ───
 // Beide Reiter rechnen über `rechneLohnfortzahlung`, damit derselbe Sachverhalt überall dasselbe Datum ergibt (§5).
@@ -32,13 +33,12 @@ export function rechneLohnfortzahlung(f: LohnfortzahlungInput) {
   const sichtbar: LohnfortzahlungInput = f.ktgGleichwertigVorhanden ? f : { ...f, ktgKriterien: undefined };
   const fehler = validiere(f);
   let ergebnis: ReturnType<typeof berechneLohnfortzahlung> | null = null;
-  if (fehler.length === 0) { try { ergebnis = berechneLohnfortzahlung(sichtbar); } catch { ergebnis = null; } }
-
-  // RV-184: Hinweis nur, wo der Rechenweg «Kriterien erfüllt» meldet, obwohl Angaben der Checkliste fehlen.
-  const kk = sichtbar.ktgKriterien;
-  const rv184 = !!kk && [kk.taggeldProzent, kk.leistungsdauerTage, kk.karenzTage, kk.praemienAnteilArbeitgeberProzent, kk.schriftlichVereinbart].includes(undefined)
-    && !!ergebnis?.rechenweg.some((s) => s.zwischenergebnis?.includes('Kriterien erfüllt'));
-  return { sichtbar, fehler, ergebnis, rv184 };
+  // «Alle Risiken abgedeckt» steht ohne Eingabe angehakt da; gerechnet wird, was dasteht.
+  const ktgKriterien = sichtbar.ktgKriterien && { alleRisikenAbgedeckt: true, ...sichtbar.ktgKriterien };
+  if (fehler.length === 0) {
+    try { ergebnis = berechneLohnfortzahlung({ ...sichtbar, ktgKriterien }); } catch { fehler.push(`Lohnfortzahlung: ${NICHT_BERECHENBAR}`); }
+  }
+  return { sichtbar, fehler, ergebnis };
 }
 
 // RL-25b (rechtslogik-rest-01/-05): Kalender-Beschriftung. Nach Karenzfrist

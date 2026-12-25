@@ -2,6 +2,7 @@ import type { SperrfristenInput } from '../../types/legal';
 import { adressTeil, istISO, permalinkKodieren, permalinkLesen } from '../../lib/permalink';
 import { KSP_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { berechneSperrfristen } from '../../lib/sperrfristen';
+import { zahlenFehler } from '../../lib/kuendigungsfrist';
 import { STANDARD_ARBEITSTAGE } from '../../lib/kuendigungsfristProbezeit';
 import { MIT_NIEDERKUNFT } from './sperrereignisseShared';
 
@@ -23,15 +24,8 @@ export const KSP_VORGABE: SperrfristenInput = {
   sperrereignisse: [],
 };
 
-/** Meldungen je Zahlenfeld; sie stehen am Feld und in der Fehlerbox. */
-export function zahlenFehler(f: SperrfristenInput): { probezeit?: string; frist?: string; urlaub?: string } {
-  const { probezeitMonate: pm, abweichendeFristMonate: af, vaterschaftsurlaubResttage: vu } = f;
-  return {
-    ...(Number.isInteger(pm) && pm >= 0 ? {} : { probezeit: 'Probezeit: nur ganze Monate, 0 oder mehr.' }),
-    ...(af == null || (Number.isInteger(af * 2) && af >= 0) ? {} : { frist: 'Abweichende Frist: nur ganze oder halbe Monate, 0 oder mehr (Art. 77 Abs. 1 Ziff. 3 OR).' }),
-    ...(vu == null || f.kuendigendePartei !== 'arbeitgeber' || (Number.isInteger(vu) && vu >= 0) ? {} : { urlaub: 'Nicht bezogene Urlaubstage: nur ganze Tage, 0 oder mehr.' }),
-  };
-}
+/** Alle Angaben da und trotzdem kein Ergebnis (etwa Zahlen jenseits des Kalenders): sagen, statt leer zu bleiben (§8). */
+export const NICHT_BERECHENBAR = 'Mit diesen Angaben nicht berechenbar. Bitte die Daten prüfen.';
 
 export function kuendigungFehler(f: SperrfristenInput): string[] {
   const fehler: string[] = [];

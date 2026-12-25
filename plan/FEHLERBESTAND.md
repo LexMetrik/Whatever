@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 74 | 35 | 0 | 109 |
+| 5 Rechner und Vorlagen | 74 | 37 | 0 | 111 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **218** | **128** | **37** | **383** |
+| **gesamt** | **218** | **130** | **37** | **385** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -226,7 +226,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (109 Zeilen)
+## 5 · Rechner und Vorlagen (108 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -319,9 +319,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-235 | R | ZPO-Rechner: Jahresfristen mit Stillstandstagen verlängert (späteres Datum) und nur allgemein «[UNGEKLÄRT]»; Soll wie SchKG-Rechner: früheres Datum ausweisen, späteres nennen. Dazu nennt der Kommentar in schkgFristen.ts (vor `berechneZpoKalenderfrist`) nur Art. 86 SchKG, die Regel greift auch für Art. 88 Abs. 2 bei von Hand gewähltem ZPO-Regime | zpoFristen.ts; 10.2.2026 + 1 Jahr | ja | – | Bau SchKG-Fristen, 25.12.2026 |
 | RV-169 | R | Verjährung: Fällt der letzte Tag auf Sa/So/Feiertag und beginnt ein Stillstand erst danach, aber spätestens am nächsten Werktag, ist nicht entschieden, ob er noch wirkt (Art. 78, 132, 134 OR; für Art. 46 BGG ja: BGer 4A_193/2018 E. 1; für die Verjährung kein Entscheid gefunden). Gerechnet wird das frühere Ende; Ergebnis und Hinweis nennen in genau diesen Fällen beide Daten | verjaehrung.ts berechneVerjaehrung; Beginn 15.6.2014, Stillstand 17.6.2024–31.12.2024: Ende 17.06.2024, andere Lesart 03.01.2025 | Anzeige erledigt #1483; Rechtsfrage offen | – | Sweep zu RV-165, 25.12.2026 |
 | RV-173 | N | BGG-Frist kurz vor dem Stillstand (RL-15/A16): Warnung sagt «Ob das Bundesgericht so rechnet, ist amtlich nicht belegt»; belegt ist es (Sa 24.3.2018 → Mo 26.3. = erster Ferientag → 9.4.2018), Satz und Entscheid vom 23.9.2026 prüfen | bggVwvgFristen.ts bggStillstandsnaeheWarnung; BGer 4A_193/2018 E. 1, 4A_195/2016 E. 1.1, 4A_196/2016 E. 1.1 | ja | – | Klärung RV-169, 25.12.2026 |
-| RV-183 | R | Vorlage «Kündigung durch Arbeitgeber:in» rechnet unzulässige Zahlen still: Probezeit 1.5 Monate als 1, negative abweichende Frist ergibt ein Ende vor dem Zugang (im Rechner mit #1465 gemeldet statt gerechnet) | kuendigungsfrist.ts prüft sie nicht, kuendigungArbeitgeber.ts reicht sie durch; Beginn 1.1.2026, Zugang 20.9.2026, Frist -1 mit GAV: 31.08.2026; Zugang 10.2.2026, Probezeit 1.5: 31.03.2026 | ja | – | Gegenprüfung Runde 8, 25.12.2026 #1465 |
-| RV-184 | R | Geleerte oder unvollständige KTG-Checkliste meldet «Kriterien erfüllt»; das Regime selbst ändert sich nicht | lohnfortzahlung.ts, ktgIndikation; Kriterien {} | ja | – | Gegenprüfung Runde 9, 25.12.2026 #1465 |
-| RV-185 | N | Riesige Zahlen (Frist oder Urlaubstage 100000000): in «Kombiniert» weder Datum noch Meldung (der Reiter B+C meldet es seit #1476) | sperrfristen.ts wirft «Invalid time value», KombinierteAnsicht.tsx schweigt; ebenso Vordienstzeit | ja | – | Gegenprüfung Runde 9, 25.12.2026 #1465 |
 | RV-255 | N | Rechner mit Formular und Block: Wer beide kurz nacheinander ändert und binnen rund 1 s neu lädt, verliert die letzte Angabe (Adresse je 0,4 s verzögert); ohne Neuladen wird sie nachgeschrieben | hooks/useAdresse.ts | ja | – | GP #1465 25.12.2026 |
 | RV-260 | R | BE Art. 43 VKD: Tarif des Obergerichts als einzige kantonale Instanz fehlt im Prozesskosten-Rechner; eingesetzt ist der Tarif der ersten Instanz, allgemein offengelegt | src/data/tarif/ (kein Eintrag Art. 43 VKD) | ja | – | Bau #1495, Session 25.12.2026 |
 | RV-261 | N | Beurkundung: 57 Einträge weiterer Geschäftsarten fehlen in 16 Kantonen, vor allem Baurecht, Vorkaufsrecht, Verpfründung, Kapitalherabsetzung; Anzeige «In Recherche», kein falscher Betrag | SONDERTARIFE; LU GL ZG SO BS BL SH AR AI AG, Einzelne BE SG TG TI GE | ja | – | Bau #1496, Session 25.12.2026 |
@@ -331,6 +328,11 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-265 | N | Katalogtext Prozesskosten nennt nur den «erstinstanzlichen Zivilprozess»; der Rechner rechnet auch Rechtsmittel, Bundesgericht und Instanzenzug | startseiteKartenBetraegeWerkzeuge.ts:82 | ja | – | Bau #1487, Session 25.12.2026 |
 | RV-266 | R | Vorlagen mit offenen R-Fehlern (RV-06, RV-30, RV-31, RV-47, RV-74) zeigen keinen Warnhinweis; `bekannteFehler.ts` nimmt Vorlagen ausdrücklich aus | bekannteFehler.ts, Kopf «AUSWAHL» | ja | – | Hinweis Filed 8.11.2026 |
 | RV-267 | N | ZPO-Fristenrechner ohne Vorlage für Art. 51, 148, 260, 260b, 270 Abs. 3 und 350 ZPO | zpoPresets.ts (kein Treffer) | ja | – | Hinweis Filed 13.11.2026 |
+| RV-256 | R | Vorlage «Kündigung durch Arbeitnehmer:in»: Probezeit 1.5 Monate still als 1 gerechnet; sehr grosse abweichende Frist wirft beim Zusammenstellen | kuendigungArbeitnehmer.ts (kanEngine, kanZusammenstellen); Beginn 1.1.2026, Zugang 10.2.2026: 31.03.2026; Frist 1000000000: «Invalid time value» | ja | – | Nebenfund RV-183, 25.12.2026 |
+| RV-257 | N | KTG-Checkliste nimmt unmögliche Zahlen an (Taggeld 9999 %, Karenzfrist −5 Tage) und meldet «Kriterien erfüllt»; über den Link auch Zahl statt ja/nein und Leistungsdauer 1e999 (rechnerPermalinks.ts:154) | lohnfortzahlung.ts, ktgIndikation; lohnfortzahlungEingaben.ts prüft sie nicht | ja | – | Nebenfund RV-184, 25.12.2026 |
+| RV-258 | N | KTG-Checkliste: «Alle relevanten Risiken abgedeckt» ist vorangehakt und zählt ohne Eingabe als «ja»; in «Kombiniert» unsichtbar und in der Checklisten-Zeile nicht genannt | LohnfortzahlungForm.tsx:248, lohnfortzahlungEingaben.ts:86 | ja | – | GP #1500 25.12.2026 |
+| RV-259 | R | Vorlage «Kündigung durch Arbeitgeber:in»: vereinbarte Probezeit 0 oder geleertes Feld rechnet als 1 Monat (7 Tage Frist); der Schritt meldet «1–3 Monate», der Export ist nicht gesperrt | kuendigungArbeitgeber.ts:84, :131; Beginn 1.1.2026, Zugang 20.1.2026, Probezeit 0: 27.01.2026 | ja | – | GP #1500 25.12.2026 |
+| RV-268 | N | PDF des Reiters Lohnfortzahlung druckt «Kriterien erfüllt», führt unter den Eingaben aber nur «KTG gleichwertig: Ja», nicht die Checklisten-Werte | LohnfortzahlungForm.tsx:93-103 | ja (aus dem Code gelesen) | – | GP #1500 25.12.2026 |
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | RV-215 | N | Rechtsmittel gegen Endentscheide: Ab 10 000 oder ohne Vermögensinteresse steht nur die Berufung offen (Art. 308, 309 ZPO), darunter nur die Beschwerde; der gemeinsame Rahmen enthält beide und ist zu weit, im Vermerk offengelegt | NW 3 Mio: 300–70 000 statt 40 000–70 000; auch BS, BL, OW, SZ, GR, BE, SG, VS | ja | – | Bau PR B, 25.12.2026 |
 | RV-217 | N | Handelsgericht: Die Verfahrensart ist ausgeblendet; summarische Entscheide der Präsidentin oder des Präsidenten (SG 300–3000, Art. 10 Ziff. 312 GKV) nennt nur der Tarifhinweis | prozesskosten.ts; SG 1 Mio: 1000–90 000 | ja | – | Gegenprüfung #1495, 25.12.2026 |

@@ -30,12 +30,7 @@ export const BEKANNTER_FEHLER_SATZ =
   'Für dieses Werkzeug sind falsche Ergebnisse belegt, die noch nicht behoben sind. '
   + 'Ob die eigene Eingabe betroffen ist, lässt sich nicht sicher ausschliessen.';
 
-export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {
-  // Nur bei betroffenen Eingaben gezeigt (LohnfortzahlungForm und KombinierteAnsicht, `rv184`).
-  lohnfortzahlung: [
-    { fb: 'RV-184', text: 'KTG-Checkliste geleert oder unvollständig: Der Rechenweg meldet trotzdem «Kriterien erfüllt», obwohl Angaben fehlen (Art. 324a Abs. 4 OR).' },
-  ],
-};
+export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {};
 
 /** Vereinigung über die Werkzeuge eines Ergebnisses (verschachtelte Rahmen), ohne Doppel. */
 export function bekannteFehlerFuer(werkzeuge: readonly string[]): BekannterFehler[] {

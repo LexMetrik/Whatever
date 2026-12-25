@@ -76,6 +76,19 @@ function probezeitEnde(vertragsbeginn: Date, probezeitMonate: number): Date | nu
   return monate === 0 ? null : addMonths(vertragsbeginn, monate);
 }
 
+/** Womit die Engine nicht genau rechnen kann, je Zahlenfeld gemeldet: EINE Prüfung für die Reiter «Kündigung» und
+ *  «Kombiniert» und die Vorlage «Kündigung durch Arbeitgeber:in» (§5, RV-183). */
+export function zahlenFehler(
+  f: Pick<SperrfristenInput, 'probezeitMonate' | 'abweichendeFristMonate' | 'vaterschaftsurlaubResttage' | 'kuendigendePartei'>,
+): { probezeit?: string; frist?: string; urlaub?: string } {
+  const { probezeitMonate: pm, abweichendeFristMonate: af, vaterschaftsurlaubResttage: vu } = f;
+  return {
+    ...(Number.isInteger(pm) && pm >= 0 ? {} : { probezeit: 'Probezeit: nur ganze Monate, 0 oder mehr.' }),
+    ...(af == null || (Number.isInteger(af * 2) && af >= 0) ? {} : { frist: 'Abweichende Frist: nur ganze oder halbe Monate, 0 oder mehr (Art. 77 Abs. 1 Ziff. 3 OR).' }),
+    ...(vu == null || f.kuendigendePartei !== 'arbeitgeber' || (Number.isInteger(vu) && vu >= 0) ? {} : { urlaub: 'Nicht bezogene Urlaubstage: nur ganze Tage, 0 oder mehr.' }),
+  };
+}
+
 export type KuendigungsfristResultat = {
   ergebnis: Berechnungsergebnis;
   beendigungsdatum?: Date;
