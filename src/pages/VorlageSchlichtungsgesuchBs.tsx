@@ -1,7 +1,7 @@
 import { NormText } from '../components/NormText';
 import {
   SG_DEFAULTS, SG_PERSON_NATUERLICH, SG_SCHWELLEN, SG_OFFENE_VERIFIKATIONEN, SG_KANTONALE_ERLASSE,
-  sgZusammenstellen, sgMaengel, sgHinweise, sgRouting, sgStreitwert, sgPrefillLesen, sgPrefillOrt, fmtCHF,
+  sgZusammenstellen, sgMaengel, sgHinweise, sgRouting, sgStreitwert, sgPrefillLesen, sgPrefillOrt, sgBehoerdenBezug, fmtCHF,
   sgEingabeArt, type SgAnswers, type SgMangel, type SgPartei, type SgRouting, type SgTyp,
 } from '../lib/vorlagen/schlichtungsgesuchBs';
 import type { PdfBanner } from '../lib/vorlagen/banner';
@@ -202,7 +202,8 @@ function EingabeSchritt({ ctx, schritt }: { ctx: Ctx; schritt: number }) {
                 typ={routing?.dokument ? routing.behoerdeTyp : 'ordentlich'}
                 startPlz={prefillOrt.plz} startGemeinde={prefillOrt.gemeinde}
                 streitwertCHF={sw} arbeitsrechtlich={a.streitgegenstandTyp === 'arbeitsrecht'}
-                onAufgeloest={(z) => set('behoerdeAufgeloest', z ?? undefined)} />
+                erbrechtlich={a.streitgegenstandTyp === 'uebrige_zivilsache' ? undefined : false}
+                onAufgeloest={(z) => set('behoerdeAufgeloest', z ? { ...z, fuer: sgBehoerdenBezug(a) } : undefined)} />
             )}
             {routing?.dokument && routing.behoerdeTyp !== 'ordentlich' && (
               <p className="lc-notice text-body-s">

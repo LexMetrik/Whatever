@@ -13,7 +13,6 @@ import { ZPO_SCHWELLEN } from '../../lib/zustaendigkeit';
 // RL-42 / Z1-03: derselbe Satz wie in der Engine (§5).
 import { SCHLICHTUNG_FREIWILLIG_199_3 } from '../../lib/zustaendigkeit/erstinstanz';
 import { ERLASS_LINKS } from '../../data/erlassLinks';
-import { AMT_KANTONE, MIETE_AMT_KANTONE } from '../../data/schlichtung/amtAufloesung';
 import { behoerdeAlsBlock } from '../../lib/vorlagen/behoerden';
 import { kvPrefillKodieren, type KvMaterie } from '../../lib/vorlagen/klageVereinfacht';
 import { koPrefillKodieren } from '../../lib/vorlagen/klageOrdentlich';
@@ -185,6 +184,7 @@ export function ZustErgebnisEinleitung({ z }: { z: ZustaendigkeitFormModell }) {
             {recherche && (
               <div className="lc-card p-4 space-y-3">
                 <GruppenTitel>Zuständige Schlichtungsstelle ({f.kanton})</GruppenTitel>
+                {recherche.vorbehalt && <p className="lc-notice-warn text-body-s"><NormText text={recherche.vorbehalt} /></p>}
                 {recherche.glgFallback && (
                   <p className="text-xs text-ink-500"><NormText text={`Keine eigene paritätische Stelle hinterlegt — angezeigt wird die ordentliche Schlichtungsbehörde; die paritätische Besetzung (Art. 200 ZPO) stellt der Kanton sicher.`} /></p>
                 )}
@@ -210,7 +210,7 @@ export function ZustErgebnisEinleitung({ z }: { z: ZustaendigkeitFormModell }) {
                   <div className="space-y-2">
                     {/* Miete-Register (11.6.2026): konkrete Stelle auch in
                         Listen-Kantonen (ZH/SO/JU) aus PLZ/Gemeinde. */}
-                    {r.schlichtung.behoerdeTyp === 'paritaetisch_miete' && f.kanton !== '' && MIETE_AMT_KANTONE.includes(f.kanton) && mieteAmt && (
+                    {r.schlichtung.behoerdeTyp === 'paritaetisch_miete' && mieteAmt && (
                       <div className="border-b border-line pb-2">
                         <p className="text-body-s text-ink-900 whitespace-pre-line">
                           {[mieteAmt.name, mieteAmt.strasse, mieteAmt.plzOrt].filter(Boolean).join('\n')}
@@ -237,16 +237,16 @@ export function ZustErgebnisEinleitung({ z }: { z: ZustaendigkeitFormModell }) {
                     {/* VD (11.6.2026): konkrete Instanz aus PLZ/Gemeinde + Streit-
                         wert-Stufe (Art. 41 CDPJ-VD) — die Liste darunter bleibt
                         als Übersicht aller Stellen der Stufe stehen. */}
-                    {f.kanton === 'VD' && amt && (
+                    {amt && (
                       <div className="border-b border-line pb-2">
                         <p className="text-body-s text-ink-900 whitespace-pre-line">
                           {amt.url ? (
                             <a href={amt.url} target="_blank" rel="noopener noreferrer"
                               className="font-medium text-brass-700 underline" title="Amtliche Behördenseite öffnen">{amt.name} ↗</a>
                           ) : <span className="font-medium">{amt.name}</span>}
-                          {'\n'}{amt.strasse}{'\n'}{amt.plzOrt}
+                          {'\n'}{[amt.strasse, amt.plzOrt].filter(Boolean).join('\n')}
                         </p>
-                        <p className="text-xs text-ink-500 mt-1">aufgelöst über {f.plz ? `PLZ ${f.plz} → ` : ''}Gemeinde {f.gemeinde.trim()} und den Streitwert (amtl. Ortschaftenverzeichnis + Art. 41 CDPJ-VD).</p>
+                        <p className="text-xs text-ink-500 mt-1">aufgelöst über {f.plz ? `PLZ ${f.plz} → ` : ''}Gemeinde {f.gemeinde.trim()}{f.kanton === 'VD' ? ' und den Streitwert (amtl. Ortschaftenverzeichnis + Art. 41 CDPJ-VD bzw. Art. 2 LJT-VD)' : ' (amtl. Ortschaftenverzeichnis + amtliches Ämterverzeichnis)'}.</p>
                       </div>
                     )}
                     <ul className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
@@ -267,8 +267,8 @@ export function ZustErgebnisEinleitung({ z }: { z: ZustaendigkeitFormModell }) {
                   </div>
                 )}
                 {recherche.aufloesung.modus === 'verzeichnis' && (() => {
-                  const amtAufloesbar = f.kanton !== '' && AMT_KANTONE.includes(f.kanton) && r.schlichtung.behoerdeTyp === 'ordentlich';
-                  const mieteAufloesbar = f.kanton !== '' && MIETE_AMT_KANTONE.includes(f.kanton) && r.schlichtung.behoerdeTyp === 'paritaetisch_miete';
+                  const mieteAufloesbar = z.amtAufloesbar && r.schlichtung.behoerdeTyp === 'paritaetisch_miete';
+                  const amtAufloesbar = z.amtAufloesbar && !mieteAufloesbar;
                   const zhStadt = amtAufloesbar && f.kanton === 'ZH' && f.gemeinde.trim().toLowerCase() === 'zürich';
                   return <>
                     {/* Strassen-Index Stadt Zürich (Adress-Ausbau Stufe 1,

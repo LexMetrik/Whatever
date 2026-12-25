@@ -26,6 +26,7 @@ export type {
   IpUnterfall,
   ZustaendigkeitInput,
   RmObjekt,
+  RmZwischen,
   RmVerfahren,
   RmVorinstanz,
 } from './zustaendigkeit/gemeinsam';
@@ -36,6 +37,7 @@ export type { SchlichtungsbehoerdeTyp, ZustaendigkeitErgebnis } from './zustaend
 export {
   RECHTSMITTEL_SCHWELLEN,
   bgerGebietFuerStreitsache,
+  bgerObjektFuer,
   bestimmeRechtsmittel,
   rechtsmittelBericht,
 } from './zustaendigkeit/rechtsmittel';
