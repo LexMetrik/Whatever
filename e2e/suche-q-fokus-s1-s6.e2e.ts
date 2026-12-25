@@ -110,7 +110,8 @@ test.describe('S1 · Query-Durchreichung ?q=', () => {
     await feld.fill('recht')
     const box = listbox(page)
     await expect(box).toBeVisible()
-    const gesetzGruppe = box.getByRole('group', { name: 'Gesetze' })
+    // exact: sonst trifft «Gesetze» auch die nachladende Gruppe «Gesetzestext» (Queue-Lauf 51808440120 rot).
+    const gesetzGruppe = box.getByRole('group', { name: 'Gesetze', exact: true })
     const mehr = gesetzGruppe.getByRole('option', { name: /alle \d+ Treffer anzeigen/ })
     const kopfZahl = Number(/\d+/.exec((await mehr.textContent()) ?? '')![0])
     await mehr.click()
