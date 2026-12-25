@@ -2,13 +2,12 @@ import { KANTONE } from '../../lib/kantone';
 import { BeruehrtRahmen, Checkbox, EckdatenKachel, FehlerBox, Field, GruppenTitel, inputCls } from '../vorlagen/ui';
 import { ErgebnisBlock } from '../ErgebnisBlock';
 import { Tabs } from '../ui/Tabs';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { parseISO } from 'date-fns';
 import { formatDatum } from '../../lib/datumsUtils';
 import type { Kanton } from '../../types/legal';
-import type { SchkgInput, SchkgModus, SchkgFristnatur, SchkgEinheit, SchkgErgebnis } from '../../types/schkg';
+import type { SchkgInput, SchkgModus, SchkgFristnatur, SchkgEinheit, SchkgErgebnis, SchkgHemmungNorm } from '../../types/schkg';
 import { berechneSchkgFrist } from '../../lib/schkgFristen';
-import { schkgFerienzustellungHinweis } from '../../lib/fristenSchnellrechner';
 import { HEMMUNG_REGELN, PHASEN_SCHKG, PRESETS_SCHKG, SCHKG_DISCLAIMER, type SchkgPhase, type SchkgPreset } from '../../lib/schkgPresets';
 import { rechtsprechung, VERIFIKATION } from '../../data/verifikation';
 import type { PdfDocConfig } from '../../lib/pdf/pdfModel';
@@ -26,8 +25,8 @@ import { IcsExportButton } from '../IcsExportButton';
 import { FristenKalender } from '../FristenKalender';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
-import type { EinfacheFristMeldung } from './einfacheFristTexte';
-import type { HierGerechnet } from './AllgemeineFristForm';
+import type { PresetIndexEintrag } from '../../lib/presetIndex';
+import { vorlagePasst, type EinfacheFristEingaben } from './einfacheFristTexte';
 
 
 const EINHEITEN: { code: SchkgEinheit; label: string }[] = [
@@ -66,6 +65,8 @@ type FormState = {
   fristnatur: SchkgFristnatur;
   kanton: Kanton;
   ausloeser: string;
+  /** Welche Stillstands-Regel unten angeboten wird (Beschriftung nennt die Norm); ohne Angabe Art. 88/166 SchKG. */
+  hemmungNorm?: SchkgHemmungNorm;
 };
 
 const DEFAULTS: FormState = {
@@ -83,128 +84,120 @@ const DEFAULTS: FormState = {
 // Spec seit FE-3 in lib/rechnerPermalinks.ts (eine Spec, zwei Nutzer: die
 // Form liest/teilt, der Preset-Index des Tagerechners baut dieselben Links).
 
-export function SchkgFristenForm({ live, vergleich }: {
-  /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die Werte des
-   *  einfachen Rechners oben, damit der Rechenweg automatisch mitrechnet.
-   *  `beruehrt`: die mit DIESER Meldung geänderten Felder. */
-  live?: EinfacheFristMeldung;
-  /** Tagerechner: Hinweis auf Abweichungen vom einfachen Rechner oben. Nur dieses Formular kennt sein
-   *  Stillstand-Regime und die zwei Fristen eines «frühestens/spätestens»-Presets. */
-  vergleich?: (hier: HierGerechnet) => ReactNode;
+/** Dauer-, Regime- und Naturfelder, an denen eine Vorlage erkennbar ist. Von «frühestens/spätestens» steht die
+ *  Verwirkungsfrist in den Feldern; eine Info-Vorlage rechnet nichts und gibt darum nichts vor. */
+const vorgabe = (p: SchkgPreset): Partial<FormState> => (p.infoOnly ? {} : {
+  modus: p.modus, fristnatur: p.fristnatur,
+  ...(p.verwirkung ?? { einheit: p.einheit!, laenge: p.laenge! }),
+});
+const geladen = (p: SchkgPreset): Partial<FormState> => ({
+  modus: p.modus, fristnatur: p.fristnatur, ...vorgabe(p), ausloeser: p.ausloeser, hemmungNorm: p.hemmungNorm,
+});
+/** Zwei Vorlagen-Arten lassen das Regime offen: umstrittene Summarsache («Override») und «Betreibungshandlung ja/nein». */
+const regimePasst = (p: SchkgPreset, modus: SchkgModus) => p.modusUmstritten || modus === p.modusBeiBetreibungshandlung;
+
+export function SchkgFristenForm({ oben, wahl }: {
+  /** Tagerechner: Eingaben des einfachen Rechners. Nur beim Öffnen gelesen, danach wirkt oben nichts mehr. */
+  oben?: EinfacheFristEingaben;
+  /** Tagerechner: in der Suche gewählte Vorlage (je Wahl ein neues Objekt); wirkt wie die Wahl im Feld «Frist-Vorlage». */
+  wahl?: PresetIndexEintrag;
 } = {}) {
   const ausLink = usePermalinkFelder(SCHKG_LINK_SPEC);
-  const [felder, setFelder] = useState<FormState>(() => ({
+  const linkPreset = PRESETS_SCHKG.find((x) => x.key === ausLink.presetKey);
+  const [form, setForm] = useState<FormState>(() => ({
     ...DEFAULTS,
     kanton: getStandardKanton(), // Standard-Kanton (Einstellungen); Permalink unten geht vor
+    // Dieses Formular führt keine Wochen: dieselbe Dauer in Kalendertagen.
+    ...(oben ? { ereignis: oben.start, kanton: oben.kanton,
+      ...(oben.einheit === 'wochen' ? { laenge: 7 * oben.laenge, einheit: 'tage' } : { laenge: oben.laenge, einheit: oben.einheit }) } : {}),
+    ...(linkPreset ? vorgabe(linkPreset) : {}),
     ...(ausLink.ereignis ? { ereignis: ausLink.ereignis } : {}),
-    ...(ausLink.einheit ? { einheit: ausLink.einheit as FormState['einheit'] } : {}),
-    ...(ausLink.laenge != null ? { laenge: ausLink.laenge } : {}),
+    // Vorlage mit zwei Fristen: ältere Links tragen daneben eine bedeutungslose Dauer.
+    ...(ausLink.einheit && !linkPreset?.verwirkung ? { einheit: ausLink.einheit as FormState['einheit'] } : {}),
+    ...(ausLink.laenge != null && !linkPreset?.verwirkung ? { laenge: ausLink.laenge } : {}),
     ...(ausLink.modus ? { modus: ausLink.modus as FormState['modus'] } : {}),
+    ...(ausLink.override && linkPreset?.modusUmstritten ? { modus: ausLink.override as FormState['modus'] } : {}),
     ...(ausLink.fristnatur ? { fristnatur: ausLink.fristnatur as FormState['fristnatur'] } : {}),
     ...(ausLink.kanton ? { kanton: ausLink.kanton as FormState['kanton'] } : {}),
     ...(ausLink.ausloeser != null ? { ausloeser: ausLink.ausloeser } : {}),
+    // Nur Art. 188 Abs. 2 SchKG kennt einen zweiten Zeitraum.
+    hemmungNorm: linkPreset?.hemmungNorm ?? (ausLink.hemmung2Von || ausLink.hemmung2Bis ? 'art188' : undefined),
   }));
-  const [phase, setPhase] = useState<SchkgPhase>(() =>
-    (ausLink.phase as SchkgPhase | undefined)
-      ?? PRESETS_SCHKG.find((x) => x.key === ausLink.presetKey)?.phase
-      ?? 'einleitung');
-  const [aktiv, setAktiv] = useState<SchkgPreset | null>(() => {
-    const p = PRESETS_SCHKG.find((x) => x.key === ausLink.presetKey) ?? null;
-    // Tagerechner: Ein Link mit abweichender Dauer, Regime oder Rechtsnatur ist nicht mehr diese Vorlage (wie im ZPO-Formular).
-    const passt = !vergleich || p?.laenge == null || (ausLink.laenge === p.laenge && ausLink.einheit === p.einheit
-      && ausLink.fristnatur === p.fristnatur && (ausLink.modus === p.modus || ausLink.modus === p.modusBeiBetreibungshandlung));
-    return passt ? p : null;
-  });
-  const [override, setOverride] = useState<SchkgModus | ''>((ausLink.override as SchkgModus | undefined) ?? '');
+  const [phase, setPhase] = useState<SchkgPhase>(() => (ausLink.phase as SchkgPhase | undefined) ?? linkPreset?.phase ?? 'einleitung');
+  const [presetKey, setPresetKey] = useState(linkPreset?.key ?? '');
   const [hemmung, setHemmung] = useState<{ an: boolean; von: string; bis: string; von2: string; bis2: string }>({
-    an: ausLink.hemmungAn ?? false, von: ausLink.hemmungVon ?? '', bis: ausLink.hemmungBis ?? '',
+    // RL-19 / F2-06: Ein Link kann keine Hemmung einschalten, die die Vorlage nicht kennt (z. B. Art. 116 SchKG).
+    an: !!ausLink.hemmungAn && (!linkPreset || !!linkPreset.hemmungMoeglich), von: ausLink.hemmungVon ?? '', bis: ausLink.hemmungBis ?? '',
     von2: ausLink.hemmung2Von ?? '', bis2: ausLink.hemmung2Bis ?? '',
   });
   const [rechtsstillstand, setRechtsstillstand] = useState<{ an: boolean; von: string; bis: string }>({ an: ausLink.rsAn ?? false, von: ausLink.rsVon ?? '', bis: ausLink.rsBis ?? '' });
 
-  const vorlageDauer = aktiv?.laenge != null ? { laenge: aktiv.laenge, einheit: aktiv.einheit! } : null;
-  // RV-104: Was hier von Hand oder per Link gesetzt ist, gilt, bis DASSELBE Feld oben geändert wird (Sync während
-  // des Renderns, Muster «adjusting state»; Länge und Einheit sind EIN Feld, die Dauer); alles andere kommt von oben,
-  // die Dauer einer gewählten Frist-Vorlage von dieser. Ohne `live` (Einzelrechner) gelten allein die eigenen Felder.
-  const [eigen, setEigen] = useState({ ereignis: !!ausLink.ereignis, kanton: !!ausLink.kanton, dauer: ausLink.laenge != null && !aktiv });
-  const [letzterLive, setLetzterLive] = useState(live);
-  if (live && live !== letzterLive) {
-    setLetzterLive(live);
-    const neu = (...k: EinfacheFristMeldung['beruehrt']) => k.some((x) => live.beruehrt.includes(x));
-    setEigen({
-      ereignis: eigen.ereignis && !neu('start'), kanton: eigen.kanton && !neu('kanton'),
-      dauer: eigen.dauer && !neu('laenge', 'einheit'),
-    });
-  }
-  const form: FormState = live ? {
-    ...felder,
-    ...(eigen.ereignis ? {} : { ereignis: live.werte.start }),
-    ...(eigen.kanton ? {} : { kanton: live.werte.kanton }),
-    // Das SchKG-Formular führt keine Wochen: dieselbe Dauer in Kalendertagen, der Hinweis nennt beides.
-    ...(eigen.dauer ? {} : vorlageDauer ?? (live.werte.einheit === 'wochen'
-      ? { laenge: 7 * live.werte.laenge, einheit: 'tage' } : { laenge: live.werte.laenge, einheit: live.werte.einheit })),
-  } : felder;
+  // Mehrere Vorlagen geben dieselben Werte vor, darum bleibt die zuletzt gewählte benannt (`presetKey`). Ob sie gilt,
+  // sagen allein die Feldwerte; sonst wird mit den sichtbaren Feldern gerechnet.
+  const aktiv = PRESETS_SCHKG.find((p) => p.key === presetKey
+    && vorlagePasst({ ...vorgabe(p), ...(regimePasst(p, form.modus) ? { modus: form.modus } : {}) }, form)
+    && (!hemmung.an || p.hemmungMoeglich || p.infoOnly)) ?? null;
 
   const pk = usePaneKlasse();
   const presetsDerPhase = PRESETS_SCHKG.filter((p) => p.phase === phase);
 
+  const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }));
   const ladePreset = (p: SchkgPreset) => {
-    setAktiv(p);
-    setOverride('');
+    setPhase(p.phase);
+    setPresetKey(p.key);
     setHemmung({ an: false, von: '', bis: '', von2: '', bis2: '' });
-    if (p.laenge != null) setEigen((e) => ({ ...e, dauer: false }));
-    setFelder((f) => ({
-      ...f,
-      modus: p.modus,
-      fristnatur: p.fristnatur,
-      ausloeser: p.ausloeser,
-      ...(p.einheit ? { einheit: p.einheit } : {}),
-      ...(p.laenge != null ? { laenge: p.laenge } : {}),
-    }));
+    setForm((f) => ({ ...f, ...geladen(p) }));
   };
+  const [letzteWahl, setLetzteWahl] = useState(wahl); // beim Öffnen steht die Vorlage schon im Link
+  if (wahl !== letzteWahl) {
+    setLetzteWahl(wahl);
+    const p = PRESETS_SCHKG.find((x) => wahl?.key === `schkg:${x.key}`);
+    if (p) ladePreset(p);
+  }
 
-  const wechslePhase = (code: SchkgPhase) => { setPhase(code); setAktiv(null); setOverride(''); };
+  /** Vorlage abwählen: Die Werte bleiben stehen; die Hemmungs-Regel auch, solange dort etwas eingegeben ist. */
+  const ohneVorlage = () => {
+    setPresetKey('');
+    if (!hemmung.an) set('hemmungNorm', undefined);
+  };
+  const wechslePhase = (code: SchkgPhase) => { setPhase(code); ohneVorlage(); };
 
   // Gemeinsame Eingabe-Basis
-  // EINE Quelle für Engine-Input UND Anzeige (/simplify 7.6.2026: die
-  // Bedingung stand zuvor doppelt — die Gleichheit war nur kommentargestützt).
-  const aktiverOverride = aktiv?.modusUmstritten && override ? override : undefined;
+  // Der Override IST das Regime-Feld: Er zeigt nur, dass es bei einer umstrittenen Vorlage von deren Voreinstellung abweicht.
+  const override = aktiv?.modusUmstritten && form.modus !== aktiv.modus ? form.modus : undefined;
 
-  // RL-19 / F2-06: Die Hemmung wirkt nur, wo das Gesetz sie vorsieht — bei
-  // Presets mit `hemmungMoeglich` (oder ohne Preset, manueller Weg). Vorher
-  // rechnete ein Link mit `ha=1` die Hemmung auch bei verborgenem Feld ein
-  // (z. B. Art. 116 SchKG, der keinen Stillstand kennt).
+  // RL-19 / F2-06: Die Hemmung wird nur angeboten, wo das Gesetz sie vorsieht — bei
+  // Presets mit `hemmungMoeglich` (oder ohne Preset, manueller Weg).
   const hemmungErlaubt = !aktiv || !!aktiv.hemmungMoeglich;
-  const hemmungRegel = HEMMUNG_REGELN[aktiv?.hemmungNorm ?? 'standard'];
-  const hemmungAktiv = hemmungErlaubt && hemmung.an;
-  const zweiterZeitraum = hemmungAktiv && hemmungRegel.zeitraum2 !== undefined;
+  const hemmungRegel = HEMMUNG_REGELN[form.hemmungNorm ?? 'standard'];
+  const zweiterZeitraum = hemmung.an && hemmungRegel.zeitraum2 !== undefined;
 
   const basis = (einheit: SchkgEinheit, laenge: number, fristnatur: SchkgFristnatur, mitHemmung: boolean): SchkgInput => ({
     ereignis: form.ereignis,
     einheit,
     laenge,
-    modus: form.modus,
+    modus: override ? aktiv!.modus : form.modus,
     fristnatur,
     kanton: form.kanton,
     ausloeser: form.ausloeser,
-    modusOverride: aktiverOverride,
-    hemmungVon: mitHemmung && hemmungAktiv ? hemmung.von : undefined,
-    hemmungBis: mitHemmung && hemmungAktiv ? hemmung.bis : undefined,
+    modusOverride: override,
+    hemmungVon: mitHemmung && hemmung.an ? hemmung.von : undefined,
+    hemmungBis: mitHemmung && hemmung.an ? hemmung.bis : undefined,
     hemmung2Von: mitHemmung && zweiterZeitraum && hemmung.von2 ? hemmung.von2 : undefined,
     hemmung2Bis: mitHemmung && zweiterZeitraum && hemmung.bis2 ? hemmung.bis2 : undefined,
-    hemmungNorm: aktiv?.hemmungNorm,
+    hemmungNorm: form.hemmungNorm,
     rechtsstillstandVon: rechtsstillstand.an ? rechtsstillstand.von : undefined,
     rechtsstillstandBis: rechtsstillstand.an ? rechtsstillstand.bis : undefined,
   });
 
-  const fehler: string[] = [];
-  if (!form.ereignis) fehler.push('Bitte ein auslösendes Ereignis (Datum) angeben.');
-  if (hemmungAktiv && (!hemmung.von || !hemmung.bis)) fehler.push('Hemmung: Start- und Enddatum des hemmenden Verfahrens angeben.');
-  if (zweiterZeitraum && !hemmung.von2 !== !hemmung.bis2) fehler.push('Hemmung, 2. Zeitraum: Start- und Enddatum angeben oder beide leer lassen.');
-  if (rechtsstillstand.an && (!rechtsstillstand.von || !rechtsstillstand.bis)) fehler.push('Rechtsstillstand: Start- und Enddatum angeben.');
-
   const istDual = !!(aktiv?.wartefrist && aktiv?.verwirkung);
   const istInfo = !!aktiv?.infoOnly;
+
+  const fehler: string[] = [];
+  if (!form.ereignis) fehler.push('Bitte ein auslösendes Ereignis (Datum) angeben.');
+  if (hemmung.an && !istInfo && (!hemmung.von || !hemmung.bis)) fehler.push('Hemmung: Start- und Enddatum des hemmenden Verfahrens angeben.');
+  if (zweiterZeitraum && !istInfo && !hemmung.von2 !== !hemmung.bis2) fehler.push('Hemmung, 2. Zeitraum: Start- und Enddatum angeben oder beide leer lassen.');
+  if (rechtsstillstand.an && (!rechtsstillstand.von || !rechtsstillstand.bis)) fehler.push('Rechtsstillstand: Start- und Enddatum angeben.');
 
   // Berechnung
   type Ausgabe = { titel: string; natur: SchkgFristnatur; ergebnis: SchkgErgebnis };
@@ -226,10 +219,6 @@ export function SchkgFristenForm({ live, vergleich }: {
 
   const verweise = (aktiv?.verweise ?? []).filter((k) => k in VERIFIKATION).map((k) => rechtsprechung(k as keyof typeof VERIFIKATION));
 
-  // Ultra-Review NIEDRIG (7.6.2026): Anzeige/PDF aus DERSELBEN Quelle wie
-  // der Engine-Input — strukturell statt per Auge (aktiverOverride oben).
-  const effektivesRegime = aktiverOverride ?? form.modus;
-
   // RL-17 / W-09: Schalter «Angefochten ist eine Betreibungshandlung». Kein
   // eigener State — der Schalter IST das Regime des Presets (`modus` = «nein»,
   // `modusBeiBetreibungshandlung` = «ja»); Permalink und PDF tragen ihn so über
@@ -237,26 +226,10 @@ export function SchkgFristenForm({ live, vergleich }: {
   const bhModus = aktiv?.modusBeiBetreibungshandlung;
   const bhJa = bhModus !== undefined && form.modus === bhModus;
 
-  const set = <K extends keyof FormState>(k: K, v: FormState[K]) => {
-    const dauer = k === 'laenge' || k === 'einheit';
-    // Im Tagerechner ist eine Vorlage nur gewählt, solange genau sie gerechnet wird: Wer hier etwas ändert, das sie
-    // festlegt, löst sie; ihre Werte bleiben als eigene Eingaben stehen, auch ein gewählter Override und von zwei
-    // Fristen die Verwirkungsfrist (spätestens). Eine Info-Vorlage rechnet nichts; der Schalter `bhModus` gehört ihr.
-    const loest = !!vergleich && !!aktiv && !istInfo && (dauer ? !!vorlageDauer
-      : k === 'fristnatur' || (k === 'modus' && v !== aktiv.modus && v !== bhModus));
-    const dauerEigen = dauer || (loest && (istDual || !!vorlageDauer));
-    setFelder((f) => ({
-      ...f, ...(dauerEigen ? { laenge: form.laenge, einheit: form.einheit } : {}),
-      ...(loest ? { modus: effektivesRegime, ...(istDual ? aktiv.verwirkung : {}) } : {}), [k]: v,
-    }));
-    if (dauerEigen || k === 'ereignis' || k === 'kanton') setEigen((e) => ({ ...e, [dauerEigen ? 'dauer' : k]: true }));
-    if (loest) setAktiv(null);
-  };
-
   const eingaben: Record<string, string> = {
     'Auslösendes Ereignis': form.ereignis,
     'Auslöser': form.ausloeser,
-    'Stillstand-Regime': MODI.find((m) => m.code === effektivesRegime)?.label ?? form.modus,
+    'Stillstand-Regime': MODI.find((m) => m.code === form.modus)?.label ?? form.modus,
     'Kanton': form.kanton,
     ...(istDual ? {} : { 'Frist': `${form.laenge} ${form.einheit}`, 'Rechtsnatur': form.fristnatur }),
     ...(bhModus !== undefined ? { 'Angefochten ist eine Betreibungshandlung': bhJa ? 'ja' : 'nein' } : {}),
@@ -266,7 +239,7 @@ export function SchkgFristenForm({ live, vergleich }: {
   const [aktenzeichen, setAktenzeichen] = useState('');
   // EINE Quelle für Teilen-Link UND .ics-Rücklinks (§5; Bug-Check 7.6.2026 N-2).
   const schkgQuery = () => permalinkKodieren(SCHKG_LINK_SPEC, {
-    ...form, phase, presetKey: aktiv?.key, override: override || undefined,
+    ...form, modus: override ? aktiv!.modus : form.modus, phase, presetKey: aktiv?.key, override,
     hemmungAn: hemmung.an, hemmungVon: hemmung.von || undefined, hemmungBis: hemmung.bis || undefined,
     hemmung2Von: hemmung.von2 || undefined, hemmung2Bis: hemmung.bis2 || undefined,
     rsAn: rechtsstillstand.an, rsVon: rechtsstillstand.von || undefined, rsBis: rechtsstillstand.bis || undefined,
@@ -295,23 +268,11 @@ export function SchkgFristenForm({ live, vergleich }: {
         <Tabs items={PHASEN_SCHKG.map((p) => ({ code: p.code, label: p.label }))} value={phase} onChange={wechslePhase} mode="pressed" ariaLabel="Verfahrensphase" />
       </div>
 
-      {!istInfo && vergleich?.({
-        regime: `Betreibung (SchKG)${effektivesRegime === 'schkg_betreibungsferien' ? '' : `, ${MODI.find((m) => m.code === effektivesRegime)?.label}`}`,
-        start: form.ereignis, dauer: istDual ? 'zwei Fristen der Vorlage (frühestens/spätestens)' : form,
-        kanton: form.kanton, endeISO: ausgaben[0]?.ergebnis.diesAdQuemISO,
-        zusaetzlich: [
-          ...(rechtsstillstand.an ? ['Rechtsstillstand (Art. 57–62 SchKG)'] : []),
-          ...(hemmungAktiv ? ['Hemmung'] : []),
-          ...(form.fristnatur === 'wartefrist' ? ['Rechtsnatur «Wartefrist (frühestens)»'] : []),
-          ...(schkgFerienzustellungHinweis(form.ereignis) ? [`Auslöser «${form.ausloeser}»`] : []),
-        ],
-      })}
-
       {/* Frist-Preset — PRIMÄRWEG (UX B11): die Vorlage setzt alle Parameter;
           die manuellen Felder darunter sind der Kontroll-/Sonderfall-Weg. */}
       <div className={pk(' border border-brass-500 bg-brass-100 p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 items-end', ' border border-brass-500 bg-brass-100 p-4 grid grid-cols-1 @lg/pane:grid-cols-2 gap-4 items-end')}>
         <Field label="Frist-Vorlage (empfohlener Einstieg)" hint="Setzt Stillstand-Regime, Rechtsnatur, Länge und Auslöser automatisch — manuelle Felder unten nur für Sonderfälle">
-          <select value={aktiv?.key ?? ''} onChange={(e) => { const p = presetsDerPhase.find((x) => x.key === e.target.value); if (p) ladePreset(p); else setAktiv(null); }} className={inputCls}>
+          <select value={aktiv?.key ?? ''} onChange={(e) => { const p = presetsDerPhase.find((x) => x.key === e.target.value); if (p) ladePreset(p); else ohneVorlage(); }} className={inputCls}>
             <option value="">– Vorlage wählen (oder manuell unten) –</option>
             {presetsDerPhase.map((p) => <option key={p.key} value={p.key}>{p.label} · {p.norm}</option>)}
           </select>
@@ -380,8 +341,8 @@ export function SchkgFristenForm({ live, vergleich }: {
 
         {aktiv?.modusUmstritten && (
           <Field label="Override (umstrittene Summarsache, Art. 251 ZPO)" hint="Voreinstellung ergibt das frühere, sichere Datum; die spätere Lesart ist hier wählbar (siehe Hinweis)">
-            <select value={override} onChange={(e) => setOverride(e.target.value as SchkgModus | '')} className={inputCls}>
-              <option value="">Kein Override (Default: {MODI.find((m) => m.code === form.modus)?.label ?? form.modus})</option>
+            <select value={override ?? ''} onChange={(e) => set('modus', (e.target.value || aktiv.modus) as SchkgModus)} className={inputCls}>
+              <option value="">Kein Override (Default: {MODI.find((m) => m.code === aktiv.modus)?.label ?? aktiv.modus})</option>
               {MODI.map((m) => <option key={m.code} value={m.code}>{m.label}</option>)}
             </select>
           </Field>

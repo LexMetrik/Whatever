@@ -2,7 +2,7 @@ import { KANTONE } from '../../lib/kantone';
 import { BeruehrtRahmen, Checkbox, EckdatenKachel, FehlerBox, Field, GruppenTitel, inputCls } from '../vorlagen/ui';
 import { ErgebnisBlock } from '../ErgebnisBlock';
 import { Tabs } from '../ui/Tabs';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Kanton } from '../../types/legal';
 import type { ZpoInput, ZpoEinheit, ZpoVerfahren, ZpoFristnatur, ZpoZustellart, ZpoModus, ZpoErgebnis } from '../../types/zpo';
@@ -23,8 +23,8 @@ import { FristenKalender } from '../FristenKalender';
 import { PHASEN, PRESETS, MATERIELL_WARNUNG, type ZpoPhase, type ZpoPreset } from '../../lib/zpoPresets';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
-import type { EinfacheFristMeldung } from './einfacheFristTexte';
-import type { HierGerechnet } from './AllgemeineFristForm';
+import type { PresetIndexEintrag } from '../../lib/presetIndex';
+import { vorlagePasst, type EinfacheFristEingaben } from './einfacheFristTexte';
 
 
 const EINHEITEN: { code: ZpoEinheit; label: string }[] = [
@@ -62,10 +62,14 @@ const DISCLAIMER = DISCLAIMER_TEIL1 + DISCLAIMER_PRAXIS + DISCLAIMER_TEIL2;
 // RL-07/F1-01: Offenlegung (§8) — die ZPO-Eingaben dieses Formulars wirken auf
 // eine nach BGG gerechnete Frist nicht.
 const BGG_PRESET_ZPO_FELDER =
-  'Verfahrensart, Fristnatur, Zustellart und Berechnungsmodus dieses ZPO-Rechners wirken auf diese '
+  'Fristnatur, Zustellart und Berechnungsmodus dieses ZPO-Rechners wirken auf diese '
   + 'BGG-Frist nicht; Fristbeginn am Folgetag der Eröffnung (Art. 44 Abs. 1 BGG).';
 
-const DEFAULTS: ZpoInput = {
+/** `engine`: nach welchem Gesetz gerechnet wird. «bgg» kommt nur von einer Vorlage und steht im Feld «Verfahrensart». */
+type FormState = ZpoInput & { engine: 'zpo' | 'bgg' };
+
+const DEFAULTS: FormState = {
+  engine: 'zpo',
   ereignis: '2025-01-15',
   einheit: 'tage',
   laenge: 30,
@@ -76,50 +80,42 @@ const DEFAULTS: ZpoInput = {
   modus: 'bundesgericht',
 };
 
+/** Was eine Vorlage vorgibt. Richterliche Fristen haben keine eigene Dauer. */
+const vorgabe = (p: ZpoPreset): Partial<FormState> => ({
+  verfahren: p.verfahren, fristnatur: p.fristnatur, engine: p.engine ?? 'zpo',
+  ...(p.laenge != null ? { laenge: p.laenge, einheit: p.einheit } : {}),
+  ...(p.hinweispflichtEntfaellt ? { gerichtshinweisStillstand: true } : {}), // Feld entfällt dort (RL-20/F1-04)
+});
 
-export function ZpoFristenForm({ live, vergleich }: {
-  /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die Werte des
-   *  einfachen Rechners oben, damit der Rechenweg automatisch mitrechnet.
-   *  `beruehrt`: die mit DIESER Meldung geänderten Felder. */
-  live?: EinfacheFristMeldung;
-  /** Tagerechner: Hinweis auf Abweichungen vom einfachen Rechner oben. Nur dieses Formular weiss, wonach es rechnet
-   *  (BGG-Preset, Verfahrensart). */
-  vergleich?: (hier: HierGerechnet) => ReactNode;
+export function ZpoFristenForm({ oben, wahl }: {
+  /** Tagerechner: Eingaben des einfachen Rechners. Nur beim Öffnen gelesen, danach wirkt oben nichts mehr. */
+  oben?: EinfacheFristEingaben;
+  /** Tagerechner: in der Suche gewählte Vorlage (je Wahl ein neues Objekt); wirkt wie die Wahl im Feld «Frist-Vorlage». */
+  wahl?: PresetIndexEintrag;
 } = {}) {
   const pk = usePaneKlasse();
   // Permalink einmalig lesen (lazy, validiert) — speist die Initialwerte.
   const ausLink = usePermalinkFelder(ZPO_LINK_SPEC);
-  const [felder, setFelder] = useState<ZpoInput>(() => ({
+  const linkPreset = PRESETS.find((p) => p.key === ausLink.presetKey);
+  const [form, setForm] = useState<FormState>(() => ({
     ...DEFAULTS,
     kanton: getStandardKanton(), // Standard-Kanton (Einstellungen); Permalink unten geht vor
+    ...(oben ? { ereignis: oben.start, laenge: oben.laenge, einheit: oben.einheit, kanton: oben.kanton } : {}),
+    ...(linkPreset ? vorgabe(linkPreset) : {}),
     ...(ausLink.ereignis ? { ereignis: ausLink.ereignis } : {}),
-    ...(ausLink.einheit ? { einheit: ausLink.einheit as ZpoInput['einheit'] } : {}),
+    // Vorlage ohne eigene Dauer: Der Index-Link nennt trotzdem «tage»; ohne Länge sagt das nichts.
+    ...(ausLink.einheit && (ausLink.laenge != null || !linkPreset) ? { einheit: ausLink.einheit as ZpoInput['einheit'] } : {}),
     ...(ausLink.laenge != null ? { laenge: ausLink.laenge } : {}),
     ...(ausLink.verfahren ? { verfahren: ausLink.verfahren as ZpoInput['verfahren'] } : {}),
     ...(ausLink.kanton ? { kanton: ausLink.kanton as ZpoInput['kanton'] } : {}),
     ...(ausLink.fristnatur ? { fristnatur: ausLink.fristnatur as ZpoInput['fristnatur'] } : {}),
     ...(ausLink.zustellart ? { zustellart: ausLink.zustellart as ZpoInput['zustellart'] } : {}),
     ...(ausLink.modus ? { modus: ausLink.modus as ZpoInput['modus'] } : {}),
-    ...(ausLink.gerichtshinweisStillstand != null ? { gerichtshinweisStillstand: ausLink.gerichtshinweisStillstand } : {}),
+    ...(ausLink.gerichtshinweisStillstand != null && !linkPreset?.hinweispflichtEntfaellt
+      ? { gerichtshinweisStillstand: ausLink.gerichtshinweisStillstand } : {}),
   }));
-  // FE-3: Preset-Index-Links tragen den Preset-Schlüssel — Phase, Auswahl
-  // und Hinweis werden wiederhergestellt (die Fach-Parameter kommen wie
-  // bisher einzeln aus dem Link, §5: eine Kodierung). Bug-Check 10.6.2026
-  // (NIEDRIG): nur übernehmen, wenn die Link-Parameter dem Preset wirklich
-  // entsprechen — hand-editierte Links (p=berufung&l=10) zeigten sonst
-  // Berufungs-Hinweis neben abweichender Rechnung.
-  const linkPreset = (() => {
-    const p = PRESETS.find((x) => x.key === ausLink.presetKey);
-    if (!p) return undefined;
-    const passt = ausLink.einheit === p.einheit
-      && ausLink.verfahren === p.verfahren
-      && ausLink.fristnatur === p.fristnatur
-      && (p.laenge == null ? ausLink.laenge === undefined : ausLink.laenge === p.laenge);
-    return passt ? p : undefined;
-  })();
   const [phase, setPhase] = useState<ZpoPhase>(linkPreset?.phase ?? 'rechtsmittel');
   const [presetKey, setPresetKey] = useState(linkPreset?.key ?? '');
-  const [presetHinweis, setPresetHinweis] = useState<string | null>(linkPreset?.hinweis ?? null);
   const [erweitert, setErweitert] = useState(false);
   const [fiktionDatum, setFiktionDatum] = useState('');
   const [erstreckungAn, setErstreckungAn] = useState(ausLink.erstreckungAn ?? false);
@@ -128,55 +124,25 @@ export function ZpoFristenForm({ live, vergleich }: {
     laenge: ausLink.erstreckungLaenge ?? 10,
   });
 
-  const aktPreset = PRESETS.find((p) => p.key === presetKey);
-  const bggPreset = aktPreset?.engine === 'bgg';
-  const vorlageDauer = aktPreset?.laenge != null ? { laenge: aktPreset.laenge, einheit: aktPreset.einheit } : null;
-  // RV-104: Was hier von Hand oder per Link gesetzt ist, gilt, bis DASSELBE Feld oben geändert wird (Sync während
-  // des Renderns, Muster «adjusting state»; Länge und Einheit sind EIN Feld, die Dauer); alles andere kommt von oben,
-  // die Dauer einer gewählten Frist-Vorlage von dieser. Ohne `live` (Einzelrechner) gelten allein die eigenen Felder.
-  const linkDauer = ausLink.laenge != null && !linkPreset;
-  const [eigen, setEigen] = useState({ ereignis: !!ausLink.ereignis, kanton: !!ausLink.kanton, laenge: linkDauer, einheit: linkDauer });
-  const [letzterLive, setLetzterLive] = useState(live);
-  if (live && live !== letzterLive) {
-    setLetzterLive(live);
-    const neu = (...k: EinfacheFristMeldung['beruehrt']) => k.some((x) => live.beruehrt.includes(x));
-    setEigen({
-      ereignis: eigen.ereignis && !neu('start'), kanton: eigen.kanton && !neu('kanton'),
-      laenge: eigen.laenge && !neu('laenge', 'einheit'), einheit: eigen.einheit && !neu('laenge', 'einheit'),
-    });
-  }
-  const form: ZpoInput = live ? {
-    ...felder,
-    ...(eigen.ereignis ? {} : { ereignis: live.werte.start }),
-    ...(eigen.kanton ? {} : { kanton: live.werte.kanton }),
-    ...(eigen.laenge ? {} : { laenge: (vorlageDauer ?? live.werte).laenge }),
-    ...(eigen.einheit ? {} : { einheit: (vorlageDauer ?? live.werte).einheit }),
-  } : felder;
+  // Mehrere Vorlagen geben dieselben Werte vor, darum bleibt die zuletzt gewählte benannt (`presetKey`). Ob sie gilt,
+  // sagen allein die Feldwerte; gerechnet wird nur mit diesen.
+  const aktPreset = PRESETS.find((p) => p.key === presetKey && vorlagePasst(vorgabe(p), form));
+  const bgg = form.engine === 'bgg';
 
-  const set = <K extends keyof ZpoInput>(k: K, v: ZpoInput[K]) => {
-    const dauer = k === 'laenge' || k === 'einheit';
-    // Im Tagerechner ist eine Vorlage nur gewählt, solange genau sie gerechnet wird: Wer hier etwas ändert, das sie
-    // festlegt, löst sie; ihre Werte bleiben als eigene Eingaben stehen. Ausnahme BGG-Vorlage: Kein Feld dieses
-    // Formulars trägt das BGG, gelöst fiele die Frist auf die ZPO zurück (RL-07/F1-01, siehe `bggPreset`).
-    const loest = !!vergleich && !!aktPreset && !bggPreset && (dauer ? !!vorlageDauer : k === 'verfahren' || k === 'fristnatur');
-    const dauerEigen = dauer || (loest && !!vorlageDauer);
-    setFelder((f) => ({ ...f, ...(dauerEigen ? { laenge: form.laenge, einheit: form.einheit } : {}), [k]: v }));
-    if (dauerEigen) {
-      // Nur die Einheit geändert, bevor oben etwas gilt: Die Länge ist weiter der Beispielwert und kommt noch von oben.
-      setEigen((e) => ({ ...e, einheit: true, laenge: e.laenge || k === 'laenge' || !!live || !!vorlageDauer }));
-    } else if (k === 'ereignis' || k === 'kanton') setEigen((e) => ({ ...e, [k]: true }));
-    if (loest) setPresetKey('');
-  };
-  // Im Tagerechner steht der Hinweis der Vorlage nur, solange sie gewählt ist.
-  const hinweisText = vergleich ? aktPreset?.hinweis : presetHinweis;
+  const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }));
   const presetsDerPhase = PRESETS.filter((p) => p.phase === phase);
   const ladePreset = (p: ZpoPreset) => {
+    setPhase(p.phase);
     setPresetKey(p.key);
-    setPresetHinweis(p.hinweis ?? null);
-    if (p.laenge != null) setEigen((e) => ({ ...e, laenge: false, einheit: false }));
-    setFelder((f) => ({ ...f, einheit: p.einheit, verfahren: p.verfahren, fristnatur: p.fristnatur, ...(p.laenge != null ? { laenge: p.laenge } : {}) }));
+    setForm((f) => ({ ...f, ...vorgabe(p) }));
     setErstreckungAn(false);
   };
+  const [letzteWahl, setLetzteWahl] = useState(wahl); // beim Öffnen steht die Vorlage schon im Link
+  if (wahl !== letzteWahl) {
+    setLetzteWahl(wahl);
+    const p = PRESETS.find((x) => wahl?.key === `zpo:${x.key}`);
+    if (p) ladePreset(p);
+  }
 
   // Live-Berechnung
   const eingabe: ZpoInput = { ...form, erstreckung: erstreckungAn && form.fristnatur === 'gerichtlich' ? erstreckung : undefined };
@@ -187,18 +153,16 @@ export function ZpoFristenForm({ live, vergleich }: {
   // (BGer-Beschwerde in Schiedssachen) rechnen nach Art. 44–46 BGG über die
   // BGG-Engine — Feiertage am Wohnsitz/Sitz der Partei oder ihrer Vertretung
   // (Art. 45 Abs. 2 BGG), nicht am Gerichtsort (Art. 142 Abs. 3 ZPO). Die
-  // ZPO-Engine bleibt unberührt (§1/§4: getrennte Regeln). Massgeblich ist das
-  // GEWÄHLTE Preset (nicht nur `presetPasst`): auch mit geänderter Länge bleibt
-  // es eine BGG-Frist; ein Phasen-/Presetwechsel setzt presetKey zurück und
-  // damit auf die ZPO-Rechnung (`bggPreset` oben).
-  // RL-20/F1-04: Presets ohne Art.-145-Abs.-3-Hinweisregel (Arrestprosekution)
-  // — nur solange die Verfahrensart des Presets gewählt ist.
-  const hinweispflichtEntfaellt = aktPreset?.hinweispflichtEntfaellt === true && form.verfahren === aktPreset.verfahren;
+  // ZPO-Engine bleibt unberührt (§1/§4: getrennte Regeln). Das Gesetz ist ein
+  // eigener Feldwert (`engine`, sichtbar unter «Verfahrensart»): auch mit
+  // geänderter Länge bleibt es eine BGG-Frist.
+  // RL-20/F1-04: Presets ohne Art.-145-Abs.-3-Hinweisregel (Arrestprosekution).
+  const hinweispflichtEntfaellt = aktPreset?.hinweispflichtEntfaellt === true;
   let ergebnis: ZpoErgebnis | null = null;
   let bggErgebnis: BvFristResult | null = null;
   if (fehler.length === 0) {
     try {
-      if (bggPreset) {
+      if (bgg) {
         bggErgebnis = berechneBggVwvgFrist({ regime: 'bgg', ereignis: form.ereignis, einheit: form.einheit, laenge: form.laenge, kanton: form.kanton });
       } else {
         ergebnis = berechneFrist(hinweispflichtEntfaellt ? { ...eingabe, hinweispflichtEntfaellt: true } : eingabe);
@@ -218,13 +182,8 @@ export function ZpoFristenForm({ live, vergleich }: {
   };
 
   // ── Kalender-Titel (.ics): Preset-Label nur, solange die Form-Werte dem
-  //    Preset noch entsprechen — presetKey überlebt manuelle Änderungen, der
-  //    Eintrag darf dann nicht mehr «Berufung» heissen (§8). Reine Beschriftung (§3).
-  const presetPasst = !!aktPreset && form.einheit === aktPreset.einheit
-    && form.verfahren === aktPreset.verfahren
-    && form.fristnatur === aktPreset.fristnatur
-    && (aktPreset.laenge == null || form.laenge === aktPreset.laenge);
-  const icsTitel = presetPasst
+  //    Preset entsprechen (§8). Reine Beschriftung (§3).
+  const icsTitel = aktPreset
     ? `Fristende – ${aktPreset.label} (${aktPreset.norm})`
     : `Fristende ZPO – ${form.laenge} ${EINHEITEN.find((e) => e.code === form.einheit)?.label}`;
 
@@ -260,7 +219,7 @@ export function ZpoFristenForm({ live, vergleich }: {
       {/* Verfahrensphase */}
       <div className="space-y-2">
         <GruppenTitel>Verfahrensphase wählen</GruppenTitel>
-        <Tabs items={PHASEN.map((p) => ({ code: p.code, label: p.label }))} value={phase} onChange={(c) => { setPhase(c); setPresetKey(''); setPresetHinweis(null); }} mode="pressed" ariaLabel="Verfahrensphase" />
+        <Tabs items={PHASEN.map((p) => ({ code: p.code, label: p.label }))} value={phase} onChange={(c) => { setPhase(c); setPresetKey(''); }} mode="pressed" ariaLabel="Verfahrensphase" />
       </div>
 
       {/* R9-2 (6.9.2026): `role="status"`, nicht `role="alert"`. Die Meldung
@@ -276,24 +235,16 @@ export function ZpoFristenForm({ live, vergleich }: {
         </div>
       ) : (
       <>
-      {vergleich?.({
-        regime: bggPreset ? 'Bundesgericht (BGG)' : `Zivilprozess (ZPO)${aktVerfahren.stillstand ? '' : `, ${aktVerfahren.label}`}`,
-        start: form.ereignis, dauer: form, kanton: form.kanton, endeISO: (bggErgebnis ?? ergebnis)?.diesAdQuemISO,
-        zusaetzlich: [
-          ...(form.zustellart === 'gewoehnliche_post' ? ['Zustellart «Gewöhnliche Post»'] : []),
-          ...(form.modus === 'mindermeinung' && !istTagesfrist ? ['Berechnungsmodus «Mindermeinung»'] : []),
-        ],
-      })}
       {/* Frist-Preset */}
       <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4 items-end', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4 items-end')}>
         <Field label="Frist-Vorlage" hint="Setzt Länge, Verfahren, Stillstand und Erstreckbarkeit automatisch">
-          <select value={presetKey} onChange={(e) => { const p = PRESETS.find((x) => x.key === e.target.value); if (p) ladePreset(p); else setPresetKey(''); }} className={inputCls}>
+          <select value={aktPreset?.key ?? ''} onChange={(e) => { const p = PRESETS.find((x) => x.key === e.target.value); if (p) ladePreset(p); else setPresetKey(''); }} className={inputCls}>
             <option value="">– Vorlage wählen (oder manuell unten) –</option>
             {presetsDerPhase.map((p) => <option key={p.key} value={p.key}>{p.label} · {p.norm}</option>)}
           </select>
         </Field>
-        {hinweisText && (
-          <div className="lc-notice"><p className="text-body-s text-ink-600">{hinweisText}</p></div>
+        {aktPreset?.hinweis && (
+          <div className="lc-notice"><p className="text-body-s text-ink-600">{aktPreset.hinweis}</p></div>
         )}
       </div>
 
@@ -324,8 +275,10 @@ export function ZpoFristenForm({ live, vergleich }: {
           </Field>
         </div>
 
-        <Field label="Verfahrensart" hint={`Fristenstillstand: ${aktVerfahren.stillstand ? 'gilt' : 'gilt nicht'} (Art. 145 Abs. 2 ZPO)`}>
-          <select value={form.verfahren} onChange={(e) => set('verfahren', e.target.value as ZpoVerfahren)} className={inputCls}>
+        <Field label="Verfahrensart" hint={bgg ? 'Gerechnet nach Art. 44–46 BGG' : `Fristenstillstand: ${aktVerfahren.stillstand ? 'gilt' : 'gilt nicht'} (Art. 145 Abs. 2 ZPO)`}>
+          <select value={bgg ? 'bgg' : form.verfahren} className={inputCls}
+            onChange={(e) => { if (e.target.value !== 'bgg') setForm((f) => ({ ...f, engine: 'zpo', verfahren: e.target.value as ZpoVerfahren })); }}>
+            {bgg && <option value="bgg">Bundesgericht (BGG)</option>}
             {VERFAHREN.map((v) => <option key={v.code} value={v.code}>{v.label}</option>)}
           </select>
         </Field>
@@ -341,8 +294,8 @@ export function ZpoFristenForm({ live, vergleich }: {
           </Field>
         )}
 
-        <Field label={bggPreset ? 'Wohnsitz/Sitz der Partei oder ihrer Vertretung (Kanton)' : 'Gerichtsort (Kanton)'}
-          hint={bggPreset ? 'Massgeblich für Feiertage (Art. 45 Abs. 2 BGG) – nicht der Gerichtsort' : 'Sitz des Gerichts – massgeblich für Feiertage (Art. 142 Abs. 3)'}>
+        <Field label={bgg ? 'Wohnsitz/Sitz der Partei oder ihrer Vertretung (Kanton)' : 'Gerichtsort (Kanton)'}
+          hint={bgg ? 'Massgeblich für Feiertage (Art. 45 Abs. 2 BGG) – nicht der Gerichtsort' : 'Sitz des Gerichts – massgeblich für Feiertage (Art. 142 Abs. 3)'}>
           <select value={form.kanton} onChange={(e) => set('kanton', e.target.value as Kanton)} className={inputCls}>
             {KANTONE.map((k) => <option key={k} value={k}>{k}</option>)}
           </select>
