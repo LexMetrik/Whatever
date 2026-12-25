@@ -123,6 +123,8 @@ export function VerjaehrungForm() {
   let ergebnis: VerjaehrungErgebnis | null;
   try { ergebnis = beginnRelativ && stichtag ? berechneVerjaehrung(input) : null; } catch { ergebnis = null; }
 
+  const abNeubeginn = `ab Neubeginn durch Unterbrechung (${datumOderStrich(ergebnis?.neubeginn?.abISO ?? '')})`;
+
   const eingaben: Record<string, string> = {
     'Anspruchstyp': R.label,
     [beginnLabel]: datumOderStrich(beginnRelativ),
@@ -276,16 +278,18 @@ export function VerjaehrungForm() {
           {/* Eckdaten – relative und absolute Frist getrennt; die massgebliche trägt das Badge */}
           <div className={hatAbsolut ? 'lc-kachelraster [--kacheln:4]' : 'lc-kachelraster'}>
             <FristKarte
-              label={hatAbsolut ? `Relative Frist – ${REGIME[regime].relativJahre} Jahre` : `Frist – ${REGIME[regime].relativJahre} Jahre`}
-              sub={`ab ${beginnLabel}`}
+              label={ergebnis.neubeginn?.stetsZehnJahre ? 'Neue Frist – 10 Jahre (Art. 137 Abs. 2)'
+                : hatAbsolut ? `Relative Frist – ${REGIME[regime].relativJahre} Jahre` : `Frist – ${REGIME[regime].relativJahre} Jahre`}
+              sub={ergebnis.neubeginn && ergebnis.neubeginn.abISO > beginnRelativ ? abNeubeginn : `ab ${beginnLabel}`}
               wert={ergebnis.relativEndeISO ? datumOderStrich(ergebnis.relativEndeISO) : 'steht still (Art. 138 Abs. 1)'}
               massgeblich={hatAbsolut && ergebnis.massgeblicheFrist === 'relativ'}
             />
-            {hatAbsolut && (
+            {hatAbsolut && !ergebnis.neubeginn?.stetsZehnJahre && (
               <FristKarte
                 label={`Absolute Frist – ${REGIME[regime].absolutJahre} Jahre`}
-                sub={`ab ${absolutLabel}`}
-                wert={ergebnis.absolutEndeISO ? datumOderStrich(ergebnis.absolutEndeISO) : '–'}
+                sub={ergebnis.neubeginn && ergebnis.neubeginn.abISO > beginnAbsolut ? abNeubeginn : `ab ${absolutLabel}`}
+                wert={ergebnis.absolutEndeISO ? datumOderStrich(ergebnis.absolutEndeISO)
+                  : ergebnis.relativEndeISO || ergebnis.status !== 'ok' ? '–' : 'steht still (Art. 138 Abs. 1)'}
                 massgeblich={ergebnis.massgeblicheFrist === 'absolut'}
               />
             )}
@@ -302,7 +306,7 @@ export function VerjaehrungForm() {
                     // F5-03 (RL-14): Verjährung eingetreten, Einrede aber durch Verzicht ausgeschlossen — kein Rot.
                     ? <span className="text-warn-700"><NormText text={`verjährt – Einrede durch Verzicht bis ${datumOderStrich(ergebnis.verzichtBisISO)} ausgeschlossen (Art. 141 OR)`} /></span>
                   : ergebnis.verjaehrtAmStichtag
-                    ? <span className="text-danger-700"><NormText text={`verjährt (Einrede, Art. 142 OR)`} /></span>
+                    ? <span className="text-danger-700"><NormText text={ergebnis.verdiktOffen ? 'verjährt – nicht geklärt, siehe Ergebnis' : 'verjährt (Einrede, Art. 142 OR)'} /></span>
                     : <span className="text-ok-text">nicht verjährt</span>}
               </p>
             </div>
