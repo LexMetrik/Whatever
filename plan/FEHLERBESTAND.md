@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 105 | 25 | 0 | 130 |
+| 5 Rechner und Vorlagen | 104 | 25 | 0 | 129 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **248** | **113** | **37** | **398** |
+| **gesamt** | **247** | **113** | **37** | **397** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (130 Zeilen)
+## 5 · Rechner und Vorlagen (129 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -259,7 +259,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-39 | R | Kommentar «Voll-Diff gegen 1.1.2022 unverändert» in GebV-Rechner nicht nachgerechnet | gebvKosten.ts:10 | unklar | – | 2026-09-24-gebvkosten-ts-10-voll-diff-gegen-1-1-2022-rechner-tatbestaen |
 | RV-42 | R | Mietvertrag-Vorlage: kein Golden für Untermiete/Mindestdauer; \b ignoriert Umlaute; Regex ohne Wortgrenze (latent) | Vermieterkündigung | ja | – | 2026-09-24-mietvertrag-vorlage-kein-golden-fall-fuer-untermiete-versich |
 | RV-43 | R | Rechner Q8-01: Feiertags-Label Partei/Vertretung in versch. Kantonen nur Hinweis, SchKG-Label offen | Q8-01 | unklar | – | 2026-09-24-q8-01-in-knappen-varianten-startseite-zeile-nicht-umgesetzt |
-| RV-44 | R | Sperrfristen zeigt Hemmungsfenster 30.08.-30.09., rechnet aber ab 31.8. | Monatsende mit Uhrzeit | ja | – | 2026-09-24-sperrfristen-anzeige-hemmungsfenster-30-08-30-09-obwohl-ab-3 |
 | RV-46 | R | Verjährungsverzicht im Rechner: drei Auslegungsfragen (Dauer fehlt/0/nach Eintritt); Empfehlung so belassen | Art. 141 OR | ja | ja (wartet auf David) | 2026-09-24-verjaehrungsverzicht-im-rechner-drei-auslegungsfragen-rl-14 |
 | RV-47 | R | Verjährungsverzicht-Vorlage ohne Gate gegen Verzicht vor Verjährungsbeginn; Schaltjahr-Grenze per String | Art. 141 Abs. 1 OR; 2038-02-29 | ja | – | 2026-09-24-verjaehrungsverzicht-vorlage-kein-gate-gegen-verzicht-vor-ve |
 | RV-48 | R | Verzugszins-Engine nennt immer alle 7 Normverweise, auch Art. 104 Abs. 2/3 bei gesetzlichem Zins | Verzugszins | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-24-verzugszins-engine-liefert-immer-alle-sieben-normverweise-au |
