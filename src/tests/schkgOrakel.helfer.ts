@@ -51,12 +51,13 @@ function zaehle(f: Fall, anker: number, beginnKalender: number, ruhen: boolean):
   let erster = 0;
   for (let rest = dauer; rest > 0;) {
     tag++;
-    if ((ruhen && zeit(GF, tag)) || zeit(hem, tag)) continue;
-    rest--;
+    if (ruhen && zeit(GF, tag)) continue;
     erster ||= tag;
+    if (zeit(hem, tag)) continue;
+    rest--;
   }
-  const verschobenDurchHemmung = !!zeit(hem, anker + 1);
-  const beginn = f.einheit === 'tage' || verschobenDurchHemmung ? erster : beginnKalender;
+  // Die Hemmung hält die Frist an, sie verschiebt ihren Beginn nicht (Art. 88 Abs. 2 SchKG).
+  const beginn = f.einheit === 'tage' ? erster : beginnKalender;
   if (f.fristnatur === 'wartefrist') {
     // Frühester Handlungstag: Tag nach dem Ablauf, auf einen Werktag gelegt.
     tag++;

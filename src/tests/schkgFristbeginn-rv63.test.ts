@@ -51,7 +51,7 @@ describe('Hemmung (Art. 88 Abs. 2 SchKG) zählt erst ab dem ersten Lauftag', () 
   it('ZB 8.4.2026, Verfahren 10.4.–30.6.: 79 Tage (13.4.–30.6.) → 30.6.2027, nicht 1.7.2027', () => {
     const r = rechne({ hemmungVon: '2026-04-10', hemmungBis: '2026-06-30' });
     expect(r.diesAdQuem).toBe('30.06.2027');
-    expect(r.diesAQuo).toBe('01.07.2026'); // der Lauf beginnt erst nach dem Verfahren
+    expect(r.diesAQuo).toBe('13.04.2026'); // die Hemmung hält an, sie verschiebt den Beginn nicht
   });
 });
 
@@ -63,7 +63,12 @@ describe('Jahresfrist im ZPO-Stillstand (Art. 86 SchKG): sicheres Datum, andere 
     expect(r.warnungen.find((w) => w.includes('umstritten'))).toContain('29.04.2027');
   });
   it('fällt das Ende in den Stillstand, endet die Frist erst danach (20.7.2027 → 16.8.2027)', () => {
-    expect(rechne({ ...klage, ereignis: '2026-07-20', fristnatur: 'klagefrist' }).diesAdQuem).toBe('16.08.2027');
+    const r = rechne({ ...klage, ereignis: '2026-07-20', fristnatur: 'klagefrist' });
+    // Zahlung ist keine Zustellung (Art. 146 Abs. 1 ZPO): sicher ist die Zählung ab dem Zahlungstag;
+    // der Beginn nach der anderen Zählweise steht im Hinweis.
+    expect([r.diesAQuo, r.diesAdQuem]).toEqual(['20.07.2026', '16.08.2027']);
+    expect(r.warnungen.find((w) => w.includes('umstritten'))).toContain('Fristbeginn 16.08.2026');
+    expect(r.rechenweg.flatMap((s) => s.normen ?? []).map((n) => n.artikel)).not.toContain('Art. 146 Abs. 1 ZPO');
   });
 });
 

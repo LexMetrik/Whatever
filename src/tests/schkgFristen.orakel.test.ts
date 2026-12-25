@@ -23,8 +23,10 @@ describe('SchKG-Fristen gegen das Tages-Orakel', () => {
       const ist = berechneSchkgFrist(eingabe(f));
       const text = ist.warnungen.join(' ');
       const offen = soll.andere.every((a) => text.includes(a.split('-').reverse().join('.')));
-      if (ist.diesAQuoISO !== soll.beginn || ist.diesAdQuemISO !== soll.ende || !offen) {
-        falsch.push(`${JSON.stringify(f)} ist ${ist.diesAQuoISO}/${ist.diesAdQuemISO} soll ${soll.beginn}/${soll.ende} offen=${offen}`);
+      // Rechenweg und Kachel nennen denselben Fristbeginn.
+      const gleich = ist.rechenweg.some((s) => s.beschreibung.startsWith('Schritt 2 ') && s.zwischenergebnis.includes(`(dies a quo): ${ist.diesAQuo}`));
+      if (!gleich || ist.diesAQuoISO !== soll.beginn || ist.diesAdQuemISO !== soll.ende || !offen) {
+        falsch.push(`${JSON.stringify(f)} ist ${ist.diesAQuoISO}/${ist.diesAdQuemISO} soll ${soll.beginn}/${soll.ende} offen=${offen} gleich=${gleich}`);
       }
     }
     expect(n).toBeGreaterThan(1200);

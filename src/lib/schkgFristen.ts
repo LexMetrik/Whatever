@@ -292,7 +292,9 @@ export function spaetestesFristende(input: SchkgInput): Date {
 //     BK Art. 146 N 6b ab dem letzten Stillstandstag (15.8. → 15.9.).
 // (2) Jahresfrist (Rückforderungsklage, Art. 86 SchKG): Ob die Gerichtsferien sie
 //     verlängern (rund 63 Tage je Jahr), ist umstritten (BK Art. 145 N 8, Art. 146
-//     N 6b); unbestritten ist nur, dass sie nicht IM Stillstand endet.
+//     N 6b); unbestritten ist nur, dass sie nicht IM Stillstand endet. Ohne
+//     Verlängerung zählt auch der Beginn ab dem Ereignis: Art. 146 Abs. 1 ZPO
+//     betrifft Zustellungen, Art. 86 SchKG die Zahlung (früheres = sicheres Datum).
 function berechneZpoKalenderfrist(input: SchkgInput): SchkgErgebnis {
   const lesarten: { r: SchkgErgebnis; text: string }[] = [
     { r: berechneLesart(input, 'ferienende').r, text: 'mit Stillstand, gezählt ab dem Ereignistag' },
@@ -314,7 +316,7 @@ function berechneZpoKalenderfrist(input: SchkgInput): SchkgErgebnis {
         ? 'Ob der Stillstand der ZPO auch Jahresfristen verlängert, ist umstritten. '
         : 'Bei Zustellung während des Stillstands ist die Zählweise der Monatsfrist nicht einheitlich. ') +
         `Ausgewiesen ist das ${spaeter ? 'spätere' : 'frühere'}, sichere Datum ${haupt.r.diesAdQuem} (${haupt.text}). ` +
-        `Andere Zählweise${andere.length > 1 ? 'n' : ''}: ${andere.map((l) => `${l.r.diesAdQuem} (${l.text})`).join('; ')}.`,
+        `Andere Zählweise${andere.length > 1 ? 'n' : ''}: ${andere.map((l) => `${l.r.diesAdQuem} (${l.text}${l.r.diesAQuo === haupt.r.diesAQuo ? '' : `; Fristbeginn ${l.r.diesAQuo}`})`).join('; ')}.`,
     );
   }
   return haupt.r;
@@ -386,7 +388,7 @@ function berechneLesart(
   // Schritt 2 – Fristende provisorisch
   // `ersterLauftag` = erster Tag, der zur Frist zählt; `diesAQuo` = angezeigter Fristbeginn.
   let diesAQuo: Date;
-  let ersterLauftag: Date;
+  let ersterLauftag: Date; // Untergrenze der Hemmung (Schritt 2b); die Hemmung verschiebt den Fristbeginn nicht
   let endeProvisorisch: Date;
 
   if (input.einheit === 'tage') {
@@ -425,8 +427,9 @@ function berechneLesart(
         (+r.diesAQuo !== +diesAQuo ? `Gezählt wird ab dem ${fmt(r.diesAQuo)} (letzter Tag vor dem Fristbeginn). ` : '') +
         `Rechnerisches Ende (vor Endnormalisierung): ${fmt(endeProvisorisch)}.` +
         (r.verlaengerungTage > 0 ? ` Darin enthalten: ${r.verlaengerungTage} Stillstandstage (ZPO-Ruhen).` : '') +
-        (lesart === 'ohne_ruhen' ? ' Stillstandstage sind nicht dazugezählt (umstritten, siehe Hinweis).' : ''),
-      normen: modus !== 'zpo_stillstand' ? [N_142_2] : zpoStillstandBei ? [N_142_2, N_145_1, N_146_1] : [N_142_2, N_145_1],
+        (lesart === 'ohne_ruhen' ? ` Stillstandstage sind nicht dazugezählt${zpoStillstandBei ? ', auch nicht am Anfang: Der Ereignistag liegt im Stillstand, gezählt wird trotzdem ab ihm' : ''} (umstritten, siehe Hinweis).` : ''),
+      normen: modus !== 'zpo_stillstand' ? [N_142_2]
+        : zpoStillstandBei && lesart !== 'ohne_ruhen' ? [N_142_2, N_145_1, N_146_1] : [N_142_2, N_145_1],
     });
   }
 
@@ -457,8 +460,6 @@ function berechneLesart(
     hemmungGewirkt = true;
     const tage = differenceInCalendarDays(hb, von) + 1;
     endeProvisorisch = addDays(endeProvisorisch, tage);
-    // Steht die Frist schon am ersten Lauftag still, beginnt sie erst nach dem Verfahren.
-    if (+von === +ersterLauftag) { ersterLauftag = addDays(hb, 1); diesAQuo = ersterLauftag; }
     if (!hText) {
       rechenweg.push({
         beschreibung: 'Schritt 2b – Stillstand der Verwirkungsfrist (Hemmung)',
