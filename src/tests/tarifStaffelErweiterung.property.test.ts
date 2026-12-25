@@ -55,7 +55,9 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
     const o = r as { basisRundung?: unknown; ergebnisRundung?: unknown; streitwertFaktor?: unknown };
     // RV-21: der Richtpunkt (`interpoliert`, TG AnwT § 5 Abs. 2) ist ebenfalls eine RL-27-Option (je Band)
     const interpoliert = r.typ === 'staffel_rahmen' && r.baender.some((b) => b.interpoliert);
-    return interpoliert || o.basisRundung !== undefined || o.ergebnisRundung !== undefined || o.streitwertFaktor !== undefined;
+    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): RV-18-Rest, Prozentzuschlag auf die feste Obergrenze (SO, BL)
+    const zuschlag = r.typ === 'staffel_rahmen' && r.baender.some((b) => b.maxZuschlagProzent !== undefined);
+    return interpoliert || zuschlag || o.basisRundung !== undefined || o.ergebnisRundung !== undefined || o.streitwertFaktor !== undefined;
   };
   const OHNE_OPTION = KORPUS.filter((r) => !hatOption(r));
   /** Alle gesetzten Optionen einer Regel als Text (Teil des Inventars). */
@@ -67,6 +69,7 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
       o.ergebnisRundung && `ergebnis ${o.ergebnisRundung.richtung} ${o.ergebnisRundung.schrittChf}`,
       o.streitwertFaktor !== undefined && `faktor ${JSON.stringify(o.streitwertFaktor)}`,
       baender.length > 0 && `interpoliert bis ${baender.join('/')}`,
+      ...(r.typ === 'staffel_rahmen' ? r.baender.filter((b) => b.maxZuschlagProzent !== undefined).map((b) => `Obergrenze ${b.maxChf} plus ${b.maxZuschlagProzent} % ab Band ${b.grenzeChf}`) : []),
     ].filter(Boolean).join(' + ');
   };
 
@@ -131,6 +134,9 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
         `rahmen: faktor {"stufen":[{"ueberChf":50000,"faktor":2},{"ueberChf":100000,"faktor":3},{"ueberChf":250000,"faktor":3}],"jeWeitereChf":250000,"plusFaktor":1,"stufenZaehlung":"angefangen","seite":"bis"${k === 'AI' ? ',"hoechstChf":360000' : ''}}`])),
       // RV-21: TG AnwT § 5 Abs. 2 «nach dem Streitwert interpoliert»; oberstes Band offen, ohne Richtpunkt
       'parteientschaedigung.PARTEIENTSCHAEDIGUNG.TG': 'staffel_rahmen: interpoliert bis 2000/5000/10000/30000/100000/500000/2000000',
+      // RV-18-Rest: SO § 145 Abs. 2 GT (über 1 Mio), BL § 7 Abs. 1 Tarifordnung (über 2 Mio)
+      'gerichtskosten.GERICHTSKOSTEN.SO': 'staffel_rahmen: Obergrenze 50000 plus 1 % ab Band Infinity',
+      'parteientschaedigung.PARTEIENTSCHAEDIGUNG.BL': 'staffel_rahmen: Obergrenze 75000 plus 2 % ab Band Infinity',
     });
   });
 

@@ -47,7 +47,8 @@ describe('RV-21 Richtpunkt TG sichtbar', () => {
   it('skaliert (summarisch, Rechtsmittel): weder Zahl noch Satz, auch nicht im Engine-Hinweis', () => {
     const faelle: [string, Partial<ProzesskostenEingabe>, string][] = [
       ['&vf=summarisch', { verfahren: 'summarisch' }, "CHF 500 – CHF 6'000"],
-      ['&in=rechtsmittel', { instanz: 'rechtsmittel' }, "CHF 1'665 – CHF 6'670"],
+      // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): 1/3–2/3 genau statt 0,333–0,667
+      ['&in=rechtsmittel', { instanz: 'rechtsmittel' }, "CHF 1'667 – CHF 6'667"],
     ];
     for (const [q, e, rahmen] of faelle) {
       const erg = rechne(e).parteientschaedigung.ergebnis!;
@@ -63,7 +64,13 @@ describe('RV-21 Richtpunkt TG sichtbar', () => {
 
   it('Tarifhinweis sagt nur dort «interpoliert», wo ein Richtpunkt steht (H6)', () => {
     expect(karte('?kt=TG&sw=50000&ph=entscheid')).toContain('Grundhonorar innerhalb des Rahmens nach dem Streitwert interpoliert (§ 5 Abs. 2');
-    for (const q of ['sw=50000&ph=entscheid&vf=summarisch', 'sw=50000&ph=entscheid&in=rechtsmittel', 'sw=50000&ph=schlichtung', 'sw=3000000&ph=entscheid', 'nv=1&ph=entscheid']) {
+    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): summarisch und Rechtsmittel nennen seither den Anteil am interpolierten
+    // Grundhonorar in Franken (§§ 5, 6, 11 AnwT); der Satz zum Rahmen selbst bleibt dort weg.
+    for (const q of ['sw=50000&ph=entscheid&vf=summarisch', 'sw=50000&ph=entscheid&in=rechtsmittel']) {
+      expect(karte(`?kt=TG&${q}`), q).toContain('das nach dem Streitwert interpoliert wird (§ 5 Abs. 2 AnwT)');
+      expect(karte(`?kt=TG&${q}`), q).not.toContain('Grundhonorar innerhalb des Rahmens');
+    }
+    for (const q of ['sw=50000&ph=schlichtung', 'sw=3000000&ph=entscheid', 'nv=1&ph=entscheid']) {
       const t = karte(`?kt=TG&${q}`);
       expect(t, q).toContain('RB 176.31');
       expect(t, q).not.toContain('interpoliert');
