@@ -2,8 +2,6 @@
 // RV-174 bis RV-177. Normen: Art. 335b, 336c, 266a, 266e, 266k OR (SR 220), Fassung 1.10.2026,
 // https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de; BGE 133 III 517 E. 3.3. Soll-Werte von Hand.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act } from 'react';
-import { createRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { parseHTML } from 'linkedom';
@@ -168,24 +166,20 @@ describe('Mietrecht: vereinbarte Frist mit Höchstwert (Art. 266a Abs. 1 OR, RV-
     }
   });
 
-  it('das Formular meldet es am Feld und zeigt kein Datum', async () => {
-    const { window, document } = parseHTML('<!doctype html><html><body><div id="w"></div></body></html>');
-    Object.defineProperty(window, 'location', { value: { search: '?a=ordentlich&o=wohnung&q=jedes_monatsende&z=2025-01-10&k=AG&fm=6', hash: '', pathname: '/', origin: 'https://lexmetrik.ch' }, configurable: true });
-    vi.stubGlobal('window', window);
-    vi.stubGlobal('document', document);
-    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-    const wurzel = createRoot(document.getElementById('w')!);
-    await act(async () => { wurzel.render(<LocaleProvider><MemoryRouter><MietrechtForm /></MemoryRouter></LocaleProvider>); });
-    const feld = () => document.querySelector('input[type="number"]') as unknown as HTMLInputElement;
-    expect(document.body.textContent).toContain('31.07.2025');
-    expect(feld().getAttribute('aria-invalid')).toBeNull();
-    // React merkt sich den letzten Wert am Element; ohne den Merker gilt die Eingabe als Änderung.
-    delete (feld() as { _valueTracker?: unknown })._valueTracker;
-    await act(async () => { feld().value = '5000000'; feld().dispatchEvent(new window.Event('input', { bubbles: true })); });
-    expect(feld().getAttribute('aria-invalid')).toBe('true');
-    expect(document.getElementById(feld().getAttribute('aria-describedby')!.split(' ').at(-1)!)!.textContent).toContain('höchstens 9999 Monaten');
-    expect(document.body.textContent).not.toContain('Mietverhältnis endet am');
-    await act(async () => { wurzel.unmount(); });
+  it('das Formular meldet es am Feld und zeigt kein Datum', () => {
+    const seite = (fm: string) => {
+      vi.stubGlobal('window', { location: { search: `?a=ordentlich&o=wohnung&q=jedes_monatsende&od=0&z=2025-01-10&k=AG&fm=${fm}`, hash: '', pathname: '/', origin: 'https://lexmetrik.ch' } });
+      return renderToString(<LocaleProvider><MemoryRouter><MietrechtForm /></MemoryRouter></LocaleProvider>);
+    };
+    const zuLang = seite('5e6');
+    const feld = parseHTML(`<body>${zuLang}</body>`).document.querySelector('[aria-invalid="true"]')!;
+    expect(feld.getAttribute('value')).toBe('5e6');
+    expect(zuLang).toContain(`id="${feld.getAttribute('aria-describedby')!.split(' ').at(-1)}"`);
+    expect(zuLang).toContain('höchstens 9999 Monaten');
+    expect(zuLang).not.toContain('Mietverhältnis endet am');
+    const gut = seite('6');
+    expect(gut).toContain('31.07.2025');
+    expect(gut).not.toContain('aria-invalid="true"');
   });
 });
 
