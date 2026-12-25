@@ -74,7 +74,7 @@ umgesetzt» war veraltet und hätte neue Sessions in Doppelbau-Risiko geführt.
 
 | Parameter | Rhythmus | Quelle |
 |---|---|---|
-| Hypothekarischer Referenzzinssatz (akt. 1,25 %) | quartalsweise (nächste Bekanntgabe 1.9.2026) | BWO |
+| Hypothekarischer Referenzzinssatz (akt. 1,25 %) | quartalsweise (nächste Bekanntgabe 1.3.2027) | BWO |
 | Verzugs-/Vergütungszins Bund (VSt/dBSt/MWST, akt. 4,0 %) | jährlich | EFD-VO SR 631.014 |
 | AHV/IV/EO-Sätze & Mindestbeitrag | jährlich | BSV |
 | BVV-2-Mindestzins (Vorsorgeausgleich-Aufzinsung) | jährlich | BSV |
