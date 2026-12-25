@@ -24,11 +24,12 @@ import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { KANTONE } from '../../lib/kantone';
 import { permalinkKodieren } from '../../lib/permalink';
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
+import { useAdresseOhneErgebnis } from '../../hooks/useAdresseOhneErgebnis';
 import { ALLG_HILFE_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import type { PresetIndexEintrag } from '../../lib/presetIndex';
-import { KANTON_ANKNUEPFUNG, vorlagePasst, type EinfacheFristEingaben } from './einfacheFristTexte';
+import { KANTON_ANKNUEPFUNG, regimeSatz, vorlagePasst, type EinfacheFristEingaben } from './einfacheFristTexte';
 
 // ─── Allgemeiner Fristenrechner (Free) – UI ─────────────────────────────────
 // Reine Darstellung; sämtliche Rechtsregeln liegen in lib/allgemeineFrist.ts.
@@ -222,8 +223,14 @@ export function AllgemeineFristForm({ oben, wahl }: {
       onClick={() => (vorlage?.key === v.key ? setGewaehlt(undefined) : ladeVorlage(v))}>{v.label}</button>
   );
 
+  const [obenRegime] = useState(oben?.ferien ?? null); // beim Öffnen; danach wirkt oben nicht mehr
+  const satz = regimeSatz(obenRegime, tab === 'zwischen' ? null : stpo ? 'stpo' : 'keine');
+  // Kein Link gibt ein leeres Datum oder eine ungültige Länge wieder: Dann nennt die Adresse nichts.
+  useAdresseOhneErgebnis((tab === 'frist' ? ergebnis : tab === 'rueckwaerts' ? rueckErgebnis : zwischen) ? null : '');
+
   return (
     <BeruehrtRahmen>
+    {satz && <p role="status" className="lc-notice text-body-s text-ink-600 mb-5">{satz}</p>}
     <div className="space-y-6 lc-rechner-spalten">
       <PflichtDisclaimer
         kurz={stpo

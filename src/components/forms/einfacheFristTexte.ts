@@ -113,3 +113,18 @@ export function icsTitelSchnellrechner(start: string, laenge: number, einheit: E
   const regimeWort = FERIEN_OPTIONEN.find((o) => o.code === ferien)?.label ?? ferien;
   return `Fristende – ${laenge} ${einheitWort} ab ${formatDatum(parseISO(start))} · ${regimeWort}`;
 }
+
+/** Regeln, nach denen ein Formular im Tagerechner gerade rechnet; `schkg_zpo` = SchKG-Formular mit ZPO-Stillstand. */
+export type RegimeUnten = 'keine' | 'stpo' | 'zpo' | 'bgg' | 'schkg' | 'schkg_zpo';
+const REGELN_UNTEN: Record<RegimeUnten, string> = {
+  keine: 'Art. 77/78 OR', stpo: 'StPO', zpo: 'ZPO', bgg: 'BGG', schkg: 'SchKG', schkg_zpo: 'SchKG mit dem Stillstand der ZPO',
+};
+/** Satz, solange das Formular nach anderen Regeln rechnet, als beim Öffnen oben gewählt waren (`null`: keine Wahl oben bzw.
+ *  unten rechnet nichts). Er nennt nur, was JETZT im Formular gilt, und bleibt darum nach jeder Änderung dort wahr. */
+export function regimeSatz(obenBeimOeffnen: Ferien | null, unten: RegimeUnten | null): string | null {
+  if (!obenBeimOeffnen || !unten || unten === obenBeimOeffnen || (unten === 'schkg_zpo' && obenBeimOeffnen === 'zpo')) return null;
+  const [dort, hier] = [KANTON_ANKNUEPFUNG[obenBeimOeffnen], unten === 'schkg_zpo' ? '' : KANTON_ANKNUEPFUNG[unten]];
+  return `Dieses Formular rechnet nach ${REGELN_UNTEN[unten]}, nicht nach dem Fristenregime `
+    + `«${FERIEN_OPTIONEN.find((o) => o.code === obenBeimOeffnen)!.label}», das beim Öffnen oben gewählt war; das Ergebnis kann abweichen.`
+    + (hier && dort && hier !== dort ? ` Der Kanton bedeutet hier: ${hier}; dort: ${dort}.` : '');
+}

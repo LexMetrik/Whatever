@@ -21,13 +21,14 @@ import { BegruendungSlot } from '../BegruendungSlot';
 import { fristbeginnZusatz } from '../../lib/begruendung';
 import { permalinkKodieren } from '../../lib/permalink';
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
+import { useAdresseOhneErgebnis } from '../../hooks/useAdresseOhneErgebnis';
 import { SCHKG_LINK_SPEC, type SchkgLink } from '../../lib/rechnerPermalinks';
 import { IcsExportButton } from '../IcsExportButton';
 import { FristenKalender } from '../FristenKalender';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import type { PresetIndexEintrag } from '../../lib/presetIndex';
-import { vorlagePasst, type EinfacheFristEingaben } from './einfacheFristTexte';
+import { regimeSatz, vorlagePasst, type EinfacheFristEingaben } from './einfacheFristTexte';
 
 
 const EINHEITEN: { code: SchkgEinheit; label: string }[] = [
@@ -263,8 +264,15 @@ export function SchkgFristenForm({ oben, wahl }: {
     disclaimer: SCHKG_DISCLAIMER,
   };
 
+  const [obenRegime] = useState(oben?.ferien ?? null); // beim Öffnen; danach wirkt oben nicht mehr
+  const satz = regimeSatz(obenRegime, istInfo ? null : form.modus === 'zpo_stillstand' ? 'schkg_zpo' : 'schkg');
+  // Ohne Datum oder gültige Länge gibt es keinen Link, der diesen Stand wiedergibt; alles andere trägt er samt Fehlermeldung.
+  const darstellbar = form.ereignis && (istDual || istInfo || (Number.isInteger(form.laenge) && form.laenge > 0));
+  useAdresseOhneErgebnis(fehler.length === 0 ? null : darstellbar ? schkgQuery() : '');
+
   return (
     <BeruehrtRahmen>
+    {satz && <p role="status" className="lc-notice text-body-s text-ink-600 mb-5">{satz}</p>}
     <div className="space-y-6 lc-rechner-spalten">
       {/* Pflicht-Disclaimer */}
       <PflichtDisclaimer kurz="Rechnerische Orientierung (Art. 31/56/63 SchKG, Schnittstelle Art. 145 ZPO). Betreibungsferien ≠ Gerichtsferien." text={SCHKG_DISCLAIMER} />

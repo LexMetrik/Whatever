@@ -8,6 +8,8 @@
 //  IV  Der Knopf und das Öffnen eines Reiters übernehmen genau die Werte, die oben stehen, ohne Vorlage.
 // Die Folgen laufen auf der echten Seite (linkedom); der Test liest nur die Anzeige und die Vorlagen-Tabellen.
 import { describe, expect, it } from 'vitest';
+import { act } from 'react';
+import { LIVE_SYNC_DEBOUNCE_MS } from '../lib/liveUrlSync';
 import { berechneAllgemeineFrist, type Einheit } from '../lib/allgemeineFrist';
 import { berechneFrist } from '../lib/zpoFristen';
 import { berechneSchkgFrist } from '../lib/schkgFristen';
@@ -80,30 +82,64 @@ describe('Übernahme von oben: beim Öffnen und mit dem Knopf, sonst nie', () =>
       expect([reiter(d), ...dauer(d)], String(ferien)).toEqual(['zpo', 12, 'tage']);
     }
   });
-  it('BGG/VwVG oben: Das Formular sagt, dass das Regime nicht mitkommt; ebenso beim Reiterwechsel, nie sonst', async () => {
-    // SO, 17.3.2026, 30 Tage: oben BGG 01.05., im ZPO-Formular 04.05. (1. Mai: SO kennt ihn nur nach ZPO/StPO/VRG).
+  it('Regime-Satz: nennt, was unten JETZT gilt, solange es vom Regime abweicht, das beim Öffnen oben stand', async () => {
+    // SO, 17.3.2026, 30 Tage: nach BGG 01.05., nach ZPO 04.05. (1. Mai: SO kennt ihn nur nach ZPO/StPO/VRG).
     const d = await seite();
     const satz = () => d.querySelector('p[role="status"]')?.textContent ?? '';
+    const [PARTEI, BGG, VWVG] = ['Wohnsitz/Sitz der Partei oder ihrer Vertretung', '«BGG-Stillstand (Bundesgericht)»', '«Verwaltungs-Stillstand (VwVG)»'];
+    const text = (regeln: string, regime: string, kanton = '') => `Dieses Formular rechnet nach ${regeln}, nicht nach dem Fristenregime ${regime}, `
+      + `das beim Öffnen oben gewählt war; das Ergebnis kann abweichen.${kanton && ` Der Kanton bedeutet hier: ${kanton}.`}`;
     await klick(d, REITER.zpo);
     await oben.start(d, '2026-03-17');
     await oben.laenge(d, 30);
     await oben.kanton(d, 'SO');
     await oben.regime(d, 'bgg');
-    expect(satz()).toBe('');
+    expect(satz()).toBe(''); // beim Öffnen stand oben noch keine Wahl
     await uebernimm(d);
-    expect(ende(d)).toBe('04.05.2026');
-    expect(satz()).toBe('Fristenregime «BGG-Stillstand (Bundesgericht)» von oben nicht übernommen: Dieses Formular beginnt mit den Regeln nach ZPO, '
-      + 'das Fristende kann abweichen. Der Kanton zählt hier als Gerichtsort, oben als Wohnsitz/Sitz der Partei oder ihrer Vertretung.');
+    const nachZpo = text('ZPO', BGG, `Gerichtsort; dort: ${PARTEI}`);
+    expect([ende(d), satz()]).toEqual(['04.05.2026', nachZpo]);
+    // Fund N1 der siebten Gegenprüfung: Die BGG-Vorlage macht den Satz gegenstandslos, das Feld «Verfahrensart» wieder wahr.
+    await klick(d, 'Schiedsverfahren');
+    await setze(feld.vorlage(d), 'schied_bger');
+    expect([ende(d), satz()]).toEqual(['01.05.2026', '']);
+    await setze(feld.verfahren(d), 'ordentlich');
+    expect([ende(d), satz()]).toEqual(['04.05.2026', nachZpo]);
+    await klick(d, 'Materielle Frist'); // rechnet nichts
+    expect(satz()).toBe('');
+    await klick(d, REITER.schkg);
+    expect(satz()).toBe(text('SchKG', BGG));
+    await setze(feld.modus(d), 'zpo_stillstand');
+    expect(satz()).toBe(text('SchKG mit dem Stillstand der ZPO', BGG));
+    await suche(d, PRESETS_SCHKG.find((p) => p.infoOnly)!.label);
+    expect(satz()).toBe('');
     await oben.regime(d, 'vwvg');
     await klick(d, REITER.allgemein);
-    expect(satz()).toContain('«Verwaltungs-Stillstand (VwVG)» von oben nicht übernommen: Dieses Formular beginnt mit den Regeln nach Art. 77/78 OR');
-    await suche(d, BGER); // das Regime kommt von der Vorlage
+    expect(satz()).toBe(text('Art. 77/78 OR', VWVG, `Erfüllungsort; dort: ${PARTEI}`));
+    await setze(feld.fristart(d), 'stpo');
+    expect(satz()).toBe(text('StPO', VWVG, `Wohnsitz/Sitz der Partei oder ihres Rechtsbeistands; dort: ${PARTEI}`));
+    await klick(d, 'Rückwärts (spätester Tag)'); // zählt nach OR
+    expect(satz()).toContain('rechnet nach Art. 77/78 OR, nicht');
+    await klick(d, 'Tage zwischen zwei Daten');
     expect(satz()).toBe('');
     await oben.regime(d, 'zpo');
     await uebernimm(d);
     expect([reiter(d), satz()]).toEqual(['zpo', '']);
     await klick(d, REITER.schkg);
-    expect(satz()).toContain('«Gerichtsferien (ZPO)» von oben nicht übernommen: Dieses Formular beginnt mit den Regeln nach SchKG');
+    expect(satz()).toBe(text('SchKG', '«Gerichtsferien (ZPO)»'));
+    await setze(feld.modus(d), 'zpo_stillstand');
+    expect(satz()).toBe('');
+  });
+  it('Regime-Satz auch, wenn die Vorlagen-Suche den Reiter wechselt: Datum und Kanton kommen dann ebenfalls von oben', async () => {
+    const d = await seite();
+    const satz = () => d.querySelector('p[role="status"]')?.textContent ?? '';
+    await oben.start(d, '2026-03-17');
+    await oben.kanton(d, 'SO');
+    await oben.regime(d, 'bgg');
+    await suche(d, BERUFUNG);
+    expect([reiter(d), wert(feld.kanton(d)), ende(d)]).toEqual(['zpo', 'SO', '04.05.2026']);
+    expect(satz()).toMatch(/^Dieses Formular rechnet nach ZPO, .* Der Kanton bedeutet hier: Gerichtsort; dort: Wohnsitz/);
+    await suche(d, BGER);
+    expect([ende(d), satz()]).toEqual(['01.05.2026', '']);
   });
   it('der Knopf beginnt neu: eigene Eingaben und Vorlage sind weg', async () => {
     const d = await seite();
@@ -162,6 +198,45 @@ describe('Übernahme von oben: beim Öffnen und mit dem Knopf, sonst nie', () =>
     }
     const d = await seite('?l=25&u=tage', '#zpo');
     expect([wert(feld.start(d)), ...dauer(d)]).toEqual([deutsch(HEUTE), 25, 'tage']);
+  });
+});
+
+describe('Adresse bei Fehlermeldung: nie der letzte gerechnete Stand', () => {
+  const warte = () => act(async () => { await new Promise((r) => setTimeout(r, LIVE_SYNC_DEBOUNCE_MS + 100)); });
+  const adresse = () => window.location.search;
+  it('leeres Datum oder ungültige Länge: Die Adresse nennt nichts, bis wieder ein Ergebnis dasteht', async () => {
+    for (const r of ['allgemein', 'zpo', 'schkg'] as const) {
+      const d = await seite();
+      if (r !== 'allgemein') await klick(d, REITER[r]);
+      for (const [f, falsch, gut] of [[feld.start, '31.02.2026', '17.03.2026'], [feld.laenge, '', '12']] as const) {
+        await setze(f(d), gut);
+        await warte();
+        expect(adresse(), r).toContain('2026-03-17');
+        await setze(f(d), falsch);
+        await warte();
+        expect([enden(d), adresse()], r).toEqual([[], '']);
+        await setze(f(d), gut);
+        await warte();
+        expect(adresse(), r).toContain('2026-03-17');
+      }
+    }
+    const d = await seite();
+    await klick(d, 'Tage zwischen zwei Daten');
+    await warte();
+    expect(adresse()).toContain('zv=');
+    await setze(daten(d)[0], '31.02.2026');
+    await warte();
+    expect(adresse()).toBe('');
+  });
+  it('SchKG, Hemmung ohne Daten: Die Adresse trägt den Haken, das Neuladen zeigt kein Ergebnis', async () => {
+    const d = await seite();
+    await klick(d, REITER.schkg);
+    await setze(feld.start(d), '17.03.2026');
+    await hake(hemmungsFeld(d)!, true);
+    await warte();
+    expect(adresse()).toMatch(/e=2026-03-17.*ha=1/);
+    const neu = await seite(adresse(), '#schkg');
+    expect([wert(feld.start(neu)), hemmungAn(neu), enden(neu)]).toEqual(['17.03.2026', true, []]);
   });
 });
 

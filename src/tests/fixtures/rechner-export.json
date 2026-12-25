@@ -208,8 +208,8 @@
     "folge": [
       "Aktenzeichen",
       "PDF {\"title\":\"Erbrechtliche Fristen (ZGB)\",\"fileBase\":\"Erb-Fristen\",\"domain\":\"erb-fristen\",\"sha\":\"12e8eed02df44e89\"}",
-      "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Fristende: 10.06.2026 (Mittwoch) – Ausschlagung – gesetzliche Erbin/gesetzlicher Erbe (3 Monate).\",\"dateiName\":\"Erb-Frist.ics\",\"endISO\":\"2026-06-10\",\"query\":\"?p=ausschlagung_gesetzlich&t=2026-03-10&w=1&k=ZH\",\"titel\":\"Fristende – Ausschlagung – gesetzliche Erbin/gesetzlicher Erbe (3 Monate)\"}",
-      "Teilen {\"query\":\"?p=ausschlagung_gesetzlich&t=2026-03-10&w=1&k=ZH\"}"
+      "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Fristende: 10.06.2026 (Mittwoch) – Ausschlagung – gesetzliche Erbin/gesetzlicher Erbe (3 Monate).\",\"dateiName\":\"Erb-Frist.ics\",\"endISO\":\"2026-06-10\",\"query\":\"?vl=ausschlagung_gesetzlich&t=2026-03-10&w=1&k=ZH\",\"titel\":\"Fristende – Ausschlagung – gesetzliche Erbin/gesetzlicher Erbe (3 Monate)\"}",
+      "Teilen {\"query\":\"?vl=ausschlagung_gesetzlich&t=2026-03-10&w=1&k=ZH\"}"
     ],
     "zeilen": [
       "PDF in «flex flex-wrap items-center gap-3»",

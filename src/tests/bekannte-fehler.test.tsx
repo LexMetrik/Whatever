@@ -13,6 +13,9 @@ import { LocaleProvider } from '../components/locale';
 import { RechnerInkassoStrecke } from '../pages/RechnerInkassoStrecke';
 import { RechnerKuendigung } from '../pages/RechnerKuendigung';
 import { RechnerMietrecht } from '../pages/RechnerMietrecht';
+import { RechnerZpo } from '../pages/RechnerZpo';
+import { RechnerSchkg } from '../pages/RechnerSchkg';
+import { RechnerErbFristen } from '../pages/RechnerErbFristen';
 import { RechnerTagerechner } from '../pages/RechnerTagerechner';
 import { RechnerTeuerung } from '../pages/RechnerTeuerung';
 import { RechnerVerjaehrung } from '../pages/RechnerVerjaehrung';
@@ -144,6 +147,20 @@ describe('WARNHINWEIS · echte Seiten (Vorgabewerte tragen schon ein Ergebnis)',
     const verj = seite(RechnerVerjaehrung, '/rechner/verjaehrung');
     expect(verj).toContain('id="lc-ergebnis');
     expect(verj).not.toContain(BEKANNTER_FEHLER_TITEL);
+  });
+
+  // RV-156: nur auf den Seiten mit «Ereignis-Fristen»; die im Tagerechner eingebetteten Formulare teilen sich die Adresse mit keinem Block.
+  it('RV-156: ZPO-, SchKG-, Erbfristen und Kündigung warnen vor dem Neuladen und nennen den Ausweg; der Tagerechner nicht', () => {
+    for (const [C, pfad] of [
+      [RechnerZpo, '/rechner/zpo-fristen'], [RechnerSchkg, '/rechner/schkg-fristen'], [RechnerErbFristen, '/rechner/erb-fristen'],
+      [RechnerKuendigung, '/rechner/kuendigung#kuendigung'],
+    ] as const) {
+      const html = seite(C, pfad);
+      expect(html, pfad).toContain('(RV-156)');
+      expect(html, pfad).toContain('mit «Link teilen» sichern');
+      expect(html.includes('Feiertagen des falschen Kantons'), pfad).toBe(C !== RechnerKuendigung); // dort fragt der Block keinen Kanton ab
+    }
+    for (const w of ['zpo-fristen', 'schkg-fristen']) expect(bekannteFehlerFuer(['tagerechner', w]).map((f) => f.fb)).not.toContain('RV-156');
   });
 
   it('Verzugszins, Inkasso-Strecke und Teuerung rechnen und tragen keinen Hinweis mehr (RV-29, RV-80 behoben)', () => {

@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 107 | 27 | 0 | 134 |
+| 5 Rechner und Vorlagen | 109 | 26 | 0 | 135 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 36 | 37 |
-| **gesamt** | **250** | **115** | **36** | **401** |
+| **gesamt** | **252** | **114** | **36** | **402** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (134 Zeilen)
+## 5 · Rechner und Vorlagen (135 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -357,7 +357,8 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-140 | R | Verzugszins und Inkasso-Strecke: Teilzahlung oder Satzänderung mit leerem oder unmöglichem Datum gab CHF 0.00 mit Status ok; jetzt Meldung am Feld, kein Betrag | 10'000 zu 5 %, Mahnung 10.3.2025, Stichtag 10.9.2025: 0.00 statt 252.05 (bis und mit Stichtag) | erledigt RECHTSLOGIK (PR folgt) | – | Gegenprüfung #1474, 25.12.2026 |
 | RV-149 | R | Kaution vor Bundesgericht: Rechner wendet Art. 99 ZPO an (Gründe, Ausschluss Datenschutz); es gilt Art. 62 Abs. 2 BGG (SR 173.110, Fassung 1.4.2026): kein fester Wohnsitz in der Schweiz oder nachweislich zahlungsunfähig | prozesskosten.ts, `berechneSicherheitsleistung` (kennt die Instanz nicht; Aufruf im Formular); ProzesskostenForm.tsx:123: Schlichtung bleibt bei Wechsel auf Bundesgericht gewählt | ja | – | Bau RV-28, 25.12.2026 |
 | RV-155 | R | Fristenrechner, Neuladen und geteilter Link: Der Parameter `p` (Frist-Vorlage) wurde beim Laden jeder Seite als Fenster-Layout entfernt, seit es das Layout gibt; auf main ergibt der Link einer Doppelfrist (Pfandverwertung Faustpfand, 7.3.2026) 17.03.2026 statt 08.04.2026/18.03.2027. Dazu trug der Link verborgene Zeiträume (Art. 188 Abs. 2 SchKG: 18.05. statt 20.04.2026) und die Hemmungs-Regel fehlte | usePaneLayout.ts, rechnerPermalinks.ts, SchkgFristenForm.tsx; auch Erbfristen (`p`) | ja (Fix in #1465, Gegenprüfung offen: Die Vorlage heisst im Link `vl`, altes `p` wird weiter gelesen und nur noch als Layout entfernt, wenn es Pfade trägt; Tests fristen-link-rundreise, fristen-altlinks, hash-adresse-b1) | – | GP Runde 6 und Bau 25.12.2026 #1465 |
-| RV-156 | N | Einzelseiten mit zwei Werkzeugen (ZPO- und SchKG-Fristen: Formular und «Ereignis-Fristen»): Haben beide ein Ergebnis, überschreiben sie die Adresse abwechselnd alle 0,4 s; nach F5 fehlt die Eingabe des einen, je nach Augenblick. «Link teilen» ist nicht betroffen | LinkTeilenButton.tsx, liveUrlSync.ts, EreignisFristen.tsx | ja (auf main nachgestellt; geteilter Baustein aller Rechner) | – | Bau 25.12.2026 #1465 |
+| RV-156 | R | Seiten mit Formular und Block «Ereignis-Fristen» (ZPO-Fristen, SchKG-Fristen, Erbfristen, Kündigung): Haben beide ein Ergebnis, überschreiben sie die Adresse abwechselnd alle 0,4 s. Steht beim Neuladen die Adresse des Blocks da, zeigt das Formular Beispieldatum und Vorgabewerte und, ausser bei der Kündigung, den Kanton des Blocks; wer nur das Datum neu eingibt, rechnet still mit dem fremden Kanton. Umgekehrt übernimmt der Block den Kanton des Formulars. «Link teilen» stimmt | LinkTeilenButton.tsx, liveUrlSync.ts, EreignisFristen.tsx; ZPO, Formular GE, Block SO, neu geladen, 17.3.2026, 30 Tage: 04.05. statt 01.05.2026 | ja (auf main nachgestellt; Warnhinweis an den vier Werkzeugen seit #1465; Behebung im geteilten Baustein als eigener PR) | – | Bau und Gegenprüfung Runde 7, 25.12.2026 #1465 |
+| RV-174 | R | Erbfristen, «Layout-Link kopieren»: Der Tatbestand steht unter `p`, so heisst auch das Fenster-Layout und überschreibt ihn (wie RV-155); der Empfänger sieht still die Ausschlagung (3 Monate) statt der gewählten Frist | ErbFristenForm.tsx, usePaneLayout.ts (`layoutPermalink`); Inventar (1 Monat), 10.3.2026: 10.06. statt 10.04.2026 | ja (Fix in #1465, Gegenprüfung offen: Der Tatbestand heisst im Link `vl`, altes `p` wird weiter gelesen; Test fristen-link-rundreise) | – | Gegenprüfung Runde 7, 25.12.2026 #1465 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)

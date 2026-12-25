@@ -28,9 +28,11 @@ const ERB_DISCLAIMER =
   'Verfahren (Ausschlagung/Inventar) sind kantonal geregelt.';
 
 // Permalink (FAHRPLAN-PRAXIS 1.3)
-type EfLink = { key: string; trigger: string; verschieben?: boolean; kanton?: string };
+type EfLink = { key: string; keyAlt?: string; trigger: string; verschieben?: boolean; kanton?: string };
 const EF_LINK_SPEC: PermalinkSpec<EfLink & Record<string, unknown>> = {
-  key: { p: 'p', typ: 'str', gueltig: (v) => ERB_FRISTEN.some((x) => x.key === v) },
+  // Nicht `p`: So heisst in der Adresse auch das Fenster-Layout (RV-155). Links von vor dem 25.12.2026 tragen `p`.
+  key: { p: 'vl', typ: 'str', gueltig: (v) => ERB_FRISTEN.some((x) => x.key === v) },
+  keyAlt: { p: 'p', typ: 'str', gueltig: (v) => ERB_FRISTEN.some((x) => x.key === v) },
   trigger: { p: 't', typ: 'str', gueltig: istISO },
   verschieben: { p: 'w', typ: 'bool' },
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
@@ -38,7 +40,7 @@ const EF_LINK_SPEC: PermalinkSpec<EfLink & Record<string, unknown>> = {
 
 export function ErbFristenForm() {
   const ausLink = usePermalinkFelder(EF_LINK_SPEC);
-  const [key, setKey] = useState<ErbFristKey>((ausLink.key as ErbFristKey | undefined) ?? 'ausschlagung_gesetzlich');
+  const [key, setKey] = useState<ErbFristKey>(((ausLink.key ?? ausLink.keyAlt) as ErbFristKey | undefined) ?? 'ausschlagung_gesetzlich');
   const [trigger, setTrigger] = useState(ausLink.trigger ?? '2026-03-10');
   const [verschieben, setVerschieben] = useState(ausLink.verschieben ?? true);
   const [kanton, setKanton] = useState<Kanton>((ausLink.kanton as Kanton | undefined) ?? getStandardKanton());

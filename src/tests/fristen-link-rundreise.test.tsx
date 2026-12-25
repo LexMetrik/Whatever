@@ -17,6 +17,8 @@ import { PRESETS_SCHKG } from '../lib/schkgPresets';
 import { PRESET_INDEX } from '../lib/presetIndex';
 import { permalinkLesen } from '../lib/permalink';
 import { SCHKG_LINK_SPEC } from '../lib/rechnerPermalinks';
+import { ErbFristenForm } from '../components/forms/ErbFristenForm';
+import { layoutPermalink } from '../components/layout/usePaneLayout';
 import {
   type Dom, REITER, daneben, daten, deutsch, enden, feld, hake, haken, HEMMUNG_LABEL, hemmungsFeld, klick, klickEl, oben, props, reiter, seite, setze, suche,
   uebernimm, wert,
@@ -24,6 +26,9 @@ import {
 
 // «Link teilen» zeigt hier seinen Link, statt ihn in Adresse und Zwischenablage zu schreiben (das prüft e2e).
 vi.mock('../components/LinkTeilenButton', () => ({ LinkTeilenButton: (p: { query: () => string }) => <button type="button" data-link={p.query()}>Link teilen</button> }));
+// Ebenso die Adresse, die ein Formular ohne Ergebnis schreibt: hier nur festgehalten.
+let ohneErgebnis: string | null = null;
+vi.mock('../hooks/useAdresseOhneErgebnis', () => ({ useAdresseOhneErgebnis: (q: string | null) => { ohneErgebnis = q; } }));
 vi.mock('../components/forms/FristKalenderKompakt', () => ({ FristKalenderKompakt: () => null })); // nur oben, nur Anzeige
 // PDF, Kalendereintrag, Rechenweg, Kalenderansicht und Begründung als Rohtext ihrer Angaben: Der Vergleich umfasst sie ganz,
 // und ihr aufwendiges Zeichnen entfällt.
@@ -54,6 +59,13 @@ async function rundreise(d: Dom, spur: string, einzeln: boolean): Promise<boolea
   if (search === null) {
     expect(enden(d), spur).toEqual([]);
     expect(formular(d).querySelector('pre, code'), spur).toBeNull();
+    const adresse = ohneErgebnis;
+    expect(adresse, spur).not.toBeNull();
+    // Leer = nennt nichts. Sonst zeigt das Neuladen dieselben Felder und ebenfalls kein Ergebnis («31.02.» wird ein leeres Feld).
+    const felder = (x: Dom) => bedienbar(x).map((e) => props(e).checked ?? String(wert(e)).replace('31.02.2026', ''));
+    if (adresse) await daneben(adresse, `#${reiter(d)}`, <RechnerTagerechner />, async (n) => {
+      expect([enden(n), felder(n)], `${spur}\n${adresse}`).toEqual([[], felder(d)]);
+    });
     return false;
   }
   const [soll, r, auf] = [stand(d), reiter(d), offen(d)];
@@ -148,6 +160,51 @@ describe('Feste Fälle der sechsten Gegenprüfung (Ereignis 7.3.2026)', () => {
     await setze(feld.verfahren(d), 'ordentlich');
     expect(await rundreise(d, 'beides verborgen', true)).toBe(true);
     expect(link(d)).not.toMatch(/[?&](ea|el|eu|gh)=/);
+  });
+});
+
+describe('Link-Inhalt (Testlücken der siebten Gegenprüfung)', () => {
+  /** Adresse, die «Layout-Link kopieren» mit einem Fenster daneben ergibt. */
+  const mitFenster = (pfad: string, search: string) => {
+    window.location.href = `https://lexmetrik.test${pfad}${search}`;
+    return new URL(layoutPermalink(['/gesetze/bund/OR'])).search;
+  };
+  it('«Layout-Link kopieren» behält die Vorlage: ZPO, SchKG und Tatbestand der Erbfristen', async () => {
+    const d = await seite();
+    for (const [key, form, soll] of [
+      ['zpo:berufung', <ZpoFristenForm />, ['21.04.2026']], ['schkg:pfandverwertung_faust', <SchkgFristenForm />, ['08.04.2026', '08.03.2027']],
+    ] as const) {
+      await vorlage(d, key);
+      const search = mitFenster('/rechner/fristen', link(d)!);
+      expect(search).toContain('p=%2Fgesetze');
+      await daneben(search, '', form, async (n) => {
+        const text = formular(n).textContent!;
+        expect([wert([...n.querySelectorAll('select')].find((e) => e.textContent!.startsWith('– Vorlage wählen'))!), soll.every((x) => text.includes(x))], key)
+          .toEqual([key.split(':')[1], true]);
+      });
+    }
+    const tatbestand = (n: Dom) => wert(n.querySelector('select')!);
+    // Inventar (Art. 580 Abs. 2 ZGB): 1 Monat, 10.4.2026 statt 10.6.2026 (Ausschlagung). Der Link vor dem 25.12.2026 trägt `p`.
+    await daneben('?p=oeff_inventar_begehren&t=2026-03-10&w=1&k=ZH', '', <ErbFristenForm />, async (n) => {
+      expect([tatbestand(n), formular(n).textContent!.includes('10.04.2026')]).toEqual(['oeff_inventar_begehren', true]);
+      const search = mitFenster('/rechner/erb-fristen', link(n)!);
+      await daneben(search, '', <ErbFristenForm />, async (m) => {
+        expect([tatbestand(m), formular(m).textContent!.includes('10.04.2026')]).toEqual(['oeff_inventar_begehren', true]);
+      });
+    });
+  });
+  it('alter Link mit Override ohne Vorlage: Es gilt das sichtbare Regime, wie auf main', async () => {
+    // Do 26.3.2026 + 10 Tage = So 5.4. in den Betreibungsferien (29.3.–12.4.): bis zum dritten Werktag danach, Mi 15.4. (Art. 63 SchKG).
+    const d = await seite('?e=2026-03-26&u=tage&l=10&m=schkg_betreibungsferien&n=frist&k=ZH&o=zpo_stillstand', '#schkg');
+    expect([wert(feld.vorlage(d)), wert(feld.modus(d)), enden(d)]).toEqual(['', 'schkg_betreibungsferien', ['15.04.2026']]);
+  });
+  it('Doppelfrist und Info-Vorlage: Der Link nennt keine Dauer und Natur, die nicht dastehen', async () => {
+    const d = await seite();
+    for (const key of ['schkg:pfandverwertung_faust', 'schkg:anerkennungsklage']) {
+      await vorlage(d, key);
+      expect(link(d), key).toContain('vl=');
+      expect(link(d), key).not.toMatch(/[?&](u|l|n)=/);
+    }
   });
 });
 

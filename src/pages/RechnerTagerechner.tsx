@@ -3,7 +3,7 @@ import { BekannteFehlerRahmen } from '../components/BekannterFehler';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { EinfacheFristForm } from '../components/forms/EinfacheFristForm';
 import { FristKalenderKompakt, type FristMarkierung } from '../components/forms/FristKalenderKompakt';
-import { FERIEN_OPTIONEN, KANTON_ANKNUEPFUNG, startEingaben, type Ferien } from '../components/forms/einfacheFristTexte';
+import { startEingaben, type Ferien } from '../components/forms/einfacheFristTexte';
 import { AllgemeineFristForm } from '../components/forms/AllgemeineFristForm';
 import { ZpoFristenForm } from '../components/forms/ZpoFristenForm';
 import { SchkgFristenForm } from '../components/forms/SchkgFristenForm';
@@ -50,21 +50,6 @@ const FERIEN_VERFAHREN: Partial<Record<Ferien, Verfahren>> = {
   keine: 'allgemein', stpo: 'allgemein', zpo: 'zpo', schkg: 'schkg',
 };
 
-// Womit ein frisch geöffnetes Formular rechnet und wessen Kanton es meint.
-const BEGINN: Record<Verfahren, { regeln: string; kanton: string }> = {
-  allgemein: { regeln: 'Art. 77/78 OR', kanton: KANTON_ANKNUEPFUNG.keine },
-  zpo: { regeln: 'ZPO', kanton: KANTON_ANKNUEPFUNG.zpo },
-  schkg: { regeln: 'SchKG', kanton: KANTON_ANKNUEPFUNG.schkg },
-};
-/** Satz, wenn das Regime von oben im geöffneten Formular keinen Platz hat (z. B. oben BGG, unten ZPO). */
-function nichtUebernommen(ferien: Ferien | null, v: Verfahren): string | null {
-  if (!ferien || FERIEN_VERFAHREN[ferien] === v) return null;
-  const [von, zu] = [KANTON_ANKNUEPFUNG[ferien], BEGINN[v].kanton];
-  return `Fristenregime «${FERIEN_OPTIONEN.find((o) => o.code === ferien)!.label}» von oben nicht übernommen: Dieses Formular `
-    + `beginnt mit den Regeln nach ${BEGINN[v].regeln}, das Fristende kann abweichen.`
-    + (von && zu && von !== zu ? ` Der Kanton zählt hier als ${zu}, oben als ${von}.` : '');
-}
-
 // FE-4: Abzweigungs-Treffer — die Preset-Suche prüft deterministisch auch
 // die «Eigenes Regime»-Spezialrechner (katalogSuche über die Karten, §5);
 // reine Hinweise mit WARUM-Satz, keine Auto-Navigation.
@@ -81,25 +66,24 @@ export function RechnerTagerechner() {
   // Oben und unten sind entkoppelt (RV-104–106, RV-121): Ein Formular liest `oben` nur beim Öffnen (Seitenaufruf, Wechsel
   // auf seinen Reiter, Knopf «Werte von oben übernehmen»). Danach ändert oben unten nichts, auch nicht den Reiter.
   const [oben, setOben] = useState(startEingaben);
-  // Je Öffnen ein neues Formular; `hinweis`: was dabei von oben nicht mitkam.
-  const [oeffnung, setOeffnung] = useState<{ nr: number; hinweis: string | null }>({ nr: 0, hinweis: null });
-  const beginne = (v: Verfahren, ferien: Ferien | null) => {
+  const [oeffnung, setOeffnung] = useState(0); // je Öffnen ein neues Formular
+  const beginne = (v: Verfahren) => {
     setVerfahren(v);
-    setOeffnung((o) => ({ nr: o.nr + 1, hinweis: nichtUebernommen(ferien, v) }));
+    setOeffnung((n) => n + 1);
   };
   // Hash-Navigation: Sync während des Renderns (React-Muster «adjusting
   // state», kein setState-im-Effect — Lint).
   const [letzterHash, setLetzterHash] = useState(hash);
   if (hash !== letzterHash) {
     setLetzterHash(hash);
-    if (HASH_VERFAHREN[hash] && HASH_VERFAHREN[hash] !== verfahren) beginne(HASH_VERFAHREN[hash], oben.ferien);
+    if (HASH_VERFAHREN[hash] && HASH_VERFAHREN[hash] !== verfahren) beginne(HASH_VERFAHREN[hash]);
   }
   // W2·23-STARTSEITE-V4 §3 #3: der kompakte Kalender kommt von «/» hierher. Er
   // ist reine VISUALISIERUNG des Ergebnisses, das der einfache Rechner ohnehin
   // meldet (#7) — keine zweite Eingabe, keine zweite Rechnung (§3/§5).
   const [fristErgebnis, setFristErgebnis] = useState<{ markierung: FristMarkierung; kanton: Kanton } | null>(null);
   const oeffne = (v: Verfahren) => {
-    beginne(v, oben.ferien);
+    beginne(v);
     // Such-Parameter gehören zum bisherigen Stand (die Forms hydratisieren nur beim Mount).
     navigate({ search: '', hash: v === 'allgemein' ? '' : `#${v}` }, { replace: true });
   };
@@ -128,7 +112,7 @@ export function RechnerTagerechner() {
     : REGIME_ABZWEIGUNGEN.filter((a) => sucheTrifft(a.karte, presetQuery));
   const waehlePreset = (e: PresetIndexEintrag) => {
     setPresetQuery('');
-    if (e.regime !== verfahren) beginne(e.regime, null); // das Regime kommt hier von der Vorlage, nicht von oben
+    if (e.regime !== verfahren) beginne(e.regime);
     setWahl({ ...e });
     navigate({ search: e.query, hash: e.hash }, { replace: true });
   };
@@ -315,13 +299,12 @@ export function RechnerTagerechner() {
             Dieses Formular rechnet für sich; Änderungen oben wirken hier nicht von selbst. Der Knopf und jeder Wechsel
             des Verfahrens beginnen es neu mit den Werten von oben.
           </p>
-          {oeffnung.hinweis && <p role="status" className="lc-notice text-body-s text-ink-600 w-full">{oeffnung.hinweis}</p>}
         </div>
-        {verfahren === 'allgemein' && <AllgemeineFristForm key={oeffnung.nr} oben={oben} wahl={wahl} />}
+        {verfahren === 'allgemein' && <AllgemeineFristForm key={oeffnung} oben={oben} wahl={wahl} />}
         {/* WARNHINWEIS: eingebettete ZPO-/SchKG-Rechner tragen zusätzlich die
             Fehler ihres eigenen Werkzeugs (Rahmen vereinigen sich). */}
-        {verfahren === 'zpo' && <BekannteFehlerRahmen werkzeug="zpo-fristen"><ZpoFristenForm key={oeffnung.nr} oben={oben} wahl={wahl} /></BekannteFehlerRahmen>}
-        {verfahren === 'schkg' && <BekannteFehlerRahmen werkzeug="schkg-fristen"><SchkgFristenForm key={oeffnung.nr} oben={oben} wahl={wahl} /></BekannteFehlerRahmen>}
+        {verfahren === 'zpo' && <BekannteFehlerRahmen werkzeug="zpo-fristen"><ZpoFristenForm key={oeffnung} oben={oben} wahl={wahl} /></BekannteFehlerRahmen>}
+        {verfahren === 'schkg' && <BekannteFehlerRahmen werkzeug="schkg-fristen"><SchkgFristenForm key={oeffnung} oben={oben} wahl={wahl} /></BekannteFehlerRahmen>}
       </Card>
     </div>
     </BekannteFehlerRahmen>

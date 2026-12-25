@@ -139,13 +139,16 @@ test.describe('Fristenrechner: Übernahme der Werte von oben', () => {
     await expect(enden(page)).toHaveText(['08.04.2026 · 24.00 Uhr', '08.03.2027 · 24.00 Uhr'])
   })
 
-  test('oben BGG: Das ZPO-Formular sagt, dass das Regime nicht mitkommt', async ({ page }) => {
+  test('oben BGG: Das ZPO-Formular sagt, dass es nach ZPO rechnet, solange es das tut', async ({ page }) => {
     await page.goto('/rechner/tagerechner')
     await reiter(page, 'Zivilprozess (ZPO)').click()
     await page.getByRole('radio', { name: 'BGG-Stillstand (Bundesgericht)' }).check()
-    const satz = page.getByRole('status').filter({ hasText: 'von oben nicht übernommen' })
+    const satz = page.getByRole('status').filter({ hasText: 'nicht nach dem Fristenregime' })
     await expect(satz).toHaveCount(0)
     await uebernehmen(page)
-    await expect(satz).toContainText('beginnt mit den Regeln nach ZPO')
+    await expect(satz).toContainText('Dieses Formular rechnet nach ZPO')
+    await page.getByRole('button', { name: 'Schiedsverfahren', exact: true }).click()
+    await page.getByLabel('Frist-Vorlage').selectOption('schied_bger')
+    await expect(satz).toHaveCount(0)
   })
 })
