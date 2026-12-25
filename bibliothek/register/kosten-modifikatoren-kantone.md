@@ -50,6 +50,10 @@ Format: **vereinfacht** GK/PE · **summarisch** GK/PE · **Rechtsmittel** GK/PE 
 | GE | 1 / 1 | 1 / 0.2–0.667 | 1 / 0.333–0.667 | RTFMC (rsGE E 1 05.10) Art. 17/84 |
 | JU | 1 / 1 | 0.3–1 / 0.3–0.6 | 0.3–1.5 / 0.2–0.5 | Décret RSJU 176.511; tarif RSJU 188.61 Art. 7 |
 
+**Ergänzung 24.12.2026 (RV-22):** LU, UR und OW rechnen nicht mehr mit diesen Faktoren, sondern mit
+eigenen Tarifen nach Norm (`src/data/tarif/verfahrensart-tarife.ts`); ihre Zeilen oben sind überholt.
+Teil b, gleicher Tag: ebenso SZ, SG, AI, AR, GR und BE; dort bleiben nur die Honorar-Faktoren SG, AI, AR und BE summarisch.
+
 ## Pass 4 (16.6.2026) — Befunde am amtlichen Wortlaut
 
 **Korrektur (umgesetzt im Code):**

@@ -1,12 +1,12 @@
 {
  "zaehler":{"1":[1,0],"2":[1,0],"3":[5,0],"5":[4,0],"11":[2,0],"22":[1,0],"26":[1,0],"30":[1,0],"33":[1,0],"34":[2,0],"37":[1,0],"38":[1,0],"39":[2,0],"41":[3,0],"42":[2,0],"43":[3,0],"47":[5,0],"52":[1,0],"18a":[1,0],"32a":[1,0],"32b":[1,0],"42a":[1,0],"43a":[4,0],"52a":[1,0]},
- "erzeugt": "2026-10-01",
- "stand": "2026-07-01",
- "fassungsToken": "20260701",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-11-01",
+ "fassungsToken": "20261101",
  "kopf": {
   "srNummer": "700.1",
   "titel": "Raumplanungsverordnung",
-  "erlassdatum": "vom 28. Juni 2000 (Stand am 1. Juli 2026)",
+  "erlassdatum": "vom 28. Juni 2000 (Stand am 1. November 2026)",
   "praeambel": [
    {
     "rolle": "autor",
@@ -813,7 +813,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "48",
+     "nr": "50",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Juli 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -826,7 +826,7 @@
      "kl": "A"
     },
     {
-     "nr": "47",
+     "nr": "49",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Juli 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -859,7 +859,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "50",
+     "nr": "52",
      "text": "Fassung gemäss Ziff. I der V vom 2. April 2014, in Kraft seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -892,7 +892,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "58",
+     "nr": "60",
      "text": "Fassung gemäss Ziff. III der V vom 26. Nov. 2003, in Kraft seit 1. Jan. 2004 (AS <b>2003</b> 4873).",
      "links": [
       {
@@ -924,7 +924,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "59",
+     "nr": "61",
      "text": "Fassung gemäss Ziff. I der V vom 4. Juli 2007, in Kraft seit 1. Sept. 2007 (AS <b>2007</b> 3641).",
      "links": [
       {
@@ -961,7 +961,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "60",
+     "nr": "62",
      "text": "Fassung gemäss Ziff. I der V vom 4. Juli 2007, in Kraft seit 1. Sept. 2007 (AS <b>2007</b> 3641).",
      "links": [
       {
@@ -1015,7 +1015,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "63",
+     "nr": "65",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -1028,7 +1028,7 @@
      "kl": "A"
     },
     {
-     "nr": "64",
+     "nr": "66",
      "text": "Aufgehoben durch Ziff. I der V vom 15. Okt. 2025, mit Wirkung seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -1046,7 +1046,7 @@
      "kl": "A"
     },
     {
-     "nr": "65",
+     "nr": "67",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -1064,7 +1064,7 @@
      "kl": "A"
     },
     {
-     "nr": "66",
+     "nr": "68",
      "text": "Eingefügt durch Art. 7 der V vom 22. Aug. 2012 über Zweitwohnungen (AS <b>2012</b> 4583). Fassung gemäss Art. 12 Ziff. 1 der Zweitwohnungsverordnung vom 4. Dez. 2015, in Kraft seit 1. Jan. 2016 (AS <b>2015</b> 5669).",
      "links": [
       {
@@ -1086,7 +1086,7 @@
      "kl": "A"
     },
     {
-     "nr": "67",
+     "nr": "69",
      "text": "Eingefügt durch Art. 7 der V vom 22. Aug. 2012 über Zweitwohnungen (AS <b>2012</b> 4583). Fassung gemäss Art. 12 Ziff. 1 der Zweitwohnungsverordnung vom 4. Dez. 2015, in Kraft seit 1. Jan. 2016 (AS <b>2015</b> 5669).",
      "links": [
       {
@@ -1108,7 +1108,7 @@
      "kl": "A"
     },
     {
-     "nr": "62",
+     "nr": "64",
      "text": "Ursprünglich: 4. Abschn.",
      "links": [],
      "absatz": null,
@@ -1136,7 +1136,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "68",
+     "nr": "70",
      "text": "Fassung gemäss Ziff. I der V vom 4. Juli 2007, in Kraft seit 1. Sept. 2007 (AS <b>2007</b> 3641).",
      "links": [
       {
@@ -1149,7 +1149,7 @@
      "kl": "A"
     },
     {
-     "nr": "69",
+     "nr": "71",
      "text": "SR <b>211.412.11</b>",
      "links": [
       {
@@ -1188,7 +1188,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "70",
+     "nr": "72",
      "text": "Fassung gemäss Ziff. I der V vom 10. Okt. 2012, in Kraft seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -1220,7 +1220,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "71",
+     "nr": "73",
      "text": "Fassung gemäss Ziff. I der V vom 10. Okt. 2012, in Kraft seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -1233,7 +1233,7 @@
      "kl": "A"
     },
     {
-     "nr": "72",
+     "nr": "74",
      "text": "Fassung gemäss Ziff. I der V vom 10. Okt. 2012, in Kraft seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -1251,7 +1251,7 @@
      "kl": "A"
     },
     {
-     "nr": "73",
+     "nr": "75",
      "text": "Fassung gemäss Ziff. I der V vom 10. Okt. 2012, in Kraft seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -1269,7 +1269,7 @@
      "kl": "A"
     },
     {
-     "nr": "74",
+     "nr": "76",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -1282,7 +1282,7 @@
      "kl": "A"
     },
     {
-     "nr": "75",
+     "nr": "77",
      "text": "Fassung gemäss Ziff. I der V vom 10. Okt. 2012, in Kraft seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -1301,7 +1301,7 @@
      "kl": "A"
     },
     {
-     "nr": "76",
+     "nr": "78",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -1319,7 +1319,7 @@
      "kl": "A"
     },
     {
-     "nr": "77",
+     "nr": "79",
      "text": "Eingefügt durch Ziff. I der V vom 3. Juni 2022 (AS <b>2022</b> 357). Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -1360,7 +1360,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "95",
+     "nr": "97",
      "text": "Fassung gemäss Ziff. I der V vom 10. Okt. 2012, in Kraft seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -1373,7 +1373,7 @@
      "kl": "A"
     },
     {
-     "nr": "96",
+     "nr": "98",
      "text": "Aufgehoben durch Ziff. I der V vom 10. Okt. 2012, mit Wirkung seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -1392,7 +1392,7 @@
      "kl": "A"
     },
     {
-     "nr": "97",
+     "nr": "99",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Juli 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -1410,7 +1410,7 @@
      "kl": "A"
     },
     {
-     "nr": "98",
+     "nr": "100",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Juli 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -1428,7 +1428,7 @@
      "kl": "A"
     },
     {
-     "nr": "99",
+     "nr": "101",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Juli 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -1447,7 +1447,7 @@
      "kl": "A"
     },
     {
-     "nr": "100",
+     "nr": "102",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Juli 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -1465,7 +1465,7 @@
      "kl": "A"
     },
     {
-     "nr": "101",
+     "nr": "103",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Juli 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -1500,7 +1500,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "106",
+     "nr": "108",
      "text": "Ursprünglich: 5. Abschn.",
      "links": [],
      "absatz": null,
@@ -1528,7 +1528,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "107",
+     "nr": "109",
      "text": "Ursprünglich: 6. Abschn.",
      "links": [],
      "absatz": null,
@@ -1556,7 +1556,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "108",
+     "nr": "110",
      "text": "Fassung gemäss Ziff. I der V vom 2. April 2014, in Kraft seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -1569,7 +1569,7 @@
      "kl": "A"
     },
     {
-     "nr": "109",
+     "nr": "111",
      "text": "Eingefügt durch Ziff. III der V vom 29. Okt. 2014, in Kraft seit 1. Jan. 2015 (AS <b>2014</b> 3909).",
      "links": [
       {
@@ -1606,7 +1606,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "110",
+     "nr": "112",
      "text": "Fassung gemäss Ziff. I der V vom 2. April 2014, in Kraft seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -1638,7 +1638,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "111",
+     "nr": "113",
      "text": "Fassung gemäss Ziff. II 57 der V vom 8. Nov. 2006 über die Anpassung von Bundesratsverordnungen an die Totalrevision der Bundesrechtspflege, in Kraft seit 1. Jan. 2007 (AS <b>2006</b> 4705).",
      "links": [
       {
@@ -1670,7 +1670,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "112",
+     "nr": "114",
      "text": "SR <b>211.412.110</b>",
      "links": [
       {
@@ -1690,7 +1690,7 @@
      "kl": "V"
     },
     {
-     "nr": "113",
+     "nr": "115",
      "text": "SR <b>211.412.11</b>",
      "links": [
       {
@@ -1724,7 +1724,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "114",
+     "nr": "116",
      "text": "[AS <b>1989 </b>1985; <b>1996 </b>1534]",
      "links": [
       {
@@ -1761,7 +1761,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "115",
+     "nr": "117",
      "text": "Die Änderung kann unter AS <b>2000</b> 2047 konsultiert werden.",
      "links": [
       {
@@ -1794,7 +1794,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "116",
+     "nr": "118",
      "text": "AS <b>2000</b> 2042",
      "links": [
       {
@@ -2201,7 +2201,7 @@
        "url": "https://fedlex.data.admin.ch/eli/oc/2014/616"
       }
      ],
-     "absatz": null,
+     "absatz": "1",
      "item": "a",
      "kl": "A"
     },
@@ -2215,7 +2215,7 @@
        "rs": "520.31"
       }
      ],
-     "absatz": null,
+     "absatz": "1",
      "item": "a",
      "pos": {
       "b": 0,
@@ -2227,20 +2227,39 @@
     },
     {
      "nr": "36",
-     "text": "Die einzelnen Objekte können beim Koordinationsorgan für Geoinformation des Bundes kostenlos abgerufen werden unter: map.geo.admin.ch > Geokatalog > Bevölkerung und Wirtschaft > Gesellschaft, Kultur > Bundesinventar ISOS.",
-     "links": [],
-     "absatz": null,
+     "text": "Fassung gemäss Ziff. III der V vom 18. Sept. 2026, in Kraft seit 1. Nov. 2026 (AS <b>2026</b> 488).",
+     "links": [
+      {
+       "label": "AS <b>2026</b> 488",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/488"
+      }
+     ],
+     "absatz": "1",
+     "item": "b",
+     "kl": "A"
+    },
+    {
+     "nr": "37",
+     "text": "SR <b>451.12</b>",
+     "links": [
+      {
+       "label": "SR <b>451.12</b>",
+       "url": "https://fedlex.data.admin.ch/eli/cc/2019/673",
+       "rs": "451.12"
+      }
+     ],
+     "absatz": "1",
      "item": "b",
      "pos": {
       "b": 0,
       "it": 1,
-      "o": 137,
-      "l": 138
+      "o": 302,
+      "l": 370
      },
-     "kl": "U"
+     "kl": "V"
     },
     {
-     "nr": "37",
+     "nr": "38",
      "text": "SR <b>451</b>",
      "links": [
       {
@@ -2249,7 +2268,7 @@
        "rs": "451"
       }
      ],
-     "absatz": null,
+     "absatz": "1",
      "item": "c",
      "pos": {
       "b": 0,
@@ -2258,6 +2277,24 @@
       "l": 217
      },
      "kl": "V"
+    },
+    {
+     "nr": "39",
+     "text": "Fassung gemäss Ziff. III der V vom 18. Sept. 2026, in Kraft seit 1. Nov. 2026 (AS <b>2026</b> 488).",
+     "links": [
+      {
+       "label": "AS <b>2026</b> 488",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/488"
+      }
+     ],
+     "absatz": "2",
+     "item": null,
+     "pos": {
+      "b": 1,
+      "o": 505,
+      "l": 505
+     },
+     "kl": "A"
     }
    ]
   },
@@ -2339,7 +2376,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "38",
+     "nr": "40",
      "text": "Eingefügt durch Ziff. I der V vom 3. Juni 2022, in Kraft seit 1. Juli 2022 (AS <b>2022</b> 357).",
      "links": [
       {
@@ -2352,7 +2389,7 @@
      "kl": "A"
     },
     {
-     "nr": "39",
+     "nr": "41",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2365,7 +2402,7 @@
      "kl": "A"
     },
     {
-     "nr": "40",
+     "nr": "42",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2383,7 +2420,7 @@
      "kl": "A"
     },
     {
-     "nr": "41",
+     "nr": "43",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2420,7 +2457,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "42",
+     "nr": "44",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2452,7 +2489,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "43",
+     "nr": "45",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2484,7 +2521,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "44",
+     "nr": "46",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2516,7 +2553,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "45",
+     "nr": "47",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2548,7 +2585,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "46",
+     "nr": "48",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2580,7 +2617,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "49",
+     "nr": "51",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Juli 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2612,7 +2649,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "51",
+     "nr": "53",
      "text": "Eingefügt durch Ziff. I der V vom 4. Juli 2007, in Kraft seit 1. Sept. 2007 (AS <b>2007</b> 3641).",
      "links": [
       {
@@ -2625,7 +2662,7 @@
      "kl": "A"
     },
     {
-     "nr": "52",
+     "nr": "54",
      "text": "Aufgehoben durch Ziff. I der V vom 10. Okt. 2012, mit Wirkung seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -2638,7 +2675,7 @@
      "kl": "A"
     },
     {
-     "nr": "53",
+     "nr": "55",
      "text": "Eingefügt durch Ziff. I der V vom 10. Okt. 2012, in Kraft seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -2657,7 +2694,7 @@
      "kl": "A"
     },
     {
-     "nr": "54",
+     "nr": "56",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2694,7 +2731,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "55",
+     "nr": "57",
      "text": "Eingefügt durch Ziff. I der V vom 2. April 2014, in Kraft seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -2707,7 +2744,7 @@
      "kl": "A"
     },
     {
-     "nr": "56",
+     "nr": "58",
      "text": "SR <b>211.412.11</b>",
      "links": [
       {
@@ -2726,7 +2763,7 @@
      "kl": "V"
     },
     {
-     "nr": "57",
+     "nr": "59",
      "text": "SR <b>455.1</b>",
      "links": [
       {
@@ -2762,7 +2799,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "61",
+     "nr": "63",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2795,7 +2832,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "78",
+     "nr": "80",
      "text": "Eingefügt durch Ziff. I der V vom 21. Mai 2003, in Kraft seit 1. Juli 2003 (AS <b>2003</b> 1489).",
      "links": [
       {
@@ -2808,7 +2845,7 @@
      "kl": "A"
     },
     {
-     "nr": "79",
+     "nr": "81",
      "text": "Fassung gemäss Ziff. I der V vom 10. Okt. 2012, in Kraft seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -2821,7 +2858,7 @@
      "kl": "A"
     },
     {
-     "nr": "80",
+     "nr": "82",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2839,7 +2876,7 @@
      "kl": "A"
     },
     {
-     "nr": "81",
+     "nr": "83",
      "text": "Aufgehoben durch Ziff. I der V vom 10. Okt. 2012, mit Wirkung seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -2857,7 +2894,7 @@
      "kl": "A"
     },
     {
-     "nr": "82",
+     "nr": "84",
      "text": "Fassung gemäss Ziff. I der V vom 10. Okt. 2012, in Kraft seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -2894,7 +2931,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "83",
+     "nr": "85",
      "text": "Eingefügt durch Ziff. I der V vom 4. Juli 2007, in Kraft seit 1. Sept. 2007 (AS <b>2007</b> 3641).",
      "links": [
       {
@@ -2907,7 +2944,7 @@
      "kl": "A"
     },
     {
-     "nr": "84",
+     "nr": "86",
      "text": "Fassung gemäss Ziff. I der V vom 2. April 2014, in Kraft seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -2920,7 +2957,7 @@
      "kl": "A"
     },
     {
-     "nr": "85",
+     "nr": "87",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2938,7 +2975,7 @@
      "kl": "A"
     },
     {
-     "nr": "86",
+     "nr": "88",
      "text": "Aufgehoben durch Ziff. I der V vom 15. Okt. 2025, mit Wirkung seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -2956,7 +2993,7 @@
      "kl": "A"
     },
     {
-     "nr": "87",
+     "nr": "89",
      "text": "Eingefügt durch Ziff. I der V vom 2. April 2014, in Kraft seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -2974,7 +3011,7 @@
      "kl": "A"
     },
     {
-     "nr": "88",
+     "nr": "90",
      "text": "SR <b>910.13</b>",
      "links": [
       {
@@ -2993,7 +3030,7 @@
      "kl": "V"
     },
     {
-     "nr": "89",
+     "nr": "91",
      "text": "Eingefügt durch Ziff. I der V vom 2. April 2014, in Kraft seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -3011,7 +3048,7 @@
      "kl": "A"
     },
     {
-     "nr": "90",
+     "nr": "92",
      "text": "Eingefügt durch Ziff. I der V vom 2. April 2014, in Kraft seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -3030,7 +3067,7 @@
      "kl": "A"
     },
     {
-     "nr": "91",
+     "nr": "93",
      "text": "Eingefügt durch Ziff. I der V vom 2. April 2014, in Kraft seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -3048,7 +3085,7 @@
      "kl": "A"
     },
     {
-     "nr": "92",
+     "nr": "94",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -3066,7 +3103,7 @@
      "kl": "A"
     },
     {
-     "nr": "93",
+     "nr": "95",
      "text": "Eingefügt durch Ziff. I der V vom 2. April 2014, in Kraft seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -3101,7 +3138,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "94",
+     "nr": "96",
      "text": "Eingefügt durch Ziff. I der V vom 4. Juli 2007 (AS <b>2007</b> 3641). Aufgehoben durch Ziff. I der V vom 2. April 2014, mit Wirkung seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -3137,7 +3174,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "102",
+     "nr": "104",
      "text": "Eingefügt durch Ziff. I der V vom 10. Okt. 2012, in Kraft seit 1. Nov. 2012 (AS <b>2012</b> 5537).",
      "links": [
       {
@@ -3150,7 +3187,7 @@
      "kl": "A"
     },
     {
-     "nr": "103",
+     "nr": "105",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Jan. 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -3187,7 +3224,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "104",
+     "nr": "106",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Juli 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -3237,7 +3274,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "105",
+     "nr": "107",
      "text": "Eingefügt durch Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Juli 2026 (AS <b>2025</b> 659).",
      "links": [
       {
@@ -3282,7 +3319,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "117",
+     "nr": "119",
      "text": "Eingefügt durch Ziff. I der V vom 2. April 2014, in Kraft seit 1. Mai 2014 (AS <b>2014</b> 909).",
      "links": [
       {
@@ -3295,7 +3332,7 @@
      "kl": "A"
     },
     {
-     "nr": "118",
+     "nr": "120",
      "text": "Fassung gemäss Ziff. I der V vom 15. Okt. 2025, in Kraft seit 1. Juli 2026 (AS <b>2025</b> 659).",
      "links": [
       {

@@ -70,39 +70,46 @@ Laufdatum) je Bund-Volltext-Erlass geerntet — Fedlex führt künftige Fassunge
 bereits im Triplestore. Jede Zeile ist eine angekündigte künftige Fassung; am
 genannten Tag `scripts/fedlex-cache.sh` neu pinnen + §7-Verifikation. Massgeblich
 bleibt stets die amtliche Quelle. NICHT von Hand editieren — Block wird von
-`npm run gen:fedlex-wiedervorlage` regeneriert. Stand des Laufs: 2026-10-19.
+`npm run gen:fedlex-wiedervorlage` regeneriert. Stand des Laufs: 2026-12-24.
 
 | Erlass (künftige Fassung) | Fundstelle | Aktuell gepinnt | Rhythmus | Nächste Prüfung |
 |---|---|---|---|---|
-| Künftige Fassung AIG (SR 142.20) | `scripts/fedlex-cache.sh` (AIG) | gepinnt 12.6.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.11.2026 |
-| Künftige Fassung ZEMIS-V (SR 142.513) | `scripts/fedlex-cache.sh` (ZEMIS_V) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.11.2026 |
-| Künftige Fassung VGG (SR 173.32) | `scripts/fedlex-cache.sh` (VGG) | gepinnt 12.6.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.11.2026 |
-| Künftige Fassung StGB (SR 311.0) | `scripts/fedlex-cache.sh` (STGB) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.11.2026 |
-| Künftige Fassung BBV (SR 412.101) | `scripts/fedlex-cache.sh` (BBV) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.11.2026 |
-| Künftige Fassung RPV (SR 700.1) | `scripts/fedlex-cache.sh` (RPV) | gepinnt 1.7.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.11.2026 |
-| Künftige Fassung LFG (SR 748.0) | `scripts/fedlex-cache.sh` (LFG) | gepinnt 1.1.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.11.2026 |
-| Künftige Fassung NBV (SR 951.131) | `scripts/fedlex-cache.sh` (NBV) | gepinnt 1.7.2024 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.11.2026 |
-| Künftige Fassung ChemRRV (SR 814.81) | `scripts/fedlex-cache.sh` (CHEMRRV) | gepinnt 16.7.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.12.2026 |
+| Künftige Fassung AIG (SR 142.20) | `scripts/fedlex-cache.sh` (AIG) | gepinnt 1.11.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung VZAE (SR 142.201) | `scripts/fedlex-cache.sh` (VZAE) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung AsylG (SR 142.31) | `scripts/fedlex-cache.sh` (ASYLG) | gepinnt 12.6.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung AsylV 1 (SR 142.311) | `scripts/fedlex-cache.sh` (ASYLV1) | gepinnt 12.6.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung AsylV 2 (SR 142.312) | `scripts/fedlex-cache.sh` (ASYLV2) | gepinnt 17.12.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung VG (SR 170.32) | `scripts/fedlex-cache.sh` (VG) | gepinnt 15.6.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung ParlG (SR 171.10) | `scripts/fedlex-cache.sh` (PARLG) | gepinnt 2.3.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung RVOV (SR 172.010.1) | `scripts/fedlex-cache.sh` (RVOV) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung VwVG (SR 172.021) | `scripts/fedlex-cache.sh` (VWVG) | gepinnt 1.7.2022 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung BPG (SR 172.220.1) | `scripts/fedlex-cache.sh` (BPG) | gepinnt 1.1.2024 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung BPV (SR 172.220.111.3) | `scripts/fedlex-cache.sh` (BPV) | gepinnt 1.7.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung BGerR (SR 173.110.131) | `scripts/fedlex-cache.sh` (BGERR) | gepinnt 1.2.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung VGG (SR 173.32) | `scripts/fedlex-cache.sh` (VGG) | gepinnt 1.11.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung ZGB (SR 210) | `scripts/fedlex-cache.sh` (ZGB) | gepinnt 1.7.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung ZStV (SR 211.112.2) | `scripts/fedlex-cache.sh` (ZSTV) | gepinnt 1.6.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung PartG (SR 211.231) | `scripts/fedlex-cache.sh` (PARTG) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung EÖBV (SR 211.435.1) | `scripts/fedlex-cache.sh` (EOEBV) | gepinnt 1.1.2024 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung MSchV (SR 232.111) | `scripts/fedlex-cache.sh` (MSCHV) | gepinnt 1.7.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
-| Künftige Fassung DesV (SR 232.121) | `scripts/fedlex-cache.sh` (DESV) | gepinnt 1.7.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung DesV (SR 232.121) | `scripts/fedlex-cache.sh` (DESV) | gepinnt 16.11.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung PatG (SR 232.14) | `scripts/fedlex-cache.sh` (PATG) | gepinnt 1.7.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung StPO (SR 312.0) | `scripts/fedlex-cache.sh` (STPO) | gepinnt 1.4.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung BBG (SR 412.10) | `scripts/fedlex-cache.sh` (BBG) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
-| Künftige Fassung MWSTV (SR 641.201) | `scripts/fedlex-cache.sh` (MWSTV) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung BBV (SR 412.101) | `scripts/fedlex-cache.sh` (BBV) | gepinnt 1.11.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung MWSTV (SR 641.201) | `scripts/fedlex-cache.sh` (MWSTV) | gepinnt 28.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung CO2-Gesetz (SR 641.71) | `scripts/fedlex-cache.sh` (CO2_GESETZ) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung DBG (SR 642.11) | `scripts/fedlex-cache.sh` (DBG) | gepinnt 2.9.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung QStV (SR 642.118.2) | `scripts/fedlex-cache.sh` (QSTV) | gepinnt 10.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung VStG (SR 642.21) | `scripts/fedlex-cache.sh` (VSTG) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung EnG (SR 730.0) | `scripts/fedlex-cache.sh` (ENG) | gepinnt 1.4.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung SKV (SR 741.013) | `scripts/fedlex-cache.sh` (SKV) | gepinnt 1.1.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung SSV (SR 741.21) | `scripts/fedlex-cache.sh` (SSV) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung VZV (SR 741.51) | `scripts/fedlex-cache.sh` (VZV) | gepinnt 1.1.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung EBG (SR 742.101) | `scripts/fedlex-cache.sh` (EBG) | gepinnt 1.1.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung HMG (SR 812.21) | `scripts/fedlex-cache.sh` (HMG) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung UVPV (SR 814.011) | `scripts/fedlex-cache.sh` (UVPV) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung ChemRRV (SR 814.81) | `scripts/fedlex-cache.sh` (CHEMRRV) | gepinnt 1.12.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung AHVG (SR 831.10) | `scripts/fedlex-cache.sh` (AHVG) | gepinnt 1.1.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung AHVV (SR 831.101) | `scripts/fedlex-cache.sh` (AHVV) | gepinnt 1.1.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung VFV (SR 831.111) | `scripts/fedlex-cache.sh` (VFV) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
@@ -112,26 +119,38 @@ bleibt stets die amtliche Quelle. NICHT von Hand editieren — Block wird von
 | Künftige Fassung ELV (SR 831.301) | `scripts/fedlex-cache.sh` (ELV) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung BVG (SR 831.40) | `scripts/fedlex-cache.sh` (BVG) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung BVV 2 (SR 831.441.1) | `scripts/fedlex-cache.sh` (BVV_2) | gepinnt 1.8.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
-| Künftige Fassung KVV (SR 832.102) | `scripts/fedlex-cache.sh` (KVV) | gepinnt 1.8.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung KVG (SR 832.10) | `scripts/fedlex-cache.sh` (KVG) | gepinnt 1.7.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung KVV (SR 832.102) | `scripts/fedlex-cache.sh` (KVV) | gepinnt 22.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung KLV (SR 832.112.31) | `scripts/fedlex-cache.sh` (KLV) | gepinnt 1.8.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung UVV (SR 832.202) | `scripts/fedlex-cache.sh` (UVV) | gepinnt 1.1.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung MVV (SR 833.11) | `scripts/fedlex-cache.sh` (MVV) | gepinnt 1.1.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung EOG (SR 834.1) | `scripts/fedlex-cache.sh` (EOG) | gepinnt 1.6.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung EOV (SR 834.11) | `scripts/fedlex-cache.sh` (EOV) | gepinnt 1.6.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung AVIV (SR 837.02) | `scripts/fedlex-cache.sh` (AVIV) | gepinnt 1.8.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung BankV (SR 952.02) | `scripts/fedlex-cache.sh` (BANKV) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung ERV (SR 952.03) | `scripts/fedlex-cache.sh` (ERV) | gepinnt 24.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung GwV-FINMA (SR 955.033.0) | `scripts/fedlex-cache.sh` (GWV_FINMA) | gepinnt 1.1.2023 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung FINMAG (SR 956.1) | `scripts/fedlex-cache.sh` (FINMAG) | gepinnt 1.4.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
 | Künftige Fassung FINMA-GebV (SR 956.122) | `scripts/fedlex-cache.sh` (FINMA_GEBV) | gepinnt 1.3.2024 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung FinfraV (SR 958.11) | `scripts/fedlex-cache.sh` (FINFRAV) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2027 |
+| Künftige Fassung VEV (SR 142.204) | `scripts/fedlex-cache.sh` (VEV) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 15.1.2027 |
+| Künftige Fassung AsylV 3 (SR 142.314) | `scripts/fedlex-cache.sh` (ASYLV3) | gepinnt 12.6.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 15.1.2027 |
+| Künftige Fassung MepV (SR 812.213) | `scripts/fedlex-cache.sh` (MEPV) | gepinnt 1.7.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 20.1.2027 |
 | Künftige Fassung FZV (SR 831.425) | `scripts/fedlex-cache.sh` (FZV) | gepinnt 1.8.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.6.2027 |
 | Künftige Fassung BVV 3 (SR 831.461.3) | `scripts/fedlex-cache.sh` (BVV3) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.6.2027 |
 | Künftige Fassung OR (SR 220) | `scripts/fedlex-cache.sh` (OR) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.7.2027 |
 | Künftige Fassung FamZV (SR 836.21) | `scripts/fedlex-cache.sh` (FAMZV) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.7.2027 |
 | Künftige Fassung StHG (SR 642.14) | `scripts/fedlex-cache.sh` (STHG) | gepinnt 1.1.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2028 |
 | Künftige Fassung GSchV (SR 814.201) | `scripts/fedlex-cache.sh` (GSCHV) | gepinnt 1.12.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2028 |
-| Künftige Fassung KVG (SR 832.10) | `scripts/fedlex-cache.sh` (KVG) | gepinnt 1.7.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2028 |
 | Künftige Fassung VTS (SR 741.41) | `scripts/fedlex-cache.sh` (VTS) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.2.2028 |
 | Künftige Fassung FAV (SR 784.101.2) | `scripts/fedlex-cache.sh` (FAV) | gepinnt 15.8.2024 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.7.2028 |
-| Künftige Fassung BV (SR 101) | `scripts/fedlex-cache.sh` (BV) | gepinnt 3.3.2024 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2029 |
+| Künftige Fassung BV (SR 101) | `scripts/fedlex-cache.sh` (BV) | gepinnt 8.3.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2029 |
+| Künftige Fassung BGG (SR 173.110) | `scripts/fedlex-cache.sh` (BGG) | gepinnt 1.4.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2029 |
+| Künftige Fassung SchKG (SR 281.1) | `scripts/fedlex-cache.sh` (SCHKG) | gepinnt 1.1.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2029 |
+| Künftige Fassung VStrR (SR 313.0) | `scripts/fedlex-cache.sh` (VSTRR) | gepinnt 1.9.2023 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2029 |
+| Künftige Fassung MStG (SR 321.0) | `scripts/fedlex-cache.sh` (MSTG) | gepinnt 8.6.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2029 |
+| Künftige Fassung MStP (SR 322.1) | `scripts/fedlex-cache.sh` (MSTP) | gepinnt 1.7.2024 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2029 |
+| Künftige Fassung ATSG (SR 830.1) | `scripts/fedlex-cache.sh` (ATSG) | gepinnt 1.1.2024 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2029 |
 | Künftige Fassung FinfraG (SR 958.1) | `scripts/fedlex-cache.sh` (FINFRAG) | gepinnt 1.2.2024 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2029 |
 | Künftige Fassung BetmG (SR 812.121) | `scripts/fedlex-cache.sh` (BETMG) | gepinnt 1.9.2023 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.8.2029 |
 | Künftige Fassung VRV (SR 741.11) | `scripts/fedlex-cache.sh` (VRV) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2031 |

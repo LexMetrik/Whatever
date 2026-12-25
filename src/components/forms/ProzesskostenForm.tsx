@@ -14,7 +14,7 @@ import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
 import {
   berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung,
   berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht,
-  vergleichAlleKantone, postenText, MATERIEN, VERFAHRENSPHASEN, VERFAHRENSARTEN, INSTANZEN, KANTONE, WEITERE_KOSTENPOSTEN,
+  vergleichAlleKantone, rahmenVermerke, postenText, richtpunktText, MATERIEN, VERFAHRENSPHASEN, VERFAHRENSARTEN, INSTANZEN, KANTONE, WEITERE_KOSTENPOSTEN,
   VERFAHRENSAUSGAENGE, KOSTENVERTEILUNG_SONDERFAELLE,
   type KantonCode, type Verfahrensphase, type Materie, type Verfahrensart, type Instanz, type Verfahrensausgang, type PostenErgebnis,
 } from '../../lib/prozesskosten';
@@ -65,10 +65,12 @@ const vergleichSortwert = (r: { gerichtskosten: PostenErgebnis; parteientschaedi
 
 function PostenKarte({ titel, posten }: { titel: string; posten: PostenErgebnis }) {
   const q = posten.quelle;
+  const richtpunkt = richtpunktText(posten);
   return (
     <div className="lc-tile lc-akzent-w">
       <p className="text-xs text-ink-500 mb-1">{titel}</p>
       <p key={postenText(posten)} className="lc-wert-puls text-body-l font-semibold text-ink-900 num">{postenText(posten)}</p>
+      {richtpunkt && <p className="mt-1 text-body-s text-ink-800 num"><KantonNormText text={richtpunkt} quelle={q} /></p>}
       {posten.kostenlos
         ? <p className="mt-1 text-body-s text-ink-600">{posten.kostenlosGrund}</p>
         : posten.schlichtungspauschale
@@ -87,7 +89,7 @@ function PostenKarte({ titel, posten }: { titel: string; posten: PostenErgebnis 
         {' · '}
         <a href={q.quelleUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-800">amtliche Quelle ↗</a>
       </p>
-      {q.hinweis && <p className="mt-1 text-xs text-ink-500"><KantonNormText text={q.hinweis} quelle={q} /></p>}
+      {!posten.kostenlos && q.hinweis && <p className="mt-1 text-xs text-ink-500"><KantonNormText text={q.hinweis} quelle={q} /></p>}
     </div>
   );
 }
@@ -221,8 +223,8 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
           </Field>
         )}
         {verfahrenRelevant && (
-          <Field label="Verfahrensart" hint="Modifikator auf den Basistarif (summarisch/vereinfacht)">
-            <select value={verfahren} onChange={(e) => setVerfahren(e.target.value as Verfahrensart)} className={inputCls} aria-label="Verfahrensart">
+          <Field label={instanz === 'rechtsmittel' ? 'Verfahrensart der Vorinstanz' : 'Verfahrensart'} hint="je nach Kanton eigener Tarif oder Faktor auf den ordentlichen Tarif">
+            <select value={verfahren} onChange={(e) => setVerfahren(e.target.value as Verfahrensart)} className={inputCls} aria-label={instanz === 'rechtsmittel' ? 'Verfahrensart der Vorinstanz' : 'Verfahrensart'}>
               {VERFAHRENSARTEN.map((v) => <option key={v.wert} value={v.wert}>{v.label}</option>)}
             </select>
           </Field>
@@ -400,6 +402,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
                   ))}
                 </tbody>
               </table>
+              {rahmenVermerke(vergleichsListe).map((h) => <p key={h} className="mt-2 text-xs text-ink-500"><NormText text={h} /></p>)}
             </div>
           )}
 

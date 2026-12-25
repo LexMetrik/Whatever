@@ -3509,6 +3509,38 @@
       },
       "oc": {
         "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/737"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2032-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2025-06-20"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Bundesgesetz vom 20. Juni 2025 über die Individualbesteuerung"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Loi fédérale du 20 juin 2025 sur l’imposition individuelle"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Legge federale del 20 giugno 2025 sull’imposizione individuale"
+      }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "642.11"
+      },
+      "oc": {
+        "type": "uri",
         "value": "https://fedlex.data.admin.ch/eli/oc/56/1947_2021_2107"
       },
       "dateForce": {
@@ -3691,7 +3723,8 @@
     "2026-09-02",
     "2027-01-01",
     "2028-01-01",
-    "2029-01-01"
+    "2029-01-01",
+    "2032-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {
@@ -4367,6 +4400,24 @@
         "typ": 1,
         "datum": "2027-01-01",
         "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/663",
+        "typ": 1,
+        "datum": "2029-01-01",
+        "fassung": "2029-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/737",
+        "typ": 1,
+        "datum": "2032-01-01",
+        "fassung": "2032-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/737",
+        "typ": 2,
+        "datum": "2032-01-01",
+        "fassung": "2032-01-01"
       }
     ],
     "ocStamm": {
@@ -4800,6 +4851,13 @@
         "titelDe": "Verordnung des EFD vom 11. September 2026 über den Ausgleich der Folgen der kalten Progression für die natürlichen Personen bei der direkten Bundessteuer (Verordnung über die kalte Progression, VKP)",
         "titelFr": "Ordonnance du DFF du 11 septembre 2026 sur la compensation des effets de la progression à froid pour les personnes physiques en matière d’impôt fédéral direct (Ordonnance sur la progression à froid, OPFr)",
         "titelIt": "Ordinanza del DFF dell'11 settembre 2026 sulla compensazione degli effetti della progressione a freddo per le persone fisiche in materia di imposta federale diretta (Ordinanza sulla progressione a freddo, OPFr)"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/663": {
+        "dateForce": "2029-01-01",
+        "dateDoc": "2025-09-26",
+        "titelDe": "Bundesgesetz über die Zustellung von Sendungen an Wochenenden und Feiertagen",
+        "titelFr": "Loi fédérale sur les notifications d’actes le week-end et les jours fériés",
+        "titelIt": "Legge federale sulla notificazione della posta nei fine settimana e nei giorni festivi"
       }
     }
   }

@@ -1,9 +1,25 @@
 {
   "erlassKey": "UVPV",
   "sr": "814.011",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/720",
+      "dateDocument": "2026-11-18",
+      "roFundstelle": "AS 2026 720",
+      "titelDe": "Verordnung vom 18. November 2026 über das Plangenehmigungsverfahren für Bauten und Anlagen des CERN (VBAC)",
+      "titelFr": "Ordonnance du 18 novembre 2026 concernant la procédure d’approbation des plans des constructions et des installations du CERN (OCIC)",
+      "titelIt": "Ordinanza del 18 novembre 2026 concernente la procedura di approvazione dei piani per le costruzioni e gli impianti del CERN (OCICE)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/720/de",
+      "sha": "ce60f02ff2bd21b43f64c8a8fca96567c527d0dc64c8d981047cce8dbf001af0"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2025-01-01",
@@ -405,5 +421,5 @@
       "sha": "d762fb4a872c03efef6411a7b9bf0b5e435276f59c7ae7b74b3ec01312f8bbdc"
     }
   ],
-  "sha": "086ae4885e1be4f569018fd091c1be9243815acc2750509a02324065fcb5000e"
+  "sha": "a7e24c4aa5c75c296f0e15e8799e7867a7d5d9a3b318ef84578a4aff1b1152b8"
 }

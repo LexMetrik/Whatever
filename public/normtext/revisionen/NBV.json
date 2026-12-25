@@ -1,7 +1,7 @@
 {
   "erlassKey": "NBV",
   "sr": "951.131",
-  "abgerufen": "2026-10-19",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -13,12 +13,11 @@
       "titelDe": "Verordnung zum Bundesgesetz über die Schweizerische Nationalbank (Nationalbankverordnung, NBV)",
       "titelFr": "Ordonnance relative à la loi fédérale sur la Banque nationale suisse (Ordonnance de la Banque nationale, OBN)",
       "titelIt": "Ordinanza relativa alla legge federale sulla Banca nazionale svizzera (Ordinanza sulla Banca nazionale, OBN)",
-      "nichtKonsolidiert": true,
       "wirkungen": [
         "aenderung"
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/535/de",
-      "sha": "a6cec419114abd0af01d2d297b4c5751b5b72164834b50215420a9bab2c41829"
+      "sha": "641416dfc0cee75b698a4ddac4b725b26be2416ef43064d289684834238dcaa3"
     },
     {
       "art": "aenderung",
@@ -232,5 +231,5 @@
       "sha": "072793b96d2648bd68886189c4ca632b926233da6f61b1fad4f9f63626ac7b37"
     }
   ],
-  "sha": "708339a54655e8eb20ef546f483743142a5c2b6a207acbdb8e63f5fd1cafeca6"
+  "sha": "012981aaacc23f0d2cad961345125003b490d2b0eea3e30d0554242b15093487"
 }

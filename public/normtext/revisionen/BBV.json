@@ -1,9 +1,25 @@
 {
   "erlassKey": "BBV",
   "sr": "412.101",
-  "abgerufen": "2026-10-01",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/619",
+      "dateDocument": "2026-10-28",
+      "roFundstelle": "AS 2026 619",
+      "titelDe": "Verordnung über die Berufsbildung (Berufsbildungsverordnung, BBV)",
+      "titelFr": "Ordonnance sur la formation professionnelle (OFPr)",
+      "titelIt": "Ordinanza sulla formazione professionale (OFPr)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/619/de",
+      "sha": "23a9a4aeef66f81688f278458acc58327c61550bf5c9e9e98d24ce43d504e529"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2026-11-01",
@@ -13,12 +29,11 @@
       "titelDe": "Verordnung über die Berufsbildung (Berufsbildungsverordnung, BBV)",
       "titelFr": "Ordonnance sur la formation professionnelle (OFPr)",
       "titelIt": "Ordinanza sulla formazione professionale (OFPr)",
-      "nichtKonsolidiert": true,
       "wirkungen": [
         "aenderung"
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/471/de",
-      "sha": "8d79252968dbf92c6197aca5b20be477499d846889910fc8e3e45f06d1bb7636"
+      "sha": "675fcdf97f295bec0f5ef1f90efff0e546e11dbb86850a43ed55cd288b684ea6"
     },
     {
       "art": "aenderung",
@@ -355,5 +370,5 @@
       "sha": "a774a1844455a4deccb1e818cfc25ddff0a406a3b03b03f22227a43511bdf022"
     }
   ],
-  "sha": "a46910c5159c5660100e95d0064cad81648d241dd36915211f241aec525e4b6d"
+  "sha": "1be110c1ba96675a2ec8366dd980999054794842813d31d40fe5c3b6840db097"
 }

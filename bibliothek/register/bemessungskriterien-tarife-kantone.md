@@ -37,6 +37,7 @@ vollzogen):**
 - **Bestätigt (mittel → hoch hochgestuft):** SZ gk (§ 3 Abs. 2 verbatim), AI gk (Art. 2 Abs. 1 verbatim), AG pe (§§ 6/7 belegt), UR pe (Übertragung via Art. 2 GGebR textlich fest, nicht nur sinngemäss), BE pe (Kriterien über Art. 9 + mitzitierten Art. 5 Abs. 2 gedeckt), ZH gk (§ 2 verbatim).
 - **Bestätigt (Kontrollen):** BS gk (§ 2 Abs. 1 GGR), VS gk (Art. 13 LTar), alle 4 Titel-Korrekturen (AR/ZG/JU gk/JU pe).
 - **Rest-Flag:** TG pe — Kriterien in § 2 belegt, aber die Erlass-Abkürzung «HonTV» (RB 176.31) könnte amtlich «Anwaltstarif in Zivil- und Strafsachen (AnwT)» heissen; **erlassName-Frage für Davids Abnahme offen** (Wert nicht auf Einzel-Agent-Basis überschrieben; kriterienNorm konsistent mit bestehendem erlassName belassen).
+  - **Ergänzung 24.12.2026:** amtlicher Titel am Rechtsbuch TG geprüft (https://www.rechtsbuch.tg.ch/app/de/texts_of_law/176.31): «Anwaltstarif in Zivil- und Strafsachen (AnwT) vom 11.12.2024 (Stand 01.01.2025)», von zwei Modellen unabhängig bestätigt; erlassName und kriterienNorm im Code angepasst. Davids Abnahme bleibt offen.
 
 **Verbleibende Confidence-Notiz:**
 - **GR gk — KEINE Kriterien im Erlass (VGZ arbeitet mit Pauschalen/Rahmen); Feld bleibt leer, UI fällt auf die generische Ermessenszeile zurück (§8).**
@@ -271,6 +272,7 @@ vollzogen):**
 - Quelle: gesetzessammlungen.ag.ch SAR 291.150 (/api) · zitierte Betragsnorm § 3 Abs. 1.
 
 ### TG — Bemessungsnorm § 2 HonTV · confidence hoch
+- Ergänzung 24.12.2026: amtliche Abkürzung AnwT (nicht HonTV), Beleg beim Rest-Flag TG oben.
 - Kriterien: Streitwert (bei bestimmtem/bestimmbarem Streitwert) · notwendiger Zeitaufwand (familien-/nicht vermögensrechtlich, Strafsachen) · Bedeutung der Sache für die Parteien · Schwierigkeit (tatsächlich/rechtlich)
 - Wortlaut § 2 Abs. 2: «Bei der Bemessung des Honorars sind auch die Bedeutung der Sache für die Parteien und die Schwierigkeit der Sache in tatsächlicher oder rechtlicher Hinsicht angemessen zu berücksichtigen.»
 - Quelle: rechtsbuch.tg.ch RB 176.31 (/api) · zitierte Betragsnorm § 5.

@@ -1,6 +1,6 @@
 {
  "zaehler":{"1":[2,0],"2":[1,0],"3":[1,0],"6":[1,0],"26":[1,0]},
- "erzeugt": "2026-09-12",
+ "erzeugt": "2026-12-24",
  "stand": "2023-06-28",
  "fassungsToken": "20230628",
  "kopf": {
@@ -36,11 +36,13 @@
     "links": [
      {
       "label": "SR <b>0.353.12</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/1985/724_724_724"
+      "url": "https://fedlex.data.admin.ch/eli/cc/1985/724_724_724",
+      "rs": "0.353.12"
      },
      {
       "label": "SR <b>0.353.14</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/2016/607"
+      "url": "https://fedlex.data.admin.ch/eli/cc/2016/607",
+      "rs": "0.353.14"
      }
     ],
     "absatz": null,
@@ -81,7 +83,8 @@
      "links": [
       {
        "label": "SR <b>0.353.12</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1985/724_724_724"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1985/724_724_724",
+       "rs": "0.353.12"
       }
      ],
      "absatz": null,
@@ -108,7 +111,8 @@
      "links": [
       {
        "label": "SR <b>0.353.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1985/719_719_719"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1985/719_719_719",
+       "rs": "0.353.11"
       }
      ],
      "absatz": null,
@@ -135,7 +139,8 @@
      "links": [
       {
        "label": "SR <b>0.353.12</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1985/724_724_724"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1985/724_724_724",
+       "rs": "0.353.12"
       }
      ],
      "absatz": null,
@@ -174,7 +179,8 @@
      "links": [
       {
        "label": "SR <b>0.353.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1985/719_719_719"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1985/719_719_719",
+       "rs": "0.353.11"
       }
      ],
      "absatz": null,
@@ -195,7 +201,8 @@
      "links": [
       {
        "label": "SR <b>0.353.14</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2016/607"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2016/607",
+       "rs": "0.353.14"
       }
      ],
      "absatz": null,
@@ -222,7 +229,8 @@
      "links": [
       {
        "label": "SR <b>0.353.14</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2016/607"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2016/607",
+       "rs": "0.353.14"
       }
      ],
      "absatz": null,
@@ -235,7 +243,8 @@
      "links": [
       {
        "label": "SR <b>0.353.12</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1985/724_724_724"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1985/724_724_724",
+       "rs": "0.353.12"
       }
      ],
      "absatz": null,
@@ -268,7 +277,8 @@
      "links": [
       {
        "label": "SR <b>0.353.14</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2016/607"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2016/607",
+       "rs": "0.353.14"
       }
      ],
      "absatz": null,
@@ -289,7 +299,8 @@
      "links": [
       {
        "label": "SR <b>0.353.14</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2016/607"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2016/607",
+       "rs": "0.353.14"
       }
      ],
      "absatz": null,
@@ -340,7 +351,8 @@
      "links": [
       {
        "label": "SR <b>0.353.14</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2016/607"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2016/607",
+       "rs": "0.353.14"
       }
      ],
      "absatz": null,
@@ -405,11 +417,13 @@
      "links": [
       {
        "label": "SR <b>0.353.934.93</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1993/2440_2440_2440"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1993/2440_2440_2440",
+       "rs": "0.353.934.93"
       },
       {
        "label": "SR <b>0.353.936.78</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1998/2042_2042_2042"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1998/2042_2042_2042",
+       "rs": "0.353.936.78"
       }
      ],
      "absatz": null,

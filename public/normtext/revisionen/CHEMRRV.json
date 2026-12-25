@@ -1,7 +1,7 @@
 {
   "erlassKey": "CHEMRRV",
   "sr": "814.81",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -230,7 +230,6 @@
       "titelDe": "Verordnung zur Reduktion von Risiken beim Umgang mit bestimmten besonders gefährlichen Stoffen, Zubereitungen und Gegenständen (Chemikalien-Risikoreduktions-Verordnung, ChemRRV)",
       "titelFr": "Ordonnance sur la réduction des risques liés à l’utilisation de substances, de préparations et d’objets particulièrement dangereux (Ordonnance sur la réduction des risques liés aux produits chimiques, ORRChim)",
       "titelIt": "Ordinanza concernente la riduzione dei rischi nell’utilizzazione di determinate sostanze, preparati e oggetti particolarmente pericolosi (Ordinanza sulla riduzione dei rischi inerenti ai prodotti chimici, ORRPChim)",
-      "nichtKonsolidiert": true,
       "wirkungen": [
         "aenderung"
       ],
@@ -247,7 +246,7 @@
         "2035-01-01"
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2025/747/de",
-      "sha": "a2688bae8c41812f5754236565b4105611ac610df4b1ba874599f91ced8ffeb1"
+      "sha": "1f69ed5c95bb037899200d65f8e12bd15823847641795d57a9bd8d871895e868"
     },
     {
       "art": "aenderung",
@@ -1786,5 +1785,5 @@
       "sha": "db610c84b99bf6aa287438b3f5ce3864e9bd67e2f8ec1f8e4d2d31929e68814b"
     }
   ],
-  "sha": "ccab7d2d6f942dbe206fb8f5fd78ea97741199f1cbf19d9f67218cacd04fb594"
+  "sha": "1064282b40808f342567765a67b6e4fa2cca7e8f18b9bbf4d07cd647170f5bd8"
 }

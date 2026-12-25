@@ -811,7 +811,8 @@
     "2024-07-01",
     "2025-01-01",
     "2026-06-01",
-    "2026-06-08"
+    "2026-06-08",
+    "2029-01-01"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {
@@ -1348,6 +1349,11 @@
         "fassung": "2026-06-08"
       },
       {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/663",
+        "typ": 1,
+        "datum": "2029-01-01"
+      },
+      {
         "oc": "https://fedlex.data.admin.ch/eli/oc/43/359_375_369",
         "typ": 5,
         "datum": "1928-01-01",
@@ -1847,6 +1853,13 @@
         "titelDe": "Bundesgesetz über die Armee und Militärverwaltung (Militärgesetz, MG)",
         "titelFr": "Loi fédérale sur l’armée et l’administration militaire (Loi sur l’armée, LAAM)",
         "titelIt": "Legge federale sull’esercito e sull’amministrazione militare (Legge militare, LM)"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/663": {
+        "dateForce": "2029-01-01",
+        "dateDoc": "2025-09-26",
+        "titelDe": "Bundesgesetz über die Zustellung von Sendungen an Wochenenden und Feiertagen",
+        "titelFr": "Loi fédérale sur les notifications d’actes le week-end et les jours fériés",
+        "titelIt": "Legge federale sulla notificazione della posta nei fine settimana e nei giorni festivi"
       },
       "https://fedlex.data.admin.ch/eli/oc/57/1269_1301_1337": {
         "dateForce": "1942-01-01",

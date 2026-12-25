@@ -1,9 +1,9 @@
 {
  "erlass": "VGG",
  "abdeckung": {
-  "fussnoten": 78,
-  "ereignis": 39,
-  "referenz": 37,
+  "fussnoten": 82,
+  "ereignis": 41,
+  "referenz": 39,
   "unparsed": 2
  },
  "ueberschriftEreignisse": [
@@ -148,7 +148,7 @@
    ]
   },
   "23": {
-   "giltSeit": "2026-06-12",
+   "giltSeit": "2026-11-01",
    "ereignisse": [
     {
      "typ": "fassung",
@@ -202,6 +202,23 @@
      "item": "d"
     },
     {
+     "typ": "eingefuegt",
+     "datum": "2026-11-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2025 739",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2025/739"
+      },
+      {
+       "label": "BBl 2024 1485",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2024/1485"
+      }
+     ],
+     "absatz": "2",
+     "item": "e"
+    },
+    {
      "typ": "fassung",
      "datum": "2017-09-01",
      "wirkung": false,
@@ -216,7 +233,7 @@
       }
      ],
      "absatz": "2",
-     "item": "d"
+     "item": "e"
     }
    ]
   },
@@ -868,17 +885,39 @@
      "item": null
     }
    ]
+  },
+  "36_c": {
+   "giltSeit": "2026-11-01",
+   "ereignisse": [
+    {
+     "typ": "eingefuegt",
+     "datum": "2026-11-01",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2025 739",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2025/739"
+      },
+      {
+       "label": "BBl 2024 1485",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2024/1485"
+      }
+     ],
+     "absatz": null,
+     "item": null
+    }
+   ]
   }
  },
  "residuum": [
   {
    "token": "40",
-   "nr": "66",
+   "nr": "70",
    "roh": "In der französischen Fassung weist dieser Abs. keine Bst. auf."
   },
   {
    "token": "54",
-   "nr": "80",
+   "nr": "84",
    "roh": "Art. 1 Bst. b der V vom 1. März 2006 (AS 2006 1069)."
   }
  ]

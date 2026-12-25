@@ -4853,6 +4853,38 @@
         "type": "literal",
         "value": "Ordinanza sull’ammissione, il soggiorno e l’attività lucrativa (OASA)"
       }
+    },
+    {
+      "sr": {
+        "type": "literal",
+        "value": "142.201"
+      },
+      "oc": {
+        "type": "uri",
+        "value": "https://fedlex.data.admin.ch/eli/oc/2026/711"
+      },
+      "dateForce": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2027-01-01"
+      },
+      "dateDoc": {
+        "type": "literal",
+        "datatype": "http://www.w3.org/2001/XMLSchema#date",
+        "value": "2026-11-25"
+      },
+      "titleDe": {
+        "type": "literal",
+        "value": "Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit (VZAE)"
+      },
+      "titleFr": {
+        "type": "literal",
+        "value": "Ordonnance relative à l’admission, au séjour et à l’exercice d’une activité lucrative (OASA)"
+      },
+      "titleIt": {
+        "type": "literal",
+        "value": "Ordinanza sull’ammissione, il soggiorno e l’attività lucrativa (OASA)"
+      }
     }
   ],
   "aStaende": [
@@ -4909,7 +4941,9 @@
     "2026-01-01",
     "2026-04-22",
     "2026-06-12",
-    "2026-10-01"
+    "2026-10-01",
+    "2027-01-01",
+    "2027-01-15"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {
@@ -5354,6 +5388,17 @@
         "typ": 1,
         "datum": "2026-10-01",
         "fassung": "2026-10-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/711",
+        "typ": 1,
+        "datum": "2027-01-01",
+        "fassung": "2027-01-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/791",
+        "typ": 2,
+        "datum": "2027-01-15"
       }
     ],
     "ocStamm": {
@@ -5449,6 +5494,13 @@
         "titelDe": "Verordnung vom 26. August 2026 über das europäische und das nationale Reiseinformations- und -genehmigungssystem (ETIASV)",
         "titelFr": "Ordonnance du 26 août 2026 sur les systèmes européen et national d’information et d’autorisation concernant les voyages (OETIAS)",
         "titelIt": "Ordinanza del 26 agosto 2026 sui sistemi europeo e nazionale di informazione e autorizzazione ai viaggi (OETIAS)"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/791": {
+        "dateForce": "2027-01-15",
+        "dateDoc": "2026-12-04",
+        "titelDe": "Verordnung vom 4. Dezember 2026 über das Eurodac-System",
+        "titelFr": "Ordonnance du 4 décembre 2026 sur le système Eurodac",
+        "titelIt": "Ordinanza del 4 dicembre 2026 sul sistema Eurodac"
       }
     }
   }

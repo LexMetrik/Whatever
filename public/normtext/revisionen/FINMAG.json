@@ -1,9 +1,25 @@
 {
   "erlassKey": "FINMAG",
   "sr": "956.1",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/696",
+      "dateDocument": "2026-06-19",
+      "roFundstelle": "AS 2026 696",
+      "titelDe": "Bundesgesetz über die Eidgenössische Finanzmarktaufsicht (Finanzmarktaufsichtsgesetz, FINMAG)",
+      "titelFr": "Loi sur l’Autorité fédérale de surveillance des marchés financiers (Loi sur la surveillance des marchés financiers, LFINMA)",
+      "titelIt": "Legge federale concernente l’Autorità federale di vigilanza sui mercati finanziari (Legge sulla vigilanza dei mercati finanziari, LFINMA)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/696/de",
+      "sha": "ab0f5b6fa1b65a30dc3be62135bdc277a2df4d10fb697092caff02d51a173bfe"
+    },
     {
       "art": "aenderung",
       "dateEntryInForce": "2027-01-01",
@@ -258,5 +274,5 @@
       "sha": "383312373f478fda0fa779114cb3d9c40a9638ad9e19dd01d2dbfb17334e006e"
     }
   ],
-  "sha": "22b120fd3770c4fcb5bfc97472e3f827ecb9439fcce85ea6e26f3b8c32124472"
+  "sha": "f62d24f7ef60278ff1640ce22f5a59efd6e9068e87a805ac32fd5d3672c5d72b"
 }

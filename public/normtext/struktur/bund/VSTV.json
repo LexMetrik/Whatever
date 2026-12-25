@@ -1,12 +1,12 @@
 {
  "zaehler":{"20":[1,0],"21":[2,0],"57":[1,0],"26a":[1,0]},
- "erzeugt": "2026-10-01",
- "stand": "2025-01-01",
- "fassungsToken": "20250101",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-11-19",
+ "fassungsToken": "20261119",
  "kopf": {
   "srNummer": "642.211",
   "titel": "Verordnung über die Verrechnungssteuer",
-  "erlassdatum": "vom 19. Dezember 1966 (Stand am 1. Januar 2025)",
+  "erlassdatum": "vom 19. Dezember 1966 (Stand am 19. November 2026)",
   "praeambel": [
    {
     "rolle": "autor",
@@ -45,7 +45,8 @@
     "links": [
      {
       "label": "SR <b>642.21</b>",
-      "url": "https://fedlex.data.admin.ch/eli/cc/1966/371_385_384"
+      "url": "https://fedlex.data.admin.ch/eli/cc/1966/371_385_384",
+      "rs": "642.21"
      }
     ],
     "absatz": null,
@@ -371,7 +372,8 @@
      "links": [
       {
        "label": "SR <b>611.01</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2006/228"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2006/228",
+       "rs": "611.01"
       }
      ],
      "absatz": "1",
@@ -445,7 +447,8 @@
      "links": [
       {
        "label": "SR <b>221.411</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2007/686"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2007/686",
+       "rs": "221.411"
       }
      ],
      "absatz": "2",
@@ -873,7 +876,8 @@
      "links": [
       {
        "label": "SR <b>642.11</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184",
+       "rs": "642.11"
       }
      ],
      "absatz": "1",
@@ -892,7 +896,8 @@
      "links": [
       {
        "label": "SR <b>642.14</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/1991/1256_1256_1256"
+       "url": "https://fedlex.data.admin.ch/eli/cc/1991/1256_1256_1256",
+       "rs": "642.14"
       }
      ],
      "absatz": "1",
@@ -974,7 +979,8 @@
      "links": [
       {
        "label": "SR <b>220</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+       "url": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377",
+       "rs": "220"
       }
      ],
      "absatz": "1",
@@ -1503,7 +1509,8 @@
      "links": [
       {
        "label": "SR <b>951.31</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2006/822"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2006/822",
+       "rs": "951.31"
       }
      ],
      "absatz": "2",
@@ -1706,7 +1713,8 @@
      "links": [
       {
        "label": "SR <b>952.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/51/117_121_129"
+       "url": "https://fedlex.data.admin.ch/eli/cc/51/117_121_129",
+       "rs": "952.0"
       }
      ],
      "absatz": "1",
@@ -1738,7 +1746,8 @@
      "links": [
       {
        "label": "SR <b>954.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/2018/801"
+       "url": "https://fedlex.data.admin.ch/eli/cc/2018/801",
+       "rs": "954.1"
       }
      ],
      "absatz": "1",
@@ -2133,7 +2142,8 @@
      "links": [
       {
        "label": "SR <b>221.229.1</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/24/719_735_717"
+       "url": "https://fedlex.data.admin.ch/eli/cc/24/719_735_717",
+       "rs": "221.229.1"
       }
      ],
      "absatz": "6",
@@ -2155,12 +2165,12 @@
       }
      ],
      "absatz": "6",
-     "item": null,
+     "item": "e",
      "pos": {
       "b": 5,
       "it": 4,
-      "o": 42,
-      "l": 42
+      "o": 39,
+      "l": 39
      },
      "kl": "A"
     }
@@ -2387,7 +2397,8 @@
      "links": [
       {
        "label": "SR <b>210</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/24/233_245_233"
+       "url": "https://fedlex.data.admin.ch/eli/cc/24/233_245_233",
+       "rs": "210"
       }
      ],
      "absatz": null,
@@ -2426,7 +2437,8 @@
      "links": [
       {
        "label": "SR <b>952.0</b>",
-       "url": "https://fedlex.data.admin.ch/eli/cc/51/117_121_129"
+       "url": "https://fedlex.data.admin.ch/eli/cc/51/117_121_129",
+       "rs": "952.0"
       }
      ],
      "absatz": "1",
@@ -3279,7 +3291,7 @@
    "fussnoten": [
     {
      "nr": "78",
-     "text": "Eingefügt durch Anhang 2 Ziff. II 3 der Geldspielverordnung vom 7. Nov. 2018 (AS <b>2018</b> 5155). Fassung gemäss Ziff. I der V vom 10. April 2024, in Kraft seit 1. Juni 2024 (AS <b>2024</b> 161).",
+     "text": "Eingefügt durch Anhang 2 Ziff. II 3 der Geldspielverordnung vom 7. Nov. 2018 (AS <b>2018</b> 5155). Fassung gemäss Ziff. I der V vom 10. April 2024, in Kraft seit 1. Juni 2024 (AS <b>2024</b> 161). Die Berichtigung vom 19. Nov. 2026 betrifft nur den französischen Text (AS <b>2026</b> 660).",
      "links": [
       {
        "label": "AS <b>2018</b> 5155",
@@ -3288,6 +3300,10 @@
       {
        "label": "AS <b>2024</b> 161",
        "url": "https://fedlex.data.admin.ch/eli/oc/2024/161"
+      },
+      {
+       "label": "AS <b>2026</b> 660",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/660"
       }
      ],
      "absatz": null,

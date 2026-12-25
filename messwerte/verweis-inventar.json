@@ -7,18 +7,18 @@
   },
   "korpus": {
     "erlasse": 1570,
-    "eintraege": 60527,
-    "texte": 215016
+    "eintraege": 60530,
+    "texte": 215021
   },
   "gesamt": {
-    "stellen": 36315,
-    "self": 19199,
-    "fremd": 11661,
-    "text": 5455,
+    "stellen": 36330,
+    "self": 19201,
+    "fremd": 11664,
+    "text": 5465,
     "selbstmarker": 963
   },
   "fremdZiele": {
-    "geprueft": 10531,
+    "geprueft": 10534,
     "tot": 39,
     "sammelblock": 20,
     "ohneSnapshot": 19
@@ -27,7 +27,7 @@
     {
       "klasse": "anker-ausgeschrieben",
       "entscheid": "FREMD",
-      "stellen": 4156,
+      "stellen": 4157,
       "erlasse": 254,
       "selbstmarker": 0,
       "was": "Ausgeschriebener Artikelverweis «Artikel N … KÜRZEL» → Fremd-Artikel (Z5, W2·22)"
@@ -75,7 +75,7 @@
     {
       "klasse": "art-desder-guard",
       "entscheid": "TEXT",
-      "stellen": 801,
+      "stellen": 804,
       "erlasse": 309,
       "selbstmarker": 0,
       "was": "«Art. N des/der/über/vom …» ohne Klammer-Kürzel"
@@ -91,7 +91,7 @@
     {
       "klasse": "art-kein-token",
       "entscheid": "TEXT",
-      "stellen": 734,
+      "stellen": 735,
       "erlasse": 150,
       "selbstmarker": 3,
       "was": "bare «Art. N» — Bestimmung existiert im Erlass nicht"
@@ -115,7 +115,7 @@
     {
       "klasse": "art-self",
       "entscheid": "SELF",
-      "stellen": 12419,
+      "stellen": 12421,
       "erlasse": 455,
       "selbstmarker": 641,
       "was": "bare «Art. N» → Sprung im eigenen Erlass"
@@ -123,7 +123,7 @@
     {
       "klasse": "fremderlass-genitiv",
       "entscheid": "TEXT",
-      "stellen": 843,
+      "stellen": 845,
       "erlasse": 324,
       "selbstmarker": 0,
       "was": "«Art. N Abs. M des/der … -gesetzes/-verordnung/-übereinkommens …» — Passus zwischen Nummer und Erlassname; nie Selbstverweis (W2·17 Nachzug, 2.10.2026)"
@@ -155,7 +155,7 @@
     {
       "klasse": "n2b-genitiv",
       "entscheid": "FREMD",
-      "stellen": 693,
+      "stellen": 692,
       "erlasse": 219,
       "selbstmarker": 0,
       "was": "Form-B-Glied über kuratierten Kurztitel-Genitiv ohne Klammer («des Bankengesetzes», V-7a; Geltung je Ebene)"
@@ -163,7 +163,7 @@
     {
       "klasse": "n2b-glied",
       "entscheid": "FREMD",
-      "stellen": 344,
+      "stellen": 345,
       "erlasse": 150,
       "selbstmarker": 0,
       "was": "Glied der Form B «Artikel N … des <Name> (KÜRZEL)» — Klammer-Kürzel"
@@ -251,7 +251,7 @@
     {
       "klasse": "plural-glied-fremd",
       "entscheid": "FREMD",
-      "stellen": 1513,
+      "stellen": 1515,
       "erlasse": 157,
       "selbstmarker": 0,
       "was": "A10-Glied mit aufgelöstem Fremdgesetz-Signal"
@@ -275,7 +275,7 @@
     {
       "klasse": "plural-region-unterdrueckt",
       "entscheid": "TEXT",
-      "stellen": 526,
+      "stellen": 530,
       "erlasse": 98,
       "selbstmarker": 0,
       "was": "A10-Region mit unauflösbarem Fremdnamen — ganz unterdrückt"

@@ -964,7 +964,8 @@
     "2022-05-26",
     "2023-09-01",
     "2023-11-01",
-    "2026-07-01"
+    "2026-07-01",
+    "2027-01-20"
   ],
   "belegteOcs": [],
   "rectifiesInfoProOc": {
@@ -1032,6 +1033,12 @@
         "typ": 1,
         "datum": "2026-07-01",
         "fassung": "2026-07-01"
+      },
+      {
+        "oc": "https://fedlex.data.admin.ch/eli/oc/2026/774",
+        "typ": 1,
+        "datum": "2027-01-20",
+        "fassung": "2027-01-20"
       }
     ],
     "ocStamm": {
@@ -1055,6 +1062,13 @@
         "titelDe": "Verordnung über In-vitro-Diagnostika (IvDV) (Produkteregistrierungspflicht)",
         "titelFr": "Ordonnance sur les dispositifs médicaux de diagnostic in vitro (ODiv) (Obligation d’enregistrement des dispositifs)",
         "titelIt": "Ordinanza relativa ai dispositivi medico-diagnostici in vitro (ODIV) (Obbligo di registrazione dei dispositivi)"
+      },
+      "https://fedlex.data.admin.ch/eli/oc/2026/774": {
+        "dateForce": "2027-01-20",
+        "dateDoc": "2026-12-04",
+        "titelDe": "Verordnung vom 4. Dezember 2026 über die Sicherheit von Maschinen (Maschinenverordnung, MaschV)",
+        "titelFr": "Ordonnance du 4 décembre 2026 sur la sécurité des machines (Ordonnance sur les machines, OMach)",
+        "titelIt": "Ordinanza del 4 dicembre 2026 concernente la sicurezza delle macchine (Ordinanza sulle macchine, OMacch)"
       }
     }
   }

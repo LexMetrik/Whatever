@@ -1,8 +1,8 @@
 {
  "erlass": "VEV",
  "abdeckung": {
-  "fussnoten": 210,
-  "ereignis": 123,
+  "fussnoten": 208,
+  "ereignis": 121,
   "referenz": 85,
   "unparsed": 2
  },
@@ -1046,7 +1046,7 @@
    ]
   },
   "34": {
-   "giltSeit": "2026-06-12",
+   "giltSeit": "2022-01-15",
    "ereignisse": [
     {
      "typ": "fassung",
@@ -1059,19 +1059,6 @@
       }
      ],
      "absatz": null,
-     "item": null
-    },
-    {
-     "typ": "fassung",
-     "datum": "2026-06-12",
-     "wirkung": false,
-     "quellen": [
-      {
-       "label": "AS 2026 240",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2026/240"
-      }
-     ],
-     "absatz": "1",
      "item": null
     },
     {
@@ -1099,19 +1086,6 @@
      ],
      "absatz": "1",
      "item": "d"
-    },
-    {
-     "typ": "fassung",
-     "datum": "2026-06-12",
-     "wirkung": false,
-     "quellen": [
-      {
-       "label": "AS 2026 240",
-       "url": "https://fedlex.data.admin.ch/eli/oc/2026/240"
-      }
-     ],
-     "absatz": "1",
-     "item": "e"
     },
     {
      "typ": "eingefuegt",

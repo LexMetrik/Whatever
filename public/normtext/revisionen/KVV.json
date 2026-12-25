@@ -1,7 +1,7 @@
 {
   "erlassKey": "KVV",
   "sr": "832.102",
-  "abgerufen": "2026-09-23",
+  "abgerufen": "2026-12-24",
   "reichweite": "Maschinell aus dem amtlichen Fedlex-Graphen zusammengestellt: die Erlasse, die Fedlex diesem Erlass als Änderung zuordnet (auch Sammel- und Mantelerlasse), ergänzt um weitere Erlasse derselben SR-Nummer seit dem Inkrafttreten. Wer gestaffelt in Kraft trat, steht je Inkrafttretensdatum. Fassungen ohne zugeordneten Änderungserlass sind als Marker gekennzeichnet. Massgeblich bleibt die amtliche Sammlung (AS/RO).",
   "revisionen": [
     {
@@ -43,6 +43,37 @@
       ],
       "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2023/570/de",
       "sha": "5380b9aa3173ebded5e06226428abad1d6f4368a749af776fcb8f7c607064784"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2027-01-01",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/725",
+      "dateDocument": "2026-11-25",
+      "roFundstelle": "AS 2026 725",
+      "titelDe": "Verordnung über die Krankenversicherung (KVV)",
+      "titelFr": "Ordonnance sur l’assurance-maladie (OAMal)",
+      "titelIt": "Ordinanza sull’assicurazione malattie (OAMal)",
+      "nichtKonsolidiert": true,
+      "wirkungen": [
+        "aenderung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/725/de",
+      "sha": "a244685722193464b654107828c5a732e9802ab363d022bb271ac17ddd256991"
+    },
+    {
+      "art": "aenderung",
+      "dateEntryInForce": "2026-10-22",
+      "ocUri": "https://fedlex.data.admin.ch/eli/oc/2026/560",
+      "dateDocument": "2026-10-22",
+      "roFundstelle": "AS 2026 560",
+      "titelDe": "Verordnung über die Krankenversicherung (KVV). Berichtigung (Betrifft nur den italienischen Text)",
+      "titelFr": "Ordonnance sur l’assurance-maladie (OAMal). Erratum (Ne concerne que le texte italien)",
+      "titelIt": "Ordinanza sull’assicurazione malattie (OAMal). Correzione",
+      "wirkungen": [
+        "berichtigung"
+      ],
+      "quelleUrl": "https://www.fedlex.admin.ch/eli/oc/2026/560/de",
+      "sha": "6256541e8dcb1a544f8a8b2f8343be9175d862707af72e96d8ca813f9eb02bd7"
     },
     {
       "art": "aenderung",
@@ -2247,5 +2278,5 @@
       "sha": "bc6c3afdcabfbaa205867a0ef72458002aac31a41b70e66ccfc5915f92b35b91"
     }
   ],
-  "sha": "6f2a0997d0aac19c906b4980bc4ea0c0322484894c3cff8b5766ab748ea550d9"
+  "sha": "cc634ea1ae33cf9a22cf8a7e4616b9ef5c7f9a6d3cfa7e2e9bf07198e2eaa1ac"
 }

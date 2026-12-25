@@ -8,9 +8,25 @@
 // Parteientschädigung gesprochen (Engine-Vorschalter). Abnahme David offen (§7).
 
 import type { KantonCode, KantonalerTarif } from './typen';
+import { PE_HINWEIS } from './hinweistexte';
 import type { SockelProzentBand } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
+
+/** Grundlage des interpolierten Richtpunkts je Kanton (RV-21): Norm und
+ *  Tarifhinweis (nur gezeigt, wo ein Richtpunkt steht) und, wo der Tarif eine Bandgrenze offen lässt, die Annahme im
+ *  betroffenen Band (§8: keine Norm, als Annahme ausgewiesen).
+ *  TG: § 5 Abs. 1 beginnt mit «bis Fr. 2'000», ohne untere Streitwertgrenze. */
+export const RICHTPUNKT_GRUNDLAGE: Partial<Record<KantonCode, { norm: string; hinweis: string; annahme?: { bisStreitwertChf: number; text: string } }>> = {
+  TG: {
+    norm: '§ 5 Abs. 2 AnwT (RB 176.31)',
+    hinweis: 'Grundhonorar innerhalb des Rahmens nach dem Streitwert interpoliert (§ 5 Abs. 2, vorbehältlich § 2 Abs. 2).',
+    annahme: {
+      bisStreitwertChf: 2000,
+      text: 'Annahme: Im Band bis CHF 2’000 wird ab Streitwert 0 interpoliert; § 5 Abs. 1 AnwT (RB 176.31) nennt für dieses Band keine untere Streitwertgrenze.',
+    },
+  },
+};
 
 // ZH-Skala der Anwaltsgebühr (AnwGebV § 4) — von ZG übernommen (autonome Zuger
 // Tabelle, § 3 V. über die Anwaltskosten, betragsgleich). GE führt eine EIGENE,
@@ -68,9 +84,9 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 9 PKV (Zuschlag; Grundhonorar Art. 5 nach Streitwert)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.belex.sites.be.ch/app/de/texts_of_law/168.811',
-    hinweis: 'Rahmen je Band; >2 Mio: bis 3,8 % des Streitwerts. Nicht bestimmbar: CHF 400–11 800; summarisch 30–60 %.',
+    hinweis: PE_HINWEIS.BE.v,
     regel: { typ: 'staffel_rahmen', baender: [
-      { grenzeChf: 8000, minChf: 100, maxChf: 3000 },
+      { grenzeChf: 7999.99, minChf: 100, maxChf: 3000 }, // «unter 8 000» (RV-22)
       { grenzeChf: 20000, minChf: 1500, maxChf: 7900 },
       { grenzeChf: 50000, minChf: 3200, maxChf: 15700 },
       { grenzeChf: 100000, minChf: 3900, maxChf: 23700 },
@@ -78,7 +94,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
       { grenzeChf: 600000, minChf: 11800, maxChf: 49200 },
       { grenzeChf: 1000000, minChf: 19700, maxChf: 59000 },
       { grenzeChf: 2000000, minChf: 38500, maxChf: 78700 },
-      { grenzeChf: INF, minChf: 38500, maxProzent: 3.8 },
+      { grenzeChf: INF, minChf: 0, maxProzent: 3.8 }, // «bis zu 3,8%», ohne Untergrenze (RV-22)
     ] },
   },
   LU: {
@@ -104,11 +120,13 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     // Kriterien-Anker korrigiert (QS-GP 2.7.2026): die Bemessung der ANWALTS-
     // entschädigung richtet sich nach Art. 19 Abs. 1 GGebV (RB 2.3231), nicht nach
     // Art. 3 GGebV (das die GERICHTsgebühr betrifft = Aufwand der Gerichtsbehörde).
+    // Artikel-Anker korrigiert (Re-Verifikation 21.6.2026): die Zivilstaffel steht in
+    // Art. 28 Abs. 1 lit. a–f GGebR, nicht in Art. 30 (Strafverfahren).
     artikel: 'Art. 28 Abs. 1 (i.V.m. Art. 29, Art. 34)', stand: '1.10.2023', kriterien: ['Zeitaufwand', 'Bedeutung der Sache für die Partei (persönlich/wirtschaftlich)', 'Schwierigkeit der Sache', 'Umfang und Art der Bemühungen'],
     kriterienNorm: 'Art. 19 Abs. 1 GGebV (RB 2.3231) i.V.m. Art. 2 GGebR',
     verifiziert: 'recherche',
     quelleUrl: 'https://rechtsbuch.ur.ch/app/de/texts_of_law/2.3232',
-    hinweis: 'Rahmen je Band; >500 000: 1,5–4 % des Streitwerts. Anker korrigiert (Audit/Re-Verifikation 21.6.): Zivilstaffel steht in Art. 28 Abs. 1 lit. a–f GGebR (nicht Art. 30 = Strafverfahren); Werte wortgetreu bestätigt. Rechtsmittel Art. 29 (bis 60 %), Zeitaufwand Art. 34.',
+    hinweis: 'Rahmen je Band; über 500 000: 1,5–4 % des Streitwerts (Art. 28 Abs. 1 lit. f). Im Rechtsmittelverfahren mit der bisherigen Anwältin oder dem bisherigen Anwalt bis zu 60 % (Art. 29 Abs. 1); Stundenansatz bei Bemessung nach Zeitaufwand: in der Regel CHF 260 (Art. 34).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 5000, minChf: 500, maxChf: 2500 },
       { grenzeChf: 20000, minChf: 1000, maxChf: 6000 },
@@ -124,9 +142,9 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 2 Abs. 1 GebT Rechtsanwälte',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.sz.ch/public/upload/assets/5862/280_411.pdf',
-    hinweis: 'Rahmen je Band; <2000 nach Zeitaufwand (max CHF 1500); >1 Mio: 1–3,5 % des Streitwerts.',
+    hinweis: PE_HINWEIS.SZ.v,
     regel: { typ: 'staffel_rahmen', baender: [
-      { grenzeChf: 2000, minChf: null, maxChf: 1500, hinweis: '< CHF 2000: nach Zeitaufwand (Ansatz 180–220), höchstens CHF 1500' },
+      { grenzeChf: 1999.99, minChf: null, maxChf: 1500, hinweis: 'Streitwert unter CHF 2000: in der Regel nach Zeitaufwand (180–220 je Stunde), höchstens CHF 1500.' }, // § 8 Abs. 1 «weniger als» (RV-22)
       { grenzeChf: 4000, minChf: 440, maxChf: 1650 },
       { grenzeChf: 10000, minChf: 500, maxChf: 2000 },
       { grenzeChf: 20000, minChf: 1100, maxChf: 3300 },
@@ -142,14 +160,14 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 32 GebOR (Zuschläge Art. 41)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://gdb.ow.ch/app/de/texts_of_law/134.15',
-    hinweis: 'Rahmen je Band; über 500 000 oberer Rahmen nach Tarif (Höchstwert nicht abschliessend erhoben). Summarisch Art. 35a (CHF 400–5000/15 000).',
+    hinweis: 'Rahmen je Band; über 500 000: 10 000 bis 3,5 % des Streitwerts (Art. 35 Abs. 1 Ziff. 6).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 30000, minChf: 500, maxChf: 7000 },
       { grenzeChf: 50000, minChf: 1000, maxChf: 9000 },
       { grenzeChf: 100000, minChf: 3000, maxChf: 11000 },
       { grenzeChf: 200000, minChf: 5000, maxChf: 13500 },
       { grenzeChf: 500000, minChf: 6000, maxChf: 17500 },
-      { grenzeChf: INF, minChf: 10000, maxChf: null, hinweis: 'über 500 000: oberer Rahmen nach Tarif' },
+      { grenzeChf: INF, minChf: 10000, maxProzent: 3.5 }, // Art. 35 Abs. 1 Ziff. 6 (RV-22)
     ] },
   },
   NW: {
@@ -262,7 +280,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 11 V. über den Anwaltstarif',
     verifiziert: 'doppelt',
     quelleUrl: 'https://ar.clex.ch/app/de/texts_of_law/145.53',
-    hinweis: 'Mittleres Honorar (Fix + % vom Gesamtstreitwert); Art. 11 ±¼; summarisch 10–50 % (Art. 10). Ohne MwSt/Barauslagen.',
+    hinweis: PE_HINWEIS.AR.v,
     regel: { typ: 'staffel_voll_prozent', baender: [
       { bisChf: 5000, fixChf: 500, prozent: 30 },
       { bisChf: 20000, fixChf: 1230, prozent: 15.4 },
@@ -280,7 +298,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 13 Abs. 1 AnwHV',
     verifiziert: 'doppelt',
     quelleUrl: 'https://ai.clex.ch/app/de/texts_of_law/177.410',
-    hinweis: 'Mittleres Honorar (Fix + % vom Gesamtstreitwert); Art. 13 ±¼; summarisch 10–50 % (Art. 11); einzige Instanz +⅕ (Art. 12).',
+    hinweis: PE_HINWEIS.AI.v,
     regel: { typ: 'staffel_voll_prozent', baender: [
       { bisChf: 5000, fixChf: 500, prozent: 30 },
       { bisChf: 20000, fixChf: 1230, prozent: 15.4 },
@@ -298,7 +316,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 17 Abs. 1 HonO',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/963.75',
-    hinweis: 'Verbindlicher Tarif um ein mittleres Honorar (Fix + % vom Gesamtstreitwert), nach Art. 17 um bis zu ±50 % über-/unterschreitbar (Art. 2 HonO); Handels-/Kantonsgericht +20 % (Art. 15); summarisch 10–60 % (Art. 16).',
+    hinweis: PE_HINWEIS.SG.v,
     regel: { typ: 'staffel_voll_prozent', baender: [
       { bisChf: 10000, fixChf: 800, prozent: 26 },
       { bisChf: 30000, fixChf: 2000, prozent: 14 },
@@ -311,12 +329,12 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
   },
   GR: {
     kanton: 'GR', erlassName: 'Honorarverordnung (HV)', erlassNr: 'BR 310.250',
-    artikel: 'Art. 2/3', stand: '1.1.2011', kriterien: ['Ermessen der urteilenden Instanz', 'üblicher Stundenansatz (210–270 Fr.)', 'Angemessenheit und Erforderlichkeit des Aufwands', 'Interessenwertzuschlag nach Streitwert'],
+    artikel: 'Art. 2/3', stand: '1.1.2011', kriterien: ['Ermessen der urteilenden Instanz', 'üblicher Stundenansatz (210–270 Fr., ab 1.1.2027 250–320 Fr.)', 'Angemessenheit und Erforderlichkeit des Aufwands', 'Interessenwertzuschlag nach Streitwert'],
     kriterienNorm: 'Art. 2 i.V.m. Art. 3 HV',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.gr-lex.gr.ch/app/de/texts_of_law/310.250',
-    hinweis: 'Aufwandbasiert: Stundenansatz CHF 210–270 + einmaliger streitwertabhängiger Interessenwertzuschlag (>1 Mio max 2 %). Kein reiner Streitwert-Tarif.',
-    regel: { typ: 'formel_extern', hinweis: 'Honorar = Zeitaufwand × CHF 210–270 + fakultativer Interessenwertzuschlag (Art. 3 Abs. 2); kein streitwertabhängiger Grundtarif.' },
+    hinweis: PE_HINWEIS.GR.v,
+    regel: { typ: 'formel_extern', hinweis: 'Nach Ermessen, ausgehend von der Honorarrechnung (Art. 2): üblich CHF 210–270 je Stunde, ab 1.1.2027 CHF 250–320 (Art. 3 Abs. 1), und Interessenwertzuschlag (Art. 3 Abs. 2); kein streitwertabhängiger Grundtarif.' },
   },
   AG: {
     kanton: 'AG', erlassName: 'Anwaltstarif (AnwT)', erlassNr: 'SAR 291.150',
@@ -341,21 +359,26 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   TG: {
-    kanton: 'TG', erlassName: 'Honorartarif (HonTV)', erlassNr: 'RB 176.31',
+    // RV-21: § 5 Abs. 2 «Das Grundhonorar wird vorbehältlich § 2 Abs. 2 innerhalb des
+    // Honorarrahmens nach dem Streitwert interpoliert» → Richtpunkt je Band. Das offene
+    // oberste Band («60'000 bis 3 % des Streitwerts») hat keine obere Streitwertgrenze,
+    // eine Interpolation ist dort nicht bestimmbar (kein Richtpunkt, §8).
+    // Verifiziert am Volltext (LexWork rechtsbuch.tg.ch/api, Fassung 1.1.2025, Abruf 24.12.2026).
+    kanton: 'TG', erlassName: 'Anwaltstarif in Zivil- und Strafsachen (AnwT)', erlassNr: 'RB 176.31',
     artikel: '§ 5', stand: '1.1.2025', kriterien: ['Streitwert', 'notwendiger Zeitaufwand (nicht vermögensrechtlich)', 'Bedeutung der Sache für die Parteien', 'Schwierigkeit (tatsächlich/rechtlich)'],
-    kriterienNorm: '§ 2 HonTV',
+    kriterienNorm: '§ 2 AnwT',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.rechtsbuch.tg.ch/app/de/texts_of_law/176.31',
-    hinweis: 'Rahmen je Band; >2 Mio: oberer Rahmen nach Tarif. Schlichtung im Grundhonorar inbegriffen (§ 5 Abs. 4).',
+    hinweis: 'Rahmen je Band; >2 Mio: CHF 60 000 bis 3 % des Streitwerts (§ 5 Abs. 1). Schlichtung im Grundhonorar inbegriffen (§ 5 Abs. 4), vorbehältlich Zuschlag für die Teilnahme an der Schlichtungsverhandlung (§ 7 Abs. 1 Ziff. 1).',
     regel: { typ: 'staffel_rahmen', baender: [
-      { grenzeChf: 2000, minChf: 200, maxChf: 1000 },
-      { grenzeChf: 5000, minChf: 1000, maxChf: 2000 },
-      { grenzeChf: 10000, minChf: 2000, maxChf: 3000 },
-      { grenzeChf: 30000, minChf: 3000, maxChf: 5000 },
-      { grenzeChf: 100000, minChf: 5000, maxChf: 10000 },
-      { grenzeChf: 500000, minChf: 10000, maxChf: 30000 },
-      { grenzeChf: 2000000, minChf: 30000, maxChf: 60000 },
-      { grenzeChf: INF, minChf: 60000, maxChf: null, hinweis: 'über 2 Mio: oberer Rahmen nach Tarif' },
+      { grenzeChf: 2000, minChf: 200, maxChf: 1000, vonGrenzeChf: 0, interpoliert: true },
+      { grenzeChf: 5000, minChf: 1000, maxChf: 2000, interpoliert: true },
+      { grenzeChf: 10000, minChf: 2000, maxChf: 3000, interpoliert: true },
+      { grenzeChf: 30000, minChf: 3000, maxChf: 5000, interpoliert: true },
+      { grenzeChf: 100000, minChf: 5000, maxChf: 10000, interpoliert: true },
+      { grenzeChf: 500000, minChf: 10000, maxChf: 30000, interpoliert: true },
+      { grenzeChf: 2000000, minChf: 30000, maxChf: 60000, interpoliert: true },
+      { grenzeChf: INF, minChf: 60000, maxProzent: 3 },
     ] },
   },
   TI: {

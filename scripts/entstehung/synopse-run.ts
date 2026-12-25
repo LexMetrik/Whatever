@@ -22,6 +22,7 @@ import {
   serialisiereShard, shaShard, standProfil, findeQuellLuecken, QUELLLUECKE_STAENDE_MAX,
   type ArtikelFassung, type StandProfil,
 } from './synopse.ts';
+import { gleicheKennungenAn } from './artikelnummer.ts';
 import {
   SYNOPSE_DIR, SYNOPSE_FENSTER_AB, NORM_PROFIL,
   type SynopseShard, type SynopseStand, type SynopseSchritt, type SynopseArtikel,
@@ -168,16 +169,20 @@ for (const e of erlasse) {
   const staende: SynopseStand[] = [];
   const schritte: SynopseSchritt[] = [];
 
-  let vorher: Map<string, ArtikelFassung> | null = null;
+  // VOM JÜNGSTEN STAND RÜCKWÄRTS: die Kennungen jedes Stands werden an den FOLGENDEN
+  // angeglichen (`gleicheKennungenAn`), die Kette hängt damit an den Kennungen der
+  // geltenden Fassung — denselben, unter denen Korpus und Leser den Artikel führen.
+  let nachher: Map<string, ArtikelFassung> | null = null;
   // Leichtes Profil JE STAND (eId-Menge, Wortlaut-Prüfsumme, Änderungsanhang) — die
   // Quelllücken-Regel fragt über die ganze Kette, der Diff nur je Paar. Die vollen
   // Artikelbäume bleiben deshalb wie bisher auf EINEN Stand beschränkt (§15).
   const profile: StandProfil[] = [];
-  for (let i = 0; i < liste.length; i += 1) {
+  for (let i = liste.length - 1; i >= 0; i -= 1) {
     const xml = await holeXml(liste[i].xmlUrl);
-    const artikel = extrahiereArtikel(xml);
-    profile.push(standProfil(artikel, xml));
-    staende.push({
+    const roh = extrahiereArtikel(xml);
+    const artikel: Map<string, ArtikelFassung> = nachher ? gleicheKennungenAn(roh, nachher) : roh;
+    profile.unshift(standProfil(artikel, xml));
+    staende.unshift({
       datum: liste[i].datum,
       xmlUrl: liste[i].xmlUrl,
       liveUrl: liveUrlFuerStand(e.eli, liste[i].datum),
@@ -191,13 +196,13 @@ for (const e of erlasse) {
       // eine fehlgeschlagene Extraktion — nie stillschweigend als «nichts geändert» buchen.
       throw new Error(`${e.key} Stand ${liste[i].datum}: 0 Artikel aus ${liste[i].xmlUrl} — Extraktion gescheitert.`);
     }
-    if (vorher) {
-      const von = liste[i - 1].datum;
-      const bis = liste[i].datum;
-      const d = diffStaende(vorher, artikel);
+    if (nachher) {
+      const von = liste[i].datum;
+      const bis = liste[i + 1].datum;
+      const d = diffStaende(artikel, nachher);
       const eintraege: SynopseArtikel[] = [
-        ...d.geaendert.map((id) => baueArtikel(vorher!.get(id)!, artikel.get(id) ?? null, 'geaendert', hist, bis)),
-        ...d.nurAlt.map((id) => baueArtikel(vorher!.get(id)!, null, 'entfallen', hist, bis)),
+        ...d.geaendert.map((id) => baueArtikel(artikel.get(id)!, nachher!.get(id) ?? null, 'geaendert', hist, bis)),
+        ...d.nurAlt.map((id) => baueArtikel(artikel.get(id)!, null, 'entfallen', hist, bis)),
       ].sort((a, b) => (a.eId < b.eId ? -1 : a.eId > b.eId ? 1 : 0));
       // Gegenprobe in der anderen Richtung: Fussnoten-Ereignisse am Ziel-Stand, zu denen
       // KEINE Textänderung beobachtet wurde. Der Widerspruch wird gelistet, nie aufgelöst.
@@ -210,7 +215,7 @@ for (const e of erlasse) {
         : [];
       // Leere Diagnose-Listen werden WEGGELASSEN, nicht als `[]` geschrieben — 2393 von
       // 3018 Listen sind leer, und der Shard steht unter einem 8-MB-Deckel (§11.6).
-      schritte.push({
+      schritte.unshift({
         von,
         bis,
         ...(d.nurNeu.length ? { neuEIds: d.nurNeu } : {}),
@@ -223,7 +228,7 @@ for (const e of erlasse) {
       ohneEreignis += eintraege.filter((x) => x.zustand === 'ohne_ereignis').length;
       konflikte += ereignisOhneAenderung.length;
     }
-    vorher = artikel;
+    nachher = artikel;
   }
 
   // ── Quelllücken: was die QUELLE in einem Stand nicht führt, ist nicht aufgehoben ──
@@ -311,6 +316,8 @@ for (const e of erlasse) {
     staende: staende.map((s) => ({ datum: s.datum, sha: s.sha, xmlUrl: s.xmlUrl })),
     ...(ohneBeleg.length ? { quellLueckeOhneBeleg: ohneBeleg } : {}),
     ...(parserGrund && quellenGleich && vor && vor.shardSha !== neuSha ? { parserAenderung: parserGrund } : {}),
+    // Shard byte-gleich: der Vermerk des Laufs, der ihn erzeugt hat, gilt weiter.
+    ...(vor?.parserAenderung && vor.shardSha === neuSha ? { parserAenderung: vor.parserAenderung } : {}),
   };
   console.log(`  ${e.key.padEnd(12)} ${String(staende.length).padStart(3)} Stände, ${String(schritte.length).padStart(3)} Schritte, ${String(shard.schritte.reduce((n, s) => n + s.artikel.length, 0)).padStart(4)} Alt-Blöcke, ${(Buffer.byteLength(roh, 'utf8') / 1024).toFixed(1).padStart(7)} KB`);
 }

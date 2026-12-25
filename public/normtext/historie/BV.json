@@ -1,8 +1,8 @@
 {
  "erlass": "BV",
  "abdeckung": {
-  "fussnoten": 182,
-  "ereignis": 140,
+  "fussnoten": 184,
+  "ereignis": 142,
   "referenz": 38,
   "unparsed": 4
  },
@@ -593,6 +593,53 @@
      ],
      "absatz": "3",
      "item": "d"
+    }
+   ]
+  },
+  "99": {
+   "giltSeit": "2026-03-08",
+   "ereignisse": [
+    {
+     "typ": "angenommen",
+     "datum": "2026-03-08",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 738",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/738"
+      },
+      {
+       "label": "BBl 2023 602",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2023/602"
+      },
+      {
+       "label": "BBl 2024 1679",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2024/1679"
+      }
+     ],
+     "absatz": "1bis",
+     "item": null
+    },
+    {
+     "typ": "angenommen",
+     "datum": "2026-03-08",
+     "wirkung": false,
+     "quellen": [
+      {
+       "label": "AS 2026 738",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/738"
+      },
+      {
+       "label": "BBl 2023 602",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2023/602"
+      },
+      {
+       "label": "BBl 2024 1679",
+       "url": "https://fedlex.data.admin.ch/eli/fga/2024/1679"
+      }
+     ],
+     "absatz": "2bis",
+     "item": null
     }
    ]
   },
@@ -2828,22 +2875,22 @@
  "residuum": [
   {
    "token": "196",
-   "nr": "146",
+   "nr": "148",
    "roh": "Art. 106 hat seit dem 11. März 2012 eine neue Fassung."
   },
   {
    "token": "196",
-   "nr": "149",
+   "nr": "151",
    "roh": "Art. 126 hat seit dem 2. Dez. 2001 eine neue Fassung."
   },
   {
    "token": "197",
-   "nr": "172",
+   "nr": "174",
    "roh": "Diese Ziffer wurde nicht verwendet."
   },
   {
    "token": "197",
-   "nr": "183",
+   "nr": "185",
    "roh": "BB vom 28. Sept. 1999 (AS 1999 2555; BBl 1999 7922)"
   }
  ]

@@ -1,11 +1,11 @@
 {
- "erzeugt": "2026-09-14",
- "stand": "2026-02-01",
- "fassungsToken": "20260201",
+ "erzeugt": "2026-12-24",
+ "stand": "2026-12-01",
+ "fassungsToken": "20261201",
  "kopf": {
   "srNummer": "822.112",
   "titel": "Verordnung 2 zum Arbeitsgesetz",
-  "erlassdatum": "vom 10. Mai 2000 (Stand am 1. Februar 2026)",
+  "erlassdatum": "vom 10. Mai 2000 (Stand am 1. Dezember 2026)",
   "praeambel": [
    {
     "rolle": "autor",
@@ -1079,7 +1079,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "54",
+     "nr": "56",
      "text": "Fassung gemäss Anhang 1 Ziff. 10 der Finanzmarktinfrastrukturverordnung vom 25. Nov. 2015, in Kraft seit 1. Jan. 2016 (AS <b>2015</b> 5413).",
      "links": [
       {
@@ -1106,7 +1106,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "58",
+     "nr": "60",
      "text": "Fassung gemäss Ziff. I der V vom 27. Nov. 2009, in Kraft seit 1. Jan. 2010 (AS <b>2009 </b>6549).",
      "links": [
       {
@@ -1119,7 +1119,7 @@
      "kl": "A"
     },
     {
-     "nr": "59",
+     "nr": "61",
      "text": "Fassung gemäss Ziff. I der V vom 30. Aug. 2023, in Kraft seit 15. Okt. 2023 (AS <b>2023</b> 489).",
      "links": [
       {
@@ -1175,7 +1175,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "60",
+     "nr": "62",
      "text": "Fassung gemäss Ziff. I der V vom 18. Mai 2004, in Kraft seit 1. Juli 2004 (AS <b>2004 </b>3045).",
      "links": [
       {
@@ -1219,7 +1219,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "61",
+     "nr": "63",
      "text": "Fassung gemäss Ziff. I der V vom 18. Mai 2004, in Kraft seit 1. Juli 2004 (AS <b>2004 </b>3045).",
      "links": [
       {
@@ -1251,7 +1251,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "62",
+     "nr": "64",
      "text": "Fassung gemäss Ziff. I der V vom 18. Mai 2004, in Kraft seit 1. Juli 2004 (AS <b>2004 </b>3045).",
      "links": [
       {
@@ -1283,7 +1283,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "63",
+     "nr": "65",
      "text": "Fassung gemäss Ziff. I der V vom 18. Mai 2004, in Kraft seit 1. Juli 2004 (AS <b>2004 </b>3045).",
      "links": [
       {
@@ -1310,7 +1310,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "64",
+     "nr": "66",
      "text": "Fassung gemäss Ziff. I der V vom 2. Febr. 2022 , in Kraft seit 1. April 2022 (AS <b>2022</b> 101).",
      "links": [
       {
@@ -1349,7 +1349,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "66",
+     "nr": "68",
      "text": "Fassung gemäss Ziff. I der V vom 18. Mai 2004, in Kraft seit 1. Juli 2004 (AS <b>2004 </b>3045).",
      "links": [
       {
@@ -1388,7 +1388,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "67",
+     "nr": "69",
      "text": "Fassung gemäss Ziff. I der V vom 14. Juni 2013, in Kraft seit 1. Aug. 2013 (AS <b>2013</b> 2119).",
      "links": [
       {
@@ -1420,7 +1420,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "68",
+     "nr": "70",
      "text": "Fassung gemäss Ziff. I der V vom 2. Febr. 2022 , in Kraft seit 1. April 2022 (AS <b>2022</b> 101).",
      "links": [
       {
@@ -1433,7 +1433,7 @@
      "kl": "A"
     },
     {
-     "nr": "69",
+     "nr": "71",
      "text": "SR <b>822.21</b>",
      "links": [
       {
@@ -1490,7 +1490,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "73",
+     "nr": "75",
      "text": "Fassung gemäss Ziff. I der V vom 2. Febr. 2022 , in Kraft seit 1. April 2022 (AS <b>2022</b> 101).",
      "links": [
       {
@@ -1517,7 +1517,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "76",
+     "nr": "78",
      "text": "Fassung gemäss Ziff. I der V vom 17. Aug. 2016, in Kraft seit 1. Sept. 2016 (AS <b>2016</b> 2949).",
      "links": [
       {
@@ -1544,7 +1544,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "77",
+     "nr": "79",
      "text": "[AS <b>1966</b> 119]",
      "links": [
       {
@@ -1575,7 +1575,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "78",
+     "nr": "80",
      "text": "Aufgehoben durch Ziff. IV 38 der V vom 22. Aug. 2007 zur formellen Bereinigung des Bundesrechts, mit Wirkung seit 1. Jan. 2008 (AS <b>2007 </b>4477).",
      "links": [
       {
@@ -2000,6 +2000,53 @@
     }
    ]
   },
+  "32_c": {
+   "gliederung": [
+    {
+     "ebene": 1,
+     "label": "3. Abschnitt: Unterstellte Betriebsarten und Arbeitnehmer",
+     "eId": "sec_3"
+    }
+   ],
+   "marginalie": [
+    "Arbeitnehmer und Arbeitnehmerinnen mit Unternehmensbeteiligung in Jungunternehmen"
+   ],
+   "fussnoten": [
+    {
+     "nr": "54",
+     "text": "Eingefügt durch Ziff. I der V vom 28. Okt. 2026, in Kraft seit 1. Dez. 2026 (AS <b>2026</b> 594).",
+     "links": [
+      {
+       "label": "AS <b>2026</b> 594",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2026/594"
+      }
+     ],
+     "absatz": null,
+     "item": null,
+     "kl": "A"
+    },
+    {
+     "nr": "55",
+     "text": "SR <b>822.111</b>",
+     "links": [
+      {
+       "label": "SR <b>822.111</b>",
+       "url": "https://fedlex.data.admin.ch/eli/cc/2000/243",
+       "rs": "822.111"
+      }
+     ],
+     "absatz": "1",
+     "item": "b",
+     "pos": {
+      "b": 0,
+      "it": 1,
+      "o": 260,
+      "l": 290
+     },
+     "kl": "V"
+    }
+   ]
+  },
   "34_a": {
    "gliederung": [
     {
@@ -2013,7 +2060,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "55",
+     "nr": "57",
      "text": "Eingefügt durch Ziff. I der V vom 10. Mai 2023, in Kraft seit 1. Juli 2023 (AS <b>2023</b> 260).",
      "links": [
       {
@@ -2026,7 +2073,7 @@
      "kl": "A"
     },
     {
-     "nr": "56",
+     "nr": "58",
      "text": "SR<b> 412.105.1</b>",
      "links": [
       {
@@ -2046,7 +2093,7 @@
      "kl": "V"
     },
     {
-     "nr": "57",
+     "nr": "59",
      "text": "SR<b> 822.111</b>",
      "links": [
       {
@@ -2078,7 +2125,7 @@
    "marginalie": [],
    "fussnoten": [
     {
-     "nr": "65",
+     "nr": "67",
      "text": "Eingefügt durch Ziff. I der V vom 20. Aug. 2014 (AS <b>2014 </b>2765). Aufgehoben durch Ziff. I der V vom 2. Febr. 2022 , mit Wirkung seit 1. April 2022 (AS <b>2022</b> 101).",
      "links": [
       {
@@ -2109,7 +2156,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "70",
+     "nr": "72",
      "text": "Eingefügt durch Ziff. I der V vom 1. Sept. 2021, in Kraft seit 1. Nov. 2021 (AS <b>2021</b> 543).",
      "links": [
       {
@@ -2122,7 +2169,7 @@
      "kl": "A"
     },
     {
-     "nr": "71",
+     "nr": "73",
      "text": "SR <b>725.11</b>",
      "links": [
       {
@@ -2155,9 +2202,14 @@
    ],
    "fussnoten": [
     {
-     "nr": "72",
-     "text": "Eingefügt durch Ziff. I der V vom 12. Dez. 2025, in Kraft seit 1. Febr. 2026 (AS <b>202</b><b>5</b> 848).",
-     "links": [],
+     "nr": "74",
+     "text": "Eingefügt durch Ziff. I der V vom 12. Dez. 2025, in Kraft seit 1. Febr. 2026 (AS <b>2025</b> 848).",
+     "links": [
+      {
+       "label": "AS <b>2025</b> 848",
+       "url": "https://fedlex.data.admin.ch/eli/oc/2025/848"
+      }
+     ],
      "absatz": null,
      "item": null,
      "kl": "A"
@@ -2177,7 +2229,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "74",
+     "nr": "76",
      "text": "Eingefügt durch Ziff. I der V vom 2. Febr. 2022 , in Kraft seit 1. April 2022 (AS <b>2022</b> 101).",
      "links": [
       {
@@ -2204,7 +2256,7 @@
    ],
    "fussnoten": [
     {
-     "nr": "75",
+     "nr": "77",
      "text": "Eingefügt durch Ziff. I der V vom 2. Febr. 2022 , in Kraft seit 1. April 2022 (AS <b>2022</b> 101).",
      "links": [
       {
