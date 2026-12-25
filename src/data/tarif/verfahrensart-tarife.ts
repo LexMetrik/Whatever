@@ -570,6 +570,9 @@ const SG_HONORAR: HonorarNormen = { summarisch: 'Art. 16', prozentSummarisch: '1
 const sgGk = (artikel: string, regel: Rahmenregel, hinweis: (nv: boolean) => string, vermerk?: Vermerk) => paar(GERICHTSKOSTEN.SG, GERICHTSKOSTEN_NV.SG, artikel, regel, hinweis, vermerk);
 const erhoehungVermerk = (kanton: 'SG' | 'AI' | 'AR', norm: string) => (sw: number) =>
   (sw > 50000 ? `${kanton}, Gerichtskosten: Über 50 000 Streitwert kann die Obergrenze steigen (${norm}); das ist nicht eingerechnet.` : undefined);
+/** Ordentliches Verfahren erster Instanz (RV-21): Erhöhung gerechnet; offen ist nur, wie eine angefangene Stufe zählt. */
+const stufenVermerk = (kanton: 'SG' | 'AI' | 'AR', norm: string) => (sw: number) =>
+  (sw > 250000 ? `${kanton}, Gerichtskosten: Die Obergrenze ist nach Streitwert erhöht (${norm}). Eine angefangene Stufe von 250 000 zählt dabei als ganze; ob nur volle Stufen zählen, lässt der Wortlaut offen.` : undefined);
 const SG_ERHOEHUNG = erhoehungVermerk('SG', 'Art. 11 GKV');
 const summarErhoehung = (norm: string) => `Ob die Erhöhung nach Streitwert (${norm}) auch für Summarentscheide gilt, sagt der Tarif nicht ausdrücklich; er nennt dort nur Zwischen- und Endentscheide. Gälte sie, läge die Obergrenze über 50 000 bei 6000, über 100 000 bei 9000 und stiege für je weitere 250 000 um 3000.`;
 const SG_KAMMER = rahmen(800, 8000); // Art. 10 Ziff. 221
@@ -586,7 +589,7 @@ const sgRechtsmittel = (vf: Verfahren): EigenerTarif => ({
 });
 const SG_TARIFE: EigeneTarife = {
   erstinstanz: {
-    ordentlich: { vermerkGerichtskosten: SG_ERHOEHUNG },
+    ordentlich: { vermerkGerichtskosten: stufenVermerk('SG', 'Art. 11 GKV') },
     vereinfacht: {
       gerichtskosten: sgGk('Art. 10 Ziff. 111 (Einzelrichter)', rahmen(500, 5000), (nv) => satz('Die Einzelrichterin oder der Einzelrichter des Kreisgerichts entscheidet im vereinfachten Verfahren (Art. 6 Abs. 1 lit. b EG-ZPO, sGS 961.2). Ist in Ehesachen oder bei eingetragener Partnerschaft das Kreisgericht als Kollegialgericht zuständig (Art. 7 Abs. 2 EG-ZPO), gilt 500–6000 (Art. 10 Ziff. 121).', !nv && erhoehungNachStreitwert('Art. 11', 5000)), SG_ERHOEHUNG),
     },
@@ -617,7 +620,7 @@ const aiRechtsmittel = (vf: Verfahren): EigenerTarif => ({
 const AI_SCHEIDUNG = 'Wer über eine Scheidungsklage entscheidet, ist offen: Für sie gilt seit 1.1.2025 das vereinfachte Verfahren (Art. 291 Abs. 3 ZPO), was für den Bezirksgerichtspräsidenten spricht; das EG ZPO nennt ihn ausdrücklich aber nur für Scheidungen auf gemeinsames Begehren (Art. 4 Abs. 1 Ziff. 3 EG ZPO). Entscheidet das Bezirksgericht als Kollegialgericht, gilt 500–6000 (Art. 11 lit. a).';
 const AI_TARIFE: EigeneTarife = {
   erstinstanz: {
-    ordentlich: { vermerkGerichtskosten: AI_ERHOEHUNG },
+    ordentlich: { vermerkGerichtskosten: stufenVermerk('AI', 'Art. 15 GGV') },
     vereinfacht: { gerichtskosten: aiGk('Art. 10 lit. a (Bezirksgerichtspräsident)', rahmen(300, 5000), (nv) => satz('Der Bezirksgerichtspräsident entscheidet im vereinfachten Verfahren (Art. 4 Abs. 1 Ziff. 2 EG ZPO, GS 270.000).', AI_SCHEIDUNG, !nv && aiErhoehung(5000)), AI_ERHOEHUNG) },
     summarisch: {
       gerichtskosten: aiGk('Art. 10 lit. b (Bezirksgerichtspräsident)', rahmen(200, 3000), (nv) => satz('Der Bezirksgerichtspräsident entscheidet im summarischen Verfahren (Art. 4 Abs. 1 Ziff. 1 EG ZPO, GS 270.000).', !nv && summarErhoehung('Art. 15'), SCHKG_ERSTE)),
@@ -652,7 +655,7 @@ const arRechtsmittel = (vf: Verfahren): EigenerTarif => ({
 });
 const AR_TARIFE: EigeneTarife = {
   erstinstanz: {
-    ordentlich: { vermerkGerichtskosten: AR_ERHOEHUNG },
+    ordentlich: { vermerkGerichtskosten: stufenVermerk('AR', 'Art. 20 Gebührenordnung') },
     vereinfacht: { gerichtskosten: arErste('vereinfacht') },
     summarisch: { gerichtskosten: arErste('summarisch'), honorarBasis: honorarSummarisch(AR_HONORAR) },
   },

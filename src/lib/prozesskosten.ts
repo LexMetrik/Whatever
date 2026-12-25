@@ -740,10 +740,10 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
   }
 
   // Tarifhinweise der Karte, derselbe Text (§5): nennen Lesarten und Bedingungen der
-  // eigenen Tarife (RV-22). Nur Kantone mit eigenem Tarif; das Bundesgericht (anderer Erlass) nicht;
+  // eigenen Tarife (RV-22) und des Honorars VS über 1 Mio (RV-23). Nur Kantone mit eigenem Tarif und VS; das Bundesgericht (anderer Erlass) nicht;
   // kein Hinweis zu einem Posten, der nicht ausgewiesen ist (Art. 113/114 ZPO).
   const tarifhinweise = ([['Gerichtskosten', e.gerichtskosten], ['Parteientschädigung', e.parteientschaedigung]] as const)
-    .filter(([, p]) => !p.kostenlos && EIGENE_TARIFE[e.kanton] && [GERICHTSKOSTEN, PARTEIENTSCHAEDIGUNG].some((t) => t[e.kanton].erlassNr === p.quelle.erlassNr) && p.quelle.hinweis)
+    .filter(([, p]) => !p.kostenlos && (EIGENE_TARIFE[e.kanton] || e.kanton === 'VS') && [GERICHTSKOSTEN, PARTEIENTSCHAEDIGUNG].some((t) => t[e.kanton].erlassNr === p.quelle.erlassNr) && p.quelle.hinweis)
     .map(([titel, p]) => `Tarif ${titel}: ${p.quelle.hinweis}`);
   const warnungen = [...tarifhinweise, ...e.hinweise];
   if (zusatz.kostenrisiko) warnungen.push(...zusatz.kostenrisiko.hinweise);
