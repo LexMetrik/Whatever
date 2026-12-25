@@ -114,8 +114,9 @@ describe('WARNHINWEIS · Anzeige', () => {
     expect(html.indexOf(BEKANNTER_FEHLER_TITEL)).toBeLessThan(html.indexOf('<p>Ergebnis</p>'));
   });
 
-  it('Prozesskosten: RV-170 (Instanzenzug zählt eine Schlichtung mit, die nach Art. 198 ZPO entfällt) steht am Ergebnis', () => {
-    expect(block(['prozesskosten'])).toMatch(/Gesamtbetrag ist dann um die Kosten der Schlichtung zu hoch.*\(RV-170\)/);
+  it('Prozesskosten: behobene Fehler RV-170, RV-171, RV-172 stehen nicht mehr am Ergebnis, offene schon', () => {
+    expect(block(['prozesskosten'])).not.toMatch(/RV-17[012]/);
+    expect(block(['prozesskosten'])).toContain('(RV-22)');
   });
 
   it('ohne Rahmen und bei Werkzeug ohne Eintrag: kein Hinweis', () => {
