@@ -687,12 +687,16 @@ const aiRechtsmittel = (vf: Verfahren): EigenerTarif => ({
 });
 /** EG ZPO (Fassung 1.6.2021) ist älter als die ZPO-Revision vom 1.1.2025; gleiche offene Frage wie RV-110 (OW). */
 const AI_SCHEIDUNG = 'Wer über eine Scheidungsklage entscheidet, ist offen: Für sie gilt seit 1.1.2025 das vereinfachte Verfahren (Art. 291 Abs. 3 ZPO), was für den Bezirksgerichtspräsidenten spricht; das EG ZPO nennt ihn ausdrücklich aber nur für Scheidungen auf gemeinsames Begehren (Art. 4 Abs. 1 Ziff. 3 EG ZPO). Entscheidet das Bezirksgericht als Kollegialgericht, gilt 500–6000 (Art. 11 lit. a).';
+const AI_EINZEL_KG = rahmen(300, 5000); // Art. 12 lit. a
+/** RV-270: wie SG und AR. Art. 7 Abs. 1 Ziff. 1 EG ZPO erfasst alle summarischen Verfahren vor Kantonsgericht nach Art. 248 lit. a–d ZPO,
+ *  Art. 12 GGV trennt Endentscheide und vorsorgliche Massnahmen. Wortlaut gelesen am 25.12.2026 (Fassungen 1.6.2021 und 1.1.2024). */
+const AI_EINZIGE_INSTANZ = (nv: boolean) => `Ist das Kantonsgericht einzige kantonale Instanz, ist für summarische Verfahren nach Art. 248 lit. a–d ZPO der Kantonsgerichtspräsident zuständig (Art. 7 Abs. 1 Ziff. 1 EG ZPO). Dann gilt nicht der ausgewiesene Rahmen, sondern ${rahmenText(AI_EINZEL_KG)} für Endentscheide (Art. 12 lit. a)${nv ? '' : ', bei Streitwerten über 50 000 mit höherer Obergrenze (Art. 15)'}, und 200–3000 für vorsorgliche Massnahmen (Art. 12 lit. b).`;
 const AI_TARIFE: EigeneTarife = {
   erstinstanz: {
     ordentlich: { vermerkGerichtskosten: AI_STUFEN },
     vereinfacht: { gerichtskosten: mitErhoehung(aiGk('Art. 10 lit. a, Art. 15 (Bezirksgerichtspräsident)', rahmen(300, 5000), (nv) => satz('Der Bezirksgerichtspräsident entscheidet im vereinfachten Verfahren (Art. 4 Abs. 1 Ziff. 2 EG ZPO, GS 270.000).', AI_SCHEIDUNG, !nv && erhoehungAI(5000)), AI_STUFEN)) },
     summarisch: {
-      gerichtskosten: aiGk('Art. 10 lit. b (Bezirksgerichtspräsident)', SUMMARENTSCHEID, (nv) => satz('Der Bezirksgerichtspräsident entscheidet im summarischen Verfahren (Art. 4 Abs. 1 Ziff. 1 EG ZPO, GS 270.000).', !nv && summarErhoehung('Art. 15'), SCHKG_ERSTE), summarVermerk('AI', 'Art. 15 GGV')),
+      gerichtskosten: aiGk('Art. 10 lit. b (Bezirksgerichtspräsident)', SUMMARENTSCHEID, (nv) => satz('Der Bezirksgerichtspräsident entscheidet im summarischen Verfahren (Art. 4 Abs. 1 Ziff. 1 EG ZPO, GS 270.000).', AI_EINZIGE_INSTANZ(nv), !nv && summarErhoehung('Art. 15'), SCHKG_ERSTE), summarVermerk('AI', 'Art. 15 GGV')),
       honorarBasis: honorarSummarisch(AI_HONORAR),
       vermerkAufKarte: true,
     },

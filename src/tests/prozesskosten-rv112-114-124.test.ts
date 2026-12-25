@@ -1,4 +1,4 @@
-// RV-112 (SZ MwSt.), RV-114 (oberer Einzelrichter SG/AR), RV-124 (Grenze «höchstens %», Rechenweg NE).
+// RV-112 (SZ MwSt.), RV-114 und RV-270 (oberer Einzelrichter SG/AR, AI), RV-124 (Grenze «höchstens %», Rechenweg NE).
 // Erwartungswerte von Hand aus dem amtlichen Wortlaut (Abruf 25.12.2026).
 import { describe, expect, it } from 'vitest';
 import { berechneMwstParteientschaedigung, berechneProzesskosten, prozesskostenBericht, type KantonCode, type PostenErgebnis, type ProzesskostenEingabe } from '../lib/prozesskosten';
@@ -81,5 +81,17 @@ describe('RV-114 · einzige kantonale Instanz: Rahmen des oberen Einzelrichters 
       expect(prozesskostenBericht(r).warnungen.join(' ')).toContain(satz);
     }
     for (const verfahren of ['ordentlich', 'vereinfacht'] as const) expect(rechne(kanton, 20000, { verfahren }).gerichtskosten.quelle.hinweis).not.toContain('eine einzige kantonale Instanz');
+  });
+  it('AI summarisch, erste Instanz: Kantonsgerichtspräsident (Art. 7 Abs. 1 Ziff. 1 EG ZPO, GS 270.000; Art. 12 GGV, GS 173.810)', () => {
+    for (const nv of [false, true]) {
+      const r = rechne('AI', 20000, { verfahren: 'summarisch', nichtVermoegensrechtlich: nv });
+      expect(rahmen(r.gerichtskosten)).toEqual([200, 3000]);
+      for (const text of [r.gerichtskosten.quelle.hinweis, prozesskostenBericht(r).warnungen.join(' ')]) {
+        expect(text).toContain('Ist das Kantonsgericht einzige kantonale Instanz');
+        expect(text).toContain('300–5000 für Endentscheide (Art. 12 lit. a)');
+        expect(text).toContain('200–3000 für vorsorgliche Massnahmen (Art. 12 lit. b)');
+      }
+    }
+    for (const verfahren of ['ordentlich', 'vereinfacht'] as const) expect(rechne('AI', 20000, { verfahren }).gerichtskosten.quelle.hinweis).not.toContain('einzige kantonale Instanz');
   });
 });

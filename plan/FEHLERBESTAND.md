@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 72 | 37 | 0 | 109 |
+| 5 Rechner und Vorlagen | 71 | 37 | 0 | 108 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **216** | **130** | **37** | **383** |
+| **gesamt** | **215** | **130** | **37** | **382** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -226,7 +226,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (109 Zeilen)
+## 5 · Rechner und Vorlagen (108 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -337,7 +337,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-241 | R | Sperrfristen, offene Zählweise: Beim Rückfall nach einer Krankheit ganz in der Probezeit zählt der erste Tag mit, beim Ersteintritt nicht (Art. 77 OR); Sperrfrist einen Tag kürzer | sperrfristen.ts; Eintritt 22.5.2020, krank 8.6.2020–21.4.2022 und ab 21.5.2022: frei ab 19. statt 20.8.2022 | ja | – | Gegenprüfung #1476, 25.12.2026 |
 | RV-242 | N | Sperrfristen: Verweist ein Rückfall ungültig und zeigt ein früherer Eintrag auf ihn, entfällt die Meldung «Bitte die Angabe prüfen»; Datum richtig | sperrfristen.ts, `zeitlicheFolge` | ja | – | Gegenprüfung #1476, 25.12.2026 |
 | RV-243 | R | Eintritt 29.2.: Am 28.2. rechnet die Kündigungsfrist noch im alten, die Sperrfrist im neuen Dienstjahr; Frist ein oder zwei Monate, welche Zählung gilt, ist offen | datumsUtils.ts, `berechneDienstjahr`; Eintritt 29.2.2020, Zugang 28.2.2021 | ja | – | Gegenprüfung #1476, 25.12.2026 |
-| RV-270 | R | AI, einzige kantonale Instanz im summarischen Verfahren: Es entscheidet der Kantonsgerichtspräsident (Art. 7 Abs. 1 Ziff. 1 EG ZPO, GS 270.000), Endentscheid 300–5000 (Art. 12 lit. a GGV); gezeigt 200–3000, im Hinweis nicht genannt (wie RV-114 bei SG, AR) | verfahrensart-tarife.ts, AI | ja | – | Bau RV-114, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (84 Zeilen)
