@@ -170,8 +170,11 @@ describe('Standardsatz zur MwSt. folgt dem Tarif', () => {
     for (const kanton of ['ZH', 'BE', 'SG', 'VS', 'GE'] as const) for (const instanz of ['erstinstanz', 'rechtsmittel', 'handelsgericht'] as const) for (const mehr of [{}, nv]) {
       const r = rechne(kanton, 50000, { instanz, ...mehr });
       const satz = satzNichtEnthalten(r.hinweise);
-      expect(satz.includes('und MwSt. sind nicht enthalten'), `${kanton} ${instanz}`).toBe(kanton !== 'VS');
-      expect(satz.includes('die MwSt. ist in der Parteientschädigung inbegriffen'), `${kanton} ${instanz}`).toBe(kanton === 'VS');
+      // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): GE ist nicht inbegriffen. Art. 26 Abs. 1 LaCC (E 1 05) meint die
+      // zugesprochene Summe; zum Tarifbetrag kommen Auslagen und MwSt. dazu (Cour de justice, C/22624/2022 vom 29.1.2026).
+      const inbegriffen = kanton === 'VS';
+      expect(satz.includes('und MwSt. sind nicht enthalten'), `${kanton} ${instanz}`).toBe(!inbegriffen);
+      expect(satz.includes('die MwSt. ist in der Parteientschädigung inbegriffen'), `${kanton} ${instanz}`).toBe(inbegriffen);
     }
     // Schlichtung: keine Parteientschädigung, also auch keine MwSt. darin (Art. 113 Abs. 1 ZPO)
     expect(satzNichtEnthalten(rechne('VS', 50000, { phase: 'schlichtung' }).hinweise)).toContain('und MwSt. sind nicht enthalten');

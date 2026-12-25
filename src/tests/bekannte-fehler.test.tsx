@@ -65,15 +65,10 @@ describe('WARNHINWEIS · Datendatei', () => {
   // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): VS Rechtsmittel nach Art. 19 und 35 LTar nachgeprüft.
   // DEKLARIERTE ÄNDERUNG (RV-21, RV-111, RV-131, RV-134, 25.12.2026, §6.3): SG/AI/AR, Handelsgericht BE/SG und VS erste Instanz sind behoben.
   // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): zehn Deutschschweizer Kantone rechnen eigene Tarife; offen bleiben sechs.
-  it('RV-22: nennt nur die sechs Kantone ohne eigenen Tarif', () => {
-    const { text } = BEKANNTE_FEHLER.prozesskosten.find((e) => e.fb === 'RV-22')!;
-    expect(text).toContain('FR, TI, VD, NE, GE und JU, vereinfachtes und summarisches Verfahren sowie Rechtsmittel');
-    expect(text).toContain('Die übrigen Kantone sind auf eigene Tarife nachgeprüft.');
-  });
-
+  // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): auch FR, TI, VD, NE, GE und JU rechnen eigene Tarife; RV-22 ist behoben.
   // DEKLARIERTE ÄNDERUNG (RV-18, 25.12.2026, §6.3): Höchstbetrag plus Prozentsatz (SO, BL) ist gerechnet; RV-18 bleibt nur beim Notariat (RV-96, RV-97).
-  it('Prozesskosten: nur noch RV-22 offen', () => {
-    expect(BEKANNTE_FEHLER.prozesskosten.map((e) => e.fb)).toEqual(['RV-22']);
+  it('Prozesskosten: kein bekannter Fehler mehr offen', () => {
+    expect(BEKANNTE_FEHLER).not.toHaveProperty('prozesskosten');
   });
 
   it('jede Karten-id ist auf einer Seite verdrahtet (BekannteFehlerRahmen)', () => {
@@ -102,9 +97,9 @@ describe('WARNHINWEIS · Anzeige', () => {
     expect(html.indexOf(BEKANNTER_FEHLER_TITEL)).toBeLessThan(html.indexOf('<p>Ergebnis</p>'));
   });
 
-  it('Prozesskosten: behobene Fehler RV-170, RV-171, RV-172 stehen nicht mehr am Ergebnis, offene schon', () => {
-    expect(block(['prozesskosten'])).not.toMatch(/RV-17[012]/);
-    expect(block(['prozesskosten'])).toContain('(RV-22)');
+  // DEKLARIERTE ÄNDERUNG (RV-22, RV-18, 25.12.2026, §6.3): alle Fehler des Prozesskosten-Rechners sind behoben.
+  it('Prozesskosten: kein Hinweis mehr am Ergebnis', () => {
+    expect(block(['prozesskosten'])).not.toContain(BEKANNTER_FEHLER_TITEL);
   });
 
   it('ohne Rahmen und bei Werkzeug ohne Eintrag: kein Hinweis', () => {

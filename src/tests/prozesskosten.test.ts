@@ -317,8 +317,10 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
     ['allgemein', 'vereinfacht', 20_000, false, 'offen', /Art\. 197 ZPO.*Kinderbelangen, in der Scheidung.*Aberkennungsklage.*Art\. 199 Abs\. 2 ZPO.*Art\. 5 (oder 6 )?ZPO/],
     ['allgemein', 'ordentlich', 100_000, false, 'offen', /gemeinsam darauf verzichten \(Art\. 199 Abs\. 1 ZPO\).*Art\. 5(, 6)? oder 8 ZPO/],
     ['allgemein', 'ordentlich', 0, true, 'offen', /Art\. 198 ZPO/],
-  ])('%s, %s, %i, nv=%s: %s', (materie, verfahren, sw, nv, status, text) => {
+  ])('%s, %s, %i, nv=%s: %s', (materie, verfahren, sw, nv, bund, bundText) => {
     for (const kanton of KANTONE) {
+      // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): JU erlässt die Schlichtung in Arbeitssachen auch über 30 000 (Art. 39 Abs. 3 RSJU 182.34).
+      const [status, text] = kanton === 'JU' && materie === 'arbeit' && bund === 'offen' ? ['kostenlos', /Art\. 39 Abs\. 3/] : [bund, bundText];
       const b = schlichtungsbefund({ kanton, streitwertCHF: sw, materie, verfahren, nichtVermoegensrechtlich: nv });
       expect(b.status).toBe(status);
       expect(b.text).toMatch(text);
@@ -1209,19 +1211,20 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
     for (const vf of ['ordentlich', 'vereinfacht'] as const) expect(rechne('OW', 'nv', { vf, instanz: 'rechtsmittel' }).parteientschaedigung.quelle.hinweis).toMatch(/Ehe- und Vaterschaftsprozessen sowie in Prozessen über die Änderung .* 1200–10 000; .* über 50 000 .* höheren Ansätze nach Streitwert \(Art\. 35 Abs\. 2\)/);
   });
 
-  it('Karte und Bericht nennen Norm und eigenen Tarif, nie einen Faktor; Kantone ohne eigenen Tarif weiter mit Faktor', () => {
+  it('Karte und Bericht nennen Norm und eigenen Tarif, nie einen Faktor; Kantone mit Prozent-Tarif weiter mit Faktor', () => {
     for (const kanton of ['LU', 'UR', 'OW'] as const) for (const vf of ['vereinfacht', 'summarisch'] as const) for (const instanz of [undefined, 'rechtsmittel'] as const) for (const sw of [50000, 'nv'] as const) {
       const r = rechne(kanton, sw, { vf, instanz });
       expect(JSON.stringify(prozesskostenBericht(r)), `${kanton} ${vf} ${instanz}`).not.toMatch(/Faktor|Modifikator/);
       expect(r.hinweise.some((h) => h.includes(`eigener Tarif des Kantons ${kanton}`) && h.includes(r.gerichtskosten.quelle.artikel))).toBe(true);
     }
     expect(prozesskostenBericht(rechne('LU', 300000, { vf: 'vereinfacht' })).rechenweg[0].beschreibung).toContain('(SRL Nr. 265), § 6 Abs. 2, Stand 1.1.2026');
-    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): ZH hat seither eigene Hinweise; Beispiel ohne eigenen Tarif ist GE.
-    const ge = berechneProzesskosten({ kanton: 'GE', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', verfahren: 'summarisch' });
-    expect(ge.hinweise.join(' ')).toContain('Modifikator «summarisches Verfahren»: Faktor');
+    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): Kein Kanton rechnet mehr mit angenommenen Faktoren; Beispiel mit
+    // Prozentsatz aus der Norm ist BE (Art. 5 Abs. 3 PKV: 30–60 %).
+    const be = berechneProzesskosten({ kanton: 'BE', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', verfahren: 'summarisch' });
+    expect(JSON.stringify(be.parteientschaedigung.ergebnis)).toContain('Faktor 0.3–0.6 (Art. 5 Abs. 3 PKV');
   });
 
-  it('Bericht trägt den Tarifhinweis der Karte wörtlich (LU, UR, OW); übrige Kantone und Bundesgericht unverändert', () => {
+  it('Bericht trägt den Tarifhinweis der Karte wörtlich (LU, UR, OW); Bundesgericht unverändert', () => {
     for (const kanton of ['LU', 'UR', 'OW'] as const) for (const vf of ['ordentlich', 'vereinfacht', 'summarisch'] as const) for (const instanz of [undefined, 'rechtsmittel'] as const) for (const sw of [50000, 'nv'] as const) {
       const r = rechne(kanton, sw, { vf, instanz });
       const { warnungen } = prozesskostenBericht(r);
@@ -1229,8 +1232,8 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
         expect(warnungen.filter((w) => w === `Tarif ${titel}: ${p.quelle.hinweis}`), `${kanton} ${vf} ${instanz} ${sw} ${titel}`).toHaveLength(p.quelle.hinweis ? 1 : 0);
       }
     }
-    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): ZH trägt seither eigene Tarifhinweise; Beispiel ohne eigenen Tarif ist GE.
-    const andere = [berechneProzesskosten({ kanton: 'GE', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein' }), berechneProzesskosten({ kanton: 'OW', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', instanz: 'bundesgericht' })];
+    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): Seither trägt jeder Kanton Tarifhinweise; ohne bleibt nur das Bundesgericht.
+    const andere = [berechneProzesskosten({ kanton: 'OW', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', instanz: 'bundesgericht' })];
     for (const r of andere) expect(prozesskostenBericht(r).warnungen.some((w) => w.startsWith('Tarif '))).toBe(false);
   });
 
@@ -1344,9 +1347,10 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
     const vergleich = (instanz: 'erstinstanz' | 'rechtsmittel', vf: 'ordentlich' | 'summarisch', materie: 'allgemein' | 'gleichstellung' = 'allgemein') => rahmenVermerke(vergleichAlleKantone(50000, 'entscheid', materie, instanz, vf));
     expect(vergleich('erstinstanz', 'ordentlich')).toEqual([]);
     // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): GL, BS, BL, SH, TG haben seither eigene Vermerke. Die Vermerke der übrigen
-    // Kantone bleiben wortgleich und werden ohne diese zehn geprüft (jene in prozesskosten-kantone-deutschschweiz.test.ts).
-    const uebrige = (v: string[]) => v.filter((x) => !/^(ZH|NW|GL|ZG|SO|BS|BL|SH|AG|TG), /.test(x));
-    expect(vergleich('erstinstanz', 'summarisch').map((v) => v.slice(0, 2))).toEqual(['UR', 'GL', 'BS', 'BL', 'SH', 'TG', 'VS', 'VS']);
+    // Kantone bleiben wortgleich und werden ohne diese zehn geprüft (jene in prozesskosten-kantone-deutschschweiz.test.ts), ebenso
+    // FR, TI, VD, NE, GE, JU (prozesskosten-kantone-romandie.test.ts).
+    const uebrige = (v: string[]) => v.filter((x) => !/^(ZH|NW|GL|ZG|SO|BS|BL|SH|AG|TG|FR|TI|VD|NE|GE|JU), /.test(x));
+    expect(vergleich('erstinstanz', 'summarisch').map((v) => v.slice(0, 2))).toEqual(['UR', 'GL', 'FR', 'BS', 'BL', 'SH', 'TG', 'TI', 'VS', 'VS']);
     // DEKLARIERTE ÄNDERUNG (RV-131, 25.12.2026, §6.3): VS nennt die Ansätze ohne Endurteil (Art. 18, 34 LTar) und in SchKG-Sachen (Art. 33 LTar).
     expect(uebrige(vergleich('erstinstanz', 'summarisch'))).toEqual([UR_SUMM,
       'VS, Gerichtskosten im summarischen Verfahren: Ausgewiesen ist der gemeinsame Rahmen zweier Ansätze. Endet das Verfahren mit einem Endurteil, gilt bei diesem Streitwert 1800–6000 (Art. 16 LTar), sonst 90–4800 (Art. 18 LTar).',

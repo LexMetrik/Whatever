@@ -95,7 +95,8 @@ describe('prozesskosten — Schlichtung und Entscheidverfahren kollabieren nicht
       const s = berechneProzesskosten({ kanton, streitwertCHF, phase: 'schlichtung', materie: 'miete_pacht' });
       const e = berechneProzesskosten({ kanton, streitwertCHF, phase: 'entscheid', materie: 'miete_pacht' });
       expect(s.gerichtskosten.kostenlos, `${kanton}: Miete/Pacht in der Schlichtung nicht kostenlos (Art. 113 II lit. c ZPO)`).toBe(true);
-      expect(e.gerichtskosten.kostenlos, `${kanton}: Miete/Pacht im Entscheidverfahren kostenlos (Art. 114 ZPO nennt sie nicht)`).toBe(false);
+      // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): GE verzichtet kantonal auf Kosten in Mietsachen (Art. 116 ZPO, Art. 22 Abs. 1 LaCC).
+      expect(e.gerichtskosten.kostenlos, `${kanton}: Miete/Pacht im Entscheidverfahren kostenlos (Art. 114 ZPO nennt sie nicht)`).toBe(kanton === 'GE');
     }));
   });
 
@@ -104,7 +105,9 @@ describe('prozesskosten — Schlichtung und Entscheidverfahren kollabieren nicht
       const frei = berechneProzesskosten({ kanton, streitwertCHF: 30_000, phase, materie: 'arbeit' });
       const teuer = berechneProzesskosten({ kanton, streitwertCHF: 30_000.01, phase, materie: 'arbeit' });
       expect(frei.gerichtskosten.kostenlos, `${kanton}/${phase}: bei genau CHF 30 000 nicht kostenlos`).toBe(true);
-      expect(teuer.gerichtskosten.kostenlos, `${kanton}/${phase}: über CHF 30 000 noch kostenlos`).toBe(false);
+      // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): vor dem Genfer Arbeitsgericht bis 75 000 (Art. 116 ZPO, Art. 19 Abs. 3 lit. c LaCC);
+      // JU erlässt die Schlichtung in Arbeitssachen auch darüber (Art. 39 Abs. 3 RSJU 182.34).
+      expect(teuer.gerichtskosten.kostenlos, `${kanton}/${phase}: über CHF 30 000 noch kostenlos`).toBe(kanton === (phase === 'entscheid' ? 'GE' : 'JU'));
     }));
   });
 });
@@ -123,6 +126,8 @@ describe('prozesskosten — höherer Streitwert ⇒ nie tiefere Kosten', () => {
         if (a === null || b === null) continue;
         // DEKLARIERTE AUSNAHME (RV-23, 25.12.2026, §6.3): VS Honorar, Art. 32 Abs. 1 LTar (RS 173.8). Die Stufe bis
         // 1 Mio beginnt bei 33'100, darüber der Rahmen bei 33'000: die Untergrenze sinkt dort um 100, nirgends sonst.
+        // DEKLARIERTE AUSNAHME (RV-22, 25.12.2026, §6.3): JU Honorar über 2 Mio «jusqu'à 3,8 %», ohne Untergrenze (Art. 13 Abs. 1 lit. a RSJU 188.61).
+        if (e.kanton === 'JU' && feld === 'parteientschaedigung' && e.streitwertCHF <= 2_000_000 && e.streitwertCHF + zuschlag > 2_000_000) continue;
         const vsStufe = e.kanton === 'VS' && feld === 'parteientschaedigung' && e.streitwertCHF > 900_000
           && e.streitwertCHF <= 1_000_000 && e.streitwertCHF + zuschlag > 1_000_000 ? 100 : 0;
         expect(b >= a - 0.5 - vsStufe, `${e.kanton}/${e.materie}/${feld}: CHF ${e.streitwertCHF + zuschlag} kostet ${b} < ${a} bei CHF ${e.streitwertCHF}`).toBe(true);
