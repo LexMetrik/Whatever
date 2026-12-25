@@ -97,7 +97,7 @@
   "/rechner/verjaehrung-board": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Gewährleistung & Mängelrüge (OR)\",\"fileBase\":\"Gewaehrleistung-Maengelruege\",\"domain\":\"gewaehrleistung\",\"sha\":\"9ea3a70b1fcb1051\"}",
+      "PDF {\"title\":\"Gewährleistung & Mängelrüge (OR)\",\"fileBase\":\"Gewaehrleistung-Maengelruege\",\"domain\":\"gewaehrleistung\",\"sha\":\"24e34c1dcd428654\"}",
       "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Mängelrüge «sofort» – Richtwert bis 09.03.2026 (sicher: 05.03.2026, äusserstens: 13.03.2026). Verjährung der Mängelrechte: 2 Jahre, bis 02.03.2028.\",\"dateiName\":\"Ruegefrist.ics\",\"query\":\"?ty=fahrniskauf&vd=2026-02-01&ob=beweglich&ue=2026-03-02&mt=offen&ar=0&ko=0&ge=0&sa=0&k=ZH&s=2026-03-01\",\"titel\":\"Rügefrist-Ende (Mängelrüge)\"}",
       "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Mängelrüge «sofort» – Richtwert bis 09.03.2026 (sicher: 05.03.2026, äusserstens: 13.03.2026). Verjährung der Mängelrechte: 2 Jahre, bis 02.03.2028.\",\"dateiName\":\"Verjaehrung-Maengelrechte.ics\",\"endISO\":\"2028-03-02\",\"query\":\"?ty=fahrniskauf&vd=2026-02-01&ob=beweglich&ue=2026-03-02&mt=offen&ar=0&ko=0&ge=0&sa=0&k=ZH&s=2026-03-01\",\"titel\":\"Verjährung Mängelrechte\"}",
       "Teilen {\"query\":\"?ty=fahrniskauf&vd=2026-02-01&ob=beweglich&ue=2026-03-02&mt=offen&ar=0&ko=0&ge=0&sa=0&k=ZH&s=2026-03-01\"}"
@@ -283,7 +283,7 @@
   "/rechner/gewaehrleistung": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Gewährleistung & Mängelrüge (OR)\",\"fileBase\":\"Gewaehrleistung-Maengelruege\",\"domain\":\"gewaehrleistung\",\"sha\":\"9ea3a70b1fcb1051\"}",
+      "PDF {\"title\":\"Gewährleistung & Mängelrüge (OR)\",\"fileBase\":\"Gewaehrleistung-Maengelruege\",\"domain\":\"gewaehrleistung\",\"sha\":\"24e34c1dcd428654\"}",
       "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Mängelrüge «sofort» – Richtwert bis 09.03.2026 (sicher: 05.03.2026, äusserstens: 13.03.2026). Verjährung der Mängelrechte: 2 Jahre, bis 02.03.2028.\",\"dateiName\":\"Ruegefrist.ics\",\"query\":\"?ty=fahrniskauf&vd=2026-02-01&ob=beweglich&ue=2026-03-02&mt=offen&ar=0&ko=0&ge=0&sa=0&k=ZH&s=2026-03-01\",\"titel\":\"Rügefrist-Ende (Mängelrüge)\"}",
       "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Mängelrüge «sofort» – Richtwert bis 09.03.2026 (sicher: 05.03.2026, äusserstens: 13.03.2026). Verjährung der Mängelrechte: 2 Jahre, bis 02.03.2028.\",\"dateiName\":\"Verjaehrung-Maengelrechte.ics\",\"endISO\":\"2028-03-02\",\"query\":\"?ty=fahrniskauf&vd=2026-02-01&ob=beweglich&ue=2026-03-02&mt=offen&ar=0&ko=0&ge=0&sa=0&k=ZH&s=2026-03-01\",\"titel\":\"Verjährung Mängelrechte\"}",
       "Teilen {\"query\":\"?ty=fahrniskauf&vd=2026-02-01&ob=beweglich&ue=2026-03-02&mt=offen&ar=0&ko=0&ge=0&sa=0&k=ZH&s=2026-03-01\"}"
