@@ -607,7 +607,7 @@ export function berechneSicherheitsleistung(
         : (verfahren === 'vereinfacht' && nichtVermoegensrechtlich)
           ? 'Keine Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a ZPO); Ausnahme nur für vermögensrechtliche Streitigkeiten nach Art. 243 Abs. 1 ZPO.'
           : (verfahren === 'vereinfacht' && abs2Lit)
-            ? `Keine Sicherheit für die Parteientschädigung: Diese Streitigkeit läuft unabhängig vom Streitwert im vereinfachten Verfahren (Art. 243 Abs. 2 lit. ${abs2Lit} ZPO). Dort ist eine Sicherheit nur möglich, wenn das Verfahren wegen des Streitwerts bis CHF 30 000 vereinfacht ist (Art. 99 Abs. 3 lit. a, Art. 243 Abs. 1 ZPO).${pe.vereinfachtUeberGrenze ? '' : ` ${nichtGesichert('einer Streitigkeit wie dieser')}`}`
+            ? `Keine Sicherheit für die Parteientschädigung: Diese Streitigkeit läuft unabhängig vom Streitwert im vereinfachten Verfahren (Art. 243 Abs. 2 lit. ${abs2Lit} ZPO). Dort ist eine Sicherheit nur möglich, wenn das Verfahren wegen des Streitwerts bis CHF 30 000 vereinfacht ist (Art. 99 Abs. 3 lit. a ZPO mit Art. 243 Abs. 1 ZPO).${pe.vereinfachtUeberGrenze ? '' : ` ${nichtGesichert('einer Streitigkeit wie dieser')}`}`
             : (verfahren === 'vereinfacht' && materie === 'miete_pacht' && pe.vereinfachtUeberGrenze)
               ? `Keine Sicherheit für die Parteientschädigung: Über CHF 30 000 läuft eine Streitigkeit aus Miete oder Pacht nur dann im vereinfachten Verfahren, wenn sie ${MIETE_ABS2} betrifft (Art. 243 Abs. 2 lit. c ZPO). In diesen Fällen ist keine Sicherheit zu leisten (Art. 99 Abs. 3 lit. a ZPO). Andere Forderungen aus Miete und Pacht laufen über CHF 30 000 im ordentlichen Verfahren; dort kann Sicherheit verlangt werden.`
               : undefined;
