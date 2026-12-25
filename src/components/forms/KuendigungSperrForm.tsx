@@ -83,7 +83,12 @@ export function KuendigungSperrForm({ onBeendigung }: {
   const fehler = validiere(form);
   let gesamt: SperrfristenErgebnis | null = null;
   if (fehler.length === 0) {
-    try { gesamt = berechneSperrfristen(form); } catch { gesamt = null; }
+    try { gesamt = berechneSperrfristen(form); } catch {
+      // Alle Daten da und trotzdem kein Ergebnis: sagen, statt leer zu bleiben (§8).
+      if (form.vertragsbeginn && form.zugangKuendigung && (form.sperrereignisse ?? []).every((e) => e.von && e.bis)) {
+        fehler.push('Mit diesen Angaben nicht berechenbar. Bitte die Daten prüfen.');
+      }
+    }
   }
   const hatEreignisse = (form.sperrereignisse ?? []).length > 0;
 

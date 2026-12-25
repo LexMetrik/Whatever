@@ -10,7 +10,8 @@ import { meldungspunkt } from './vorlagen/meldungspunkt';
 import { useBekannteFehler } from './bekannteFehlerKontext';
 import { bekannteFehlerTextblock, type BekannterFehler } from '../lib/bekannteFehler';
 
-// Status-Badges (Design-Doc 5.8): gesichert→sage · umstritten/kein Anspruch→warn · nichtig/unzulässig→danger.
+// Status-Badges (Design-Doc 5.8): gesichert→sage · umstritten/kein Anspruch→warn · nichtig/unzulässig→danger ·
+// Gültigkeit offen→slate (kein Urteil, das Wort trägt den Status).
 // «verdikt» färbt den Hauptsatz (Design-Review 6.6.2026): ok bleibt neutrale
 // Tinte (das positive Signal trägt das sage-Badge), Problem-Status färben.
 // «hint» präzisiert das knappe Badge-Wort per Tooltip (nur wo mehrdeutig).
@@ -20,6 +21,8 @@ const STATUS_CONFIG: Record<BerechnungsStatus, { label: string; cls: string; ver
   nichtig:       { label: 'NICHTIG',       cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
   kein_anspruch: { label: 'Kein Anspruch', cls: 'lc-badge lc-badge-warn',   verdikt: 'text-warn-700' },
   unwirksam:     { label: 'UNWIRKSAM',     cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
+  gueltigkeit_offen: { label: 'Gültigkeit offen', cls: 'lc-badge lc-badge-soft', verdikt: 'text-ink-900',
+                   hint: 'Ob die Kündigung gültig ist, hängt von Umständen ab, die hier nicht erfasst sind.' },
   unzulaessig:   { label: 'Unzulässig',    cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
   ktg_regime:    { label: 'KTG-Regime',    cls: 'lc-chip',                  verdikt: 'text-ink-900' },
 };

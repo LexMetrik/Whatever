@@ -1,5 +1,5 @@
 // Dossier: bibliothek/recherche/mietrecht-ausbau.md
-import { parseISO, addDays, addMonths, lastDayOfMonth, isBefore, isAfter } from 'date-fns';
+import { parseISO, addDays, addMonths, differenceInMonths, lastDayOfMonth, isBefore, isAfter } from 'date-fns';
 import type { Normverweis, Rechenschritt } from '../types/legal';
 import { formatDatum, formatISO } from './datumsUtils';
 import type { Kuendigungsart, MietInput, MietErgebnis, Mietobjekt, MietPartei, TerminQuelle } from '../types/mietrecht';
@@ -144,20 +144,36 @@ function mietdauerAnnahme(beginn: Date): string | null {
     'das Mietende kann um einzelne Tage abweichen. Ein vertraglich vereinbarter Termin geht vor (Art. 266a Abs. 1 OR).';
 }
 
-// Kandidaten-Termine gemäss Quelle (aufsteigend, ab dem Zugangsmonat).
-function kandidaten(input: MietInput, quelle: TerminQuelle, zugang: Date): Date[] {
+// Sicherung gegen Endlosschleifen bei der Terminsuche: Wird sie erreicht, kommt eine
+// Meldung und nie ein Datum. Die längste Eingabe des Formulars (Frist 9999 Monate,
+// ein Vertragstermin im Jahr) braucht rund 10 000 Schritte.
+const MAX_SCHRITTE = 20_000;
+const nichtBerechenbar = () => new Error('Der Kündigungstermin ist mit diesen Angaben nicht berechenbar. Bitte Daten und vereinbarte Frist prüfen.');
+
+/** Erstes Ende einer Mietdauer-Periode am oder nach dem Tag `ab`, als Zahl der Perioden. */
+function ersteMietdauerAb(beginn: Date, periode: number, ab: Date): number {
+  let k = Math.max(1, Math.floor(differenceInMonths(ab, beginn) / periode) - 1);
+  while (isBefore(periodenEnde(beginn, k * periode), ab)) k++;
+  return k;
+}
+
+// Kandidaten-Termine gemäss Quelle (aufsteigend, ab dem Zugangsmonat): so viele, bis
+// der letzte rechtzeitig gekündigt ist, mindestens vier (Anzeige im Rechenweg). Bis
+// 25.12.2026 brach die Liste nach 24 Terminen, 60 Monaten oder 600 Mietdauern ab: Ein
+// Einstellplatz mit Mietbeginn vor mehr als 50 Jahren blieb ohne Ergebnis (RV-162).
+function kandidaten(input: MietInput, quelle: TerminQuelle, zugang: Date, frist: { monate?: number; tage?: number }): Date[] {
   const out: Date[] = [];
+  const genug = () => out.length >= 4 && leq(zugang, spaetesterZugangFuer(out[out.length - 1], frist));
   if (quelle === 'gesetzlich') {
     if (!input.mietbeginn) throw new Error('Für die gesetzliche Auffangregel wird der Mietbeginn benötigt.');
     const beginn = parseISO(input.mietbeginn);
     const periode = AUFFANG_MONATE[input.objekt] || 3;
-    for (let k = 1; k <= 600; k++) {
-      const t = periodenEnde(beginn, k * periode);
-      if (isBefore(t, zugang)) continue;
-      out.push(t);
-      if (out.length >= 24) break;
+    const k0 = ersteMietdauerAb(beginn, periode, zugang);
+    for (let i = 0; i < MAX_SCHRITTE; i++) {
+      out.push(periodenEnde(beginn, (k0 + i) * periode));
+      if (genug()) return out;
     }
-    return out;
+    throw nichtBerechenbar();
   }
   // Monatsenden-Quellen
   let erlaubt: (monat: number) => boolean;
@@ -174,13 +190,12 @@ function kandidaten(input: MietInput, quelle: TerminQuelle, zugang: Date): Date[
     else if (o.typ === 'monatsende_ausser_dez') erlaubt = (m) => m !== 12;
     else throw new Error('ORTSGEBRAUCH_UNBEKANNT');
   }
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < MAX_SCHRITTE; i++) {
     const t = lastDayOfMonth(addMonths(zugang, i));
-    if (isBefore(t, zugang)) continue;
     if (erlaubt(t.getMonth() + 1)) out.push(t);
-    if (out.length >= 24) break;
+    if (genug()) return out;
   }
-  return out;
+  throw nichtBerechenbar();
 }
 
 const UNGEPRUEFT = ' Vorausgesetzt ist, dass die Zahlungsfrist beim Aussprechen der Kündigung abgelaufen war (Art. 257d OR); ohne Zugang der Zahlungsaufforderung ist das nicht geprüft.';
@@ -194,9 +209,9 @@ export function berechneMietkuendigung(eingabe: MietInput): MietErgebnis {
   // Kalender, Export), das bedingte Ende nur im Satz.
   return {
     ...r,
-    status: 'unzulaessig',
+    status: 'gueltigkeit_offen',
     ergebnis:
-      'Die Kündigung wurde den Ehegatten oder Partnern nicht separat zugestellt (Art. 266n OR). ' + NICHTIG_JE_NACH_ANZEIGE +
+      'Gültigkeit offen: Die Kündigung wurde den Ehegatten oder Partnern nicht separat zugestellt (Art. 266n OR). ' + NICHTIG_JE_NACH_ANZEIGE +
       ` Der Mieter sollte sie vorsorglich bis ${r.anfechtungBis} anfechten (Art. 273 OR). Ist sie gültig, endet das Mietverhältnis am ${r.endtermin}.` +
       (r.ergebnis.endsWith(UNGEPRUEFT) ? UNGEPRUEFT : ''),
     normverweise: [N_266n, N_266o, N_273, ...r.normverweise.filter((n) => n !== N_273)],
@@ -224,6 +239,7 @@ function rechneMietkuendigung(eingabe: MietInput): MietErgebnis {
   const warnungen: string[] = [];
 
   const zugang = parseISO(input.zugang);
+  if ([input.zugang, input.mietbeginn].some((d) => d && isNaN(+parseISO(d)))) throw nichtBerechenbar();
   const istRaum = istWohnOderGeschaeftsraum(input.objekt);
 
   // Art. 266m Abs. 1 / 273a Abs. 1 OR: «Dient die gemietete Sache als Wohnung der
@@ -254,6 +270,9 @@ function rechneMietkuendigung(eingabe: MietInput): MietErgebnis {
         rechtsprechung: [rechtsprechung('BGE_137_III_208')],
       });
       warnungen.push('Eine nichtige Kündigung kann formgerecht wiederholt werden; Fristen laufen erst ab der neuen, gültigen Kündigung.');
+      if (zustellungOffen) {
+        warnungen.push('Ausserdem fehlt die separate Zustellung an beide Ehegatten/Partner (Art. 266n OR). Bei einer neuen Kündigung ist auch sie nötig, weil die Familie in den Räumen wohnt (BGE 137 III 208 E. 2.3).');
+      }
       if (ohneSeparateZustellung && maengel.length === 1 && !zustellungOffen) {
         warnungen.push(
           'Ist die Familie erst während der Mietdauer eingezogen und hat der Mieter das dem Vermieter nicht angezeigt, kann es rechtsmissbräuchlich sein, sich auf die Nichtigkeit zu berufen ' +
@@ -405,22 +424,18 @@ function rechneMietkuendigung(eingabe: MietInput): MietErgebnis {
     if (!input.mietbeginn) throw new Error('Art. 266k OR: Bitte den Mietbeginn angeben (Ende einer dreimonatigen Mietdauer).');
     const beginn = parseISO(input.mietbeginn);
     const fruehestens = addDays(zugang, 30);
-    let ende: Date | null = null;
-    for (let k = 1; k <= 600; k++) {
-      const t = periodenEnde(beginn, k * 3);
-      if (leq(fruehestens, t)) { ende = t; break; }
-    }
+    const ende = periodenEnde(beginn, ersteMietdauerAb(beginn, 3, fruehestens) * 3);
     rechenweg.push({
       beschreibung: 'Konsumgütermiete (Art. 266k OR)',
       zwischenergebnis:
         `Der Mieter kann mit mindestens 30 Tagen auf das Ende einer dreimonatigen Mietdauer kündigen – auch bei längerer vereinbarter Dauer; ` +
-        `der Vermieter hat keinen Entschädigungsanspruch. Zugang ${fmt(zugang)} + 30 Tage = ${fmt(fruehestens)} → Ende am ${fmt(ende!)}.`,
+        `der Vermieter hat keinen Entschädigungsanspruch. Zugang ${fmt(zugang)} + 30 Tage = ${fmt(fruehestens)} → Ende am ${fmt(ende)}.`,
       normen: [N_266k, N_77],
     });
     annahmen.push('Die Sache dient dem privaten Gebrauch des Mieters und wird vom Vermieter im Rahmen seiner gewerblichen Tätigkeit vermietet (Art. 266k OR); sonst gilt Art. 266f OR (drei Tage).');
     const dauer = mietdauerAnnahme(beginn);
     if (dauer) annahmen.push(dauer);
-    return abschluss(input, zugang, ende!, undefined, undefined, rechenweg, annahmen, warnungen, [N_266k, N_77], true);
+    return abschluss(input, zugang, ende, undefined, undefined, rechenweg, annahmen, warnungen, [N_266k, N_77], true);
   }
 
   // ── Ordentliche Kündigung / Tod / Eigenbedarf (Terminsuche) ──
@@ -429,6 +444,7 @@ function rechneMietkuendigung(eingabe: MietInput): MietErgebnis {
   let fristEff = { ...frist };
   const sonderGesetzlich = input.kuendigungsart === 'tod_mieter' || input.kuendigungsart === 'eigenbedarf';
   if (!sonderGesetzlich && frist.monate != null && input.vereinbarteFristMonate != null) {
+    if (!Number.isInteger(input.vereinbarteFristMonate)) throw new Error('Bitte die vereinbarte Kündigungsfrist in ganzen Monaten angeben.');
     if (input.vereinbarteFristMonate < frist.monate) {
       warnungen.push(
         `Die vereinbarte Frist von ${input.vereinbarteFristMonate} Monaten unterschreitet das gesetzliche Minimum von ${frist.monate} Monaten ` +
@@ -470,7 +486,7 @@ function rechneMietkuendigung(eingabe: MietInput): MietErgebnis {
 
   let liste: Date[];
   try {
-    liste = kandidaten(input, quelle, zugang);
+    liste = kandidaten(input, quelle, zugang, fristEff);
   } catch (e) {
     if ((e as Error).message === 'ORTSGEBRAUCH_UNBEKANNT') {
       const o = ORTSUEBLICHE_TERMINE[input.kanton];
@@ -482,7 +498,7 @@ function rechneMietkuendigung(eingabe: MietInput): MietErgebnis {
         ' – es gilt die gesetzliche Auffangregel.',
       );
       quelle = 'gesetzlich';
-      liste = kandidaten(input, quelle, zugang);
+      liste = kandidaten(input, quelle, zugang, fristEff);
     } else {
       throw e;
     }
@@ -520,7 +536,7 @@ function rechneMietkuendigung(eingabe: MietInput): MietErgebnis {
     if (leq(zugang, s)) { endtermin = T; spaetester = s; break; }
     verfehlter = T;
   }
-  if (!endtermin || !spaetester) throw new Error('Kein gültiger Kündigungstermin gefunden – Eingaben prüfen.');
+  if (!endtermin || !spaetester) throw nichtBerechenbar();
   const spaetesterRuhetag = werktagOderNaechster(spaetester, input.kanton).verschoben;
 
   rechenweg.push({

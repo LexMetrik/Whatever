@@ -76,7 +76,7 @@ describe('Mietrecht: Schutz der Wohnung der Familie (RV-33)', () => {
       const e = { objekt, familienwohnung: true, mietbeginn: '2024-01-01', terminQuelle: 'gesetzlich' } as const;
       // Geschäftsräume, Vermieter: Nichtigkeit nur unter Vorbehalt (BGE 137 III 208 E. 2.4/2.5; RV-151).
       expect(berechneMietkuendigung(miete({ ...e, partei: 'vermieter', amtlichesFormular: true, separateZustellung: false })).status)
-        .toBe(objekt === 'geschaeftsraum' ? 'unzulaessig' : status);
+        .toBe(objekt === 'geschaeftsraum' ? 'gueltigkeit_offen' : status);
       expect(berechneMietkuendigung(miete({ ...e, partei: 'mieter', zustimmungEhegatte: false })).status).toBe(status);
     });
 
@@ -100,7 +100,7 @@ describe('Mietrecht: Schutz der Wohnung der Familie (RV-33)', () => {
   it('Art. 266n, 266o, 273 OR: Geschäftsraum mit Familie ohne separate Zustellung → weder sicher nichtig noch sicheres Ende (RV-151)', () => {
     const e = { objekt: 'geschaeftsraum', partei: 'vermieter', amtlichesFormular: true, familienwohnung: true, terminQuelle: 'jedes_monatsende' } as const;
     const r = berechneMietkuendigung(miete({ ...e, separateZustellung: false }));
-    expect(r).toMatchObject({ status: 'unzulaessig', anfechtungBis: '10.02.2025' });
+    expect(r).toMatchObject({ status: 'gueltigkeit_offen', anfechtungBis: '10.02.2025' });
     expect([r.endtermin, r.endterminISO, r.spaetesterZugang, r.verfehlterTermin]).toEqual([undefined, undefined, undefined, undefined]);
     expect(r.ergebnis).toContain('hat der Mieter das nicht angezeigt, kann es rechtsmissbräuchlich sein');
     expect(r.ergebnis).toContain('vorsorglich bis 10.02.2025 anfechten (Art. 273 OR)');

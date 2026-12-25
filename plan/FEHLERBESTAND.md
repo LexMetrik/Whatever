@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 114 | 23 | 0 | 137 |
+| 5 Rechner und Vorlagen | 118 | 23 | 0 | 141 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 36 | 37 |
-| **gesamt** | **257** | **111** | **36** | **404** |
+| **gesamt** | **261** | **111** | **36** | **408** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -361,6 +361,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-148 | R | Vorlage Mieterkündigung: Familienwohnung wirkte auch bei beweglichen Sachen und Einstellplätzen | kuendigungMieter.ts, Art. 266m OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
 | RV-151 | R | Geschäftsräume, in denen die Familie wohnt, ohne separate Zustellung: hart «nichtig» ohne Anfechtungsfrist, obwohl BGE 137 III 208 E. 2.4/2.5 die Nichtigkeit bei nicht angezeigtem Einzug verneint | mietrecht.ts, Art. 266n, 266o, 273 OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
 | RV-152 | R | Zahlungsverzug «unwirksam»: Annahme sagte, es sei erst nach Fristablauf gekündigt worden | mietrecht.ts, Art. 257d OR | erledigt RECHTSLOGIK (#1476) | – | GP 25.12.2026 |
+| RV-160 | R | Sperrfristen: Stillstand der Kündigungsfrist nach 24 Rechenrunden abgeschnitten, bei Krankheit in den letzten Tagen der Frist Ende bis fünf Monate zu früh (Eintritt 1.1.2015, Zugang 17.4.2025, krank 31.7.2025–31.3.2026: 31.08.2025 statt 31.01.2026), auch im Kündigungsschreiben; Teilen-Link verwarf mehr als 20 Ereignisse | sperrfristen.ts, rechnerPermalinks.ts, Art. 336c Abs. 2 und 3 OR | erledigt RECHTSLOGIK (#1476) | – | GP Delta 2, 25.12.2026 |
+| RV-161 | R | Sperrfristen beim Dienstjahreswechsel: am Jahrestag lebte ein Tag zu viel auf (zusammen 91 statt 90 Sperrtage); endete die kürzere Sperrfrist am Vortag des Jahrestags, galt der Jahrestag als frei; Anrechnung und Zugang in der auflebenden Sperrfrist jetzt mit Gegenergebnis offengelegt | sperrfristen.ts, Art. 336c Abs. 1 lit. b OR, BGE 133 III 517 E. 3.3 | erledigt RECHTSLOGIK (#1476) | – | Nachzug 3, 25.12.2026 |
+| RV-162 | R | Mietrecht: Terminsuche brach nach 600 Mietdauern, 60 Monaten oder 24 Terminen ab (Einstellplatz mit Mietbeginn 1.4.1970: kein Ergebnis statt 31.01.2025; vereinbarte Frist ab 24 Monaten ohne Ergebnis); halbe Monate still abgerundet | mietrecht.ts, Art. 266a, 266e, 266k OR | erledigt RECHTSLOGIK (#1476) | – | Nachzug 3, 25.12.2026 |
+| RV-163 | R | Geschäftsräume mit Familie ohne separate Zustellung: Etikett «Unzulässig» in Rot, obwohl die Gültigkeit offen ist; neu eigener Status «Gültigkeit offen» | mietrecht.ts, types/legal.ts, Art. 266n, 266o OR | erledigt RECHTSLOGIK (#1476) | – | GP Delta 2, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)

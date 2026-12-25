@@ -312,8 +312,8 @@ export function MietrechtForm() {
                 LM-034: `num` folgt dem Wert, nicht der Kachel — Sätze bleiben
                 in der Textstimme (DESIGN-REGLEMENT §4b(e)). */}
             <EckdatenKachel akzent num={ergebnis.status !== 'nichtig' && !!ergebnis.endtermin}
-              label={ergebnis.status === 'nichtig' ? 'Form' : ergebnis.status === 'unwirksam' || ergebnis.status === 'unzulaessig' ? 'Kündigung' : 'Mietverhältnis endet am'}
-              wert={ergebnis.status === 'nichtig' ? 'NICHTIG (Art. 266o OR)' : ergebnis.status === 'unwirksam' ? 'UNWIRKSAM (Art. 257d OR)' : ergebnis.status === 'unzulaessig' ? 'Gültigkeit offen (Art. 266n, 266o OR)' : ergebnis.endtermin ?? 'kein Datum berechnet'} />
+              label={ergebnis.status === 'nichtig' ? 'Form' : ergebnis.status === 'unwirksam' || ergebnis.status === 'gueltigkeit_offen' ? 'Kündigung' : 'Mietverhältnis endet am'}
+              wert={ergebnis.status === 'nichtig' ? 'NICHTIG (Art. 266o OR)' : ergebnis.status === 'unwirksam' ? 'UNWIRKSAM (Art. 257d OR)' : ergebnis.status === 'gueltigkeit_offen' ? 'Gültigkeit offen (Art. 266n, 266o OR)' : ergebnis.endtermin ?? 'kein Datum berechnet'} />
             <EckdatenKachel num={!!ergebnis.spaetesterZugang} label="Spätester Zugang für diesen Termin"
               wert={ergebnis.spaetesterZugang ?? 'kein Datum berechnet'} />
             <EckdatenKachel num={!!(ergebnis.zahlungsfristEnde ?? ergebnis.anfechtungBis)}

@@ -28,7 +28,8 @@ export type BerechnungsStatus =
   | 'kein_anspruch'
   | 'unzulaessig'
   | 'ktg_regime'
-  | 'unwirksam';    // Voraussetzung der Kündigung fehlt, ohne gesetzliche Nichtigkeit (BGE 121 III 156)
+  | 'unwirksam'     // Voraussetzung der Kündigung fehlt, ohne gesetzliche Nichtigkeit (BGE 121 III 156)
+  | 'gueltigkeit_offen'; // gültig oder nichtig je nach nicht erfasster Tatsache; nie ein Enddatum als Feld (BGE 137 III 208 E. 2.4/2.5)
 
 export type Berechnungsergebnis = {
   ergebnis: string;

@@ -74,7 +74,13 @@ type SperrfristIntervall = {
    *  Kündigungsfrist über den Jahrestag, wird sie dort ERNEUT unterbrochen:
    *  längere Sperrfrist unter Anrechnung der bezogenen Tage. Der Kandidat wirkt
    *  nur, wo er die laufende Frist tatsächlich schneidet (Hemmungspfad). */
-  folgeKandidat?: { von: Date; bis: Date; zusatzTage: number; neueMaxTage: number; jahrestag: Date; dj: number };
+  folgeKandidat?: FolgeKandidat;
+};
+
+type FolgeKandidat = {
+  von: Date; bis: Date; zusatzTage: number; neueMaxTage: number; jahrestag: Date; dj: number;
+  /** Erste (kürzere) Sperrfrist und Ende der Verhinderung, für die Gegenprobe der Anrechnung. */
+  ersteSperrfrist: { von: Date; bis: Date }; endeVerhinderung: Date;
 };
 
 /** Gegenprobe zu zwei nicht einheitlich beantworteten Fragen bei Krankheit/Unfall
@@ -84,6 +90,12 @@ type Lesart = {
   ersterTagZaehlt?: boolean;
   /** Die 30/90/180 Tage laufen erst ab Ablauf der Probezeit. */
   abProbezeitende?: boolean;
+  /** Angerechnet werden am Jahrestag nur die Tage, an denen die Kündigungsfrist
+   *  stillstand (Wortlaut BGE 133 III 517 E. 3.3 am Ende), nicht alle Sperrtage. */
+  nurStillstandAngerechnet?: boolean;
+  /** Die am Jahrestag auflebende Sperrfrist macht auch eine Kündigung nichtig,
+   *  die während ihr zugeht (Art. 336c Abs. 2 OR). */
+  auflebenMachtNichtig?: boolean;
 };
 
 function berechneSperrfristIntervall(
@@ -119,9 +131,13 @@ function berechneSperrfristIntervall(
         // addYears statt Date-Konstruktor: bei Vertragsbeginn 29.2. fällt der Jahrestag
         // auf den 28.2. (wie differenceInYears in berechneDienstjahr) – kein Monatsüberlauf zum 1.3.
         const jahrestag = addYears(vertragsbeginn, dj);
+        // Endet die kürzere Sperrfrist am Vortag des Jahrestags, schliesst das neue Dienstjahr
+        // lückenlos an: Sie endet nicht «avant le début de la nouvelle année de service»
+        // (E. 3.3). Sonst wäre der Jahrestag mitten in der Krankheit frei (Fachänderung
+        // 25.12.2026, RV-161).
         const laeuftNoch =
-          (isAfter(jahrestag, von) || isEqual(jahrestag, von)) &&
-          (isBefore(jahrestag, kurzeEnde) || isEqual(jahrestag, kurzeEnde));
+          !isBefore(jahrestag, von) && !isBefore(bis, jahrestag) &&
+          !isAfter(jahrestag, addDays(kurzeEnde, 1));
         if (laeuftNoch) {
           const neueMaxTage = dj === 1 ? 90 : 180;
           const neuEndeMax = kontingentEnde(von, neueMaxTage); // ab erstem AUF-Tag, Art. 77 OR
@@ -143,12 +159,15 @@ function berechneSperrfristIntervall(
         // BGE 133 III 517 — Sperrfrist vor dem Jahrestag aufgebraucht, die
         // Arbeitsunfähigkeit dauert am Jahrestag an. Kandidat für das
         // Wiederaufleben ab Jahrestag: Zusatztage = Differenz der Kontingente
-        // (90−30 bzw. 180−90, Art.-77-Zählung ab Jahrestag), gekappt auf das
-        // AUF-Ende. Wirkung entscheidet sich erst am Hemmungsfenster.
+        // (90−30 bzw. 180−90), gekappt auf das AUF-Ende. Der Jahrestag zählt als
+        // erster dieser Tage: Der Anfangstag ist nur beim Beginn der Verhinderung
+        // ausgenommen, sonst gäbe es 91 statt 90 Sperrtage (E. 3.3: Anrechnung,
+        // kein Mehr gegenüber der ununterbrochenen Sperrfrist; Fachänderung 25.12.2026,
+        // RV-161). Wirkung entscheidet sich erst am Hemmungsfenster.
         if (isAfter(bis, jahrestag) || isEqual(bis, jahrestag)) {
           const neueMaxTage = dj === 1 ? 90 : 180;
           const zusatzTage = neueMaxTage - kurzeMaxTage;
-          const folgeEndeMax = kontingentEnde(jahrestag, zusatzTage);
+          const folgeEndeMax = addDays(jahrestag, zusatzTage - 1);
           const folgeEnde = isBefore(bis, folgeEndeMax) ? bis : folgeEndeMax;
           return {
             von,
@@ -158,7 +177,10 @@ function berechneSperrfristIntervall(
               `Krankheit/Unfall: Schutz max. ${kurzeMaxTage} Tage (${dj}. DJ), Anfangstag zählt nicht (Art. 77 OR). ` +
               `Sperrfrist ${formatDatum(von)} – ${formatDatum(kurzeEnde)}.`,
             normen: [N_336c_1, N_77],
-            folgeKandidat: { von: jahrestag, bis: folgeEnde, zusatzTage, neueMaxTage, jahrestag, dj },
+            folgeKandidat: {
+              von: jahrestag, bis: folgeEnde, zusatzTage, neueMaxTage, jahrestag, dj,
+              ersteSperrfrist: { von, bis: kurzeEnde }, endeVerhinderung: bis,
+            },
           };
         }
       }
@@ -401,7 +423,7 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
   const mitErstemTag = gegenprobe({ ersterTagZaehlt: true });
   if (mitErstemTag) {
     offen(
-      'Erster Tag der Krankheit oder des Unfalls: Das Bundesgericht zählt ihn uneinheitlich. BGer 4A_517/2010 E. 4.2 zählt ihn nicht zur Sperrfrist, ' +
+      'Erster Tag der Krankheit oder des Unfalls: Das Bundesgericht zählt ihn uneinheitlich. BGer 4A_517/2010 E. 4.2 zählt ihn nicht mit, ' +
       `BGE 133 III 517 E. 3.3 und 3.4 zählt ihn mit. Gerechnet ist ohne ihn (Art. 77 OR): Danach ${folge(ergebnis)}. Zählt er mit, ${mitErstemTag}.`,
     );
   }
@@ -410,6 +432,22 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
     offen(
       `Verhinderung schon in der Probezeit: Die Tage der Sperrfrist (Art. 336c Abs. 1 lit. b OR) sind ab Beginn der Verhinderung gezählt; danach ${folge(ergebnis)}. ` +
       `Ob sie erst ab Ablauf der Probezeit zählen, ist, soweit ersichtlich, nicht entschieden. Zählen sie erst ab dann, ${abProbezeitende}.`,
+    );
+  }
+  // Dienstjahreswechsel, zweite Konstellation von BGE 133 III 517 E. 3.3 (die kürzere
+  // Sperrfrist ist am Jahrestag schon abgelaufen, die Verhinderung dauert an).
+  const auflebenNichtig = gegenprobe({ auflebenMachtNichtig: true });
+  if (auflebenNichtig) {
+    offen(
+      'Kündigung während der am Jahrestag wiederauflebenden Sperrfrist: Nach BGE 133 III 517 E. 3.3 steht die Kündigungsfrist einer früher ausgesprochenen Kündigung ab Beginn des neuen Dienstjahrs erneut still. ' +
+      `Ob auch eine Kündigung nichtig ist, die erst in dieser Zeit zugeht, ist, soweit ersichtlich, höchstrichterlich nicht geklärt. Gerechnet ist ohne diese Folge: Danach ${folge(ergebnis)}. Tritt sie ein, ${auflebenNichtig}.`,
+    );
+  }
+  const nurStillstand = gegenprobe({ nurStillstandAngerechnet: true });
+  if (nurStillstand) {
+    offen(
+      'Anrechnung beim Dienstjahreswechsel: Gerechnet sind alle Sperrtage des früheren Dienstjahrs, zusammen höchstens 90 bzw. 180 Tage (Art. 336c Abs. 1 lit. b OR). ' +
+      `Danach ${folge(ergebnis)}. BGE 133 III 517 E. 3.3 spricht von den Tagen, an denen die Kündigungsfrist stillstand. Zählen nur diese, ${nurStillstand}.`,
     );
   }
   return ergebnis;
@@ -576,7 +614,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
   const sperrIntervalle: { von: string; bis: string; typ: string }[] = [];
   const sperrtage: NonNullable<SperrfristenErgebnis['sperrtage']> = [];
   // B2-Fix 10.6.2026: Wiederaufleben-Kandidaten (BGE 133 III 517, 2. Konstellation)
-  const folgeKandidaten: { ereignis: number; typ: string; von: Date; bis: Date; zusatzTage: number; neueMaxTage: number; jahrestag: Date; dj: number }[] = [];
+  const folgeKandidaten: (FolgeKandidat & { ereignis: number; typ: string })[] = [];
   // UI-06 / W-04 (Fachänderung 24.9.2026): Rückfall derselben Ursache → kein
   // neues Kontingent, aber Schutz aus dem REST des ursprünglichen Kontingents.
   // Grundlage ist der Wortlaut von Art. 336c Abs. 1 lit. b OR («während» der
@@ -617,7 +655,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
         const bis = isBefore(bisEingabe, bisMax) ? bisEingabe : bisMax;
         const tage = restVorher > 0 && !isBefore(bis, von) ? differenceInDays(bis, von) + 1 : 0;
         konto.rest = restVorher - (verbrauchtNichts(e.bis) ? 0 : tage);
-        const djRueckfall = berechneDienstjahr(vb, von);
+        const djRueckfall = berechneDienstjahr(vb, bisEingabe); // auch ein Rückfall über den Jahrestag hinweg
         const kopf =
           `Rückfall derselben Ursache wie Ereignis ${wurzel + 1}: kein neues Kontingent (BGE 120 II 124 E. 3d/e — nur voneinander ` +
           `unabhängige Ereignisse lösen je eine neue Sperrfrist aus). Weiter gilt das Kontingent von Ereignis ${wurzel + 1} ` +
@@ -657,7 +695,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
         );
         if (kontingentFuerDj(djRueckfall) !== konto.kontingent) {
           warnungen.push(
-            `Rückfall (Ereignis ${i + 1}) im ${djRueckfall}. Dienstjahr, Ersteintritt im ${konto.dj}. Dienstjahr: gerechnet wird mit dem ` +
+            `Rückfall (Ereignis ${i + 1}) ${berechneDienstjahr(vb, von) === djRueckfall ? 'im' : 'dauert bis ins'} ${djRueckfall}. Dienstjahr, Ersteintritt im ${konto.dj}. Dienstjahr: gerechnet wird mit dem ` +
             `Kontingent des Ersteintritts (${konto.kontingent} Tage). Ob stattdessen das Kontingent des neuen Dienstjahrs ` +
             `(${kontingentFuerDj(djRueckfall)} Tage) unter Anrechnung der bezogenen Tage gilt, ist nicht geklärt.`,
           );
@@ -715,7 +753,8 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
 
   // ─── C2: Kündigung WÄHREND Sperrfrist → nichtig (Stichtag = Zugang) ───
 
-  const waehrendSperrfrist = intervalle.find((iv) => istInIntervall(zugang, iv.von, iv.bis));
+  const sperrzeiten: Iv[] = [...intervalle, ...(lesart.auflebenMachtNichtig ? folgeKandidaten : [])];
+  const waehrendSperrfrist = sperrzeiten.find((iv) => istInIntervall(zugang, iv.von, iv.bis));
 
   if (waehrendSperrfrist) {
     // Audit 5.6.2026: Massgeblich für die Wiederholung ist das Ende der
@@ -724,7 +763,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
     // (gleiche unionIntervalle-Logik wie im Hemmungspfad). Sonst fiele die
     // «frühestens»-Empfehlung mitten in die nächste Sperrfrist und die
     // wiederholte Kündigung wäre erneut nichtig.
-    const unionAlle = unionIntervalle(intervalle.map((iv) => ({ von: iv.von, bis: iv.bis })));
+    const unionAlle = unionIntervalle(sperrzeiten.map((iv) => ({ von: iv.von, bis: iv.bis })));
     const geschlossen = unionAlle.find((iv) => istInIntervall(zugang, iv.von, iv.bis)) ?? waehrendSperrfrist;
     const fruehesteNeue = addDays(geschlossen.bis, 1); // frühestens nach Ablauf der gesamten Sperrzeit
     const anschlussHinweis = isAfter(geschlossen.bis, waehrendSperrfrist.bis)
@@ -802,22 +841,22 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
     rechtsprechung: [rechtsprechung('BGE_134_III_354'), rechtsprechung('BGE_115_V_437'), rechtsprechung('BGE_131_III_467')],
   });
 
-  // B2-Fix 10.6.2026 (§8-Offenlegung): Fällt der ZUGANG in ein Wiederaufleben-
-  // Intervall, ist die Nichtigkeitsfrage höchstrichterlich nicht gesichert —
-  // die Engine rechnet gültig weiter, legt die offene Rechtsfrage aber offen.
-  const zugangInFolge = folgeKandidaten.find((f) => istInIntervall(zugang, f.von, f.bis));
-  if (zugangInFolge) {
-    warnungen.push(
-      `Der Zugang der Kündigung (${formatDatum(zugang)}) fällt in das am Dienstjahres-Jahrestag wiederauflebende Sperr-Intervall (${formatDatum(zugangInFolge.von)} – ${formatDatum(zugangInFolge.bis)}; BGE 133 III 517, zweite Konstellation). Ob eine in dieser Phase ausgesprochene Kündigung nichtig ist, ist höchstrichterlich nicht geklärt — das Ergebnis ist mit Vorsicht zu verwenden.`,
-    );
+  // Gegenprobe zur Anrechnung am Jahrestag (wirkt nur, wo die erste Sperrfrist
+  // ganz oder teilweise vor dem Beginn der Kündigungsfrist lag).
+  if (lesart.nurStillstandAngerechnet) {
+    folgeKandidaten.forEach((f) => {
+      const still = Math.min(f.neueMaxTage - f.zusatzTage,
+        intervallSchnittTage({ von: beginn_frist, bis: f.ersteSperrfrist.bis }, f.ersteSperrfrist));
+      const max = addDays(f.jahrestag, f.neueMaxTage - still - 1);
+      f.bis = isBefore(f.endeVerhinderung, max) ? f.endeVerhinderung : max;
+    });
   }
 
   // §1.3: Union der Sperrfrist-Intervalle bilden, dann mit dem Fenster schneiden.
   // Bug-Check 10.6.2026 (HOCH, deklarierte fachliche Änderung): Das Fenster
-  // wird ITERIERT — jede Hemmung verlängert die LAUFENDE Kündigungsfrist
+  // wächst mit — jede Hemmung verlängert die LAUFENDE Kündigungsfrist
   // (Art. 336c Abs. 2 OR: Frist steht still und läuft danach weiter); eine
-  // neue Sperrfrist innerhalb der verlängerten Frist hemmt erneut (Fixpunkt-
-  // Schleife wie mitStillstand() in verjaehrung.ts). Vorher wurde nur das
+  // neue Sperrfrist innerhalb der verlängerten Frist hemmt erneut. Vorher wurde nur das
   // ungehemmte Fenster geschnitten — eine zweite Arbeitsunfähigkeit in der
   // verlängerten Frist blieb wirkungslos (zu frühes Beendigungsdatum).
   // B2-Fix 10.6.2026: Die Wiederaufleben-Kandidaten laufen in der Union mit —
@@ -828,14 +867,17 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
     ...folgeKandidaten.map((f) => ({ von: f.von, bis: f.bis })),
   ]);
 
+  // Art. 336c Abs. 2 OR: Der Ablauf der Frist wird «unterbrochen und erst nach
+  // Beendigung der Sperrfrist fortgesetzt». Beginnt ein Abschnitt, bevor die (schon
+  // verlängerte) Frist abgelaufen ist, steht sie darum bis zu seinem letzten Tag still.
+  // Die Abschnitte sind sortiert und überschneiden sich nicht: ein Durchgang genügt,
+  // ohne Obergrenze. Bis 25.12.2026 lief hier eine Schleife mit höchstens 24 Runden;
+  // bei einer Erkrankung am letzten Tag der Frist zählten so nur 24 statt 181 Tage (RV-160).
   let totalHemmungTage = 0;
   let fensterBis = ende_ungehemmt;
-  for (let runde = 0; runde < 24; runde++) {
-    const fenster: Iv = { von: beginn_frist, bis: fensterBis };
-    let neu = 0;
-    union.forEach((piece) => { neu += intervallSchnittTage(fenster, piece); });
-    if (neu === totalHemmungTage) break;
-    totalHemmungTage = neu;
+  for (const piece of union) {
+    if (isAfter(piece.von, fensterBis)) break;
+    totalHemmungTage += intervallSchnittTage({ von: beginn_frist, bis: piece.bis }, piece);
     fensterBis = addDays(ende_ungehemmt, totalHemmungTage);
   }
   // B2-Fix 10.6.2026: wirksame Wiederaufleben-Kandidaten rapportieren —
@@ -847,7 +889,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
     sperrIntervalle.push({ von: iso(f.von), bis: iso(f.bis), typ: f.typ });
     const zaehler = sperrtage.find((s) => s.ereignis === f.ereignis);
     if (zaehler && zaehler.kontingent != null) {
-      const folgeTage = differenceInDays(f.bis, f.von); // Art.-77-Zählung ab Jahrestag
+      const folgeTage = differenceInDays(f.bis, f.von) + 1; // der Jahrestag zählt mit
       zaehler.kontingent = f.neueMaxTage;
       zaehler.beansprucht += folgeTage;
       zaehler.verbleibend = Math.max(0, f.neueMaxTage - zaehler.beansprucht);
@@ -858,9 +900,9 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
         `Die Sperrfrist des Ereignisses ${f.ereignis} war vor dem Jahrestag aufgebraucht, die Arbeitsunfähigkeit dauert an ` +
         `und die Kündigungsfrist wirkt über den Dienstjahreswechsel (${formatDatum(f.jahrestag)}) hinaus: Die Frist wird am Jahrestag ` +
         `erneut unterbrochen — es gilt die Sperrfrist des ${f.dj + 1}. Dienstjahrs (${f.neueMaxTage} Tage) unter Anrechnung der bezogenen Tage, ` +
-        `d. h. bis zu ${f.zusatzTage} weitere Sperrtage ab Jahrestag (Art. 77 OR), gekappt auf das Ende der Arbeitsunfähigkeit: ` +
-        `${formatDatum(f.von)} – ${formatDatum(f.bis)}. (BGE 133 III 517, zweite Konstellation, zu verifizieren.)`,
-      normen: [N_336c_1, N_336c_2, N_77],
+        `d. h. bis zu ${f.zusatzTage} weitere Sperrtage ab und mit dem Jahrestag, gekappt auf das Ende der Arbeitsunfähigkeit: ` +
+        `${formatDatum(f.von)} – ${formatDatum(f.bis)}. (BGE 133 III 517 E. 3.3, zweite Konstellation.)`,
+      normen: [N_336c_1, N_336c_2],
     });
   });
 
