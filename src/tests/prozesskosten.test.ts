@@ -359,6 +359,8 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
       ['mit Schlichtung, eine kantonale Instanz', { vonChf: 3925, bisChf: 21900 }],
       ['ohne Schlichtung, eine kantonale Instanz', { vonChf: 3725, bisChf: 21500 }],
     ]);
+    expect(lu.verfahrensart).toMatch(/Vereinfachtes Verfahren \(Art\. 243 ZPO\); vor der einzigen Instanz nach Art\. 5 ZPO: Ordentliches Verfahren\.$/);
+    expect(berechneInstanzenzug('LU', 20_000, 'zusatzversicherung_kvg', 'vereinfacht', alle).verfahrensart).toMatch(/Rechnung: Vereinfachtes Verfahren \(Art\. 243 ZPO\)\.$/);
     expect(lu.einzigeInstanz).toContain('Art. 5 ZPO gilt das vereinfachte Verfahren nicht (Art. 243 Abs. 3 ZPO)');
     for (const kanton of KANTONE) {
       const summe = (materie: M, v: V, sw: number) => berechneInstanzenzug(kanton, sw, materie, v, { ...alle, rechtsmittel: false }).gesamt;
