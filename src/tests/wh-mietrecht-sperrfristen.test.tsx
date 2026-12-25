@@ -104,7 +104,9 @@ describe('Mietrecht: Schutz der Wohnung der Familie (RV-33)', () => {
     expect([r.endtermin, r.endterminISO, r.spaetesterZugang, r.verfehlterTermin]).toEqual([undefined, undefined, undefined, undefined]);
     expect(r.ergebnis).toContain('hat der Mieter das nicht angezeigt, kann es rechtsmissbräuchlich sein');
     expect(r.ergebnis).toContain('vorsorglich bis 10.02.2025 anfechten (Art. 273 OR)');
-    expect(r.ergebnis).toContain('Falls die Kündigung gültig ist: Das Mietverhältnis endet am 31.07.2025.');
+    expect(r.ergebnis).toContain('Ist sie gültig, endet das Mietverhältnis am 31.07.2025.');
+    expect(r.ergebnis).not.toContain('nicht geprüft');
+    expect(berechneMietkuendigung(miete({ ...e, separateZustellung: false, kuendigungsart: 'zahlungsverzug' })).ergebnis).toContain('ohne Zugang der Zahlungsaufforderung ist das nicht geprüft');
     expect(weg(r)).toContain('Die separate Zustellung an beide Ehegatten/Partner fehlt');
     expect(berechneMietkuendigung(miete({ ...e, separateZustellung: true }))).toMatchObject({ status: 'ok', endtermin: '31.07.2025' });
     // Fehlt auch das amtliche Formular, ist sie ohne Vorbehalt nichtig; verfrüht nach Art. 257d OR bleibt unwirksam.

@@ -197,7 +197,8 @@ export function berechneMietkuendigung(eingabe: MietInput): MietErgebnis {
     status: 'unzulaessig',
     ergebnis:
       'Die Kündigung wurde den Ehegatten oder Partnern nicht separat zugestellt (Art. 266n OR). ' + NICHTIG_JE_NACH_ANZEIGE +
-      ` Der Mieter sollte sie vorsorglich bis ${r.anfechtungBis} anfechten (Art. 273 OR). Falls die Kündigung gültig ist: ${r.ergebnis}`,
+      ` Der Mieter sollte sie vorsorglich bis ${r.anfechtungBis} anfechten (Art. 273 OR). Ist sie gültig, endet das Mietverhältnis am ${r.endtermin}.` +
+      (r.ergebnis.endsWith(UNGEPRUEFT) ? UNGEPRUEFT : ''),
     normverweise: [N_266n, N_266o, N_273, ...r.normverweise.filter((n) => n !== N_273)],
     endtermin: undefined, endterminISO: undefined, spaetesterZugang: undefined, verfehlterTermin: undefined,
   };
