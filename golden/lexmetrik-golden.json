@@ -7212,7 +7212,7 @@
     "quelleUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
     "stand": "1.7.2025",
     "verifiziert": "doppelt",
-    "hinweis": "Rahmen je Band.",
+    "hinweis": "Keine Gerichtskosten fallen an vor dem Miet- und Pachtgericht und in Streitigkeiten über Konsumentenverträge (Art. 22 Abs. 1 und 5 LaCC, E 1 05). Scheidung: 600 bei umfassender Einigung (Art. 29), sonst 1000–3000, je nach Unterhalt und Vermögen bis 40 000 (Art. 30). Selbstständige Klagen über Kinderbelange: 300–2000 (Art. 32). Unter besonderen Umständen kann die Gebühr bis auf das Doppelte des Höchstbetrags steigen (Art. 6). Bei mehreren Klägern oder Beklagten kommen 20 % dazu (Art. 13).",
     "kriterien": [
      "auf dem Spiel stehende Interessen",
      "Komplexität der Sache",
@@ -7234,13 +7234,14 @@
     ]
    },
    "quelle": {
-    "erlassName": "Règlement fixant le tarif des frais (RTFMC, défraiement)",
+    "erlassName": "Règlement fixant le tarif des frais en matière civile (RTFMC)",
     "erlassNr": "rsGE E 1 05.10",
-    "artikel": "Art. 84/85",
+    "artikel": "Art. 85",
     "quelleUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
     "stand": "1.7.2025",
     "verifiziert": "recherche",
-    "hinweis": "Défraiement nach der autonomen GE-Prozentstaffel (Art. 85 RTFMC); Abweichung ±10 % nach Art. 84. Nicht bestimmbar: CHF 600–18 000 (Art. 86). Etikett korrigiert (Re-Verifikation 21.6.): eigenständige GE-Staffel (kein Verweis auf die ZH-Skala), betragsgleich, Tranchen amtlich bestätigt.",
+    "hinweis": "Das Gericht darf um 10 % nach oben oder unten abweichen (Art. 85 Abs. 1). Das Gericht setzt die Entschädigung samt MwSt. fest (Art. 26 Abs. 1 LaCC, E 1 05). Lässt sich der Streitwert nicht beziffern, setzt es die Entschädigung frei fest (Art. 85 Abs. 2).",
+    "mwstInbegriffen": true,
     "kriterien": [
      "Streitwert",
      "Bedeutung der Sache",
@@ -7248,13 +7249,13 @@
      "Umfang der Arbeit",
      "aufgewendete Zeit"
     ],
-    "kriterienNorm": "Art. 84 RTFMC (Modulation ±10 % Art. 85)"
+    "kriterienNorm": "Art. 84 RTFMC"
    }
   },
   "hinweise": [
    "Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).",
    "Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).",
-   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.",
+   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.",
    "Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif."
   ]
  },
@@ -7278,7 +7279,7 @@
     "quelleUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
     "stand": "1.7.2025",
     "verifiziert": "doppelt",
-    "hinweis": "Rahmen je Band.",
+    "hinweis": "Keine Gerichtskosten fallen an vor dem Miet- und Pachtgericht und in Streitigkeiten über Konsumentenverträge (Art. 22 Abs. 1 und 5 LaCC, E 1 05). Scheidung: 600 bei umfassender Einigung (Art. 29), sonst 1000–3000, je nach Unterhalt und Vermögen bis 40 000 (Art. 30). Selbstständige Klagen über Kinderbelange: 300–2000 (Art. 32). Unter besonderen Umständen kann die Gebühr bis auf das Doppelte des Höchstbetrags steigen (Art. 6). Bei mehreren Klägern oder Beklagten kommen 20 % dazu (Art. 13).",
     "kriterien": [
      "auf dem Spiel stehende Interessen",
      "Komplexität der Sache",
@@ -7300,13 +7301,14 @@
     ]
    },
    "quelle": {
-    "erlassName": "Règlement fixant le tarif des frais (RTFMC, défraiement)",
+    "erlassName": "Règlement fixant le tarif des frais en matière civile (RTFMC)",
     "erlassNr": "rsGE E 1 05.10",
-    "artikel": "Art. 84/85",
+    "artikel": "Art. 85",
     "quelleUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
     "stand": "1.7.2025",
     "verifiziert": "recherche",
-    "hinweis": "Défraiement nach der autonomen GE-Prozentstaffel (Art. 85 RTFMC); Abweichung ±10 % nach Art. 84. Nicht bestimmbar: CHF 600–18 000 (Art. 86). Etikett korrigiert (Re-Verifikation 21.6.): eigenständige GE-Staffel (kein Verweis auf die ZH-Skala), betragsgleich, Tranchen amtlich bestätigt.",
+    "hinweis": "Das Gericht darf um 10 % nach oben oder unten abweichen (Art. 85 Abs. 1). Das Gericht setzt die Entschädigung samt MwSt. fest (Art. 26 Abs. 1 LaCC, E 1 05). Lässt sich der Streitwert nicht beziffern, setzt es die Entschädigung frei fest (Art. 85 Abs. 2).",
+    "mwstInbegriffen": true,
     "kriterien": [
      "Streitwert",
      "Bedeutung der Sache",
@@ -7314,13 +7316,13 @@
      "Umfang der Arbeit",
      "aufgewendete Zeit"
     ],
-    "kriterienNorm": "Art. 84 RTFMC (Modulation ±10 % Art. 85)"
+    "kriterienNorm": "Art. 84 RTFMC"
    }
   },
   "hinweise": [
    "Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).",
    "Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).",
-   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.",
+   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.",
    "Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif."
   ]
  },
@@ -7340,11 +7342,11 @@
    "quelle": {
     "erlassName": "Legge sulla tariffa giudiziaria (LTG)",
     "erlassNr": "RL 178.200",
-    "artikel": "Art. 7",
+    "artikel": "Art. 7 (bis 5000 Art. 6)",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/137",
     "stand": "10.2.2015",
     "verifiziert": "doppelt",
-    "hinweis": "Rahmen je Band; >10 Mio: CHF 75 000 bis 1 % des Streitwerts.",
+    "hinweis": "Bis 5000 Streitwert entscheidet der Friedensrichter (Art. 31 Abs. 1 LOG, RL 177.100): 50–300 (Art. 6). Über Dienstbarkeiten und gesetzliche Pfandrechte entscheidet auch dort der Pretore; dann gilt 500–4000. Über 10 000 000 Streitwert: 75 000 bis 1 % des Streitwerts. Scheidung: 250–20 000 (Art. 7 Abs. 2); sind auch vermögensrechtliche Ansprüche strittig, ausgenommen Unterhalt, gelten die Ansätze nach Streitwert (Art. 7 Abs. 3). Entscheidet das Appellationsgericht als einzige kantonale Instanz, gilt das Doppelte (Art. 12). Bei einem offensichtlichen Missverhältnis zwischen Wert, Natur und Schwierigkeit der Sache und dem Tarif darf das Gericht davon abweichen (Art. 2 Abs. 2).",
     "kriterien": [
      "Streitwert",
      "Natur der Sache",
@@ -7362,13 +7364,14 @@
     "hinweis": "Gebührenrahmen CHF 1'800–CHF 3'000 (15–25 % des Streitwerts) (Streitwert-Band bis und mit CHF 20'000); Festsetzung im Ermessen der Behörde."
    },
    "quelle": {
-    "erlassName": "Tariffa dell’Ordine degli avvocati (onorari)",
+    "erlassName": "Regolamento sulla tariffa per i casi di patrocinio d’ufficio e di assistenza giudiziaria e per la fissazione delle ripetibili",
     "erlassNr": "RL 178.310",
-    "artikel": "Art. 11",
+    "artikel": "Art. 11 Abs. 1",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/141",
-    "stand": "29.5.2026",
+    "stand": "1.1.2015",
     "verifiziert": "doppelt",
-    "hinweis": "Prozent-Rahmen vom Streitwert je Band; Rechtsmittel 30–60 %, Spezialverfahren 20–70 %. Ohne bestimmten Streitwert: Zeitaufwand (CHF 280/Std.).",
+    "hinweis": "Je Streitwertstufe ein Prozentsatz des ganzen Streitwerts, über 5 000 000 genau 2 %. Auslagen und MwSt. sind inbegriffen (Art. 14 Abs. 1). Lässt sich der Streitwert nicht bestimmen, gilt Zeitaufwand zu 280 je Stunde (Art. 12). Bei einem offensichtlichen Missverhältnis zu Streitwert oder Arbeit darf das Gericht abweichen (Art. 13 Abs. 1).",
+    "mwstInbegriffen": true,
     "kriterien": [
      "Bedeutung des Streits",
      "Schwierigkeit",
@@ -7376,13 +7379,13 @@
      "aufgewendete Zeit",
      "Verlauf des Mandats"
     ],
-    "kriterienNorm": "Art. 11 Abs. 5 Tarif-Regolamento (RL 178.310)"
+    "kriterienNorm": "Art. 11 Abs. 5"
    }
   },
   "hinweise": [
    "Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).",
    "Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).",
-   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.",
+   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.",
    "Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif."
   ]
  },
@@ -7402,11 +7405,11 @@
    "quelle": {
     "erlassName": "Legge sulla tariffa giudiziaria (LTG)",
     "erlassNr": "RL 178.200",
-    "artikel": "Art. 7",
+    "artikel": "Art. 7 (bis 5000 Art. 6)",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/137",
     "stand": "10.2.2015",
     "verifiziert": "doppelt",
-    "hinweis": "Rahmen je Band; >10 Mio: CHF 75 000 bis 1 % des Streitwerts.",
+    "hinweis": "Bis 5000 Streitwert entscheidet der Friedensrichter (Art. 31 Abs. 1 LOG, RL 177.100): 50–300 (Art. 6). Über Dienstbarkeiten und gesetzliche Pfandrechte entscheidet auch dort der Pretore; dann gilt 500–4000. Über 10 000 000 Streitwert: 75 000 bis 1 % des Streitwerts. Scheidung: 250–20 000 (Art. 7 Abs. 2); sind auch vermögensrechtliche Ansprüche strittig, ausgenommen Unterhalt, gelten die Ansätze nach Streitwert (Art. 7 Abs. 3). Entscheidet das Appellationsgericht als einzige kantonale Instanz, gilt das Doppelte (Art. 12). Bei einem offensichtlichen Missverhältnis zwischen Wert, Natur und Schwierigkeit der Sache und dem Tarif darf das Gericht davon abweichen (Art. 2 Abs. 2).",
     "kriterien": [
      "Streitwert",
      "Natur der Sache",
@@ -7424,13 +7427,14 @@
     "hinweis": "Gebührenrahmen CHF 15'000–CHF 22'500 (6–9 % des Streitwerts) (Streitwert-Band bis und mit CHF 500'000); Festsetzung im Ermessen der Behörde."
    },
    "quelle": {
-    "erlassName": "Tariffa dell’Ordine degli avvocati (onorari)",
+    "erlassName": "Regolamento sulla tariffa per i casi di patrocinio d’ufficio e di assistenza giudiziaria e per la fissazione delle ripetibili",
     "erlassNr": "RL 178.310",
-    "artikel": "Art. 11",
+    "artikel": "Art. 11 Abs. 1",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/141",
-    "stand": "29.5.2026",
+    "stand": "1.1.2015",
     "verifiziert": "doppelt",
-    "hinweis": "Prozent-Rahmen vom Streitwert je Band; Rechtsmittel 30–60 %, Spezialverfahren 20–70 %. Ohne bestimmten Streitwert: Zeitaufwand (CHF 280/Std.).",
+    "hinweis": "Je Streitwertstufe ein Prozentsatz des ganzen Streitwerts, über 5 000 000 genau 2 %. Auslagen und MwSt. sind inbegriffen (Art. 14 Abs. 1). Lässt sich der Streitwert nicht bestimmen, gilt Zeitaufwand zu 280 je Stunde (Art. 12). Bei einem offensichtlichen Missverhältnis zu Streitwert oder Arbeit darf das Gericht abweichen (Art. 13 Abs. 1).",
+    "mwstInbegriffen": true,
     "kriterien": [
      "Bedeutung des Streits",
      "Schwierigkeit",
@@ -7438,13 +7442,13 @@
      "aufgewendete Zeit",
      "Verlauf des Mandats"
     ],
-    "kriterienNorm": "Art. 11 Abs. 5 Tarif-Regolamento (RL 178.310)"
+    "kriterienNorm": "Art. 11 Abs. 5"
    }
   },
   "hinweise": [
    "Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).",
    "Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).",
-   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.",
+   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.",
    "Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif."
   ]
  },
