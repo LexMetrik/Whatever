@@ -72,6 +72,14 @@ describe('Verzugszins-Formular: Satzfeld, Häkchen, Link', () => {
     expect(s.ziel.textContent).toContain('CHF 501.37');
   });
 
+  it('Zeitstrahl nennt den Zahlungstag, nicht den Folgetag', async () => {
+    const link = permalinkKodieren(VZ_LINK_SPEC, { ...DEFAULTS, rows: [{ typ: 'teilzahlung', datum: '2024-07-01', wert: 4000 }] } as VzLink);
+    const s = await oeffne((await import('../components/forms/VerzugszinsForm')).VerzugszinsForm, link);
+    const strahl = s.ziel.querySelector('[data-ansicht="verzugszins-zeitstrahl"]')!.textContent;
+    expect(strahl).toContain('Teilzahlung am 01.07.2024');
+    expect(strahl).toContain('366 Tage');
+  });
+
   it('der geteilte Link trägt den Beginn «anhebung» (U03)', () => {
     const link = permalinkKodieren(VZ_LINK_SPEC, { ...DEFAULTS, beginnTyp: 'anhebung', zinsforderung: true } as VzLink);
     expect(permalinkLesen(VZ_LINK_SPEC, link)).toMatchObject({ beginnTyp: 'anhebung', zinsforderung: true });
