@@ -778,6 +778,9 @@ function rechne(input: VerjaehrungInput, lesarten: Lesart[] = [], beginne: Frist
   const STRAFRECHT_OFFEN = 'Bei strafbarer Handlung galt schon nach bisherigem Recht die längere strafrechtliche Verjährung (aArt. 60 Abs. 2 OR); ob diese über den 1.1.2020 hinaus lief, ist StGB-abhängig und hier nicht berechnet.';
   if (ue) {
     const person = input.regime === 'vertrag_person';
+    // Die am 1.1.2020 laufende Frist bestimmt das Ende, verlängert um Tage nach Ziff. 8 (neues Recht).
+    const mitZiffer8 = alt && verjaehrung && verjaehrung.getTime() === (altLaufend as AltFrist | null)?.ende.getTime() && verjaehrung.getTime() !== alt.ende.getTime()
+      ? ` Mit dem seit 2020 geltenden Stillstandsgrund von Art. 134 Abs. 1 Ziff. 8 OR endet sie am ${fmt(werktagsEnde(verjaehrung, input.kanton))}.` : '';
     const altText = alt && altEnde ? `${jahreText(alt.jahre)} ab ${fmt(alt.ab)}${alt.ende.getTime() !== alt.roh.getTime() ? ', zuzüglich Stillstand,' : ''} → ${fmt(altEnde)}${
       alt.ende.getTime() !== altEnde.getTime() ? ` (letzter Tag ${fmt(alt.ende)} arbeitsfrei → nächster Werktag, Art. 78 OR)` : ''}` : '';
     rechenweg.push({
@@ -789,9 +792,8 @@ function rechne(input: VerjaehrungInput, lesarten: Lesart[] = [], beginne: Frist
           : ue.art === 'bisheriges_recht' && ue.absatz === 1
             ? `Nach bisherigem Recht (${alt.norm}): ${altText}, also vor Inkrafttreten der Revision am 01.01.2020. Die Verjährung ist damit nach bisherigem Recht eingetreten; die längeren neuen Fristen gelten nicht (Art. 49 Abs. 1 SchlT ZGB).`
             : `Nach bisherigem Recht (${alt.norm}): ${altText}, also nicht vor dem 01.01.2020. ${
-              alt.titel ? 'Diese Frist hat die Revision nicht geändert.'
-                : ue.art === 'bisheriges_recht' ? `Die neue Frist von 3 Jahren ab Kenntnis endet nicht später; sie verkürzt die laufende Frist nicht (Art. 49 Abs. 2 SchlT ZGB).${
-                  bisherige && bisherige.ende.getTime() !== alt.ende.getTime() ? ` Mit dem seit 2020 geltenden Stillstandsgrund von Art. 134 Abs. 1 Ziff. 8 OR endet sie am ${fmt(werktagsEnde(bisherige.ende, input.kanton))}.` : ''}`
+              alt.titel ? `Die Dauer dieser Frist hat die Revision nicht geändert.${mitZiffer8}`
+                : ue.art === 'bisheriges_recht' ? `Die neue Frist von 3 Jahren ab Kenntnis endet nicht später; sie verkürzt die laufende Frist nicht (Art. 49 Abs. 2 SchlT ZGB).${mitZiffer8}`
                   : person ? `Neu gelten 3 Jahre ab Kenntnis und 20 Jahre ab Pflichtverletzung (Art. 128a OR); die Frist von 3 Jahren ${
                     lesarten.includes('zehnJahreBleiben') ? 'endet hier später als die bisherige und geht ihr deshalb vor (Art. 49 Abs. 1 SchlT ZGB).' : 'läuft frühestens ab Inkrafttreten (Art. 49 Abs. 4 SchlT ZGB).'}`
                     : 'Es gilt das neue Recht mit den längeren Fristen (Art. 49 Abs. 1 SchlT ZGB); der Beginn der laufenden Verjährung bleibt unberührt (Art. 49 Abs. 3 SchlT ZGB).'}`,

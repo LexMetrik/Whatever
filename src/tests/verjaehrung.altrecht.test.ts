@@ -265,6 +265,14 @@ describe('RV-182 — vertraglicher Personenschaden, zehnjährige Frist am 1.1.20
     expect(weg).toContain('Ziff. 8 OR endet sie am 02.06.2021');
   });
 
+  it('Urkunde vor 2020, Ziff. 8 ab 2020: der Rechenweg nennt beide Enden', () => {
+    // 1.6.2018 + 10 J = Do 1.6.2028; + 121 Tage = Sa 30.9.2028 → Mo 2.10.2028
+    const r = berechneVerjaehrung(base({ beginnRelativ: '2018-03-01', beginnAbsolut: '2018-03-01', unterbrechungen: [{ typ: 'urkunde_urteil', datum: '2018-06-01' }], stillstaende: [{ von: '2020-02-01', bis: '2020-05-31', grund: 'Streitbeilegung (Ziff. 8, schriftlich)' }] }));
+    expect(r.verjaehrungISO).toBe('2028-10-02');
+    expect(r.uebergangsrecht?.altrechtEndeISO).toBe('2028-06-01');
+    expect(r.rechenweg.map((x) => x.zwischenergebnis).join(' ')).toContain('Ziff. 8 OR endet sie am 02.10.2028');
+  });
+
   it('zweite offene Frage (Stillstand nach dem Wochenende) rechnet auf derselben Auffassung weiter', () => {
     // fällig 6.2.2011 + 10 J = Sa 6.2.2021 → Mo 8.2.; Stillstand 8.2.–10.3.2021 → nach der anderen Lesart Do 11.3.2021
     const r = person({ beginnAbsolut: '2011-02-06', beginnRelativ: '2012-03-01', stillstaende: [{ von: '2021-02-08', bis: '2021-03-10', grund: 'Ehegatten (Ziff. 3)' }] });
