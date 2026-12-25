@@ -9,6 +9,8 @@ import { KAG_DEFAULTS, kagZusammenstellen, pruefeKagGates, type KagAntworten } f
 import { KAN_DEFAULTS, kanZusammenstellen, pruefeKanGates, type KanAntworten } from '../lib/vorlagen/kuendigungArbeitnehmer';
 import { dokumentAlsText } from '../lib/vorlagen/vorlagenText';
 import { buildPdfModel, modelText } from '../lib/pdf/pdfModel';
+import { MemoryRouter } from 'react-router-dom';
+import { KombinierteAnsicht } from '../components/forms/KombinierteAnsicht';
 import { ErgebnisAnzeige } from '../components/ErgebnisAnzeige';
 import { nurInReiterA, rechneLohnfortzahlung } from '../components/forms/lohnfortzahlungEingaben';
 import type { LohnfortzahlungInput, Sperrereignis, SperrfristenInput } from '../types/legal';
@@ -145,6 +147,12 @@ describe('RV-276: Lohnfortzahlung, Eintritt am 29.2., Arbeitsverhinderung am 28.
     expect(renderToStaticMarkup(<ErgebnisAnzeige titel="T" ergebnis={e} />)).toContain('data-offene-rechtsfragen="1"');
     expect(modelText(buildPdfModel({ title: 'T', domain: 'arbeitsrecht', fileBase: 'T', inputs: {}, sections: [{ titel: 'T', ergebnis: e }], disclaimer: '' }))).toContain('gilt das 2. Dienstjahr (2 Monate) und die beschränkte Zeit nach Skala reicht bis und mit 27.04.2021');
     expect(e.warnungen).toContain(frage);
+  });
+  it('«Kombiniert» zeigt denselben Hinweis', () => {
+    const html = (verhinderungBeginn: string) => renderToStaticMarkup(
+      <MemoryRouter><KombinierteAnsicht startwerte={{ vertragsbeginn: '2020-02-29', verhinderungBeginn, kanton: 'BS' }} /></MemoryRouter>);
+    expect(html('2021-02-28')).toContain('Arbeitsverhinderung am 28. Februar');
+    expect(html('2021-03-01')).not.toContain('Arbeitsverhinderung am 28. Februar');
   });
   it('mit Ende der Verhinderung beginnt der neue Kredit am 28.2. oder am 1.3.: beide Enden stehen da', () => {
     // 2 Monate ab 28.2. bis 27.4., ab 1.3. bis 30.4.
