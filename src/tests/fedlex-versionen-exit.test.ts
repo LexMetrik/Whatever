@@ -18,6 +18,8 @@ type Optionen = {
   geltend?: Record<string, string>;
   /** Kanonisches html-N je ELI (Default: das gepinnte n). */
   kanonischN?: Record<string, number>;
+  /** inForceStatus-Code je ELI, ohne Enddatum (Default: keiner). */
+  status?: Record<string, string>;
   sparql?: 'ok' | 'wirft' | 503 | 400 | 'html';
   /** gemischt: or-Abruf wirft, zgb liefert pro Revision anderen Text (Text-Drift). */
   filestore?: 'wirft' | 404 | 'gleich' | 'gemischt';
@@ -55,7 +57,12 @@ function stub(o: Optionen): typeof fetch {
       if (q.includes('isExemplifiedBy')) {
         return p ? { abstract, date: { value: iso(p.kons) }, file: { value: datei(eli, p.kons, o.kanonischN?.[eli] ?? p.n) } } : null;
       }
-      return { abstract, date: { value: o.geltend?.[eli] ?? (p ? iso(p.kons) : '2000-01-01') } };
+      const code = o.status?.[eli];
+      return {
+        abstract,
+        date: { value: o.geltend?.[eli] ?? (p ? iso(p.kons) : '2000-01-01') },
+        ...(code ? { status: { value: `https://fedlex.data.admin.ch/vocabulary/enforcement-status/${code}` } } : {}),
+      };
     }).filter(Boolean);
     return new Response(JSON.stringify({ results: { bindings } }), {
       headers: { 'content-type': 'application/sparql-results+json' },
@@ -100,6 +107,23 @@ describe('check:fedlex-versionen — Exit-Vorrang Drift vor Netz (Befund 1)', ()
 
   it('alles aktuell ⇒ Exit 0', async () => {
     expect(await lauf({})).toBe(0);
+  });
+
+  // Alle Pins (auch pdf-embed) sind beliefert: PRÜFEN ist der EINZIGE Rot-Befund des Laufs.
+  it.each([
+    ['genau ein PRÜFEN, sonst nur OK ⇒ Exit 1', '3', 1, 1],
+    ['Kontrolle: null PRÜFEN ⇒ Exit 0', '0', 0, 0],
+  ])('%s', async (_name, code, anzahl, exit) => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    log.mockClear();
+    const ergebnis = await lauf({ status: { 'cc/24/233_245_233': code } });
+    const verdikte = log.mock.calls.map((c) => String(c[0]))
+      .filter((z) => /^(OK|PRÜFEN|FEHLER|ÜBERHOLT|HINWEIS|AUFGEHOBEN|AUFHEBUNG|NICHT-KANONISCH|TEXT-DRIFT|KEINE AUSSAGE)\b/.test(z));
+    expect(verdikte.length).toBeGreaterThan(2);
+    expect(verdikte.filter((z) => !z.startsWith('OK '))).toEqual(
+      Array.from({ length: anzahl }, () => expect.stringMatching(/^PRÜFEN +zgb: /)),
+    );
+    expect(ergebnis).toBe(exit);
   });
 });
 
