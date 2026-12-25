@@ -37,6 +37,8 @@ const ROT: [number, number, number] = [153, 27, 27];
 const STATUS_FARBE: Record<BerechnungsStatus, [number, number, number]> = {
   ok: OK_GRUEN,
   nichtig: ROT,
+  unwirksam: ROT,
+  gueltigkeit_offen: DEZENT,
   kein_anspruch: ROT,
   unzulaessig: ROT,
   bedingt: WARN,

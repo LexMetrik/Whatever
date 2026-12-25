@@ -51,7 +51,7 @@
 // Lesart und legt jede nicht entschiedene Weiche mit dem Gegenergebnis offen,
 // statt still das für eine Partei günstigere Datum zu zeigen.
 
-import { addDays, getDay, isAfter, isBefore, parseISO } from 'date-fns';
+import { addDays, addYears, getDay, isAfter, isBefore, parseISO } from 'date-fns';
 import type { Kanton, Sperrereignis, SperrereignisTyp, Normverweis } from '../types/legal';
 import { istFeiertag } from '../data/zpoFeiertage';
 import { KANTONE } from './kantone';
@@ -114,8 +114,6 @@ export type ProbezeitVerlaengerung = {
 
 const imIntervall = (d: Date, v: Verhinderung) => !isBefore(d, v.von) && !isAfter(d, v.bis);
 const istErsterAugust = (d: Date) => d.getMonth() === 7 && d.getDate() === 1;
-// Schutz gegen Endlosschleifen (Ereignisse sind endlich; 20 Jahre genügen).
-const MAX_TAGE = 366 * 20;
 
 type Lauf = { ende: Date; ausfall: number; gezaehlt: Date[] };
 
@@ -132,13 +130,19 @@ function lauf(
   if (ausfall === 0) return null;
   let n = 0;
   let d = addDays(endeU, 1);
-  for (let i = 0; i < MAX_TAGE; i++, d = addDays(d, 1)) {
-    if (istArbeitstag(d) && !sperrtNach.some((v) => imIntervall(d, v))) {
+  // Endet immer: Jede Verhinderung hat einen letzten Tag, danach bleibt mindestens ein
+  // Arbeitstag je Woche. Bis 25.12.2026 brach die Zählung nach 20 Jahren mit einem Fehler
+  // ab; die Vorlage «Kündigung durch Arbeitgeber:in» stürzte dabei ab (RV-176).
+  while (!isNaN(+d)) {
+    const v = sperrtNach.find((x) => imIntervall(d, x));
+    if (v) { d = addDays(v.bis, 1); continue; }
+    if (istArbeitstag(d)) {
       n++; gezaehlt.push(d);
       if (n === ausfall) return { ende: d, ausfall, gezaehlt };
     }
+    d = addDays(d, 1);
   }
-  throw new Error('Probezeitverlängerung: Zählzeitraum über 20 Jahre — Eingabe prüfen.');
+  throw new Error('Probezeitverlängerung: ungültiges Datum — Eingabe prüfen.');
 }
 
 export function berechneProbezeitVerlaengerung(
@@ -205,8 +209,10 @@ export function berechneProbezeitVerlaengerung(
 function ersterAugustHaetteGezaehlt(
   vb: Date, endeU: Date, ende: Date, verh: Verhinderung[], arbeitstage: number[],
 ): boolean {
-  for (let d = vb; !isAfter(d, ende); d = addDays(d, 1)) {
-    if (!istErsterAugust(d) || !arbeitstage.includes(getDay(d))) continue;
+  let erster = vb;
+  while (!istErsterAugust(erster)) erster = addDays(erster, 1);
+  for (let d = erster; !isAfter(d, ende); d = addYears(d, 1)) {
+    if (!arbeitstage.includes(getDay(d))) continue;
     const verhindert = verh.some((v) => imIntervall(d, v));
     if (isAfter(d, endeU) ? !verhindert : verhindert) return true;
   }

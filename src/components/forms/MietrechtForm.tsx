@@ -4,7 +4,7 @@ import { ErgebnisBlock } from '../ErgebnisBlock';
 import { useState } from 'react';
 import type { Kanton } from '../../types/legal';
 import type { MietInput, MietErgebnis, Mietobjekt, Kuendigungsart, TerminQuelle, MietPartei } from '../../types/mietrecht';
-import { berechneMietkuendigung } from '../../lib/mietrecht';
+import { berechneMietkuendigung, HOECHSTE_FRIST_MONATE, istWohnOderGeschaeftsraum, KUENDIGENDE_PARTEI } from '../../lib/mietrecht';
 import { ORTSUEBLICHE_TERMINE } from '../../data/mietTermine';
 import type { PdfDocConfig } from '../../lib/pdf/pdfModel';
 import { ErgebnisAnzeige } from '../ErgebnisAnzeige';
@@ -34,14 +34,15 @@ const ARTEN: { code: Kuendigungsart; label: string }[] = [
   { code: 'wichtige_gruende', label: 'Wichtige Gründe (Art. 266g OR)' },
   { code: 'tod_mieter', label: 'Tod des Mieters – Kündigung der Erben (Art. 266i OR)' },
   { code: 'eigenbedarf', label: 'Eigentümerwechsel / dringender Eigenbedarf (Art. 261 Abs. 2 OR)' },
-  { code: 'konsumgueter', label: 'Konsumgütermiete (Art. 266k OR)' },
+  { code: 'konsumgueter', label: 'Konsumgütermiete, nur bewegliche Sachen (Art. 266k OR)' },
 ];
 
 const OBJEKTE: { code: Mietobjekt; label: string }[] = [
   { code: 'wohnung', label: 'Wohnräume (3 Monate, Art. 266c)' },
   { code: 'geschaeftsraum', label: 'Geschäftsräume (6 Monate, Art. 266d)' },
   { code: 'unbewegliche_sache', label: 'Unbewegliche Sache / Fahrnisbaute (3 Monate, Art. 266b)' },
-  { code: 'moebliertes_zimmer', label: 'Möbliertes Zimmer / Einstellplatz (2 Wochen, Art. 266e)' },
+  { code: 'moebliertes_zimmer', label: 'Möbliertes Zimmer (2 Wochen, Art. 266e)' },
+  { code: 'einstellplatz', label: 'Einstellplatz, gesondert vermietet (2 Wochen, Art. 266e)' },
   { code: 'bewegliche_sache', label: 'Bewegliche Sache (3 Tage, Art. 266f)' },
 ];
 
@@ -64,7 +65,7 @@ type MrLink = {
 };
 const MR_LINK_SPEC: PermalinkSpec<MrLink & Record<string, unknown>> = {
   art: { p: 'a', typ: 'str', gueltig: einerVon('ordentlich', 'zahlungsverzug', 'pflichtverletzung', 'wichtige_gruende', 'tod_mieter', 'eigenbedarf', 'konsumgueter') },
-  objekt: { p: 'o', typ: 'str', gueltig: einerVon('wohnung', 'geschaeftsraum', 'unbewegliche_sache', 'moebliertes_zimmer', 'bewegliche_sache') },
+  objekt: { p: 'o', typ: 'str', gueltig: einerVon('wohnung', 'geschaeftsraum', 'unbewegliche_sache', 'moebliertes_zimmer', 'einstellplatz', 'bewegliche_sache') },
   partei: { p: 'pa', typ: 'str', gueltig: einerVon('vermieter', 'mieter') },
   zugang: { p: 'z', typ: 'str', gueltig: istISO },
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
@@ -84,8 +85,8 @@ export function MietrechtForm() {
   const pk = usePaneKlasse();
   const ausLink = usePermalinkFelder(MR_LINK_SPEC);
   const [art, setArt] = useState<Kuendigungsart>((ausLink.art as Kuendigungsart | undefined) ?? 'ordentlich');
-  const [objekt, setObjekt] = useState<Mietobjekt>((ausLink.objekt as Mietobjekt | undefined) ?? 'wohnung');
-  const [partei, setPartei] = useState<MietPartei>((ausLink.partei as MietPartei | undefined) ?? 'mieter');
+  const [objektWahl, setObjekt] = useState<Mietobjekt>((ausLink.objekt as Mietobjekt | undefined) ?? 'wohnung');
+  const [parteiWahl, setPartei] = useState<MietPartei>((ausLink.partei as MietPartei | undefined) ?? 'mieter');
   const [zugang, setZugang] = useState(ausLink.zugang ?? '2025-06-23');
   const [kanton, setKanton] = useState<Kanton>((ausLink.kanton as Kanton | undefined) ?? getStandardKanton());
   const [quelle, setQuelle] = useState<TerminQuelle>((ausLink.quelle as TerminQuelle | undefined) ?? 'ortsueblich');
@@ -99,12 +100,27 @@ export function MietrechtForm() {
   const [zustimmung, setZustimmung] = useState(ausLink.zustimmung ?? true);
   const [zaZugang, setZaZugang] = useState(ausLink.zaZugang ?? '');
 
-  const istRaum = objekt === 'wohnung' || objekt === 'geschaeftsraum';
+  // Art. 266k OR kennt nur bewegliche Sachen; manche Kündigungen gibt das Gesetz
+  // nur einer Partei. Die eigene Wahl bleibt gemerkt und gilt nach einem Wechsel wieder.
+  const objekt: Mietobjekt = art === 'konsumgueter' ? 'bewegliche_sache' : objektWahl;
+  const partei: MietPartei = KUENDIGENDE_PARTEI[art] ?? parteiWahl;
+  const istRaum = istWohnOderGeschaeftsraum(objekt);
+  const nurMietmonat = objekt === 'moebliertes_zimmer' || objekt === 'einstellplatz'; // Art. 266e OR
   const terminsucheAktiv = art === 'ordentlich' && objekt !== 'bewegliche_sache';
+  // RV-06: nur Werte SICHTBARER Felder rechnen. Bei Zimmer und Einstellplatz ist die
+  // Quelle nicht wählbar (Art. 266e OR), Tod und Eigenbedarf kennen nur den
+  // gesetzlichen Termin (Ortsgebrauch, sonst Ende einer Mietdauer).
+  const quelleWirksam: TerminQuelle | undefined =
+    !terminsucheAktiv ? undefined : nurMietmonat ? 'gesetzlich' : quelle;
+  const gesetzlicherTermin = (art === 'tod_mieter' || art === 'eigenbedarf') && objekt !== 'bewegliche_sache';
+  const ortsgebrauchFehlt = ['keine', 'unbekannt'].includes(ORTSUEBLICHE_TERMINE[kanton].typ);
   const brauchtMietbeginn =
-    art === 'konsumgueter' ||
-    (terminsucheAktiv && (quelle === 'gesetzlich' || objekt === 'moebliertes_zimmer' ||
-      (quelle === 'ortsueblich' && ['keine', 'unbekannt'].includes(ORTSUEBLICHE_TERMINE[kanton].typ))));
+    art === 'konsumgueter' || quelleWirksam === 'gesetzlich' ||
+    (quelleWirksam === 'ortsueblich' && ortsgebrauchFehlt) ||
+    (gesetzlicherTermin && (nurMietmonat || ortsgebrauchFehlt));
+  const fristWaehlbar = art === 'ordentlich' && (objekt === 'wohnung' || objekt === 'geschaeftsraum');
+  const vereinbarteFrist = fristWaehlbar ? fristMonate.trim() : '';
+  const istFamilienwohnung = istRaum && familienwohnung;
 
   const input: MietInput = {
     kuendigungsart: art,
@@ -112,22 +128,26 @@ export function MietrechtForm() {
     zugang,
     kanton,
     partei,
-    terminQuelle: terminsucheAktiv ? quelle : undefined,
-    vertragsTermineMonate: quelle === 'vertraglich_monate' ? monate : undefined,
-    dezemberAusgeschlossen: quelle === 'jedes_monatsende' ? ohneDez : undefined,
-    mietbeginn: mietbeginn || undefined,
-    vereinbarteFristMonate: fristMonate.trim() === '' ? undefined : Number(fristMonate),
+    terminQuelle: quelleWirksam,
+    vertragsTermineMonate: quelleWirksam === 'vertraglich_monate' ? monate : undefined,
+    dezemberAusgeschlossen: quelleWirksam === 'jedes_monatsende' ? ohneDez : undefined,
+    mietbeginn: brauchtMietbeginn && mietbeginn ? mietbeginn : undefined,
+    vereinbarteFristMonate: vereinbarteFrist === '' ? undefined : Number(vereinbarteFrist),
     amtlichesFormular: istRaum && partei === 'vermieter' ? formular : undefined,
     familienwohnung: istRaum ? familienwohnung : undefined,
-    separateZustellung: istRaum && familienwohnung && partei === 'vermieter' ? separat : undefined,
-    zustimmungEhegatte: istRaum && familienwohnung && partei === 'mieter' ? zustimmung : undefined,
+    separateZustellung: istFamilienwohnung && partei === 'vermieter' ? separat : undefined,
+    zustimmungEhegatte: istFamilienwohnung && partei === 'mieter' ? zustimmung : undefined,
     zahlungsaufforderungZugang: art === 'zahlungsverzug' && zaZugang ? zaZugang : undefined,
   };
 
+  const fristZuLang = Number(vereinbarteFrist) > HOECHSTE_FRIST_MONATE
+    ? `Bitte eine Kündigungsfrist von höchstens ${HOECHSTE_FRIST_MONATE} Monaten angeben.` : undefined;
+
   const fehler: string[] = [];
+  if (fristZuLang) fehler.push(fristZuLang);
   if (!zugang) fehler.push('Bitte das Zugangsdatum der Kündigung angeben.');
   if (brauchtMietbeginn && !mietbeginn) fehler.push('Für diese Konstellation wird der Mietbeginn benötigt (Ende einer Mietdauer-Periode).');
-  if (quelle === 'vertraglich_monate' && terminsucheAktiv && monate.length === 0) fehler.push('Bitte mindestens einen vertraglichen Kündigungstermin (Monat) wählen.');
+  if (quelleWirksam === 'vertraglich_monate' && monate.length === 0) fehler.push('Bitte mindestens einen vertraglichen Kündigungstermin (Monat) wählen.');
 
   let ergebnis: MietErgebnis | null = null;
   if (fehler.length === 0) {
@@ -140,10 +160,10 @@ export function MietrechtForm() {
     'Kündigende Partei': partei === 'vermieter' ? 'Vermieter' : 'Mieter',
     'Zugang der Kündigung': zugang,
     'Kanton': kanton,
-    ...(terminsucheAktiv ? { 'Termin-Quelle': QUELLEN.find((q) => q.code === quelle)?.label ?? quelle } : {}),
-    ...(quelle === 'vertraglich_monate' && terminsucheAktiv ? { 'Vertragstermine': monate.map((m) => MONATE[m - 1]).join(', ') } : {}),
-    ...(mietbeginn ? { 'Mietbeginn': mietbeginn } : {}),
-    ...(fristMonate ? { 'Vereinbarte Frist (Monate)': fristMonate } : {}),
+    ...(quelleWirksam ? { 'Termin-Quelle': QUELLEN.find((q) => q.code === quelleWirksam)?.label ?? quelleWirksam } : {}),
+    ...(quelleWirksam === 'vertraglich_monate' ? { 'Vertragstermine': monate.map((m) => MONATE[m - 1]).join(', ') } : {}),
+    ...(brauchtMietbeginn && mietbeginn ? { 'Mietbeginn': mietbeginn } : {}),
+    ...(vereinbarteFrist ? { 'Vereinbarte Frist (Monate)': vereinbarteFrist } : {}),
     ...(art === 'zahlungsverzug' && zaZugang ? { 'Zugang Zahlungsaufforderung': zaZugang } : {}),
   };
 
@@ -152,7 +172,7 @@ export function MietrechtForm() {
   // EINE Quelle für Teilen-Link UND .ics-Rücklink (§5; Muster FristenspiegelForm
   // spiegelQuery — Bug-Check 7.6.2026 N-2: zwei Literale driften bei Spec-Erweiterung).
   const mietQuery = () => permalinkKodieren(MR_LINK_SPEC, {
-    art, objekt, partei, zugang, kanton, quelle, monate, ohneDez,
+    art, objekt: objektWahl, partei: parteiWahl, zugang, kanton, quelle, monate, ohneDez,
     mietbeginn: mietbeginn || undefined, fristMonate: fristMonate || undefined,
     formular, familienwohnung, separat, zustimmung, zaZugang: zaZugang || undefined,
   });
@@ -182,13 +202,13 @@ export function MietrechtForm() {
         </Field>
         <Field label="Mietobjekt" hint="Bestimmt die gesetzliche Mindestfrist">
           <select value={objekt} onChange={(e) => setObjekt(e.target.value as Mietobjekt)} className={inputCls}>
-            {OBJEKTE.map((o) => <option key={o.code} value={o.code}>{o.label}</option>)}
+            {OBJEKTE.filter((o) => art !== 'konsumgueter' || o.code === 'bewegliche_sache').map((o) => <option key={o.code} value={o.code}>{o.label}</option>)}
           </select>
         </Field>
         <Field label="Kündigende Partei">
           <select value={partei} onChange={(e) => setPartei(e.target.value as MietPartei)} className={inputCls}>
-            <option value="mieter">Mieter</option>
-            <option value="vermieter">Vermieter</option>
+            {KUENDIGENDE_PARTEI[art] !== 'vermieter' && <option value="mieter">{art === 'tod_mieter' ? 'Mieter (Erben)' : 'Mieter'}</option>}
+            {KUENDIGENDE_PARTEI[art] !== 'mieter' && <option value="vermieter">{art === 'eigenbedarf' ? 'Vermieter (neuer Eigentümer)' : 'Vermieter'}</option>}
           </select>
         </Field>
         <Field label="Zugang der Kündigung" hint="Absolute Empfangstheorie; bei Einschreiben i.d.R. Folgetag der Abholungseinladung">
@@ -199,7 +219,7 @@ export function MietrechtForm() {
             {KANTONE.map((k) => <option key={k} value={k}>{k}</option>)}
           </select>
         </Field>
-        {terminsucheAktiv && objekt !== 'moebliertes_zimmer' && (
+        {terminsucheAktiv && !nurMietmonat && (
           <Field label="Kündigungstermine (Quelle)" hint="Hierarchie: Vertrag → Ortsgebrauch → gesetzliche Auffangregel">
             <select value={quelle} onChange={(e) => setQuelle(e.target.value as TerminQuelle)} className={inputCls}>
               {QUELLEN.map((q) => <option key={q.code} value={q.code}>{q.label}</option>)}
@@ -208,7 +228,7 @@ export function MietrechtForm() {
         )}
       </div>
 
-      {terminsucheAktiv && quelle === 'vertraglich_monate' && (
+      {quelleWirksam === 'vertraglich_monate' && (
         <Field label="Vereinbarte Kündigungstermine (Monatsenden)">
           <div className="flex flex-wrap gap-2">
             {MONATE.map((m, i) => (
@@ -221,22 +241,18 @@ export function MietrechtForm() {
           </div>
         </Field>
       )}
-      {terminsucheAktiv && quelle === 'jedes_monatsende' && (
+      {quelleWirksam === 'jedes_monatsende' && (
         <Checkbox checked={ohneDez} onChange={setOhneDez} label="Ausnahme: nicht auf den 31. Dezember" />
       )}
 
       <div className={`grid grid-cols-1 ${pk('sm:grid-cols-2', '@lg/pane:grid-cols-2')} gap-4`}>
-        {/* brauchtMietbeginn deckt die Fälle moebliertes_zimmer/gesetzlich bereits
-            ab – aber nur, solange terminsucheAktiv gilt; das verhindert, dass ein
-            nach Art-Wechsel (z. B. Zahlungsverzug) stehengebliebener quelle-State
-            das Feld irreführend weiter einblendet. */}
         {brauchtMietbeginn && (
           <Field label="Mietbeginn" hint="Für die gesetzliche Auffangregel (Ende einer Mietdauer-Periode)">
             <DatumsFeld value={mietbeginn} onChange={(v) => setMietbeginn(v)} className={inputCls} />
           </Field>
         )}
-        {art === 'ordentlich' && istRaum && (
-          <Field label="Vereinbarte Kündigungsfrist in Monaten" optional hint="Länger als das Gesetz zulässig; kürzer wäre nichtig (Art. 266a Abs. 1 OR)">
+        {fristWaehlbar && (
+          <Field label="Vereinbarte Kündigungsfrist in Monaten" optional hint="Länger als das Gesetz zulässig; kürzer wäre nichtig (Art. 266a Abs. 1 OR)" fehlt={fristZuLang}>
             {/* LM-072 (B12, 4.9.2026): die feste Feldbreite ist weg — das Feld folgt jetzt
                 seiner Rasterzelle wie jedes andere `Field` derselben Reihe. GEMESSEN
                 @1440 stand es als 112 px neben Feldern von 495 px, ohne dass die
@@ -244,11 +260,11 @@ export function MietrechtForm() {
                 die erwartete Eingabelänge). Die schmalen Felder der INLINE-Reihen
                 (Zahl + Einheit nebeneinander, `w-24`) bleiben, dort trägt die Breite
                 die Zusammengehörigkeit. */}
-            <input type="number" inputMode="decimal" min={1} value={fristMonate} onChange={(e) => setFristMonate(e.target.value)} className={inputCls} />
+            <input type="number" inputMode="decimal" min={1} max={HOECHSTE_FRIST_MONATE} value={fristMonate} onChange={(e) => setFristMonate(e.target.value)} className={inputCls} />
           </Field>
         )}
         {art === 'zahlungsverzug' && (
-          <Field label="Zugang der Zahlungsaufforderung (Stufe 1)" hint="Relative Empfangstheorie (BGE 119 II 147)">
+          <Field label="Zugang der Zahlungsaufforderung (Stufe 1)" hint="Relative Empfangstheorie (BGE 119 II 147). Nötig für die Prüfung, ob die Zahlungsfrist abgelaufen war">
             <DatumsFeld value={zaZugang} onChange={(v) => setZaZugang(v)} className={inputCls} />
           </Field>
         )}
@@ -266,11 +282,16 @@ export function MietrechtForm() {
           {partei === 'vermieter' && (
             <Checkbox checked={formular} onChange={setFormular} label="Amtlich genehmigtes Kündigungsformular verwendet (Art. 266l Abs. 2 OR)" />
           )}
-          <Checkbox checked={familienwohnung} onChange={setFamilienwohnung} label="Familienwohnung (Sonderschutz Art. 266m/266n OR)" />
-          {familienwohnung && partei === 'vermieter' && (
+          {/* RV-33: Art. 266m/266n OR gelten für die Wohnung der Familie — auch in
+              Geschäftsräumen, wenn die Familie dort wohnt (BGE 137 III 208 E. 2.3). */}
+          <Checkbox checked={familienwohnung} onChange={setFamilienwohnung}
+            label={objekt === 'geschaeftsraum'
+              ? 'Die Familie wohnt auch in den Geschäftsräumen (Sonderschutz Art. 266m/266n OR; BGE 137 III 208)'
+              : 'Familienwohnung (Sonderschutz Art. 266m/266n OR)'} />
+          {istFamilienwohnung && partei === 'vermieter' && (
             <Checkbox checked={separat} onChange={setSeparat} label="Kündigung beiden Ehegatten/Partnern separat zugestellt (Art. 266n OR)" className="pl-6" />
           )}
-          {familienwohnung && partei === 'mieter' && (
+          {istFamilienwohnung && partei === 'mieter' && (
             <Checkbox checked={zustimmung} onChange={setZustimmung} label="Ausdrückliche Zustimmung des Ehegatten/Partners liegt vor (Art. 266m OR)" className="pl-6" />
           )}
         </div>
@@ -295,8 +316,8 @@ export function MietrechtForm() {
                 LM-034: `num` folgt dem Wert, nicht der Kachel — Sätze bleiben
                 in der Textstimme (DESIGN-REGLEMENT §4b(e)). */}
             <EckdatenKachel akzent num={ergebnis.status !== 'nichtig' && !!ergebnis.endtermin}
-              label={ergebnis.status === 'nichtig' ? 'Form' : 'Mietverhältnis endet am'}
-              wert={ergebnis.status === 'nichtig' ? 'NICHTIG (Art. 266o OR)' : ergebnis.endtermin ?? 'kein Datum berechnet'} />
+              label={ergebnis.status === 'nichtig' ? 'Form' : ergebnis.status === 'unwirksam' || ergebnis.status === 'gueltigkeit_offen' ? 'Kündigung' : 'Mietverhältnis endet am'}
+              wert={ergebnis.status === 'nichtig' ? 'NICHTIG (Art. 266o OR)' : ergebnis.status === 'unwirksam' ? 'UNWIRKSAM (Art. 257d OR)' : ergebnis.status === 'gueltigkeit_offen' ? 'Gültigkeit offen (Art. 266n, 266o OR)' : ergebnis.endtermin ?? 'kein Datum berechnet'} />
             <EckdatenKachel num={!!ergebnis.spaetesterZugang} label="Spätester Zugang für diesen Termin"
               wert={ergebnis.spaetesterZugang ?? 'kein Datum berechnet'} />
             <EckdatenKachel num={!!(ergebnis.zahlungsfristEnde ?? ergebnis.anfechtungBis)}

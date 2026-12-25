@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 90 | 25 | 0 | 115 |
+| 5 Rechner und Vorlagen | 88 | 26 | 0 | 114 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 38 | 39 |
-| **gesamt** | **234** | **115** | **38** | **387** |
+| **gesamt** | **232** | **116** | **38** | **386** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -223,7 +223,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (115 Zeilen)
+## 5 · Rechner und Vorlagen (114 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -232,7 +232,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-03 | R | Fristen-Engine rundet bei Monatsende evtl. stillschweigend (31.1.+1 Monat, Schaltjahr): Prüfauftrag mit Property-Test | fristenEngine/datumsUtils | unklar | – | 2026-09-20-monatsend-arithmetik-der-fristen-engine-explizit |
 | RV-04 | R | Frist-Fachfragen: Art.-63-Verlängerung bei gehemmter Frist; Wartefrist-Ablauf in Betreibungsferien ergibt früheren Tag als Handlungsfrist | SchKG Art. 63; Wartefrist 4.1. vs 6.1. | ja | ja (wartet auf David) | 2026-09-20-sf-f1-und-sf-f2-fristenfragen-david-fachlich |
 | RV-05 | R | Wizard: 5 Fälle wo Nutzer feststeckt (Blocker bleibt trotz ausgeblendetem Feld) und 2 irreführende Warnungen in Dokumenten; Ort (Posten): mietvertrag.ts:318, handelsreisendenvertrag.ts:100, klageOrdentlich.ts:185 … | Mietvertrag Konkurrenzschutz; Vollmacht bereiche[]; Testament Scheidungs-Warnung | ja | – | 2026-09-22-5-steckenbleiber-und-2-irrefuehrende-warnungen-im-wizard |
-| RV-06 | R | Geistereinträge: Werte aus verlassenem Wizard-Zweig gelangen ins Dokument/Ergebnis (4 Orte, per Skript belegt; kein Fix-Commit gefunden); Ort (Posten): patientenverfuegung.ts:281, mietvertrag.ts:564, schlichtungsgesuchBs.ts:457, MietrechtForm.tsx:118 | Patientenverfügung Art. 370 ZGB; Mietvertrag Staffel+Index; MietrechtForm Kündigungstermine Art. 266e OR | ja | – | 2026-09-22-geistereintraege-4-rechtlich-relevante-orte |
+| RV-06 | R | Geistereinträge: Werte aus verlassenem Wizard-Zweig gelangen ins Dokument/Ergebnis (4 Orte, per Skript belegt; kein Fix-Commit gefunden); Ort (Posten): patientenverfuegung.ts:281, mietvertrag.ts:564, schlichtungsgesuchBs.ts:457, MietrechtForm.tsx:118 | Patientenverfügung Art. 370 ZGB; Mietvertrag Staffel+Index; MietrechtForm Kündigungstermine Art. 266e OR | ja (MietrechtForm erledigt RECHTSLOGIK, #1476; drei Vorlagen offen) | – | 2026-09-22-geistereintraege-4-rechtlich-relevante-orte |
 | RV-07 | R | Buchhaltungs-Spur: 16 offene Altbefunde S3/S3b/S3c (11 mittel+) ohne eigenen Fix, Heimat je RL-Einheit | S3-a..S3c-c | ja (S3-a erledigt RECHTSLOGIK, PR folgt) | – | 2026-09-23-altbefunde-s3-s3b-s3c-heimat-je-befund |
 | RV-09 | R | MWST-Tarife der 11 Kantone ohne gelesenen Tarif: am 15.10.2026 gelesen BE LU BL AG GR VS NE (Klausel «zusätzlich», Tabelle `MWST_BEHANDLUNG`); offen UR (kein Tarif), BS VD JU (Tarif schweigt, Zuordnung wartet auf David), ZG-Anwälte, SO-freie Notare | UR, BS, VD, JU | ja | wartet-auf: David (BS/VD/JU) | 2026-09-23-mwst-tarife-der-11-ungeprueften-kantone-w-16-c-nur-posten |
 | RV-10 | R | Dublette zu RL-28: Pfandsteuer-Anteile FR/GE/VS amtlich belegen | FR 635.1.1, GE LDE D 3 30, VS LDM 643.1 | ja | – | 2026-09-23-q-1-pfandsteuer-anteile-fr-ge-vs-vor-rl-28 |
@@ -249,18 +249,14 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-30 | R | Familienrecht-Vorlagen: volljährige Kinder im Sorge-Antrag, PartG-Frist 2 statt 1 Jahr; Ort (Posten): vorlagen/scheidungsklage.ts:208, scheidungsbegehren.ts:204, eheschutzgesuch.ts:244-251 | Kind geb. 2007 | ja | – | 2026-09-23-rl-40-familienrecht |
 | RV-31 | R | Vorlagen Gesellschaft/Prozess: Kapitalerhöhung dahingefallener Beschluss, Klagefrist mit BS-Feiertagen; Ort (Posten): vorlagen/kapitalerhoehung.ts:101, gruendungsunterlagen.ts:219, gruendungGmbhDokumente.ts:317-319 … | klageVereinfacht.ts:335 | ja | – | 2026-09-23-rl-41-vorlagen-gesellschaft-prozess |
 | RV-32 | R | Stammdaten-Adressen Gerichte/HReg falsch (Postfach-PLZ); Ort (Posten): zivilgerichteErstinstanz.ts:204, handelsregisteraemter.ts:27, obereInstanzen.ts:66 | Yverdon 1401 | ja | – | 2026-09-23-rl-44-stammdaten-adressen |
-| RV-33 | R | Logik in UI: Familienwohnung bei Geschäftsräumen angeboten, 336b-Fristen nur bei AG-Kündigung; Ort (Posten): MietrechtForm.tsx:105-110 … | Art. 266m/n OR; KuendigungSperrForm:89 | ja (Behebung in #1476) | – | 2026-09-23-rl-46-logik-aus-ui |
 | RV-230 | R | NE: Schlichtungsstellen heissen «Tribunal régional»; OJN (RSN 161.1, Stand 1.2.2026) nennt «Tribunal d'instance». Name und Standorte amtlich prüfen; Ort: schlichtungsstellen.ts `NE_TRIBUNAUX` | OJN Art. 12 | ja | – | – |
 | RV-34 | R | Datum/Zitier-Helfer: heuteIso UTC (1 Tag falsch), 2025-02-30 akzeptiert, falsche Abteilung in Urteils-URL; Ort (Posten): leserOptionen.ts:374, seiteHelfer.ts:10, EinfacheFristForm.tsx:32 | format.ts:167; 12T_1/2021 | ja | – | 2026-09-23-rl-47-datum-zitier-helfer |
 | RV-35 | R | Rappen-Rundung round2 (1.005 wird 1.00), früherer Entscheid: nur offenlegen; jetzt exakte Rechnung in Rappen | verzugszins.ts:69 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-23-rl-57-round2-gleitkomma |
 | RV-36 | R | Vorlagen-Offenlegung Rest: BGE-Zitat ungeprüft, Berufungsinstanz/Art. 60 BGG im Rubrum; Ort (Posten): vorlagen/testament.ts:52-91, vorlagenText.ts:9, klageVereinfacht.ts:349, klageOrdentlich.ts:199 … | testament.ts, rubrum.ts:103 | ja | – | 2026-09-23-rl-58-vorlagen-offenlegung-rest |
 | RV-37 | R | Fristen-Rechner: StPO-Hinweis erscheint auch bei OR-Erfüllungsfristen | EinfacheFristForm | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-24-einfachefristform-stpo-frist-hinweis-erscheint-in-jedem-kein |
 | RV-39 | R | Kommentar «Voll-Diff gegen 1.1.2022 unverändert» in GebV-Rechner nicht nachgerechnet | gebvKosten.ts:10 | unklar | – | 2026-09-24-gebvkosten-ts-10-voll-diff-gegen-1-1-2022-rechner-tatbestaen |
-| RV-40 | R | Mietrechner nennt bei verfehltem Termin falschen Ersatztermin | Nebenfund RL-04 | ja | – | 2026-09-24-mietrechner-ergebnistext-angestrebter-termin-verfehlt-nennt |
-| RV-41 | R | Mietrechner ohne Hinweis Art. 273a OR (Ehegatte kann Kündigung anfechten); Ort (Posten): src/lib/mietrecht.ts, src/lib/normtext/werkzeuge.ts | Wohnung der Familie | ja | – | 2026-09-24-mietrecht-rechner-hinweis-auf-art-273a-or-bei-wohnung-der-fa |
 | RV-42 | R | Mietvertrag-Vorlage: kein Golden für Untermiete/Mindestdauer; \b ignoriert Umlaute; Regex ohne Wortgrenze (latent) | Vermieterkündigung | ja | – | 2026-09-24-mietvertrag-vorlage-kein-golden-fall-fuer-untermiete-versich |
 | RV-43 | R | Rechner Q8-01: Feiertags-Label Partei/Vertretung in versch. Kantonen nur Hinweis, SchKG-Label offen | Q8-01 | unklar | – | 2026-09-24-q8-01-in-knappen-varianten-startseite-zeile-nicht-umgesetzt |
-| RV-44 | R | Sperrfristen zeigt Hemmungsfenster 30.08.-30.09., rechnet aber ab 31.8. | Monatsende mit Uhrzeit | ja | – | 2026-09-24-sperrfristen-anzeige-hemmungsfenster-30-08-30-09-obwohl-ab-3 |
 | RV-46 | R | Verjährungsverzicht im Rechner: drei Auslegungsfragen (Dauer fehlt/0/nach Eintritt); Empfehlung so belassen | Art. 141 OR | ja | ja (wartet auf David) | 2026-09-24-verjaehrungsverzicht-im-rechner-drei-auslegungsfragen-rl-14 |
 | RV-47 | R | Verjährungsverzicht-Vorlage ohne Gate gegen Verzicht vor Verjährungsbeginn; Schaltjahr-Grenze per String | Art. 141 Abs. 1 OR; 2038-02-29 | ja | – | 2026-09-24-verjaehrungsverzicht-vorlage-kein-gate-gegen-verzicht-vor-ve |
 | RV-48 | R | Verzugszins-Engine nennt immer alle 7 Normverweise, auch Art. 104 Abs. 2/3 bei gesetzlichem Zins | Verzugszins | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-24-verzugszins-engine-liefert-immer-alle-sieben-normverweise-au |
@@ -269,7 +265,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-51 | R | Stillstandsnähe-Warnung (A16) auch im ZPO-Rechner? Empfehlung Warnung | Art. 142 Abs. 3 ZPO | ja | ja (wartet auf David) | 2026-09-25-d-a16-warnung-auch-im-zpo-rechner-recherche-25-9-kein-amtlic |
 | RV-52 | R | Fristenrechner (Einfache Frist) ruft SchKG-Engine ohne Auslöser: Ferienzustellung greift nie, ohne Hinweis; Ort (Posten): EinfacheFristForm.tsx:65 | EinfacheFristForm:65/160 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-25-einfachefristform-tsx-schkg-engine-ohne-ausloeser-ferienzust |
 | RV-53 | R | Fristenkalender markiert NE-Schliesstage/SO 1. Mai nicht; StPO ohne NE-Schliesstage | FristenKalender.tsx:222 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-25-fristenkalender-tsx-222-istarbeitsfreiertag-ohne-kontext-ne |
-| RV-55 | R | probezeitEnde bei Beginn 30./31.: date-fns liefert 27.2. statt 28.2.; GAV-Verkürzung 0 Monate ungetestet | kuendigungsfrist.ts:59 | vermutlich erledigt (#1095, Code-Sichtung WARNHINWEIS 11.10.) — vor Schliessen bestätigen | – | 2026-09-25-kuendigungsfrist-ts-59-probezeitende-bei-beginn-30-31-date-f |
+| RV-55 | R | probezeitEnde bei Beginn 30./31.: date-fns liefert 27.2. statt 28.2.; GAV-Verkürzung 0 Monate ungetestet | kuendigungsfrist.ts:59 | erledigt (#1095); nachgerechnet 25.12.2026 (Antritt 29./30./31.1.: Probezeit bis 28.2.) | – | 2026-09-25-kuendigungsfrist-ts-59-probezeitende-bei-beginn-30-31-date-f |
 | RV-56 | R | Zitat «mindestens drei Wochen» weicht vom Wortlaut Art. 324a Abs. 2 OR ab (Code-Text noch unverändert) | lohnfortzahlung.ts:19 | ja | – | 2026-09-25-lohnfortzahlung-ts-19-zitat-mindestens-drei-wochen-weicht-vo |
 | RV-57 | R | LU/AI zeigen «Annahme des Tools» trotz amtlichem Beleg (Q6) | lohnfortzahlung.ts:28-33 | ja | – | 2026-09-25-lohnfortzahlung-ts-28-33-kantone-zuordnung-belegt-lu-ai-zeig |
 | RV-58 | R | NE-Schliesstage nur als feste Tabelle 2026, kein Drift-Tor: Folgejahre rechnen falsch; BJ-Stand 2011 | zpoFeiertage.ts | vermutlich erledigt (#1092, Code-Sichtung WARNHINWEIS 11.10.) — vor Schliessen bestätigen | – | 2026-09-25-ne-schliesstage-tabelle-zpofeiertage-ts-jaehrlich-pflegen-ke |
@@ -280,7 +276,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-65 | R | SchKG Art. 88 Abs. 2 in Betreibungsferien: früheres oder späteres Datum als Hauptwert (nicht blockierend, Empfehlung so lassen) | ZB 8.4.2026: 12.4. oder 13.4.2027 | ja | ja (wartet auf David) | 2026-09-25-schkg-zustellung-in-betreibungsferien-monats-jahresfristen-a |
 | RV-66 | R | Art. 63 SchKG nur bei Betreibungshandlung ohne Beleg-Zitat | BGE 149 III 179 E. 4.1 | ja | – | 2026-09-25-schkgzustaendigkeit-art-63-schkg-nur-bei-betreibungshandlung |
 | RV-67 | R | SO-Feiertagskatalog für SchKG-Fristen unklar; Warntext «Gericht» bei OR 78 sachfremd; Ort (Posten): src/data/zpoFeiertage.ts:579 | EG ZPO SO § 22 | ja | – | 2026-09-25-so-feiertagskatalog-eg-zpo-22-ii-fuer-schkg-fristen-ueber-ar |
-| RV-68 | R | Sperrfristen-Rechenweg zeigt Sperrfrist in Probezeit, obwohl Art. 336c dort nicht gilt (Ergebnis richtig) | 12.05.-23.05. | ja | – | 2026-09-25-sperrfristen-rechenweg-zeigt-sperrfrist-bei-krankheit-in-der |
 | RV-69 | R | Strafrechtsmittel: Flag «nur Kosten» nirgends ausgewertet; Kommentar veraltet; Ort (Posten): strafRechtsmittel.ts:10-13, strafRechtsmittel.test.ts:5-6 | strafRechtsmittel.ts | ja | – | 2026-09-25-strafrechtsmittel-ts-kopfkommentar-verweist-auf-veraltetes-t |
 | RV-70 | R | Uneinheitliche Praxis Art. 145 Abs. 4 ZPO bei SchKG-Summarverfahren (Botschaft nachlesen) | OG ZH/GR vs AG | unklar | – | 2026-09-25-uneinheitliche-kantonale-praxis-zu-art-145-abs-4-zpo-bei-sch |
 | RV-71 | R | BGE 141 III 170 (2015) fälschlich als Beleg für Art. 145 Abs. 4 Satz 2 ZPO (gilt erst seit 2025) | verifikation.ts:239 | ja | – | 2026-09-25-verifikation-ts-239-243-bge-141-iii-170-2015-faelschlich-art |
@@ -341,6 +336,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | RV-215 | N | Rechtsmittel gegen Endentscheide: Ab 10 000 oder ohne Vermögensinteresse steht nur die Berufung offen (Art. 308, 309 ZPO), darunter nur die Beschwerde; der gemeinsame Rahmen enthält beide und ist zu weit, im Vermerk offengelegt | NW 3 Mio: 300–70 000 statt 40 000–70 000; auch BS, BL, OW, SZ, GR, BE, SG, VS | ja | – | Bau PR B, 25.12.2026 |
 | RV-217 | N | Handelsgericht: Die Verfahrensart ist ausgeblendet; summarische Entscheide der Präsidentin oder des Präsidenten (SG 300–3000, Art. 10 Ziff. 312 GKV) nennt nur der Tarifhinweis | prozesskosten.ts; SG 1 Mio: 1000–90 000 | ja | – | Gegenprüfung #1495, 25.12.2026 |
+| RV-240 | R | Sperrfristen: Schliesst ein «Rückfall» lückenlos an, nennt der Hinweis die kürzere Sperrfrist als offene Lesart; für andauernde Krankheit ist die längere entschieden (BGE 133 III 517 E. 3.3). Ergebnis richtig | sperrfristen.ts; Eintritt 1.1.2024, krank 3.9.2024–1.1.2025 und 2.–11.1.2025, Zugang 11.1.2025 | ja | – | Gegenprüfung #1476, 25.12.2026 |
+| RV-241 | R | Sperrfristen, offene Zählweise: Beim Rückfall nach einer Krankheit ganz in der Probezeit zählt der erste Tag mit, beim Ersteintritt nicht (Art. 77 OR); Sperrfrist einen Tag kürzer | sperrfristen.ts; Eintritt 22.5.2020, krank 8.6.2020–21.4.2022 und ab 21.5.2022: frei ab 19. statt 20.8.2022 | ja | – | Gegenprüfung #1476, 25.12.2026 |
+| RV-242 | N | Sperrfristen: Verweist ein Rückfall ungültig und zeigt ein früherer Eintrag auf ihn, entfällt die Meldung «Bitte die Angabe prüfen»; Datum richtig | sperrfristen.ts, `zeitlicheFolge` | ja | – | Gegenprüfung #1476, 25.12.2026 |
+| RV-243 | R | Eintritt 29.2.: Am 28.2. rechnet die Kündigungsfrist noch im alten, die Sperrfrist im neuen Dienstjahr; Frist ein oder zwei Monate, welche Zählung gilt, ist offen | datumsUtils.ts, `berechneDienstjahr`; Eintritt 29.2.2020, Zugang 28.2.2021 | ja | – | Gegenprüfung #1476, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (84 Zeilen)

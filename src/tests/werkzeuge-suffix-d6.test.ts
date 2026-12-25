@@ -38,8 +38,12 @@ describe('D6 (1) — Artikel-Kennung exakt mit Suffix', () => {
   });
 
   it('umgekehrt: eine blanke Grenze trifft ihre Sub-Artikel nicht (273 ⊅ 273a)', () => {
+    // DEKLARIERTE ÄNDERUNG (RV-41, 25.12.2026, §6.3): die Kante reicht jetzt ausdrücklich bis
+    // 273a; die Regel «blanke Grenze» wird direkt und am weiter ausgeschlossenen 273b geprüft.
+    expect(trifftArtikel({ von: 271, bis: 273 }, '273')).toBe(true);
+    expect(trifftArtikel({ von: 271, bis: 273 }, '273_a')).toBe(false);
     expect(ids('OR', '273')).toContain('mietrecht');
-    expect(ids('OR', '273_a')).not.toContain('mietrecht');
+    expect(ids('OR', '273_b')).not.toContain('mietrecht');
   });
 
   it('bis/ter: Grenze «9bis» trifft genau 9bis — nicht 9, 9a, 9ter, 10', () => {

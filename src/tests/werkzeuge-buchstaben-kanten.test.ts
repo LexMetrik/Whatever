@@ -51,8 +51,15 @@ describe('Buchstaben-Kanten nach #1016', () => {
     }
   });
 
-  it('Art. 273a–273c OR bleiben bewusst ohne Werkzeug (keine Norm des Rechners)', () => {
-    for (const t of ['273_a', '273_b', '273_c']) {
+  // DEKLARIERTE ÄNDERUNG (RV-41, 25.12.2026, §6.3): Entscheid David 24.9.2026 «273a ja» —
+  // die Engine nennt Art. 273a OR bei der Familienwohnung, damit trägt der Artikel den Rechner.
+  it('Art. 273a OR trägt den Mietrecht-Rechner (Panel UND Funktionszeile)', () => {
+    expect(ids('OR', '273_a')).toContain('mietrecht');
+    expect(zeile('OR', '273_a')).toContain('mietrecht');
+  });
+
+  it('Art. 273b–273c OR bleiben bewusst ohne Werkzeug (keine Norm des Rechners)', () => {
+    for (const t of ['273_b', '273_c']) {
       expect(ids('OR', t), t).toEqual([]);
       expect(zeile('OR', t), t).toEqual([]);
     }

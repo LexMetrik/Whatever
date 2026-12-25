@@ -30,17 +30,7 @@ export const BEKANNTER_FEHLER_SATZ =
   'Für dieses Werkzeug sind falsche Ergebnisse belegt, die noch nicht behoben sind. '
   + 'Ob die eigene Eingabe betroffen ist, lässt sich nicht sicher ausschliessen.';
 
-export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {
-  mietrecht: [
-    { fb: 'RV-06', text: 'Werte aus einem verlassenen Eingabe-Zweig gelangen ins Ergebnis (Kündigungstermine, Art. 266e OR).' },
-    { fb: 'RV-33', text: 'Familienwohnung wird auch bei Geschäftsräumen angeboten (Art. 266m/n OR).' },
-    { fb: 'RV-40', text: 'Bei verfehltem Termin nennt das Ergebnis einen falschen Ersatztermin.' },
-  ],
-  'kuendigung-sperrfristen': [
-    { fb: 'RV-33', text: 'Fristen nach Art. 336b OR nur bei Kündigung durch die Arbeitgeberseite berechnet.' },
-    { fb: 'RV-44', text: 'Sperrfrist: angezeigtes Hemmungsfenster weicht am Monatsende vom gerechneten ab (Beispiel: Anzeige 30.08.–30.09., gerechnet ab 31.08.).' },
-  ],
-};
+export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {};
 
 /** Vereinigung über die Werkzeuge eines Ergebnisses (verschachtelte Rahmen), ohne Doppel. */
 export function bekannteFehlerFuer(werkzeuge: readonly string[]): BekannterFehler[] {

@@ -53,8 +53,8 @@ function validiere(f: SperrfristenInput): string[] {
 // «Kündigung durch Arbeitgeber:in».
 
 export function KuendigungSperrForm({ onBeendigung }: {
-  /** S-5c: meldet das (sperrfristen-verschobene) Beendigungsdatum der
-   *  AG-Kündigung an die Seite — sie füllt damit den Ereignis-Block
+  /** S-5c: meldet das (sperrfristen-verschobene) Beendigungsdatum an die
+   *  Seite, für beide Parteien (Art. 336a Abs. 1, 336b OR; RV-33) — sie füllt damit den Ereignis-Block
    *  «336b-Fristen» vor (ersetzt die alte Fristenspiegel-Brücke). */
   onBeendigung?: (iso: string | null) => void;
 } = {}) {
@@ -83,12 +83,17 @@ export function KuendigungSperrForm({ onBeendigung }: {
   const fehler = validiere(form);
   let gesamt: SperrfristenErgebnis | null = null;
   if (fehler.length === 0) {
-    try { gesamt = berechneSperrfristen(form); } catch { gesamt = null; }
+    try { gesamt = berechneSperrfristen(form); } catch {
+      // Alle Daten da und trotzdem kein Ergebnis: sagen, statt leer zu bleiben (§8).
+      if (form.vertragsbeginn && form.zugangKuendigung && (form.sperrereignisse ?? []).every((e) => e.von && e.bis)) {
+        fehler.push('Mit diesen Angaben nicht berechenbar. Bitte die Daten prüfen.');
+      }
+    }
   }
   const hatEreignisse = (form.sperrereignisse ?? []).length > 0;
 
   const beendigungFuer336b = beruehrt && gesamt && gesamt.status !== 'nichtig'
-    && form.kuendigendePartei === 'arbeitgeber' ? gesamt.beendigungISO ?? null : null;
+    ? gesamt.beendigungISO ?? null : null;
   useEffect(() => { onBeendigung?.(beendigungFuer336b); }, [beendigungFuer336b, onBeendigung]);
 
   const eingaben = {
@@ -106,10 +111,11 @@ export function KuendigungSperrForm({ onBeendigung }: {
   const [aktenzeichen, setAktenzeichen] = useState('');
   // Geteilte Permalink-Closure für «Link teilen» UND Kalender-Eintrag (§5).
   const kspQuery = () => permalinkKodieren(KSP_LINK_SPEC, form as SperrfristenInput & Record<string, unknown>);
+  const normen = form.kuendigendePartei === 'arbeitnehmer' ? 'Art. 335c / 336d OR' : 'Art. 335c / 336c OR';
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
     title: 'Kündigungs- und Sperrfristen',
-    rechtsgrundlage: 'Berechnung nach Art. 335c / 336c OR',
+    rechtsgrundlage: `Berechnung nach ${normen}`,
     domain: 'arbeitsrecht',
     fileBase: 'Kuendigung-Sperrfristen',
     inputs: eingaben,
@@ -125,7 +131,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
           hauptwert: datumOderStrich(gesamt.beendigungISO),
           nebenwerte: [{ label: 'Hemmung', wert: gesamt.gehemmtTage ? `${gesamt.gehemmtTage} Tage` : 'keine' }],
         }) : undefined,
-    sections: gesamt ? [{ titel: 'Kündigung & Sperrfristen (Art. 335c / 336c OR)', ergebnis: gesamt }] : [],
+    sections: gesamt ? [{ titel: `Kündigung & Sperrfristen (${normen})`, ergebnis: gesamt }] : [],
     disclaimer: KSP_DISCLAIMER,
   };
 
@@ -221,7 +227,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
       <SperrereignisseEditor
         wert={form.sperrereignisse ?? []}
         onChange={(liste) => set('sperrereignisse', liste)}
-        hinweis={form.kuendigendePartei === 'arbeitnehmer' ? 'nur bei Arbeitgeberkündigung relevant' : undefined}
+        partei={form.kuendigendePartei}
       />
 
       <FehlerBox fehler={fehler} />
@@ -279,7 +285,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
             </div>
           )}
 
-          <ErgebnisAnzeige titel="Kündigung & Sperrfristen (Art. 335c / 336c OR)" ergebnis={gesamt} />
+          <ErgebnisAnzeige titel={`Kündigung & Sperrfristen (${normen})`} ergebnis={gesamt} />
           <KuendigungTimeline e={gesamt} />
           {gesamt.sperrtage && gesamt.sperrtage.length > 0 && <SperrtageZaehler sperrtage={gesamt.sperrtage} />}
           <BegruendungSlot ergebnis={gesamt} />
@@ -288,7 +294,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
               /* «Frühestens neu kündbar» = FRÜHESTMÖGLICHER Termin: keine
                  3-Tage-VORfrist-Erinnerung (richtungsverkehrt, Nichtigkeits-
                  risiko 336c — Code-Review #2, 7.6.2026) → vorfristTage 0. */
-              ? { endISO: gesamt.fruehesteNeueKuendigungISO, titel: 'Frühestens neu kündbar (Art. 336c OR)',
+              ? { endISO: gesamt.fruehesteNeueKuendigungISO, titel: `Frühestens neu kündbar (Art. ${form.kuendigendePartei === 'arbeitnehmer' ? '336d' : '336c'} OR)`,
                   vorfristTage: 0, beschreibung: gesamt.ergebnis, dateiName: 'Neue-Kuendigung-fruehestens.ics' }
               : { endISO: gesamt.beendigungISO, titel: 'Beendigung Arbeitsverhältnis',
                   beschreibung: gesamt.ergebnis, dateiName: 'Beendigung-Arbeitsverhaeltnis.ics' }]}>
@@ -296,7 +302,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
                 als Ereignis-Block UNTEN AUF DIESER SEITE; das Beendigungs-
                 datum (inkl. Sperrfristen-Verschiebung!) fliesst live über
                 onBeendigung hinein — der Anker springt nur hin. */}
-            {gesamt.status !== 'nichtig' && gesamt.beendigungISO && form.kuendigendePartei === 'arbeitgeber' && (
+            {gesamt.status !== 'nichtig' && gesamt.beendigungISO && (
               <a className="lc-btn-outline no-underline" href="#ereignis-336b">
                 336b-Fristen (Einsprache &amp; Klage) unten anzeigen →
               </a>

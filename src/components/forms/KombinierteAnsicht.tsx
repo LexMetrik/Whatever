@@ -1,4 +1,4 @@
-import { Checkbox, Field, inputCls } from '../vorlagen/ui';
+import { Checkbox, FehlerBox, Field, inputCls } from '../vorlagen/ui';
 import { ErgebnisBlock } from '../ErgebnisBlock';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { useState } from 'react';
@@ -54,6 +54,10 @@ export function KombinierteAnsicht({ startwerte }: {
   const set = <K extends keyof ArbeitsrechtInput>(k: K, v: ArbeitsrechtInput[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
 
+  const normen = form.kuendigendePartei === 'arbeitnehmer' ? 'Art. 335c / 336d OR' : 'Art. 335c / 336c OR';
+
+  // Unvollständiger Eintrag: Meldung wie im Rechner-Formular (KuendigungSperrForm), kein Kündigungs-Ergebnis (§8).
+  const fehler = (form.sperrereignisse ?? []).flatMap((e, i) => (e.bis < e.von ? [`Sperrereignis ${i + 1}: «Bis» liegt vor «Von».`] : []));
   // Live-Berechnung – B+C als EIN kohärentes Ergebnis (Sperrfristen integrieren die Kündigungsfrist).
   const ergebnisse: { lohnfortzahlung?: ReturnType<typeof berechneLohnfortzahlung>; kuendigung?: SperrfristenErgebnis } = {};
   try {
@@ -67,12 +71,12 @@ export function KombinierteAnsicht({ startwerte }: {
         monatslohnBrutto: form.monatslohnBrutto,
       });
     }
-    ergebnisse.kuendigung = berechneSperrfristen(form);
+    if (fehler.length === 0) ergebnisse.kuendigung = berechneSperrfristen(form);
   } catch { /* unvollständige Eingabe – Ergebnis ausgelassen */ }
 
   const abschnitte = [
     ...(ergebnisse.lohnfortzahlung ? [{ titel: 'Lohnfortzahlung (Art. 324a OR)', ergebnis: ergebnisse.lohnfortzahlung }] : []),
-    ...(ergebnisse.kuendigung ? [{ titel: 'Kündigung & Sperrfristen (Art. 335c / 336c OR)', ergebnis: ergebnisse.kuendigung }] : []),
+    ...(ergebnisse.kuendigung ? [{ titel: `Kündigung & Sperrfristen (${normen})`, ergebnis: ergebnisse.kuendigung }] : []),
   ];
 
   const eingaben = {
@@ -228,8 +232,10 @@ export function KombinierteAnsicht({ startwerte }: {
       <SperrereignisseEditor
         wert={form.sperrereignisse ?? []}
         onChange={(liste) => set('sperrereignisse', liste)}
-        hinweis={form.kuendigendePartei === 'arbeitnehmer' ? 'nur bei Arbeitgeberkündigung relevant' : undefined}
+        partei={form.kuendigendePartei}
       />
+
+      <FehlerBox fehler={fehler} />
 
       <ErgebnisBlock>
       {ergebnisse.kuendigung?.status === 'nichtig' && (
@@ -270,7 +276,7 @@ export function KombinierteAnsicht({ startwerte }: {
           />
         )}
         {ergebnisse.kuendigung && (
-          <ErgebnisAnzeige titel="B+C – Kündigung & Sperrfristen (Art. 335c / 336c OR)" ergebnis={ergebnisse.kuendigung} />
+          <ErgebnisAnzeige titel={`B+C – Kündigung & Sperrfristen (${normen})`} ergebnis={ergebnisse.kuendigung} />
         )}
         {ergebnisse.kuendigung && <KuendigungTimeline e={ergebnisse.kuendigung} />}
         {ergebnisse.kuendigung?.sperrtage && ergebnisse.kuendigung.sperrtage.length > 0 && (

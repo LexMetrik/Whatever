@@ -10,7 +10,8 @@ import { meldungspunkt } from './vorlagen/meldungspunkt';
 import { useBekannteFehler } from './bekannteFehlerKontext';
 import { bekannteFehlerTextblock, type BekannterFehler } from '../lib/bekannteFehler';
 
-// Status-Badges (Design-Doc 5.8): gesichert→sage · umstritten/kein Anspruch→warn · nichtig/unzulässig→danger.
+// Status-Badges (Design-Doc 5.8): gesichert→sage · umstritten/kein Anspruch→warn · nichtig/unzulässig→danger ·
+// Gültigkeit offen→slate (kein Urteil, das Wort trägt den Status).
 // «verdikt» färbt den Hauptsatz (Design-Review 6.6.2026): ok bleibt neutrale
 // Tinte (das positive Signal trägt das sage-Badge), Problem-Status färben.
 // «hint» präzisiert das knappe Badge-Wort per Tooltip (nur wo mehrdeutig).
@@ -19,6 +20,9 @@ const STATUS_CONFIG: Record<BerechnungsStatus, { label: string; cls: string; ver
                    hint: 'Die Berechnung ergibt keinen Gültigkeits-Vorbehalt – Hinweise und Annahmen unten beachten.' },
   nichtig:       { label: 'NICHTIG',       cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
   kein_anspruch: { label: 'Kein Anspruch', cls: 'lc-badge lc-badge-warn',   verdikt: 'text-warn-700' },
+  unwirksam:     { label: 'UNWIRKSAM',     cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
+  gueltigkeit_offen: { label: 'Gültigkeit offen', cls: 'lc-badge lc-badge-soft', verdikt: 'text-ink-900',
+                   hint: 'Ob die Kündigung gültig ist, hängt von Umständen ab, die hier nicht erfasst sind.' },
   unzulaessig:   { label: 'Unzulässig',    cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
   bedingt:       { label: 'Bedingt',       cls: 'lc-badge lc-badge-warn',   verdikt: 'text-ink-900',
                    hint: 'Das Ergebnis hängt von einer Voraussetzung ab, die hier nicht geklärt ist – siehe Hinweise.' },
@@ -90,6 +94,8 @@ export function ErgebnisAnzeige({ titel, ergebnis }: Props) {
   // Der Kopier-Text hing zuvor am Klick; als Prop des KopierButton liefe er
   // sonst bei JEDER Live-Neuberechnung mit (§15) — darum memoisiert.
   const fehler = useBekannteFehler();
+  const offen = ergebnis.offeneRechtsfragen ?? [];
+  const warnungen = ergebnis.warnungen.filter((w) => !offen.includes(w));
   const kopierText = useMemo(() => ergebnisAlsText(titel, ergebnis, fehler), [titel, ergebnis, fehler]);
 
   return (
@@ -147,6 +153,14 @@ export function ErgebnisAnzeige({ titel, ergebnis }: Props) {
           </p>
         </div>
 
+        {/* Kippt das Ergebnis je nach Lesart einer offenen Rechtsfrage, steht das nie zugeklappt (§8). */}
+        {offen.length > 0 && (
+          <div data-offene-rechtsfragen={offen.length} className="lc-notice-warn space-y-2">
+            <p className="lc-overline text-warn-700">Offene Rechtsfrage: anderes Ergebnis möglich</p>
+            {offen.map((w, i) => <p key={i} className="text-body-s text-warn-700 max-w-reading-s"><NormText text={w} /></p>)}
+          </div>
+        )}
+
         {/* Warnungen / Vorbehalte – einklappbar, um das Ergebnis übersichtlich zu halten.
             `data-vorbehalte` (QS-UI 8b): stabiler Griff für das Tor
             `e2e/qsui-hierarchie.e2e.ts` (I2 — R6 Ziff. 2, Abstand zum Verdikt).
@@ -180,17 +194,17 @@ export function ErgebnisAnzeige({ titel, ergebnis }: Props) {
             0px`, Befund D-18). `p-0` schaltet die Polsterung des Bausteins ab, weil
             Kopf und Körper des Aufklappers ihre eigene tragen (sonst doppelt).
             Mechanik, Zustände, `data-vorbehalte`-Tor-Griff und Wortlaut unverändert. */}
-        {ergebnis.warnungen.length > 0 && (
-          <div data-vorbehalte={ergebnis.warnungen.length} className="lc-notice-warn p-0 overflow-hidden">
+        {warnungen.length > 0 && (
+          <div data-vorbehalte={warnungen.length} className="lc-notice-warn p-0 overflow-hidden">
             <button type="button" onClick={() => setWarnungenOffen(!warnungenOffen)}
               className="lc-druck-kopf w-full flex items-center justify-between px-4 py-2.5 text-left transition-colors">
-              <span className="lc-overline text-warn-700">Hinweise / Vorbehalte ({ergebnis.warnungen.length})</span>
+              <span className="lc-overline text-warn-700">Hinweise / Vorbehalte ({warnungen.length})</span>
               <span aria-hidden className={`lc-druck-chevron shrink-0 text-warn-700 transition-transform motion-reduce:transition-none ${warnungenOffen ? 'rotate-90' : ''}`}>▸</span>
             </button>
             {(warnungenOffen || druckErzwingtOffen) && (
               <div className="px-4 pb-3 space-y-1">
                 {/* Norm- UND Entscheid-Zitate in Warnungen verlinkt (Web-Anzeige; Text unverändert) */}
-                {ergebnis.warnungen.map((w, i) => <p key={i} className="text-body-s text-warn-700 max-w-reading-s"><NormText text={w} /></p>)}
+                {warnungen.map((w, i) => <p key={i} className="text-body-s text-warn-700 max-w-reading-s"><NormText text={w} /></p>)}
               </div>
             )}
           </div>

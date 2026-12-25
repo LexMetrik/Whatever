@@ -380,7 +380,7 @@ describe('SHK-Abgleich-Fix 10.6.2026 (B2): BGE 133 III 517, zweite Konstellation
   // unfähigkeit an und läuft die (gehemmte) Kündigungsfrist über den Jahrestag,
   // wird sie dort ERNEUT unterbrochen — längere Sperrfrist unter Anrechnung
   // der bezogenen Tage (1.→2. DJ: 30 bezogen → bis zu 60 weitere ab Jahrestag).
-  it('1.→2. DJ: Sperrfrist aufgebraucht, AUF dauert an → erneuter Unterbruch ab Jahrestag (61 Hemmungstage)', () => {
+  it('1.→2. DJ: Sperrfrist aufgebraucht, AUF dauert an → erneuter Unterbruch ab Jahrestag (60 Hemmungstage)', () => {
     const r = berechneSperrfristen({
       vertragsbeginn: '2025-06-01',          // Jahrestag 01.06.2026
       zugangKuendigung: '2026-05-15',        // in der Lücke nach Sperrfrist-Ende (01.05.)
@@ -392,9 +392,10 @@ describe('SHK-Abgleich-Fix 10.6.2026 (B2): BGE 133 III 517, zweite Konstellation
       ],
     });
     expect(r.status).toBe('ok');
-    // Fenster 30.05.–30.06.; Wiederaufleben 01.06.–31.07. (60 Zusatztage, Art. 77 OR)
-    // → 61 Hemmungstage, Ende 30.06. + 61 = 30.08. → Monatsende 31.08.2026.
-    expect(r.gehemmtTage).toBe(61);
+    // Frist 01.06.–30.06.; Wiederaufleben 01.06.–30.07. (60 Tage, der Jahrestag zählt mit)
+    // → 60 Hemmungstage, Ende 30.06. + 60 = 29.08. → Monatsende 31.08.2026.
+    // Fachänderung 25.12.2026 (RV-161): vorher 61, zusammen 91 statt 90 Sperrtage.
+    expect(r.gehemmtTage).toBe(60);
     expect(r.beendigungISO).toBe('2026-08-31');
     const txt = rechenwegText(r);
     expect(txt).toContain('133 III 517');
@@ -416,9 +417,9 @@ describe('SHK-Abgleich-Fix 10.6.2026 (B2): BGE 133 III 517, zweite Konstellation
       ],
     });
     expect(r.status).toBe('ok');
-    // Fenster 31.05.–31.07.; Wiederaufleben 01.06.–30.08. (90 Zusatztage)
-    // → 91 Hemmungstage, 31.07. + 91 = 30.10. → Monatsende 31.10.2026.
-    expect(r.gehemmtTage).toBe(91);
+    // Frist 01.06.–31.07.; Wiederaufleben 01.06.–29.08. (90 Tage, der Jahrestag zählt mit; RV-161)
+    // → 90 Hemmungstage, 31.07. + 90 = 29.10. → Monatsende 31.10.2026.
+    expect(r.gehemmtTage).toBe(90);
     expect(r.beendigungISO).toBe('2026-10-31');
   });
 
@@ -439,7 +440,7 @@ describe('SHK-Abgleich-Fix 10.6.2026 (B2): BGE 133 III 517, zweite Konstellation
     expect(r.beendigungISO).toBe('2026-06-30');
   });
 
-  it('Zugang IM wiederauflebenden Intervall → Warnung (offene Rechtsfrage), keine stillschweigende Gültigkeit', () => {
+  it('Zugang IM wiederauflebenden Intervall → nichtig, offene Rechtsfrage mit Gegenergebnis', () => {
     const r = berechneSperrfristen({
       vertragsbeginn: '2025-06-01',
       zugangKuendigung: '2026-06-15',        // im Wiederaufleben-Intervall 01.06.–31.07.
@@ -450,7 +451,13 @@ describe('SHK-Abgleich-Fix 10.6.2026 (B2): BGE 133 III 517, zweite Konstellation
         { typ: 'krankheit_unfall', von: '2026-04-01', bis: '2026-08-31' },
       ],
     });
-    expect(r.warnungen.some((w) => w.includes('nichtig'))).toBe(true);
+    // DEKLARIERTE ÄNDERUNG (RV-179, 25.12.2026, §6.3): vorher «ok» mit Warnung.
+    expect(r.status).toBe('nichtig');
+    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): vorher eine Frage. Neu auch die Anrechnung: Gerechnet 60 Tage ab 1.6. bis
+    // 30.7.; vor dem Zugang stand keine Frist still, zählt nur das, laufen 90 Tage bis 29.8. (BGE 133 III 517 E. 3.3).
+    expect(r.fruehesteNeueKuendigungISO).toBe('2026-07-31');
+    expect(r.offeneRechtsfragen?.length).toBe(2);
+    expect(r.offeneRechtsfragen?.[1]).toMatch(/^Anrechnung beim Dienstjahreswechsel.*nichtig und frühestens am 30\.08\.2026 zu wiederholen\.$/);
   });
 });
 
