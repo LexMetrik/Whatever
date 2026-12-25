@@ -1,4 +1,4 @@
-// Offene Zählweisen und stille Annahmen im Arbeitsrecht (RV-241, RV-243, RV-256, RV-258, RV-259).
+// Offene Zählweisen und stille Annahmen im Arbeitsrecht (RV-241, RV-243, RV-256, RV-258, RV-259, RV-275, RV-276).
 // Normen: Art. 77, 324a, 335b, 335c, 336c OR — Fedlex SR 220, Stand 1.10.2026, abgerufen 25.12.2026.
 // Offene Rechtsfragen: gerechnet ist die für die kündigende Partei vorsichtigere Lesart, die andere steht beim Ergebnis.
 import { describe, it, expect } from 'vitest';
@@ -8,6 +8,7 @@ import { berechneKuendigungsfrist } from '../lib/kuendigungsfrist';
 import { KAG_DEFAULTS, kagZusammenstellen, pruefeKagGates, type KagAntworten } from '../lib/vorlagen/kuendigungArbeitgeber';
 import { KAN_DEFAULTS, kanZusammenstellen, pruefeKanGates, type KanAntworten } from '../lib/vorlagen/kuendigungArbeitnehmer';
 import { dokumentAlsText } from '../lib/vorlagen/vorlagenText';
+import { buildPdfModel, modelText } from '../lib/pdf/pdfModel';
 import { ErgebnisAnzeige } from '../components/ErgebnisAnzeige';
 import { nurInReiterA, rechneLohnfortzahlung } from '../components/forms/lohnfortzahlungEingaben';
 import type { LohnfortzahlungInput, Sperrereignis, SperrfristenInput } from '../types/legal';
@@ -96,6 +97,76 @@ describe('RV-243: Eintritt am 29.2., Zugang am 28.2.', () => {
     ]) expect(berechneSperrfristen(fall(x)).offeneRechtsfragen, JSON.stringify(x)).toBeUndefined();
     expect(berechneSperrfristen(fall({ zugangKuendigung: '2021-02-27' })).beendigungISO).toBe('2021-03-31');
     expect(berechneSperrfristen(fall({ zugangKuendigung: '2021-03-01' })).beendigungISO).toBe('2021-05-31');
+  });
+});
+
+describe('RV-275: Eintritt am 29.2., Arbeitsunfähigkeit am 28.2., anderer Zugang', () => {
+  // Krank ab 1.1.2021: 30 Tage bis 31.1. Am Jahrestag leben 60 Tage auf (BGE 133 III 517 E. 3.3): ab 28.2. bis 28.4., ab 1.3. bis 29.4.
+  const fall = (zugangKuendigung: string, x: Partial<SperrfristenInput> = {}) => berechneSperrfristen({
+    ...basis, vertragsbeginn: '2020-02-29', zugangKuendigung, sperrereignisse: [krank('2021-01-01', '2021-12-31')], ...x });
+  const hinweise = (e: ReturnType<typeof fall>) => (e.offeneRechtsfragen ?? []).filter((w) => w.startsWith('Eintritt am 29. Februar'));
+  it('Zugang 29.4.: nichtig gerechnet (vorsichtiger), das gültige Gegenergebnis steht dabei', () => {
+    const e = fall('2021-04-29');
+    expect([e.status, e.fruehesteNeueKuendigungISO]).toEqual(['nichtig', '2021-04-30']);
+    expect(hinweise(e)).toHaveLength(1);
+    expect(hinweise(e)[0]).toMatch(/^Eintritt am 29\. Februar, Arbeitsunfähigkeit am 28\. Februar: .*Gerechnet ist der 1\. März .*frühestens am 30\.04\.2021 .*Beginnt es schon am 28\. Februar, ist die Kündigung gültig und das Arbeitsverhältnis endet am 30\.06\.2021\.$/);
+    expect(e.warnungen).toContain(hinweise(e)[0]);
+  });
+  it('Zugang 28.4.: nach beiden Lesarten nichtig, neu ab 30.4. oder 29.4.', () => {
+    const e = fall('2021-04-28');
+    expect(e.fruehesteNeueKuendigungISO).toBe('2021-04-30');
+    expect(hinweise(e)[0]).toContain('29.04.2021');
+  });
+  it('Zugang vor dem Jahrestag: die laufende Frist steht verschieden lang still (freies Datum)', () => {
+    // Zugang 10.2., 1 Monat bis 10.3.; Stillstand ab 28.2. bis 28.4. oder ab 1.3. bis 29.4.: je 60 Tage, Ende 9.5. Endet die Krankheit am 15.3.: 16 oder 15 Tage.
+    expect(hinweise(fall('2021-02-10', { kuendigungsterminMonatsende: false }))).toEqual([]);
+    const e = fall('2021-02-10', { kuendigungsterminMonatsende: false, sperrereignisse: [krank('2021-01-01', '2021-03-15')] });
+    expect(e.beendigungISO).toBe('2021-03-26');
+    expect(hinweise(e)[0]).toMatch(/Gerechnet ist der 28\. Februar .*26\.03\.2021.*erst am 1\. März.*25\.03\.2021/);
+  });
+  it('kein Hinweis am Tag danach, bei Eintritt 28.2. oder 1.3. oder ohne Arbeitsunfähigkeit am 28.2.', () => {
+    const faelle = [fall('2021-04-30'), fall('2021-01-20'),
+      ...['2020-02-28', '2020-03-01'].flatMap((vertragsbeginn) => ['2021-04-28', '2021-04-29'].map((z) => fall(z, { vertragsbeginn }))),
+      fall('2021-04-29', { sperrereignisse: [krank('2021-01-01', '2021-02-27')] }), fall('2021-04-29', { sperrereignisse: [krank('2021-03-01', '2021-12-31')] })];
+    for (const e of faelle) expect(hinweise(e)).toEqual([]);
+    expect([faelle[0].status, faelle[0].beendigungISO]).toEqual(['ok', '2021-06-30']);
+  });
+});
+
+describe('RV-276: Lohnfortzahlung, Eintritt am 29.2., Arbeitsverhinderung am 28.2.', () => {
+  const fall = (verhinderungBeginn: string, x: Partial<LohnfortzahlungInput> = {}) => rechneLohnfortzahlung({
+    vertragsbeginn: '2020-02-29', verhinderungBeginn, arbeitsunfaehigkeitProzent: 100, kanton: 'BS', ktgGleichwertigVorhanden: false, ...x }).ergebnis!;
+  it('Beginn am 28.2.: 3 Wochen gerechnet, 2 Monate stehen beim Ergebnis, in Kopie und PDF', () => {
+    const e = fall('2021-02-28');
+    expect(e.ergebnis).toContain('bis und mit 20.03.2021 (3 Wochen)');
+    expect(e.offeneRechtsfragen).toHaveLength(1);
+    const [frage] = e.offeneRechtsfragen!;
+    expect(frage).toMatch(/^Eintritt am 29\. Februar, Arbeitsverhinderung am 28\. Februar: .*Gerechnet ist der 1\. März .*1\. Dienstjahr \(3 Wochen\).*20\.03\.2021\. Beginnt es schon am 28\. Februar, gilt das 2\. Dienstjahr \(2 Monate\) .*27\.04\.2021\.$/);
+    expect(renderToStaticMarkup(<ErgebnisAnzeige titel="T" ergebnis={e} />)).toContain('data-offene-rechtsfragen="1"');
+    expect(modelText(buildPdfModel({ title: 'T', domain: 'arbeitsrecht', fileBase: 'T', inputs: {}, sections: [{ titel: 'T', ergebnis: e }], disclaimer: '' }))).toContain('gilt das 2. Dienstjahr (2 Monate) und die beschränkte Zeit nach Skala reicht bis und mit 27.04.2021');
+    expect(e.warnungen).toContain(frage);
+  });
+  it('mit Ende der Verhinderung beginnt der neue Kredit am 28.2. oder am 1.3.: beide Enden stehen da', () => {
+    // 2 Monate ab 28.2. bis 27.4., ab 1.3. bis 30.4.
+    for (const von of ['2021-02-01', '2021-02-28']) {
+      const e = fall(von, { verhinderungEnde: '2021-06-01' });
+      expect(e.letzterTagISO).toBe('2021-04-27');
+      expect(e.offeneRechtsfragen![0]).toMatch(/Gerechnet ist der 28\. Februar .*27\.04\.2021\. Beginnt es erst am 1\. März, .*30\.04\.2021\.$/);
+    }
+  });
+  it('schon bezogene Tage: aufgebraucht im alten, voller Kredit im neuen Dienstjahr', () => {
+    const e = fall('2021-02-28', { bereitsBezogeneTageImDienstjahr: 21 });
+    expect(e.status).toBe('kein_anspruch');
+    expect(e.offeneRechtsfragen![0]).toMatch(/Kontingent des 1\. Dienstjahrs aufgebraucht.*2\. Dienstjahr \(2 Monate\).*27\.04\.2021/);
+  });
+  it('kein Hinweis neben dem Grenztag, bei anderem Eintritt, gleicher Dauer oder im KTG-Regime', () => {
+    for (const e of [
+      fall('2021-02-27'), fall('2021-03-01'), fall('2024-02-28'), fall('2024-02-29'), fall('2021-02-28', { vertragsbeginn: '2020-02-28' }),
+      fall('2021-02-28', { vertragsbeginn: '2020-03-01' }), fall('2022-02-28'), // 2. oder 3. Dienstjahr: beide 2 Monate
+      fall('2021-02-28', { verhinderungEnde: '2021-03-10' }), fall('2021-02-28', { ktgGleichwertigVorhanden: true }),
+    ]) expect(e.offeneRechtsfragen).toBeUndefined();
+    expect(fall('2021-02-27').letzterTagISO).toBe('2021-03-19');
+    expect(fall('2021-03-01').letzterTagISO).toBe('2021-04-30');
   });
 });
 

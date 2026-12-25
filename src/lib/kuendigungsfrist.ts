@@ -54,8 +54,9 @@ export function subFristMonate(d: Date, monate: number): Date {
 // bei Eintritt am 29.2. in Jahren ohne Schalttag ist: Das Gesetz regelt es nicht; Art. 77
 // Abs. 1 Ziff. 3 OR (fehlt der Tag, gilt der letzte des Monats) bestimmt das Ende einer Frist,
 // nicht den Beginn des nächsten Dienstjahrs; Rechtsprechung wurde am 25.12.2026 keine gefunden.
-// Gerechnet ist der 28.2. (längere Fristen, für die kündigende Partei vorsichtiger);
-// `ab1Maerz` liefert die andere Lesart. Vorher zählte die Kündigungsfrist den 28.2. zum alten,
+// Die Kündigungsfrist rechnet mit dem 28.2. (längere Fristen, für die kündigende Partei vorsichtiger);
+// `ab1Maerz` liefert die andere Lesart. Bei Krankheit kann der 1.3. die vorsichtigere sein, weil die auflebende
+// Sperrfrist dann später endet: `berechneSperrfristen` stellt beide gegenüber (RV-275). Vorher zählte die Kündigungsfrist den 28.2. zum alten,
 // die Sperrfrist zum neuen Dienstjahr. `berechneDienstjahr` (auch Lohnfortzahlung) bleibt unverändert.
 
 /** Erster Tag des Dienstjahrs nach `jahre` vollendeten Jahren. */
@@ -77,10 +78,16 @@ export function zugangAmOffenenJahrestag({ vertragsbeginn, zugangKuendigung }: P
   return isAfter(zugang, vb) && dienstjahrAm(vb, zugang) !== dienstjahrAm(vb, zugang, true);
 }
 
-/** Hinweis beim Ergebnis (§8); `gerechnet` und `anders` sind Folgesätze («endet das Arbeitsverhältnis am …»). */
-export const jahrestagFrage = (gerechnet: string, anders: string): string =>
-  'Eintritt am 29. Februar, Zugang am 28. Februar: Wann das neue Dienstjahr in einem Jahr ohne Schalttag beginnt, regelt das Gesetz nicht; Rechtsprechung dazu ist, soweit ersichtlich, keine vorhanden. ' +
-  `Gerechnet ist der 28. Februar als erster Tag des neuen Dienstjahrs (Art. 335c Abs. 1, 336c Abs. 1 lit. b OR): Danach ${gerechnet}. Beginnt es erst am 1. März, ${anders}.`;
+/** Hinweis beim Ergebnis (§8), auch für die Lohnfortzahlung. `was`: was am 28.2. geschieht; `ab1Maerz`: gerechnete
+ *  Lesart; `gerechnet` und `anders` sind Folgesätze («endet das Arbeitsverhältnis am …»). */
+export const jahrestagFrage = ({ was, normen, ab1Maerz = false, gerechnet, anders }: {
+  was: string; normen: string; ab1Maerz?: boolean; gerechnet: string; anders: string;
+}): string =>
+  `Eintritt am 29. Februar, ${was} am 28. Februar: Wann das neue Dienstjahr in einem Jahr ohne Schalttag beginnt, regelt das Gesetz nicht; Rechtsprechung dazu ist, soweit ersichtlich, keine vorhanden. ` +
+  `Gerechnet ist der ${ab1Maerz ? '1. März' : '28. Februar'} als erster Tag des neuen Dienstjahrs (${normen}): Danach ${gerechnet}. ` +
+  `Beginnt es ${ab1Maerz ? 'schon am 28. Februar' : 'erst am 1. März'}, ${anders}.`;
+
+export const DIENSTJAHR_NORMEN = 'Art. 335c Abs. 1, 336c Abs. 1 lit. b OR';
 
 // ─── Probezeit (Art. 335b OR) ─────────────────────────────────────────────
 
@@ -158,7 +165,7 @@ export function berechneKuendigungsfrist(
   const alt = rechneKuendigungsfrist(input, true);
   if (!alt.beendigungsdatum || isEqual(alt.beendigungsdatum, r.beendigungsdatum)) return r;
   const folge = (x: KuendigungsfristResultat) => `endet das Arbeitsverhältnis am ${formatDatum(x.beendigungsdatum!)}`;
-  const frage = jahrestagFrage(folge(r), folge(alt));
+  const frage = jahrestagFrage({ was: 'Zugang', normen: DIENSTJAHR_NORMEN, gerechnet: folge(r), anders: folge(alt) });
   return { ...r, ergebnis: { ...r.ergebnis, warnungen: [...r.ergebnis.warnungen, frage], offeneRechtsfragen: [frage] } };
 }
 

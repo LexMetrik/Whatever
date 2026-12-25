@@ -35,7 +35,7 @@ import { letzerTagDesMonats,
   intervallSchnittTage,
   istInIntervall,
 } from './datumsUtils';
-import { dienstjahrAm, jahrestagAm, jahrestagFrage, rechneKuendigungsfrist, subFristMonate, zugangAmOffenenJahrestag } from './kuendigungsfrist';
+import { DIENSTJAHR_NORMEN, dienstjahrAm, jahrestagAm, jahrestagFrage, rechneKuendigungsfrist, subFristMonate, zugangAmOffenenJahrestag } from './kuendigungsfrist';
 import { rechne336d } from './sperrfristen336d';
 import { rechtsprechung } from '../data/verifikation';
 
@@ -471,7 +471,15 @@ function zeitlicheFolge(ereignisse: Sperrereignis[]): { i: number; ref: number |
 // ─── Hauptberechnung ──────────────────────────────────────────────────────
 
 export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErgebnis {
-  const ergebnis = rechneSperrfristen(input, {});
+  // Eintritt am 29.2. (RV-243, RV-275): Welche Lesart zum Beginn des Dienstjahrs für die kündigende Partei vorsichtiger ist,
+  // hängt vom Fall ab. Ab 28.2. ist die Kündigungsfrist länger; eine Sperrfrist, die am Jahrestag auflebt, endet ab 1.3.
+  // einen Tag später. Gerechnet ist die nichtige Kündigung vor der gültigen, sonst das spätere Datum; ohne Unterschied der 28.2.
+  const ab28Februar = rechneSperrfristen(input, {});
+  const ab1Maerz = rechneSperrfristen(input, { dienstjahrAb1Maerz: true });
+  const stichtag = (e: SperrfristenErgebnis) => (e.status === 'nichtig' ? e.fruehesteNeueKuendigungISO : e.beendigungISO) ?? '';
+  const maerzVorsichtiger = ab1Maerz.status === ab28Februar.status
+    ? stichtag(ab1Maerz) > stichtag(ab28Februar) : ab1Maerz.status === 'nichtig';
+  const ergebnis = maerzVorsichtiger ? ab1Maerz : ab28Februar;
 
   // §8: Wo eine offene Zählfrage das Ergebnis kippt, steht das Gegenergebnis dabei.
   const datum = (d?: string) => (d ? formatDatum(parseISO(d)) : '');
@@ -483,14 +491,20 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
     (ergebnis.offeneRechtsfragen ??= []).push(text);
   };
   const gegenprobe = (lesart: Lesart): string | null => {
-    const alt = rechneSperrfristen(input, lesart);
+    const alt = rechneSperrfristen(input, { dienstjahrAb1Maerz: maerzVorsichtiger, ...lesart });
     if (alt.status === ergebnis.status && alt.beendigungISO === ergebnis.beendigungISO
       && alt.fruehesteNeueKuendigungISO === ergebnis.fruehesteNeueKuendigungISO) return null;
     return folge(alt);
   };
   // Beide Parteien, auch ohne Sperrereignis: Die Frage betrifft schon die Kündigungsfrist.
-  const ab1Maerz = zugangAmOffenenJahrestag(input) ? gegenprobe({ dienstjahrAb1Maerz: true }) : null;
-  if (ab1Maerz) offen(jahrestagFrage(folge(ergebnis), ab1Maerz));
+  // Bei anderem Zugang als am 28.2. kippt das Ergebnis nur, wenn an diesem Tag eine Arbeitsunfähigkeit besteht.
+  const andererJahrestag = gegenprobe({ dienstjahrAb1Maerz: !maerzVorsichtiger });
+  if (andererJahrestag) {
+    offen(jahrestagFrage({
+      was: zugangAmOffenenJahrestag(input) ? 'Zugang' : 'Arbeitsunfähigkeit', normen: DIENSTJAHR_NORMEN,
+      ab1Maerz: maerzVorsichtiger, gerechnet: folge(ergebnis), anders: andererJahrestag,
+    }));
+  }
   if (input.kuendigendePartei !== 'arbeitgeber'
     || !(input.sperrereignisse ?? []).some((e) => e.typ === 'krankheit_unfall')) return ergebnis;
 

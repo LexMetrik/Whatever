@@ -1,5 +1,5 @@
 // Dossier: bibliothek/recherche/arbeitsrecht-rechner.md
-import { parseISO, addDays, addMonths, addYears, isBefore, isAfter } from 'date-fns';
+import { parseISO, addDays, addMonths, isBefore, isAfter } from 'date-fns';
 import type { LohnfortzahlungInput, Berechnungsergebnis, Normverweis, SkalaDauer, KtgKriterien } from '../types/legal';
 import {
   berechneDienstjahr,
@@ -10,6 +10,7 @@ import {
   skaliereSkalaDauer,
   dauerUeberDreiMonate,
 } from './datumsUtils';
+import { dienstjahrAm, jahrestagAm, jahrestagFrage } from './kuendigungsfrist';
 import { skaleFuerKanton, dauerAusSkala, skalaHinweise } from '../data/lohnfortzahlungSkalen';
 import { rechtsprechung } from '../data/verifikation';
 
@@ -71,7 +72,31 @@ function ktgIndikation(k: KtgKriterien): { ok: boolean; befunde: string[]; fehle
   return { ok, befunde, fehlend };
 }
 
-export function berechneLohnfortzahlung(input: LohnfortzahlungInput): Berechnungsergebnis & { zeitraumVonISO?: string; letzterTagISO?: string } {
+export type LohnfortzahlungErgebnis = Berechnungsergebnis & { zeitraumVonISO?: string; letzterTagISO?: string };
+
+/** Eintritt am 29.2.: Ob das neue Dienstjahr in Jahren ohne Schalttag am 28.2. oder am 1.3. beginnt, ist offen (kuendigungsfrist.ts).
+ *  `bestand` ist das gerechnete Ergebnis. Es zählt einen Beginn am 28.2. zum alten Dienstjahr, lässt den Kredit des neuen
+ *  aber am 28.2. beginnen. Ohne Ende der Verhinderung entspricht es darum für einen Beginn am 28.2. der Lesart `ab1Maerz`, sonst `ab28Februar`. */
+type Zaehlung = 'bestand' | 'ab28Februar' | 'ab1Maerz';
+
+export function berechneLohnfortzahlung(input: LohnfortzahlungInput): LohnfortzahlungErgebnis {
+  const { folge, ...ergebnis } = rechneLohnfortzahlung(input, 'bestand');
+  if (!folge) return ergebnis; // hängt nicht vom Dienstjahr ab (z. B. KTG-Regime)
+
+  // §8, RV-276: Kippt die offene Frage das Ergebnis, steht das Gegenergebnis dabei. Das gerechnete bleibt.
+  const vb = parseISO(input.vertragsbeginn);
+  const vhb = parseISO(input.verhinderungBeginn);
+  const maerzGerechnet = !input.verhinderungEnde && dienstjahrAm(vb, vhb) !== dienstjahrAm(vb, vhb, true);
+  const alt = rechneLohnfortzahlung(input, maerzGerechnet ? 'ab28Februar' : 'ab1Maerz');
+  if (!alt.folge || (alt.status === ergebnis.status && alt.letzterTagISO === ergebnis.letzterTagISO)) return ergebnis;
+  const frage = jahrestagFrage({
+    was: 'Arbeitsverhinderung', normen: 'Art. 324a Abs. 2 OR', ab1Maerz: maerzGerechnet, gerechnet: folge, anders: alt.folge,
+  });
+  return { ...ergebnis, warnungen: [...ergebnis.warnungen, frage], offeneRechtsfragen: [frage] };
+}
+
+/** `folge`: Ergebnis als Folgesatz für den Hinweis; fehlt, wo das Dienstjahr keine Rolle spielt. */
+function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung): LohnfortzahlungErgebnis & { folge?: string } {
   const {
     vertragsbeginn,
     verhinderungBeginn,
@@ -262,7 +287,7 @@ export function berechneLohnfortzahlung(input: LohnfortzahlungInput): Berechnung
 
   // ─── Schritt 3: Dienstjahr ermitteln ─────────────────────────────────
 
-  const dienstjahr = berechneDienstjahr(vb, vhb);
+  const dienstjahr = zaehlung === 'ab28Februar' ? dienstjahrAm(vb, vhb) : berechneDienstjahr(vb, vhb);
 
   rechenweg.push({
     beschreibung: 'Schritt 3 – Dienstjahr (Stichtag = Beginn der Verhinderung)',
@@ -343,7 +368,8 @@ export function berechneLohnfortzahlung(input: LohnfortzahlungInput): Berechnung
   // normen/arbeitsrecht-shk-abgleich.md): Das Kontingent gilt PRO Dienstjahr;
   // frühere Absenzen im selben DJ sind zu addieren. Vorher rechnete die Engine
   // jede Verhinderung mit vollem Kredit und wies bei Vorabsenzen zu viel aus.
-  const bereitsBezogen = Math.max(0, input.bereitsBezogeneTageImDienstjahr ?? 0);
+  // Beginnt mit der Verhinderung nach der Lesart «ab 28.2.» ein neues Dienstjahr, ist aus ihm noch nichts bezogen.
+  const bereitsBezogen = dienstjahr !== berechneDienstjahr(vb, vhb) ? 0 : Math.max(0, input.bereitsBezogeneTageImDienstjahr ?? 0);
   if (bereitsBezogen > 0) {
     const kreditTage = skalaDauerTage(effektiveDauer);
     const restTage = Math.max(0, kreditTage - bereitsBezogen);
@@ -376,9 +402,8 @@ export function berechneLohnfortzahlung(input: LohnfortzahlungInput): Berechnung
 
   if (verhinderungEnde) {
     const ve = parseISO(verhinderungEnde);
-    // addYears statt Date-Konstruktor: bei Vertragsbeginn 29.2. fällt der Jahrestag
-    // auf den 28.2. (wie differenceInYears in berechneDienstjahr) – kein Monatsüberlauf zum 1.3.
-    jahrestag = addYears(vb, dienstjahr);
+    // Bei Vertragsbeginn 29.2. fällt der Jahrestag in Jahren ohne Schalttag auf den 28.2. (jahrestagAm).
+    jahrestag = jahrestagAm(vb, dienstjahr, zaehlung === 'ab1Maerz');
 
     if (!isBefore(ve, jahrestag)) {
       // Verhinderung reicht über den Dienstjahres-Stichtag → zweiter (frischer) Kredit.
@@ -560,6 +585,13 @@ export function berechneLohnfortzahlung(input: LohnfortzahlungInput): Berechnung
     kopf = karenzZusatz + `Lohnfortzahlung ${zeitraumSatz}.` + koordHinweis;
   }
 
+  const folge = kontingentAufgebraucht
+    ? `ist das Kontingent des ${dienstjahr}. Dienstjahrs aufgebraucht und kein Lohn mehr geschuldet`
+    : (zweiKredite && jahrestag
+      ? `beginnt am ${formatDatum(jahrestag)} der Kredit des ${dienstjahr + 1}. Dienstjahrs`
+      : `gilt das ${dienstjahr}. Dienstjahr (${formatSkalaDauer(effektiveDauer)})`) +
+      ` und die beschränkte Zeit nach Skala reicht bis und mit ${formatDatum(letzterTag)}`;
+
   const normverweise = [N_324a_1, N_324a_2, N_324a_3, N_324a_4, N_362];
   if (grund === 'unfall' || grund === 'dienst') normverweise.push(N_324b, N_324b_1, N_324b_2, N_324b_3);
 
@@ -572,5 +604,6 @@ export function berechneLohnfortzahlung(input: LohnfortzahlungInput): Berechnung
     normverweise,
     zeitraumVonISO: kontingentAufgebraucht ? undefined : formatISO(anspruchsBeginn),
     letzterTagISO: kontingentAufgebraucht ? undefined : formatISO(letzterTag),
+    folge,
   };
 }

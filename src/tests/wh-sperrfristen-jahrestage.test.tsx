@@ -133,8 +133,11 @@ describe('Fünfter Jahrestag: 180 Tage, gleich in welchem Dienstjahr die Krankhe
   it('Eintritt am 29. Februar: am Jahrestag selbst gilt schon die längere Sperrfrist, beim ersten Eintritt und beim Rückfall', () => {
     // Eintritt 29.2.2024, krank ab dem Jahrestag 28.2.2025: 90 Tage bis 29.5. (Anfangstag nicht gezählt).
     expect(kurz(kuendigung('2024-02-29', '2025-04-15', krank(['2025-02-28', '2025-12-31'])))).toBe('nichtig, neu 2025-05-30');
-    // 30 Tage 2024 bezogen, Rückfall ab dem Jahrestag: 60 Tage bis 28.4.
-    expect(kurz(kuendigung('2024-02-29', '2025-04-15', krank(['2024-10-01', '2024-11-30'], ['2025-02-28', '2025-12-31', 0])))).toBe('nichtig, neu 2025-04-29');
+    // 30 Tage 2024 bezogen, Rückfall ab dem Jahrestag: 60 Tage bis 28.4., nach der anderen Lesart (Dienstjahr ab 1.3.) bis 29.4.
+    // Deklarierte Fachänderung RV-275 (25.12.2026): gerechnet ist die vorsichtigere, neu ab 30.4. statt 29.4.
+    const rueckfall = kuendigung('2024-02-29', '2025-04-15', krank(['2024-10-01', '2024-11-30'], ['2025-02-28', '2025-12-31', 0]));
+    expect(kurz(rueckfall)).toBe('nichtig, neu 2025-04-30');
+    expect(frage(rueckfall, 'Eintritt am 29. Februar')).toContain('Beginnt es schon am 28. Februar, ist die Kündigung nichtig und frühestens am 29.04.2025');
   });
 
   it('die Vorlage «Kündigung durch Arbeitgeber:in» sperrt den Export (vorher «ordentlich per 30.06.2025»)', () => {
