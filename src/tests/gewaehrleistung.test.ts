@@ -242,3 +242,84 @@ describe('Gewährleistung – Übergangsrecht und SIA 118 (RL-06)', () => {
     expect(r.warnungen.some((w) => w.includes('SIA-Norm 118') && w.includes('längere Rügefrist'))).toBe(true);
   });
 });
+
+// RV-77 (25.12.2026): Entscheidtabelle Vertragstyp × Sache × Anspruchsgegner.
+// Soll aus Fedlex SR 220 (Fassung 1.10.2026; altes Recht Fassung 1.1.2025),
+// Beginn beim Plan nach BGE 130 III 362 E. 4.2 und BGE 115 II 456 E. 2.
+describe('Gewährleistung – Entscheidtabelle Art. 201/210/219/219a/367/370/371 OR (RV-77)', () => {
+  const plan = { vertragstyp: 'werkvertrag', objekt: 'plan', planAblieferung: '2026-02-16' } as const;
+  // Vertrag 2026-02-02 (neu) bzw. 2025-02-03 (alt), Übergabe/Abnahme Mo 6.4.2026
+  // [Fall, Eingabe, Rüge neu, Rüge alt, Jahre, Norm, teilzwingend (neu)]
+  const TABELLE: [string, Partial<GewaehrleistungInput>, 'sofort' | 'tage60', number, string, boolean][] = [
+    ['Kauf, bewegliche Sache → Verkäufer', { objekt: 'beweglich' }, 'sofort', 2, 'Art. 210 Abs. 1 OR', false],
+    ['Kauf, integrierte Sache → Verkäufer', { objekt: 'integriert' }, 'tage60', 5, 'Art. 210 Abs. 2 OR', false],
+    ['Werk beweglich → Unternehmer (auch Plan ohne Baumangel)', { vertragstyp: 'werkvertrag', objekt: 'beweglich' }, 'sofort', 2, 'Art. 371 Abs. 1 OR', false],
+    ['Werk integriert → Unternehmer', { vertragstyp: 'werkvertrag', objekt: 'integriert' }, 'tage60', 5, 'Art. 371 Abs. 1 OR', true],
+    ['Werk unbeweglich → Unternehmer/Bauleitung', { vertragstyp: 'werkvertrag', objekt: 'unbeweglich' }, 'tage60', 5, 'Art. 371 Abs. 2 OR', true],
+    ['Plan mit Baumangel → Architekt/Ingenieur', plan, 'tage60', 5, 'Art. 371 Abs. 2 OR', true],
+    ['Grundstück → Verkäufer', { vertragstyp: 'grundstueckkauf', eigentumserwerb: '2026-04-06' }, 'tage60', 5, 'Art. 219a Abs. 3 OR', true],
+  ];
+  it.each(TABELLE)('%s', (_fall, over, ruegeNeu, jahre, norm, zwingend) => {
+    const neu = berechneGewaehrleistung(base({ vertragsdatum: '2026-02-02', uebergabe: '2026-04-06', ...over }));
+    expect(neu.status).toBe('ok');
+    expect(neu.ruege.art).toBe(ruegeNeu);
+    expect(neu.verjaehrung).toMatchObject({ jahre, teilzwingend: zwingend, beginnISO: '2026-04-06' });
+    expect(neu.rechenweg.find((s) => s.beschreibung.startsWith('Schritt 3'))!.normen![0].artikel).toBe(norm);
+    // Altes Recht: gleiche Dauer, Rüge immer «sofort», nichts teilzwingend.
+    const alt = berechneGewaehrleistung(base({ vertragsdatum: '2025-02-03', uebergabe: '2026-04-06', ...over }));
+    expect(alt.ruege.art).toBe('sofort');
+    expect(alt.verjaehrung).toMatchObject({ jahre, teilzwingend: false });
+  });
+
+  const planFall = (over: Partial<GewaehrleistungInput> = {}) =>
+    berechneGewaehrleistung(base({ ...plan, vertragsdatum: '2026-02-02', uebergabe: '2027-09-01', ...over }));
+
+  it('Plan: 5 Jahre ab Abnahme des Bauwerks, Rüge offener Mängel 60 Tage ab Ablieferung des Plans', () => {
+    const r = planFall();
+    expect(r.verjaehrung.endeISO).toBe('2032-09-01'); // Mi
+    expect(r.ruege.basisISO).toBe('2026-02-16');
+    expect(r.ruege.endeISO).toBe('2026-04-17'); // Fr
+  });
+  it('Plan, versteckter Mangel: 60 Tage ab Entdeckung (Art. 370 Abs. 4 lit. b OR)', () => {
+    const r = planFall({ mangelTyp: 'versteckt', entdeckung: '2028-05-01' });
+    expect(r.ruege.endeISO).toBe('2028-06-30'); // Fr
+    expect(r.verjaehrung.endeISO).toBe('2032-09-01');
+  });
+  it('Plan: Verkürzung auf 2 Jahre unwirksam (neu), wirksam im Altvertrag; SIA 118 ohne Wirkung', () => {
+    expect(planFall({ vereinbarteVerjaehrungJahre: 2 }).verjaehrung).toMatchObject({ jahre: 5, vereinbartUnwirksam: true });
+    expect(planFall({ vertragsdatum: '2025-02-03', vereinbarteVerjaehrungJahre: 2 }).verjaehrung).toMatchObject({ jahre: 2, vereinbartUnwirksam: false });
+    expect(planFall({ vertragsdatum: '2025-02-03', sia118: true }).ruege.art).toBe('sofort');
+  });
+  it('Plan, absichtliche Täuschung: 10 Jahre ab Ablieferung des Plans, nie vor 5 Jahren ab Abnahme; andere Lesart sichtbar', () => {
+    const r = planFall({ arglist: true });
+    expect(r.verjaehrung).toMatchObject({ jahre: 10, beginnISO: '2026-02-16', endeISO: '2036-02-18' }); // 16.2. Sa → Mo 18.2.
+    expect(r.warnungen.some((w) => w.includes('01.09.2037'))).toBe(true);
+    const spaet = planFall({ arglist: true, uebergabe: '2032-09-01' });
+    expect(spaet.verjaehrung).toMatchObject({ jahre: 5, beginnISO: '2032-09-01', endeISO: '2037-09-01' });
+    // Zwischen den beiden Enden kein hartes «VERJÄHRT»
+    const dazwischen = planFall({ arglist: true, stichtag: '2036-06-02' });
+    expect(dazwischen.ergebnis).toContain('nach der vorsichtigen Berechnung verjährt');
+    expect(dazwischen.ergebnis).toContain('01.09.2037');
+    expect(dazwischen.ergebnis).not.toContain('VERJÄHRT');
+  });
+  it('Plan, offener Mangel: ungeklärter Beginn der Rüge samt anderer Lesart sichtbar', () => {
+    const r = planFall({ ruegeErhobenAm: '2027-09-02' });
+    expect(r.warnungen.some((w) => w.includes('nicht geklärt') && w.includes('01.11.2027'))).toBe(true); // 31.10. So → Mo
+    expect(r.ruege.beurteilung).toContain('Beginn nicht geklärt');
+  });
+  it('Bauleitung: keine Rügefrist, 10 Jahre ohne Baumangel (BGE 127 III 543 E. 2a, 102 II 413 E. 3)', () => {
+    for (const objekt of ['plan', 'unbeweglich'] as const) {
+      expect(planFall({ objekt }).annahmen.some((a) => a.includes('BGE 127 III 543') && a.includes('Art. 127 OR'))).toBe(true);
+    }
+  });
+  it('Entdeckung vor Ablieferung und Ablieferung vor 2013 (einjährige Frist) werden abgewiesen', () => {
+    expect(planFall({ mangelTyp: 'versteckt', entdeckung: '2025-01-01' }).status).toBe('unzulaessig');
+    expect(berechneGewaehrleistung(base({ vertragsdatum: '2012-01-05', uebergabe: '2012-12-31' })).status).toBe('unzulaessig');
+    expect(berechneGewaehrleistung(base({ vertragsdatum: '2012-01-05', uebergabe: '2013-01-01' })).status).toBe('ok');
+  });
+  it('Plan: fehlende oder widersprüchliche Ablieferung und Kauf werden abgewiesen', () => {
+    expect(planFall({ planAblieferung: undefined }).status).toBe('unzulaessig');
+    expect(planFall({ planAblieferung: '2027-10-01' }).status).toBe('unzulaessig');
+    expect(planFall({ vertragstyp: 'fahrniskauf' }).status).toBe('unzulaessig');
+  });
+});
