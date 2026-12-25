@@ -36,6 +36,9 @@
 // DEKLARIERTE ÄNDERUNG (RV-77, 25.12.2026, §6.3): PDF-SHA von Gewährleistung und
 // Verjährungs-Board neu, weil der Rechtshinweis im PDF die nicht abgebildeten
 // SIA-Ordnungen 102/103 nennt. Sonst byte-gleich.
+//
+// DEKLARIERTE ÄNDERUNG (RV-97, RV-98, 25.12.2026, §6.3): PDF-SHA der Notariats- und
+// Grundbuchrechner neu: Warnhinweis RV-18 entfällt, Beträge zeigen Rappen. Sonst byte-gleich.
 import { describe, it, expect, vi, beforeAll, afterAll, afterEach } from 'vitest';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';

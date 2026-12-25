@@ -8299,13 +8299,15 @@
     "artikel": "Art. 6 i.V.m. Art. 5 cpv. 1 u. Art. 3 lit. i Legge sulla tariffa notarile (RL 952.300)",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/148",
     "stand": "1.7.2015",
-    "verifiziert": "recherche"
+    "verifiziert": "recherche",
+    "hinweis": "Höchsttarif nach Art. 6. Gerechnet sind der volle Satz von Art. 5 bis CHF 100’000 und der halbe Satz auf dem Mehrbetrag (Lesart A; bei CHF 1 Mio. CHF 2’187.50). Nach Lesart B wird ab CHF 100’000 die ganze Gebühr halbiert (bei CHF 1 Mio. CHF 1’937.50, also CHF 250 weniger). Welche Lesart gilt, ist offen."
    }
   },
   "herkunft": "sondertarif",
   "status": "ok",
   "hinweise": [
-   "Beurkundungsgebühr des Notariats nach kantonalem Tarif; HReg-/Grundbuchgebühren und Auslagen sind nicht enthalten. Zuzüglich MwSt 8,1 % (nach Bundesrecht, MWSTG Art. 25), soweit das Notariat mehrwertsteuerpflichtig ist (MWSTG Art. 10)."
+   "Beurkundungsgebühr des Notariats nach kantonalem Tarif; HReg-/Grundbuchgebühren und Auslagen sind nicht enthalten. Zuzüglich MwSt 8,1 % (nach Bundesrecht, MWSTG Art. 25), soweit das Notariat mehrwertsteuerpflichtig ist (MWSTG Art. 10).",
+   "Höchsttarif nach Art. 6. Gerechnet sind der volle Satz von Art. 5 bis CHF 100’000 und der halbe Satz auf dem Mehrbetrag (Lesart A; bei CHF 1 Mio. CHF 2’187.50). Nach Lesart B wird ab CHF 100’000 die ganze Gebühr halbiert (bei CHF 1 Mio. CHF 1’937.50, also CHF 250 weniger). Welche Lesart gilt, ist offen."
   ]
  },
  "gb:eigentum_kauf:500k:ZH": {
@@ -8382,16 +8384,16 @@
     "erlassNr": "RL 216.200",
     "artikel": "Art. 11 cpv. 1",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "1.1.2017",
+    "stand": "17.5.2024",
     "verifiziert": "recherche",
-    "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12)."
+    "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12). Ab 1.1.2027 gelten 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
    }
   },
   "herkunft": "eigentum_kauf",
   "status": "ok",
   "hinweise": [
    "Grundbuchgebühr (Eintragung) nach kantonalem Tarif; Notariats-/Beurkundungsgebühr, Handänderungssteuer, Auslagen und MwSt. sind nicht enthalten.",
-   "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12)."
+   "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12). Ab 1.1.2027 gelten 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
   ]
  },
  "gb:eigentum_kauf:1_5mio:ZH": {
@@ -8496,18 +8498,18 @@
    "quelle": {
     "erlassName": "Legge sulle tariffe per le operazioni nel Registro fondiario (LTORF)",
     "erlassNr": "216.200",
-    "artikel": "LTORF Art. 11/12 (Schwellensatz, Reduktion 1/8 bei Erbgang)",
+    "artikel": "LTORF Art. 11, Art. 12, Art. 18",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "1.1.2017",
+    "stand": "17.5.2024",
     "verifiziert": "recherche",
-    "hinweis": "Schwellensatz auf den GESAMTwert: bis 2 Mio 1,375‰, darüber 1,625‰ (= 11/13‰ × 1/8). Erbengemeinschaft Art. 13 abweichend."
+    "hinweis": "Übergang auf einen einzigen Erben und Erbteilung: ein Achtel von 11 ‰ bzw. 13 ‰ auf dem ganzen Wert, also 1,375 ‰ bis CHF 2 Mio. und 1,625 ‰ darüber. Übersteigt der amtliche Schätzungswert CHF 20’000 nicht, kostet die Eintragung CHF 30 (Art. 18). Der Übergang auf eine Erbengemeinschaft kostet dagegen 5 ‰ (Art. 13); das ist hier nicht gerechnet. Ab 1.1.2027 steigen die Sätze nach Art. 11 auf 12 ‰ und 15 ‰, das Achtel also auf 1,5 ‰ bis CHF 2 Mio. und 1,875 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
    }
   },
   "herkunft": "eintragsart",
   "status": "ok",
   "hinweise": [
    "Grundbuchgebühr (Eintragung) nach kantonalem Tarif; Notariats-/Beurkundungsgebühr, Handänderungssteuer, Auslagen und MwSt. sind nicht enthalten.",
-   "Schwellensatz auf den GESAMTwert: bis 2 Mio 1,375‰, darüber 1,625‰ (= 11/13‰ × 1/8). Erbengemeinschaft Art. 13 abweichend."
+   "Übergang auf einen einzigen Erben und Erbteilung: ein Achtel von 11 ‰ bzw. 13 ‰ auf dem ganzen Wert, also 1,375 ‰ bis CHF 2 Mio. und 1,625 ‰ darüber. Übersteigt der amtliche Schätzungswert CHF 20’000 nicht, kostet die Eintragung CHF 30 (Art. 18). Der Übergang auf eine Erbengemeinschaft kostet dagegen 5 ‰ (Art. 13); das ist hier nicht gerechnet. Ab 1.1.2027 steigen die Sätze nach Art. 11 auf 12 ‰ und 15 ‰, das Achtel also auf 1,5 ‰ bis CHF 2 Mio. und 1,875 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
   ]
  },
  "ng:kauf:800k:ZH": {
@@ -8651,9 +8653,9 @@
     "erlassNr": "RL 216.200",
     "artikel": "Art. 11 cpv. 1",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "1.1.2017",
+    "stand": "17.5.2024",
     "verifiziert": "recherche",
-    "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12)."
+    "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12). Ab 1.1.2027 gelten 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
    }
   },
   "gesamtGebuehren": {
@@ -8879,8 +8881,11 @@
   },
   "handaenderungssteuer": {
    "ergebnis": {
-    "deterministisch": false,
-    "hinweis": "ZH erhebt keine Handänderungssteuer (abgeschafft per 1.1.2005)."
+    "deterministisch": true,
+    "betragChf": 0,
+    "schritte": [
+     "Fixgebühr CHF 0"
+    ]
    },
    "quelle": {
     "erlassName": "Keine Handänderungssteuer",
@@ -8896,7 +8901,10 @@
    "vonChf": 7200,
    "bisChf": 7200
   },
-  "gesamtMitSteuer": null,
+  "gesamtMitSteuer": {
+   "vonChf": 7200,
+   "bisChf": 7200
+  },
   "hinweise": [
    "Erwerbs-Nebenkosten beim Grundstückkauf: Beurkundung (Notariat) + Grundbucheintrag; optional Grundpfand (Schuldbrief) und Handänderungssteuer.",
    "Beträge sind die kantonalen Gebühren nach Kaufpreis bzw. Pfandsumme; Auslagen (Porti, Auszüge) sind nicht enthalten.",
