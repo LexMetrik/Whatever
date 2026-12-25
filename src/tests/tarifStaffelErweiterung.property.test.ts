@@ -115,6 +115,8 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
       'grundbuch.GRUNDBUCH_EIGENTUM_KAUF.NE': 'staffel_sockel_prozent: basis auf 1000 + ergebnis auf 1',
       'grundbuch.GRUNDBUCH_EINTRAG.eigentum_erbgang.NE': 'staffel_sockel_prozent: basis auf 1000 + ergebnis auf 1',
       'grundbuch.GRUNDBUCH_EINTRAG.grundpfand.NE': 'staffel_sockel_prozent: basis auf 1000 + ergebnis auf 1',
+      // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Baurecht NE nach dem Wert (Arrêté RSN 215.411.60 Art. 20), vorher fest 170
+      'grundbuch.GRUNDBUCH_EINTRAG.baurecht.NE': 'staffel_sockel_prozent: basis auf 1000 + ergebnis auf 1',
       // GE REmORFDIT RSG E 1 50.06 Art. 1 al. 5 («arrondi au millier de francs supérieur»)
       'notariat.GRUNDBUCH.GE': 'promille 2.1: basis auf 1000',
       'grundbuch.GRUNDBUCH_EIGENTUM_KAUF.GE': 'promille 2.1: basis auf 1000',

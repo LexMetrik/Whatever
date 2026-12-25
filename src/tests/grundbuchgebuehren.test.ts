@@ -224,3 +224,54 @@ describe('Grundbuch — Rundung und Höchstbeträge (RV-97, RV-99)', () => {
     }
   });
 });
+
+// ─── Geltende Fassungen (Nachzug 25.12.2026) ────────────────────────────────
+// Stützstellen von Hand: NE LERF RSN 215.411.6 (Stand 1.1.2026) Art. 9 al. 2 und Art. 10 («maximum 40’000 francs»), Arrêté RSN
+// 215.411.60 Art. 12, 13, 14, 20 und 27 · TI LTORF RL 216.200 (Stand 17.5.2024) Art. 12, 15 und 18 · NW NG 265.51 Ziff. 2.6.1.5 ·
+// SZ SRSZ 213.512 (Stand 1.7.2026) § 5 Abs. 1 Nr. 5 und 6 (Nr. 17 aufgehoben).
+describe('Grundbuch — geltende Fassungen', () => {
+  const g = (art: Parameters<typeof berechneGrundbuchgebuehr>[0]['eintragsart'], k: KantonCode, w: number): number => {
+    const e = berechneGrundbuchgebuehr({ eintragsart: art, kanton: k, wertCHF: w }).posten!.ergebnis;
+    if (!e.deterministisch) throw new Error(`${art}/${k}: nicht beziffert`);
+    return e.betragChf;
+  };
+  it('NE Eigentum, Erbgang und Baurecht: höchstens 40’000, erreicht bei 49,3 Mio', () => {
+    for (const art of ['eigentum_kauf', 'eigentum_erbgang', 'baurecht'] as const) {
+      expect(g(art, 'NE', 10_000), art).toBe(50);             // 15 → Minimum
+      expect(g(art, 'NE', 1_000_000), art).toBe(1360);        // 1200 + 160
+      expect(g(art, 'NE', 49_298_000), art).toBe(39_999);     // 1200 + 48’498’000 × 0,8 ‰ = 39’998.40 → 39’999
+      expect(g(art, 'NE', 49_300_000), art).toBe(40_000);     // 1200 + 38’800 genau
+      expect(g(art, 'NE', 49_300_001), art).toBe(40_000);
+      expect(g(art, 'NE', 250_000_000), art).toBe(40_000);    // ohne Höchstbetrag 200’560
+    }
+  });
+  it('NE Grundpfand: höchstens 40’000, erreicht bei 26 Mio', () => {
+    expect(g('grundpfand', 'NE', 25_999_000)).toBe(39_999);   // 4000 + 23’999’000 × 1,5 ‰ = 39’998.50 → 39’999
+    expect(g('grundpfand', 'NE', 26_000_000)).toBe(40_000);
+    expect(g('grundpfand', 'NE', 26_000_001)).toBe(40_000);
+    expect(g('grundpfand', 'NE', 250_000_000)).toBe(40_000);  // ohne Höchstbetrag 376’000
+  });
+  it('NE Fixbeträge nach dem Arrêté', () => {
+    for (const [art, chf] of [['dienstbarkeit', 70], ['vormerkung', 70], ['anmerkung', 70], ['stockwerkeigentum', 140], ['parzellierung', 10], ['loeschung', 10]] as const) {
+      expect(g(art, 'NE', 1_000_000), art).toBe(chf);
+    }
+  });
+  it('TI Erbgang: bis 20’000 fest 30, darüber 1,375 ‰; Stockwerkeigentum mindestens 500', () => {
+    expect(g('eigentum_erbgang', 'TI', 20_000)).toBe(30);
+    expect(g('eigentum_erbgang', 'TI', 20_001)).toBe(27.5);
+    expect(g('eigentum_erbgang', 'TI', 2_000_000)).toBe(2750);
+    expect(g('stockwerkeigentum', 'TI', 1_000_000)).toBe(500);
+  });
+  it('NW Erbgang: fest 200 (Gesamtnachfolge), der Hinweis nennt die Gegenlesart', () => {
+    for (const w of [50_000, 1_000_000, 20_000_000]) expect(g('eigentum_erbgang', 'NW', w)).toBe(200);
+    expect(tarifFuerGb('eigentum_erbgang', 'NW')!.tarif.hinweis).toContain('Wird er stattdessen als Handänderung gelesen');
+  });
+  it('SZ: Parzellierung 35 je Grundbuchblatt; die Eintragung zu CHF 8 ist bei Grundpfand und Stockwerkeigentum ausgewiesen', () => {
+    expect(g('parzellierung', 'SZ', 0)).toBe(35);
+    for (const art of ['grundpfand', 'stockwerkeigentum'] as const) {
+      const h = tarifFuerGb(art, 'SZ')!.tarif.hinweis!;
+      expect(h, art).toContain('CHF 8 (Nr. 5)');
+      expect(h, art).not.toContain('Eine Gebühr');
+    }
+  });
+});

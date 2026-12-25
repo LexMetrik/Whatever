@@ -15,7 +15,7 @@
 // die Deutschschweiz aus Beurkundung + Eintrag zusammengesetzt. BE, ZG, SO, BL, AR, AI
 // haben keinen Notariatsteil in SONDERTARIFE (Rahmen-, Zeitaufwand- oder
 // Kombitarife): ihre Regeln sind an der Norm geprüft und unverändert, nur Stand, Artikel
-// und Hinweis sind nachgeführt. SZ ist eine einzige Gebühr nach Nr. 2 (kein Summenfall).
+// und Hinweis sind nachgeführt. SZ rechnet nur die Gebühr nach Nr. 2; die Eintragung zu CHF 8 (Nr. 5) steht im Hinweis.
 // Stand der Erlasse: am 15.10.2026 an der amtlichen Quelle geöffnet.
 
 import type { KantonCode, KantonalerTarif } from './typen';
@@ -63,10 +63,10 @@ const kombi = (kanton: KantonCode, kopf: Kopf, zusatz: Zusatzteil[] = []): Kanto
 export const GRUNDPFAND: Record<KantonCode, KantonalerTarif> = {
   // Kein Summenfall (kein amtlicher Notariatsteil als Einzelposten); Regeln an der Norm geprüft (15.10.2026).
   BE: { kanton: 'BE', erlassName: 'GebVN / GebV', erlassNr: 'BSG 169.81 / 154.21', artikel: 'Art. 18 Abs. 1 / Anhang 4B Ziff. 3.3.1', stand: '1.3.2022 / 1.9.2026', verifiziert: R, quelleUrl: 'https://www.belex.sites.be.ch/app/de/texts_of_law/169.81', regel: { typ: 'formel_extern', hinweis: 'Beurkundung nach gebotenem Zeitaufwand, mindestens 200 (GebVN Art. 18 Abs. 1) + Eintrag 100 für die Eröffnung der Grundpfandrechtsbeziehung plus 20 je belastetes Grundstück (GebV Anhang 4B Ziff. 3.3.1) — KEIN Promille. Normen am 15.10.2026 geöffnet: GebVN Fassung 1.3.2022, GebV Fassung 1.9.2026.' } },
-  // SZ: § 5 Abs. 1 Nr. 2 ist EINE Gebühr für Notar und Grundbuchverwalter (kein Summen-
-  // Posten). Regel und Metadaten kommen aus SONDERTARIFE.schuldbrief.SZ (eine Quelle, §5);
+  // SZ: § 5 Abs. 1 Nr. 2 gilt der Errichtung des Grundpfands; der Tarif sagt nicht, dass die Eintragung
+  // (Nr. 5) darin enthalten ist. Regel und Metadaten kommen aus SONDERTARIFE.schuldbrief.SZ (eine Quelle, §5);
   // nur der Posten-Hinweis ist hier formuliert.
-  SZ: { ...beurkundung('SZ'), hinweis: 'Eine Gebühr für Beurkundung und Grundbucheintrag (§ 5 Abs. 1 Nr. 2): CHF 45 je angefangene CHF 50’000 der Pfandsumme (Aufrundung auf volle CHF 50’000 vor der Berechnung), über CHF 8 Mio. auf dem Mehrbetrag um 50 % reduziert, höchstens CHF 10’350.' },
+  SZ: { ...beurkundung('SZ'), hinweis: 'Gebühr für die Errichtung oder Erhöhung des Grundpfands (§ 5 Abs. 1 Nr. 2): CHF 45 je angefangene CHF 50’000 der Pfandsumme (Aufrundung auf volle CHF 50’000 vor der Berechnung), über CHF 8 Mio. auf dem Mehrbetrag um 50 % reduziert, höchstens CHF 10’350. Die Eintragung im Grundbuch kostet zusätzlich CHF 8 (Nr. 5) und ist nicht eingerechnet.' },
   ZG: { kanton: 'ZG', erlassName: 'Verwaltungs-/Grundbuchgebührentarif', erlassNr: 'BGS 641.1 / 215.35', artikel: 'Ziff. 89bis / § 13 Abs. 1–2, § 14 Abs. 1 lit. e', stand: '22.8.2025 / 1.1.2019', verifiziert: R, quelleUrl: 'https://bgs.zg.ch/app/de/texts_of_law/215.35', hinweis: 'Beurkundung: Errichtung und Änderung eines Grundpfandrechts 210 bis 850 (BGS 641.1 Ziff. 89bis). Eintrag nach Zeitaufwand zu CHF 180 je Stunde (BGS 215.35 § 13 Abs. 1–2), bei Pfanderrichtungen und Pfanderhöhungen mit Faktor 3 bis zu einer Gebühr von 4’500 (§ 14 Abs. 1 lit. e, Abs. 3). Die Norm nennt keine Mindestgebühr für den Eintrag; die Untergrenze 410 (210 + 200) ist eine Annahme, keine Normzahl.', regel: { typ: 'rahmen', vonChf: 410, bisChf: 5350 } },
   SO: { kanton: 'SO', erlassName: 'Gebührentarif (GT)', erlassNr: 'BGS 615.11', artikel: '§ 25 Abs. 1 lit. m', stand: '1.3.2026', verifiziert: R, quelleUrl: 'https://bgs.so.ch/app/de/texts_of_law/615.11', hinweis: 'Gebührenrahmen 20–10’000 (kein Promille) für die «in separater Urkunde begründete Errichtung oder Abänderung eines Grundpfandrechtes»; Norm am 15.10.2026 geöffnet (Fassung 1.3.2026).', regel: { typ: 'rahmen', vonChf: 20, bisChf: 10000 } },
   BL: { kanton: 'BL', erlassName: 'NotGebV / GebV Zivilrecht', erlassNr: 'SGS 217.13 / 211.71', artikel: '§ 9 Abs. 1 lit. f / § 16 Abs. 1 Ziff. 4 lit. a', stand: '1.11.2012 / 1.1.2013', verifiziert: R, quelleUrl: 'https://bl.clex.ch/app/de/texts_of_law/217.13', hinweis: 'Beurkundung Rahmen 350–1’500 (NotGebV § 9 Abs. 1 lit. f; innerhalb des Rahmens nach Zeitaufwand, Überschreitung bei Mehraufwand möglich, § 9 Abs. 2–3) + Eintrag fix 300 inkl. Titelausstellung (GebV Zivilrecht § 16 Abs. 1 Ziff. 4 lit. a), pfandsummen-unabhängig. Normen am 15.10.2026 geöffnet.', regel: { typ: 'rahmen', vonChf: 650, bisChf: 1800 } },
@@ -155,17 +155,17 @@ export const GRUNDPFAND: Record<KantonCode, KantonalerTarif> = {
   }),
   NE: kombi('NE', {
     erlassName: 'Arrêté fixant le tarif des émoluments des notaires / Loi concernant le tarif des émoluments du registre foncier (LERF)', erlassNr: 'RSN 166.31 / 215.411.6',
-    artikel: 'Art. 14 ch. 44 / Art. 10, Art. 3', stand: '13.5.2015 / 1.8.2013',
-    hinweis: 'Beurkundung Pauschalstufen für die Constitution d’un droit de gage immobilier (500 bis 100 000, dann +200 je 100 000 bis 1,3 Mio., +100 je 100 000 bis 3 Mio., ab 3 000 001 = 4 700) + Eintrag 2 ‰ bis 2 Mio., 1,5 ‰ auf dem Überschuss (mindestens 50), die Pfandsumme auf die nächsten 1 000 und die Gebühr auf den nächsten ganzen Franken aufgerundet. Keine Pfandsteuer. Nicht enthalten: Ziff. 45 Réquisition d’inscription 100 (Zuordnung offen). Zum Tippfehler im Quelltext bei der Stufe 1,1–1,2 Mio. siehe SONDERTARIFE.schuldbrief.NE.',
+    artikel: 'Art. 14 ch. 44 / Art. 10, Art. 3', stand: '13.5.2015 / 1.1.2026',
+    hinweis: 'Beurkundung Pauschalstufen für die Constitution d’un droit de gage immobilier (500 bis 100 000, dann +200 je 100 000 bis 1,3 Mio., +100 je 100 000 bis 3 Mio., ab 3 000 001 = 4 700) + Eintrag 2 ‰ bis 2 Mio., 1,5 ‰ auf dem Überschuss (mindestens 50, höchstens 40 000), die Pfandsumme auf die nächsten 1 000 und die Gebühr auf den nächsten ganzen Franken aufgerundet. Keine Pfandsteuer. Nicht enthalten: Ziff. 45 Réquisition d’inscription 100 (Zuordnung offen) sowie die Grundbuchgebühr von 160 für die Erstellung eines Schuldbriefs (RSN 215.411.60 Art. 22). Zum Tippfehler im Quelltext bei der Stufe 1,1–1,2 Mio. siehe SONDERTARIFE.schuldbrief.NE.',
   }),
   TI: kombi('TI', {
     erlassName: 'Legge sulla tariffa notarile / Legge sulle tariffe per le operazioni nel Registro fondiario (LTORF)', erlassNr: 'RL 952.300 / 216.200',
-    artikel: 'Art. 6 i.V.m. Art. 5 cpv. 1 / Art. 25', stand: '1.7.2015 / 1.1.2012',
+    artikel: 'Art. 6 i.V.m. Art. 5 cpv. 1 / Art. 25', stand: '1.7.2015 / 17.5.2024',
     hinweis: 'Beurkundung: Höchsttarif Art. 6 LTN (Lesart A: voller Art.-5-Satz bis 100 000, halbe Sätze auf dem Mehrbetrag; 1 Mio. = 2 187.50; Lesart B «halbe Gesamtgebühr ab 100 000» ergäbe 1 937.50, offen) + Eintrag 7 ‰ ohne Minimum (Art. 25). Keine Pfandsteuer.',
   }),
   JU: kombi('JU', {
     erlassName: 'Décret fixant les émoluments des notaires / Décret fixant les émoluments du registre foncier', erlassNr: 'RSJU 189.61 / 176.331',
-    artikel: 'Art. 10 al. 1 / Art. 7, Art. 8 ch. 4 lit. a', stand: '1.10.1994 / 1.1.2017',
+    artikel: 'Art. 10 al. 1 / Art. 7, Art. 8 ch. 4 lit. a', stand: '1.1.2007 / 1.1.2017',
     hinweis: `Beurkundung 5 ‰ der ersten 100 000 (mindestens 100), dann 3,5 ‰, 3 ‰, 2 ‰, 1 ‰ (Art. 10 al. 1) + Eintrag 1 ‰, mindestens 42 und höchstens 10 500 (Art. 7) + 73.50 (70 Punkte) für die Erstellung der Schuldbrief-Urkunde (Art. 8 ch. 4 let. a; die Gebühren werden nach Art. 3 zusammengezählt). Zum Eintrag: ${JU_LESART} Pfandsteuer 3,5 ‰ separat (Posten Pfandsteuer).`,
   }, [{ etikett: 'Forfait Schuldbrief-Urkunde (70 Punkte)', regel: { typ: 'fix', chf: 73.5 } }]),
 

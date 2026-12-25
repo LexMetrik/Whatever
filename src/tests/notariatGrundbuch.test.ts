@@ -75,7 +75,7 @@ describe('Notariat/Grundbuch — amtliche Stützstellen bei Kaufpreis CHF 1 Mio'
     expect(det(h('VS'))).toBe(13000);   // pauschal-stufig 1,3 %
     expect(det(h('JU'))).toBe(25000);   // 2,5 % bis 1 Mio
     // keine Handänderungssteuer → nicht bezifferbar
-    for (const k of ['ZH', 'UR', 'GL', 'ZG', 'SH', 'AG', 'TI'] as const) {
+    for (const k of ['ZH', 'UR', 'SZ', 'GL', 'ZG', 'SH', 'AG', 'TI'] as const) { // SZ: SRSZ 172.500 per 1.1.2009 aufgehoben
       expect(h(k).ergebnis.deterministisch, k).toBe(false);
     }
   });
@@ -342,6 +342,28 @@ describe('Handänderungssteuer — Rundung und Mindestbeträge', () => {
     expect(h('BE', 5_555.55)).toBe(0);
     expect(h('BE', 5_555.56)).toBe(100);
     expect(h('BE', 1_000_000)).toBe(18_000);
+  });
+  // LU HStG SRL 645 § 3 Ziff. 6 («weniger als Fr. 20 000») · OW StG GDB 641.4 Art. 159 Abs. 1 lit. a («Kaufpreis unter Fr. 5 000.–»)
+  it('LU unter 20’000 und OW unter 5’000 steuerfrei, ab der Grenze auf dem ganzen Wert', () => {
+    expect(h('LU', 19_999)).toBe(0);
+    expect(h('LU', 19_999.99)).toBe(0);
+    expect(h('LU', 20_000)).toBe(300);
+    expect(h('LU', 1_000_000)).toBe(15_000);
+    expect(h('OW', 4_999)).toBe(0);
+    expect(h('OW', 4_999.99)).toBe(0);
+    expect(h('OW', 5_000)).toBe(75);
+    expect(h('OW', 1_000_000)).toBe(15_000);
+  });
+  it('GR: Gemeindesteuer bis 2 % des Werts (GKStG BR 720.200 Art. 12 Abs. 1), nicht fest bis 20’000', () => {
+    for (const [w, bis] of [[500_000, 10_000], [1_000_000, 20_000], [5_000_000, 100_000]] as const) {
+      const e = berechneNotariatGrundbuch({ kanton: 'GR', kaufpreisCHF: w, mitHandaenderungssteuer: true }).handaenderungssteuer!.ergebnis;
+      expect(e).toMatchObject({ deterministisch: false, vonChf: 0, bisChf: bis });
+    }
+  });
+  it('NE Grundbuch: Höchstbetrag 40’000 auch im Kostenbild (LERF Art. 9 al. 2 und Art. 10)', () => {
+    const r = berechneNotariatGrundbuch({ kanton: 'NE', kaufpreisCHF: 250_000_000, mitGrundpfand: true });
+    expect(det(r.grundbuch)).toBe(40_000);
+    expect(det(r.grundpfand!)).toBe(44_700); // Beurkundung 4700 + Eintrag 40’000
   });
   it('Anzeige: Rappen, wo sie anfallen, auch in der Summe und im Bericht (RV-98)', () => {
     const r = berechneNotariatGrundbuch({ kanton: 'VS', kaufpreisCHF: 20_001, mitGrundpfand: true });
