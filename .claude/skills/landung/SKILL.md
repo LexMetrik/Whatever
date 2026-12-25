@@ -49,7 +49,7 @@ Bypass. Repo bleibt public (CI-Kosten).
 
 ## Ablauf
 
-**0 · Vorbedingungen.** Tor-Kommandos nackt, Exit-Code lesen; `find src -name
+**0 · Vorbedingungen.** `find src -name
 '__*'` leer; untracked Root-Ballast nie committen.
 
 **1 · Tore.** Beleg = PR-Lauf grün am Kopf-SHA (Lauf-ID); build, e2e und
@@ -87,8 +87,6 @@ Doku-/Plan-/Test-Diff: kein Agenten-Bug-Check.
    (seriell, pollt bis MERGED, hält bei Rot/UNMERGEABLE/LOCKED); nie
    `gh run watch`. Kriterium ist die Required-Liste, nie `mergeStateStatus`;
    DIRTY/UNKNOWN > 2 Runden oder Eintrag > 60 min ⇒ Stillstand melden.
-8. Der abschliessende PR streicht das Vorhaben aus JETZT, neue Funde als
-   EINGANG- bzw. FEHLERBESTAND-Zeile.
 
 ## Risiko-Pfade und Trailer
 
@@ -97,12 +95,10 @@ Stand beim Aktivieren prüft. Das Verdikt braucht prüfbare Form UND Zuwachs im
 Gegenprüfungs-Register (erzwungen von «Merge-Schutz», Hook und
 `check:gegenpruefung`). Risikopfad-PRs einzeln einreihen.
 
-- Trailer (`Roadmap:`, `Gegenpruefung:`, `Fachaenderung:`) gehören in den
-  **letzten Absatz des PR-Body**, nach «🤖 Generated with …», jede Zeile
-  < 72 Zeichen (die Queue baut den Squash aus Titel + Body und bricht um).
-  Volle Form wie im Commit; vorher `npm run check:merge-schutz`. Leser auf
-  main-Commits werten Body-Zeilen, nie `%(trailers)`.
-- `gh pr edit --body-file` und `gh pr merge` nie in einem Aufruf.
+- Die Queue baut den Squash aus Titel + Body: Trailer-Block im PR-Body wie im
+  Commit (Form: Skill `bauschritt` «Trailer»). Leser auf main-Commits werten
+  Body-Zeilen, nie `%(trailers)`.
+- `gh pr merge` immer als eigener Befehl, nie mit `gh pr edit --body-file`.
 - «no checks reported» ⇒ zuerst Mergeability prüfen; bei Konflikt baut GitHub
   keinen Lauf.
 - Ändert ein main-Merge den Endinhalt eigener Risiko-Dateien, braucht es ein
