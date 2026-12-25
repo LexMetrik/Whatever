@@ -4,5 +4,18 @@
   "description": "Feste Vercel-CLI-Version für den Prod-Deploy-Job in .github/workflows/ci.yml. Eigenes Manifest, damit die ~500 transitiven Pakete der CLI nicht in jeden npm-ci-Lauf der übrigen Jobs wandern; Dependabot pflegt es (.github/dependabot.yml).",
   "devDependencies": {
     "vercel": "62.4.0"
+  },
+  "overrides": {
+    "tar": "^8.0.2",
+    "undici": "^6.29.1",
+    "@vercel/sandbox": {
+      "undici": "^7.30.1"
+    },
+    "js-yaml@^4": "^4.3.2",
+    "smol-toml": "^1.9.0",
+    "path-to-regexp@^6": "^6.3.0",
+    "path-to-regexp@^8": "^8.4.2",
+    "minimatch@^10": "^11.0.10",
+    "zod": "^4.6.6"
   }
 }
