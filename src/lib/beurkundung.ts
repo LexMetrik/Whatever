@@ -16,7 +16,7 @@ import { KANTONE } from '../data/tarif/typen';
 import { auswertenTarif, type TarifErgebnis } from './tarif/staffel';
 import { geschaeftsart, type GeschaeftsartId } from '../data/tarif/beurkundung-typen';
 import { GRUNDSTUECKKAUF_BEURKUNDUNG, GENERELLER_WERTTARIF, SONDERTARIFE } from '../data/tarif/beurkundung';
-import { type NgQuelle, type NgPosten, ergebnisSpanne, ngPostenText, mwstSatz } from './notariatGrundbuch';
+import { type NgQuelle, type NgPosten, ergebnisSpanne, ngPostenText, mwstSatz, postenOhneBetrag } from './notariatGrundbuch';
 
 const quelle = (t: KantonalerTarif): NgQuelle => ({
   erlassName: t.erlassName, erlassNr: t.erlassNr, artikel: t.artikel,
@@ -49,6 +49,12 @@ export function istWertbasiert(art: GeschaeftsartId, kanton: KantonCode): boolea
   const auf = tarifFuer(art, kanton);
   if (!auf) return geschaeftsart(art).bemessung === 'wert';
   return WERT_TYPEN.includes(auf.tarif.regel.typ);
+}
+
+/** Label und Hilfetext des Wertfelds: die Basis des kantonalen Tarifs, sonst die der Geschäftsart. */
+export function wertFeld(art: GeschaeftsartId, kanton: KantonCode): Pick<KantonalerTarif, 'wertLabel' | 'wertHinweis'> {
+  const tarif = tarifFuer(art, kanton)?.tarif;
+  return tarif?.wertLabel ? tarif : geschaeftsart(art);
 }
 
 export interface BeurkundungEingabe {
@@ -94,6 +100,14 @@ export function berechneBeurkundung(e: BeurkundungEingabe): BeurkundungErgebnis 
     };
   }
 
+  if (e.geschaeftswertCHF === undefined && istWertbasiert(e.geschaeftsart, e.kanton)) {
+    return {
+      geschaeftsart: e.geschaeftsart, kanton: e.kanton,
+      posten: postenOhneBetrag(quelle(aufgeloest.tarif), 'Betrag eingeben'), herkunft: aufgeloest.herkunft, status: 'ok',
+      hinweise: ['Dieser Tarif bemisst sich am Wert; ohne Betrag ist keine Gebühr beziffert.'],
+    };
+  }
+
   const ergebnis: TarifErgebnis = auswertenTarif(aufgeloest.tarif.regel, basis);
   const posten: NgPosten = { ergebnis, quelle: quelle(aufgeloest.tarif) };
 
@@ -109,9 +123,17 @@ export function berechneBeurkundung(e: BeurkundungEingabe): BeurkundungErgebnis 
   };
 }
 
-/** Interkantonaler Vergleich derselben Geschäftsart/desselben Werts (26 Kt). */
-export function vergleichBeurkundung(geschaeftsart: GeschaeftsartId, geschaeftswertCHF?: number): BeurkundungErgebnis[] {
-  return KANTONE.map((kanton) => berechneBeurkundung({ geschaeftsart, kanton, geschaeftswertCHF }));
+/** Interkantonaler Vergleich derselben Geschäftsart/desselben Werts (26 Kt).
+ *  Der Wert ist nach der Basis von `basisKanton` eingegeben; wertabhängige
+ *  Tarife mit einer anderen Basis bleiben unbeziffert. */
+export function vergleichBeurkundung(art: GeschaeftsartId, geschaeftswertCHF?: number, basisKanton?: KantonCode): BeurkundungErgebnis[] {
+  const basis = (basisKanton ? wertFeld(art, basisKanton) : geschaeftsart(art)).wertLabel;
+  return KANTONE.map((kanton) => {
+    const r = berechneBeurkundung({ geschaeftsart: art, kanton, geschaeftswertCHF });
+    return r.posten && istWertbasiert(art, kanton) && wertFeld(art, kanton).wertLabel !== basis
+      ? { ...r, posten: postenOhneBetrag(r.posten.quelle, 'andere Bemessungsbasis') }
+      : r;
+  });
 }
 
 /** Bezifferbare Untergrenze (für Sortierung; offen/nicht beziffert → ans Ende). */

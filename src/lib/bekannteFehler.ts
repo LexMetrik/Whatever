@@ -30,16 +30,7 @@ export const BEKANNTER_FEHLER_SATZ =
   'Für dieses Werkzeug sind falsche Ergebnisse belegt, die noch nicht behoben sind. '
   + 'Ob die eigene Eingabe betroffen ist, lässt sich nicht sicher ausschliessen.';
 
-const STAFFEL: BekannterFehler = {
-  fb: 'RV-18',
-  text: 'Staffeltarife mit Höchstbetrag oder Rundung werden falsch gerechnet (Deckel und Rundung).',
-};
-
 export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {
-  'notariat-grundbuch': [
-    STAFFEL,
-    { fb: 'RV-82', text: '«Weitere Geschäftsarten» FR, VD, VS, JU, NE nicht abgebildet.' },
-  ],
   streitwert: [
     { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
   ],

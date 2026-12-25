@@ -66,7 +66,7 @@ describe('WARNHINWEIS · Datendatei', () => {
   // DEKLARIERTE ÄNDERUNG (RV-21, RV-111, RV-131, RV-134, 25.12.2026, §6.3): SG/AI/AR, Handelsgericht BE/SG und VS erste Instanz sind behoben.
   // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): zehn Deutschschweizer Kantone rechnen eigene Tarife; offen bleiben sechs.
   // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): auch FR, TI, VD, NE, GE und JU rechnen eigene Tarife; RV-22 ist behoben.
-  // DEKLARIERTE ÄNDERUNG (RV-18, 25.12.2026, §6.3): Höchstbetrag plus Prozentsatz (SO, BL) ist gerechnet; RV-18 bleibt nur beim Notariat (RV-96, RV-97).
+  // DEKLARIERTE ÄNDERUNG (RV-18, 25.12.2026, §6.3): Höchstbetrag plus Prozentsatz (SO, BL) ist gerechnet; RV-18 ist auch beim Notariat behoben (RV-96, RV-97).
   it('Prozesskosten: kein bekannter Fehler mehr offen', () => {
     expect(BEKANNTE_FEHLER).not.toHaveProperty('prozesskosten');
   });
@@ -89,11 +89,14 @@ describe('WARNHINWEIS · Anzeige', () => {
   };
 
   it('zeigt Titel, Rolle und FB-IDs im Ergebnisblock vor dem Ergebnis', () => {
-    const html = block(['notariat-grundbuch']);
+    const html = block(['streitwert']);
     expect(html).toContain(BEKANNTER_FEHLER_TITEL);
     expect(html).toContain('role="status"');
     expect(html).toContain('lc-notice-danger');
-    for (const id of ['RV-82']) expect(html).toContain(`(${id})`);
+    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Rundung und Höchstbeträge am Notariatsrechner nach Norm (RV-97, 98, 99);
+    // er trägt keinen Eintrag mehr. Beispiel ist jetzt der Streitwertrechner (RV-26).
+    expect(html).toContain('(RV-26)');
+    expect(block(['notariat-grundbuch'])).not.toContain(BEKANNTER_FEHLER_TITEL);
     expect(html.indexOf(BEKANNTER_FEHLER_TITEL)).toBeLessThan(html.indexOf('<p>Ergebnis</p>'));
   });
 

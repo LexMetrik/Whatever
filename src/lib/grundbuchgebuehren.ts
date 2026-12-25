@@ -14,7 +14,7 @@ import { KANTONE } from '../data/tarif/typen';
 import { auswertenTarif, type TarifErgebnis } from './tarif/staffel';
 import { gbEintragsart, type GbEintragsartId } from '../data/tarif/grundbuch-typen';
 import { GRUNDBUCH_EIGENTUM_KAUF, GRUNDBUCH_EINTRAG } from '../data/tarif/grundbuch';
-import { type NgQuelle, type NgPosten, ergebnisSpanne, ngPostenText } from './notariatGrundbuch';
+import { type NgQuelle, type NgPosten, ergebnisSpanne, ngPostenText, postenOhneBetrag } from './notariatGrundbuch';
 
 const quelle = (t: KantonalerTarif): NgQuelle => ({
   erlassName: t.erlassName, erlassNr: t.erlassNr, artikel: t.artikel,
@@ -76,6 +76,14 @@ export function berechneGrundbuchgebuehr(e: GbEingabe): GbErgebnis {
       eintragsart: e.eintragsart, kanton: e.kanton, wertCHF: e.wertCHF,
       posten: null, herkunft: null, status: 'offen',
       hinweise: ['Für diese Eintragungsart ist der kantonale Grundbuchgebühren-Tarif noch nicht abschliessend verifiziert hinterlegt (Recherche läuft). Es wird bewusst kein Betrag geschätzt.'],
+    };
+  }
+
+  if (e.wertCHF === undefined && istWertbasiertGb(e.eintragsart, e.kanton)) {
+    return {
+      eintragsart: e.eintragsart, kanton: e.kanton,
+      posten: postenOhneBetrag(quelle(aufgeloest.tarif), 'Betrag eingeben'), herkunft: aufgeloest.herkunft, status: 'ok',
+      hinweise: ['Dieser Tarif bemisst sich am Wert; ohne Betrag ist keine Gebühr beziffert.'],
     };
   }
 

@@ -57,6 +57,11 @@ export interface KantonalerTarif {
   regel: TarifRegel;
   /** Ermessens-/Modulations-/Sonderfall-Hinweis (Anzeige in der UI, §8). */
   hinweis?: string;
+  /** Reines Anzeigefeld: Label und Hilfetext des Wertfelds, wenn dieser Tarif
+   *  sich an einer anderen Basis bemisst als die Geschäftsart sonst. Der
+   *  Kantonsvergleich beziffert nur Kantone mit derselben Basis. */
+  wertLabel?: string;
+  wertHinweis?: string;
   /** true = der Tarifbetrag enthält die MwSt bereits (kein zusätzlicher
    *  MwSt-Aufschlag auf die Parteientschädigung — verhindert Doppelzählung). */
   mwstInbegriffen?: boolean;
