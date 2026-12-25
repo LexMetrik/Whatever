@@ -29,6 +29,7 @@ const material = (key: string): BrowseMaterial => ({
   titel: `Botschaft ${key}`, nummer: '24.001', rechtsgebiet: 'oeffentlich' as BrowseMaterial['rechtsgebiet'],
   sprache: 'de' as BrowseMaterial['sprache'], status: 'nur-live-link' as BrowseMaterial['status'],
   quelleUrl: 'https://www.fedlex.admin.ch/', stand: '2024-11-20', rang: 1, normKeys: [], hinweis: null,
+  ...(key === 'MIT-NEUERER' ? { neuereFassung: { stand: '2026-12-22', quelleUrl: 'https://www.estv.admin.ch/x.pdf' } } : {}),
 });
 
 vi.mock('../lib/materialien/browse', async (orig) => {
@@ -87,5 +88,18 @@ describe('O-66 · Rückweg-Knopf des Material-Lesers hängt nicht am Abschluss e
     await act(async () => { vi.advanceTimersByTime(10_100); });
     expect(ziel.querySelector('[data-kontext-laedt]')).not.toBeNull();
     expect(unsichtbar()).toBe(false);
+  });
+});
+
+describe('Materialseite nennt die neuere Fassung (KS 5a, #1486)', () => {
+  it('Hinweis mit Link zur amtlichen Quelle, nur wenn das Material eine trägt', async () => {
+    await rendere('/materialien/MIT-NEUERER');
+    const hinweis = ziel.querySelector('[data-neuere-fassung]');
+    expect(hinweis?.textContent).toMatch(/Neuere Fassung vom .*2026/);
+    expect(hinweis?.querySelector('a')?.getAttribute('href')).toBe('https://www.estv.admin.ch/x.pdf');
+    await act(async () => root!.unmount());
+    root = null;
+    await rendere();
+    expect(ziel.querySelector('[data-neuere-fassung]')).toBeNull();
   });
 });

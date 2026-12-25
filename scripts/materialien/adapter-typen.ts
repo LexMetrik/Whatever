@@ -49,6 +49,22 @@ export interface AdapterErgebnis {
   kanten: NormRefKante[];
   indexSha: string;
   abgerufen: string;
+  /** Live gelistet, in diesem Lauf aber nicht nachgeladen (nur ESTV-MWST, Portionen): der Orchestrator
+   *  lässt ihren committeten Stand stehen — weder überschrieben noch entlistet. */
+  nichtGeladen?: string[];
+  /** Teilmenge davon, die der nächste Lauf nachholen muss (Zeitbudget oder Netzfehler). */
+  offen?: string[];
+}
+
+/**
+ * Netz- oder Quellenstörung: Abruf erschöpft/abgebrochen, HTTP-Fehler, umgebaute Seite — alles, was die
+ * Adapter selbst als «adapter-…: …» melden. Der Nachzug berichtet sie und versucht es wieder. KEINE
+ * Störung (⇒ Werkzeugdefekt, rot): Programmfehler und Schlüssel-Kollision.
+ */
+export function istStoerung(e: unknown): boolean {
+  const { name, message = '' } = (e ?? {}) as { name?: string; message?: string };
+  return name === 'TimeoutError' || name === 'AbortError'
+    || /^adapter-[\w-]+: (?!Key-Kollision)|^fetchMitWiederholung: \d+ Versuche erschöpft|^terminated$/.test(message);
 }
 
 // ─── Rechtsgebiet je Absender — EINE Quelle (§5) ──────────────────────────────

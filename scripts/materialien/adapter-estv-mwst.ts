@@ -53,7 +53,7 @@ import {
   mwstDokId, mwstDoktyp, mwstAnzeigeNummer, istKuriertBekannt, type MwstPubArt,
 } from './estv-mwst-ids.ts';
 import type { SoftLawDok, NormRefKante, AdapterErgebnis } from './adapter-typen.ts';
-import { BEHOERDE_RECHTSGEBIET } from './adapter-typen.ts';
+import { BEHOERDE_RECHTSGEBIET, istStoerung } from './adapter-typen.ts';
 
 export const ESTV_MWST_USER_AGENT = 'LexMetrik-Materialien/1.0 (+https://lexmetrik.vercel.app)';
 export const ESTV_MWST_BASE = 'https://www.gate.estv.admin.ch/mwst-webpublikationen/public';
@@ -383,11 +383,11 @@ export function istFehlerSeite(urlEffective: string, html: string): boolean {
 const ESTV_MWST_TIMEOUT_MS = 60_000;
 
 /** Höflicher GET; Content-Type-Arbiter + Mindestlänge (Soft-404, §Skill). */
-export async function ladeSeite(url: string, fetchImpl?: typeof fetch): Promise<string> {
+export async function ladeSeite(url: string, fetchImpl?: typeof fetch, versuche?: number): Promise<string> {
   const res = await fetchMitWiederholung(
     url,
     { headers: { 'User-Agent': ESTV_MWST_USER_AGENT, Accept: 'text/html' } },
-    { fetchImpl, timeoutMs: ESTV_MWST_TIMEOUT_MS },
+    { fetchImpl, timeoutMs: ESTV_MWST_TIMEOUT_MS, versuche },
   );
   const ct = res.headers.get('content-type') ?? '';
   if (!res.ok) {
@@ -412,11 +412,12 @@ export async function pruefeKurzUrl(
   url: string,
   erwartetePublicationId: string,
   fetchImpl?: typeof fetch,
+  versuche?: number,
 ): Promise<void> {
   const res = await fetchMitWiederholung(
     url,
     { headers: { 'User-Agent': ESTV_MWST_USER_AGENT }, redirect: 'manual' },
-    { fetchImpl },
+    { fetchImpl, versuche },
   );
   // 302-Body IMMER freigeben — ein unkonsumierter Body blockiert den undici-Connection-Pool
   // (live diagnostiziert 4.7.2026: Crawl hing deterministisch an der 3. Kurz-URL).
@@ -444,82 +445,187 @@ export interface CrawlOptionen {
   log?: (zeile: string) => void;
 }
 
+/** Portionierung des Vollabrufs (ohne Angaben: alles in einem Lauf, wie bisher). */
+export interface MwstPortion {
+  /** IDs mit erkannter Drift. Steht eine davon nicht im Rest, ist sie neu ⇒ zuerst laden, neuer Vollabruf. */
+  zuerst?: readonly string[];
+  /** Rest eines begonnenen Vollabrufs (lauf-Zeile `offen`, in dieser Reihenfolge): ohne neue Drift wird
+   *  nur er geladen. */
+  rest?: readonly string[];
+  /** true ⇒ Zeitbudget verbraucht, keine weiteren Abrufe. */
+  zeitUm?: () => boolean;
+  /** Störung an einer Publikation (übersprungen, bleibt offen). */
+  gestoert?: (id: string, grund: string) => void;
+  /** Programmfehler an einer Publikation: sie bleibt offen, der Lauf wird rot, die übrigen landen.
+   *  Ohne diesen Empfänger bricht der Abruf ganz ab. */
+  defekt?: (id: string, grund: string) => void;
+}
+
+/** Je so viele Störungen hintereinander wird gefragt, ob der Server überhaupt noch antwortet. */
+const STOERUNGEN_BIS_PROBE = 5;
+
 /**
- * Voll-Crawl beider Bereiche (höflich, STRIKT sequentiell = Concurrency 1, Delay zwischen allen
- * Requests). Je Publikation: Kurz-URL-302-Check + ToC (Drift-Arbiter + Substrat) + ALLE Ziffern.
- * Count-Gates je Menü; wirft bei ROT (§8: kein stiller Teil-Snapshot). Ergebnisvertrag §3.
+ * Toter Server oder nur gestörte Publikationen? Alle fünf Störungen hintereinander ein Versuch je Menü:
+ * antwortet keines, hören wir auf (höflich, früh); antwortet eines, geht es weiter, sonst hielte ein
+ * gestörter Bereich (22 am Stück) die gesunden dauerhaft auf (Gegenprüfung #1486, M1).
  */
-export async function crawleEstvMwst(opt: CrawlOptionen): Promise<AdapterErgebnis> {
+export async function weiterNachStoerung(inFolge: number, opt: Pick<CrawlOptionen, 'fetchImpl'> = {}, hole = <T>(f: () => Promise<T>): Promise<T> => f()): Promise<boolean> {
+  if (inFolge === 0 || inFolge % STOERUNGEN_BIS_PROBE !== 0) return true;
+  for (const bereich of ESTV_MWST_BEREICHE) {
+    try {
+      await hole(() => ladeSeite(menuUrl(bereich), opt.fetchImpl, 1));
+      return true;
+    } catch (e) {
+      if (!istStoerung(e)) throw e;
+    }
+  }
+  return false;
+}
+
+/** Solange die Störung anhält, nur noch ein Versuch je Abruf (sonst vier): weniger Last, weniger Wartezeit. */
+export const versucheNach = (inFolge: number): number | undefined => (inFolge >= STOERUNGEN_BIS_PROBE ? 1 : undefined);
+
+class ZeitUm extends Error {}
+
+/**
+ * Crawl beider Bereiche (höflich, Delay zwischen allen Requests, Concurrency ≤ 2 nur je Ziffern-Baum).
+ * Je Publikation: Kurz-URL-302-Check + ToC (Drift-Arbiter + Substrat) + ALLE Ziffern.
+ * Count-Gates je Menü; wirft bei ROT (§8: kein stiller Teil-Snapshot). Ergebnisvertrag §3.
+ *
+ * PORTIONEN (MONITOR 25.12.2026, Lauf 43880908675): der Server rendert eine Ziffern-Seite je nach
+ * Publikation in 2–8 s; ~3100 Seiten brauchen so über zwei Stunden und sprengten den Schritt (110 min,
+ * 34 von 48 Publikationen geladen, alles verworfen). Jede Publikation ist für sich vollständig, darum
+ * darf ein Lauf nach ganzen Publikationen aufhören; was fehlt, steht in `offen` (nie halbe
+ * Publikationen, nie still). Eine gestörte Publikation (istStoerung) wird übersprungen und in `offen`
+ * hinten angestellt, damit sie die übrigen nicht aufhält; aufgehört wird nur, wenn der Server nicht mehr
+ * antwortet (weiterNachStoerung).
+ */
+export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = {}): Promise<AdapterErgebnis> {
   const warte = opt.warte ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const delay = opt.delayMs ?? 300;
   const log = opt.log ?? (() => {});
-  let erste = true;
-  const pause = async (): Promise<void> => {
-    if (!erste) await warte(delay);
-    erste = false;
+  let requests = 0;
+  const hole = async <T>(f: () => Promise<T>): Promise<T> => {
+    if (requests > 0) await warte(delay);
+    requests++;
+    return f();
   };
 
-  const dokumente: SoftLawDok[] = [];
-  const kanten: NormRefKante[] = [];
-  let requests = 0;
-
+  // 1) Inventar beider Bereiche.
+  const alle: { id: string; bereich: MwstBereichDef; eintrag: MenuEintrag }[] = [];
   for (const bereich of ESTV_MWST_BEREICHE) {
-    await pause();
-    const menuHtml = await ladeSeite(menuUrl(bereich), opt.fetchImpl);
-    requests++;
+    const menuHtml = await hole(() => ladeSeite(menuUrl(bereich), opt.fetchImpl));
     const eintraege = parseMenu(menuHtml, bereich);
     if (eintraege.length < bereich.min) {
       throw new Error(`adapter-estv-mwst: ${bereich.tag} nur ${eintraege.length} nummerierte Publikationen (< ${bereich.min}) — Quell-Bruch/Redesign? Snapshot NICHT schreiben.`);
     }
     log(`estv-mwst ${bereich.tag}: ${eintraege.length} Publikationen.`);
-
     for (const eintrag of eintraege) {
       if (istKuriertBekannt(bereich.art, eintrag.nummer)) {
         log(`  ${bereich.kurzCode}/${eintrag.nummer} kuratiert-bekannt → übersprungen (§2.6).`);
         continue;
       }
+      alle.push({ id: mwstDokId(bereich.art, eintrag.nummer), bereich, eintrag });
+    }
+  }
+
+  // 2) Reihenfolge: neue Drift, dann der Rest; alles nur bei neuer Drift oder ohne Rest.
+  const rest = portion.rest ?? [];
+  const neu = (portion.zuerst ?? []).filter((id) => !rest.includes(id));
+  const plan = [...new Set([
+    ...alle.filter((p) => neu.includes(p.id)),
+    ...rest.flatMap((id) => alle.find((p) => p.id === id) ?? []),
+    ...(neu.length > 0 || rest.length === 0 ? alle : []),
+  ])];
+
+  // 3) Publikation für Publikation.
+  const geladen = new Map<string, { dok: SoftLawDok; kanten: NormRefKante[] }>();
+  const gescheitert: string[] = [];
+  const holeSeite = <T>(f: () => Promise<T>): Promise<T> => {
+    if (portion.zeitUm?.()) throw new ZeitUm();
+    return hole(f);
+  };
+  let inFolge = 0;
+  let defekteInFolge = 0;
+  let gesprungen = false;
+  for (const { id, bereich, eintrag } of plan) {
+    if (portion.zeitUm?.() || !(await weiterNachStoerung(inFolge, opt, hole))) break;
+    let versuche = versucheNach(inFolge);
+    try {
       // Kurz-URL-302 (Zweitsignal): Inventar-publicationId muss dem 302-Ziel entsprechen.
-      await pause();
-      await pruefeKurzUrl(kurzUrl(bereich, eintrag.nummer), eintrag.publicationId, opt.fetchImpl);
-      requests++;
+      await holeSeite(() => pruefeKurzUrl(kurzUrl(bereich, eintrag.nummer), eintrag.publicationId, opt.fetchImpl, versuche));
       // ToC (Drift-Arbiter + Ziffern-Baum + Substrat §2.2).
-      await pause();
-      const tocHtml = await ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl);
-      requests++;
+      const tocHtml = await holeSeite(() => ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl, versuche));
       const baum = parseTocBaum(tocHtml);
-      opt.substrat?.(`${bereich.tag}:${eintrag.nummer}`, tocHtml);
       // Alle Ziffern (Fedlex-Anker + Publiziert-am) — Concurrency 2 (Fahrplan §8: 1–2 + Delay;
       // jeder Worker wartet delayMs zwischen SEINEN Requests). Ergebnis-Reihenfolge = Baum-
       // Reihenfolge (Index-Zuordnung), damit der Output deterministisch bleibt.
       const ziffern: ZifferMitBefund[] = new Array<ZifferMitBefund>(baum.knoten.length);
       let next = 0;
+      let abbruch = false; // scheitert ein Worker, hört der andere auf (keine Abrufe für Verworfenes)
       const worker = async (): Promise<void> => {
-        for (;;) {
+        while (!abbruch && next < baum.knoten.length) {
           const i = next++;
-          if (i >= baum.knoten.length) return;
           const knoten = baum.knoten[i];
-          await warte(delay);
-          const zifferHtml = await ladeSeite(
-            `${urlBasis(bereich, eintrag.publicationId)}&componentId=${knoten.componentId}`,
-            opt.fetchImpl,
-          );
-          requests++;
-          ziffern[i] = { knoten, befund: parseZifferSeite(zifferHtml) };
+          try {
+            const zifferHtml = await holeSeite(() => ladeSeite(
+              `${urlBasis(bereich, eintrag.publicationId)}&componentId=${knoten.componentId}`,
+              opt.fetchImpl,
+              versuche,
+            ));
+            ziffern[i] = { knoten, befund: parseZifferSeite(zifferHtml) };
+            versuche = undefined; // sie antwortet wieder: ein einzelner Aussetzer verwirft sie nicht
+          } catch (e) {
+            abbruch = true;
+            throw e;
+          }
         }
       };
-      await Promise.all([worker(), worker()]);
-      erste = false; // Delays liefen in den Workern
+      const enden = await Promise.allSettled([worker(), worker()]);
+      const fehler = enden.filter((x): x is PromiseRejectedResult => x.status === 'rejected').map((x) => x.reason as unknown);
+      // Ein Programmfehler geht vor: er darf nicht hinter einer Störung verschwinden.
+      if (fehler.length) throw fehler.find((e) => !(e instanceof ZeitUm) && !istStoerung(e)) ?? fehler[0];
       const { dok, kanten: ks, disambiguiert } = baueDokUndKanten(eintrag, bereich, baum.volltitel, tocHtml, ziffern, opt.abgerufen);
-      dokumente.push(dok);
-      kanten.push(...ks);
+      opt.substrat?.(`${bereich.tag}:${eintrag.nummer}`, tocHtml);
+      geladen.set(id, { dok, kanten: ks });
+      inFolge = 0;
+      defekteInFolge = 0;
       log(`  ${dok.id}: ${baum.knoten.length} Ziffern · ${ks.length} Kanten · Stand ${dok.stand} · drift ${dok.drift_token}${disambiguiert > 0 ? ` · ${disambiguiert} Fundstelle(n) disambiguiert (§2.1)` : ''}.`);
+    } catch (e) {
+      gescheitert.push(id);
+      if (e instanceof ZeitUm) break;
+      if (!istStoerung(e)) {
+        if (!portion.defekt) throw e;
+        portion.defekt(id, (e as Error).message);
+        // Fünf hintereinander: einmal weiter hinten ansetzen, dann Schluss (scheitert das Programm an
+        // jeder, wären weitere Abrufe umsonst). Die Stelle rückt je Woche um fünf vor, sonst hielten
+        // dieselben Defekte am Anfang des Rests die gesunden dahinter dauerhaft auf (#1486, A1).
+        if (++defekteInFolge >= STOERUNGEN_BIS_PROBE) {
+          if (gesprungen) break;
+          gesprungen = true;
+          defekteInFolge = 0;
+          const uebrig = plan.splice(plan.findIndex((p) => p.id === id) + 1);
+          const woche = Math.floor(Date.parse(opt.abgerufen) / (7 * 86_400_000));
+          const ab = uebrig.length ? (woche * STOERUNGEN_BIS_PROBE) % uebrig.length : 0;
+          plan.push(...uebrig.slice(ab), ...uebrig.slice(0, ab));
+        }
+        continue;
+      }
+      inFolge++;
+      portion.gestoert?.(id, (e as Error).message);
     }
   }
 
-  log(`estv-mwst gesamt: ${dokumente.length} Dokumente · ${kanten.length} Kanten · ${requests} Requests.`);
+  // Ausgabe immer in Menü-Reihenfolge, unabhängig von der Lade-Reihenfolge.
+  const fertig = alle.flatMap((p) => geladen.get(p.id) ?? []);
+  const dokumente = fertig.map((x) => x.dok);
+  const kanten = fertig.flatMap((x) => x.kanten);
+  const offen = [...plan.map((p) => p.id).filter((id) => !geladen.has(id) && !gescheitert.includes(id)), ...gescheitert];
+  const nichtGeladen = alle.filter((p) => !geladen.has(p.id)).map((p) => p.id);
+  log(`estv-mwst gesamt: ${dokumente.length} Dokumente · ${kanten.length} Kanten · ${requests} Requests${offen.length ? ` · ${offen.length} offen: ${offen.join(', ')}` : ''}.`);
   const idx = [...dokumente].map((d) => `${d.id}=${d.drift_token}`).sort().join('\n');
   const indexSha = createHash('sha256').update(idx, 'utf8').digest('hex').slice(0, 16);
-  return { dokumente, kanten, indexSha, abgerufen: opt.abgerufen };
+  return { dokumente, kanten, indexSha, abgerufen: opt.abgerufen, nichtGeladen, offen };
 }
 
 // ── Leichtes Inventar (Netz-Arbiter, §3 Q1: 1 GET/Publikation, KEINE Ziffer-Crawls) ───────────
@@ -534,9 +640,11 @@ export interface InventarEintrag {
 /**
  * Drift-Inventar für check:materialien-netz: 2 Menü-GETs + je Publikation 1 ToC-GET →
  * (id → ToC-Drift-Token). Kuratiert-bekannte übersprungen (wie der Voll-Crawl). Sequentiell,
- * Delay — robots-höflich (~51 GETs). Count-Gates wie der Voll-Crawl (werfen bei ROT).
+ * Delay — robots-höflich (~51 GETs). Count-Gates wie der Voll-Crawl (werfen bei ROT). Eine einzelne
+ * gestörte Publikation meldet `gestoert` und fehlt im Ergebnis; antwortet der Server nicht mehr oder ist
+ * keine einzige lesbar, wirft es.
  */
-export async function inventarEstvMwst(opt: CrawlOptionen): Promise<Map<string, InventarEintrag>> {
+export async function inventarEstvMwst(opt: CrawlOptionen, gestoert: (id: string, grund: string) => void): Promise<Map<string, InventarEintrag>> {
   const warte = opt.warte ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const delay = opt.delayMs ?? 300;
   let erste = true;
@@ -545,6 +653,8 @@ export async function inventarEstvMwst(opt: CrawlOptionen): Promise<Map<string, 
     erste = false;
   };
   const out = new Map<string, InventarEintrag>();
+  let inFolge = 0;
+  let letzte: unknown;
   for (const bereich of ESTV_MWST_BEREICHE) {
     await pause();
     const menuHtml = await ladeSeite(menuUrl(bereich), opt.fetchImpl);
@@ -555,15 +665,19 @@ export async function inventarEstvMwst(opt: CrawlOptionen): Promise<Map<string, 
     for (const eintrag of eintraege) {
       if (istKuriertBekannt(bereich.art, eintrag.nummer)) continue;
       await pause();
-      const tocHtml = await ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl);
-      parseTocBaum(tocHtml); // Struktur-Probe (wirft bei leerem Baum)
-      out.set(mwstDokId(bereich.art, eintrag.nummer), {
-        drift_token: tocDriftToken(tocHtml),
-        publicationId: eintrag.publicationId,
-        bereich,
-        nummer: eintrag.nummer,
-      });
+      const id = mwstDokId(bereich.art, eintrag.nummer);
+      try {
+        const tocHtml = await ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl, versucheNach(inFolge));
+        // tocDriftToken wirft bei leerem Baum (Struktur-Probe).
+        out.set(id, { drift_token: tocDriftToken(tocHtml), publicationId: eintrag.publicationId, bereich, nummer: eintrag.nummer });
+        inFolge = 0;
+      } catch (e) {
+        if (!istStoerung(e) || !(await weiterNachStoerung(++inFolge, opt, async (f) => { await pause(); return f(); }))) throw e;
+        letzte = e;
+        gestoert(id, (e as Error).message);
+      }
     }
   }
+  if (out.size === 0) throw letzte;
   return out;
 }

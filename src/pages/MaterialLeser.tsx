@@ -14,6 +14,7 @@ import { FehlSeite } from '../components/ui/FehlSeite';
 import { Ladeanzeige } from '../components/ui/Ladeanzeige';
 import { useMeldeInhaltsKopf } from '../components/layout/InhaltsKopfKontext';
 import type { BrowseMaterial } from '../lib/materialien/typen';
+import { NeuereFassung } from '../components/materialien/NeuereFassung';
 import { BsOgdNachweis } from '../components/materialien/BsOgdNachweis';
 import { sicherDekodiert } from '../lib/sicherDekodieren';
 
@@ -231,6 +232,7 @@ export function MaterialLeser() {
             dort nicht unter ~45 Zeichen fällt. */}
         <div data-material-randhinweis className="lc-notice max-w-reading @[62rem]/material:col-start-2 @[62rem]/material:row-start-1 @[62rem]/material:max-w-reading-s @[62rem]/material:text-body-s">
           <GattungsHinweis doktyp={m.doktyp} />
+          <NeuereFassung fassung={m.neuereFassung} className="mt-2 text-warn-700 max-w-reading-s" />
           {m.hinweis && <p className="mt-2 text-ink-500 max-w-reading-s">{m.hinweis}</p>}
         </div>
 

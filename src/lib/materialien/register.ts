@@ -98,6 +98,7 @@ function liveLink(
     nummer?: string; rechtsgebiet: MaterialRegistereintrag['rechtsgebiet'];
     sprache?: MaterialRegistereintrag['sprache']; quelleUrl: string; stand: string;
     rang: number; normKeys?: string[]; hinweis?: string;
+    neuereFassung?: MaterialRegistereintrag['neuereFassung'];
     artikelBezuege?: MaterialRegistereintrag['artikelBezuege'];
   },
 ): MaterialRegistereintrag {
@@ -112,6 +113,7 @@ function liveLink(
     rang: opts.rang,
     normKeys: opts.normKeys,
     hinweis: opts.hinweis,
+    neuereFassung: opts.neuereFassung,
     artikelBezuege: opts.artikelBezuege,
   };
 }
@@ -126,8 +128,11 @@ const ESTV_VZ_HINWEIS = 'Verlinkt das amtliche ESTV-Verzeichnis; der Direkt-PDF-
 export const MATERIAL_REGISTER: ReadonlyArray<MaterialRegistereintrag> = [
   // ── ESTV — Steuern (Verwaltungsverordnungen, faktischer Praxisstandard) ────
   liveLink('ESTV-KS-DBG-5A', 'ESTV', 'kreisschreiben', 'Umstrukturierungen', {
-    nummer: 'Nr. 5a', rechtsgebiet: 'steuern', quelleUrl: ESTV_KS_DBST,
+    // Die ESTV führt beide Fassungen; die neuere steht als ESTV-KS-DBG-5A-V2026 im Bestand. Der
+    // Eintrag bleibt die Fassung 2022, bis er fachlich nachgeführt ist (FEHLERBESTAND B-90).
+    nummer: 'Nr. 5a · Version 01.02.2022', rechtsgebiet: 'steuern', quelleUrl: ESTV_KS_DBST,
     stand: '2022-02-01', rang: 1, normKeys: ['DBG', 'FUSG'], hinweis: ESTV_VZ_HINWEIS,
+    neuereFassung: { stand: '2026-12-22', quelleUrl: 'https://www.estv.admin.ch/dam/de/sd-web/wojHNykY8Rwh/1-005a-DVS-2026-de.pdf' },
   }),
   liveLink('ESTV-KS-DBG-37', 'ESTV', 'kreisschreiben', 'Mitarbeiterbeteiligungen', {
     nummer: 'Nr. 37', rechtsgebiet: 'steuern', quelleUrl: ESTV_KS_DBST,

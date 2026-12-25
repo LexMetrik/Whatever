@@ -7,7 +7,8 @@
 // auf #499; 30.8.: von Hand in #581; 18.9.2026: Lauf 35373415150, Curia-Job — dieselbe
 // Fehlerklasse, andere Stelle: die Entstehungs-/Deckungs-Projektionen fehlten HIER genauso).
 // Reihenfolge = §5-Kaskade: Projektion (Register + Kanten aus der Soft-Law-DB) →
-// Revisions-Sidecars (Netz, Fedlex) → Churn-Reset (nur Datums-Felder, VOR den
+// Revisions-Sidecars (Netz, Fedlex) → Churn-Reset (nur Datums-Felder, die drei Register-
+// Projektionen gemeinsam oder gar nicht; VOR den
 // Entstehungs-/Deckungs-Projektionen: deren Stände sind aus den bewegten Quellen
 // ABGELEITET, nie Date.now — ein Churn-Reset NACH ihnen würde eine echte
 // Quellbewegung mit Zufalls-Jitter verwechseln, §2) → die gemeinsame

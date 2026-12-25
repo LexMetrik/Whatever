@@ -41,7 +41,7 @@ import { MATERIAL_REGISTER, BEHOERDEN, DOKTYPEN } from '../../src/lib/materialie
 import { ALLE_MATERIALIEN } from './material-manifest.ts';
 import { ERLASS_REGISTER } from '../../src/lib/normtext/register.ts';
 import type { MaterialVoll, MaterialManifest } from '../../src/lib/materialien/typen.ts';
-import { ladeZustand, type DokZeile, type SoftLawQuelle, type ZustandZeile } from './soft-law-zustand.ts';
+import { fehlendeFassungsVerweise, ladeZustand, type DokZeile, type SoftLawQuelle, type ZustandZeile } from './soft-law-zustand.ts';
 import { braucheDowngrade } from './revisions-cutoff.ts';
 import {
   projiziereRegister,
@@ -189,6 +189,7 @@ function main(): void {
     ausgabe(0, 0, 0, 0);
     return;
   }
+  warn.push(...fehlendeFassungsVerweise(MATERIAL_REGISTER, zustand.letzterZustand)); // Nachpflege, nie rot (#1486 F2)
   const gelistet = new Map<string, DokZeile>();
   const entlistetIds = new Set<string>();
   for (const [id, z] of zustand.letzterZustand) {

@@ -65,7 +65,7 @@ stand hier «keine zusätzlichen Repo-Secrets»; das war schon seit dem 16.7.202
 nicht mehr richtig — nachgetragen, nicht umgeschrieben.)* Ebenso nicht kontolos:
 `normen-monatslauf.yml` (am 1.10.2026 aus `normen-monitor.yml` herausgelöst) eröffnet
 seine Monats-PRs mit dem Repo-Secret **`AUTOMERGE_TOKEN`**. Ebenso `lik-nachzug.yml` (seit 5.10.2026, LIK-Nachzug am 5./15.)
-und `materialien-nachzug.yml` (seit 6.10.2026, Materialien-Nachzug montags 05:43 UTC): je PR mit
+und `materialien-nachzug.yml` (seit 6.10.2026, Materialien-Nachzug montags 02:43 UTC): je PR mit
 `AUTOMERGE_TOKEN || github.token`, CI per `gh workflow run ci.yml` (`actions: write`), nie Auto-Merge. Kämen später weitere
 dazu (z. B. externe-Sonden-Token), werden sie hier eingetragen.
 

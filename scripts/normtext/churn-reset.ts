@@ -17,6 +17,11 @@
 // (scripts/datenhaltung/erlass-rows.ts, «Fassungs-Bruch»). Der Reset je Eintrag (#1247) mischte
 // altes und neues `abgerufen` und machte ab 26.10.2026 jeden Frische-Lauf rot (E0-FEDLEX-REPIN).
 
+// VERBUND (MONITOR 25.12.2026, Gegenprüfung #1486 F1): Dateien, die EIN Lauf gemeinsam schreibt und die
+// ihr Tor gemeinsam prüft, tragen denselben Stempel — sie gehen alle zurück oder keine. Einzeln
+// zurückgesetzt, stand nach jedem echten Materialien-Nachzug ein alter Stempel neben zwei neuen
+// (register-i18n.json bei neuem Dokument, register.json bei neuer sha) und check:materialien war rot.
+
 export const CHURN_FELDER: ReadonlySet<string> = new Set(['erzeugt', 'abgerufen']);
 
 /** Entfernt die Churn-Felder rekursiv (Objekte und Arrays), sonst identische Struktur. Rein. */
@@ -48,4 +53,17 @@ export function istReinerDatumsChurn(alt: string, neu: string): boolean {
     return false;
   }
   return JSON.stringify(ohneChurnFelder(a)) === JSON.stringify(ohneChurnFelder(n));
+}
+
+/**
+ * Welche der geänderten Dateien zurückgesetzt werden: reiner Churn, ausser ein geändertes Mitglied
+ * desselben Verbunds trägt Substanz. Rein; Reihenfolge der Eingabe bleibt.
+ */
+export function zurueckzusetzen(
+  geaendert: ReadonlyArray<{ datei: string; churn: boolean }>,
+  verbuende: ReadonlyArray<readonly string[]>,
+): string[] {
+  const substanz = new Set(geaendert.filter((g) => !g.churn).map((g) => g.datei));
+  const gehalten = new Set(verbuende.filter((v) => v.some((d) => substanz.has(d))).flat());
+  return geaendert.filter((g) => g.churn && !gehalten.has(g.datei)).map((g) => g.datei);
 }

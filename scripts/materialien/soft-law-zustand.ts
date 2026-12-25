@@ -7,7 +7,7 @@
 // deterministische Wiederaufbau-Anker (Zustands-Manifest + Snapshot ⇒ DB, nie Live-Quelle allein).
 //
 // Format (JSONL trägt keine Kommentare — es lebt hier): zwei Zeilentypen.
-//   Kopfzeile je Snapshot-Lauf:  {"typ":"lauf","quelle":…,"abgerufen":ISO,"indexSha":…}
+//   Kopfzeile je Snapshot-Lauf:  {"typ":"lauf","quelle":…,"abgerufen":ISO,"indexSha":…[,"offen":[id…]]}
 //   Dokumentzeile je Zustandsänderung: {"typ":"dok","id":…,"status":…,"entlistet_am":…,
 //     "drift_token":…,"quell_ids":…,"sha":…,"stand":ISO,"stand_quelle":…,"quelle_url":…,"abgerufen":ISO}
 // Harte Validierung: unbekannter typ / fehlendes Pflichtfeld / entlistet ohne entlistet_am ⇒ Error.
@@ -26,6 +26,8 @@ export interface LaufZeile {
   quelle: SoftLawQuelle;
   abgerufen: string;
   indexSha: string;
+  /** ESTV-MWST in Portionen: Dokumente, die der begonnene Vollabruf noch nicht erreicht hat. */
+  offen?: string[];
 }
 
 export interface DokZeile {
@@ -100,7 +102,8 @@ function parseZeile(roh: unknown, nr: number): ZustandZeile {
     if (!QUELLEN.has(o.quelle as SoftLawQuelle)) throw new Error(`soft-law-zustand Z.${nr}: unbekannte quelle ${JSON.stringify(o.quelle)}.`);
     if (!istString(o.abgerufen)) throw new Error(`soft-law-zustand Z.${nr}: lauf ohne abgerufen.`);
     if (!istString(o.indexSha)) throw new Error(`soft-law-zustand Z.${nr}: lauf ohne indexSha.`);
-    return { typ: 'lauf', quelle: o.quelle as SoftLawQuelle, abgerufen: o.abgerufen, indexSha: o.indexSha };
+    if (o.offen !== undefined && !istStringArray(o.offen)) throw new Error(`soft-law-zustand Z.${nr}: lauf offen kein string[].`);
+    return { typ: 'lauf', quelle: o.quelle as SoftLawQuelle, abgerufen: o.abgerufen, indexSha: o.indexSha, ...(o.offen ? { offen: o.offen } : {}) };
   }
   if (o.typ === 'dok') {
     if (!istString(o.id)) throw new Error(`soft-law-zustand Z.${nr}: dok ohne id.`);
@@ -161,10 +164,15 @@ function parseZeile(roh: unknown, nr: number): ZustandZeile {
   throw new Error(`soft-law-zustand Z.${nr}: unbekannter typ ${JSON.stringify(o.typ)}.`);
 }
 
+/** Rest eines begonnenen Vollabrufs: `offen` der letzten lauf-Zeile dieser Quelle. */
+export function offenerRest(laeufe: readonly { quelle?: string; offen?: string[] }[], quelle: SoftLawQuelle): string[] {
+  return laeufe.filter((l) => l.quelle === quelle).at(-1)?.offen ?? [];
+}
+
 // ── Kanonische Serialisierung (feste Feld-Reihenfolge ⇒ Byte-Determinismus, append-only) ──
-/** Kopfzeile eines Snapshot-Laufs. */
+/** Kopfzeile eines Snapshot-Laufs (`offen` nur, wenn etwas offen blieb). */
 export function serialisiereLauf(l: LaufZeile): string {
-  return JSON.stringify({ typ: 'lauf', quelle: l.quelle, abgerufen: l.abgerufen, indexSha: l.indexSha });
+  return JSON.stringify({ typ: 'lauf', quelle: l.quelle, abgerufen: l.abgerufen, indexSha: l.indexSha, ...(l.offen?.length ? { offen: l.offen } : {}) });
 }
 /** Dokumentzeile (Zustandsänderung). Feste Reihenfolge = JSONL-Byte-Stabilität. */
 export function serialisiereDok(d: DokZeile): string {
@@ -215,4 +223,27 @@ export function ladeZustand(pfad = ZUSTAND_PFAD): Zustand {
     else letzterZustand.set(zeile.id, zeile);
   });
   return { laeufe, letzterZustand, zeilen };
+}
+
+/**
+ * Von Hand gepflegte Einträge, deren Verweis `neuereFassung` nicht zur jüngsten gelisteten Fassung
+ * (`<key>-V<Jahr>`) passt: er fehlt, nennt eine andere oder eine entlistete. Das ist Nachpflege an
+ * register.ts, kein Fehler des Nachzugs: berichtet im PR-Text des Bots und als WARN in
+ * check:materialien, nie rot (#1486 F2, Vorgabe David 6.10.2026).
+ */
+export function fehlendeFassungsVerweise(
+  kuratiert: ReadonlyArray<{ key: string; stand: string; neuereFassung?: { stand: string; quelleUrl: string } }>,
+  letzterZustand: ReadonlyMap<string, Pick<DokZeile, 'id' | 'status' | 'stand' | 'quelle_url'>>,
+): string[] {
+  const gelistet = [...letzterZustand.values()].filter((z) => z.status === 'gelistet');
+  return kuratiert.flatMap((k) => {
+    const neu = gelistet
+      .filter((z) => z.id.startsWith(`${k.key}-V`) && /^\d{4}$/.test(z.id.slice(k.key.length + 2)) && z.stand > k.stand)
+      .sort((a, b) => (a.stand < b.stand ? 1 : -1))[0];
+    const v = k.neuereFassung;
+    if (neu ? v?.stand === neu.stand && v.quelleUrl === neu.quelle_url : !v) return [];
+    return [`${k.key} (Stand ${k.stand}): ${neu
+      ? `jüngere Fassung ${neu.id} (Stand ${neu.stand}, ${neu.quelle_url}) im Bestand, ${v ? `der Verweis nennt aber die vom ${v.stand}` : 'der Verweis darauf fehlt'}`
+      : `der Verweis nennt die Fassung vom ${v!.stand}, sie ist nicht mehr gelistet`} — neuereFassung in src/lib/materialien/register.ts nachführen.`];
+  });
 }

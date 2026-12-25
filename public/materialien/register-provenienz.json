@@ -2,7 +2,7 @@
   "erzeugt": "2026-12-25",
   "eintraege": {
     "ESTV-KS-DBG-5A": {
-      "sha": "394a1b86f4be4483680f2d32241be25826662b9f8d28ada6850b41e7df254fcc"
+      "sha": "c45a5de17cfedd75b6c372e26d3120bab5b15649d5eead64858e171e479771df"
     },
     "ESTV-KS-DBG-37": {
       "sha": "e1e2b8d2128420c53d30973b921282eed32b3825f0c3e3a0bb3c0e33feb837ce"
@@ -169,6 +169,9 @@
     "ESTV-KS-DBG-5": {
       "sha": "832954e912d9e85aa296934e6e50efc5a7671f13fdef3efb32540716d40e46c0"
     },
+    "ESTV-KS-DBG-5A-V2026": {
+      "sha": "1616801c1d7eac3dd4f244e3da0289745ea8526cb03eff9478c30bc3ec441ea4"
+    },
     "ESTV-KS-DBG-11": {
       "sha": "73ea0f653f5428d00187667bb5f4e5f9a5061d0bf19867acfa432cb096cdc936"
     },
@@ -259,6 +262,9 @@
     "ESTV-KS-DBG-36": {
       "sha": "c626ba8174e7e464a95d374e88ef229f49cca9c4ffe1a3555fb4cdfcf9e451ff"
     },
+    "ESTV-KS-DBG-37-V2012": {
+      "sha": "ed1405cedaa1e48e1bda34627160d6b863b923b9b24ffaedcf2fc97cacd94969"
+    },
     "ESTV-KS-DBG-37-ANHANG1": {
       "sha": "80a6976344b6d438b9e72cccbf466af55185ebbf22de14ae857f70e53b6656da"
     },
@@ -276,6 +282,9 @@
     },
     "ESTV-KS-DBG-37A": {
       "sha": "cd3adebff09bb7c46d9eba650d6ee289c86e64d14a1d006ffc7e58101324f3f2"
+    },
+    "ESTV-KS-DBG-37A-V2026": {
+      "sha": "c1c81e261a233b14be1d1cac3f7c3ca8150618d06950334b9f9c5e4cfc74246d"
     },
     "ESTV-KS-DBG-38": {
       "sha": "bf2265a6c12ef91d215df0859f5d63907f5b3af3bbbb3a246c31b4834dd0bb21"
@@ -327,6 +336,9 @@
     },
     "ESTV-KS-DBG-50A": {
       "sha": "c6400c84d45b8858786a73427deffc3ee0bea7104653a2f9dc1c457e81dde23e"
+    },
+    "ESTV-KS-DBG-51": {
+      "sha": "5694b1ae3ed6f340aef4f29fd22a456574b9d3c9181d61ba0e06be6b39b23334"
     },
     "ESTV-KS-VSTG-21": {
       "sha": "b9ea6a8ec257fd4fc525956874f050dc845540f69b037cee32876430988ec3d6"

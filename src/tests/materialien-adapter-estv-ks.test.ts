@@ -16,6 +16,8 @@ import {
   parseIndexSeite,
   baueDokUndKanten,
   verarbeiteIndexSeiten,
+  vergibIds,
+  bekannteDateinamen,
   ESTV_KS_SEITEN,
   ESTV_KURIERT_BEKANNT,
   type RohEstvItem,
@@ -287,6 +289,82 @@ describe('verarbeiteIndexSeiten (Count-Gates + Dedupe + Skip)', () => {
     expect(() =>
       verarbeiteIndexSeiten([{ def: ESTV_KS_SEITEN[0], html }], '2026-07-04'),
     ).toThrow(/< 70/);
+  });
+});
+
+// MONITOR 25.12.2026: die ESTV listet Fassungen desselben KS nebeneinander. Titel, URLs und
+// Beschreibung REAL (Indexseite kreisschreiben-direkten-bundessteuer, Abruf 25.12.2026).
+describe('vergibIds — nebeneinander gelistete Fassungen (KS 37A, 37, 5a)', () => {
+  const SD = 'https://www.estv.admin.ch/dam/de/sd-web/';
+  const e = (pfad: string, titel: string, beschreibung = '') => ({
+    roh: { href: SD + pfad, titel, beschreibung, datumLabel: '10. Oktober 2023', dateiname: pfad.split('/')[1] },
+    seiten: [ESTV_KS_SEITEN[0]],
+  });
+  const A2018 = e('idfYC2mWhSpo/dbst-ks-2018-1-037a-d-de.pdf', 'Kreisschreiben Nr. 37A: Mitarbeiterbeteiligungen beim Arbeitgeber');
+  const A2026 = e('YX7SYdIDkqPJ/1-037A-D-2026-de.pdf', 'Kreisschreiben Nr. 37A: Steuerliche Behandlung von Mitarbeiterbeteiligungen bei der Arbeitgeberin', 'Steuerliche Behandlung von Mitarbeiterbeteiligungen auf der Stufe der Arbeitgeberin vom 06.11.2026 (Direkte Bundessteuer)');
+  const K2020 = e('IUU3cAaknqvw/dbst-ks-2020-1-037-d-de.pdf', 'Kreisschreiben Nr. 37: Besteuerung von Mitarbeiterbeteiligungen');
+  const K2012 = e('GrwulwYJ830n/dbst-ks-2012-1-037-d-de.pdf', 'Kreisschreiben Nr. 37: Besteuerung von Mitarbeiterbeteiligungen');
+  const F2022 = e('BmJ1WWSC79gq/dbst-ks-2022-1-005a-dvs-de.pdf', 'Kreisschreiben Nr. 5a: Umstrukturierungen');
+  const F2026 = e('wojHNykY8Rwh/1-005a-DVS-2026-de.pdf', 'Kreisschreiben Nr. 5a / 2026: Umstrukturierungen');
+  const bekannt = new Map([['ESTV-KS-DBG-37A', A2018.roh.dateiname]]);
+  const ids = (l: ReturnType<typeof e>[], b: ReadonlyMap<string, string> = bekannt) =>
+    Object.fromEntries([...vergibIds(l, b)].map(([href, v]) => [href.split('/').pop(), v.id]));
+
+  it('jede Fassung bekommt einen eigenen Key, der bisherige Träger behält seinen — reihenfolgefrei', () => {
+    const soll = { [A2018.roh.dateiname]: 'ESTV-KS-DBG-37A', [A2026.roh.dateiname]: 'ESTV-KS-DBG-37A-V2026' };
+    expect(ids([A2026, A2018])).toEqual(soll);
+    expect(ids([A2018, A2026])).toEqual(soll);
+    expect(ids([A2026, A2018], new Map())).toEqual(soll);
+  });
+  it('Indexseite mit beiden Fassungen läuft durch und führt beide (Rot-Fall Lauf 42633394555, 9.11.2026)', () => {
+    const fuell = Array.from({ length: 70 }, (_, i) => ANKER(`${SD}F${i}/dbst-ks-2020-1-${100 + i}-d-de.pdf`, `Kreisschreiben Nr. ${100 + i}`, '10. Oktober 2023')).join('');
+    const html = fuell + [A2026, A2018].map((x) => ANKER(x.roh.href, x.roh.titel, x.roh.datumLabel)).join('');
+    const { dokumente } = verarbeiteIndexSeiten([{ def: ESTV_KS_SEITEN[0], html }], '2026-12-25');
+    expect(dokumente.filter((d) => d.id.includes('37A')).map((d) => d.quelle_url).sort()).toEqual([A2026.roh.href, A2018.roh.href].sort());
+  });
+  it('bekannteDateinamen: nur ESTV-KS-Keys, Dateiname aus der Quell-URL', () => {
+    expect(bekannteDateinamen(new Map([['ESTV-KS-DBG-37A', { quelle_url: A2018.roh.href }], ['SECO-X', { quelle_url: 'https://x/y.pdf' }]]))).toEqual(bekannt);
+  });
+  it('der Versions-Key bleibt, auch wenn die alte Fassung verschwindet', () => {
+    expect(ids([A2026], new Map([...bekannt, ['ESTV-KS-DBG-37A-V2026', A2026.roh.dateiname]]))).toEqual({ [A2026.roh.dateiname]: 'ESTV-KS-DBG-37A-V2026' });
+  });
+  it('Träger laut Manifest ist die jüngere Fassung ⇒ sie behält den Key, die ältere bekommt den Versions-Key', () => {
+    expect(ids([A2018, A2026], new Map([['ESTV-KS-DBG-37A', A2026.roh.dateiname]]))).toEqual({
+      [A2026.roh.dateiname]: 'ESTV-KS-DBG-37A', [A2018.roh.dateiname]: 'ESTV-KS-DBG-37A-V2018',
+    });
+  });
+  it('ein kuratierter Key deckt nur seine Fassung — die andere wird nicht still übersprungen', () => {
+    expect(ids([K2020, K2012, F2026, F2022])).toEqual({
+      [K2020.roh.dateiname]: 'ESTV-KS-DBG-37', [K2012.roh.dateiname]: 'ESTV-KS-DBG-37-V2012',
+      [F2022.roh.dateiname]: 'ESTV-KS-DBG-5A', [F2026.roh.dateiname]: 'ESTV-KS-DBG-5A-V2026',
+    });
+  });
+  // #1486 F2b: mit «; Version vom …» im Titel (Form real an KS 26 und W95-003) trug die Fassung die blosse
+  // Nummer des kuratierten Eintrags, das Dubletten-Tor (§2.6) färbte den Bot rot.
+  it.each([
+    ['5A', '5a', '1-005a-DVS-2031-de.pdf', 'dbst-ks-2022-1-005a-dvs-de.pdf', 2022],
+    ['6A', '6a', '1-006A-D-2031-de.pdf', 'dbst-ks-2024-006a-dvs-de.pdf', 2024],
+    ['32A', '32a', '1-032A-D-2031-de.pdf', '1-032A-D-2025-de.pdf', 2025],
+    ['37', '37', '1-037-D-2031-de.pdf', 'dbst-ks-2020-1-037-d-de.pdf', 2020],
+  ])('kuratiertes KS %s mit Versionszusatz im Titel: neue Datei = eigene Nummer, alte Datei = kein zweites Dokument', (nr, anzeige, neu, alt, altJahr) => {
+    const key = `ESTV-KS-DBG-${nr}`;
+    const titel = (jahr: number) => `Kreisschreiben Nr. ${anzeige}; Version vom 1. Januar ${jahr}: Testfall`;
+    const vergabe = (...l: ReturnType<typeof e>[]) => [...vergibIds(l, new Map()).values()];
+    const n = e(`NEU/${neu}`, titel(2031)), a = e(`ALT/${alt}`, titel(altJahr));
+    expect(vergabe(n, a)).toEqual([{ id: `${key}-V2031`, version: '2031' }, { id: key, version: null }]);
+    expect(baueDokUndKanten(n.roh, n.seiten, '2031-03-03', vergabe(n)[0]).dok.nummer).toBe(`Nr. ${anzeige} · Version 2031`);
+    // Alter Dateiname, aber jüngere Version im Titel: neue Fassung, nicht still übersprungen (§8).
+    expect(vergabe(e(`ALT/${alt}`, titel(2031)))).toEqual([{ id: `${key}-V2031`, version: '2031' }]);
+  });
+  it('unauflösbare Kollision (gleiches Datei-Jahr oder kein Jahr) wirft und nennt beide Quellen', () => {
+    const zweite = e('ANDERS/dbst-ks-2018-1-037a-d-de.pdf', 'Kreisschreiben Nr. 37A: anderes Dokument');
+    expect(() => ids([A2018, zweite])).toThrow(/Key-Kollision 'ESTV-KS-DBG-37A' — .*ANDERS.*idfYC2mWhSpo/);
+    const w = [e('T1/dbst-ks-w95-002-de.pdf', 'W95-002D'), e('T2/dbst-ks-w95-002-de.pdf', 'W95-002D')];
+    expect(() => ids(w)).toThrow(/Key-Kollision 'ESTV-KS-W95-002' — .*T1.*T2/);
+  });
+  it('Anzeige-Nummer nennt die Fassung (sonst deckungsgleich mit der Schwester)', () => {
+    const { dok } = baueDokUndKanten(A2026.roh, A2026.seiten, '2026-12-25', { id: 'ESTV-KS-DBG-37A-V2026', version: '2026' });
+    expect(dok).toMatchObject({ id: 'ESTV-KS-DBG-37A-V2026', nummer: 'Nr. 37a · Version 06.11.2026', stand: '2026-11-06' });
   });
 });
 
