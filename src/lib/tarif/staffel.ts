@@ -46,6 +46,9 @@ interface RahmenBand {
    *  obersten Band, «über X Mio: a–b % des Streitwerts»; ganze TI-Skala). */
   minProzent?: number;
   maxProzent?: number;
+  /** Opt-in (RV-18): Prozentsatz des ganzen Streitwerts, der zur festen Obergrenze
+   *  `maxChf` dazukommt (SO § 145 Abs. 2 GT, BL § 7 Abs. 1 Tarifordnung). */
+  maxZuschlagProzent?: number;
   /** Bei prozentualer Bemessung: harter Sockel-/Deckelbetrag (CHF). */
   mindestChf?: number;
   hoechstChf?: number;
@@ -168,6 +171,11 @@ export type TarifRegel =
    *  Ober- bzw. Untergrenze (z. B. `formel_extern`): keine Scheinzahl für die
    *  betroffene Seite (§8). Deckel je Teil: in der Teilregel selbst. */
   | ({ typ: 'summe'; teile: { etikett: string; regel: TarifRegel }[]; minChf?: number; maxChf?: number } & Pick<RundungsOptionen, 'ergebnisRundung'>)
+  /** Tiefste Unter- bis höchste Obergrenze zweier Teilregeln, in ganzen Franken (RV-22, Opt-in). Für Beträge, die
+   *  je für sich gerechnet sind: zwei Ansätze kommen in Frage, und der Rechner weiss nicht, welcher gilt (VD Berufung
+   *  oder Beschwerde), oder die Norm nennt zwei Anteile derselben Formel (GE Art. 88 RTFMC). Fehlt einem Teil eine
+   *  Grenze, fehlt sie auch hier (§8). Nennen beide denselben festen Betrag, ist er das Ergebnis. */
+  | { typ: 'huelle'; teile: [TarifRegel, TarifRegel] }
   /** Tarif hängt von extern bestimmten Faktoren ab (nicht berechenbar). */
   | { typ: 'formel_extern'; hinweis: string };
 
@@ -528,6 +536,7 @@ function werteAus(regel: TarifRegel, basisChf: number, fenster?: Fenster): Tarif
       };
       let von = seite(b.minChf, b.minProzent);
       let bis = seite(b.maxChf, b.maxProzent);
+      if (bis !== undefined && b.maxZuschlagProzent !== undefined) bis += Math.round((basisChf * b.maxZuschlagProzent) / 100);
       // RL-27 (Opt-in): Streitwertfaktor auf die Grenzen des gewählten Bands.
       let faktorSatz: string | undefined;
       if (regel.streitwertFaktor) {
@@ -545,6 +554,7 @@ function werteAus(regel: TarifRegel, basisChf: number, fenster?: Fenster): Tarif
       const pctNote = (b.minProzent != null && b.maxProzent != null) ? ` (${b.minProzent}–${b.maxProzent} % des Streitwerts)`
         : b.maxProzent != null ? ` (bis ${b.maxProzent} % des Streitwerts)`
         : b.minProzent != null ? ` (ab ${b.minProzent} % des Streitwerts)`
+        : b.maxChf != null && b.maxZuschlagProzent !== undefined ? ` (Obergrenze ${chf(b.maxChf)} plus ${b.maxZuschlagProzent} % des Streitwerts)`
         : '';
       let hinweis = b.hinweis ?? `Gebührenrahmen ${spanne}${pctNote} (Streitwert-Band ${grenze}); Festsetzung im Ermessen der Behörde.`;
       if (faktorSatz) hinweis = mitSatz(hinweis, faktorSatz);
@@ -589,6 +599,17 @@ function werteAus(regel: TarifRegel, basisChf: number, fenster?: Fenster): Tarif
 
     case 'summe':
       return ausSumme(regel, basisChf, fenster);
+
+    case 'huelle': {
+      const teile = regel.teile.map((t) => auswertenTarif(t, basisChf));
+      const [a, b] = teile;
+      if (a.deterministisch && b.deterministisch && a.betragChf === b.betragChf) return b;
+      const seite = (wert: (e: Extract<TarifErgebnis, { deterministisch: false }>) => number | undefined, wahl: typeof Math.min) => {
+        const x = teile.map((t) => (t.deterministisch ? t.betragChf : wert(t)));
+        return x.some((v) => v === undefined) ? undefined : Math.round(wahl(...(x as number[])));
+      };
+      return { deterministisch: false, vonChf: seite((t) => t.vonChf, Math.min), bisChf: seite((t) => t.bisChf, Math.max), hinweis: 'Gebührenrahmen aus zwei Ansätzen; Festsetzung im Ermessen der Behörde.' };
+    }
 
     case 'formel_extern':
       return { deterministisch: false, hinweis: regel.hinweis };
