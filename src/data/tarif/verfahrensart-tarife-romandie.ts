@@ -390,7 +390,7 @@ const geRechtsmittel = (vf: Verfahren): EigenerTarif => ({
 const GE_MIETE_GRUND = 'Art. 22 Abs. 1 LaCC (E 1 05): In Sachen der Genfer Miet- und Pachtgerichtsbarkeit werden weder Gerichtskosten erhoben noch Parteientschädigungen gesprochen (Urteil des Bundesgerichts 4A_385/2022 vom 14.2.2023)';
 const geMiete: EigenerTarif = {
   kostenlos: { gerichtskosten: GE_MIETE_GRUND, parteientschaedigung: GE_MIETE_GRUND },
-  vermerkParteientschaedigung: `GE, Mietsachen: ${GE_MIETE_GRUND}. Das gilt für Wohn- und Geschäftsräume in beiden Instanzen, nicht aber für betreibungsrechtliche Summarsachen wie die Rechtsöffnung. Die eigenen Anwaltskosten sind darum nicht beziffert.`,
+  vermerkParteientschaedigung: 'GE, Mietsachen: Vor der Genfer Miet- und Pachtgerichtsbarkeit gibt es weder Gerichtskosten noch Parteientschädigungen (Art. 22 Abs. 1 LaCC, E 1 05). Das gilt für Wohn- und Geschäftsräume in beiden Instanzen, nicht aber für betreibungsrechtliche Summarsachen wie die Rechtsöffnung. Die eigenen Anwaltskosten sind darum nicht beziffert.',
   vermerkAufKarte: true,
 };
 // Arbeitsgericht: eigene Tabellen für jede Verfahrensart (Art. 69, 71); darunter keine Gebühr (Art. 19 Abs. 3 lit. c LaCC).

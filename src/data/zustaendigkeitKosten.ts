@@ -192,7 +192,7 @@ function nvRahmen(t: KantonalerTarif): string | null {
 // Kurzname des Erlasses = Abkürzung in der letzten Klammer des Erlassnamens.
 // Anzeige-Kurzform nur dort, wo der Tarif keine Abkürzung trägt oder die
 // Tarifdateien denselben Erlass verschieden benennen (reine Beschriftung, keine Zahl).
-const KURZNAME: Partial<Record<Kanton, string>> = { GL: 'Kosten-VO', JU: 'Décret', AR: 'GebO', SH: 'JG', FR: 'JR', VS: 'LTar' };
+const KURZNAME: Partial<Record<Kanton, string>> = { GL: 'Kosten-VO', JU: 'Décret', AR: 'GebO', SH: 'JG', VS: 'LTar' };
 function erlass(t: KantonalerTarif): string {
   const klammern = [...t.erlassName.matchAll(/\(([^)]+)\)/g)];
   const kurz = KURZNAME[t.kanton] ?? (klammern.length > 0 ? klammern[klammern.length - 1][1] : t.erlassName);
@@ -289,7 +289,7 @@ const HAND: Record<Kanton, Hand> = {
     nv: {
       auffang: { instanz: 'Zivilgericht' },
       zusatz: "Kantonsgericht 100–200'000 (Zivilgericht verdoppelbar)",
-      hinweis: 'Streitwert-Abstufung erstellt das Kantonsgericht intern (Art. 21 JR) — nicht als BDLF-Erlass publiziert',
+      hinweis: 'gilt für jede Verfahrensart; Stufen nach Streitwert nur bei vermögensrechtlichen Streitigkeiten (Tarif des Kantonsgerichts, SGF 130.16)',
     },
   },
   SO: {
@@ -359,11 +359,11 @@ const HAND: Record<Kanton, Hand> = {
   },
   TI: {
     schlichtungHinweisAusTarif: true,
-    nv: { hinweis: 'summarisch (Art. 9) bzw. vereinfacht (Art. 8) je die Hälfte' },
-    familie: { text: (nv) => `Scheidung ist ausdrücklich in Art. 7 cpv. 2 erfasst (${nv})`, erlass: 'LTG Art. 7 cpv. 2, RL 178.200' },
+    nv: { hinweis: "vereinfacht gleich (Art. 8 Abs. 1); summarisch 100–20'000 (Art. 9 Abs. 2)" },
+    familie: { text: (nv) => `Scheidung ohne vermögensrechtliche Ansprüche: ${nv}; sonst nach Streitwert (Art. 7 Abs. 3), Unterhalt ausgenommen`, erlass: 'LTG Art. 7 Abs. 2, RL 178.200' },
   },
   VD: {
-    nv: { label: 'ordentlich', zusatz: "vereinfacht (Art. 26) CHF 360–200'000", hinweis: "Berufung nicht vermögensr. (Art. 64) 800–6'000 (bis SW 30'000)" },
+    nv: { label: 'ordentlich', zusatz: "vereinfacht (Art. 26) CHF 360–200'000", hinweis: "Berufung ohne Vermögenswert 800–6'000, in besonders aufwendigen oder bedeutenden Fällen bis 30'000 (Art. 64)" },
   },
   VS: {
     schlichtungHinweisAusTarif: true,
@@ -375,22 +375,22 @@ const HAND: Record<Kanton, Hand> = {
   },
   NE: {
     schlichtungHinweis: 'auch bei Einigung geschuldet',
-    nv: { hinweis: 'état 1.4.2023' },
+    nv: { hinweis: "summarisch 250–12'000 (Art. 13 Abs. 1)" },
     familie: {
       text: "Scheidung: Formel 2,5–4 % des Einkommens + 2,5–4 ‰ des Vermögens, min. 600; gemeinsames Begehren mit vollständiger Einigung (Art. 18) 1,3 % / 1,3 ‰, min. 400 / max. 2'000",
       erlass: 'LTFrais Art. 16/17, RSN 164.1',
-      hinweis: 'einkommens-/vermögensabhängige Formel — KEIN fixer Rahmen, nicht als rechenbar darstellen; %/‰-Sätze sind datierte Parameter (état 1.4.2023)',
+      hinweis: 'Formel nach Einkommen und Vermögen der Parteien, kein fester Rahmen (Stand 1.4.2023)',
     },
   },
   GE: {
-    nv: { hinweis: 'Stand 1.7.2025' },
+    nv: { hinweis: "summarisch 150–10'000 (Art. 26)" },
   },
   JU: {
     einheit: 'Punktwert CHF 1.05 eingerechnet',
-    schlichtungHinweis: 'Punktwert jährlich indexiert',
+    schlichtungHinweis: 'Punktwert seit 1.1.2025; er wird der Teuerung angepasst',
     nv: {
-      zusatz: "Tribunal des baux/prud'hommes 120–2'200 Punkte; Cour civile 1'500–36'000 Punkte",
-      hinweis: 'Punktwert 1.05 ab 1.1.2025 zwingend einrechnen',
+      zusatz: "Miet- und Arbeitsgericht 126–2'310; Zivilkammer des Kantonsgerichts 1'575–37'800",
+      hinweis: "summarisch 210–4'200 (Art. 21 Abs. 1 lit. a)",
     },
   },
 };

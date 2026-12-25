@@ -42,7 +42,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
   ],
   prozesskosten: [
     STAFFEL,
-    { fb: 'RV-22', text: 'FR, TI, VD, NE, GE und JU, vereinfachtes und summarisches Verfahren sowie Rechtsmittel: Der Rechner nimmt dort einen Faktor auf den ordentlichen Tarif; die eigenen kantonalen Ansätze sind noch nicht eingebaut. Die übrigen Kantone sind auf eigene Tarife nachgeprüft.' },
   ],
   streitwert: [
     { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
