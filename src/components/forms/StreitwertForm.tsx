@@ -236,7 +236,7 @@ export function StreitwertForm() {
       {!ergebnis && !fehler && (
         <ErgebnisPlatzhalter was={<>
           Forderungsbetrag eingeben — hier erscheinen Streitwert, Verfahrensart
-          (Art. 243 ZPO) und der BGG-Abgleich.
+          (Art. 243 ZPO), Berufung (Art. 308 ZPO) und der BGG-Abgleich.
         </>} />
       )}
 

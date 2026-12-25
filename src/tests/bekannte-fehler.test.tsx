@@ -115,6 +115,10 @@ describe('WARNHINWEIS · Anzeige', () => {
     expect(html.indexOf(BEKANNTER_FEHLER_TITEL)).toBeLessThan(html.indexOf('<p>Ergebnis</p>'));
   });
 
+  it('Prozesskosten: RV-170 (Instanzenzug zählt eine Schlichtung mit, die nach Art. 198 ZPO entfällt) steht am Ergebnis', () => {
+    expect(block(['prozesskosten'])).toMatch(/Gesamtbetrag ist dann um die Kosten der Schlichtung zu hoch.*\(RV-170\)/);
+  });
+
   it('ohne Rahmen und bei Werkzeug ohne Eintrag: kein Hinweis', () => {
     expect(block([])).not.toContain(BEKANNTER_FEHLER_TITEL);
     expect(block(['verjaehrung'])).not.toContain(BEKANNTER_FEHLER_TITEL);
@@ -123,11 +127,12 @@ describe('WARNHINWEIS · Anzeige', () => {
 
   it('verschachtelte Rahmen vereinigen sich ohne Doppel (Streitwert + eingebetteter BGG-Fristenrechner)', () => {
     // RV-49/52/53/103 (Tagerechner) sind behoben; am Tagerechner steht kein Eintrag mehr. RV-26 steht an beiden Werkzeugen.
-    const bgg = block(['streitwert', 'bgg-fristen']);
+    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): RV-28 behoben; die Vereinigung prüft RV-33/79 (Zuständigkeit) mit.
+    const bgg = block(['streitwert', 'bgg-fristen', 'zustaendigkeit']);
     expect(bgg.split('(RV-26)').length - 1).toBe(1);
-    expect(bgg).toContain('(RV-28)');
-    const ids = bekannteFehlerFuer(['streitwert', 'bgg-fristen']).map((f) => f.fb);
-    expect(ids).toEqual(['RV-26', 'RV-28']);
+    expect(bgg).toContain('(RV-33)');
+    const ids = bekannteFehlerFuer(['streitwert', 'bgg-fristen', 'zustaendigkeit']).map((f) => f.fb);
+    expect(ids).toEqual(['RV-26', 'RV-33', 'RV-79']);
   });
 });
 
