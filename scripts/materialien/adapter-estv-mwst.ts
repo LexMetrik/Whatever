@@ -672,7 +672,7 @@ export async function inventarEstvMwst(opt: CrawlOptionen, gestoert: (id: string
         out.set(id, { drift_token: tocDriftToken(tocHtml), publicationId: eintrag.publicationId, bereich, nummer: eintrag.nummer });
         inFolge = 0;
       } catch (e) {
-        if (!istStoerung(e) || !(await weiterNachStoerung(++inFolge, opt))) throw e;
+        if (!istStoerung(e) || !(await weiterNachStoerung(++inFolge, opt, async (f) => { await pause(); return f(); }))) throw e;
         letzte = e;
         gestoert(id, (e as Error).message);
       }

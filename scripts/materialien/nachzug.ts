@@ -546,7 +546,8 @@ function verwirf(w: Werkzeuge): void {
 
 // ── PR-Text ────────────────────────────────────────────────────────────────────────────────────
 
-export function prText(e: NachzugErgebnis, datum: string): string {
+/** `verweise`: fehlendeFassungsVerweise() auf dem nachgeführten Stand. */
+export function prText(e: NachzugErgebnis, datum: string, verweise: readonly string[] = []): string {
   const z: string[] = [];
   z.push(`Automatischer Lauf \`materialien-nachzug.yml\` (\`scripts/materialien/nachzug.ts\`), Abrufdatum ${datum}, Bot-Tor: **${e.status}**.`);
   z.push('');
@@ -568,6 +569,11 @@ export function prText(e: NachzugErgebnis, datum: string): string {
     z.push('');
     z.push('Hinweise ohne Snapshot (nicht per Snapshot heilbar oder Störung):');
     for (const h of e.hinweise) z.push(`- ${h.text}`);
+  }
+  if (verweise.length) {
+    z.push('');
+    z.push('**Von Hand gepflegte Einträge mit überholtem Fassungs-Verweis** (kein Fehler des Nachzugs, hält diesen PR nicht auf):');
+    for (const v of verweise) z.push(`- ${v}`);
   }
   if (e.gestoert) {
     z.push('');

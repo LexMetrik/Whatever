@@ -193,6 +193,12 @@ const estvMwstArbiter: QuelleArbiter = {
       if (!manifestMwst.has(id)) fehler.push(`ESTV-MWST: neues Dokument '${id}' live, fehlt im Manifest — Snapshot neu ziehen.`);
     }
 
+    // Alle weiteren Abrufe folgen auf das Inventar: jeder mit demselben Abstand wie dort.
+    const hole = async <T>(f: () => Promise<T>): Promise<T> => {
+      await new Promise<void>((r) => setTimeout(r, 300));
+      return f();
+    };
+
     // Zweitsignal 1: Kurz-URL-302-Ziel (erste Publikation je Bereich).
     const proben = new Map<string, InventarEintrag>();
     for (const [id, e] of live) {
@@ -201,7 +207,7 @@ const estvMwstArbiter: QuelleArbiter = {
     }
     for (const [id, e] of proben) {
       try {
-        await pruefeKurzUrl(kurzUrl(e.bereich, e.nummer), e.publicationId);
+        await hole(() => pruefeKurzUrl(kurzUrl(e.bereich, e.nummer), e.publicationId));
       } catch (err) {
         fehler.push(`ESTV-MWST: Kurz-URL-Stichprobe '${id}' — ${(err as Error).message}`);
       }
@@ -215,14 +221,11 @@ const estvMwstArbiter: QuelleArbiter = {
     if (ohneProbe.length) {
       console.log(`  ESTV-MWST: ${ohneProbe.length} Dokument(e) ohne belegte Kante — keine Stand-Probe möglich: ${ohneProbe.join(', ')}`);
     }
-    let erste = true;
     let inFolge = 0;
     let abgebrochen = false;
     for (const probe of proben2) {
-      if (!erste) await new Promise<void>((r) => setTimeout(r, 300));
-      erste = false;
       try {
-        const html = await ladeMwstSeite(probe.url, undefined, versucheNach(inFolge));
+        const html = await hole(() => ladeMwstSeite(probe.url, undefined, versucheNach(inFolge)));
         inFolge = 0;
         const f = pruefeStandProbe(probe, html);
         if (f) fehler.push(f);
@@ -235,7 +238,7 @@ const estvMwstArbiter: QuelleArbiter = {
         fehler.push(`ESTV-MWST: Stand-Probe ${probe.dok} tot (${(err as Error).message}) — Snapshot neu ziehen.`);
         // Ein toter Server kostet je Probe 4 × 60 s — 46 davon sprengten den Schritt. Ist nur ein Bereich
         // gestört, laufen die Proben der übrigen weiter (sonst bliebe deren Änderung unerkannt).
-        if (!(await weiterNachStoerung(++inFolge))) {
+        if (!(await weiterNachStoerung(++inFolge, {}, hole))) {
           abgebrochen = true;
           fehler.push(`ESTV-MWST: Stand-Proben nach ${inFolge} Störungen hintereinander abgebrochen, Server antwortet nicht.`);
           break;

@@ -32,12 +32,13 @@ function fahre(skript: string, args: string[], o: { doks: DokZeile[]; offen?: st
     import { appendFileSync } from 'node:fs';
     import { FUELL, mwstAntwort } from ${JSON.stringify(join(ROOT, 'src/tests/materialien-ersatzserver.ts'))};
     const echt = globalThis.setTimeout;
-    globalThis.setTimeout = ((f: () => void) => echt(f, 0)) as typeof setTimeout;
+    globalThis.setTimeout = ((f: () => void, ms?: number) => { appendFileSync('ablauf.log', 'pause ' + ms + '\\n'); return echt(f, 0); }) as typeof setTimeout;
     const z = { tot: new Set(${JSON.stringify(o.tot ?? [])}), tocTot: new Set(${JSON.stringify(o.tocTot ?? [])}) };
     let weg = false;
     globalThis.fetch = (async (u: unknown) => {
       const url = String(u);
       appendFileSync('abrufe.log', url + '\\n');
+      appendFileSync('ablauf.log', url + '\\n');
       if (${!!o.wegAbZiffer}) weg ||= url.includes('componentId=');
       if (${JSON.stringify(o.defekt ?? '-')} !== '-' && url.includes(${JSON.stringify(`${o.defekt}&componentId`)})) return { ok: true, headers: null } as unknown as Response;
       if (url.includes('gate.estv.admin.ch')) return mwstAntwort(url, { ...z, weg });
@@ -49,7 +50,8 @@ function fahre(skript: string, args: string[], o: { doks: DokZeile[]; offen?: st
   `);
   const r = spawnSync(join(ROOT, 'node_modules/.bin/vite-node'), [join(dir, 'start.ts')], { cwd: dir, encoding: 'utf8', env: { ...process.env, NODE_NO_WARNINGS: '1' } });
   const abrufe = readFileSync(join(dir, 'abrufe.log'), 'utf8').trim().split('\n');
-  return { ...r, dir, abrufe, zustand: ladeZustand(join(dir, ZUSTAND)) };
+  const ablauf = readFileSync(join(dir, 'ablauf.log'), 'utf8').trim().split('\n');
+  return { ...r, dir, abrufe, ablauf, zustand: ladeZustand(join(dir, ZUSTAND)) };
 }
 /** Rot-Grund des Nachzugs, wenn das Netz-Tor genau diesen Befund meldet. */
 const netzRotGrund = (befund: string): string => rotGrund({
@@ -175,6 +177,10 @@ describe('check:materialien-netz — gestörte ESTV-MWST-Publikationen', () => {
     expect(r.stderr.match(/Stand-Probe \S+ tot/g)).toHaveLength(8);
     expect(r.stdout).toContain('8 Stand-Proben (je Dokument eine Ziffer) gefahren');
     expect(r.abrufe.filter((u) => u.includes('componentId='))).toHaveLength(5 * 4 + 3);
+    // A5: nach dem ersten Menü geht jedem Menü- und Kurz-URL-Abruf die Pause von 300 ms voraus.
+    const mwst = r.ablauf.slice(r.ablauf.findIndex((x) => x.includes('gate.estv.admin.ch')));
+    const davor = mwst.flatMap((x, i) => (/label=true$|public\/(MI|MBI)\/\d+$/.test(x) ? [mwst[i - 1]] : []));
+    expect(davor).toEqual([undefined, 'pause 300', 'pause 300', 'pause 300', 'pause 300']); // 2 Menüs · 2 Kurz-URL · 1 Probe
   }, 60_000);
   it('Programmfehler an einer Stand-Probe: als Werkzeugdefekt gemeldet, die übrigen sieben laufen, die Quelle gilt nicht als blind', () => {
     const r = fahre('scripts/materialien/check-materialien-netz.ts', [], { doks: ids.map((id) => dok(id)), kanten, defekt: 'publicationId=1002' });

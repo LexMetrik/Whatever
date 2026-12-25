@@ -224,3 +224,26 @@ export function ladeZustand(pfad = ZUSTAND_PFAD): Zustand {
   });
   return { laeufe, letzterZustand, zeilen };
 }
+
+/**
+ * Von Hand gepflegte Einträge, deren Verweis `neuereFassung` nicht zur jüngsten gelisteten Fassung
+ * (`<key>-V<Jahr>`) passt: er fehlt, nennt eine andere oder eine entlistete. Das ist Nachpflege an
+ * register.ts, kein Fehler des Nachzugs: berichtet im PR-Text des Bots und als WARN in
+ * check:materialien, nie rot (#1486 F2, Vorgabe David 6.10.2026).
+ */
+export function fehlendeFassungsVerweise(
+  kuratiert: ReadonlyArray<{ key: string; stand: string; neuereFassung?: { stand: string; quelleUrl: string } }>,
+  letzterZustand: ReadonlyMap<string, Pick<DokZeile, 'id' | 'status' | 'stand' | 'quelle_url'>>,
+): string[] {
+  const gelistet = [...letzterZustand.values()].filter((z) => z.status === 'gelistet');
+  return kuratiert.flatMap((k) => {
+    const neu = gelistet
+      .filter((z) => z.id.startsWith(`${k.key}-V`) && /^\d{4}$/.test(z.id.slice(k.key.length + 2)) && z.stand > k.stand)
+      .sort((a, b) => (a.stand < b.stand ? 1 : -1))[0];
+    const v = k.neuereFassung;
+    if (neu ? v?.stand === neu.stand && v.quelleUrl === neu.quelle_url : !v) return [];
+    return [`${k.key} (Stand ${k.stand}): ${neu
+      ? `jüngere Fassung ${neu.id} (Stand ${neu.stand}, ${neu.quelle_url}) im Bestand, ${v ? `der Verweis nennt aber die vom ${v.stand}` : 'der Verweis darauf fehlt'}`
+      : `der Verweis nennt die Fassung vom ${v!.stand}, sie ist nicht mehr gelistet`} — neuereFassung in src/lib/materialien/register.ts nachführen.`];
+  });
+}

@@ -439,4 +439,12 @@ describe('crawleEstvMwst — Portionen', () => {
     expect(g2).toHaveLength(4);
     expect(s.abrufe).toHaveLength(3 + 5 * 4 + 2);
   });
+  it('Inventar: auch die Menü-Probe nach je fünf Störungen hält den 300-ms-Abstand (A5)', async () => {
+    const s = server({ tocTot: ALLE_MI });
+    const ablauf: string[] = [];
+    const fetchImpl = (async (u: string | URL | Request) => { ablauf.push(String(u)); return s.fetchImpl(u); }) as typeof fetch;
+    await inventarEstvMwst({ abgerufen: '2026-12-25', fetchImpl, warte: async (ms) => { ablauf.push(`pause ${ms}`); } }, () => {});
+    const menues = ablauf.flatMap((x, i) => (x.endsWith('label=true') ? [ablauf[i - 1]] : []));
+    expect(menues).toEqual([undefined, ...Array.from({ length: 4 + 1 }, () => 'pause 300')]); // Menü 1 · 4 Proben · Menü 2
+  });
 });

@@ -16,7 +16,8 @@
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ZUSTAND_PFAD } from './soft-law-zustand.ts';
+import { MATERIAL_REGISTER } from '../../src/lib/materialien/register.ts';
+import { ZUSTAND_PFAD, fehlendeFassungsVerweise, ladeZustand } from './soft-law-zustand.ts';
 import { ERLAUBTE_PFADE, Werkzeugfehler, nachzug, parseQuellenFilter, prText, vorpruefung, netzZettelAktion, stoerung, rotGrund, echtesErgebnis, type Werkzeuge } from './nachzug.ts';
 
 function arg(name: string): string | undefined {
@@ -90,7 +91,11 @@ try {
   const e = nachzug(datum, filter, werkzeuge, ausloeser === 'schedule' && (process.env.RUECKSTELLUNG ?? '').trim() !== '');
   const tmp = process.env.NACHZUG_TMP || join('.gate', 'materialien-nachzug');
   mkdirSync(tmp, { recursive: true });
-  if (e.status !== 'keine') writeFileSync(join(tmp, 'pr-body.md'), prText(e, datum), 'utf8');
+  if (e.status !== 'keine') {
+    const verweise = fehlendeFassungsVerweise(MATERIAL_REGISTER, ladeZustand().letzterZustand);
+    for (const v of verweise) werkzeuge.warnung(v);
+    writeFileSync(join(tmp, 'pr-body.md'), prText(e, datum, verweise), 'utf8');
+  }
   ausgabe('status', e.status);
   ausgabe('quellen', e.quellen.join(','));
   ausgabe('rot', rotGrund(e));

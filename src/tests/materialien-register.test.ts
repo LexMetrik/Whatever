@@ -8,7 +8,7 @@ import { VERNEHMLASSUNGEN } from '../lib/materialien/vernehmlassungen.generated'
 import { BS_MATERIALIEN } from '../lib/materialien/bs-grossrat.generated';
 import { baueMaterialManifest, shaEintrag } from '../../scripts/materialien/material-manifest';
 import { projiziereRegister, dbDokAusZustand, teileRegister } from '../../scripts/materialien/soft-law-projektion';
-import { ladeZustand } from '../../scripts/materialien/soft-law-zustand';
+import { fehlendeFassungsVerweise, ladeZustand } from '../../scripts/materialien/soft-law-zustand';
 import { BEHOERDE_RECHTSGEBIET } from '../../scripts/materialien/adapter-typen';
 import { ERLASS_REGISTER, GEBIETE } from '../lib/normtext/register';
 import { NAVIGATION } from '../lib/navigation';
@@ -171,16 +171,34 @@ describe('Tor 2 — committetes Manifest == frischer Build (Merge-Modell §2.7, 
     expect(shaEintrag({ ...bsGr, stand: '2026-04-01' })).not.toBe(shaEintrag(bsGr));
   });
 
-  it('kuratierte Einträge mit neuerer Fassung nennen sie; Datum und Link stimmen mit dem Bestand überein', () => {
+  it('kuratierte Einträge mit neuerer Fassung nennen sie; Datum und Link sind im Zustandsregister belegt', () => {
     const { materialien } = baueMaterialManifest('2026-12-25');
     const mit = materialien.filter((m) => m.neuereFassung);
     expect(mit.map((m) => [m.key, m.nummer, m.stand])).toEqual([['ESTV-KS-DBG-5A', 'Nr. 5a · Version 01.02.2022', '2022-02-01']]);
-    const register = JSON.parse(readFileSync('public/materialien/register.json', 'utf8')) as { materialien: { key: string; stand: string; quelleUrl: string }[] };
-    const neu = register.materialien.find((m) => m.key === 'ESTV-KS-DBG-5A-V2026')!;
-    expect(mit[0].neuereFassung).toEqual({ stand: neu.stand, quelleUrl: neu.quelleUrl });
-    // Vollständig: keine jüngere Versions-Fassung eines kuratierten Eintrags ohne Hinweis.
-    const jung = MATERIAL_REGISTER.filter((k) => register.materialien.some((m) => m.key.startsWith(`${k.key}-V`) && m.stand > k.stand));
-    expect(jung.map((k) => k.key)).toEqual(['ESTV-KS-DBG-5A']);
+    // §6.3-Deklaration (#1486 F2): bis 25.12.2026 verlangte der Test, dass der Verweis dem HEUTIGEN Bestand
+    // entspricht und kein weiterer fehlt. Das färbte jede Neuauflage durch die ESTV rot (Bot und CI). Hart
+    // bleibt, was nur Handarbeit verletzen kann: der Verweis ist jünger und steht genau so in einer (je
+    // angehängten) Zustandszeile einer Fassung dieses Eintrags. Den Rest meldet fehlendeFassungsVerweise.
+    const doks = ladeZustand().zeilen.filter((z) => z.typ === 'dok');
+    for (const m of mit) {
+      const v = m.neuereFassung!;
+      expect(v.stand > m.stand, m.key).toBe(true);
+      expect(doks.some((z) => z.id.startsWith(`${m.key}-V`) && z.stand === v.stand && z.quelle_url === v.quelleUrl), `${m.key}: ${v.stand} ${v.quelleUrl}`).toBe(true);
+    }
+  });
+
+  it('fehlendeFassungsVerweise: meldet fehlende, andere und entlistete Fassungen, sonst nichts', () => {
+    const k = { key: 'KS-6A', stand: '2024-10-10' };
+    const v = { stand: '2027-03-15', quelleUrl: 'https://x/neu.pdf' };
+    const dok = (id: string, stand: string, status: 'gelistet' | 'entlistet' = 'gelistet', quelle_url = 'https://x/neu.pdf') => ({ id, stand, status, quelle_url });
+    const melde = (eintrag: typeof k & { neuereFassung?: typeof v }, ...doks: ReturnType<typeof dok>[]) => fehlendeFassungsVerweise([eintrag], new Map(doks.map((d) => [d.id, d])));
+    expect(melde(k)).toEqual([]);
+    expect(melde(k, dok('KS-6A-V2013', '2013-01-01'), dok('KS-6A-V2027-ANHANG1', '2027-03-15'), dok('KS-6AB-V2027', '2027-03-15'))).toEqual([]);
+    expect(melde({ ...k, neuereFassung: v }, dok('KS-6A-V2027', '2027-03-15'))).toEqual([]);
+    expect(melde(k, dok('KS-6A-V2027', '2027-03-15'))).toEqual([expect.stringContaining('KS-6A-V2027 (Stand 2027-03-15, https://x/neu.pdf) im Bestand, der Verweis darauf fehlt')]);
+    expect(melde({ ...k, neuereFassung: v }, dok('KS-6A-V2027', '2027-03-15'), dok('KS-6A-V2028', '2028-01-01'))).toEqual([expect.stringContaining('KS-6A-V2028 (Stand 2028-01-01, https://x/neu.pdf) im Bestand, der Verweis nennt aber die vom 2027-03-15')]);
+    expect(melde({ ...k, neuereFassung: v }, dok('KS-6A-V2027', '2027-03-15', 'gelistet', 'https://x/anders.pdf'))).toHaveLength(1);
+    expect(melde({ ...k, neuereFassung: v }, dok('KS-6A-V2027', '2027-03-15', 'entlistet'))).toEqual([expect.stringContaining('der Verweis nennt die Fassung vom 2027-03-15, sie ist nicht mehr gelistet')]);
   });
 
   it('Register-sha: Feldgrenze ist eindeutig, kein Trenner-Kollisions-Paar (Delta-Prüfung PR #814)', () => {
