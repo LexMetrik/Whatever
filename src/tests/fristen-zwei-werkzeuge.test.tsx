@@ -8,6 +8,7 @@
 //  Nicht in der Adresse: Aktenzeichen, Zustell-Helfer, auf/zu.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, type ReactElement } from 'react';
+import { flushSync } from 'react-dom';
 import { RechnerZpo } from '../pages/RechnerZpo';
 import { RechnerSchkg } from '../pages/RechnerSchkg';
 import { RechnerErbFristen } from '../pages/RechnerErbFristen';
@@ -58,7 +59,8 @@ async function oeffne(name: string, search = '', hash = SEITEN[name].hash) {
   await oeffneAlles(d);
   return d;
 }
-const tippe = async (e: Element, x: string) => { await setze(e, x); if (x === '') await act(async () => { props(e).onBlur?.(); }); };
+const tippe = async (e: Element, x: string) => { await setze(e, x); if (x === '') await verlasse(e); };
+const verlasse = (e: Element) => act(async () => { flushSync(() => props(e).onBlur?.()); });
 /** Fehlt eine Angabe in der Adresse und sieht die frisch geöffnete Seite trotzdem gleich aus (Blöcke zu, wie der
  *  Empfänger sie sieht), dann ist auch das Ergebnis gleich. */
 async function nichtsVerborgen(name: string, teil: Teil, nr: number, spur: string) {
@@ -516,6 +518,12 @@ describe('Kündigung: Ein Reiterwechsel verliert und verändert keine Angabe', (
     await tippe(datum(d, 'block'), '');
     expect(blockFolgt(d, 'eigenes geleert')).toBe('31.07.2026');
   });
+  it('Wer das Feld im Block nur betritt und verlässt, sieht danach trotzdem das neue Ende, nicht das alte neben neuer Tabelle', async () => {
+    const d = await oeffne('kuendigung', BASIS); await warte();
+    await verlasse(datum(d, 'block'));
+    await setze(datum(d, 'formular', 1), '10.02.2026');
+    expect(blockFolgt(d, 'nach blossem Verlassen')).toBe('31.05.2026');
+  });
   it('«Link teilen» im Block und sein Kalendereintrag tragen denselben Zustand: folgend samt Kündigung, eigenes Datum als solches', async () => {
     const teile = async (d: Dom) => { await klickEl(d, felder(d, 'block', 'button').find((b) => b.textContent === 'Link teilen')!); return new URL(geteilt.link); };
     const d = await oeffne('kuendigung', BASIS); await warte();
@@ -643,9 +651,9 @@ describe('Block 336b: genau zwei Zustände', () => {
         const w = r();
         if (w < 0.2) { offen = Math.floor(r() * 3); spur.push(`→ ${REITER[offen]}`); await gehe(d, REITER[offen]); } else if (w < 0.3) {
           await warte(); spur.push('NEU GELADEN'); zahl.neu++; d = await oeffne('kuendigung', window.location.search, window.location.hash);
-        } else if (w < 0.34) await link(); else if (w < 0.5) {
+        } else if (w < 0.34) await link(); else if (w < 0.62) {
           const knopf = felder(d, 'block', 'button').find((b) => b.textContent === 'Ende von oben übernehmen');
-          if (knopf && r() < 0.5) { spur.push('ÜBERNOMMEN'); zahl.uebernommen++; await klickEl(d, knopf); eigen = ''; } else {
+          if (knopf && r() < 0.7) { spur.push('ÜBERNOMMEN'); zahl.uebernommen++; await klickEl(d, knopf); eigen = ''; } else {
             eigen = aus(['15.08.2026', '30.06.2025', '31.02.2026', '']); spur.push(`BLOCK ${eigen}`); await tippe(datum(d, 'block'), eigen);
           }
         } else {

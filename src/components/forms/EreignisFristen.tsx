@@ -317,7 +317,9 @@ function EreignisFristen({ ereignisse, vorgabe }: {
                     : 'Eigenes Datum')
                 : erbenstellung === 'gesetzlich' ? 'Kenntnis vom Tod des Erblassers (Art. 567 Abs. 2 ZGB)'
                 : 'Zugang der amtlichen Mitteilung von der Verfügung (Art. 567 Abs. 2 ZGB)'}>
-              <DatumsFeld value={ereignisdatum} onChange={(_, v) => setZustellung(v)} aria-label="Ereignisdatum" />
+              {/* Neues Ende oben: Feld neu aufbauen. Sonst holt React einen beim Verlassen vorgemerkten Text nach, und das alte
+                  Datum stünde neben der neuen Tabelle. */}
+              <DatumsFeld key={vorgabe?.ende} value={ereignisdatum} onChange={(_, v) => setZustellung(v)} aria-label="Ereignisdatum" />
               {eigenesDatum && vorgabe.ende && (
                 <button type="button" className="lc-btn-outline lc-btn-sm mt-2" onClick={() => setZustellung('')}>Ende von oben übernehmen</button>
               )}

@@ -2,6 +2,7 @@
 // Genutzt von fristen-preset-invariante (oben/unten entkoppelt) und fristen-link-rundreise (Link = Sichtbares).
 import { afterEach, expect, vi } from 'vitest';
 import { act, createElement as h, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { Router } from 'react-router-dom';
 import { parseHTML } from 'linkedom';
@@ -70,8 +71,9 @@ export const props = (e: Element): Props => {
   const k = Object.keys(e).find((x) => x.startsWith('__reactProps'));
   return k ? (e as unknown as Record<string, Props>)[k] : {};
 };
-/** React erkennt «input»-Ereignisse nur, wenn beim Laden ein DOM da ist (hier: node). Darum der onChange-Handler direkt. */
-export const setze = (e: Element, value: string) => act(async () => { props(e).onChange!({ target: { value } }); });
+/** React erkennt «input»-Ereignisse nur, wenn beim Laden ein DOM da ist (hier: node). Darum der onChange-Handler direkt,
+ *  mit `flushSync`: Im Browser läuft eine Eingabe mit derselben Dringlichkeit wie ein Klick, sonst holte React sie danach nach. */
+export const setze = (e: Element, value: string) => act(async () => { flushSync(() => props(e).onChange!({ target: { value } })); });
 /** Im Browser meldet jede Eingabe das Formular als berührt (`BeruehrtRahmen`); erst dann steht eine Fehlermeldung da. */
 export const beruehre = (e: Element | undefined) => act(async () => { const r = e?.closest('.contents'); if (r) props(r).onInput?.(); });
 export const klickEl = (d: Dom, e: Element) => act(async () => { e.dispatchEvent(new d.defaultView.Event('click', { bubbles: true })); });
