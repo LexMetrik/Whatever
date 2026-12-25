@@ -137,6 +137,8 @@ async function main(): Promise<void> {
   }
   console.log(`  Adapter: ${ergebnis.dokumente.length} Dokumente · ${ergebnis.kanten.length} Kanten · indexSha ${ergebnis.indexSha}.`);
 
+  if (quelle === 'estv-mwst' && ergebnis.dokumente.length === 0) console.error('soft-law-snapshot LEER: keine Publikation geladen');
+
   // 3) Lokale DB frisch aufbauen (wegwerfbar; frisches Schema je Lauf, §2.2).
   const stehen = new Set(ergebnis.nichtGeladen ?? []);
   baueDb(ergebnis.dokumente, ergebnis.kanten, substrate, datum, stehen);

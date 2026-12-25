@@ -98,10 +98,12 @@ try {
   ausgabe('zettel', netzZettelAktion(e, zettelNr !== ''));
   ausgabe('netzzettel', zettelNr);
   ausgabe('stoerung', stoerung(e) ?? '');
-  ausgabe('ergebnis', echtesErgebnis(e) ? 'echt' : '');
+  const zurueckgestellt = (process.env.RUECKSTELLUNG ?? '').trim();
+  ausgabe('ergebnis', echtesErgebnis(e, zurueckgestellt !== '') ? 'echt' : '');
   ausgabe('rotzettel', rotZettel);
-  ausgabe('rueckstellung', (process.env.RUECKSTELLUNG ?? '').trim());
-  ausgabe('mwst', e.widerspruch.includes('estv-mwst') ? 'widerspruch' : e.quellen.includes('estv-mwst') ? 'geladen' : '');
+  ausgabe('rueckstellung', zurueckgestellt);
+  // Leerer Versuch bei Rückstellung: '' ⇒ zettel-rot lässt sie unverändert.
+  ausgabe('mwst', e.widerspruch.includes('estv-mwst') ? 'widerspruch' : e.quellen.includes('estv-mwst') && !(zurueckgestellt && e.mwstLeer) ? 'geladen' : '');
   if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,

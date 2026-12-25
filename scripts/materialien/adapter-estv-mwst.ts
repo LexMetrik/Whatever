@@ -547,6 +547,7 @@ export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = 
   };
   let inFolge = 0;
   let defekteInFolge = 0;
+  let gesprungen = false;
   for (const { id, bereich, eintrag } of plan) {
     if (portion.zeitUm?.() || !(await weiterNachStoerung(inFolge, opt, hole))) break;
     let versuche = versucheNach(inFolge);
@@ -596,8 +597,18 @@ export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = 
       if (!istStoerung(e)) {
         if (!portion.defekt) throw e;
         portion.defekt(id, (e as Error).message);
-        // Scheitert das Programm an jeder Publikation, genügen fünf: weitere Abrufe wären umsonst.
-        if (++defekteInFolge >= STOERUNGEN_BIS_PROBE) break;
+        // Fünf hintereinander: einmal weiter hinten ansetzen, dann Schluss (scheitert das Programm an
+        // jeder, wären weitere Abrufe umsonst). Die Stelle rückt je Woche um fünf vor, sonst hielten
+        // dieselben Defekte am Anfang des Rests die gesunden dahinter dauerhaft auf (#1486, A1).
+        if (++defekteInFolge >= STOERUNGEN_BIS_PROBE) {
+          if (gesprungen) break;
+          gesprungen = true;
+          defekteInFolge = 0;
+          const uebrig = plan.splice(plan.findIndex((p) => p.id === id) + 1);
+          const woche = Math.floor(Date.parse(opt.abgerufen) / (7 * 86_400_000));
+          const ab = uebrig.length ? (woche * STOERUNGEN_BIS_PROBE) % uebrig.length : 0;
+          plan.push(...uebrig.slice(ab), ...uebrig.slice(0, ab));
+        }
         continue;
       }
       inFolge++;

@@ -7,7 +7,11 @@
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { istReinerDatumsChurn } from './churn-reset.ts';
+import { istReinerDatumsChurn, zurueckzusetzen } from './churn-reset.ts';
+import { REGISTER_PFAD, REGISTER_I18N_PFAD, REGISTER_PROVENIENZ_PFAD } from '../materialien/material-manifest.ts';
+
+/** Die drei Register-Projektionen der Materialien (soft-law-projektion-run.ts, check:materialien). */
+const VERBUENDE = [[REGISTER_PFAD, REGISTER_I18N_PFAD, REGISTER_PROVENIENZ_PFAD]];
 
 function arg(name: string): string | undefined {
   return process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -23,25 +27,18 @@ function git(args: string[]): string {
 const geaendert = git(['diff', '--name-only', '--diff-filter=M', '--', ...pfade])
   .split('\n').map((s) => s.trim()).filter((s) => s.endsWith('.json'));
 
-let churn = 0;
-let substanz = 0;
-const zurueck: string[] = [];
-for (const datei of geaendert) {
+const befund = geaendert.map((datei) => {
   let alt: string;
   try {
     alt = git(['show', `HEAD:${datei}`]);
   } catch {
-    substanz += 1; // in HEAD unbekannt ⇒ nie zurücksetzen
-    continue;
+    return { datei, churn: false }; // in HEAD unbekannt ⇒ nie zurücksetzen
   }
-  const neu = readFileSync(datei, 'utf8');
-  if (istReinerDatumsChurn(alt, neu)) {
-    churn += 1;
-    zurueck.push(datei);
-  } else {
-    substanz += 1;
-  }
-}
+  return { datei, churn: istReinerDatumsChurn(alt, readFileSync(datei, 'utf8')) };
+});
+const zurueck = zurueckzusetzen(befund, VERBUENDE);
+const substanz = befund.filter((b) => !b.churn).length;
+const gehalten = befund.filter((b) => b.churn && !zurueck.includes(b.datei)).map((b) => b.datei);
 
 if (zurueck.length && !trocken) {
   // In Blöcken, damit die Argumentliste nie die Shell-Grenze reisst.
@@ -49,8 +46,10 @@ if (zurueck.length && !trocken) {
     git(['checkout', '--', ...zurueck.slice(i, i + 200)]);
   }
 }
+for (const d of gehalten) console.log(`  verbund  ${d} (belassen: gleicher Stempel wie ein Mitglied mit Substanz)`);
 for (const d of zurueck) console.log(`  churn    ${d}${trocken ? ' (trocken, nicht zurückgesetzt)' : ''}`);
 console.log(
   `normtext:churn-reset — ${geaendert.length} geänderte JSON-Datei(en) unter ${pfade.join(', ')}: ` +
-  `${churn} reiner Datums-Churn ${trocken ? 'erkannt' : 'zurückgesetzt'}, ${substanz} mit Substanz belassen.`,
+  `${zurueck.length} reiner Datums-Churn ${trocken ? 'erkannt' : 'zurückgesetzt'}, ${substanz} mit Substanz belassen` +
+  `${gehalten.length ? `, ${gehalten.length} im Verbund belassen` : ''}.`,
 );

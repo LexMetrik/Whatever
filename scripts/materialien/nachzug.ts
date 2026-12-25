@@ -46,10 +46,11 @@
 //      waren grün: fünf Wochen Stillstand, #1440). Ging ein begonnener MWST-Abruf durch einen Defekt
 //      verloren (Abruf, Vergleich, Projektion, Tore), trägt der Rot-Zettel zusätzlich das Label
 //      RUECKSTELL_LABEL (nachzug-stufen.sh, zettel-rot). Der nächste geplante Lauf versucht es genau
-//      einmal, aber höchstens MWST_PROBE_MINUTEN lang: Drift und Rest zuerst. Gelingt es, fällt die
-//      Rückstellung weg, der Zettel schliesst sich, und der Rest folgt im Lauf danach; misslingt es,
-//      bleibt der Lauf rot. Ein Fehler, der den MWST-Abruf nicht berührt (gh, npm ci, andere Quelle),
-//      stellt nichts zurück. Kein Zustand braucht einen Handlauf.
+//      einmal, aber höchstens MWST_PROBE_MINUTEN lang: Drift und Rest zuerst. Lädt er etwas, fällt
+//      die Rückstellung weg, der Zettel schliesst sich, und der Rest folgt im Lauf danach; lädt er wegen
+//      einer Störung nichts, bleibt beides stehen; scheitert er am Defekt, bleibt der Lauf rot.
+//      Ein Fehler, der den MWST-Abruf nicht berührt (gh, npm ci, andere Quelle), stellt nichts zurück.
+//      Kein Zustand braucht einen Handlauf.
 //
 // VORPRÜFUNG (Gegenprüfung 6.10.2026, B1) — vor JEDEM Netz-Abruf, im Runner: offener Bot-PR
 // (Kopf-Präfix NACHZUG_ZWEIG_PRAEFIX) ⇒ kein Abruf, sonst meldete das Netz-Tor dieselbe Drift jede
@@ -214,6 +215,8 @@ export function stoerungAus(stderr: string): string | null {
 const SNAPSHOT_NETZ = /^soft-law-snapshot NETZ: (.*)$/gm;
 /** Publikationen, an denen das Programm scheiterte (stderr; Test koppelt) ⇒ rot, die übrigen landen. */
 const SNAPSHOT_DEFEKT = /^soft-law-snapshot DEFEKT: (.*)$/gm;
+/** ESTV-MWST-Snapshot ohne eine einzige geladene Publikation (stderr; Test koppelt). */
+const SNAPSHOT_LEER = /^soft-law-snapshot LEER: /m;
 
 // ── Rauschschutz: angehängte Zustandszeilen klassifizieren ────────────────────────────────────
 
@@ -384,6 +387,8 @@ export interface NachzugErgebnis {
   gestoert: string | null;
   /** ESTV-MWST-Publikationen, die der begonnene Vollabruf noch nicht erreicht hat (Ziff. 8). */
   offen: string[];
+  /** ESTV-MWST versucht, aber nichts geladen: hebt eine Rückstellung nicht auf (Ziff. 9). */
+  mwstLeer: boolean;
 }
 
 export function parseQuellenFilter(roh: string | undefined): Quelle[] | null {
@@ -399,7 +404,7 @@ export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mw
   if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) throw new Werkzeugfehler('--datum=YYYY-MM-DD erforderlich (§2, kein Date.now).');
   const leer: NachzugErgebnis = {
     status: 'keine', quellen: [], hinweise: [], ausgelassen: [], widerspruch: [], befunde: new Map(), klassifikation: null,
-    defekte: [], gestoert: null, offen: [],
+    defekte: [], gestoert: null, offen: [], mwstLeer: false,
   };
   const vorher = w.gitStatus();
   if (vorher.trim() !== '') throw new Werkzeugfehler(`Arbeitsbaum nicht sauber vor dem Nachzug:\n${vorher}`);
@@ -430,6 +435,7 @@ export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mw
   const geladen: Quelle[] = [];
   const gestoert: string[] = [];
   const defekte: string[] = [];
+  let mwstLeer = false;
   for (const q of quellen) {
     const ladezeit = Math.max(5, Math.floor(MWST_LADEN_BIS_MINUTE - w.minutenSeitStart()));
     w.log(`── Quelle ${q}: materialien:snapshot, dann materialien ──`);
@@ -442,12 +448,14 @@ export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mw
       if (grund === null) throw new Werkzeugfehler(`materialien:snapshot --quelle=${q} rot (Exit ${s.status}).`);
       w.warnung(`Störung beim Nachladen (${q}) — nächster Lauf versucht erneut, übrige Quellen laufen weiter: ${grund}`);
       gestoert.push(`${q}: ${grund}`);
+      if (q === 'estv-mwst') mwstLeer = true;
       continue;
     }
     for (const m of s.ausgabe.matchAll(SNAPSHOT_NETZ)) {
       w.warnung(`Störung beim Nachladen (${q}) — Publikation bleibt offen, nächster Lauf versucht erneut: ${m[1]}`);
       gestoert.push(`${q}: ${m[1]}`);
     }
+    if (SNAPSHOT_LEER.test(s.ausgabe)) mwstLeer = true;
     for (const m of s.ausgabe.matchAll(SNAPSHOT_DEFEKT)) defekte.push(`${q}: ${m[1]}`);
     const p = w.npm('materialien', [`--datum=${datum}`]);
     if (p.status !== 0) throw new Werkzeugfehler(`materialien (Projektion nach ${q}) rot (Exit ${p.status}).`);
@@ -455,7 +463,7 @@ export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mw
   }
   if (geladen.length === 0) {
     verwirf(w);
-    return { ...basis, gestoert: gestoert.join(' · ') };
+    return { ...basis, gestoert: gestoert.join(' · '), mwstLeer };
   }
   w.log('── materialien:kaskade --ohne-revisionen ──');
   const k = w.npm('materialien:kaskade', [`--datum=${datum}`, '--ohne-revisionen']);
@@ -488,7 +496,7 @@ export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mw
     verwirf(w);
     w.log('Nur Lauf-Kopfzeilen/Datumsstempel — Arbeitsbaum verworfen, kein PR.');
   }
-  return { ...basis, status, quellen: geladen, widerspruch, klassifikation: kl, defekte, gestoert: gestoert.join(' · ') || null, offen };
+  return { ...basis, status, quellen: geladen, widerspruch, klassifikation: kl, defekte, gestoert: gestoert.join(' · ') || null, offen, mwstLeer };
 }
 
 // ── Störungs-Zettel und Rot-Gründe (Kopf Ziff. 7 und 9) ───────────────────────────────────────
@@ -520,10 +528,11 @@ export function netzZettelAktion(e: NachzugErgebnis, zettelOffen: boolean): Zett
 
 /**
  * Der Lauf hat alles Fällige wirklich versucht: nichts ausgelassen, ESTV-MWST war lesbar, und nicht
- * jede fällige Quelle war gestört. Nur dann darf ein grüner Lauf die Zettel schliessen.
+ * jede fällige Quelle war gestört. Nur dann darf ein grüner Lauf die Zettel schliessen. Ist ESTV-MWST
+ * zurückgestellt, muss der Versuch etwas geladen haben, sonst folgte darauf ungeprüft ein Vollabruf (A2).
  */
-export function echtesErgebnis(e: NachzugErgebnis): boolean {
-  return e.ausgelassen.length === 0 && !e.hinweise.some((h) => MWST_BLIND.test(h.text))
+export function echtesErgebnis(e: NachzugErgebnis, zurueckgestellt = false): boolean {
+  return !(zurueckgestellt && e.mwstLeer) && e.ausgelassen.length === 0 && !e.hinweise.some((h) => MWST_BLIND.test(h.text))
     && (e.quellen.length > 0 || e.gestoert === null);
 }
 
