@@ -213,7 +213,7 @@ function vorschussHinweis(kostenlos: boolean, phase: Verfahrensphase, instanz: I
   const voll = vollerVorschuss(phase, instanz, verfahren);
   if (voll?.lit === 'c') return 'Kostenvorschuss im summarischen Verfahren bis zur Höhe der gesamten mutmasslichen Gerichtskosten, bei vorsorglichen Massnahmen und familienrechtlichen Streitigkeiten nach Art. 271, 276, 302 und 305 ZPO höchstens bis zur Hälfte (Art. 98 Abs. 2 lit. c ZPO).';
   if (voll) return `Kostenvorschuss im ${voll.name} bis zur Höhe der gesamten mutmasslichen Gerichtskosten (Art. 98 Abs. 2 lit. ${voll.lit} ZPO).`;
-  if (instanz === 'handelsgericht' && HANDELSGERICHT_KANTONE.includes(kanton)) return 'Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten; volle Höhe nur in internationalen Fällen nach Art. 6 Abs. 4 lit. c ZPO, wenn der Kanton dies vorsieht, der Streitwert mindestens CHF 100 000 beträgt, eine Partei im Ausland ist und beide Parteien zustimmen (Art. 98 Abs. 2 lit. a ZPO).';
+  if (instanz === 'handelsgericht' && HANDELSGERICHT_KANTONE.includes(kanton)) return 'Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten; volle Höhe nur in internationalen Fällen nach Art. 6 Abs. 4 lit. c ZPO, wenn der Kanton dies vorsieht, der Streitwert mindestens CHF 100 000 beträgt, mindestens eine Partei im Ausland ist und die Parteien zustimmen (Art. 98 Abs. 2 lit. a ZPO).';
   return 'Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).';
 }
 
@@ -592,7 +592,8 @@ const MIETE_ABS2 = 'die Hinterlegung von Miet- und Pachtzinsen, den Schutz vor m
  *  aus Miete; ein Entscheid zu einem Abs.-2-Fall liegt nicht vor. Darum als Lesart ausgewiesen (§8). */
 const ABGRENZUNG_BIS_GRENZE = 'Bis CHF 30 000 ist der Wortlaut nicht eindeutig; zwei kantonale Entscheide in Mietsachen grenzen so ab (Kantonsgericht St. Gallen BE.2017.42 vom 9.4.2018, Mietgericht Zürich MJ220072 vom 9.2.2023), ein Urteil des Bundesgerichts dazu ist nicht bekannt.';
 
-/** `pe` muss aus `berechneProzesskosten` mit derselben Verfahrensart stammen (trägt `vereinfachtUeberGrenze`). */
+/** `pe` muss aus `berechneProzesskosten` mit derselben Verfahrensart stammen (trägt
+ *  `vereinfachtUeberGrenze`). Handels- und Bundesgericht: `verfahren` ist 'ordentlich' (Art. 243 Abs. 3 ZPO). */
 export function berechneSicherheitsleistung(
   pe: PostenErgebnis, phase: Verfahrensphase, verfahren: Verfahrensart, materie: Materie, nichtVermoegensrechtlich: boolean,
 ): Sicherheitsleistung {
