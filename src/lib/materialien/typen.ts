@@ -122,6 +122,8 @@ export interface MaterialRegistereintrag {
   normKeys?: string[];
   /** Optionaler Ehrlichkeits-/Pflege-Hinweis (z. B. «Hash unbestätigt»). */
   hinweis?: string;
+  /** Die amtliche Quelle führt daneben eine neuere Fassung dieses Dokuments (§8: am Eintrag gezeigt). */
+  neuereFassung?: { stand: string; quelleUrl: string };
   /** Amtliche Fundstelle im Bundesblatt («BBl 2006 1», Fedlex `jolux:historicalLegalId` der
    *  DE-Fassung; M-7, W2·29-WERKBANK-LESER 25.9.2026). Heute nur Botschaften (BR). */
   fundstelle?: string;
@@ -218,6 +220,7 @@ export interface BrowseMaterial {
   rang: number;
   normKeys: string[];
   hinweis: string | null;
+  neuereFassung?: MaterialRegistereintrag['neuereFassung'];
   /**
    * Herkunft der Zuordnung JE ERLASS (nur behoerde==='BS-GR'; Erlass-Key → 'amtlich'
    * | 'maschinell'), vom Generator aus `bsKanten[].quelle` geschrieben (W2·27-BUND-FERTIG,

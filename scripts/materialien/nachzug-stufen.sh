@@ -13,28 +13,24 @@
 # Ablauf: npm run materialien:nachzug (scripts/materialien/nachzug.ts, Begründungen dort):
 #   check:materialien-netz → je driftender Quelle materialien:snapshot + materialien →
 #   materialien:kaskade --ohne-revisionen → Pfad-Wache → Rauschschutz (angehängte dok-Zeilen).
-#   Vorprüfung (vor jedem Netz-Abruf, Gegenprüfung 6.10.2026 B1/B2; vorpruefung() in nachzug.ts):
-#   offener Nachzug-PR oder (schedule) offener Pause-Zettel alarm:materialien-nachzug ⇒
-#   ::notice::, status=keine — kein Wiederholungs-Vollcrawl; workflow_dispatch übersteuert den
-#   Pause-Zettel. Jeder rote Lauf legt den Pause-Zettel an (ausser: nur Netz-Zettel-Rot); nur ein grüner Lauf mit echtem
-#   Ergebnis (nachgeladen/keine Drift) schliesst ihn — nach Reparatur per workflow_dispatch. Ein
-#   geschlossener, nicht gemergter Nachzug-PR gibt frei (Schliessen = Entscheid). trockenlauf
-#   fasst keine Zettel an.
-#   status=keine     → nichts zu tun / nur Datumsstempel / keine Quelle erreichbar, kein PR
-#                      (Netzfehler: Zettel alarm:materialien-nachzug-netz; zweiter in Folge ⇒ rot).
-#   status=anfuegung → nur neue Dokumente: normaler PR.
+#   Vorprüfung vor jedem Netz-Abruf: offener Nachzug-PR ⇒ ::notice::, status=keine (rot, wenn auch
+#   der Rot-Zettel offen ist). Ein geschlossener, nicht gemergter Nachzug-PR gibt frei.
+#   status=keine     → nichts zu tun, nur Datumsstempel oder Quelle gestört: kein PR.
+#   status=anfuegung → nur neue Dokumente oder geänderter offener Rest: normaler PR.
 #   status=pruefen   → Dokument geändert, entlistet oder wieder gelistet: PR als ENTWURF.
-# Netz-/Count-Gate-Befunde (nicht von echter Drift unterscheidbar) sind ::warning::, kein PR,
-# kein Rot. Rot NUR bei Werkzeugfehler (Exit 1 des Bots, Widerspruch Detektor ↔ Snapshot, rote
-# Tore auf dem nachgeführten Stand, zweiter Netzfehler in Folge) — check:ci-laeufe sieht den Lauf.
+#
+# GRÜN MIT STÖRUNGS-ZETTEL (alarm:materialien-nachzug-netz): Quelle oder Publikation nicht lesbar.
+# Ein Zettel, je Lauf ein Kommentar, geschlossen beim ersten Lauf ohne Störung. Nichts wird pausiert.
+# ROT MIT ROT-ZETTEL (alarm:materialien-nachzug): Werkzeugdefekt, Widerspruch, Tore rot, Abbruch. Der
+# nächste geplante Lauf versucht es wieder, nur ESTV-MWST bleibt zurückgestellt (nachzug.ts Ziff. 9);
+# ein grüner Lauf, der nichts auslässt, schliesst den Zettel. trockenlauf fasst keine Zettel an.
 #
 # ESTV-MWST (robots.txt `Disallow: /`): Vollabruf (~3100 Abrufe, Concurrency ≤ 2, 300 ms Delay,
 # identifizierender UA — adapter-estv-mwst.ts) NUR bei erkannter Änderung. Entscheid David
 # 6.10.2026 (Chat): «Ja, mit einschliessen»; Grenze: kein zusätzlicher periodischer Vollcrawl.
-# Der Vollabruf läuft in Portionen (Zeitbudget, nachzug.ts Kopf Ziff. 8).
-# Der Step-Timeout der Stufe «Nachzug» (110) liegt unter dem Job-Timeout (120): eine
-# Zeitüberschreitung des Vollcrawls färbt die Stufe rot, failure() greift sicher und der
-# Pause-Zettel entsteht (bei Job-Timeout ist das Laufen der cancelled()-Stufe nicht belegt; GP 6.10.).
+# Der Step-Timeout der Stufe «Nachzug» (190) liegt unter dem Job-Timeout (210) und über dem
+# Ladefenster (MWST_LADEN_BIS_MINUTE 165): eine Zeitüberschreitung färbt die Stufe rot, failure()
+# greift sicher und der Rot-Zettel entsteht (bei Job-Timeout nicht belegt; GP 6.10.).
 #
 # NIE Auto-Merge: public/materialien/** und das Zustands-Manifest liegen auf dem Risikopfad
 # (istRisikoPfad, scripts/gegenpruefung/kern.ts); der Merge-Schutz verlangt ein Verdikt.
@@ -42,18 +38,18 @@
 # Normen-Monitor (07:17) — der Wochenbericht misst dann den nachgeführten Stand (Bauplan Befund 6).
 #
 # Stufen (Umgebung setzt der Workflow je Stufe):
-#   lauf         Vorab-Abfragen (offene PR-Köpfe, Pause- und Netz-Zettel) VOR dem Bot-Aufruf,
+#   lauf         Vorab-Abfragen (offene PR-Köpfe, Rot- und Störungs-Zettel) VOR dem Bot-Aufruf,
 #                dann npm run materialien:nachzug. Env: QUELLEN AUSLOESER DATUM GH_TOKEN.
-#   netz-zettel  Netz-Zettel (Muster normen-monitor.yml): anlegen | kommentieren | schliessen.
-#                FAIL-SAFE: scheitert Anlegen/Kommentieren, wird der Lauf ROT — ohne Zettel griffe
-#                die Zwei-Läufe-Grenze nie. Schliessen scheitert ⇒ Warnung (wie Monitor).
+#   netz-zettel  Störungs-Zettel: anlegen | kommentieren | schliessen. FAIL-SAFE: scheitert Anlegen/
+#                Kommentieren, wird der Lauf ROT — sonst bliebe die Störung unsichtbar.
+#                Schliessen scheitert ⇒ Warnung.
 #   tore         Tore auf dem nachgeführten Stand; rc nach $GITHUB_OUTPUT, Stufe selbst grün.
 #   trocken      trockenlauf: Änderungen nur anzeigen.
 #   pr           Zweig, Commit, PR (Entwurf bei status=pruefen), CI-Dispatch. NIE Auto-Merge.
-#   rot          Lauf rot färben (Widerspruch, Tore rot, zweiter Netzfehler in Folge).
-#   pause-rot    Pause-Zettel anlegen oder kommentieren (jeder rote/abgebrochene Lauf).
+#   rot          Lauf rot färben (Werkzeugdefekt, Widerspruch, zurückgestellte ESTV-MWST, Tore rot).
+#   zettel-rot   Rot-Zettel anlegen oder kommentieren (jeder rote/abgebrochene Lauf).
 #                FAIL-SAFE: scheitert die Pflege, bleibt der Lauf rot.
-#   pause-gruen  Pause-Zettel schliessen (grüner Lauf mit echtem Ergebnis); Scheitern ⇒ Warnung.
+#   zettel-gruen Rot-Zettel schliessen (grüner Lauf mit echtem Ergebnis); Scheitern ⇒ Warnung.
 
 # Arbeitsordner (PR-Text, Commit-Text). NICHT im Job-level env des Workflows: dort gibt es den
 # runner-Kontext nicht, GitHub verwarf die ganze Datei (HTTP 422, Vorfall #1336, 6.10.2026; Tor
@@ -61,7 +57,7 @@
 NACHZUG_TMP="${NACHZUG_TMP:-${RUNNER_TEMP:-.gate}/materialien-nachzug}"
 export NACHZUG_TMP
 
-PAUSE_ABFRAGE="repos/$GITHUB_REPOSITORY/issues?labels=alarm:materialien-nachzug&state=open&creator=github-actions%5Bbot%5D"
+ROT_ABFRAGE="repos/$GITHUB_REPOSITORY/issues?labels=alarm:materialien-nachzug&state=open&creator=github-actions%5Bbot%5D"
 NETZ_ABFRAGE="repos/$GITHUB_REPOSITORY/issues?labels=alarm:materialien-nachzug-netz&state=open&creator=github-actions%5Bbot%5D"
 ERSTE_NR='[.[]|select(.pull_request|not)][0].number // empty'
 
@@ -69,26 +65,26 @@ case "${1:-}" in
   lauf)
     set -euo pipefail
     OFFENE_KOEPFE=$(gh pr list --state open --limit 500 --json headRefName --jq '.[].headRefName')
-    PAUSE_ZETTEL=$(gh api "$PAUSE_ABFRAGE" -q "$ERSTE_NR")
+    ROT_ZETTEL=$(gh api "$ROT_ABFRAGE" -q "$ERSTE_NR")
     NETZ_ZETTEL=$(gh api "$NETZ_ABFRAGE" -q "$ERSTE_NR")
-    export OFFENE_KOEPFE PAUSE_ZETTEL NETZ_ZETTEL
+    export OFFENE_KOEPFE ROT_ZETTEL NETZ_ZETTEL
     npm run materialien:nachzug -- --datum="${DATUM}" --quellen="${QUELLEN}"
     ;;
 
   netz-zettel)
     set -euo pipefail
-    trap 'echo "::error::Netz-Zettel-Pflege gescheitert (Z. $LINENO) — ohne Zettel greift die Zwei-Läufe-Grenze nie, darum Lauf ROT (fail-safe)"; exit 1' ERR
+    trap 'echo "::error::Störungs-Zettel-Pflege gescheitert (Z. $LINENO) — ohne Zettel bliebe die Störung unsichtbar, darum Lauf ROT (fail-safe)"; exit 1' ERR
     case "$AKTION" in
       schliessen)
-        trap 'echo "::warning::Netz-Zettel-Schliessen gescheitert (Z. $LINENO), Lauf unberührt"; exit 0' ERR
+        trap 'echo "::warning::Störungs-Zettel-Schliessen gescheitert (Z. $LINENO), Lauf unberührt"; exit 0' ERR
         gh issue close "$NR" --reason completed --comment "🟢 Materialien-Nachzug am $(date +%F) wieder ohne Störung. Lauf: ${RUN_URL}"
         ;;
       kommentieren)
-        gh issue comment "$NR" --body "Erneut nicht nachgeladen am $(date +%F) — Lauf ROT (Zwei-Läufe-Grenze); die übrigen Quellen laufen im Takt weiter. ${NETZFEHLER}. Lauf: ${RUN_URL}"
+        gh issue comment "$NR" --body "Weiterhin gestört am $(date +%F), das Übrige läuft weiter: ${STOERUNG}. Lauf: ${RUN_URL}"
         ;;
       anlegen)
-        gh label create alarm:materialien-nachzug-netz --color FBCA04 --description "Materialien-Nachzug: Netzfehler beim Nachladen (materialien-nachzug.yml)" >/dev/null 2>&1 || true
-        gh issue create --label alarm:materialien-nachzug-netz --title "🟠 Materialien-Nachzug: Quelle nicht nachgeladen ($(date +%F))" --body "Quelle nicht lesbar oder Abruf erschöpft; ihr Stand bleibt unverändert, die übrigen Quellen liefen weiter: ${NETZFEHLER}. Bleibt das im nächsten Lauf so, wird er ROT. Lauf: ${RUN_URL}"
+        gh label create alarm:materialien-nachzug-netz --color FBCA04 --description "Materialien-Nachzug: Quelle gestört (materialien-nachzug.yml)" >/dev/null 2>&1 || true
+        gh issue create --label alarm:materialien-nachzug-netz --title "🟠 Materialien-Nachzug: Quelle gestört ($(date +%F))" --body "Nicht lesbar: ${STOERUNG}. Der gespeicherte Stand bleibt unverändert, das Übrige läuft weiter. Jeder Lauf versucht es erneut und schreibt hier weiter; der erste Lauf ohne Störung schliesst den Zettel. Lauf: ${RUN_URL}"
         ;;
       *) echo "::error::Unbekannte Zettel-Aktion «${AKTION}»"; exit 1 ;;
     esac
@@ -116,10 +112,10 @@ case "${1:-}" in
 
   pr)
     set -euo pipefail
-    # Nur neue Dokumente, aber Tore rot: kein PR, Lauf rot (Wächter). Ein Entwurf (pruefen)
+    # Nichts Bestehendes geändert, aber Tore rot: kein PR, Lauf rot (Wächter). Ein Entwurf (pruefen)
     # geht mit Tor-Vermerk raus — er braucht ohnehin eine Session.
     if [ "$STATUS" = anfuegung ] && [ "$TORE" != 0 ]; then
-      echo "::error::Nur neue Dokumente, aber Tore rot — kein PR. Log der Tor-Stufe lesen."
+      echo "::error::Nichts Bestehendes geändert, aber Tore rot — kein PR. Log der Tor-Stufe lesen."
       exit 1
     fi
     # Offener Bot-PR ⇒ schon die Stufe «Nachzug» bricht ab (vorpruefung, B1) — hier kein Zweitcheck.
@@ -158,7 +154,7 @@ case "${1:-}" in
         --body-file "$body"
     else
       gh pr create --base main --head "$branch" \
-        --title "chore(materialien): Soft-Law-Nachzug ${DATUM} — neue Dokumente (${QUELLEN_LAUF})" \
+        --title "chore(materialien): Soft-Law-Nachzug ${DATUM} (${QUELLEN_LAUF})" \
         --body-file "$body"
     fi
     # CI anstossen (github.token löst keine PR-Workflows aus; workflow_dispatch ist die Ausnahme).
@@ -170,39 +166,33 @@ case "${1:-}" in
     ;;
 
   rot)
-    if [ "$ZETTEL" = kommentieren ]; then echo "::error::Quelle zum zweiten Mal in Folge nicht nachgeladen (Netz-Zettel offen) — Zwei-Läufe-Grenze."; fi
-    if [ -n "$WIDERSPRUCH" ]; then
-      echo "::error::Widerspruch ${WIDERSPRUCH}: check:materialien-netz meldet Drift, der Snapshot schrieb keine Zustandsänderung — Detektor oder Snapshot defekt."
-    fi
+    if [ -n "$ROT" ]; then echo "::error::${ROT}"; fi
     if [ "${TORE:-0}" != 0 ]; then echo "::error::Tore auf dem nachgeführten Materialien-Stand rot — siehe Stufe «Tore»."; fi
-    # Nur eine gestörte Quelle: rot, aber keine Pause (nachzug.ts Kopf Ziff. 7).
-    if [ -z "$WIDERSPRUCH" ] && [ "${TORE:-0}" = 0 ]; then echo "pause=nein" >> "$GITHUB_OUTPUT"; fi
     exit 1
     ;;
 
-  pause-rot)
+  zettel-rot)
     set -euo pipefail
-    trap 'echo "::error::Pause-Zettel-Pflege gescheitert (Z. $LINENO) — der Takt pausiert NICHT, Lauf-Log lesen"; exit 1' ERR
+    trap 'echo "::error::Rot-Zettel-Pflege gescheitert (Z. $LINENO) — ESTV-MWST wird NICHT zurückgestellt, Lauf-Log lesen"; exit 1' ERR
     grund=""
-    [ "$LAUF" = failure ] && grund="${grund} Werkzeugfehler des Bots (Stufe «Nachzug»);"
-    [ -n "$WIDERSPRUCH" ] && grund="${grund} Widerspruch Detektor ↔ Snapshot (${WIDERSPRUCH});"
+    [ "$LAUF" = failure ] && grund="${grund} Stufe «Nachzug» rot (Meldung im Lauf-Log);"
+    [ -n "$ROT" ] && grund="${grund} ${ROT};"
     [ -n "$TORE" ] && [ "$TORE" != 0 ] && grund="${grund} Tore rot auf dem nachgeführten Stand;"
-    [ "$ZETTEL" = kommentieren ] && grund="${grund} Quelle zweimal in Folge nicht nachgeladen;"
     [ -z "$grund" ] && grund=" Lauf rot oder abgebrochen in einer anderen Stufe (PR, Zettel, Zeitüberschreitung);"
-    text="Lauf ROT am $(date +%F):${grund} Nach Reparatur: workflow_dispatch; ein grüner Lauf schliesst den Zettel. Lauf: ${RUN_URL}"
-    nr=$(gh api "$PAUSE_ABFRAGE" -q "$ERSTE_NR")
+    text="Lauf ROT am $(date +%F):${grund} Der nächste geplante Lauf versucht es wieder, nur ESTV-MWST bleibt zurückgestellt. Nach Reparatur: workflow_dispatch; ein grüner Lauf schliesst den Zettel. Lauf: ${RUN_URL}"
+    nr=$(gh api "$ROT_ABFRAGE" -q "$ERSTE_NR")
     if [ -n "$nr" ]; then
       gh issue comment "$nr" --body "$text"
     else
-      gh label create alarm:materialien-nachzug --color D93F0B --description "Materialien-Nachzug: roter Lauf, schedule pausiert (materialien-nachzug.yml)" >/dev/null 2>&1 || true
-      gh issue create --label alarm:materialien-nachzug --title "🔴 Materialien-Nachzug pausiert ($(date +%F)) — roter Lauf" --body "$text"
+      gh label create alarm:materialien-nachzug --color D93F0B --description "Materialien-Nachzug: roter Lauf (materialien-nachzug.yml)" >/dev/null 2>&1 || true
+      gh issue create --label alarm:materialien-nachzug --title "🔴 Materialien-Nachzug: roter Lauf ($(date +%F))" --body "$text"
     fi
     ;;
 
-  pause-gruen)
+  zettel-gruen)
     set -euo pipefail
-    trap 'echo "::warning::Pause-Zettel-Schliessen gescheitert (Z. $LINENO) — schedule bleibt pausiert"; exit 0' ERR
-    gh issue close "$NR" --reason completed --comment "🟢 Materialien-Nachzug am $(date +%F) grün mit echtem Ergebnis — schedule läuft wieder. Lauf: ${RUN_URL}"
+    trap 'echo "::warning::Rot-Zettel-Schliessen gescheitert (Z. $LINENO) — ESTV-MWST bleibt zurückgestellt"; exit 0' ERR
+    gh issue close "$NR" --reason completed --comment "🟢 Materialien-Nachzug am $(date +%F) grün, nichts zurückgestellt. Lauf: ${RUN_URL}"
     ;;
 
   *) echo "::error::nachzug-stufen.sh: unbekannte Stufe «${1:-}»" >&2; exit 1 ;;

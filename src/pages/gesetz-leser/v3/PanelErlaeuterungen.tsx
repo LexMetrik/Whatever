@@ -5,6 +5,7 @@ import { StatusBadge } from '../../../components/verzahnung/StatusBadge';
 import { datumAnzeige } from '../../../components/rechtsprechung/format';
 import { klassifiziereFassungsBezug, revisionFuerToken, type RevisionShard } from '../../../lib/verzahnung/artikel-revisionen';
 import type { MaterialBezug } from '../../../lib/normtext/werkzeuge';
+import { NeuereFassung } from '../../../components/materialien/NeuereFassung';
 import { ordneErlaeuterungen, type ErlaeuterungPosten } from './erlaeuterungModell';
 import type { ErlaeuterungStand, Geladen } from './panelKontextLaden';
 import { nummerAusToken } from '../../../lib/reiterStelle';
@@ -57,6 +58,7 @@ function DokumentZeile({ m, revisionShard, eingerueckt = false }: {
         <span className="num">Stand der Veröffentlichung {datumAnzeige(m.stand)}</span>
         {m.herkunft === 'maschinell' && <StatusBadge praedikat="maschinell" className="ml-1.5 align-middle" />}
       </span>
+      <NeuereFassung fassung={m.neuereFassung} className="mt-0.5 text-micro text-warn-700" />
       {veraltet && m.artikel && (
         <span data-v3-erlaeuterung-veraltet className="mt-0.5 block text-micro text-warn-700">
           Dokument-Stand vor der letzten Änderung von Art. {nummerAusToken(m.artikel)}.

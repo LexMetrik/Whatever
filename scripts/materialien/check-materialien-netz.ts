@@ -17,7 +17,8 @@ import { baueKorpusInfo, KANTEN_DIR } from './soft-law-projektion.ts';
 import { crawleSeco, SECO_QUELLEN } from './adapter-seco.ts';
 import { crawleEdoeb, EDOEB_ID_PREFIX } from './adapter-edoeb.ts';
 import { crawleEstvKs, bekannteDateinamen, ESTV_KS_ID_PREFIXE } from './adapter-estv-ks.ts';
-import { inventarEstvMwst, istNetzfehler, ladeSeite as ladeMwstSeite, pruefeKurzUrl, kurzUrl, type InventarEintrag } from './adapter-estv-mwst.ts';
+import { inventarEstvMwst, ladeSeite as ladeMwstSeite, pruefeKurzUrl, kurzUrl, type InventarEintrag } from './adapter-estv-mwst.ts';
+import { istStoerung } from './adapter-typen.ts';
 import { ESTV_MWST_ID_PREFIX } from './estv-mwst-ids.ts';
 import { leseShards, planeStandProben, pruefeStandProbe } from './estv-mwst-stand-probe.ts';
 
@@ -45,6 +46,7 @@ const secoArbiter: QuelleArbiter = {
       ergebnis = await crawleSeco(korpusFuer, { abgerufen: heute });
     } catch (e) {
       // Count-/Vollständigkeits-Gate rot ODER Soft-404 ⇒ Drift-Signal (Snapshot neu ziehen).
+      if (!istStoerung(e)) throw e; // Werkzeugdefekt ⇒ «Arbiter-Fehler»
       return [`SECO: Live-Crawl ROT — ${(e as Error).message}`];
     }
 
@@ -83,6 +85,7 @@ const edoebArbiter: QuelleArbiter = {
       ergebnis = await crawleEdoeb({ abgerufen: heute });
     } catch (e) {
       // Count-Gate rot ODER Soft-404 / fehlende Sektion ⇒ Drift-Signal (Snapshot neu ziehen).
+      if (!istStoerung(e)) throw e; // Werkzeugdefekt ⇒ «Arbiter-Fehler»
       return [`EDÖB: Live-Crawl ROT — ${(e as Error).message}`];
     }
 
@@ -121,6 +124,7 @@ const estvKsArbiter: QuelleArbiter = {
       ergebnis = await crawleEstvKs({ abgerufen: heute, bekannt: bekannteDateinamen(ladeZustand().letzterZustand) });
     } catch (e) {
       // Count-Gate rot ODER Soft-404 / Struktur-Bruch ⇒ Drift-Signal (Snapshot neu ziehen).
+      if (!istStoerung(e)) throw e; // Werkzeugdefekt ⇒ «Arbiter-Fehler»
       return [`ESTV-KS: Live-Crawl ROT — ${(e as Error).message}`];
     }
 
@@ -164,14 +168,20 @@ const estvMwstArbiter: QuelleArbiter = {
     if (manifestMwst.size === 0) return []; // Quelle (noch) nicht gesnapshottet → nichts zu prüfen
 
     let live;
+    const gestoert = new Set<string>();
     try {
-      live = await inventarEstvMwst({ abgerufen: heute });
+      live = await inventarEstvMwst({ abgerufen: heute }, (id, grund) => {
+        gestoert.add(id);
+        fehler.push(`ESTV-MWST: Publikation '${id}' nicht lesbar — ${grund}`);
+      });
     } catch (e) {
       // Count-Gate rot ODER Soft-404 / leerer Baum ⇒ Drift-Signal (Snapshot neu ziehen).
+      if (!istStoerung(e)) throw e; // Werkzeugdefekt ⇒ «Arbiter-Fehler»
       return [`ESTV-MWST: Live-Inventar ROT — ${(e as Error).message}`];
     }
 
     for (const [id, z] of manifestMwst) {
+      if (gestoert.has(id)) continue;
       const lt = live.get(id);
       if (lt === undefined) {
         fehler.push(`ESTV-MWST: Dokument '${id}' im Manifest, aber live nicht mehr im Menü — Snapshot neu ziehen.`);
@@ -206,24 +216,26 @@ const estvMwstArbiter: QuelleArbiter = {
       console.log(`  ESTV-MWST: ${ohneProbe.length} Dokument(e) ohne belegte Kante — keine Stand-Probe möglich: ${ohneProbe.join(', ')}`);
     }
     let erste = true;
-    let netzfehler = 0;
+    let inFolge = 0;
     for (const probe of proben2) {
       if (!erste) await new Promise<void>((r) => setTimeout(r, 300));
       erste = false;
       try {
         const html = await ladeMwstSeite(probe.url);
+        inFolge = 0;
         const f = pruefeStandProbe(probe, html);
         if (f) fehler.push(f);
       } catch (err) {
+        if (!istStoerung(err)) throw err;
+        fehler.push(`ESTV-MWST: Stand-Probe ${probe.dok} tot (${(err as Error).message}) — Snapshot neu ziehen.`);
         // Antwortet der Server nicht, kostet jede Probe 4 × 60 s — 46 davon sprengten den Schritt.
-        if (istNetzfehler(err) && ++netzfehler >= 3) {
-          fehler.push(`ESTV-MWST: Live-Inventar ROT — Stand-Proben nach ${netzfehler} Netzfehlern abgebrochen (${(err as Error).message}).`);
+        if (++inFolge >= 5) {
+          fehler.push(`ESTV-MWST: Stand-Proben nach ${inFolge} Störungen hintereinander abgebrochen.`);
           break;
         }
-        fehler.push(`ESTV-MWST: Stand-Probe ${probe.dok} tot (${(err as Error).message}) — Snapshot neu ziehen.`);
       }
     }
-    if (netzfehler < 3) console.log(`  ESTV-MWST: ${proben2.length} Stand-Proben (je Dokument eine Ziffer) gefahren.`);
+    if (inFolge < 5) console.log(`  ESTV-MWST: ${proben2.length} Stand-Proben (je Dokument eine Ziffer) gefahren.`);
     return fehler;
   },
 };

@@ -56,6 +56,17 @@ export interface AdapterErgebnis {
   offen?: string[];
 }
 
+/**
+ * Netz- oder Quellenstörung: Abruf erschöpft/abgebrochen, HTTP-Fehler, umgebaute Seite — alles, was die
+ * Adapter selbst als «adapter-…: …» melden. Der Nachzug berichtet sie und versucht es wieder. KEINE
+ * Störung (⇒ Werkzeugdefekt, rot): Programmfehler und Schlüssel-Kollision.
+ */
+export function istStoerung(e: unknown): boolean {
+  const { name, message = '' } = (e ?? {}) as { name?: string; message?: string };
+  return name === 'TimeoutError' || name === 'AbortError'
+    || /^adapter-[\w-]+: (?!Key-Kollision)|^fetchMitWiederholung: \d+ Versuche erschöpft|^terminated$/.test(message);
+}
+
 // ─── Rechtsgebiet je Absender — EINE Quelle (§5) ──────────────────────────────
 //
 // ANLASS: Gegenprüfung 29.8.2026, Befund F5. Nach der W2-Trennung trugen 138

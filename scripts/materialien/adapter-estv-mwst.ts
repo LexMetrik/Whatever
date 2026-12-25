@@ -53,7 +53,7 @@ import {
   mwstDokId, mwstDoktyp, mwstAnzeigeNummer, istKuriertBekannt, type MwstPubArt,
 } from './estv-mwst-ids.ts';
 import type { SoftLawDok, NormRefKante, AdapterErgebnis } from './adapter-typen.ts';
-import { BEHOERDE_RECHTSGEBIET } from './adapter-typen.ts';
+import { BEHOERDE_RECHTSGEBIET, istStoerung } from './adapter-typen.ts';
 
 export const ESTV_MWST_USER_AGENT = 'LexMetrik-Materialien/1.0 (+https://lexmetrik.vercel.app)';
 export const ESTV_MWST_BASE = 'https://www.gate.estv.admin.ch/mwst-webpublikationen/public';
@@ -446,26 +446,19 @@ export interface CrawlOptionen {
 
 /** Portionierung des Vollabrufs (ohne Angaben: alles in einem Lauf, wie bisher). */
 export interface MwstPortion {
-  /** IDs, die zuerst geladen werden (erkannte Drift). */
+  /** IDs mit erkannter Drift. Steht eine davon nicht im Rest, ist sie neu ⇒ zuerst laden, neuer Vollabruf. */
   zuerst?: readonly string[];
-  /** Rest eines begonnenen Vollabrufs (lauf-Zeile `offen`): nur zuerst + dieser Rest wird geladen. */
+  /** Rest eines begonnenen Vollabrufs (lauf-Zeile `offen`, in dieser Reihenfolge): ohne neue Drift wird
+   *  nur er geladen. */
   rest?: readonly string[];
   /** true ⇒ Zeitbudget verbraucht, keine weiteren Abrufe. */
   zeitUm?: () => boolean;
-  /** Netzfehler an einer Publikation (übersprungen, bleibt offen). */
-  netzfehler?: (id: string, grund: string) => void;
+  /** Störung an einer Publikation (übersprungen, bleibt offen). */
+  gestoert?: (id: string, grund: string) => void;
 }
 
-/** Netz-/Serverfehler (erschöpfte Versuche, Timeout beim Lesen, 429/5xx) — im Unterschied zum
- *  Struktur-Bruch, der den Snapshot weiterhin ganz abbricht (§8). */
-export function istNetzfehler(e: unknown): boolean {
-  const err = e as Error;
-  return err?.name === 'TimeoutError' || err?.name === 'AbortError'
-    || /^fetchMitWiederholung: \d+ Versuche erschöpft|HTTP (?:429|5\d\d)\b|^terminated$/.test(err?.message ?? '');
-}
-
-/** Nach so vielen Publikationen mit Netzfehler gilt der Server als gestört: Rest bleibt offen. */
-const MAX_NETZFEHLER = 3;
+/** Nach so vielen gestörten Publikationen hintereinander gilt der Server als gestört: Rest bleibt offen. */
+const MAX_STOERUNGEN_IN_FOLGE = 5;
 
 class ZeitUm extends Error {}
 
@@ -477,8 +470,9 @@ class ZeitUm extends Error {}
  * PORTIONEN (MONITOR 25.12.2026, Lauf 43880908675): der Server rendert eine Ziffern-Seite je nach
  * Publikation in 2–8 s; ~3100 Seiten brauchen so über zwei Stunden und sprengten den Schritt (110 min,
  * 34 von 48 Publikationen geladen, alles verworfen). Jede Publikation ist für sich vollständig, darum
- * darf ein Lauf bei Zeitbudget oder Netzfehler nach ganzen Publikationen aufhören; was fehlt, steht
- * in `offen` (nie halbe Publikationen, nie still).
+ * darf ein Lauf nach ganzen Publikationen aufhören; was fehlt, steht in `offen` (nie halbe
+ * Publikationen, nie still). Eine gestörte Publikation (istStoerung) wird übersprungen und in `offen`
+ * hinten angestellt, damit sie die übrigen nicht aufhält.
  */
 export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = {}): Promise<AdapterErgebnis> {
   const warte = opt.warte ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
@@ -486,7 +480,6 @@ export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = 
   const log = opt.log ?? (() => {});
   let requests = 0;
   const hole = async <T>(f: () => Promise<T>): Promise<T> => {
-    if (portion.zeitUm?.()) throw new ZeitUm();
     if (requests > 0) await warte(delay);
     requests++;
     return f();
@@ -510,24 +503,30 @@ export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = 
     }
   }
 
-  // 2) Reihenfolge: erkannte Drift zuerst, dann Menü-Reihenfolge.
-  const zuerst = new Set(portion.zuerst ?? []);
-  const rest = portion.rest?.length ? new Set(portion.rest) : null;
-  const plan = [
-    ...alle.filter((p) => zuerst.has(p.id)),
-    ...alle.filter((p) => !zuerst.has(p.id) && (rest === null || rest.has(p.id))),
-  ];
+  // 2) Reihenfolge: neue Drift, dann der Rest; alles nur bei neuer Drift oder ohne Rest.
+  const rest = portion.rest ?? [];
+  const neu = (portion.zuerst ?? []).filter((id) => !rest.includes(id));
+  const plan = [...new Set([
+    ...alle.filter((p) => neu.includes(p.id)),
+    ...rest.flatMap((id) => alle.find((p) => p.id === id) ?? []),
+    ...(neu.length > 0 || rest.length === 0 ? alle : []),
+  ])];
 
   // 3) Publikation für Publikation.
   const geladen = new Map<string, { dok: SoftLawDok; kanten: NormRefKante[] }>();
-  let netzfehler = 0;
+  const gescheitert: string[] = [];
+  const holeSeite = <T>(f: () => Promise<T>): Promise<T> => {
+    if (portion.zeitUm?.()) throw new ZeitUm();
+    return hole(f);
+  };
+  let inFolge = 0;
   for (const { id, bereich, eintrag } of plan) {
-    if (netzfehler >= MAX_NETZFEHLER) break;
+    if (inFolge >= MAX_STOERUNGEN_IN_FOLGE || portion.zeitUm?.()) break;
     try {
       // Kurz-URL-302 (Zweitsignal): Inventar-publicationId muss dem 302-Ziel entsprechen.
-      await hole(() => pruefeKurzUrl(kurzUrl(bereich, eintrag.nummer), eintrag.publicationId, opt.fetchImpl));
+      await holeSeite(() => pruefeKurzUrl(kurzUrl(bereich, eintrag.nummer), eintrag.publicationId, opt.fetchImpl));
       // ToC (Drift-Arbiter + Ziffern-Baum + Substrat §2.2).
-      const tocHtml = await hole(() => ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl));
+      const tocHtml = await holeSeite(() => ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl));
       const baum = parseTocBaum(tocHtml);
       // Alle Ziffern (Fedlex-Anker + Publiziert-am) — Concurrency 2 (Fahrplan §8: 1–2 + Delay;
       // jeder Worker wartet delayMs zwischen SEINEN Requests). Ergebnis-Reihenfolge = Baum-
@@ -540,7 +539,7 @@ export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = 
           const i = next++;
           const knoten = baum.knoten[i];
           try {
-            const zifferHtml = await hole(() => ladeSeite(
+            const zifferHtml = await holeSeite(() => ladeSeite(
               `${urlBasis(bereich, eintrag.publicationId)}&componentId=${knoten.componentId}`,
               opt.fetchImpl,
             ));
@@ -553,17 +552,19 @@ export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = 
       };
       const enden = await Promise.allSettled([worker(), worker()]);
       const fehler = enden.filter((x): x is PromiseRejectedResult => x.status === 'rejected').map((x) => x.reason as unknown);
-      // Ein Struktur-Bruch geht vor: er darf nicht hinter einem Netzfehler verschwinden.
-      if (fehler.length) throw fehler.find((e) => !(e instanceof ZeitUm) && !istNetzfehler(e)) ?? fehler[0];
+      // Ein Programmfehler geht vor: er darf nicht hinter einer Störung verschwinden.
+      if (fehler.length) throw fehler.find((e) => !(e instanceof ZeitUm) && !istStoerung(e)) ?? fehler[0];
       const { dok, kanten: ks, disambiguiert } = baueDokUndKanten(eintrag, bereich, baum.volltitel, tocHtml, ziffern, opt.abgerufen);
       opt.substrat?.(`${bereich.tag}:${eintrag.nummer}`, tocHtml);
       geladen.set(id, { dok, kanten: ks });
+      inFolge = 0;
       log(`  ${dok.id}: ${baum.knoten.length} Ziffern · ${ks.length} Kanten · Stand ${dok.stand} · drift ${dok.drift_token}${disambiguiert > 0 ? ` · ${disambiguiert} Fundstelle(n) disambiguiert (§2.1)` : ''}.`);
     } catch (e) {
+      gescheitert.push(id);
       if (e instanceof ZeitUm) break;
-      if (!istNetzfehler(e)) throw e;
-      netzfehler++;
-      portion.netzfehler?.(id, (e as Error).message);
+      if (!istStoerung(e)) throw e;
+      inFolge++;
+      portion.gestoert?.(id, (e as Error).message);
     }
   }
 
@@ -571,7 +572,7 @@ export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = 
   const fertig = alle.flatMap((p) => geladen.get(p.id) ?? []);
   const dokumente = fertig.map((x) => x.dok);
   const kanten = fertig.flatMap((x) => x.kanten);
-  const offen = alle.filter((p) => plan.includes(p) && !geladen.has(p.id)).map((p) => p.id);
+  const offen = [...plan.map((p) => p.id).filter((id) => !geladen.has(id) && !gescheitert.includes(id)), ...gescheitert];
   const nichtGeladen = alle.filter((p) => !geladen.has(p.id)).map((p) => p.id);
   log(`estv-mwst gesamt: ${dokumente.length} Dokumente · ${kanten.length} Kanten · ${requests} Requests${offen.length ? ` · ${offen.length} offen: ${offen.join(', ')}` : ''}.`);
   const idx = [...dokumente].map((d) => `${d.id}=${d.drift_token}`).sort().join('\n');
@@ -591,9 +592,10 @@ export interface InventarEintrag {
 /**
  * Drift-Inventar für check:materialien-netz: 2 Menü-GETs + je Publikation 1 ToC-GET →
  * (id → ToC-Drift-Token). Kuratiert-bekannte übersprungen (wie der Voll-Crawl). Sequentiell,
- * Delay — robots-höflich (~51 GETs). Count-Gates wie der Voll-Crawl (werfen bei ROT).
+ * Delay — robots-höflich (~51 GETs). Count-Gates wie der Voll-Crawl (werfen bei ROT). Eine einzelne
+ * gestörte Publikation meldet `gestoert` und fehlt im Ergebnis; mehrere hintereinander werfen.
  */
-export async function inventarEstvMwst(opt: CrawlOptionen): Promise<Map<string, InventarEintrag>> {
+export async function inventarEstvMwst(opt: CrawlOptionen, gestoert: (id: string, grund: string) => void): Promise<Map<string, InventarEintrag>> {
   const warte = opt.warte ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const delay = opt.delayMs ?? 300;
   let erste = true;
@@ -602,6 +604,7 @@ export async function inventarEstvMwst(opt: CrawlOptionen): Promise<Map<string, 
     erste = false;
   };
   const out = new Map<string, InventarEintrag>();
+  let inFolge = 0;
   for (const bereich of ESTV_MWST_BEREICHE) {
     await pause();
     const menuHtml = await ladeSeite(menuUrl(bereich), opt.fetchImpl);
@@ -612,14 +615,16 @@ export async function inventarEstvMwst(opt: CrawlOptionen): Promise<Map<string, 
     for (const eintrag of eintraege) {
       if (istKuriertBekannt(bereich.art, eintrag.nummer)) continue;
       await pause();
-      const tocHtml = await ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl);
-      parseTocBaum(tocHtml); // Struktur-Probe (wirft bei leerem Baum)
-      out.set(mwstDokId(bereich.art, eintrag.nummer), {
-        drift_token: tocDriftToken(tocHtml),
-        publicationId: eintrag.publicationId,
-        bereich,
-        nummer: eintrag.nummer,
-      });
+      const id = mwstDokId(bereich.art, eintrag.nummer);
+      try {
+        const tocHtml = await ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl);
+        // tocDriftToken wirft bei leerem Baum (Struktur-Probe).
+        out.set(id, { drift_token: tocDriftToken(tocHtml), publicationId: eintrag.publicationId, bereich, nummer: eintrag.nummer });
+        inFolge = 0;
+      } catch (e) {
+        if (!istStoerung(e) || ++inFolge >= MAX_STOERUNGEN_IN_FOLGE) throw e;
+        gestoert(id, (e as Error).message);
+      }
     }
   }
   return out;

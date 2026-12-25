@@ -28,7 +28,8 @@ export type ErlaeuterungPosten =
   | { art: 'dokument'; m: MaterialBezug; anhaenge: MaterialBezug[] }
   | { art: 'reihe'; key: string; behoerdeKuerzel: string; doktypLabel: string; teile: MaterialBezug[] };
 
-const ANHANG_RE = /^(.+?) · .+$/;
+// «· Version …» ist eine eigene Fassung, kein Anhang: sonst läge die neuere eingeklappt unter der alten.
+const ANHANG_RE = /^(.+?) · (?!Version ).+$/;
 const ARTIKEL_RE = /^Art\.\s/;
 
 /** Natürlicher Vergleich: Ziffernfolgen als Zahlen, der Rest als Text

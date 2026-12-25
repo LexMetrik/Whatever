@@ -536,6 +536,7 @@ export interface MaterialBezug {
   artikel?: string;
   /** Fundstellen-Sublabel («via Art. 24») oder undefined (Erlass-Ebene). */
   sublabel?: string;
+  neuereFassung?: { stand: string; quelleUrl: string };
 }
 
 export function materialienFuerNorm(normKey: string): MaterialBezug[] {
@@ -555,6 +556,7 @@ export function materialienFuerNorm(normKey: string): MaterialBezug[] {
       stand: m.stand,
       artikel: bezug?.artikel,
       sublabel: bezug ? `via Art. ${bezug.artikel.replace(/_/g, '')}` : undefined,
+      neuereFassung: m.neuereFassung,
     });
   }
   return out.sort((a, b) => a.behoerdeKuerzel.localeCompare(b.behoerdeKuerzel) || a.key.localeCompare(b.key));
