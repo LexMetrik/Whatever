@@ -60,6 +60,24 @@ const STATUS_RANG: Record<VernehmlassungStatus, number> = {
 
 const PROVENIENZ = 'Automatisch über den Fedlex-Gesetzgebungs-Graphen zugeordnet; maschinell, fachlich nicht geprüft. Die Zuordnung zum Erlass kann grob sein (Mantelvorlagen betreffen mehrere Gesetze).';
 
+/**
+ * Belegte Schreibfehler der Quelle im Fristbeginn (§7). Nur mit amtlichem Gegenbeleg, nur
+ * dieser Datensatz und nur, solange Fedlex genau `fedlex` führt; korrigiert Fedlex, gilt
+ * wieder dessen Wert. Kein allgemeines Auffangen «Beginn > Ende»: welches der zwei Daten
+ * falsch ist, weiss der Datensatz nicht — ein neuer Fall bleibt in check:materialien rot.
+ */
+const FRISTBEGINN_BERICHTIGT: Record<string, { fedlex: string; richtig: string; hinweis: string }> = {
+  // Beyond Gravity / Weltraumunternehmensgesetz. Fedlex (SPARQL, …/cons_1/cons-open):
+  // eventStartDate 2027-12-11, eventEndDate 2027-03-25. Medienmitteilung des Bundesrats vom
+  // 11.12.2026, https://www.admin.ch/de/newnsb/WUwTluLztvGM: an der Sitzung vom 11.12.2026
+  // eröffnet, dauert bis 25.3.2027. Beide abgerufen 25.12.2026.
+  'https://fedlex.data.admin.ch/eli/dl/proj/2026/79/cons_1': {
+    fedlex: '2027-12-11',
+    richtig: '2026-12-11',
+    hinweis: 'Fristbeginn 11.12.2026 gemäss Medienmitteilung des Bundesrats vom 11.12.2026 (https://www.admin.ch/de/newnsb/WUwTluLztvGM); Fedlex führt 11.12.2027 (Schreibfehler, Abruf 25.12.2026).',
+  },
+};
+
 /** cons-URI (eli/dl/proj/{jahr}/{nr}/cons_N) → stabiler, URL-sicherer Key. cons_1 = VERN-{jahr}-{nr};
  *  weitere Phasen (cons_2+) tragen den Suffix, damit kein Kollaps (Legacy VERN-6006-36 bleibt). */
 export function keyAusCons(cons: string): string {
@@ -136,7 +154,10 @@ export function baueVernehmlassungen(
       .map((k) => metaNachKey.get(k))
       .filter((m): m is ErlassMeta => !!m)
       .sort((a, b) => a.rang - b.rang || (a.key < b.key ? -1 : 1))[0];
-    const fristStart = r.start ? r.start.slice(0, 10) : undefined;
+    const startFedlex = r.start ? r.start.slice(0, 10) : undefined;
+    const eintragBerichtigt = FRISTBEGINN_BERICHTIGT[r.cons];
+    const berichtigung = eintragBerichtigt?.fedlex === startFedlex ? eintragBerichtigt : undefined;
+    const fristStart = berichtigung?.richtig ?? startFedlex;
     const fristEnde = r.ende ? r.ende.slice(0, 10) : undefined;
     const projEli = projEliAusCons(r.cons);
     // rang: Status-Priorität, dann Fristende absteigend (jüngste zuerst). fristEnde als
@@ -157,7 +178,7 @@ export function baueVernehmlassungen(
       stand: datum,                         // Abfragedatum (Status ist mutabel, §Paket 3)
       rang,
       normKeys,
-      hinweis: PROVENIENZ,
+      hinweis: berichtigung ? `${PROVENIENZ} ${berichtigung.hinweis}` : PROVENIENZ,
       vernehmlassung: { status: r.status, fristStart, fristEnde, projEli: projEli ?? '' },
     });
   }

@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-11-01",
+  "erzeugt": "2026-12-25",
   "eintraege": {
     "ESTV-KS-DBG-5A": {
       "sha": "394a1b86f4be4483680f2d32241be25826662b9f8d28ada6850b41e7df254fcc"
@@ -12720,6 +12720,30 @@
         }
       ]
     },
+    "VERN-2026-61": {
+      "sha": "abb432e0c11bf85e3ffc66ec65d1e65094179d6954d45d34c0902d41beec81b1"
+    },
+    "VERN-2025-115": {
+      "sha": "bfcc12d8600a4288d3bad5a7a8a49b663bdc57ba7e88b4405582c65bdb5ea4a7"
+    },
+    "VERN-2026-81": {
+      "sha": "80cd4f0cc8f576b4a0b60410a7604d6a2b872eb2f08243728a4468fd243e5b0b"
+    },
+    "VERN-2026-79": {
+      "sha": "6152ba992f9c7f7ce1a27597fc8dddb5b19a700d2956d823bd5db9b7b60d9354"
+    },
+    "VERN-2026-91": {
+      "sha": "b92c525592e5d58e4ef6d8ab6abb855ddf24fc3a7ca23dfe55b9f5224c3c42df"
+    },
+    "VERN-2026-101": {
+      "sha": "4da97c47a62633fb15b6186f88343e10fb7b85839b218b5104dd7d9a78c33664"
+    },
+    "VERN-2026-87": {
+      "sha": "ec063a1d66a7303dd98932b55dd95b02b3b2af3f25101b97aed399d8de71c2f2"
+    },
+    "VERN-2026-83": {
+      "sha": "873beeb92b521efde099ac02be9a4c63101bafacd472862ee703828d2a7c4397"
+    },
     "VERN-2026-68": {
       "sha": "8d8cad282e3b004820bffcd5da4ad246530fba2f6300e1de19d505788f88e286"
     },
@@ -12729,35 +12753,14 @@
     "VERN-2026-24": {
       "sha": "0d88e96f3df7c37caf1bf4d5587c9a8ebeb39d3c65980cadf8a373321b155726"
     },
+    "VERN-2026-67": {
+      "sha": "d3140199fa74c776cf64aaf773b084f0f380c22c50bb81cce422a9828553c900"
+    },
     "VERN-2025-101": {
       "sha": "71081a2f60e590c6eada0a9722a8e9d7e17f496a1501bdbcfb4ce69fee09ba63"
     },
     "VERN-2026-59": {
       "sha": "4c0e4343784bd57be6e72fb31546ef3672c91b757b17a571484018210232d84c"
-    },
-    "VERN-2026-65": {
-      "sha": "91ec149c940f230e11f10edd3d2937c36c06bbbdcfe34c28e907a7635774f1d6"
-    },
-    "VERN-2026-71": {
-      "sha": "207404d3f9b903f4136707bce2fe206b0a29c5eabca0f41c582624e7b5326334"
-    },
-    "VERN-2026-90": {
-      "sha": "9a443e5f590bff54ac911072ab31e0cff0ff12d99143730aba9c1368dbcd79ca"
-    },
-    "VERN-2026-102": {
-      "sha": "c4b589bfcfe8c58149f41dfb77515c0ad891ac21043e4a6e2f7144b1c24bece8"
-    },
-    "VERN-2026-34": {
-      "sha": "abb5ada74b3a295aa7aa696df9c367caea69d5125e604b659bb1d20f7bf81b3e"
-    },
-    "VERN-2026-46": {
-      "sha": "38251d529ba160c773f594ba7a5dc2a7e5197beeb76c957fb075a2c333be2048"
-    },
-    "VERN-2026-80": {
-      "sha": "deafd8faa97268eaceea86a5f3c35c63e609b75325ac17466197269c020239a4"
-    },
-    "VERN-2026-49": {
-      "sha": "8d1f39d2de92821b0e059b20c2a7b079c7ff3bb716cadfc1a024c5530dc349f4"
     },
     "VERN-2023-95": {
       "sha": "2c42814838f7e08db1986df00bf4a54756c64cbe7ca76b2d797f8192550bce92"
@@ -12765,11 +12768,23 @@
     "VERN-2024-86": {
       "sha": "093e77c60805ce550828601130a5b6929ce84966522ed97b10132c69054a0b1e"
     },
-    "VERN-2025-115": {
-      "sha": "14bd792b4ed6fc30320c01dac143d548196a16df057b0623ca7997319cdcdf28"
+    "VERN-2026-106": {
+      "sha": "9d33774ed33e966b09431bd9d717119b09f66005df3abc6ad82cb06eceae1fbd"
     },
-    "VERN-2026-101": {
-      "sha": "b7173e3552727b2f7065c6d7fd0fd63fca7273ec88dffde6f6d776899373c065"
+    "VERN-2026-107": {
+      "sha": "09319e09442a785a246e35db8e107288145000e1ac45b166adc7b5bb113c3e31"
+    },
+    "VERN-2026-110": {
+      "sha": "7db519e45b36966d0c4d4ce1b7213c2a9bb06f39a2eb0caf8b8f592c2ae15b01"
+    },
+    "VERN-2026-111": {
+      "sha": "b9f0e1e90d3e8ed96ca28c2b056ab013b405d34ae0881dc0accaf17da31a4930"
+    },
+    "VERN-2026-112": {
+      "sha": "779d582fdd0b42951e6ea2f3947eaac40595d80cfa0d71fcc8b0cd6ed064742b"
+    },
+    "VERN-2026-113": {
+      "sha": "195766283a87abe90b5a22e54b2ae647012985593fa4ec6793461e146aa7fd8a"
     },
     "VERN-2026-56": {
       "sha": "f6311099d2a7e73fb5d48fc20f01ee03a43867899bc935fe758277c2acdf85ab"
@@ -12777,32 +12792,14 @@
     "VERN-2026-57": {
       "sha": "a16e5bcd0f313259052d5fa659ad9ef575dfa130aa4bfe3dc9bd2e05d1354d54"
     },
-    "VERN-2026-61": {
-      "sha": "619a538a4c7b3d61f79dd0c7acbb5a15c1fa5fd45573e7cf299999efea827669"
-    },
     "VERN-2026-62": {
       "sha": "175d8da5dc1ea29d419a5be6e3e0e322875316e4f88e82c67654f22b9dd37019"
     },
-    "VERN-2026-67": {
-      "sha": "589aa9be4b2f80725c2f18ba96d46bf9c4d40e3917a663e7246089f174c0fd8c"
-    },
     "VERN-2026-78": {
-      "sha": "379df1f1b1dda41b6c3a94166d0d99f310253e7475c2407f426198ed8fd963fd"
-    },
-    "VERN-2026-81": {
-      "sha": "9f571834db5a60c77b1667db8b24222579f004c6a0c10f905cea55660ec27eda"
-    },
-    "VERN-2026-83": {
-      "sha": "44dfd878e8ec68107aad54b0170bbdb49b14e117ddf2b2da5fd8fee3590b3b71"
-    },
-    "VERN-2026-87": {
-      "sha": "468cb18cc0836d6895606502de0f62a5a4146334f86c97c432fa0c2efbdffe3a"
+      "sha": "fab1aed079a271a53645a39f674164672c7748ac024d4d1818908fa475a2f62b"
     },
     "VERN-2026-89": {
       "sha": "f563e155a76e71d76d599502519dd531b20d4ba4304f25859813a12a153fe9ec"
-    },
-    "VERN-2026-91": {
-      "sha": "28b2cb0a7072c569e9f0d9ace09133b2c7e8686278830870a114a6d68005c035"
     },
     "VERN-2026-92": {
       "sha": "35ea6703a5204ec082ce08f8542a67c9820e91a27087f4ad675907ea0cfa0788"
@@ -12813,50 +12810,59 @@
     "VERN-2026-99": {
       "sha": "e852f011dd999041f215dfc912a4c1007f750a7e796f11dbbafc3edcc3bd0325"
     },
-    "VERN-2026-73": {
-      "sha": "c77fc8b76dc2a0f153f9688fd03fbdfe10ef211e02dd2b1732a6aa42c61bc526"
+    "VERN-2026-65": {
+      "sha": "c78389a6342e910a3bfb7f7f7e36cf40d166907aef49337df1526d5ce42d56e3"
     },
-    "VERN-2026-21": {
-      "sha": "62f7cfc46ad9377a8fdd4a5e0d1ba90fb06aa46e96e29ab1793fc18a852bef34"
+    "VERN-2026-71": {
+      "sha": "8c442a99e3182ca0947d0014c7916d9e64de5effe7703fb08cadf504f844dbda"
+    },
+    "VERN-2026-90": {
+      "sha": "c2522acddf7bc490907bf95bda064ae024e71ae948c54e873fc0c8cf3a1c687a"
+    },
+    "VERN-2026-34": {
+      "sha": "42dbb690b047ab0190e54887bc93b5a95e7a0e08c25bd66572bf44eb7d52d767"
+    },
+    "VERN-2026-80": {
+      "sha": "c390d9a4c92b7d44ca9a9e48810edb7cfd0cfc499f9649263a910e29cbff8ee9"
     },
     "VERN-2026-32": {
       "sha": "472cd8135ec2a98af6f3b89ddbd21d1b559f323cd5e63b09202aaf9f64a8cc75"
     },
-    "VERN-2026-53": {
-      "sha": "ff2d336c5398f8286ce928564343cde54df075f583d4a554b946102fa7f1db6f"
-    },
-    "VERN-2026-43": {
-      "sha": "b1fb469fa0d5deb2aebc8ce353bc1d2d897f7f2fc52d718e9f3817c44bf90735"
-    },
-    "VERN-2026-5": {
-      "sha": "bf893bcc0bfd8d1d1121791fd559c2a4edf0bcb324fa930d51f0a7a9f638cb00"
-    },
-    "VERN-2026-6": {
-      "sha": "9cea203884187a3db42778e2b9bec7463ee496570b4f16b08b64e27c39234d34"
-    },
-    "VERN-2026-19": {
-      "sha": "3d0857c0a1f3aca05d5f4263681c4694947cc85e983ad01495e2389a5106380e"
-    },
-    "VERN-2025-100": {
-      "sha": "22a4ef06f0fce96e469e73c7f9d5e06b3de69ea5bcde11a098ad2d82d72d879d"
-    },
-    "VERN-2026-20": {
-      "sha": "7e51b19306e0fe377bad411c9d7ee99c637059174475f355c5172cc91c0f2b77"
-    },
     "VERN-2026-22": {
       "sha": "bbcfad889a75fb8448d1d4ca05495bef67fb8dfc313942ef2bc368f7115350fa"
-    },
-    "VERN-2025-103": {
-      "sha": "1b2f5df0b2d0382cd10789948074069a2f0fa609b6f0b9f2c6cf29f69a2aa7a4"
-    },
-    "VERN-2025-77": {
-      "sha": "80f2e97b242418bec9e6b536f57f8f7b960301f668f90de8eaa54f28bfcb07f5"
     },
     "VERN-2021-20": {
       "sha": "3c710256ba571bf1971be5e5dbe74505957e9de0103e011414258d340b99d770"
     },
+    "VERN-2026-102": {
+      "sha": "5b245a6da59fae732be88e30e6a26e3cf65e8bf60047373e3394a5bd7be326fd"
+    },
+    "VERN-2026-46": {
+      "sha": "f5d9d12fb84f37f312f99afa8de826d2f09ef5483246fbf5caf11af48a44810a"
+    },
+    "VERN-2026-49": {
+      "sha": "b21f4ad35fa481622daa0c15b20fa90d0ab6347f012734364801a1d15909c65f"
+    },
+    "VERN-2026-73": {
+      "sha": "a517a3a9c3b1870e45b25b4a58b6778e3f28459fe9341cf3209159721b80146b"
+    },
+    "VERN-2026-21": {
+      "sha": "d210d06d0a7bc49e0b4586919119621861acb6cdc34df7e0acb057f85ca8e42f"
+    },
     "VERN-2026-8": {
       "sha": "de1c43df126214165dd09623793c2a3db6b4380daaa6ecfb0e82669362b67cfe"
+    },
+    "VERN-2026-53": {
+      "sha": "fc27c4d5aa5b68d4ce8714153e234b91b09881c0e80363545705490137ca4b86"
+    },
+    "VERN-2026-43": {
+      "sha": "79a13f09fc5bda36854cebf217938cedc249a8b0824b06c538be1a0d6d81d8da"
+    },
+    "VERN-2026-5": {
+      "sha": "a06867dac701f5144e78186653e8199fa3e421f54a121754ecf315b67f740a96"
+    },
+    "VERN-2026-6": {
+      "sha": "9c2ab653806d169b8a628bdd31b8eb897ef7a49b4203b91679b8e75ba1190d9c"
     },
     "VERN-2026-58": {
       "sha": "9135ef678968a486627e453fd0c7bfc989d7bc19891ff6f356b6f1c26ba2b8a5"
@@ -12882,14 +12888,11 @@
     "VERN-2026-44": {
       "sha": "8320d70c6b453b4d526303785a0dbe710f4430c8d8840588ff36420bf1b1f240"
     },
-    "VERN-2025-124": {
-      "sha": "53fadd383c490520672c156040626490924cbddb31463f4f3664915149e4221b"
+    "VERN-2025-100": {
+      "sha": "7f34b2ad0b3e225609c6270d326931cf0c5ffdfc78477664c859ed54fa576c8b"
     },
     "VERN-2025-58": {
       "sha": "f581ddfada45907bca4d6cbd9013b290b5519c88d6dbdc77369dcee28b657f8b"
-    },
-    "VERN-2025-116": {
-      "sha": "4e28c0bdc3dc0fff391d0c595e3683f683d81e58b21d7f519d869f50626f718e"
     },
     "VERN-2026-18": {
       "sha": "db971c8f94ec2e3a189f22d808126abe304bb4ef2b22ab4fbc65e062e17e9698"
@@ -12900,23 +12903,11 @@
     "VERN-2026-16": {
       "sha": "35ee4889432033180d1641bc6a3a4d6a2a5d40c743fee7bf0785e4325a4d3a1b"
     },
-    "VERN-2025-49": {
-      "sha": "90d42be9334afc30c2d87087a1a525f313630bcc793ba5db93f707a8bfe5dc3e"
-    },
     "VERN-2025-79": {
       "sha": "93651a9680da52c8a3a1e3088bb5b1bc6ae10bffaaa53fb79d471ff0021735d8"
     },
     "VERN-2025-123": {
       "sha": "22d4fd4c832e94d5314aa415b8090c16fdfd6468f82ffd69b7be1b4f00cc2a20"
-    },
-    "VERN-2025-99": {
-      "sha": "cbe9e87e3a376846f84ceb573172805cd72471c9e258b63707750cbb30923b54"
-    },
-    "VERN-2025-42": {
-      "sha": "2d3c3df94bbf37139b1f11db6f0a3036db1fca7d7a8fe0c372011580c7d180c5"
-    },
-    "VERN-2025-41": {
-      "sha": "bc787a625f51a77b3e91ccf99e3872ac5de1f91a1ed5dd59c48f22589364c475"
     },
     "VERN-2025-112": {
       "sha": "b006595cb96f7e1ead2efd33b4fc5531843e0808dbfcddfe6d25280dd3480d09"
@@ -12927,9 +12918,6 @@
     "VERN-2025-37": {
       "sha": "5b4f317c204a89b6ff28bd47764f5f493e783addcb922e689289f3d893ec02db"
     },
-    "VERN-2024-82": {
-      "sha": "91e85b234f3f57a755ea54f3935e4b6759628761f1c600974c998b0ad824e643"
-    },
     "VERN-2025-65": {
       "sha": "ad34ab93b8fdb30cb0d56e415b03f4f2e269f16a504274c28e74eaa30e721413"
     },
@@ -12938,9 +12926,6 @@
     },
     "VERN-2025-53": {
       "sha": "fe6305b94a2732b392e13067ab539ed57e6f2dea6e0942aef37abbdc4746958a"
-    },
-    "VERN-2024-19": {
-      "sha": "8b5656dae50470370c147d95c51fcce5e965c0da19fb84b0aa703334eefe84c6"
     },
     "VERN-2025-55": {
       "sha": "1973f8ad1f3244708e8d18841f26660f653d37096dbef88f54272e22a793b1a8"
@@ -12974,9 +12959,6 @@
     },
     "VERN-2023-30": {
       "sha": "26bbe3f3ec3dc1c4b424ed15770df19355eb328f0443499d07c6e784fd372a48"
-    },
-    "VERN-2021-111": {
-      "sha": "484b6c0223111183bac3339b716a96678fedd6fc3ad652705efc3e1e52c21ccd"
     },
     "VERN-2021-29": {
       "sha": "890c77d551dcbb31ed65f07791cb86cdbef31eb23dd6b605bde06dd5212b6fed"
@@ -13014,6 +12996,21 @@
     "VERN-6017-44": {
       "sha": "1571a8bb2c0758c106098946325557ee9bedebc772900e854e1482b40e418cc5"
     },
+    "VERN-2026-19": {
+      "sha": "1639d7402c4d889cd09d57c522545e64cdc22327621250965ed3a64c1593faf5"
+    },
+    "VERN-2025-124": {
+      "sha": "d740cb1021f9f925fc93d3004dc7e0cbc779e07e997823b7c28bd38a97c4a609"
+    },
+    "VERN-2025-116": {
+      "sha": "dbe59bb7f2a8aba2e126f7c3a729539e9f9f3de30ee4ec8ad88355478d2ef5df"
+    },
+    "VERN-2026-20": {
+      "sha": "2dcf63b325cb2dead4f862b6c5c6f572997ef985ffa22d8aa125a58c019af884"
+    },
+    "VERN-2025-103": {
+      "sha": "ea956548b38a62407130486adb411f1c0ac78a7147ebc632ea7770056ec20e17"
+    },
     "VERN-2026-17": {
       "sha": "b914bb887382c8e47e03ca22eb07fdd0c05819f6bdf3b31f198be1c7b62dba63"
     },
@@ -13022,6 +13019,9 @@
     },
     "VERN-2026-23": {
       "sha": "fbf8065b3e9b98ed0c13b37aa4379c2da374783e16611575caa46fbfd3f82fcf"
+    },
+    "VERN-2025-49": {
+      "sha": "01ecd8e2d3f04ba2cc2ff8b26100c29b466e7cb0bb72f6322a750040eb619b45"
     },
     "VERN-2026-4": {
       "sha": "05c29086d7f283df68f61ce33db304e6a750d135b226be06e7621c653b720297"
@@ -13038,14 +13038,29 @@
     "VERN-2025-105": {
       "sha": "a712e72574933f1a7cbe629136f553a81cb72c407ae41b10bb6f7422ce207dcf"
     },
+    "VERN-2025-99": {
+      "sha": "e29a2930840958375a36c7d0cbe7b1e2552bfd8675aeecf91472f033b907b9d6"
+    },
     "VERN-2025-95": {
       "sha": "566ce5f16e29cad3a7419abdafd9c7b565eefb5592b17b2f382bfce384eb41ed"
     },
     "VERN-2025-92": {
       "sha": "9dd9563ded09b190ab0c2d06887d86bc511eddfdc2ce543ad8c96369582db316"
     },
+    "VERN-2025-42": {
+      "sha": "d5f0ea3c93569d367f2f1675a49f79d9f5a755d5d382e2fff3d48fc3d658456f"
+    },
+    "VERN-2025-41": {
+      "sha": "db2c36965d18aa668d27cf79b379a535c646bb8a8a0565c07a749a7227cf0842"
+    },
+    "VERN-2025-77": {
+      "sha": "f49c61bfc2846e054a18f94a4e622728f92c67d11a858b012b940bebd761b8e8"
+    },
     "VERN-2025-84": {
       "sha": "51b4a923943ea6eb2b5125850b1ad9088e8ad0ba3532d3e19fabcae8e431830c"
+    },
+    "VERN-2024-82": {
+      "sha": "ddd3499457591d861ab2648da3f71670b5fe1b0180e24310e9b7f7b81a3c12ec"
     },
     "VERN-2025-34": {
       "sha": "b313c3cdaf70368c3cd26df50879c56fc38d739ab9d755f4ef3b8eeb8f5552af"
@@ -13076,6 +13091,9 @@
     },
     "VERN-2025-43": {
       "sha": "f59002ee2cf996521676f70e54a188ea392297e6f9d709f0909368888d4fcc6d"
+    },
+    "VERN-2024-19": {
+      "sha": "8cde6abe81da764728b77ec3a8144a8bc954eaab11856353d0bf76be24cf20c7"
     },
     "VERN-2025-47": {
       "sha": "95ccd0004441e240710c0c9e42379362fe5696d5026925c612981e61e2fa0272"
@@ -13490,6 +13508,9 @@
     },
     "VERN-2021-117": {
       "sha": "9fd8e51b2d6da65385d50bd00fb5d18aabcc45cf1178e0ce7911190921c79685"
+    },
+    "VERN-2021-111": {
+      "sha": "dea7234954b5c5e7044fea24cb5a943c61547a84233692db8498a6d8f7f675ef"
     },
     "VERN-2022-42": {
       "sha": "76491efee43bba5301730233d30a45a74e15ee75b4df058e5ddefc79d8af7db8"
@@ -15228,8 +15249,61 @@
     "VERN-2025-86": {
       "sha": "807a062d07aec12caea5c87c66fa8fd6ad452367ea4bafb755f5d678ea9fb811"
     },
+    "BS-GR-26.1849": {
+      "sha": "66ff88b009aae19466d34abada7fdd36aee25474a23bd18a7d4e677abdf7abe9",
+      "ereignisse": [
+        {
+          "code": 1010,
+          "datum": "2026-12-16",
+          "res": "https://grosserrat.bs.ch/?dnr=26.1849.01",
+          "vok": "bs-gr",
+          "bez": "Ratschlag des RR"
+        }
+      ],
+      "bsKanten": [
+        {
+          "erlass": "BS-640.100",
+          "quelle": "maschinell",
+          "regel": "datum-titel",
+          "beleg": "2000-04-12"
+        }
+      ]
+    },
+    "BS-GR-26.1506": {
+      "sha": "af891d4d8623350469fc22673c79a62b935814cd093213ded020a98d8aec5fa9",
+      "ereignisse": [
+        {
+          "code": 1010,
+          "datum": "2026-10-28",
+          "res": "https://grosserrat.bs.ch/?dnr=26.1506.01",
+          "vok": "bs-gr",
+          "bez": "Ratschlag des RR"
+        },
+        {
+          "code": 1050,
+          "datum": "2026-12-09",
+          "res": "https://grosserrat.bs.ch/dokumente/100414/000000414092.pdf",
+          "vok": "bs-gr",
+          "bez": "GR Beschluss"
+        }
+      ],
+      "bsKanten": [
+        {
+          "erlass": "BS-164.100",
+          "quelle": "maschinell",
+          "regel": "sg-nummer",
+          "beleg": "SG 164.100"
+        },
+        {
+          "erlass": "BS-166.100",
+          "quelle": "maschinell",
+          "regel": "sg-nummer",
+          "beleg": "SG 166.100"
+        }
+      ]
+    },
     "BS-GR-26.1358": {
-      "sha": "1e0cde01c193bef21b8f44832bbed016c6797b6948cba5c60ed805cf3b714a34",
+      "sha": "fe07922756e933cf27f9d2a5ffbc3c24dd367c5559fe1218285dfdcbc713ffee",
       "ereignisse": [
         {
           "code": 1010,
@@ -15237,6 +15311,20 @@
           "res": "https://grosserrat.bs.ch/?dnr=26.1358.01",
           "vok": "bs-gr",
           "bez": "Ratschlag des RR"
+        },
+        {
+          "code": 1050,
+          "datum": "2026-11-11",
+          "res": "https://grosserrat.bs.ch/dokumente/100413/000000413771.pdf",
+          "vok": "bs-gr",
+          "bez": "GR Beschluss"
+        },
+        {
+          "code": 1030,
+          "datum": "2026-12-08",
+          "res": "https://grosserrat.bs.ch/?dnr=26.1358.02",
+          "vok": "bs-gr",
+          "bez": "Bericht der BRK"
         }
       ],
       "bsKanten": [
@@ -15249,7 +15337,7 @@
       ]
     },
     "BS-GR-24.1692": {
-      "sha": "d03c24922c787f92c2776747fcd395dd1c06a57368d178995730666c09688b53",
+      "sha": "cbe84c5c9e693a1bcdb90cccb643142f63bd7a3dc54c19e567ba7926e51fbfca",
       "ereignisse": [
         {
           "code": 1010,
@@ -15276,7 +15364,7 @@
       ]
     },
     "BS-GR-26.0600": {
-      "sha": "e7cc8f84cacf62f8e3d17855545188bed6ef6e0c08349fc75cc483c8d05b4530",
+      "sha": "0a92a0699bc0aa02f739b3afd32f221465808b363a1fd54803e453b191d19577",
       "ereignisse": [
         {
           "code": 1010,
@@ -15291,6 +15379,20 @@
           "res": "https://grosserrat.bs.ch/dokumente/100413/000000413180.pdf",
           "vok": "bs-gr",
           "bez": "GR Beschluss"
+        },
+        {
+          "code": 1030,
+          "datum": "2026-11-03",
+          "res": "https://grosserrat.bs.ch/?dnr=26.0600.02",
+          "vok": "bs-gr",
+          "bez": "Bericht der WAK"
+        },
+        {
+          "code": 1050,
+          "datum": "2026-12-17",
+          "res": "https://grosserrat.bs.ch/dokumente/100414/000000414221.pdf",
+          "vok": "bs-gr",
+          "bez": "GR Beschluss"
         }
       ],
       "bsKanten": [
@@ -15303,7 +15405,7 @@
       ]
     },
     "BS-GR-26.0321": {
-      "sha": "2f5b6c61ae400439e3cf2005f225073becf83460ee6a975c2ef84e522b90a30c",
+      "sha": "9804a30f4847212829b64e93a2424cf348b678b90db046f4cbd647d786ebe6b3",
       "ereignisse": [
         {
           "code": 1010,
@@ -15330,7 +15432,7 @@
       ]
     },
     "BS-GR-26.0508": {
-      "sha": "79b8af73055274fa3354d2f984979e8725bcd2b1d3ee850dbba151015bf8452b",
+      "sha": "6b887f62754bd79b0c4be2468e9d7a00cd3797a431027c6af1f0ce7fe6ecf1d9",
       "ereignisse": [
         {
           "code": 1010,
@@ -15371,7 +15473,7 @@
       ]
     },
     "BS-GR-25.1222": {
-      "sha": "da46d5cf1e7a7ed2baa166ded109eaee259b537bc29deda5834255765ef8a70d",
+      "sha": "d6b5a3781df2a3850c782784a39c3251f2c44fe4ca9ed5f97567a473d7b3e008",
       "ereignisse": [
         {
           "code": 1010,
@@ -15405,7 +15507,7 @@
       ]
     },
     "BS-GR-25.1370": {
-      "sha": "c78fad66a628978b485d5b250bb2e2ee5a1ad96a5e797cb7a5f1aa8379f084fb",
+      "sha": "69e7bd93ea844080cb4563fe7701a53b90b3f73de9a47bacf144b4bc6707fa4b",
       "ereignisse": [
         {
           "code": 1010,
@@ -15432,7 +15534,7 @@
       ]
     },
     "BS-GR-25.0675": {
-      "sha": "58da3bfbf5583b990954c8337527dc0bd129dd70c1042afc77c6ed6af4f6417c",
+      "sha": "45768d5436c40c438dd1f959d6efcc16c046ce0441e4243f6f95a73495dd2c05",
       "ereignisse": [
         {
           "code": 1010,
@@ -15494,7 +15596,7 @@
       ]
     },
     "BS-GR-25.0082": {
-      "sha": "53bfdb855e158e317b7d536eddff6aac634ce293c196fc0f60530f800b7d7509",
+      "sha": "288439ac328dba26f3f95565d27f734c3414b7a9a5527fc6000dbc098378a2d5",
       "ereignisse": [
         {
           "code": 1010,
@@ -15535,7 +15637,7 @@
       ]
     },
     "BS-GR-24.1746": {
-      "sha": "84244a2adc13ac7ac1afbb1106dcb6c3b7b7fd0b54096f8a205c8de7d0db9862",
+      "sha": "318983bb37d3b0cdf83e7e3cc999677262fdf080724404fc6e240f90c9cf55a7",
       "ereignisse": [
         {
           "code": 1010,
@@ -15576,7 +15678,7 @@
       ]
     },
     "BS-GR-24.0748": {
-      "sha": "6f90f540fa1977b4bbbe8b7622266652112e7365ed5b011f4b83440b0f886443",
+      "sha": "409f5a3aa485127da31a5424fcf847b19ed8f3efd7a1588541547b7a671be8c5",
       "ereignisse": [
         {
           "code": 1010,
@@ -15617,7 +15719,7 @@
       ]
     },
     "BS-GR-21.1247": {
-      "sha": "cc417dc90e2a036f9faabdffc5f661193f977cc80339f7c1b8a1ff220cdb4bb0",
+      "sha": "ca24b8dd98a2e0e4281132b0ab6be6465e5b13e9295ec8ad1067dd235c1af2eb",
       "ereignisse": [
         {
           "code": 1020,
@@ -15728,7 +15830,7 @@
       ]
     },
     "BS-GR-23.0859": {
-      "sha": "724975744f1f719f16c32e1c4ddaed8e8ea7d4db8bbce88ae69b75b19c7266e5",
+      "sha": "772c077188579e1295d92759809fbd9974bff239f9e1c33fc2c3ed70bbd30dba",
       "ereignisse": [
         {
           "code": 1010,
@@ -15769,7 +15871,7 @@
       ]
     },
     "BS-GR-23.1410": {
-      "sha": "83316e03c8719d2c954fc32328032e76cf5f61608f0d7db6bd8f640264793c62",
+      "sha": "f2bfbafa3aff033700a33e7df291268b83312787ba0bd41364d1cf3e69576c61",
       "ereignisse": [
         {
           "code": 1010,
@@ -15817,7 +15919,7 @@
       ]
     },
     "BS-GR-23.1307": {
-      "sha": "061660ace582659f7f8a7d2c5d6c582189004d55086b107477ad4693bafb1d1d",
+      "sha": "7248b018225c5560c77cdab57a350f7133844088f11956d29f4726f6ed9bdc7d",
       "ereignisse": [
         {
           "code": 1010,
@@ -15858,7 +15960,7 @@
       ]
     },
     "BS-GR-22.1784": {
-      "sha": "8b42f96f483a4523430958f13b50840595b5c196483eb1a13b4da4d6b831b429",
+      "sha": "c361f4f92d1078a42ab4282795799728c8de927e13c053e330c0a5ba3b4281c4",
       "ereignisse": [
         {
           "code": 1010,
@@ -15892,7 +15994,7 @@
       ]
     },
     "BS-GR-22.0538": {
-      "sha": "5eae9659c43742afec68e3bc91264c68b865ed9eff12ae37a6b345b5be90dfd2",
+      "sha": "01d2b99a51056dc45eb19fa8ead1140f0366f166b49abf39a3f1dc77fcd499be",
       "ereignisse": [
         {
           "code": 1010,
@@ -15926,7 +16028,7 @@
       ]
     },
     "BS-GR-22.0168": {
-      "sha": "84195d2db48cd21e37d081a716a89780c3935ef616095e09e96a12b4efea7822",
+      "sha": "53ad4706172ef680699c71dc46699f8e2faabeb10ee716ddb2d5aaca387e4810",
       "ereignisse": [
         {
           "code": 1010,
@@ -15960,7 +16062,7 @@
       ]
     },
     "BS-GR-21.1809": {
-      "sha": "d605bc67b70eeda03c74248b0e7d4a98e2d42a504b0c6ced4abac90584fef0d0",
+      "sha": "ce4b95476642f12f1fc2a1affa9d88b5a5fe130eac1aaf09a6be6b55c35f661f",
       "ereignisse": [
         {
           "code": 1010,
@@ -16001,7 +16103,7 @@
       ]
     },
     "BS-GR-21.1696": {
-      "sha": "8167459db44eb02fcc15daf0ab167b91238f22aa384ee4ab6a283f4b9ade9087",
+      "sha": "085a0a69bd0302e40ec47840b937a84f5e40bba2ddc711c49bd47054caaf1d81",
       "ereignisse": [
         {
           "code": 1010,
@@ -16042,7 +16144,7 @@
       ]
     },
     "BS-GR-21.1239": {
-      "sha": "c2cde95d1cca7b00fb21bde1e975ced24faa7caf869045892ba88acd75a70750",
+      "sha": "9c5f6f5d23fa0d68f70db68eb9ffd7192c80e37315f4bb50afae376f4b4a7e07",
       "ereignisse": [
         {
           "code": 1010,
@@ -16083,7 +16185,7 @@
       ]
     },
     "BS-GR-20.1675": {
-      "sha": "16948f40809cfa755a90eb5899f0d36767f3480886176f063e312a5d78414237",
+      "sha": "43b08eb0262e3505294fc164bd6d4bfa7c897c431d611171f097e4d86deba945",
       "ereignisse": [
         {
           "code": 1010,
@@ -16124,7 +16226,7 @@
       ]
     },
     "BS-GR-21.0550": {
-      "sha": "759e7a8558c5d3ce610d0a0424a2712e16b686b0c9a1feb53a2bb16ae66f2cab",
+      "sha": "f58f64f7561f0481b73e0d8dec325355fd347c6883158c766058cb1dd492d588",
       "ereignisse": [
         {
           "code": 1010,
@@ -16158,7 +16260,7 @@
       ]
     },
     "BS-GR-21.0406": {
-      "sha": "50cf0527e38360e0ad88f25679cfa16cef03d5d888613897626b8dbb3441e38e",
+      "sha": "792a390c8fb2ace44bc4638ad95ae35be1bedc35cd34ba693bd549e6740f4d40",
       "ereignisse": [
         {
           "code": 1010,
@@ -16192,7 +16294,7 @@
       ]
     },
     "BS-GR-20.1734": {
-      "sha": "cd4fd585e9a7ea70f1d2351e2268e32ac6c13c533b1fc949aedb954f68685072",
+      "sha": "40c01da924ff059f043f3a402a1707053643f97322465565d5675eaa7e2651ab",
       "ereignisse": [
         {
           "code": 1010,
@@ -16233,7 +16335,7 @@
       ]
     },
     "BS-GR-20.0651": {
-      "sha": "3fc127204a8241187050852553d08221cea23e2a6406f8299b3cbe83bc67f950",
+      "sha": "a67a2ba140c6591966da3fab52c53b23f9c9e636afdb04ed70e9416aeff3fb7e",
       "ereignisse": [
         {
           "code": 1010,
@@ -16288,7 +16390,7 @@
       ]
     },
     "BS-GR-20.1038": {
-      "sha": "a3a0906532bdf01822486e73ec0093a6595227df5a65c02a62d719d5311443a0",
+      "sha": "d133d11b0e0da4554f6a3670092542330a6ef4850ba6fdb70f4ecce56cd635ff",
       "ereignisse": [
         {
           "code": 1010,
@@ -16322,7 +16424,7 @@
       ]
     },
     "BS-GR-20.0944": {
-      "sha": "c19fd1f7da815f5894bf8b21e2049411f04ec38f8e14237d824cd9293fa41954",
+      "sha": "ec2c3141228b59096dbff3def03d91646c5c2f65618dbdb8218549a2aa31a044",
       "ereignisse": [
         {
           "code": 1010,
@@ -16363,7 +16465,7 @@
       ]
     },
     "BS-GR-20.0533": {
-      "sha": "066b0326388968a3c7d3c70076388d1ba049fa301e22695971cee424466a7c63",
+      "sha": "70cb6a59ad022ad3273ee60ca6937435bd8396fa779b954d5d533d5dddc01702",
       "ereignisse": [
         {
           "code": 1010,
@@ -16397,7 +16499,7 @@
       ]
     },
     "BS-GR-19.1830": {
-      "sha": "35f254f9216ab86b932a109d9c947be69e137e2d84c2bd8f80917a04cfe446a1",
+      "sha": "82b8988e7ab033e3e9c6efe97cb0a15e54186b311a4928754dc2a41e4493ce95",
       "ereignisse": [
         {
           "code": 1010,
@@ -16431,7 +16533,7 @@
       ]
     },
     "BS-GR-19.1517": {
-      "sha": "fc93d142396f8a020c13c69e4f046d8283cf9a2c54c055c996f969dc49d2d593",
+      "sha": "b474e1d42143e7b70cf0b31bd8eebaef578bd4d434b7ee5bdfca6e77c7e60701",
       "ereignisse": [
         {
           "code": 1010,
@@ -16472,7 +16574,7 @@
       ]
     },
     "BS-GR-19.0843": {
-      "sha": "a7bc751c54e31db3070a51f7e61b7fc4fa20006082107a7f5c8b8cf5e7ac8a7f",
+      "sha": "8a6d3bd4cf823d59d4c14612c28b5c1bef8470359ae377ba14505faf8b5d1bcc",
       "ereignisse": [
         {
           "code": 1010,
@@ -16499,7 +16601,7 @@
       ]
     },
     "BS-GR-18.0206": {
-      "sha": "366063ab3389ad7f3b3a5912c8a0289dcb2e79a5ca63c3a6271afc924051a6f9",
+      "sha": "2b260c3646d79aa939a6c88368dd232fdcfeca5a56fc40ce3ca8990ccbde9c1d",
       "ereignisse": [
         {
           "code": 1010,
@@ -16540,7 +16642,7 @@
       ]
     },
     "BS-GR-18.1625": {
-      "sha": "42950f9e7c09116c43217ced6c272548fbd9746646ca0fb1f8f67b1b49eae757",
+      "sha": "e7eeb04c59d8701d7351d322aefe6a5e8bca175a3823ee1a75c26545ea168379",
       "ereignisse": [
         {
           "code": 1020,
@@ -16581,7 +16683,7 @@
       ]
     },
     "BS-GR-18.0919": {
-      "sha": "1a4e9b45b86b131dff0f7c2ecc7e7e7cf26814c7e01251665cfd960381812480",
+      "sha": "9f6738a82f65193e4d2e48c1e027813a2616ab688f78701f74b07fd99f471210",
       "ereignisse": [
         {
           "code": 1010,
@@ -16622,7 +16724,7 @@
       ]
     },
     "BS-GR-18.0541": {
-      "sha": "8f533997ef3860ad55660493c78046e8d527598cd116cd4366bbdf0c5020a206",
+      "sha": "a71bc6f9d2a909eb8b395e55a88b88c5e512f13e0dc8fbc18390e8bead2cde92",
       "ereignisse": [
         {
           "code": 1010,
@@ -16656,7 +16758,7 @@
       ]
     },
     "BS-GR-18.0110": {
-      "sha": "b0ea5417f2a040621c1f7e582039675c203a6ae99bbca20aede1e1bf8384d976",
+      "sha": "d18040309fd0b6de242f8939af4b18c399ecc46e8f29b202e0fbc584c320f6fb",
       "ereignisse": [
         {
           "code": 1010,
@@ -16697,7 +16799,7 @@
       ]
     },
     "BS-GR-18.0111": {
-      "sha": "d5dbabe891c9dd71aa6eac71dc281b94ca006e0c982102f07d1d4b17a73722da",
+      "sha": "d1d1ae887c694b795a885e7853897b2ee7cccd2da7e5678a6fb68dc36de419c1",
       "ereignisse": [
         {
           "code": 1010,
@@ -16738,7 +16840,7 @@
       ]
     },
     "BS-GR-17.1961": {
-      "sha": "697347fffd91f496ae7acf13c98004bc02f51a9e233610116cf0f3fe50c07047",
+      "sha": "76f790a02c4987e2b08e62d014d9de4db0073d87da54f5bf0e8af67dc2b10e1c",
       "ereignisse": [
         {
           "code": 1010,
@@ -16779,7 +16881,7 @@
       ]
     },
     "BS-GR-17.0752": {
-      "sha": "3798f0119466485073ecfd9a3c3dd83748cb8623fec01eab61c9a01bb6613fb5",
+      "sha": "d7b026e377a54b18b3e2a2c88094197a47bd9ff4b8fe06536bb3d8aa412568f4",
       "ereignisse": [
         {
           "code": 1010,
@@ -16813,7 +16915,7 @@
       ]
     },
     "BS-GR-17.1203": {
-      "sha": "ad74541815377c7c05307270be8a88076f6ee32a9be8a83dfda0cc78ec1d5df9",
+      "sha": "d7ffa73d3ae39267700dfaa71482dcec12073004265efa820f60ac3e2ede2a11",
       "ereignisse": [
         {
           "code": 1010,
@@ -16847,7 +16949,7 @@
       ]
     },
     "BS-GR-17.0998": {
-      "sha": "066f43a47652f9678bb3cac5cf01432a1a14c9d55b0a144273b90d94cbddf466",
+      "sha": "858d83b33f2457ec743addda1795ea71674c5d06ca2eb11dec62b05c19b0ea4b",
       "ereignisse": [
         {
           "code": 1010,
@@ -16881,7 +16983,7 @@
       ]
     },
     "BS-GR-17.0670": {
-      "sha": "d97f336dcbbb2aa36ac08c90474ddafdd5e0a07940c5e6b1cafd3bb2d8c532e4",
+      "sha": "073d2869641bf0b97743ceceeb77d1542dbdf9925d45b7d44d2123c8008dd789",
       "ereignisse": [
         {
           "code": 1010,
@@ -16915,7 +17017,7 @@
       ]
     },
     "BS-GR-17.0347": {
-      "sha": "a7bc34e02334fd811c2fdc21fff3629b9c058d459e291c94076af865e3a2279c",
+      "sha": "4a1dba6936ac20960db5ee220aae17ef15a8a48d70a9047e6b88cdbebdd60caf",
       "ereignisse": [
         {
           "code": 1010,
@@ -16956,7 +17058,7 @@
       ]
     },
     "BS-GR-17.0067": {
-      "sha": "05efda34bcd650e0a8434cd750519e6bafe5532db076298155cfba02deaff8ff",
+      "sha": "1546e1a8541e107f424ed18c0cf36247304b093802b45788f9fc7dcb28e3129e",
       "ereignisse": [
         {
           "code": 1010,
@@ -17011,7 +17113,7 @@
       ]
     },
     "BS-GR-16.1509": {
-      "sha": "7149f60853c4722fa233ab989e9394400010734919e5ae2a60e50a559138fb38",
+      "sha": "ef677988093b5afe31a424c34887b029b006c8223d825f756905a423b32ed6f4",
       "ereignisse": [
         {
           "code": 1020,
@@ -17045,7 +17147,7 @@
       ]
     },
     "BS-GR-16.0736": {
-      "sha": "d3657955651666e8f726437b958b3831095e574f4b65541389a3388f864db24b",
+      "sha": "75dc425cf890d80c878495e8a12b08c55ff0254f94051437ba7abbba42d6b3ff",
       "ereignisse": [
         {
           "code": 1010,
@@ -17079,7 +17181,7 @@
       ]
     },
     "BS-GR-16.0479": {
-      "sha": "c2fca897247402b03ef00ec3ffb12ea81dd1ec3b16035b5a4d24b0efb74b1d90",
+      "sha": "e0f055eed99f900e72083add42a85197b132fe363106f4a38257cd3c3703e6b7",
       "ereignisse": [
         {
           "code": 1010,
@@ -17120,7 +17222,7 @@
       ]
     },
     "BS-GR-16.0252": {
-      "sha": "4052c5797c42d559af179b9e7c7ab08a92bbd2777eff8edc7e563a573e46a9d4",
+      "sha": "634ad96e47779b297d5e756b6313a87fa298de7bfc3e30d2cadd8c0dae7979e7",
       "ereignisse": [
         {
           "code": 1010,
@@ -17161,7 +17263,7 @@
       ]
     },
     "BS-GR-16.0031": {
-      "sha": "c6bf94afea523cd49d633ca3e3825163489ea8fdd42c8ca4122203d4f4d2ad5e",
+      "sha": "0364adeb2a9c6f5d6507cf4ca2e36291b91ed20105354f94effa0aad8e4a1758",
       "ereignisse": [
         {
           "code": 1010,
@@ -17202,7 +17304,7 @@
       ]
     },
     "BS-GR-15.1353": {
-      "sha": "2b6be3bace11cc20c88a6a50968eda26ea34dc99f49ef6a30b3d19873cdeb140",
+      "sha": "5aa28b0594f44a67175cafa6747e938113dca4f9e177ace1dc18a4a9dea96efe",
       "ereignisse": [
         {
           "code": 1010,
@@ -17243,7 +17345,7 @@
       ]
     },
     "BS-GR-15.1308": {
-      "sha": "7947d4ed7feda9982563dc85a94dce30155954e75d9b6cd63ca26773b4f38c69",
+      "sha": "6207f0f4aad2c6bf8823cd05eb072ee8fe887addb4d3cced472b1734e0a2e41f",
       "ereignisse": [
         {
           "code": 1010,
@@ -17284,7 +17386,7 @@
       ]
     },
     "BS-GR-15.1315": {
-      "sha": "a1139d4b6f0d411bd93e3c4df787595d1411728a0644fc3e0d76040ab9d260cf",
+      "sha": "411ffdd730aaa17f653182dba3ba3b8fd6122db2e2ce926b845d9c44cfba3e4b",
       "ereignisse": [
         {
           "code": 1010,
@@ -17325,7 +17427,7 @@
       ]
     },
     "BS-GR-15.1159": {
-      "sha": "ee4fd4e72e498b4a231ba659e2f8ad5d2710b5d700ab8d612599ba196841c946",
+      "sha": "56bab6282db3395a0d5717c8154d7d39c0eec2d2c890511e82986ebf9f4cc346",
       "ereignisse": [
         {
           "code": 1020,
@@ -17359,7 +17461,7 @@
       ]
     },
     "BS-GR-14.1792": {
-      "sha": "16533b4d7424ef9967e6882afc5f9694405a8d2c6c6e611804516ea60c429efe",
+      "sha": "10b6197647b95adee10af4ccd61715cdddf081713581cbe0441492ff60f81380",
       "ereignisse": [
         {
           "code": 1010,
@@ -17400,7 +17502,7 @@
       ]
     },
     "BS-GR-14.1864": {
-      "sha": "24c08d32daa037bf6126e96af2836146735c33383f770927746e2ab56b945d95",
+      "sha": "4ea0af2097520c6265aee2e30c4933f460f4a347d87704c64f9404b9cc389e07",
       "ereignisse": [
         {
           "code": 1010,
@@ -17434,7 +17536,7 @@
       ]
     },
     "BS-GR-14.1710": {
-      "sha": "7cca2328987041bb68627d6d3ad24f209cabe3beb18b195d5d4a44b3120ba47f",
+      "sha": "89d4a1cd1d825e6e8dc677957b426298317de51e2bcd51f32105782720078332",
       "ereignisse": [
         {
           "code": 1010,
@@ -17468,7 +17570,7 @@
       ]
     },
     "BS-GR-14.1218": {
-      "sha": "81234375889d4a878ef2400509073891f66ba94ca81bb97a064f77b2673cd2d9",
+      "sha": "d07ca7ad15dfb14d535eb7186c6362e3eb6f35fc2492e3b1e46ef3bf75383f9a",
       "ereignisse": [
         {
           "code": 1010,
@@ -17509,7 +17611,7 @@
       ]
     },
     "BS-GR-14.0923": {
-      "sha": "c75e3103f9552649ef1e8239f29bdbe1530c34a86e75dd6c33d8a2ee8bd2eb77",
+      "sha": "91f82bd6f5b0b5b817bc67aa65484afd0713b49966879a594c4a3ce51d3610a1",
       "ereignisse": [
         {
           "code": 1010,
@@ -17543,7 +17645,7 @@
       ]
     },
     "BS-GR-14.0386": {
-      "sha": "d9e3ba293096a5ead10029721dffa641e349aac086ed80be445f964f26c887dd",
+      "sha": "95c8899c6ed272edf27fbe4267fab630a6efd2dcf1bdee04973cf9d99a504dd3",
       "ereignisse": [
         {
           "code": 1010,
@@ -17584,7 +17686,7 @@
       ]
     },
     "BS-GR-13.0779": {
-      "sha": "92affaa6611d60358e4386d5c5331e7f7459da43ca1e180de15c1bd9f1626d84",
+      "sha": "ab39c3e71edb99b5b7020cd2639e5ff2a1aa15140e9ea0dacbd36c42927cf9ed",
       "ereignisse": [
         {
           "code": 1010,
@@ -17625,7 +17727,7 @@
       ]
     },
     "BS-GR-13.0303": {
-      "sha": "be991bcf62c7b9a2a4116e0ec09920ba7028d6328958dde8e9ef6e89360130eb",
+      "sha": "24425cd5b051abd36bba5e2272d5b954c01d45234550a53c5012daaa65e68bab",
       "ereignisse": [
         {
           "code": 1010,
@@ -17672,7 +17774,7 @@
       ]
     },
     "BS-GR-13.0434": {
-      "sha": "a0f320e575fb9f1d66f063908a0fc30bcfa5a5675168b30b3c7df9e77bafbad9",
+      "sha": "0f0f694a5c000719fe9437839d9f5d692ccd1254eed78eb0617251a512df9339",
       "ereignisse": [
         {
           "code": 1010,
@@ -17699,7 +17801,7 @@
       ]
     },
     "BS-GR-13.0334": {
-      "sha": "e6d24dec514ebb596813a2dd0d5935c205fc14e688b5a54cb689309c035c73be",
+      "sha": "35edb5a5e5a76d7abfdee922bb4c739f04c63fa8c298992ddaa2b5f8a994dea9",
       "ereignisse": [
         {
           "code": 1010,
@@ -17740,7 +17842,7 @@
       ]
     },
     "BS-GR-12.2084": {
-      "sha": "764c926411946fc808588c33b63808331ab26fff466c2d04a50e41e8a9176f5e",
+      "sha": "7b6d6d5c01d7204208b477ae8796303b125361504110fb5b43f66c817f37b799",
       "ereignisse": [
         {
           "code": 1010,
@@ -17780,7 +17882,7 @@
       ]
     },
     "BS-GR-12.2005": {
-      "sha": "6761ee6f5fdece25a836f50334e4b3898771e8a83bfdfe1fd2f89c2c146782cb",
+      "sha": "bb27c63a5f478f1a28a6f0363ed2bcd4d12b63e9774b5cf223609732e59d3c22",
       "ereignisse": [
         {
           "code": 1010,
@@ -17814,7 +17916,7 @@
       ]
     },
     "BS-GR-12.1414": {
-      "sha": "5d0be156af8c2fedc3785fbea79fdd5514e4ce62d94f7a1b96795fc001d29c49",
+      "sha": "27e86b4b9dc386581cfa8581263ed655926f1beb9075adb7f71a7c5d384cc534",
       "ereignisse": [
         {
           "code": 1010,
@@ -17848,7 +17950,7 @@
       ]
     },
     "BS-GR-12.0895": {
-      "sha": "fbc6682a78611aaa2f8ae649a52a14e634151410aa0159b19393e9e3ee270dfc",
+      "sha": "f39d21d1267912a49aa01808deef480bf3974fc7f154f6868251944cbd2cfd38",
       "ereignisse": [
         {
           "code": 1010,
@@ -17882,7 +17984,7 @@
       ]
     },
     "BS-GR-12.0652": {
-      "sha": "38ce135224bef1b58a8c437705c2ab99a5415650bd544748c465760b49e171d5",
+      "sha": "ceed1a0dc42fd7623ec23d6893b7f6f3ea514dd67eb945d378c51ca0ad4a8018",
       "ereignisse": [
         {
           "code": 1010,
@@ -17923,7 +18025,7 @@
       ]
     },
     "BS-GR-12.0697": {
-      "sha": "c86ec73c7b663fe928712004399c4f02a85f4cfbbce6b9ef1fb2682dc0eec8e5",
+      "sha": "859e0d87679de1fef2bcaeaf5c0cef6f283af51d383e89ccadb7303668703f2c",
       "ereignisse": [
         {
           "code": 1010,
@@ -17957,7 +18059,7 @@
       ]
     },
     "BS-GR-12.0472": {
-      "sha": "ea975289d5ec929c36747441b5674694653860b5ebc63423bb85cedcaf39ec98",
+      "sha": "cb453a69270afeff87557a3ce8e683ce915f71916e3b5de9189f78ae66a6cd87",
       "ereignisse": [
         {
           "code": 1010,
@@ -17998,7 +18100,7 @@
       ]
     },
     "BS-GR-12.0199": {
-      "sha": "d4803eec1032db6d401d5143a089292ec9a67a7ed700ac4ec964f5277065ae32",
+      "sha": "ccaab992e5b5d4f62129d9ad9537dc358e4ec189a5050eb87dc0b238424e1fa1",
       "ereignisse": [
         {
           "code": 1010,
@@ -18032,7 +18134,7 @@
       ]
     },
     "BS-GR-11.1996": {
-      "sha": "26b0d96ee21ce613a23e490a5cb9b9a5d62459086a268d6ddcf50e2ad5c3783d",
+      "sha": "6ab0797ab82b937f87582f78ccef6e62280f5dec6a0941968578d29bbe9a8ac0",
       "ereignisse": [
         {
           "code": 1010,
@@ -18073,7 +18175,7 @@
       ]
     },
     "BS-GR-11.1520": {
-      "sha": "cef87ade79163ad2b7f42f104c51d8a2dff680bfc3034dbe13953da9d321a3ca",
+      "sha": "3a47d9d95cb03090d6a5ab22caebd863f0524b328cc7d2cf2b2350b1eb8b8013",
       "ereignisse": [
         {
           "code": 1010,
@@ -18114,7 +18216,7 @@
       ]
     },
     "BS-GR-11.1273": {
-      "sha": "dfb4533206165402d12e0f29ec139d768df6b915645b3553e8a7982b3d87b646",
+      "sha": "da4459d682932d31512ccfb2cc687692b3b974a497d8bd373a57ba10c7ce5ad5",
       "ereignisse": [
         {
           "code": 1010,
@@ -18155,7 +18257,7 @@
       ]
     },
     "BS-GR-11.0152": {
-      "sha": "1ecf3ba08fdbdda64cc3c53a1d440857e02351fd8781821320aee059ace99d1f",
+      "sha": "8016dd9e4153f40bd737f4997849eb5b112745591d51e9c705ea02a225f27f8a",
       "ereignisse": [
         {
           "code": 1010,
@@ -18189,7 +18291,7 @@
       ]
     },
     "BS-GR-10.1642": {
-      "sha": "2074cd4f0a610a8a8128d2003a8dfe052b7e10948f2c17b5919a81895d038e31",
+      "sha": "d4ee56cc104cccd786434ad134ba35cf33477f5a91d3f62943b98427f09f42c5",
       "ereignisse": [
         {
           "code": 1010,
@@ -18230,7 +18332,7 @@
       ]
     },
     "BS-GR-10.1600": {
-      "sha": "423f6a7e7eabf9fd8f9cad36fbe0e19a060a8f8d1d14d0e946d13e6cb2f31818",
+      "sha": "9aa1bf9e7111fa59925c8a25e45bca218c891cf840270308f1df204f3aa5499a",
       "ereignisse": [
         {
           "code": 1010,
@@ -18271,7 +18373,7 @@
       ]
     },
     "BS-GR-10.1162": {
-      "sha": "619d9c07dfa24be02dccfb0ad10bb70a22fdf319cc3a13e29698def3798a8277",
+      "sha": "2b71c1f5b3b15b66a2b8acd11fa5e749b8376d62381a904e5472092d661455a9",
       "ereignisse": [
         {
           "code": 1010,
@@ -18305,7 +18407,7 @@
       ]
     },
     "BS-GR-10.0902": {
-      "sha": "d8c9934f928b7e4ff68b5d365ec6e5a5a0477bbfc1b849e7d8b59a58a4ebf238",
+      "sha": "10e01c1bdc5d5e3afa968cdfdd4807c90d8ce5e3839ec49fdf19f0214ec4b510",
       "ereignisse": [
         {
           "code": 1010,
@@ -18346,7 +18448,7 @@
       ]
     },
     "BS-GR-10.0197": {
-      "sha": "9dd28383886d434b5b9041a9367a9ba5cb441f27e2a2c5dd4f692fc2c10b1a62",
+      "sha": "e0358c2167aade2a7594a9b0b0a5a66f2827bb93c41f9bb6029302b79c803662",
       "ereignisse": [
         {
           "code": 1010,
@@ -18387,7 +18489,7 @@
       ]
     },
     "BS-GR-09.0594": {
-      "sha": "424aaa27746ba313107f70870d17bbecbdd0773ec4c95bc3ef5d2a9aaf3aa39c",
+      "sha": "e6e7e4e1ad1b94673877e75d7208c151a9e96771908caf226288b81a28543262",
       "ereignisse": [
         {
           "code": 1010,
@@ -18428,7 +18530,7 @@
       ]
     },
     "BS-GR-08.1776": {
-      "sha": "750f38e093441ab1f804bf20004a83d7268a15358d2a796fef54e54cb34a9519",
+      "sha": "f2f2a23bb9738f2717f6b6da52590571fcd979158851c7dd56d3e2cbb4a25185",
       "ereignisse": [
         {
           "code": 1010,
@@ -18462,7 +18564,7 @@
       ]
     },
     "BS-GR-08.1828": {
-      "sha": "5a819733b6d1e1012df3ad1d2f6a73cb3c4ce3fe08827baf23e15a9905e3802a",
+      "sha": "2466ce6aa8a6fd8552e093b171e6b1c265f5861633f162d35be22fcb9d6ec058",
       "ereignisse": [
         {
           "code": 1010,
@@ -18496,7 +18598,7 @@
       ]
     },
     "BS-GR-07.1956": {
-      "sha": "701f49f17c50281f1a86b4414241cb918fe1dfb515265abd834f3d2beb7cd7aa",
+      "sha": "e080a0861757e1ac08c7994186fe5f780379427e1effc78d93f91d5eb8438e2a",
       "ereignisse": [
         {
           "code": 1010,
@@ -18537,7 +18639,7 @@
       ]
     },
     "BS-GR-08.0948": {
-      "sha": "40202579b347d0f18400abcc2e9e39d683b4f6df94b7d5b928fd1bba57db8a5e",
+      "sha": "292314498c1eff23cdd760a5f70451a6c467f9d12a666d541c28d0acc2982d4a",
       "ereignisse": [
         {
           "code": 1010,
@@ -18578,7 +18680,7 @@
       ]
     },
     "BS-GR-06.1706": {
-      "sha": "618ecd43ef1373d1c30fe9913cf1cd1e42ddee5cc5ae0e40bb2f357784aa16a0",
+      "sha": "59089b129157ca49d57864a316de6d53fee7a692ced22396e458cd1356b69b35",
       "ereignisse": [
         {
           "code": 1010,
@@ -18633,7 +18735,7 @@
       ]
     },
     "BS-GR-07.0128": {
-      "sha": "39380ce5196f5dad1ceb6fbc4d83793b886fa2211ec5205f50f94177bdcfecb3",
+      "sha": "7e7d0648ac0f397492d7c1eea8516b82ffadab54cbb698f281ad8fa000b9028f",
       "ereignisse": [
         {
           "code": 1010,
@@ -18674,7 +18776,7 @@
       ]
     },
     "BS-GR-07.0972": {
-      "sha": "3db0a8457cba6e03676b9bdf40713e53696046c497a79913b0eb47dde951cc9b",
+      "sha": "4d75e6153b984c125a00493bbb07b477d7e293a0c767ca978755192c61b8d2f5",
       "ereignisse": [
         {
           "code": 1010,
@@ -18701,7 +18803,7 @@
       ]
     },
     "BS-GR-07.0904": {
-      "sha": "df10e976945c790f101be2421d2b0814b0f3242ae53459b2556c860b7d2da2d2",
+      "sha": "8f3561c618cb038e6fcea2e43ac85f71f72a720f7e3dbe12eba1d4bdf665c1d9",
       "ereignisse": [
         {
           "code": 1010,
@@ -18728,7 +18830,7 @@
       ]
     },
     "BS-GR-06.1970": {
-      "sha": "a3f9ec2b28c18099308e8af76a405fc8d60e0305da3bb6aa8f0efa9bbc28380a",
+      "sha": "f61537b8a490d03e81619c9cf44ada01b14f9808948e947b2fd35be7f4a9dab8",
       "ereignisse": [
         {
           "code": 1010,
@@ -18769,7 +18871,7 @@
       ]
     },
     "BS-GR-05.1156": {
-      "sha": "29b06054cdba63c198bac6a7cb4abad049267d0cf9758c0e12b8d3f058b79099",
+      "sha": "33ffe26c2ea0f88dd94edf887ad0af878c37c01b6a1f95c9da00dedfc4b5815a",
       "ereignisse": [
         {
           "code": 1010,
@@ -18803,7 +18905,7 @@
       ]
     },
     "BS-GR-05.0699": {
-      "sha": "20b79892bebd19e1552d5670f99f2276819a4873ebe72024cec4b3c1ed6db9ca",
+      "sha": "ca94c25706c5a7b2c920b9149e23d29d19ca959884d5b020d69705f68d728d69",
       "ereignisse": [
         {
           "code": 1010,
@@ -18858,7 +18960,7 @@
       ]
     },
     "BS-GR-05.1161": {
-      "sha": "b81c2e880b44e3245a065eab6009f1e133aba6e7cae1383c7295482891b0ca33",
+      "sha": "203353265fea67964a3300b77321dcf1374fc211b7ee3e01878f2f85b84dd349",
       "ereignisse": [
         {
           "code": 1010,
@@ -18899,7 +19001,7 @@
       ]
     },
     "BS-GR-05.8376": {
-      "sha": "7878e7387e488983863180041014fa132538cbafe32ad66fce031e8a8e21eb1f",
+      "sha": "83221094fee8fd5b0742c1924266036de7d022a9163c44ab497ae8a9b4656c3e",
       "ereignisse": [
         {
           "code": 1050,
@@ -18926,7 +19028,7 @@
       ]
     },
     "BS-GR-04.0683": {
-      "sha": "0d70ea5f321d42e2fb9baf789508219b74ae785254df9e2b4d53ffd6ed5817ae",
+      "sha": "c91f21f0da03c7f89cb5aebc61cb13929af48d974ab16f6d70633d947a212210",
       "ereignisse": [
         {
           "code": 1010,
@@ -18960,7 +19062,7 @@
       ]
     },
     "BS-GR-04.2014": {
-      "sha": "818b72806053a2e2874d18800d8773cb0d50ed9a3c2bf6c8a67242730cce9593",
+      "sha": "c040f8abad284a9d915eb401e15328621739471161cda47b765726dc359e5b88",
       "ereignisse": [
         {
           "code": 1010,
@@ -18987,7 +19089,7 @@
       ]
     },
     "BS-GR-04.8107": {
-      "sha": "953c002ddf93a2f487dc96c811c752e4de3054a28cadfce31384783a5801683d",
+      "sha": "116f395d4b1486ffe84759da70538b27f8a0fb4a5de428cdaf927a524d94d131",
       "ereignisse": [
         {
           "code": 1030,
@@ -19027,7 +19129,7 @@
       ]
     },
     "BS-GR-03.2068": {
-      "sha": "832c48dcf4584665d089d8d5583846ea1419b5700cd8dbd9ef98e765c689e161",
+      "sha": "ef370d8a8f3e624f6c9060a8da0831f6c25d599339a73882606cf6b0a0d9a4c5",
       "ereignisse": [
         {
           "code": 1050,
@@ -19109,7 +19211,7 @@
       ]
     },
     "BS-GR-03.0728": {
-      "sha": "5180c20ac55ca95ff257c7f0c13a85cc712cf5ab72ace076064d24702d25fbc5",
+      "sha": "a37f5c14d17fc98bc31df516ffc68621d1ddb1f4a068d17968266487391cbbbb",
       "ereignisse": [
         {
           "code": 1010,
@@ -19150,7 +19252,7 @@
       ]
     },
     "BS-GR-04.0801": {
-      "sha": "198cea9130c29a438073980f7e3a7d76096ca7c9303a1552e2d1d13389bea7d4",
+      "sha": "15b416be5e0c21fbab2f6ca92ecca0c4475c41dbeb9f313d4bab5d87b16b65d8",
       "ereignisse": [
         {
           "code": 1050,
@@ -19170,7 +19272,7 @@
       ]
     },
     "BS-GR-04.0869": {
-      "sha": "54a11bbc1ea469a3d4d12dbc0c623b7a2a55feaeedd07a677735ba3908ef0a9a",
+      "sha": "fa56d745795c9883aa7b8fbd01c29e64c8d824ba9c0c642039c49852d74acdbd",
       "ereignisse": [
         {
           "code": 1050,
@@ -19203,7 +19305,7 @@
       ]
     },
     "BS-GR-04.0707": {
-      "sha": "44b9e8e24d025df663f96b7fd5baef56f7df6421cab17d903921f8c1b10d487e",
+      "sha": "66190266b31941590a2ac27da98fa1f48e102681fd0bfe4a2ba920f72a2dc3f2",
       "ereignisse": [
         {
           "code": 1010,
@@ -19244,7 +19346,7 @@
       ]
     },
     "BS-GR-03.1945": {
-      "sha": "fa1c5a445c7d18e54f14dad4115431bd083a3b7a27df743bd20ca7578bdf3993",
+      "sha": "e41384df9093ef831d45d420d09453140eaeae880a1d556d6e1e22e9a8940d8c",
       "ereignisse": [
         {
           "code": 1050,
@@ -19278,7 +19380,7 @@
       ]
     },
     "BS-GR-03.1560": {
-      "sha": "f4f8ba87d20e4adaf06760df85cf5de9e89ec3611d2ab54a1db8a38beab9c5a9",
+      "sha": "13226cc47972562582a19b496dd1f260dfe0a30a8ced42740821b5b45ef5fdb8",
       "ereignisse": [
         {
           "code": 1050,
@@ -19305,7 +19407,7 @@
       ]
     },
     "BS-GR-03.1858": {
-      "sha": "397368297e8ce83dd064a2a1eff45cc0d76ce14aa27e2f3d7bd85ba8c3ff2929",
+      "sha": "6f3b06167f713a505d0a550f69630de23f4c5f36284ed92df94102da74e16af2",
       "ereignisse": [
         {
           "code": 1050,
@@ -19332,7 +19434,7 @@
       ]
     },
     "BS-GR-03.1561": {
-      "sha": "58b8909208ddacfa035d7bc4b065bcc225ca4ac84ec3b26de5911f02e629616b",
+      "sha": "f108252e94fa2bd18d5ef59f93ed4782acc653879c88690f48281f2fa0ed9751",
       "ereignisse": [
         {
           "code": 1050,
@@ -19359,7 +19461,7 @@
       ]
     },
     "BS-GR-03.1361": {
-      "sha": "4b151af46c9641df193a67a39884434fe5b088f79314b9b7c5873bc78db16b1c",
+      "sha": "58a566f46411820e3bfcc7470f9cab2f613b880139cafe6ef546cd4b866383dc",
       "ereignisse": [
         {
           "code": 1050,
@@ -19386,7 +19488,7 @@
       ]
     },
     "BS-GR-03.0267": {
-      "sha": "db0c8d7bb4aefbca5b7e7c2bba813582d5435128eceed7d58fd0281188349f41",
+      "sha": "292dfcc46b6d662bc253be198e393a79f152e7c2451ba092370f50eb3f91c119",
       "ereignisse": [
         {
           "code": 1050,
@@ -19413,7 +19515,7 @@
       ]
     },
     "BS-GR-02.2030": {
-      "sha": "166f4e5422765f6ef96edf2eefd0a5cb8c55fd6355ef69526de0e093da43579d",
+      "sha": "cef621eae06014cfa8c280728b5f394b0f7731439e6a98428ead73b2f30f962c",
       "ereignisse": [
         {
           "code": 1050,
@@ -19440,7 +19542,7 @@
       ]
     },
     "BS-GR-02.2427": {
-      "sha": "f96a7bfe4dcad85c73e585f342c2e057acb7c2c1c773f91225327701af40d3f0",
+      "sha": "7032d0d4671d9dfee128ba7156cdfe362488162cf3f79fb2103284523cdf1415",
       "ereignisse": [
         {
           "code": 1010,
@@ -19495,7 +19597,7 @@
       ]
     },
     "BS-GR-02.0403": {
-      "sha": "20271995fb2044507ed04b06b8cc81114cfb796eec6adba63fa9f88c02c3c1f9",
+      "sha": "c69b3821bc319f34e50e2327ad3174ffddff67f9e1c1e3a12ac36b6c1fe8615b",
       "ereignisse": [
         {
           "code": 1010,
@@ -19528,7 +19630,7 @@
       ]
     },
     "BS-GR-01.0353": {
-      "sha": "a88f51760e0b302bccb7a364eaad768ba5c0e561c2935e9b8edbd1520e247fa0",
+      "sha": "058052dd350ae25d3a43e4fea178be15944f64b65109f14ea8b5fa016d83617d",
       "ereignisse": [
         {
           "code": 1010,
@@ -19561,7 +19663,7 @@
       ]
     },
     "BS-GR-01.0221": {
-      "sha": "94a2ad873a48b7946681e4df0318aa0fe70980d42ff48151b98524385030b148",
+      "sha": "2c12167e04413ea0134e9755e52e18564884e1df7d386b3523e1a3711ca1c905",
       "ereignisse": [
         {
           "code": 1010,
@@ -19600,7 +19702,7 @@
       ]
     },
     "BS-GR-96.1713": {
-      "sha": "82d7867327fac8f9af3fa53ef97551873e10a1861876947592c0490851ca9897",
+      "sha": "1d4ce1c756648d6d8ef1aa9628ebe0209648d95370a16f61de21997be41cb704",
       "ereignisse": [
         {
           "code": 1010,
@@ -19626,7 +19728,7 @@
       ]
     },
     "BS-GR-93.1135": {
-      "sha": "8c9c6545f6747d291bd006d72ae74834c686232b7ed788e148adb578514d5313",
+      "sha": "00100bdbab3252af6a8890797beec84b9cf97f2505566d01be68fef3b5123186",
       "bsKanten": [
         {
           "erlass": "BS-211.100",
@@ -19637,7 +19739,7 @@
       ]
     },
     "BS-GR-93.1938": {
-      "sha": "83287c8d7b5348533bb200d363e8c3788332a23f4a7a725e2bc6084c9345f65c",
+      "sha": "9e9a0f6c8b0ead6666c0b2ae19300c46574806e052fd2fbdfb7ccf7ec187980c",
       "bsKanten": [
         {
           "erlass": "BS-230.900",
@@ -19648,7 +19750,7 @@
       ]
     },
     "BS-GR-85.0123": {
-      "sha": "ca18755cf673e999ef52557f32b010b3f4d7eba2a51fb13e797ce3a43841b50b",
+      "sha": "e1d73a5eda946aca7b3bc32688f288c183429eac45e23e8928e5e3bae2574384",
       "bsKanten": [
         {
           "erlass": "BS-650.500",
