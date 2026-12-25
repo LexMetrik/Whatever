@@ -192,7 +192,7 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
     // JdP↔TA blieben modus ('liste') und wahlIdx identisch — der Effect
     // feuerte nicht und das Schema behielt die sachlich unzuständige Stelle.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kanton, typ, modus, stellenKey, wahlIdx, amtZeilen, amtUrl, zhKreise, kreisIdx, glgOhneStelle]);
+  }, [kanton, typ, modus, stellenKey, erbrechtlichVorgabe, wahlIdx, amtZeilen, amtUrl, zhKreise, kreisIdx, glgOhneStelle]);
 
   if (!recherche) return null;
   const a = recherche.aufloesung;
@@ -355,7 +355,7 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
                 : !paritaetisch && aufloesbar && !(kanton === 'VD' && !vdStufe) && !(kanton === 'SO' && soGleicheGemeinde !== false)
                 ? ' — oder oben PLZ/Gemeinde eingeben für die automatische Zuordnung.'
                 : streitwertCHF === null && typ === 'ordentlich' && (kanton === 'VD' || kanton === 'TI' || (kanton === 'VS' && arbeitsrechtlich))
-                  ? ' — die Stelle hängt vom Streitwert ab: zuerst im Schritt «Rechtsbegehren» den Betrag erfassen, dann hier PLZ/Gemeinde eingeben; sonst Adresse dort entnehmen und unten von Hand erfassen.'
+                  ? ' — die Stelle hängt vom Streitwert ab: zuerst den Betrag erfassen (bei «Übrige Zivilsache» in diesem Schritt, sonst im Schritt «Rechtsbegehren»), dann hier PLZ/Gemeinde eingeben; ohne Betrag Adresse dort entnehmen und unten von Hand erfassen.'
                   : ' — Adresse dort entnehmen und unten von Hand erfassen.'}
             </p>
           )}
