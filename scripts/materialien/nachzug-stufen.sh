@@ -14,7 +14,8 @@
 #   check:materialien-netz → je driftender Quelle materialien:snapshot + materialien →
 #   materialien:kaskade --ohne-revisionen → Pfad-Wache → Rauschschutz (angehängte dok-Zeilen).
 #   Vorprüfung vor jedem Netz-Abruf: offener Nachzug-PR ⇒ kein Abruf, status=keine, Alter des PR im
-#   Störungs-Zettel (rot, wenn auch der Rot-Zettel offen ist). Ein geschlossener, nicht gemergter Nachzug-PR gibt frei.
+#   Störungs-Zettel (rot, wenn auch der Rot-Zettel offen ist). Ein geschlossener, nicht gemergter
+#   Nachzug-PR gibt frei.
 #   status=keine     → nichts zu tun, nur Datumsstempel oder Quelle gestört: kein PR.
 #   status=anfuegung → nur neue Dokumente oder geänderter offener Rest: normaler PR.
 #   status=pruefen   → Dokument geändert, entlistet oder wieder gelistet: PR als ENTWURF.

@@ -8,7 +8,8 @@
 // im Störungs-Zettel, Exit 0 — bei offenem Rot-Zettel Exit 1. Ohne AUSLOESER (Handlauf) entfällt sie.
 // RUECKSTELLUNG + Auslöser `schedule` ⇒ nur ein kurzer ESTV-MWST-Versuch (nachzug.ts Kopf Ziff. 9).
 // Ausgaben auf stdout und nach $GITHUB_OUTPUT: status, quellen, rot=<Grund|''>, zettel=<netzZettelAktion>,
-// netzzettel, stoerung, ergebnis=echt|'', rotzettel, rueckstellung, mwst=begonnen|widerspruch|geladen|'' (für zettel-rot). Der Workflow pflegt die Zettel;
+// netzzettel, stoerung, ergebnis=echt|'', rotzettel, rueckstellung, mwst=begonnen|widerspruch|geladen|''
+// (Grundlage der Rückstellung, nachzug-stufen.sh zettel-rot). Der Workflow pflegt die Zettel;
 // PR-Text nach $NACHZUG_TMP/pr-body.md (Default .gate/materialien-nachzug, gitignoriert).
 // Exit 1 = Werkzeugfehler (Lauf rot). Drift, Hinweise und «nichts zu tun» = Exit 0.
 // KEIN lokaler Voll-Lauf nötig, um die Logik zu prüfen: src/tests/materialien-nachzug.test.ts.
