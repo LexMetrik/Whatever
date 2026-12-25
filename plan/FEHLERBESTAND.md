@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 113 | 24 | 0 | 137 |
+| 5 Rechner und Vorlagen | 112 | 24 | 0 | 136 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 38 | 39 |
-| **gesamt** | **258** | **112** | **38** | **408** |
+| **gesamt** | **257** | **112** | **38** | **407** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -223,7 +223,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (137 Zeilen)
+## 5 · Rechner und Vorlagen (136 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -299,7 +299,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-74 | R | Vorlage Kündigung durch Arbeitnehmer erfasst keine Sperrereignisse: verlängerte Probezeit zeigt ordentliche statt 7-Tage-Frist; Altentwürfe ohne Arbeitstage-Warnung | localStorage AG-Vorlage | ja | – | 2026-09-25-vorlage-kuendigung-durch-arbeitnehmer-erfasst-keine-sperrere |
 | RV-75 | R | VwVG-Regime ohne Stillstandsnähe-Warnung (David-Frage oder Recherche-Posten) | Art. 20 Abs. 3 / 22a VwVG | ja | ja (wartet auf David) | 2026-09-25-vwvg-regime-art-20-abs-3-22a-vwvg-stillstandsnaehe-warnung-f |
 | RV-76 | R | Werkvertrag: Disclaimer/PDF-Banner und «gilt als genehmigt» nennen Normen unvollständig | Art. 367 Abs. 1bis, 370 Abs. 4 OR | ja | – | 2026-09-25-werkvertrag-normzitate-unvollstaendig-disclaimer-pdf-banner |
-| RV-77 | R | Werkvertrag-Vorlage nennt 2 J. statt 5 J. für Pläne; Gewährleistungs-Rechner kennt lit. b nicht | Art. 371 Abs. 2 OR | ja | – | 2026-09-25-werkvertrag-plaene-lit-b-verjaehren-5-j-vorlage-nennt-2-j |
 | RV-78 | R | Zuständigkeit: Adressen kantonaler Jugendstrafbehörden fehlen | JStPO | ja | – | 2026-09-25-zustaendigkeit-adressen-kantonaler-jugendstrafbehoerden-fehl |
 | RV-79 | R | Zuständigkeit Z1-04: Zwischenentscheide Status «zulässig» trotz Art. 92/93 BGG (Frage «offen?») | Z1-04 | ja | – | 2026-09-25-zustaendigkeit-z1-04-zwischenentscheide-status-zulaessig-tro |
 | RV-80 | R | S3d-a: verzugszins.ts:227-234 Zwischenrundung ±5 Rp (BEFUNDLISTE Z. 532, S3d) — verwandt RL-57 (round2), aber die Stelle ist dort nicht benannt | Verzugszins | erledigt RECHTSLOGIK (PR folgt) | – | kein Posten; Projektordner pruefung-rechtslogik-2026-09-23/BEFUNDLISTE · Nachtrag 10.10.: seit 5.10. Posten 2026-10-05-verzugszins-zwischenrundung-s3d-a |
