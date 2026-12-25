@@ -1337,8 +1337,8 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
     expect(vergleich('erstinstanz', 'summarisch').map((v) => v.slice(0, 2))).toEqual(['UR', 'GL', 'BS', 'BL', 'SH', 'TG', 'VS', 'VS']);
     // DEKLARIERTE ÄNDERUNG (RV-131, 25.12.2026, §6.3): VS nennt die Ansätze ohne Endurteil (Art. 18, 34 LTar) und in SchKG-Sachen (Art. 33 LTar).
     expect(uebrige(vergleich('erstinstanz', 'summarisch'))).toEqual([UR_SUMM,
-      'VS, Gerichtskosten im summarischen Verfahren: Der ausgewiesene Rahmen gilt, wenn das Verfahren mit einem Endurteil endet (Art. 16 Abs. 3 LTar); sonst gilt 90–4800 (Art. 18 LTar).',
-      'VS, Parteientschädigung im summarischen Verfahren: Der ausgewiesene Rahmen gilt, wenn das Verfahren mit einem Endurteil endet (Art. 32 Abs. 2 LTar); sonst gilt 1100–11 000 (Art. 34 LTar). In Betreibungs- und Konkurssachen gilt 250–3300 (Art. 33 LTar); im ausgewiesenen Rahmen ist das nicht berücksichtigt.']);
+      'VS, Gerichtskosten im summarischen Verfahren: Ausgewiesen ist der gemeinsame Rahmen zweier Ansätze. Endet das Verfahren mit einem Endurteil, gilt bei diesem Streitwert 1800–6000 (Art. 16 LTar), sonst 90–4800 (Art. 18 LTar).',
+      'VS, Parteientschädigung im summarischen Verfahren: Ausgewiesen ist der gemeinsame Rahmen dreier Ansätze. Endet das Verfahren mit einem Endurteil, gilt bei diesem Streitwert 5800–8200 (Art. 32 LTar), sonst 1100–11 000 (Art. 34 LTar); in Betreibungs- und Konkurssachen gilt 250–3300 (Art. 33 LTar).']);
     // DEKLARIERTE ÄNDERUNG (RV-22 Teil b, 24.12.2026, §6.3): BE, SZ, AR, SG und GR haben seither eigene Rechtsmittel-Tarife
     // mit Vermerk; die Vermerke UR und OW bleiben wortgleich. DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): VS kommt dazu (Art. 19, 35 LTar).
     const zusammen = (kt: string, posten: string, norm: string) => `${kt}, ${posten} im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen von Berufung und Beschwerde zusammen (${norm}).`;

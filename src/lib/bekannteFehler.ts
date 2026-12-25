@@ -41,7 +41,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-82', text: '«Weitere Geschäftsarten» FR, VD, VS, JU, NE nicht abgebildet.' },
   ],
   prozesskosten: [
-    STAFFEL,
     { fb: 'RV-22', text: 'FR, TI, VD, NE, GE und JU, vereinfachtes und summarisches Verfahren sowie Rechtsmittel: Der Rechner nimmt dort einen Faktor auf den ordentlichen Tarif; die eigenen kantonalen Ansätze sind noch nicht eingebaut. Die übrigen Kantone sind auf eigene Tarife nachgeprüft.' },
   ],
   streitwert: [

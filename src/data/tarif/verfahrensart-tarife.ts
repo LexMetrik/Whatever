@@ -796,19 +796,22 @@ const vsPeRechtsmittel = (vf: Verfahren): TarifPaar => ({
 });
 const vsHonorarVermerk = (sw: number) => (sw > 1000000 ? `VS, Parteientschädigung über 1 000 000 Streitwert: Das Gesetz nennt 3,3 % des Streitwerts, höchstens 140 000 (Art. 32 Abs. 1 LTar); das sind hier ${vsSatz(sw)}. Ausgewiesen ist der Rahmen, von dem das Kantonsgericht ausgeht: 33 000–140 000.` : undefined);
 const vsRechtsmittel = (vf: Verfahren): EigenerTarif => ({ gerichtskosten: vsGkRechtsmittel(vf), parteientschaedigung: vsPeRechtsmittel(vf), vermerkAufKarte: true });
-/** Mit Streitwert ausgewiesen: die Tabellen für den Fall mit Endurteil; die Ansätze ohne Endurteil nennt der Vermerk. */
+/** Mit Streitwert ausgewiesen: gemeinsamer Rahmen der Ansätze mit Endurteil (Art. 16 Abs. 3, 32 Abs. 2), ohne Endurteil
+ *  (Art. 18, 34) und beim Honorar in SchKG-Sachen (Art. 33); welcher gilt, weiss der Rechner nicht. */
+const VS_PE_SCHKG_ERSTE = rahmen(250, 3300); // Art. 33
 const vsSummarisch: EigenerTarif = {
   gerichtskosten: {
-    vermoegensrechtlich: mitHinweis(GERICHTSKOSTEN.VS, SCHKG_ERSTE),
+    vermoegensrechtlich: { ...mitHinweis(GERICHTSKOSTEN.VS, SCHKG_ERSTE), artikel: 'Art. 16 und 18', regel: huelle(rahmenregel(GERICHTSKOSTEN.VS), alsStaffel(VS_GK_SUMMARISCH)), verifiziert: 'recherche' },
     nichtVermoegensrechtlich: tarif(GERICHTSKOSTEN_NV.VS, 'Art. 18', VS_GK_SUMMARISCH, `Gilt im summarischen Verfahren. ${VS_VERDOPPELUNG} ${SCHKG_ERSTE}`),
-    vermerk: (sw) => (sw > 0 ? `VS, Gerichtskosten im summarischen Verfahren: Der ausgewiesene Rahmen gilt, wenn das Verfahren mit einem Endurteil endet (Art. 16 Abs. 3 LTar); sonst gilt ${rahmenText(VS_GK_SUMMARISCH)} (Art. 18 LTar).` : undefined),
+    vermerk: (sw) => (sw > 0 ? `VS, Gerichtskosten im summarischen Verfahren: Ausgewiesen ist der gemeinsame Rahmen zweier Ansätze. Endet das Verfahren mit einem Endurteil, gilt bei diesem Streitwert ${vsRahmenBei(rahmenregel(GERICHTSKOSTEN.VS), sw)} (Art. 16 LTar), sonst ${rahmenText(VS_GK_SUMMARISCH)} (Art. 18 LTar).` : undefined),
   },
   parteientschaedigung: {
-    vermoegensrechtlich: mitHinweis(PARTEIENTSCHAEDIGUNG.VS, `Im summarischen Verfahren gelten diese Ansätze, wenn es mit einem Endurteil endet (Art. 32 Abs. 2); sonst gilt ${rahmenText(rahmenregel(PARTEIENTSCHAEDIGUNG_NV.VS))} (Art. 34).`),
+    vermoegensrechtlich: { ...mitHinweis(PARTEIENTSCHAEDIGUNG.VS, `Im summarischen Verfahren gelten diese Ansätze nur, wenn es mit einem Endurteil endet (Art. 32 Abs. 2); sonst gilt ${rahmenText(rahmenregel(PARTEIENTSCHAEDIGUNG_NV.VS))} (Art. 34).`), artikel: 'Art. 32–34 (i.V.m. Art. 27)', regel: huelle(huelle(rahmenregel(PARTEIENTSCHAEDIGUNG.VS), alsStaffel(rahmenregel(PARTEIENTSCHAEDIGUNG_NV.VS))), alsStaffel(VS_PE_SCHKG_ERSTE)), verifiziert: 'recherche' },
     nichtVermoegensrechtlich: PARTEIENTSCHAEDIGUNG_NV.VS,
-    vermerk: (sw) => satz('VS, Parteientschädigung im summarischen Verfahren:',
-      sw > 0 && `Der ausgewiesene Rahmen gilt, wenn das Verfahren mit einem Endurteil endet (Art. 32 Abs. 2 LTar); sonst gilt ${rahmenText(rahmenregel(PARTEIENTSCHAEDIGUNG_NV.VS))} (Art. 34 LTar).`,
-      'In Betreibungs- und Konkurssachen gilt 250–3300 (Art. 33 LTar); im ausgewiesenen Rahmen ist das nicht berücksichtigt.', vsHonorarVermerk(sw) ?? false),
+    vermerk: (sw) => (sw > 0
+      ? satz(`VS, Parteientschädigung im summarischen Verfahren: Ausgewiesen ist der gemeinsame Rahmen dreier Ansätze. Endet das Verfahren mit einem Endurteil, gilt bei diesem Streitwert ${vsRahmenBei(rahmenregel(PARTEIENTSCHAEDIGUNG.VS), sw)} (Art. 32 LTar), sonst ${rahmenText(rahmenregel(PARTEIENTSCHAEDIGUNG_NV.VS))} (Art. 34 LTar); in Betreibungs- und Konkurssachen gilt ${rahmenText(VS_PE_SCHKG_ERSTE)} (Art. 33 LTar).`,
+        sw > 1000000 && `Über 1 000 000 Streitwert nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000 (Art. 32 Abs. 1 LTar); das sind hier ${vsSatz(sw)}. Das Kantonsgericht geht dort von 33 000–140 000 aus.`)
+      : 'VS, Parteientschädigung im summarischen Verfahren: In Betreibungs- und Konkurssachen gilt 250–3300 (Art. 33 LTar); im ausgewiesenen Rahmen ist das nicht berücksichtigt.'),
   },
   vermerkAufKarte: true,
 };

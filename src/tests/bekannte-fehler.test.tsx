@@ -70,8 +70,9 @@ describe('WARNHINWEIS · Datendatei', () => {
     expect(text).toContain('Die übrigen Kantone sind auf eigene Tarife nachgeprüft.');
   });
 
-  it('Prozesskosten: nur noch RV-18 und RV-22 offen', () => {
-    expect(BEKANNTE_FEHLER.prozesskosten.map((e) => e.fb)).toEqual(['RV-18', 'RV-22']);
+  // DEKLARIERTE ÄNDERUNG (RV-18, 25.12.2026, §6.3): Höchstbetrag plus Prozentsatz (SO, BL) ist gerechnet; RV-18 bleibt nur beim Notariat (RV-96, RV-97).
+  it('Prozesskosten: nur noch RV-22 offen', () => {
+    expect(BEKANNTE_FEHLER.prozesskosten.map((e) => e.fb)).toEqual(['RV-22']);
   });
 
   it('jede Karten-id ist auf einer Seite verdrahtet (BekannteFehlerRahmen)', () => {
