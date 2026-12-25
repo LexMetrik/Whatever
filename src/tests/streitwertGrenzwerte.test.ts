@@ -41,6 +41,28 @@ describe('BGG-Beschwerde in Zivilsachen (Art. 74 Abs. 1)', () => {
   });
 });
 
+// RV-28 (B1-02/B1-09) — ZPO, Fassung 1.7.2026.
+describe('Berufung (Art. 308 Abs. 2 ZPO) — mindestens 10 000', () => {
+  const berufung = (sw: number | null, g: 'miete_arbeit' | 'uebrige' = 'uebrige') =>
+    streitwertGrenzwerte(sw, g).find((x) => x.regime === 'zpo-berufung')!;
+  it('9 000 und 9 999.95 nein, 10 000 ja; gebietsunabhängig', () => {
+    expect(berufung(9_000).erfuellt).toBe(false);
+    expect(berufung(9_999.95).erfuellt).toBe(false);
+    expect(berufung(10_000).erfuellt).toBe(true);
+    expect(berufung(10_000, 'miete_arbeit').erfuellt).toBe(true);
+  });
+  it('darunter bleibt die Beschwerde (Art. 319 lit. a); Ausnahmen Art. 309 offengelegt', () => {
+    expect(berufung(9_000).aussage).toContain('Art. 319 lit. a ZPO');
+    expect(berufung(50_000).selbstPruefen.join(' ')).toContain('Art. 309 ZPO');
+  });
+  it('Ermessen (null) → keine Schwellen-Aussage', () => {
+    expect(berufung(null).erfuellt).toBeNull();
+  });
+  it('Verfahrensart nennt Art. 243 Abs. 3: nicht vor einziger Instanz und Handelsgericht', () => {
+    expect(zpo(20_000).selbstPruefen.join(' ')).toMatch(/Art\. 243 Abs\. 3 ZPO.*Art\. 5 und 8 ZPO.*Handelsgericht/);
+  });
+});
+
 describe('Strikte Regime-Trennung (gleiche Zahl, zwei Regimes)', () => {
   it('Miete 20 000: ZPO vereinfacht (≤30k) UND BGG erreicht (≥15k) — getrennt ausgewiesen', () => {
     const z = zpo(20_000, 'miete_arbeit');
@@ -50,9 +72,9 @@ describe('Strikte Regime-Trennung (gleiche Zahl, zwei Regimes)', () => {
     expect(z.norm.artikel).toContain('243 ZPO');
     expect(b.norm.artikel).toContain('74 BGG');
   });
-  it('immer beide Regimes, nie verschmolzen', () => {
+  it('immer alle drei Regimes, nie verschmolzen', () => {
     const r = streitwertGrenzwerte(50_000, 'uebrige');
-    expect(r.map((x) => x.regime)).toEqual(['zpo-verfahrensart', 'bgg-beschwerde-zivil']);
+    expect(r.map((x) => x.regime)).toEqual(['zpo-verfahrensart', 'bgg-beschwerde-zivil', 'zpo-berufung']);
   });
   it('BGG-Befund weist auf eigenständige Streitwert-Bestimmung Art. 51–53 BGG hin (§8)', () => {
     expect(bgg(50_000, 'uebrige').selbstPruefen.join(' ')).toMatch(/Art\. 51–53 BGG/);

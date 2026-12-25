@@ -615,7 +615,7 @@
   "/rechner/prozesskosten?kt=BS&sw=50000&ph=entscheid": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Prozesskosten (Art. 95/96 ZPO)\",\"fileBase\":\"Prozesskosten\",\"domain\":\"prozesskosten\",\"sha\":\"f2c7b6e2231788e6\"}",
+      "PDF {\"title\":\"Prozesskosten (Art. 95/96 ZPO)\",\"fileBase\":\"Prozesskosten\",\"domain\":\"prozesskosten\",\"sha\":\"c927cfa5a599c19d\"}",
       "Teilen {\"query\":\"?kt=BS&sw=50000&ph=entscheid&ma=allgemein&in=erstinstanz&vf=ordentlich\"}"
     ],
     "zeilen": [

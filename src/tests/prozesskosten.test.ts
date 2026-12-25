@@ -378,6 +378,116 @@ describe('Sicherheit für die Parteientschädigung (Art. 99 ZPO)', () => {
   });
 });
 
+// RV-28 — Soll aus ZPO (Fassung 1.7.2026), GebV SchKG (1.1.2026), BGG (1.4.2026).
+describe('RV-28: Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a, 243 ZPO)', () => {
+  const kaution = (materie: ProzesskostenEingabe['materie'], streitwertCHF: number, nv = false) => {
+    const e = berechneProzesskosten({ kanton: 'ZH', streitwertCHF, phase: 'entscheid', materie, verfahren: 'vereinfacht', nichtVermoegensrechtlich: nv });
+    return { e, s: berechneSicherheitsleistung(e.parteientschaedigung, 'entscheid', 'vereinfacht', materie, nv) };
+  };
+  it.each([['miete_pacht', 50_000], ['miete_pacht', 30_001], ['zusatzversicherung_kvg', 80_000], ['gleichstellung', 100_000], ['mitwirkung', 40_000], ['gewaltschutz', 40_000]] as const)(
+    '%s %i: ausgeschlossen, weil über 30 000 nur Art. 243 Abs. 2 trägt', (m, sw) => {
+      const { e, s } = kaution(m, sw);
+      expect(s.moeglich).toBe(false);
+      expect(s.spanne).toBeNull();
+      expect(s.ausschluss).toContain('Art. 99 Abs. 3 lit. a ZPO');
+      expect(prozesskostenBericht(e, { sicherheit: s }).rechenweg.at(-1)!.zwischenergebnis).toBe(s.ausschluss);
+    });
+  // Beide Entscheide betrafen Abs.-1-Mietforderungen: der Hinweis darf nicht als Verweigerung lesbar sein.
+  const UNSICHER = /Bis CHF 30 000 ist das nicht abschliessend geklärt.*gewöhnlichen Mietforderungen, in denen die Sicherheit möglich blieb.*BE\.2017\.42.*MJ220072.*ein Entscheid zu .* ist nicht bekannt\.$/;
+  // Art. 243 Abs. 2 gilt «ohne Rücksicht auf den Streitwert»; Abgrenzung wie KGer SG BE.2017.42, MGer ZH MJ220072.
+  it.each([['gleichstellung', 'a'], ['gewaltschutz', 'b'], ['mitwirkung', 'e'], ['zusatzversicherung_kvg', 'f']] as const)(
+    '%s bis 30 000: ausgeschlossen (Abs. 2 lit. %s), Lesart mit Entscheiden offengelegt', (m, lit) => {
+      for (const sw of [0, 8_000, 30_000]) {
+        const { e, s } = kaution(m, sw);
+        expect(s.moeglich).toBe(false);
+        expect(s.spanne).toBeNull();
+        expect(s.ausschluss).toContain(`Art. 243 Abs. 2 lit. ${lit} ZPO`);
+        expect(s.ausschluss).toMatch(/unabhängig vom Streitwert im vereinfachten Verfahren.*nur möglich, wenn/);
+        expect(s.ausschluss).toMatch(UNSICHER);
+        expect(prozesskostenBericht(e, { sicherheit: s }).rechenweg.at(-1)!.zwischenergebnis).toBe(s.ausschluss);
+      }
+      expect(kaution(m, 30_001).s.ausschluss).not.toContain('nicht abschliessend geklärt');
+    });
+  const VIER_FAELLE = /Hinterlegung.*missbräuchlichen Miet- und Pachtzinsen.*Kündigungsschutz.*Erstreckung des Miet- oder Pachtverhältnisses.*Art\. 243 Abs\. 2 lit\. c ZPO/;
+  it('Miete bis 30 000: möglich, Vorbehalt der vier Fälle von lit. c auf Karte und im Bericht', () => {
+    const { e, s } = kaution('miete_pacht', 30_000);
+    expect(s.moeglich).toBe(true);
+    expect(s.vorbehalt).toMatch(VIER_FAELLE);
+    expect(s.vorbehalt).toMatch(/^Bei gewöhnlichen Forderungen.*kann Sicherheit verlangt werden.*Keine Sicherheit ist zu leisten/);
+    expect(s.vorbehalt).toMatch(UNSICHER);
+    expect(s.hinweise).toContain(s.vorbehalt);
+    expect(prozesskostenBericht(e, { sicherheit: s }).rechenweg.at(-1)!.zwischenergebnis).toContain(s.vorbehalt!);
+  });
+  it('Miete über 30 000: Ausschluss nennt die vier Fälle; andere Forderungen ordentlich, dort möglich', () => {
+    const { s } = kaution('miete_pacht', 50_000);
+    expect(s.ausschluss).toMatch(VIER_FAELLE);
+    expect(s.ausschluss).not.toContain('nicht abschliessend geklärt');
+    expect(s.ausschluss).toMatch(/Andere Forderungen.*ordentlichen Verfahren.*kann Sicherheit verlangt werden/);
+  });
+  it('allgemeine Forderung bis 30 000 (Abs. 1): möglich ohne Vorbehalt', () => {
+    const { s } = kaution('allgemein', 20_000);
+    expect(s.moeglich).toBe(true);
+    expect(s.vorbehalt).toBeUndefined();
+  });
+  it.each(['allgemein', 'arbeit', 'behindertengleichstellung'] as const)(
+    '%s 50 000 fällt nicht unter Abs. 2: ordentliches Verfahren, Sicherheit möglich', (m) => {
+      const { s } = kaution(m, 50_000);
+      expect(s.moeglich).toBe(true);
+      expect(s.vorbehalt).toContain('ordentliche');
+    });
+  it('Datenschutz bleibt nach lit. d ausgeschlossen, nicht vermögensrechtlich nach lit. a', () => {
+    expect(kaution('datenschutz', 50_000).s.ausschluss).toContain('lit. d');
+    expect(kaution('miete_pacht', 0, true).s.moeglich).toBe(false);
+  });
+});
+
+describe('RV-28: Vorschuss-Hinweis je Verfahren (Art. 98 ZPO)', () => {
+  const satz = (x: Partial<ProzesskostenEingabe>) =>
+    berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein', ...x }).hinweise.filter((h) => h.includes('ostenvorschuss'));
+  it.each([
+    ['Schlichtung', 'lit. b', { phase: 'schlichtung' }],
+    ['summarisch', 'lit. c', { verfahren: 'summarisch' }],
+    ['Rechtsmittel', 'lit. d', { instanz: 'rechtsmittel' }],
+  ] as const)('%s: gesamte Gerichtskosten (Abs. 2 %s), nicht «in der Regel bis zur Hälfte»', (_n, lit, x) => {
+    const s = satz(x);
+    expect(s).toHaveLength(1);
+    expect(s[0]).toContain('gesamten mutmasslichen Gerichtskosten');
+    expect(s[0]).toContain(`Art. 98 Abs. 2 ${lit} ZPO`);
+    expect(s[0]).not.toContain('in der Regel');
+  });
+  it('summarisch: Ausnahmen (vorsorgliche Massnahmen, Art. 271, 276, 302, 305) genannt', () => {
+    expect(satz({ verfahren: 'summarisch' })[0]).toMatch(/vorsorglichen Massnahmen.*271, 276, 302 und 305 ZPO höchstens bis zur Hälfte/);
+  });
+  it('ordentlich und vereinfacht erster Instanz: Hälfte', () => {
+    for (const verfahren of ['ordentlich', 'vereinfacht'] as const) expect(satz({ verfahren })[0]).toMatch(/höchstens bis zur Hälfte.*Art\. 98 Abs\. 1 ZPO/);
+  });
+  it('Handelsgericht: Hälfte, voll nur nach Art. 6 Abs. 4 lit. c (Abs. 2 lit. a)', () => {
+    expect(satz({ instanz: 'handelsgericht' })[0]).toMatch(/Hälfte.*Art\. 6 Abs\. 4 lit\. c ZPO.*Kanton.*mindestens CHF 100 000.*Ausland.*Art\. 98 Abs\. 2 lit\. a ZPO/);
+  });
+  it('kostenlos: kein Vorschuss', () => {
+    expect(satz({ materie: 'arbeit', streitwertCHF: 25_000 })[0]).toMatch(/Kein Kostenvorschuss.*Art\. 114 ZPO; Vorbehalt Art\. 115 ZPO/);
+    expect(satz({ materie: 'arbeit', streitwertCHF: 25_000, phase: 'schlichtung' })[0]).toContain('Art. 113 Abs. 2 ZPO');
+  });
+  it('Vorschuss-Karte nennt Abs. 2 lit. a, wo die Hälfte gilt', () => {
+    const e = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 200_000, phase: 'entscheid', materie: 'allgemein' });
+    expect(berechneKostenvorschuss(e.gerichtskosten, 'entscheid', 'erstinstanz', 'ordentlich').hinweis).toMatch(/Art\. 6 Abs\. 4 lit\. c oder Art\. 8 ZPO \(Art\. 98 Abs\. 2 lit\. a ZPO\)/);
+  });
+});
+
+describe('RV-28: Bundestarif und BehiG', () => {
+  const h = (x: Partial<ProzesskostenEingabe>) =>
+    berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein', ...x }).hinweise.join(' ');
+  it('Summarsachen: Vorbehalt des Bundestarifs (Art. 96 Abs. 1 ZPO); Rechtsmittel nach Art. 61 GebV SchKG', () => {
+    expect(h({ verfahren: 'summarisch' })).toContain('Art. 48 GebV SchKG');
+    expect(h({ verfahren: 'summarisch', instanz: 'rechtsmittel' })).toContain('Art. 61 GebV SchKG');
+    expect(h({})).not.toContain('GebV SchKG');
+  });
+  it('Bundesgericht: reduzierter Ansatz BehiG nur für Art. 7 und 8 (Art. 65 Abs. 4 lit. d BGG)', () => {
+    expect(h({ instanz: 'bundesgericht', materie: 'behindertengleichstellung' })).toMatch(/nur für Streitigkeiten nach Art\. 7 und 8 BehiG.*anderer Fall von Abs\. 4/);
+    expect(h({ instanz: 'bundesgericht', materie: 'gleichstellung' })).not.toContain('BehiG');
+  });
+});
+
 describe('Nicht vermögensrechtliche Streitigkeiten (eigener Tarif, kein Streitwert)', () => {
   it('ZH: eigener n.-verm.-Gerichtskostenrahmen (§ 5, 300–13 000), streitwertunabhängig', () => {
     const r = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 0, phase: 'entscheid', materie: 'allgemein', nichtVermoegensrechtlich: true });

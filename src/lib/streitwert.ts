@@ -59,6 +59,10 @@ const N92 = N('Art. 92 ZPO', 'Wiederkehrende Nutzungen/Leistungen: Kapitalwert')
 const N93 = N('Art. 93 ZPO', 'Klagenhäufung/Streitgenossenschaft: Zusammenrechnung');
 const N94 = N('Art. 94 ZPO', 'Widerklage');
 
+/** Eingegebene, aber unmögliche Zahl ⇒ Eingabefehler, nicht «das Gericht setzt fest» (Art. 91 Abs. 2 ZPO). */
+const pruefeEingabe = (n: number | undefined, was: string): void => {
+  if (n !== undefined && !gueltigerBetrag(n)) throw new Error(`${was}: Zahl ≥ 0 erforderlich.`);
+};
 const gueltigerBetrag = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0;
 
 /** Wert eines einzelnen Begehrens — null = Ermessens-Weiche (kein Schätzen, §2). */
@@ -71,11 +75,13 @@ function begehrenWert(b: Begehren): { wert: number | null; text: string; normen:
     };
   }
   if (b.typ === 'einmalig') {
+    pruefeEingabe(b.betragCHF, 'Betrag des Begehrens');
     if (!gueltigerBetrag(b.betragCHF)) return { wert: null, text: 'Einmaliges Begehren ohne gültigen Betrag.', normen: [N91] };
     return { wert: b.betragCHF, text: `Einmalig beziffertes Begehren: ${chfPraefix(b.betragCHF)} (Art. 91 Abs. 1 ZPO; Zinsen und Kosten werden nicht hinzugerechnet).`, normen: [N91] };
   }
   // wiederkehrend
   if (b.dauer === 'leibrente') {
+    pruefeEingabe(b.barwertCHF, 'Barwert der Leibrente');
     if (!gueltigerBetrag(b.barwertCHF)) {
       return {
         wert: null,
@@ -85,8 +91,10 @@ function begehrenWert(b: Begehren): { wert: number | null; text: string; normen:
     }
     return { wert: b.barwertCHF, text: `Leibrente: eingegebener Barwert ${chfPraefix(b.barwertCHF)} (Art. 92 Abs. 2 ZPO).`, normen: [N92] };
   }
+  pruefeEingabe(b.jahresbetragCHF, 'Jahresbetrag');
   if (!gueltigerBetrag(b.jahresbetragCHF)) return { wert: null, text: 'Wiederkehrende Leistung ohne gültigen Jahresbetrag.', normen: [N92] };
   if (b.dauer === 'bestimmt') {
+    if (b.jahre !== undefined && (!gueltigerBetrag(b.jahre) || b.jahre === 0)) throw new Error('Dauer in Jahren: Zahl > 0 erforderlich.');
     if (!gueltigerBetrag(b.jahre) || b.jahre! <= 0) return { wert: null, text: 'Bestimmte Dauer ohne gültige Jahresangabe.', normen: [N92] };
     const wert = b.jahresbetragCHF * b.jahre!;
     return {
@@ -211,17 +219,20 @@ export function berechneStreitwert(input: StreitwertInput): StreitwertErgebnis {
 
 // ─── Grenzwert-Abgleich (ROADMAP Schritt 3 #2) ──────────────────────────────
 //
-// Ordnet den massgeblichen VERFAHRENS-Streitwert den ZWEI streng getrennten
+// Ordnet den massgeblichen VERFAHRENS-Streitwert den DREI streng getrennten
 // Regimes zu (Funktions-Katalog-Auflage «ZPO-Streitwert ≠ BGG-Schwelle»):
 //   • ZPO-Verfahrensart — Art. 243 Abs. 1 ZPO: vereinfacht bis CHF 30 000.
+//   • ZPO-Berufung — Art. 308 Abs. 2 ZPO: ab CHF 10 000, zuletzt aufrechterhaltene
+//     Rechtsbegehren; darunter Beschwerde (Art. 319 lit. a ZPO).
 //   • BGG-Beschwerde in Zivilsachen — Art. 74 Abs. 1 BGG: CHF 15 000
 //     (arbeits-/mietrechtlich, lit. a) bzw. CHF 30 000 (übrige, lit. b).
-// Beide Schwellen am gepinnten Fedlex-Snapshot verifiziert (28.6.2026). Rein
+// Schwellen an Fedlex verifiziert (ZPO 1.7.2026, BGG 1.4.2026; 25.12.2026). Rein
 // deterministisch; nicht-rechenbare Tore (Art. 243 II, Art. 74 II, kantonale
 // sachliche Zuständigkeit, BGG-Streitwert nach Art. 51–53) als «selbst prüfen»
 // geflaggt (§8). Schwellen sind datierte Parameter → Verfallsregister-Kandidat.
 
 const ZPO_VEREINFACHT_GRENZE_CHF = 30_000; // Art. 243 Abs. 1 ZPO
+const ZPO_BERUFUNG_GRENZE_CHF = 10_000; // Art. 308 Abs. 2 ZPO
 const BGG_STREITWERT_UEBRIGE_CHF = 30_000; // Art. 74 Abs. 1 lit. b BGG
 const BGG_STREITWERT_MIETE_ARBEIT_CHF = 15_000; // Art. 74 Abs. 1 lit. a BGG
 
@@ -229,7 +240,7 @@ const BGG_STREITWERT_MIETE_ARBEIT_CHF = 15_000; // Art. 74 Abs. 1 lit. a BGG
 export type StreitwertGebiet = 'miete_arbeit' | 'uebrige';
 
 export type Grenzwert = {
-  regime: 'zpo-verfahrensart' | 'bgg-beschwerde-zivil';
+  regime: 'zpo-verfahrensart' | 'zpo-berufung' | 'bgg-beschwerde-zivil';
   titel: string;
   schwelleCHF: number;
   /** true = Schwelle im günstigen Sinn erreicht; null = nicht bezifferbar (Ermessen). */
@@ -266,6 +277,7 @@ export function streitwertGrenzwerte(
     norm: N('Art. 243 ZPO', 'Vereinfachtes Verfahren bis CHF 30 000'),
     selbstPruefen: [
       'Art. 243 Abs. 2 ZPO: bestimmte Streitigkeiten (Gleichstellung, Gewaltschutz Art. 28b ZGB, mietrechtlicher Kündigungs-/Missbrauchsschutz u. a.) gelten OHNE Rücksicht auf den Streitwert als vereinfacht.',
+      'Art. 243 Abs. 3 ZPO: vor der einzigen kantonalen Instanz (Art. 5 und 8 ZPO) und vor dem Handelsgericht (Art. 6 ZPO) gilt das vereinfachte Verfahren nicht.',
       'Die sachliche Zuständigkeit (Einzelgericht/Kollegium, Handelsgericht) richtet sich nach kantonalem Recht – nicht bundesrechtlich vorgegeben.',
     ],
   };
@@ -292,5 +304,23 @@ export function streitwertGrenzwerte(
     ],
   };
 
-  return [zpo, bgg];
+  const berufungErfuellt = ermessen ? null : sw! >= ZPO_BERUFUNG_GRENZE_CHF;
+  const berufung: Grenzwert = {
+    regime: 'zpo-berufung',
+    titel: 'Berufung (ZPO)',
+    schwelleCHF: ZPO_BERUFUNG_GRENZE_CHF,
+    erfuellt: berufungErfuellt,
+    aussage: ermessen
+      ? 'Streitwert nicht bezifferbar – die Streitwertgrenze der Berufung im Einzelfall bestimmen.'
+      : berufungErfuellt
+        ? `Streitwert ${chfPraefix(sw!)} ≥ ${chfPraefix(ZPO_BERUFUNG_GRENZE_CHF)} → Streitwertgrenze der Berufung erreicht (Art. 308 Abs. 2 ZPO).`
+        : `Streitwert ${chfPraefix(sw!)} unter ${chfPraefix(ZPO_BERUFUNG_GRENZE_CHF)} → keine Berufung, nur Beschwerde (Art. 308 Abs. 2, Art. 319 lit. a ZPO).`,
+    norm: N('Art. 308 ZPO', 'Berufung ab CHF 10 000'),
+    selbstPruefen: [
+      'Massgeblich sind die zuletzt aufrechterhaltenen Rechtsbegehren (Art. 308 Abs. 2 ZPO), nicht der Streitwert bei Klageeinreichung.',
+      'Unabhängig vom Streitwert unzulässig ist die Berufung u. a. gegen Entscheide des Vollstreckungsgerichts und in bestimmten SchKG-Sachen wie Rechtsöffnung und Arrest (Art. 309 ZPO).',
+    ],
+  };
+
+  return [zpo, bgg, berufung];
 }
