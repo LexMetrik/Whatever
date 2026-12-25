@@ -11,6 +11,20 @@
 //   → GANZ-AUFHEBUNG des Erlasses (jolux:dateNoLongerInForce, Abstract-Ebene):
 //     ≤ heute ⇒ Erlass ausser Kraft, Snapshot nicht mehr geltend (ROT);
 //     > heute ⇒ Ablösung angekündigt (WARN). (G-AUFH: Aufhebungs-Blindheit)
+//   → AUSSER-KRAFT OHNE dateNoLongerInForce (Gegenprüfung Opus 7.10.2026, B1): Fedlex
+//     setzt bei ausser Kraft getretenen Erlassen oft nur `jolux:inForceStatus
+//     …/vocabulary/enforcement-status/N` (0 «In Kraft»; 1 «Nicht mehr in der SR
+//     publiziert», 2 «Gegenstandslos», 3 «Nicht mehr in Kraft», 4 «Noch nicht in
+//     Kraft», 5 «Sistiert» — amtliches Vokabular, abgerufen 7.10.2026) plus
+//     `jolux:dateEndApplicability` auf dem Abstract (live: SR 172.220.111.323.2 →
+//     cc/2023/787, SR 0.142.114.239 → cc/2016/678). Regel (gemessen 25.12.2026 über alle
+//     13'423 Abstracts mit SR-Nummer): das DATUM entscheidet, der Status bestätigt nur.
+//     dateEndApplicability < heute ⇒ ROT wie die Ganz-Aufhebung; widersprechen sich Status
+//     und Datum ⇒ PRÜFEN (ROT, ohne Rat zum Entfernen). 0 UND 3 am selben Abstract (12
+//     befristete, geltende Erlasse, z. B. SR 818.102) ist kein Aufhebungs-Beleg, nur ein
+//     Vermerk. Die anerkannte Aufhebung (nächster Absatz) bleibt davon
+//     UNBERÜHRT: sie wird über dateNoLongerInForce verifiziert, bevor dieser
+//     Zweig erreicht wird (bmv: Verhalten unverändert, im Test festgehalten).
 //     AUSNAHME: ist die Aufhebung in src/lib/normtext/aufhebungen.ts ANERKANNT
 //     (bewusst historisch geführt), wird der Repeal LIVE gegen das amtliche
 //     dateNoLongerInForce verifiziert und zu einem ehrlichen OK gehoben — ein
@@ -23,7 +37,7 @@
 //
 // Exit 1 → mindestens ein Pin ist ÜBERHOLT (neuere geltende Konsolidierung
 //          existiert) ODER der Erlass ist ganz AUFGEHOBEN (ohne anerkannte
-//          Deklaration bzw. mit widersprüchlicher Deklaration): Caches neu
+//          Deklaration bzw. mit widersprüchlicher Deklaration) ODER zu PRÜFEN: Caches neu
 //          pinnen bzw. Snapshot entfernen/ersetzen oder aufhebungen.ts
 //          nachführen, Anker/Wortlaute neu verifizieren (§7), Quellen-Register
 //          nachführen.
@@ -137,22 +151,41 @@ type SparqlBinding = {
   abstract: { value: string };
   date: { value: string };
   noLonger?: { value: string };
+  status?: { value: string };
+  endApp?: { value: string };
 };
-export type KonsBefund = { daten: string[]; noLonger: string | null };
+/**
+ * `status` = Codes von jolux:inForceStatus (Vokabular enforcement-status, Abstract-Ebene),
+ * `endApp` = spätestes jolux:dateEndApplicability des Abstracts (Endtag inklusive).
+ */
+export type KonsBefund = { daten: string[]; noLonger: string | null; status: string[]; endApp: string | null };
+const STATUS_BASIS = 'https://fedlex.data.admin.ch/vocabulary/enforcement-status/';
 
 export function parseKonsolidierungen(bindings: SparqlBinding[]): Map<string, KonsBefund> {
   const map = new Map<string, KonsBefund>();
   for (const b of bindings) {
     const eli = b.abstract.value.replace('https://fedlex.data.admin.ch/eli/', '');
-    const befund = map.get(eli) ?? { daten: [], noLonger: null };
-    befund.daten.push(b.date.value.slice(0, 10));
+    const befund = map.get(eli) ?? { daten: [], noLonger: null, status: [], endApp: null };
+    const datum = b.date.value.slice(0, 10);
+    if (!befund.daten.includes(datum)) befund.daten.push(datum); // Mehrfach-Status vervielfacht die Zeilen
+    if (b.status?.value) {
+      const code = b.status.value.replace(STATUS_BASIS, '');
+      if (!befund.status.includes(code)) befund.status.push(code);
+    }
+    if (b.endApp?.value) {
+      const ea = b.endApp.value.slice(0, 10);
+      if (befund.endApp === null || ea > befund.endApp) befund.endApp = ea;
+    }
     if (b.noLonger?.value) {
       const nl = b.noLonger.value.slice(0, 10);
       if (befund.noLonger === null || nl < befund.noLonger) befund.noLonger = nl;
     }
     map.set(eli, befund);
   }
-  for (const befund of map.values()) befund.daten.sort();
+  for (const befund of map.values()) {
+    befund.daten.sort();
+    befund.status.sort();
+  }
   return map;
 }
 
@@ -162,10 +195,12 @@ async function frageKonsolidierungen(pins: Pin[], fetchImpl: typeof fetch): Prom
   // liegt auf der ConsolidationAbstract (?abstract), nicht auf der Consolidation.
   const query = `
 PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>
-SELECT ?abstract ?date ?noLonger WHERE {
+SELECT ?abstract ?date ?noLonger ?status ?endApp WHERE {
   VALUES ?abstract { ${werte} }
   ?c jolux:isMemberOf ?abstract ; jolux:dateApplicability ?date .
   OPTIONAL { ?abstract jolux:dateNoLongerInForce ?noLonger }
+  OPTIONAL { ?abstract jolux:inForceStatus ?status }
+  OPTIONAL { ?abstract jolux:dateEndApplicability ?endApp }
 }`;
   const res = await fetchImpl(ENDPOINT, {
     method: 'POST',
@@ -189,13 +224,36 @@ export type Verdikt =
   | { art: 'HINWEIS'; text: string }
   | { art: 'AUFGEHOBEN'; text: string }
   | { art: 'AUFHEBUNG'; text: string }
+  | { art: 'PRÜFEN'; text: string }
   | { art: 'FEHLER'; text: string };
+
+/** Amtliche Abstract-Angaben ausser dateNoLongerInForce (B1): inForceStatus-Codes + dateEndApplicability. */
+export type AmtlichStatus = { status: string[]; endApp: string | null };
+
+/**
+ * Signal aus Status und Anwendbarkeitsende; null = keines. Das Datum entscheidet, der Status
+ * bestätigt nur (Regel im Dateikopf; Zwilling im Resolver: `stufeEin`, Gleichlauf im Test).
+ */
+export function ausserKraftSignal(
+  a: AmtlichStatus | undefined,
+  heute: string,
+): { art: 'AUFGEHOBEN' | 'PRÜFEN'; grund: string } | null {
+  if (!a) return null;
+  const abgelaufen = a.endApp !== null && a.endApp < heute;
+  const sagtNichtInKraft = a.status.length > 0 && !a.status.includes('0');
+  if (!abgelaufen && !sagtNichtInKraft) return null;
+  const teile: string[] = [];
+  if (a.status.length) teile.push(`inForceStatus enforcement-status/${a.status.join(',')}`);
+  teile.push(abgelaufen ? `Anwendbarkeit endete am ${a.endApp} (dateEndApplicability)` : 'kein abgelaufenes Enddatum');
+  return { art: abgelaufen && a.status.join(',') !== '0' ? 'AUFGEHOBEN' : 'PRÜFEN', grund: teile.join('; ') };
+}
 
 export function bewerte(
   pin: Pin,
   daten: string[] | undefined,
   noLonger: string | null,
   heute: string,
+  amtlich?: AmtlichStatus,
 ): Verdikt {
   if (!daten || daten.length === 0) {
     // Kein Treffer kann auch heissen: ELI-Schreibweise weicht ab → laut melden.
@@ -250,6 +308,23 @@ export function bewerte(
       text: `AUFGEHOBEN ${pin.name}: Erlass (${pin.eli}) aufgehoben per ${noLonger} — Snapshot nicht mehr geltend, Massnahme nötig (Erlass entfernen/ersetzen, Verweise prüfen)!`,
     };
   }
+  // B1: Ausser-Kraft OHNE dateNoLongerInForce. Steht NACH der anerkannten Aufhebung (bmv).
+  const signal = ausserKraftSignal(amtlich, heute);
+  if (signal?.art === 'AUFGEHOBEN') {
+    return {
+      art: 'AUFGEHOBEN',
+      text: `AUFGEHOBEN ${pin.name}: Erlass (${pin.eli}) nicht mehr in Kraft — ${signal.grund} — Snapshot nicht mehr geltend, Massnahme nötig (Erlass entfernen/ersetzen, Verweise prüfen)!`,
+    };
+  }
+  if (signal) {
+    return {
+      art: 'PRÜFEN',
+      text: `PRÜFEN     ${pin.name}: OFFEN, Fedlex-Angaben zu ${pin.eli} widersprechen sich — ${signal.grund} → Geltung von Hand an der Quelle klären, Pin bis dahin behalten!`,
+    };
+  }
+  const vermerk = amtlich && amtlich.status.length > 1
+    ? ` [inForceStatus ${amtlich.status.join(',')} widersprüchlich, massgeblich sind die Daten]`
+    : '';
   const geltend = daten.filter((d) => d <= heute);
   const kuenftig = daten.filter((d) => d > heute);
   const neuesteGeltende = geltend[geltend.length - 1] ?? '(keine)';
@@ -257,25 +332,25 @@ export function bewerte(
   if (neuesteGeltende > pin.kons) {
     return {
       art: 'ÜBERHOLT',
-      text: `ÜBERHOLT   ${pin.name}: gepinnt ${pin.kons}, geltend ist ${neuesteGeltende} → neu pinnen + §7-Verifikation!`,
+      text: `ÜBERHOLT   ${pin.name}: gepinnt ${pin.kons}, geltend ist ${neuesteGeltende} → neu pinnen + §7-Verifikation!${vermerk}`,
     };
   }
   // G-AUFH: künftige Ganz-Aufhebung ⇒ WARN-Vorwarnung mit Datum (blockiert nicht).
   if (noLonger && noLonger > heute) {
     return {
       art: 'AUFHEBUNG',
-      text: `AUFHEBUNG  ${pin.name}: gepinnt ${pin.kons} (aktuell) — Erlass wird AUFGEHOBEN per ${noLonger} → Ablösung/Entfernung einplanen!`,
+      text: `AUFHEBUNG  ${pin.name}: gepinnt ${pin.kons} (aktuell) — Erlass wird AUFGEHOBEN per ${noLonger} → Ablösung/Entfernung einplanen!${vermerk}`,
     };
   }
   if (kuenftig.length > 0) {
     return {
       art: 'HINWEIS',
-      text: `HINWEIS    ${pin.name}: gepinnt ${pin.kons} (aktuell) — künftige Fassung(en) angekündigt: ${kuenftig.join(', ')}`,
+      text: `HINWEIS    ${pin.name}: gepinnt ${pin.kons} (aktuell) — künftige Fassung(en) angekündigt: ${kuenftig.join(', ')}${vermerk}`,
     };
   }
   return {
     art: 'OK',
-    text: `OK         ${pin.name}: gepinnt ${pin.kons} = neueste Konsolidierung`,
+    text: `OK         ${pin.name}: gepinnt ${pin.kons} = neueste Konsolidierung${vermerk}`,
   };
 }
 
@@ -321,16 +396,18 @@ async function lauf(opt: LaufOptionen = {}): Promise<number> {
   let ueberholt = 0;
   let angekuendigt = 0;
   let aufgehoben = 0;
+  let zuPruefen = 0;
   let aufhebungAngekuendigt = 0;
   let ohneAussage = 0; // Netzfehler NACH der Datums-Prüfung (Kanonik-Teil)
 
   console.log(`Fedlex-Versions-Monitoring: ${pins.length} gepinnte Gesetze (${cachePins.length} cache.sh + ${pins.length - cachePins.length} pdf-embed; heute: ${heute})\n`);
   for (const pin of pins) {
     const befund = konsolidierungen.get(pin.eli);
-    const v = bewerte(pin, befund?.daten, befund?.noLonger ?? null, heute);
+    const v = bewerte(pin, befund?.daten, befund?.noLonger ?? null, heute, befund ? { status: befund.status, endApp: befund.endApp } : undefined);
     console.log(v.text);
     if (v.art === 'FEHLER' || v.art === 'ÜBERHOLT') ueberholt++;
     else if (v.art === 'AUFGEHOBEN') aufgehoben++;
+    else if (v.art === 'PRÜFEN') zuPruefen++;
     else if (v.art === 'AUFHEBUNG') aufhebungAngekuendigt++;
     else if (v.art === 'HINWEIS') angekuendigt++;
   }
@@ -388,9 +465,10 @@ async function lauf(opt: LaufOptionen = {}): Promise<number> {
   }
 
   console.log('');
-  const rot = ueberholt > 0 || unkanonisch > 0 || aufgehoben > 0;
+  const rot = ueberholt > 0 || unkanonisch > 0 || aufgehoben > 0 || zuPruefen > 0;
   if (rot) {
     if (aufgehoben > 0) console.log(`${aufgehoben} Pin(s) AUFGEHOBEN — der Erlass ist ganz ausser Kraft bzw. die Aufhebungs-Deklaration stimmt nicht mit der amtlichen Quelle überein: Snapshot entfernen/ersetzen oder aufhebungen.ts nachführen (§7/§8).`);
+    if (zuPruefen > 0) console.log(`${zuPruefen} Pin(s) zu PRÜFEN — Status und Daten von Fedlex widersprechen sich: Geltung von Hand klären (§7).`);
     if (ueberholt > 0) console.log(`${ueberholt} Pin(s) überholt oder unauffindbar — Caches/Quellen-Register nachführen, betroffene Anker und Wortlaute neu verifizieren (§7).`);
     if (unkanonisch > 0) console.log(`${unkanonisch} Pin(s) nicht-kanonisch (html-N ≠ isExemplifiedBy) — Alias-/Alt-Revisions-Wurzel: re-pinnen + Snapshots/Struktur regenerieren.`);
   }
