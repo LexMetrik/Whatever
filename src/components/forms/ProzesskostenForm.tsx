@@ -13,10 +13,10 @@ import { permalinkKodieren, einerVon, type PermalinkSpec } from '../../lib/perma
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
 import {
   berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung,
-  berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht,
+  berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, verfahrensartVorgabe, verfahrensartHinweis, bundestarifHinweis,
   vergleichAlleKantone, rahmenVermerke, postenText, richtpunktText, MATERIEN, VERFAHRENSPHASEN, VERFAHRENSARTEN, INSTANZEN, KANTONE, WEITERE_KOSTENPOSTEN,
   VERFAHRENSAUSGAENGE, KOSTENVERTEILUNG_SONDERFAELLE,
-  type KantonCode, type Verfahrensphase, type Materie, type Verfahrensart, type Instanz, type Verfahrensausgang, type PostenErgebnis,
+  type KantonCode, type Verfahrensphase, type Materie, type Verfahrensart, type Instanz, type Verfahrensausgang, type PostenErgebnis, type ProzesskostenEingabe,
 } from '../../lib/prozesskosten';
 import { KANTON_NAMEN } from '../../data/tarif/typen';
 import { getStandardKanton } from '../../lib/einstellungen';
@@ -31,7 +31,7 @@ import { usePaneKlasse } from '../layout/PaneKontext';
 const DISCLAIMER =
   'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO). ' +
   'Angezeigt werden die Grund-/Entscheidgebühr bzw. das Grundhonorar nach Streitwert. Ermessenstarife erscheinen als Spanne, nie als erfundener Punktwert. ' +
-  'Gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten. Kostenvorschuss i. d. R. bis ½ der mutmasslichen Gerichtskosten (Art. 98 ZPO). Keine Rechtsberatung.';
+  'Gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten. Kostenvorschuss höchstens die Hälfte der mutmasslichen Gerichtskosten, in den Fällen von Art. 98 Abs. 2 ZPO und vor Bundesgericht (Art. 62 BGG) bis zur vollen Höhe. Keine Rechtsberatung.';
 
 const PK_LINK_SPEC: PermalinkSpec<Record<string, unknown>> = {
   kanton: { p: 'kt', typ: 'str', gueltig: einerVon(...KANTONE) },
@@ -103,7 +103,8 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
   const [phase, setPhase] = useState<Verfahrensphase>((ausLink.phase as Verfahrensphase) ?? 'entscheid');
   const [materie, setMaterie] = useState<Materie>((ausLink.materie as Materie) ?? 'allgemein');
   const [instanz, setInstanz] = useState<Instanz>((ausLink.instanz as Instanz) ?? 'erstinstanz');
-  const [verfahren, setVerfahren] = useState<Verfahrensart>((ausLink.verfahren as Verfahrensart) ?? 'ordentlich');
+  // Von Hand gewählte Verfahrensart (auch aus dem geteilten Link); undefined = Vorgabe nach Art. 243 ZPO.
+  const [handWahl, setHandWahl] = useState<Verfahrensart | undefined>(ausLink.verfahren as Verfahrensart | undefined);
   const [quote, setQuote] = useState<number>(typeof ausLink.quote === 'number' ? (ausLink.quote as number) : 50);
   const [ausgang, setAusgang] = useState<Verfahrensausgang>('quote');
   const [ur, setUr] = useState(false);
@@ -119,8 +120,8 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
   const bger = instanz === 'bundesgericht';
   const handelsgericht = instanz === 'handelsgericht';
   const einzelinstanz = bger || handelsgericht; // einzige Instanz: keine Phase/Verfahrensart
-  // Handelsgericht: kein Schlichtungsverfahren (Art. 198 lit. f) → Entscheid erzwingen.
-  const effektivePhase: Verfahrensphase = handelsgericht ? 'entscheid' : phase;
+  // Handelsgericht (Art. 199 Abs. 3 ZPO) und Bundesgericht: keine Schlichtung → Entscheid.
+  const effektivePhase: Verfahrensphase = einzelinstanz ? 'entscheid' : phase;
   const verfahrenRelevant = effektivePhase === 'entscheid' && !einzelinstanz;
 
   // Nicht vermögensrechtlich: kein Streitwert nötig; intern 0 (die NV-Tarife
@@ -128,13 +129,19 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
   const streitwertRoh = zahl(sw);
   const streitwert = nv ? 0 : streitwertRoh;
   const hatEingabe = nv || streitwertRoh !== undefined;
-  const ergebnis = useMemo(
-    () => !hatEingabe ? null : berechneProzesskosten({ kanton, streitwertCHF: streitwert!, phase: effektivePhase, materie, instanz, verfahren: verfahrenRelevant ? verfahren : 'ordentlich', nichtVermoegensrechtlich: nv }),
+  const vorgabe = hatEingabe ? verfahrensartVorgabe({ streitwertCHF: streitwert!, materie, instanz, nichtVermoegensrechtlich: nv }) : null;
+  const verfahren = handWahl ?? vorgabe?.verfahren ?? 'ordentlich';
+  const abweichend = vorgabe !== null && verfahren !== vorgabe.verfahren;
+  // In der Schlichtung ohne Feld; der Instanzenzug rechnet die Gerichte trotzdem mit der Verfahrensart.
+  const verfahrenHinweis = vorgabe && (verfahrenRelevant || (zug && !einzelinstanz)) ? verfahrensartHinweis(vorgabe, verfahren) : undefined;
+  const eingabe = useMemo(
+    (): ProzesskostenEingabe | null => !hatEingabe ? null : { kanton, streitwertCHF: streitwert!, phase: effektivePhase, materie, instanz, verfahren: verfahrenRelevant ? verfahren : 'ordentlich', nichtVermoegensrechtlich: nv },
     [kanton, streitwert, hatEingabe, effektivePhase, materie, instanz, verfahren, verfahrenRelevant, nv],
   );
+  const ergebnis = useMemo(() => eingabe && berechneProzesskosten(eingabe), [eingabe]);
   const vergleichsListe = useMemo(
-    () => (vergleich && hatEingabe && !einzelinstanz) ? vergleichAlleKantone(streitwert!, effektivePhase, materie, instanz, verfahrenRelevant ? verfahren : 'ordentlich', nv) : null,
-    [vergleich, streitwert, hatEingabe, effektivePhase, materie, instanz, verfahren, verfahrenRelevant, einzelinstanz, nv],
+    () => (vergleich && eingabe && !einzelinstanz) ? vergleichAlleKantone(eingabe.streitwertCHF, eingabe.phase, eingabe.materie, eingabe.instanz, eingabe.verfahren, nv) : null,
+    [vergleich, eingabe, einzelinstanz, nv],
   );
   const ausgangInfo = verfahrensausgang(ausgang, quote / 100);
   const kostenrisiko = useMemo(
@@ -154,13 +161,13 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
     [mwst, ergebnis],
   );
   const instanzenzug = useMemo(
-    () => (zug && hatEingabe && !einzelinstanz) ? berechneInstanzenzug(kanton, streitwert!, materie, verfahrenRelevant ? verfahren : 'ordentlich',
+    () => (zug && hatEingabe && !einzelinstanz) ? berechneInstanzenzug(kanton, streitwert!, materie, verfahren,
       { schlichtung: true, erstinstanz: true, rechtsmittel: true, bundesgericht: true }, nv) : null,
-    [zug, kanton, streitwert, hatEingabe, materie, verfahren, verfahrenRelevant, einzelinstanz, nv],
+    [zug, kanton, streitwert, hatEingabe, materie, verfahren, einzelinstanz, nv],
   );
   const sicherheit = useMemo(
-    () => (kaution && ergebnis) ? berechneSicherheitsleistung(ergebnis.parteientschaedigung, effektivePhase, verfahrenRelevant ? verfahren : 'ordentlich', materie, nv) : null,
-    [kaution, ergebnis, effektivePhase, verfahren, verfahrenRelevant, materie, nv],
+    () => (kaution && ergebnis && eingabe) ? berechneSicherheitsleistung(ergebnis.parteientschaedigung, eingabe) : null,
+    [kaution, ergebnis, eingabe],
   );
 
   const pdfConfig: PdfDocConfig | null = useMemo(() => {
@@ -181,11 +188,11 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
         'Materie': MATERIEN.find((m) => m.wert === materie)?.label ?? '',
       },
       sections: [{ titel: 'Kostenschätzung', ergebnis: prozesskostenBericht(ergebnis, {
-        vorschuss: vorschuss ?? undefined, mwst: mwstAufschlag, kostenrisiko, instanzenzug, sicherheit,
+        vorschuss: vorschuss ?? undefined, mwst: mwstAufschlag, kostenrisiko, instanzenzug, sicherheit, verfahrensart: verfahrenHinweis,
       }) }],
       disclaimer: DISCLAIMER,
     };
-  }, [ergebnis, aktenzeichen, kanton, streitwertRoh, nv, effektivePhase, verfahren, verfahrenRelevant, instanz, materie, vorschuss, mwstAufschlag, kostenrisiko, instanzenzug, sicherheit]);
+  }, [ergebnis, aktenzeichen, kanton, streitwertRoh, nv, effektivePhase, verfahren, verfahrenRelevant, instanz, materie, vorschuss, mwstAufschlag, kostenrisiko, instanzenzug, sicherheit, verfahrenHinweis]);
 
   return (
     <BeruehrtRahmen>
@@ -224,7 +231,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
         )}
         {verfahrenRelevant && (
           <Field label={instanz === 'rechtsmittel' ? 'Verfahrensart der Vorinstanz' : 'Verfahrensart'} hint="je nach Kanton eigener Tarif oder Faktor auf den ordentlichen Tarif">
-            <select value={verfahren} onChange={(e) => setVerfahren(e.target.value as Verfahrensart)} className={inputCls} aria-label={instanz === 'rechtsmittel' ? 'Verfahrensart der Vorinstanz' : 'Verfahrensart'}>
+            <select value={verfahren} onChange={(e) => setHandWahl(e.target.value as Verfahrensart)} className={inputCls} aria-label={instanz === 'rechtsmittel' ? 'Verfahrensart der Vorinstanz' : 'Verfahrensart'}>
               {VERFAHRENSARTEN.map((v) => <option key={v.wert} value={v.wert}>{v.label}</option>)}
             </select>
           </Field>
@@ -235,6 +242,15 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
           </select>
         </Field>
       </div>
+
+      {verfahrenHinweis && (
+        <div role="status" className={abweichend ? 'lc-notice-warn text-body-s' : 'text-xs text-ink-500'}>
+          <NormText text={verfahrenHinweis} />
+          {abweichend && (
+            <>{' '}<button type="button" onClick={() => setHandWahl(undefined)} className="underline hover:text-ink-900">Vorgabe übernehmen</button></>
+          )}
+        </div>
+      )}
 
       {/* QS-UI 8b: Ergebnisplatz auch im Leerzustand angesagt (W2·10-UI-NAV/N0d·W1). */}
       {!ergebnis && (
@@ -293,7 +309,8 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
           {/* I9: Querverweis auf die GebV SchKG (Art. 16 SchKG, vorbehalten in Art. 96 ZPO). */}
           <p className="mt-3 text-xs text-ink-500">
             Betreibungsrechtliche Verfahren (Rechtsöffnung, Arrest, Aberkennung): Für die Betreibungshandlungen gilt die bundesrechtlich abschliessende GebV SchKG (Art. 16 SchKG, vorbehalten in Art. 96 ZPO) — siehe{' '}
-            <a href="/rechner/betreibungskosten" className="underline hover:text-ink-800">Betreibungskosten-Rechner</a>. Die gerichtliche Entscheidgebühr (z. B. Rechtsöffnung) richtet sich nach dem kantonalen Tarif bzw. Art. 48 GebV SchKG.
+            <a href="/rechner/betreibungskosten" className="underline hover:text-ink-800">Betreibungskosten-Rechner</a> (auch für die Entscheidgebühr nach Art. 48 GebV SchKG).
+            {!bger && !ergebnis.hinweise.includes(bundestarifHinweis(instanz)) && <>{' '}<NormText text={bundestarifHinweis(instanz)} /></>}
           </p>
 
           {/* I9: Querverweis auf die Notariats-/Grundbuchgebühren (freiwillige Gerichtsbarkeit, eigener kantonaler Tarif). */}
@@ -321,7 +338,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
             )}
             <button type="button" onClick={() => setKaution((v) => !v)}
               className="text-body-s underline text-ink-700 hover:text-ink-900">
-              {kaution ? 'Sicherheitsleistung ausblenden' : 'Sicherheit für die Parteientschädigung (Art. 99) →'}
+              {kaution ? 'Sicherheitsleistung ausblenden' : `Sicherheit für die Parteientschädigung (${bger ? 'Art. 62 BGG' : 'Art. 99'}) →`}
             </button>
           </div>
 
@@ -445,15 +462,17 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
 
           {kaution && sicherheit && (
             <div className="mt-4 border border-line bg-surface p-4">
-              <p className="lc-overline"><NormText text={`Sicherheit für die Parteientschädigung (Art. 99 ZPO)`} /></p>
+              <p className="lc-overline"><NormText text={`Sicherheit für die Parteientschädigung (${sicherheit.norm})`} /></p>
               {sicherheit.moeglich ? (
-                <p className="mt-2 num text-body-l font-semibold text-ink-900">{sicherheit.spanne ? spanneText(sicherheit.spanne) : 'nicht beziffert'}</p>
+                <>
+                  <p className="mt-2 num text-body-l font-semibold text-ink-900">{sicherheit.spanne ? spanneText(sicherheit.spanne) : 'nicht beziffert'}</p>
+                  <ul className="mt-2 space-y-1 text-xs text-ink-500 list-disc pl-5">
+                    {sicherheit.hinweise.map((h, i) => <li key={i}><NormText text={h} /></li>)}
+                  </ul>
+                </>
               ) : (
-                <p className="mt-2 text-body-s text-ink-700">{sicherheit.ausschluss}</p>
+                <p className="mt-2 text-body-s text-ink-700"><NormText text={sicherheit.ausschluss!} /></p>
               )}
-              <ul className="mt-2 space-y-1 text-xs text-ink-500 list-disc pl-5">
-                {sicherheit.hinweise.map((h, i) => <li key={i}><NormText text={h} /></li>)}
-              </ul>
             </div>
           )}
 
@@ -461,7 +480,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
               Teilen in der geteilten Exportzeile; «Teilen» stand vorher in der Schalterzeile (Kostenrisiko/Vergleich/Instanzenzug/Art. 99). */}
           <div className="mt-5 border-t border-line pt-4 space-y-3">
             <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
-              query={() => permalinkKodieren(PK_LINK_SPEC, { kanton, sw: nv ? undefined : streitwertRoh, phase, materie, instanz, verfahren: verfahrenRelevant ? verfahren : undefined, quote: risiko ? quote : undefined, mwst: mwst ? true : undefined, nv: nv ? true : undefined })} />
+              query={() => permalinkKodieren(PK_LINK_SPEC, { kanton, sw: nv ? undefined : streitwertRoh, phase, materie, instanz, verfahren: verfahrenRelevant ? handWahl : undefined, quote: risiko ? quote : undefined, mwst: mwst ? true : undefined, nv: nv ? true : undefined })} />
           </div>
         </ErgebnisBlock>
       )}

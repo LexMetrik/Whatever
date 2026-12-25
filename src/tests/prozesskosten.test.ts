@@ -1,6 +1,6 @@
 // ─── Prozesskosten-Engine (Art. 95/96/113/114 ZPO) ─────────────────────────
 import { describe, expect, it } from 'vitest';
-import { berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung, berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, vergleichAlleKantone, rahmenVermerke, postenText, WEITERE_KOSTENPOSTEN, KOSTENVERTEILUNG_SONDERFAELLE, KANTONE, type KantonCode, type PostenErgebnis, type ProzesskostenEingabe, type ProzesskostenErgebnis } from '../lib/prozesskosten';
+import { berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung, berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, verfahrensartVorgabe, verfahrensartHinweis, vergleichAlleKantone, rahmenVermerke, postenText, WEITERE_KOSTENPOSTEN, KOSTENVERTEILUNG_SONDERFAELLE, KANTONE, type KantonCode, type PostenErgebnis, type ProzesskostenEingabe, type ProzesskostenErgebnis } from '../lib/prozesskosten';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
 import { PARTEIENTSCHAEDIGUNG } from '../data/tarif/parteientschaedigung';
 import { SCHLICHTUNG } from '../data/tarif/schlichtung';
@@ -350,30 +350,31 @@ describe('Handelsgericht (Art. 6 ZPO — einzige kantonale Instanz, ZH/BE/AG/SG)
 
 describe('Sicherheit für die Parteientschädigung (Art. 99 ZPO)', () => {
   const zh = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein' });
+  const kautionZh = (x: Partial<ProzesskostenEingabe>) => berechneSicherheitsleistung(zh.parteientschaedigung, { kanton: 'ZH', streitwertCHF: 50000, phase: 'entscheid', materie: 'allgemein', ...x });
   it('ordentliches Verfahren: möglich, Höhe = mutmassliche Parteientschädigung', () => {
-    const s = berechneSicherheitsleistung(zh.parteientschaedigung, 'entscheid', 'ordentlich', 'allgemein', false);
+    const s = kautionZh({ verfahren: 'ordentlich', materie: 'allgemein', nichtVermoegensrechtlich: false });
     expect(s.moeglich).toBe(true);
     expect(s.spanne).toEqual({ vonChf: 7000, bisChf: 7000 }); // = PE
     expect(s.hinweise.some((h) => h.includes('Art. 99 Abs. 1'))).toBe(true);
   });
   it('summarisches Verfahren: ausgeschlossen (Art. 99 III lit. c, ausser Art. 257)', () => {
-    const s = berechneSicherheitsleistung(zh.parteientschaedigung, 'entscheid', 'summarisch', 'allgemein', false);
+    const s = kautionZh({ verfahren: 'summarisch', materie: 'allgemein', nichtVermoegensrechtlich: false });
     expect(s.moeglich).toBe(false);
     expect(s.ausschluss).toContain('Art. 99 Abs. 3 lit. c');
     expect(s.spanne).toBeNull();
   });
   it('Datenschutz: ausgeschlossen (Art. 99 III lit. d)', () => {
-    const s = berechneSicherheitsleistung(zh.parteientschaedigung, 'entscheid', 'ordentlich', 'datenschutz', false);
+    const s = kautionZh({ verfahren: 'ordentlich', materie: 'datenschutz', nichtVermoegensrechtlich: false });
     expect(s.moeglich).toBe(false);
     expect(s.ausschluss).toContain('lit. d');
   });
   it('vereinfachtes Verfahren nicht vermögensrechtlich: ausgeschlossen (lit. a); vermögensrechtlich: möglich', () => {
-    expect(berechneSicherheitsleistung(zh.parteientschaedigung, 'entscheid', 'vereinfacht', 'allgemein', true).moeglich).toBe(false);
-    expect(berechneSicherheitsleistung(zh.parteientschaedigung, 'entscheid', 'vereinfacht', 'allgemein', false).moeglich).toBe(true);
+    expect(kautionZh({ verfahren: 'vereinfacht', materie: 'allgemein', nichtVermoegensrechtlich: true }).moeglich).toBe(false);
+    expect(kautionZh({ verfahren: 'vereinfacht', materie: 'allgemein', nichtVermoegensrechtlich: false }).moeglich).toBe(true);
   });
   it('Schlichtung: keine Sicherheit (keine Parteientschädigung, Art. 113 I)', () => {
     const sch = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50000, phase: 'schlichtung', materie: 'allgemein' });
-    const s = berechneSicherheitsleistung(sch.parteientschaedigung, 'schlichtung', 'ordentlich', 'allgemein', false);
+    const s = berechneSicherheitsleistung(sch.parteientschaedigung, { kanton: 'ZH', streitwertCHF: 50000, phase: 'schlichtung', materie: 'allgemein' });
     expect(s.moeglich).toBe(false);
   });
 });
@@ -381,8 +382,9 @@ describe('Sicherheit für die Parteientschädigung (Art. 99 ZPO)', () => {
 // RV-28 — Soll aus ZPO (Fassung 1.7.2026), GebV SchKG (1.1.2026), BGG (1.4.2026).
 describe('RV-28: Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a, 243 ZPO)', () => {
   const kaution = (materie: ProzesskostenEingabe['materie'], streitwertCHF: number, nv = false) => {
-    const e = berechneProzesskosten({ kanton: 'ZH', streitwertCHF, phase: 'entscheid', materie, verfahren: 'vereinfacht', nichtVermoegensrechtlich: nv });
-    return { e, s: berechneSicherheitsleistung(e.parteientschaedigung, 'entscheid', 'vereinfacht', materie, nv) };
+    const eingabe: ProzesskostenEingabe = { kanton: 'ZH', streitwertCHF, phase: 'entscheid', materie, verfahren: 'vereinfacht', nichtVermoegensrechtlich: nv };
+    const e = berechneProzesskosten(eingabe);
+    return { e, s: berechneSicherheitsleistung(e.parteientschaedigung, eingabe) };
   };
   it.each([['miete_pacht', 50_000], ['miete_pacht', 30_001], ['zusatzversicherung_kvg', 80_000], ['gleichstellung', 100_000], ['mitwirkung', 40_000], ['gewaltschutz', 40_000]] as const)(
     '%s %i: ausgeschlossen, weil über 30 000 nur Art. 243 Abs. 2 trägt', (m, sw) => {
@@ -438,6 +440,84 @@ describe('RV-28: Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a, 2
   it('Datenschutz bleibt nach lit. d ausgeschlossen, nicht vermögensrechtlich nach lit. a', () => {
     expect(kaution('datenschutz', 50_000).s.ausschluss).toContain('lit. d');
     expect(kaution('miete_pacht', 0, true).s.moeglich).toBe(false);
+  });
+});
+
+// UI-01 — Soll aus Art. 243, 295 ZPO (Fassung 1.7.2026).
+describe('RV-28: Vorgabe der Verfahrensart (Art. 243 ZPO)', () => {
+  const vor = (materie: ProzesskostenEingabe['materie'], streitwertCHF: number, x: Partial<ProzesskostenEingabe> = {}) => verfahrensartVorgabe({ materie, streitwertCHF, ...x });
+  it.each(['allgemein', 'arbeit', 'behindertengleichstellung', 'miete_pacht', 'datenschutz'] as const)('%s: «bis zu» 30 000 vereinfacht (Abs. 1), darüber ordentlich', (m) => {
+    for (const sw of [0, 29_999.95, 30_000]) expect(vor(m, sw).verfahren).toBe('vereinfacht');
+    for (const sw of [30_000.05, 30_001, 1_000_000]) expect(vor(m, sw).verfahren).toBe('ordentlich');
+    expect(vor(m, 0, { nichtVermoegensrechtlich: true }).verfahren).toBe('ordentlich'); // Abs. 1: nur «vermögensrechtliche»
+  });
+  it.each([['gleichstellung', 'a'], ['gewaltschutz', 'b'], ['mitwirkung', 'e'], ['zusatzversicherung_kvg', 'f']] as const)('%s: ohne Rücksicht auf den Streitwert vereinfacht (Abs. 2 lit. %s)', (m, lit) => {
+    for (const v of [vor(m, 0), vor(m, 30_001), vor(m, 1_000_000), vor(m, 0, { nichtVermoegensrechtlich: true })]) {
+      expect(v.verfahren).toBe('vereinfacht');
+      expect(v.grund).toContain(`Art. 243 Abs. 2 lit. ${lit} ZPO`);
+    }
+  });
+  it('Miete über 30 000: ordentlich, der Grund nennt die vier Fälle von lit. c; bis 30 000 nicht nötig', () => {
+    expect(vor('miete_pacht', 30_001).grund).toMatch(/Hinterlegung.*missbräuchlichen.*Kündigungsschutz.*Erstreckung.*Art\. 243 Abs\. 2 lit\. c ZPO/);
+    expect(vor('miete_pacht', 30_000).grund).not.toContain('lit. c');
+  });
+  it('Datenschutz über 30 000: nur das Auskunftsrecht läuft vereinfacht (lit. d); allgemein: Kinderbelange (Art. 295)', () => {
+    expect(vor('datenschutz', 30_001).grund).toMatch(/Auskunftsrechts nach Art\. 25 DSG.*lit\. d ZPO/);
+    expect(vor('allgemein', 30_001).grund).toContain('Art. 295 ZPO');
+  });
+  it('Handelsgericht nie vereinfacht (Abs. 3), auch bei Abs. 2 und tiefem Streitwert', () => {
+    for (const m of ['allgemein', 'zusatzversicherung_kvg'] as const) expect(vor(m, 10_000, { instanz: 'handelsgericht' })).toMatchObject({ verfahren: 'ordentlich', grund: expect.stringContaining('Art. 243 Abs. 3 ZPO') });
+    expect(vor('allgemein', 10_000).grund).toMatch(/einzigen kantonalen Instanz nach Art\. 5 ZPO.*Abs\. 3/);
+  });
+  it('negativer Streitwert ist ein Eingabefehler', () => expect(() => vor('allgemein', -1)).toThrow(RangeError));
+  it('Hinweis: bei Übereinstimmung die Vorgabe, bei Abweichung beide Verfahren; derselbe Satz im Bericht', () => {
+    const v = vor('allgemein', 50_000);
+    expect(verfahrensartHinweis(v, 'ordentlich')).toMatch(/^Vorgabe nach Streitwert und Materie: Über CHF 30 000/);
+    const ab = verfahrensartHinweis(v, 'vereinfacht');
+    expect(ab).toMatch(/^Gewählt ist «Vereinfachtes Verfahren.*Vorgabe wäre «Ordentliches Verfahren»/);
+    expect(verfahrensartHinweis(v, 'summarisch')).toContain('nur in den Fällen von Art. 248 ZPO');
+    const e = berechneProzesskosten({ kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie: 'allgemein', verfahren: 'vereinfacht' });
+    expect(prozesskostenBericht(e, { verfahrensart: ab }).warnungen[0]).toBe(ab);
+  });
+});
+
+describe('RV-28: Sicherheit, wenn «ordentlich» gewählt ist', () => {
+  const s = (materie: ProzesskostenEingabe['materie'], streitwertCHF: number, x: Partial<ProzesskostenEingabe> = {}) => {
+    const e: ProzesskostenEingabe = { kanton: 'ZH', streitwertCHF, phase: 'entscheid', materie, ...x };
+    return berechneSicherheitsleistung(berechneProzesskosten(e).parteientschaedigung, e);
+  };
+  it.each([['gleichstellung', 'a'], ['gewaltschutz', 'b'], ['mitwirkung', 'e'], ['zusatzversicherung_kvg', 'f'], ['miete_pacht', 'c']] as const)('%s: Vorbehalt Art. 243 Abs. 2 lit. %s', (m, lit) => {
+    for (const x of [s(m, 50_000), s(m, 0, { nichtVermoegensrechtlich: true })]) {
+      expect(x.moeglich).toBe(true);
+      expect(x.vorbehalt).toContain(`Art. 243 Abs. 2 lit. ${lit} ZPO`);
+      expect(x.vorbehalt).toMatch(/[Kk]eine Sicherheit (ist )?zu leisten/);
+      expect(x.vorbehalt).not.toContain('Bis CHF 30 000');
+    }
+    expect(s(m, 20_000).vorbehalt).toContain('Bis CHF 30 000 ist das nicht abschliessend geklärt');
+  });
+  it('allgemein und Handelsgericht: kein Vorbehalt; Handelsgericht rechnet immer ordentlich', () => {
+    expect(s('allgemein', 50_000).vorbehalt).toBeUndefined();
+    expect(s('allgemein', 50_000, { instanz: 'handelsgericht', verfahren: 'vereinfacht' })).toMatchObject({ moeglich: true, vorbehalt: undefined });
+  });
+});
+
+// Soll aus Art. 62 Abs. 2 und 3 BGG (Fassung 1.4.2026).
+describe('RV-149: Sicherheit vor Bundesgericht (Art. 62 Abs. 2 BGG)', () => {
+  it.each(['allgemein', 'datenschutz', 'gleichstellung'] as const)('%s: möglich, Gründe des BGG statt Art. 99 ZPO, auch im Bericht', (materie) => {
+    const eingabe: ProzesskostenEingabe = { kanton: 'ZH', streitwertCHF: 50_000, phase: 'entscheid', materie, instanz: 'bundesgericht' };
+    const e = berechneProzesskosten(eingabe);
+    for (const verfahren of ['ordentlich', 'vereinfacht', 'summarisch'] as const) {
+      const s = berechneSicherheitsleistung(e.parteientschaedigung, { ...eingabe, verfahren });
+      expect(s.moeglich).toBe(true);
+      expect(s.spanne).not.toBeNull();
+      expect(s.norm).toBe('Art. 62 Abs. 2 BGG');
+      const text = [...s.hinweise, s.voraussetzung].join(' ');
+      expect(text).toMatch(/keinen festen Wohnsitz hat oder nachweislich zahlungsunfähig ist/);
+      expect(text).not.toContain('ZPO');
+      const schritt = prozesskostenBericht(e, { sicherheit: s }).rechenweg.at(-1)!;
+      expect(schritt.zwischenergebnis).not.toContain('Art. 99');
+      expect(schritt.normen).toEqual([expect.objectContaining({ artikel: 'Art. 62 Abs. 2 BGG' })]);
+    }
   });
 });
 

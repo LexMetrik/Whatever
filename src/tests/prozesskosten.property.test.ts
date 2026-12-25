@@ -199,12 +199,16 @@ describe('prozesskosten — MwSt auf die Parteientschädigung', () => {
 // ─── PK-9 · Sicherheitsleistung: die Ausschlüsse des Art. 99 Abs. 3 ZPO ────
 // Schlichtung (keine Parteientschädigung, Art. 113 I), summarisches Verfahren
 // (lit. c) und DSG-Streitigkeiten (lit. d) schliessen die Kaution aus.
+// DEKLARIERTE ÄNDERUNG (RV-149, 25.12.2026, §6.3): vor Bundesgericht gilt Art. 62 Abs. 2 BGG
+// (kein Ausschluss); das Handelsgericht führt immer das ordentliche Verfahren (Art. 243 Abs. 3 ZPO).
 describe('prozesskosten — Sicherheitsleistung respektiert Art. 99 Abs. 3 ZPO', () => {
   it('ausgeschlossene Konstellationen liefern moeglich=false ohne Spanne', () => {
     fc.assert(fc.property(eingabeArb, (e) => {
       const p = berechneProzesskosten(e);
-      const s = berechneSicherheitsleistung(p.parteientschaedigung, e.phase, e.verfahren!, e.materie, !!e.nichtVermoegensrechtlich);
-      const mussAus = e.phase === 'schlichtung' || e.materie === 'datenschutz' || e.verfahren === 'summarisch';
+      const s = berechneSicherheitsleistung(p.parteientschaedigung, e);
+      const bger = e.instanz === 'bundesgericht';
+      const mussAus = !bger && (e.phase === 'schlichtung' || e.materie === 'datenschutz' || (e.verfahren === 'summarisch' && e.instanz !== 'handelsgericht'));
+      if (bger) expect(s.moeglich, 'Art. 62 Abs. 2 BGG kennt keinen Ausschluss').toBe(true);
       if (mussAus) {
         expect(s.moeglich, `${e.phase}/${e.materie}/${e.verfahren}: Kaution trotz Ausschluss möglich`).toBe(false);
         expect(s.spanne, 'Kautions-Spanne trotz Ausschluss beziffert').toBeNull();

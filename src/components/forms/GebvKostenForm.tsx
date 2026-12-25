@@ -27,7 +27,12 @@ const GK_LINK_SPEC: PermalinkSpec<Record<string, unknown>> = {
   vwKein: { p: 'vk', typ: 'bool' },
   ez: { p: 'ez', typ: 'num', gueltig: (n) => Number.isFinite(n) && n >= 0 },
   sw: { p: 'sw', typ: 'num', gueltig: (n) => Number.isFinite(n) && n >= 0 },
+  exequatur: { p: 'ex', typ: 'bool' },
+  art114: { p: 'a114', typ: 'bool' },
 };
+
+const EXEQUATUR_LABEL = 'Vollstreckbarkeit eines ausländischen Entscheids, Art. 271 Abs. 3 SchKG (Abs. 2)';
+const ART114_LABEL = 'Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO (Abs. 3)';
 
 const GK_DISCLAIMER =
   'Amtliche Gebühren nach der GebV SchKG (Stand 1.1.2026): fixe Staffeln als Beträge, Rahmengebühren (z. B. Rechtsöffnung, Art. 48) nur als Bandbreite. ' +
@@ -45,6 +50,8 @@ export function GebvKostenForm({ minimal = false }: { minimal?: boolean } = {}) 
   const [vwKein, setVwKein] = useState<boolean>((ausLink.vwKein as boolean) ?? false);
   const [ez, setEz] = useState<string>(ausLink.ez != null ? String(ausLink.ez) : '');
   const [sw, setSw] = useState<string>(ausLink.sw != null ? String(ausLink.sw) : '');
+  const [exequatur, setExequatur] = useState<boolean>(ausLink.exequatur === true);
+  const [art114, setArt114] = useState<boolean>(ausLink.art114 === true);
   const [aktenzeichen, setAktenzeichen] = useState('');
 
   const { ergebnis, fehler } = useMemo((): { ergebnis: GebvErgebnis | null; fehler: string | null } => {
@@ -58,14 +65,14 @@ export function GebvKostenForm({ minimal = false }: { minimal?: boolean } = {}) 
           pfaendung: pf ? { ausgang: pf } : undefined,
           verwertung: zahl(vw) !== undefined ? { betragCHF: zahl(vw)!, keinErwerber: vwKein } : undefined,
           einzahlung: zahl(ez) !== undefined ? { summeCHF: zahl(ez)! } : undefined,
-          entscheidSummarsache: zahl(sw) !== undefined ? { streitwertCHF: zahl(sw)! } : undefined,
+          entscheidSummarsache: zahl(sw) !== undefined ? { streitwertCHF: zahl(sw)!, exequatur, anspruchArt114: art114 } : undefined,
         }),
         fehler: null,
       };
     } catch (e) {
       return { ergebnis: null, fehler: e instanceof Error ? e.message : String(e) };
     }
-  }, [forderung, zb, zbAusf, zbVersuche, pf, vw, vwKein, ez, sw]);
+  }, [forderung, zb, zbAusf, zbVersuche, pf, vw, vwKein, ez, sw, exequatur, art114]);
 
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
@@ -78,7 +85,7 @@ export function GebvKostenForm({ minimal = false }: { minimal?: boolean } = {}) 
       'Pfändung': pf || 'keine',
       'Verwertung': vw ? `CHF ${vw}${vwKein ? ' (Schätzwert, kein Erwerber)' : ' (Erlös)'}` : 'keine',
       'Einzahlung/Überweisung': ez ? `CHF ${ez}` : 'keine',
-      'Entscheid Summarsache (Streitwert)': sw ? `CHF ${sw}` : 'keiner',
+      'Entscheid Summarsache (Streitwert)': sw ? `CHF ${sw}${exequatur ? `; ${EXEQUATUR_LABEL}` : ''}${art114 ? `; ${ART114_LABEL}` : ''}` : 'keiner',
     },
     sections: ergebnis ? [{ titel: 'Betreibungskosten (GebV SchKG, Stand 1.1.2026)', ergebnis }] : [],
     disclaimer: GK_DISCLAIMER,
@@ -140,8 +147,16 @@ export function GebvKostenForm({ minimal = false }: { minimal?: boolean } = {}) 
             placeholder="Summe (leer = keine)" aria-label="Einzahlungssumme" />
         </Field>
         <Field label="Gerichtsentscheid Summarsache (Art. 48)" hint="z. B. Rechtsöffnung — Ausgabe als RAHMEN, nie als Punktwert">
-          <BetragsFeld value={sw} onChange={setSw} className={inputCls}
-            placeholder="Streitwert (leer = keiner)" aria-label="Streitwert Entscheidgebühr" />
+          <div className="space-y-2">
+            <BetragsFeld value={sw} onChange={setSw} className={inputCls}
+              placeholder="Streitwert (leer = keiner)" aria-label="Streitwert Entscheidgebühr" />
+            {sw.trim() !== '' && (
+              <>
+                <Checkbox checked={exequatur} onChange={setExequatur} label={EXEQUATUR_LABEL} />
+                <Checkbox checked={art114} onChange={setArt114} label={ART114_LABEL} />
+              </>
+            )}
+          </div>
         </Field>
       </div>
 
@@ -160,6 +175,7 @@ export function GebvKostenForm({ minimal = false }: { minimal?: boolean } = {}) 
             query={() => permalinkKodieren(GK_LINK_SPEC, {
               forderung: zahl(forderung), zb, zbAusf: zahl(zbAusf), zbVersuche: zahl(zbVersuche),
               pf: pf || undefined, vw: zahl(vw), vwKein, ez: zahl(ez), sw: zahl(sw),
+              exequatur: (sw !== '' && exequatur) || undefined, art114: (sw !== '' && art114) || undefined,
             })} />
         </ErgebnisBlock>
       )}
