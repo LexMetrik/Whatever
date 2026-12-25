@@ -2,7 +2,7 @@
 // (Gegenprüfung #1486, F1): der Churn-Reset nahm eine der drei Register-Projektionen einzeln zurück,
 // check:materialien war nach jedem echten Nachzug rot. Hier laufen die echten npm-Skripte in einer Kopie
 // (materialien:snapshot --aus-ergebnis, materialien, materialien:kaskade, check:materialien), ohne Netz.
-// Die Fälle KS 6a/5a (F2) fahren zusätzlich das echte nachzug-run.ts und die echte Stufe `tore`.
+// Die Fälle KS 5a/6a/32a (F2, F2b) fahren zusätzlich das echte nachzug-run.ts und die echte Stufe `tore`.
 // Ersetzt sind nur datenhaltung:manifest und check:datenhaltung (rund 30 s je Lauf über alle Korpora, die
 // Kopie trägt sie nicht) sowie in den F2-Fällen die Antwort der Netz-Prüfung und der Abruf (--aus-ergebnis).
 import { spawnSync } from 'node:child_process';
