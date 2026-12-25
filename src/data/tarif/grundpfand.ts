@@ -22,6 +22,7 @@ import type { KantonCode, KantonalerTarif } from './typen';
 import type { TarifRegel } from '../../lib/tarif/staffel';
 import { SONDERTARIFE } from './beurkundung';
 import { GRUNDBUCH_EINTRAG } from './grundbuch';
+import { JU_LESART } from './notariat-grundbuch';
 
 const R = 'recherche' as const;
 
@@ -139,8 +140,8 @@ export const GRUNDPFAND: Record<KantonCode, KantonalerTarif> = {
   }),
   GE: kombi('GE', {
     erlassName: 'Règlement sur les émoluments des notaires (REmNot) / REmORFDIT', erlassNr: 'RSG E 6 05.03 / E 1 50.06',
-    artikel: 'Art. 16 al. 1 / Art. 4', stand: '30.4.2015 / 24.4.2024',
-    hinweis: 'Beurkundung 5 ‰ bis 200 000 (mindestens 100), dann 4 ‰, 3 ‰, 2 ‰, 1 ‰ (REmNot Art. 16 al. 1) + Eintrag 0,085 % der Pfandsumme, höchstens 20 000 je Pfand, Löschung inbegriffen (REmORFDIT Art. 4). Pfandsteuer 1,365 % separat (Posten Pfandsteuer). Nicht enthalten: Titelausfertigung 100–200 (REmNot Art. 16 al. 4).',
+    artikel: 'Art. 16 al. 1 / Art. 4, Art. 1 al. 5', stand: '30.4.2015 / 24.4.2024',
+    hinweis: 'Beurkundung 5 ‰ bis 200 000 (mindestens 100), dann 4 ‰, 3 ‰, 2 ‰, 1 ‰ (REmNot Art. 16 al. 1) + Eintrag 0,085 % der auf volle 1 000 aufgerundeten Pfandsumme, höchstens 20 000 je Pfand, Löschung inbegriffen (REmORFDIT Art. 4 und Art. 1 al. 5). Pfandsteuer 1,365 % separat (Posten Pfandsteuer). Nicht enthalten: Titelausfertigung 100–200 (REmNot Art. 16 al. 4).',
   }),
   VS: kombi('VS', {
     erlassName: 'Tarif des émoluments des notaires / Ordonnance cantonale sur le registre foncier', erlassNr: 'RS 178.104 / 211.611',
@@ -154,8 +155,8 @@ export const GRUNDPFAND: Record<KantonCode, KantonalerTarif> = {
   }),
   NE: kombi('NE', {
     erlassName: 'Arrêté fixant le tarif des émoluments des notaires / Loi concernant le tarif des émoluments du registre foncier (LERF)', erlassNr: 'RSN 166.31 / 215.411.6',
-    artikel: 'Art. 14 ch. 44 / Art. 10', stand: '13.5.2015 / 1.8.2013',
-    hinweis: 'Beurkundung Pauschalstufen für die Constitution d’un droit de gage immobilier (500 bis 100 000, dann +200 je 100 000 bis 1,3 Mio., +100 je 100 000 bis 3 Mio., ab 3 000 001 = 4 700) + Eintrag 2 ‰ bis 2 Mio., 1,5 ‰ auf dem Überschuss (mindestens 50). Keine Pfandsteuer. Nicht enthalten: Ziff. 45 Réquisition d’inscription 100 (Zuordnung offen). Zum Tippfehler im Quelltext bei der Stufe 1,1–1,2 Mio. siehe SONDERTARIFE.schuldbrief.NE.',
+    artikel: 'Art. 14 ch. 44 / Art. 10, Art. 3', stand: '13.5.2015 / 1.8.2013',
+    hinweis: 'Beurkundung Pauschalstufen für die Constitution d’un droit de gage immobilier (500 bis 100 000, dann +200 je 100 000 bis 1,3 Mio., +100 je 100 000 bis 3 Mio., ab 3 000 001 = 4 700) + Eintrag 2 ‰ bis 2 Mio., 1,5 ‰ auf dem Überschuss (mindestens 50), die Pfandsumme auf die nächsten 1 000 und die Gebühr auf den nächsten ganzen Franken aufgerundet. Keine Pfandsteuer. Nicht enthalten: Ziff. 45 Réquisition d’inscription 100 (Zuordnung offen). Zum Tippfehler im Quelltext bei der Stufe 1,1–1,2 Mio. siehe SONDERTARIFE.schuldbrief.NE.',
   }),
   TI: kombi('TI', {
     erlassName: 'Legge sulla tariffa notarile / Legge sulle tariffe per le operazioni nel Registro fondiario (LTORF)', erlassNr: 'RL 952.300 / 216.200',
@@ -165,7 +166,7 @@ export const GRUNDPFAND: Record<KantonCode, KantonalerTarif> = {
   JU: kombi('JU', {
     erlassName: 'Décret fixant les émoluments des notaires / Décret fixant les émoluments du registre foncier', erlassNr: 'RSJU 189.61 / 176.331',
     artikel: 'Art. 10 al. 1 / Art. 7, Art. 8 ch. 4 lit. a', stand: '1.10.1994 / 1.1.2017',
-    hinweis: 'Beurkundung 5 ‰ der ersten 100 000 (mindestens 100), dann 3,5 ‰, 3 ‰, 2 ‰, 1 ‰ (Art. 10 al. 1) + Eintrag 1 ‰ in Franken, Minimum 40 und Maximum 10 000 Punkte à CHF 1.05 (Art. 7) + Forfait 70 Punkte = 73.50 für die Erstellung der Schuldbrief-Urkunde (Art. 8 ch. 4 lit. a; die Emolumente werden nach Art. 3 kumuliert, der Forfait als eigener Teil gewählt, weil der Posten ein Schuldbrief ist). Lesart des ‰-Satzes in Franken (nicht in Punkten) siehe GRUNDBUCH_EINTRAG.grundpfand.JU. Pfandsteuer 3,5 ‰ separat (Posten Pfandsteuer).',
+    hinweis: `Beurkundung 5 ‰ der ersten 100 000 (mindestens 100), dann 3,5 ‰, 3 ‰, 2 ‰, 1 ‰ (Art. 10 al. 1) + Eintrag 1 ‰, mindestens 42 und höchstens 10 500 (Art. 7) + 73.50 (70 Punkte) für die Erstellung der Schuldbrief-Urkunde (Art. 8 ch. 4 let. a; die Gebühren werden nach Art. 3 zusammengezählt). Zum Eintrag: ${JU_LESART} Pfandsteuer 3,5 ‰ separat (Posten Pfandsteuer).`,
   }, [{ etikett: 'Forfait Schuldbrief-Urkunde (70 Punkte)', regel: { typ: 'fix', chf: 73.5 } }]),
 
   // Bewusste Ausnahme (RL-26, Entscheid B-T4 «bleibt»): Der Notariatsteil Uri ist

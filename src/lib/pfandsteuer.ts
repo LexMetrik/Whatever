@@ -7,18 +7,18 @@
 //
 // Reihenfolge (jede Stufe nur, wenn die Quelle sie kennt):
 //   1. Befreiung/Freigrenze am ROHWERT der Pfandsumme (VS ≤ 1’000, VD ≤ 5’000);
-//   2. Bemessungsbasis runden (VD auf 1’000 ab, VS auf 100 auf);
+//   2. Bemessungsbasis runden (VD auf 1’000 ab, VS auf 100 auf, GE auf 10 auf);
 //   3. Fixband (VS 1’001–20’000 = 20);
 //   4. Satz × (1 + Zuschlag) (GE 0,65 % × 2,1), Mindestbetrag (JU 30).
-// Rundung des Betrags: ganze Franken (`Math.round`, wie bisher; der Test FR 3’000 → 23
-// aus 22,5 bindet diese Konvention). Folge: VS 20’001 → Basis 20’100 → 40,20 → 40.
+// Der Betrag wird auf Rappen gerechnet; keine der fünf Normen verlangt ganze Franken
+// (FR 3’000 → 22.50; VS 20’001 → Basis 20’100 → 40.20).
 
 import { PFANDSTEUER } from '../data/tarif/pfandsteuer';
 import type { KantonCode } from '../data/tarif/typen';
-import { chfGanz } from './format';
+import { chfBedingt as chf } from './format';
 
 export interface PfandsteuerErgebnis {
-  /** Steuerbetrag in ganzen Franken. */
+  /** Steuerbetrag in Franken, auf Rappen genau. */
   betragChf: number;
   /** Wirksamer Satz in Prozent der Pfandsumme nach Zuschlag (GE 1.365); beim VS-Fixband der Normalsatz. */
   satzProzentEffektiv: number;
@@ -57,7 +57,7 @@ export function berechnePfandsteuer(kanton: KantonCode, pfandsummeChf: number): 
   const grenze = [s.freigrenzeChf, s.befreitBisChf].filter((x): x is number => x !== undefined);
   if (grenze.length > 0 && pfandsummeChf <= Math.max(...grenze)) {
     const g = Math.max(...grenze);
-    schritte.push(`STEUER: Pfandsumme ${chfGanz(pfandsummeChf)} liegt bis und mit ${chfGanz(g)} — steuerbefreit`);
+    schritte.push(`STEUER: Pfandsumme ${chf(pfandsummeChf)} liegt bis und mit ${chf(g)} — steuerbefreit`);
     return ergebnis(0, `Pfandsumme bis CHF ${g.toLocaleString('de-CH')}: steuerbefreit${s.freigrenzeChf !== undefined ? ' (Freigrenze)' : ''}.`);
   }
 
@@ -66,21 +66,21 @@ export function berechnePfandsteuer(kanton: KantonCode, pfandsummeChf: number): 
   if (s.basisAbrundenChf) basis = Math.floor(basis / s.basisAbrundenChf) * s.basisAbrundenChf;
   if (s.basisAufrundenChf) basis = Math.ceil(basis / s.basisAufrundenChf) * s.basisAufrundenChf;
   if (basis !== pfandsummeChf) {
-    schritte.push(`STEUER: Bemessungsbasis ${chfGanz(pfandsummeChf)} auf ${chfGanz(basis)} ${s.basisAbrundenChf ? 'abgerundet' : 'aufgerundet'}`);
+    schritte.push(`STEUER: Bemessungsbasis ${chf(pfandsummeChf)} auf ${chf(basis)} ${s.basisAbrundenChf ? 'abgerundet' : 'aufgerundet'}`);
   }
 
   // 3. Fixband.
   if (s.fixBand && basis >= s.fixBand.vonChf && basis <= s.fixBand.bisChf) {
-    schritte.push(`STEUER: Bemessungsbasis ${chfGanz(basis)} im Band ${chfGanz(s.fixBand.vonChf)}–${chfGanz(s.fixBand.bisChf)}: Festbetrag ${chfGanz(s.fixBand.chf)}`);
-    return ergebnis(s.fixBand.chf, `Festbetrag ${chfGanz(s.fixBand.chf)} für Beträge von ${chfGanz(s.fixBand.vonChf)} bis ${chfGanz(s.fixBand.bisChf)}; kantonale STEUER auf die Pfandsumme bei Errichtung des Grundpfands.`);
+    schritte.push(`STEUER: Bemessungsbasis ${chf(basis)} im Band ${chf(s.fixBand.vonChf)}–${chf(s.fixBand.bisChf)}: Festbetrag ${chf(s.fixBand.chf)}`);
+    return { ...ergebnis(s.fixBand.chf, `Festbetrag ${chf(s.fixBand.chf)} für Beträge von ${chf(s.fixBand.vonChf)} bis ${chf(s.fixBand.bisChf)}; kantonale STEUER auf die Pfandsumme bei Errichtung des Grundpfands.`), label: 'Pfandrechtssteuer (Festbetrag)' };
   }
 
   // 4. Satz × (1 + Zuschlag), Mindestbetrag.
-  let betrag = Math.round((basis * satzEff) / 100);
-  schritte.push(`STEUER: ${satzEff} % × ${chfGanz(basis)} = ${chfGanz(betrag)}${s.zuschlagProzent ? ` (Satz ${s.satzProzent} % plus Zuschlag ${s.zuschlagProzent} %)` : ''}`);
+  let betrag = Math.round(bereinige(basis * satzEff)) / 100;
+  schritte.push(`STEUER: ${satzEff} % × ${chf(basis)} = ${chf(betrag)}${s.zuschlagProzent ? ` (Satz ${s.satzProzent} % plus Zuschlag ${s.zuschlagProzent} %)` : ''}`);
   if (s.mindestChf !== undefined && betrag < s.mindestChf) {
     betrag = s.mindestChf;
-    schritte.push(`STEUER: gesetzlicher Mindestbetrag ${chfGanz(s.mindestChf)}`);
+    schritte.push(`STEUER: gesetzlicher Mindestbetrag ${chf(s.mindestChf)}`);
   }
   return ergebnis(betrag, 'Kantonale STEUER auf die Pfandsumme bei Errichtung des Grundpfands.');
 }

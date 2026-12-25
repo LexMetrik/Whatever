@@ -17,7 +17,7 @@ import {
 } from '../../lib/notariatGrundbuch';
 import { KANTONE, KANTON_NAMEN, type KantonCode } from '../../data/tarif/typen';
 import { getStandardKanton } from '../../lib/einstellungen';
-import { chfGanz as chf } from '../../lib/vorlagen/datum';
+import { chfBedingt as chf } from '../../lib/format';
 
 // ─── Notariats- & Grundbuchkosten beim Grundstückkauf ───────────────────────
 // Reine Darstellung (§3): gerechnet wird in lib/notariatGrundbuch.ts über die

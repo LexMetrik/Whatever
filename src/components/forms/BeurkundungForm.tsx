@@ -23,7 +23,7 @@ import {
 } from '../../data/tarif/beurkundung-typen';
 import { KANTONE, KANTON_NAMEN, type KantonCode } from '../../data/tarif/typen';
 import { getStandardKanton } from '../../lib/einstellungen';
-import { chfGanz as chf } from '../../lib/vorlagen/datum';
+import { chfBedingt as chf } from '../../lib/format';
 import { Tabs } from '../ui/Tabs';
 
 // ─── Allgemeiner Beurkundungskosten-Rechner (alle Geschäftsarten) ───────────
@@ -127,7 +127,8 @@ function AllgemeineBeurkundung({ art, startKanton, startWert, startAusgabe }: { 
   );
   const total = useMemo(
     () => (gebuehrSpanne && zusatz && zusatz.posten.length > 0)
-      ? { von: gebuehrSpanne.vonChf + zusatz.posten.reduce((s, p) => s + p.von, 0), bis: gebuehrSpanne.bisChf + zusatz.posten.reduce((s, p) => s + p.bis, 0) }
+      // Auf Rappen: Gleitkomma-Reste erschienen sonst in der Anzeige.
+      ? { von: Math.round((gebuehrSpanne.vonChf + zusatz.posten.reduce((s, p) => s + p.von, 0)) * 100) / 100, bis: Math.round((gebuehrSpanne.bisChf + zusatz.posten.reduce((s, p) => s + p.bis, 0)) * 100) / 100 }
       : null,
     [gebuehrSpanne, zusatz],
   );

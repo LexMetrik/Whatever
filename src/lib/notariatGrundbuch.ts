@@ -13,7 +13,7 @@
 // Quelle/Verifikation je Wert: bibliothek/kosten/notariat-grundbuch-kantone.md.
 
 import type { Berechnungsergebnis, Rechenschritt } from '../types/legal';
-import { chfGanz } from './format';
+import { chfBedingt } from './format';
 import type { KantonCode, KantonalerTarif } from '../data/tarif/typen';
 import { auswertenTarif, type TarifErgebnis } from './tarif/staffel';
 import { NOTARIAT, GRUNDBUCH, HANDAENDERUNGSSTEUER } from '../data/tarif/notariat-grundbuch';
@@ -97,8 +97,11 @@ export const ergebnisSpanne = (e: TarifErgebnis): Spanne | null => {
   return null;
 };
 
+/** Summen auf Rappen: Gleitkomma-Reste erschienen sonst als «.00» in der Anzeige. */
+const rappen = (x: number): number => Math.round(x * 100) / 100;
+
 const addiere = (a: Spanne | null, b: Spanne | null): Spanne | null =>
-  (a && b) ? { vonChf: a.vonChf + b.vonChf, bisChf: a.bisChf + b.bisChf } : null;
+  (a && b) ? { vonChf: rappen(a.vonChf + b.vonChf), bisChf: rappen(a.bisChf + b.bisChf) } : null;
 
 const pruefe = (chf: number, name: string): void => {
   if (!Number.isFinite(chf) || chf < 0) throw new RangeError(`${name} muss eine Zahl ≥ 0 sein (erhalten: ${chf}).`);
@@ -174,9 +177,8 @@ export function notariatGrundbuchBericht(e: NotariatGrundbuchErgebnis): Berechnu
   if (e.grundpfand) rechenweg.push(schritt('Grundpfand (Schuldbrief)', e.grundpfand));
   if (e.pfandsteuer) rechenweg.push(schritt('Pfandsteuer (kantonale Steuer)', e.pfandsteuer));
   if (e.handaenderungssteuer) rechenweg.push(schritt('Handänderungssteuer (kantonale Steuer)', e.handaenderungssteuer));
-  // Das rechte Glied trägt bewusst KEIN «CHF »-Präfix (die Spanne führt es nur
-  // einmal), bleibt daher bei Math.round(...).toLocaleString — nicht chfGanz (H-9).
-  const spanneTxt = (s: Spanne | null) => !s ? 'nicht beziffert' : s.vonChf === s.bisChf ? chfGanz(s.vonChf) : `${chfGanz(s.vonChf)} – ${Math.round(s.bisChf).toLocaleString('de-CH')}`;
+  // Das rechte Glied trägt bewusst KEIN «CHF »-Präfix (die Spanne führt es nur einmal).
+  const spanneTxt = (s: Spanne | null) => !s ? 'nicht beziffert' : s.vonChf === s.bisChf ? chfBedingt(s.vonChf) : `${chfBedingt(s.vonChf)} – ${chfBedingt(s.bisChf).slice('CHF '.length)}`;
   return {
     ergebnis: `Notariat ${ngPostenText(e.beurkundung)} · Grundbuch ${ngPostenText(e.grundbuch)} · Gebühren gesamt ${spanneTxt(e.gesamtGebuehren)}${e.pfandsteuer ? ` · Pfandsteuer ${ngPostenText(e.pfandsteuer)} (Steuer, nicht in den Gebühren)` : ''}${e.handaenderungssteuer || e.pfandsteuer ? ` · inkl. ${e.pfandsteuer && e.handaenderungssteuer ? 'Pfand- und Handänderungssteuer' : e.pfandsteuer ? 'Pfandsteuer' : 'Handänderungssteuer'} ${spanneTxt(e.gesamtMitSteuer)}` : ''}`,
     status: 'ok',
@@ -198,7 +200,7 @@ export function notariatGrundbuchBericht(e: NotariatGrundbuchErgebnis): Berechnu
 /** Anzeige-Hilfe: ein Posten als kurzer Text (Betrag, Spanne oder «nach Vereinbarung»). */
 export function ngPostenText(p: NgPosten): string {
   const e = p.ergebnis;
-  const chf = chfGanz; // geteilte Formatter-Heimat (lib/format, H-9), byte-gleich
+  const chf = chfBedingt; // Rappen, wo sie anfallen (RV-98)
   if (e.deterministisch) return chf(e.betragChf);
   const von = typeof e.vonChf === 'number' ? chf(e.vonChf) : null;
   const bis = typeof e.bisChf === 'number' ? chf(e.bisChf) : null;

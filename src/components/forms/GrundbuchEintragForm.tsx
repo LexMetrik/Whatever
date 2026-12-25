@@ -18,7 +18,7 @@ import {
 } from '../../data/tarif/grundbuch-typen';
 import { KANTONE, KANTON_NAMEN, type KantonCode } from '../../data/tarif/typen';
 import { getStandardKanton } from '../../lib/einstellungen';
-import { chfGanz as chf } from '../../lib/vorlagen/datum';
+import { chfBedingt as chf } from '../../lib/format';
 
 // ─── Grundbuchgebühren je Eintragungsart (reine Darstellung, §3) ────────────
 // Gerechnet wird in lib/grundbuchgebuehren.ts; §8: fehlt ein kantonaler Tarif

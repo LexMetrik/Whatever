@@ -31,7 +31,7 @@ export interface PfandsteuerSatz {
   befreitBisChf?: number;
   /** Bemessungsbasis auf Vielfache abgerundet (VD LTim Art. 3 al. 2: auf 1’000). */
   basisAbrundenChf?: number;
-  /** Bemessungsbasis auf Vielfache aufgerundet (VS LDM Art. 16 al. 2: auf 100). */
+  /** Bemessungsbasis auf Vielfache aufgerundet (VS LDM Art. 16 al. 2: auf 100; GE LDE Art. 8: auf 10). */
   basisAufrundenChf?: number;
   /** Fixbetrag für ein Band der (gerundeten) Basis, beide Grenzen eingeschlossen (VS: 1’001–20’000 = 20). */
   fixBand?: { vonChf: number; bisChf: number; chf: number };
@@ -50,10 +50,10 @@ export const PFANDSTEUER: Partial<Record<KantonCode, PfandsteuerSatz>> = {
   },
   GE: {
     erlassName: 'Loi sur les droits d’enregistrement (LDE) / Loi sur les centimes additionnels cantonaux (LCACant)', erlassNr: 'RSG D 3 30 / D 3 07',
-    artikel: 'LDE Art. 84 und Art. 85 al. 1 (0,65 %); LCACant Art. 4 lit. b (110 Centimes je Franken = Zuschlag 110 %)',
+    artikel: 'LDE Art. 8, Art. 84 und Art. 85 al. 1 (0,65 %); LCACant Art. 4 lit. b (110 Centimes je Franken = Zuschlag 110 %)',
     url: 'https://silgeneve.ch/legis/data/rsg_d3_30.htm', stand: '2026-03-21',
-    satzProzent: 0.65, zuschlagProzent: 110,
-    hinweis: 'Effektiv 1,365 % (0,65 % + 110 % Zuschlag). Nicht gerechnet: Halbierung (samt Zuschlägen) beim Erwerb der Hauptwohnung für Operationen bis 1 Mio. (LDE Art. 8A al. 2); Maximalhypothek ohne Schuldanerkennung 3 ‰ (Art. 106); Schuldner der Steuer (der Notar zahlt vor der Registrierung, Art. 161).',
+    satzProzent: 0.65, zuschlagProzent: 110, basisAufrundenChf: 10,
+    hinweis: 'Effektiv 1,365 % (0,65 % + 110 % Zuschlag). Die Pfandsumme zählt in Schritten von CHF 10, ein angefangener Schritt ganz (LDE Art. 8). Nicht gerechnet: Halbierung (samt Zuschlägen) beim Erwerb der Hauptwohnung für Operationen bis 1 Mio. (LDE Art. 8A al. 2); Maximalhypothek ohne Schuldanerkennung 3 ‰ (Art. 106); Schuldner der Steuer (der Notar zahlt vor der Registrierung, Art. 161).',
   },
   // JU: 3,5 ‰, gesetzlicher Mindestbetrag CHF 30 (Art. 13 al. 1: «et de 30 francs au moins»).
   JU: {
