@@ -18,7 +18,7 @@ export type ZpoLink = {
   kanton: string; fristnatur: string; zustellart?: string; modus?: string;
   gerichtshinweisStillstand?: boolean;
   erstreckungAn?: boolean; erstreckungLaenge?: number; erstreckungEinheit?: string;
-  presetKey?: string; phase?: string;
+  presetKey?: string; presetKeyAlt?: string; phase?: string;
 };
 
 export const ZPO_LINK_SPEC: PermalinkSpec<ZpoLink & Record<string, unknown>> = {
@@ -34,8 +34,10 @@ export const ZPO_LINK_SPEC: PermalinkSpec<ZpoLink & Record<string, unknown>> = {
   erstreckungAn: { p: 'ea', typ: 'bool' },
   erstreckungLaenge: { p: 'el', typ: 'num', gueltig: (n) => Number.isInteger(n) && n > 0 },
   erstreckungEinheit: { p: 'eu', typ: 'str', gueltig: einerVon('tage', 'wochen') },
-  // Gewählte Vorlage und Phase: Neuladen und geteilter Link zeigen denselben Stand.
-  presetKey: { p: 'p', typ: 'str', gueltig: einerVon(...ZPO_PRESETS.map((x) => x.key)) },
+  // Gewählte Vorlage und Phase: Neuladen und geteilter Link zeigen denselben Stand. Nicht `p`: So heisst in der Adresse
+  // auch das Fenster-Layout (usePaneLayout), das die Vorlage überschriebe. Links von vor dem 25.12.2026 tragen `p`.
+  presetKey: { p: 'vl', typ: 'str', gueltig: einerVon(...ZPO_PRESETS.map((x) => x.key)) },
+  presetKeyAlt: { p: 'p', typ: 'str', gueltig: einerVon(...ZPO_PRESETS.map((x) => x.key)) },
   phase: { p: 'ph', typ: 'str', gueltig: einerVon(...ZPO_PHASEN.map((x) => x.code)) },
 };
 
@@ -50,7 +52,7 @@ export function zpoFristenLink(teil: Partial<ZpoLink>): string {
 
 export type SchkgLink = {
   ereignis: string; einheit: string; laenge: number; modus: string; fristnatur: string;
-  kanton: string; ausloeser?: string; phase?: string; presetKey?: string; override?: string;
+  kanton: string; ausloeser?: string; phase?: string; presetKey?: string; presetKeyAlt?: string; override?: string;
   hemmungAn?: boolean; hemmungVon?: string; hemmungBis?: string;
   hemmung2Von?: string; hemmung2Bis?: string; hemmungNorm?: string;
   rsAn?: boolean; rsVon?: string; rsBis?: string;
@@ -70,7 +72,8 @@ export const SCHKG_LINK_SPEC: PermalinkSpec<SchkgLink & Record<string, unknown>>
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
   ausloeser: { p: 'a', typ: 'str' },
   phase: { p: 'ph', typ: 'str', gueltig: einerVon(...PHASEN_SCHKG.map((x) => x.code)) },
-  presetKey: { p: 'p', typ: 'str', gueltig: einerVon(...PRESETS_SCHKG.map((x) => x.key)) },
+  presetKey: { p: 'vl', typ: 'str', gueltig: einerVon(...PRESETS_SCHKG.map((x) => x.key)) },
+  presetKeyAlt: { p: 'p', typ: 'str', gueltig: einerVon(...PRESETS_SCHKG.map((x) => x.key)) }, // wie ZPO
   override: { p: 'o', typ: 'str', gueltig: einerVon('schkg_betreibungsferien', 'zpo_stillstand', 'kein', 'schkg_wechsel') },
   hemmungAn: { p: 'ha', typ: 'bool' },
   hemmungVon: { p: 'hv', typ: 'str', gueltig: istISO },
@@ -79,7 +82,7 @@ export const SCHKG_LINK_SPEC: PermalinkSpec<SchkgLink & Record<string, unknown>>
   // kodiert, wenn gesetzt — bestehende Links bleiben byte-gleich.
   hemmung2Von: { p: 'h2v', typ: 'str', gueltig: istISO },
   hemmung2Bis: { p: 'h2b', typ: 'str', gueltig: istISO },
-  // Sichtbare Hemmungs-Regel, wenn nicht Art. 88/166 SchKG. Ohne `hn` gilt die Regel der Vorlage (`p`), nie eine aus
+  // Sichtbare Hemmungs-Regel, wenn nicht Art. 88/166 SchKG. Ohne `hn` gilt die Regel der Vorlage, nie eine aus
   // h2v/h2b erschlossene: Links von vor dem 25.12.2026 tragen dort auch verborgene Zeiträume.
   hemmungNorm: { p: 'hn', typ: 'str', gueltig: einerVon('art154', 'art188') },
   rsAn: { p: 'ra', typ: 'bool' },
@@ -97,7 +100,7 @@ export const ALLG_HILFE_LINK_SPEC: PermalinkSpec<Record<string, unknown>> = {
   einheit: { p: 'su', typ: 'str', gueltig: einerVon('tage', 'wochen', 'monate', 'jahre') },
   verschiebung: { p: 'sv', typ: 'str', gueltig: einerVon('keine', 'vorverlegen') },
   kanton: { p: 'k', typ: 'str', gueltig: istKanton },
-  regime: { p: 'r', typ: 'str', gueltig: einerVon('s') }, // «Rückwärts» nennt die gewählte Fristart StPO
+  regime: { p: 'sr', typ: 'str', gueltig: einerVon('stpo') }, // «Rückwärts» nennt die gewählte Fristart StPO
   von: { p: 'zv', typ: 'str', gueltig: istISO },
   bis: { p: 'zb', typ: 'str', gueltig: istISO },
 };

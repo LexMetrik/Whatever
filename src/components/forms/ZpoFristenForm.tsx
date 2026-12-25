@@ -98,7 +98,7 @@ export function ZpoFristenForm({ oben, wahl }: {
   const pk = usePaneKlasse();
   // Permalink einmalig lesen (lazy, validiert) — speist die Initialwerte.
   const ausLink = usePermalinkFelder(ZPO_LINK_SPEC);
-  const linkPreset = PRESETS.find((p) => p.key === ausLink.presetKey);
+  const linkPreset = PRESETS.find((p) => p.key === (ausLink.presetKey ?? ausLink.presetKeyAlt));
   const [form, setForm] = useState<FormState>(() => ({
     ...DEFAULTS,
     kanton: getStandardKanton(), // Standard-Kanton (Einstellungen); Permalink unten geht vor

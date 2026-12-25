@@ -103,7 +103,7 @@ export function AllgemeineFristForm({ oben, wahl }: {
   wahl?: PresetIndexEintrag;
 } = {}) {
   const pk = usePaneKlasse();
-  const hilfe = usePermalinkFelder(ALLG_HILFE_LINK_SPEC) as { tab?: 'rueckwaerts' | 'zwischen'; regime?: 's'; kanton?: Kanton; von?: string; bis?: string } & Partial<Rueck>;
+  const hilfe = usePermalinkFelder(ALLG_HILFE_LINK_SPEC) as { tab?: 'rueckwaerts' | 'zwischen'; regime?: 'stpo'; kanton?: Kanton; von?: string; bis?: string } & Partial<Rueck>;
   const [tab, setTab] = useState<'frist' | 'rueckwaerts' | 'zwischen'>(hilfe.tab ?? 'frist');
   // Preset-Index-Links: Fach-Preset (fp=) oder genau die Query eines Mechanik-Presets — dieselbe Wirkung wie der Chip.
   const [linkVorlage] = useState(() => {
@@ -193,7 +193,7 @@ export function AllgemeineFristForm({ oben, wahl }: {
   // EINE Quelle für Teilen-Link, Adresse und .ics-Rücklink (§5): genau das, was im offenen Reiter dasteht.
   const allgQuery = () => (tab === 'frist'
     ? `?${fristQueryKodieren(form)}${vorlage ? `&fp=${vorlage.key}` : ''}`
-    : permalinkKodieren(ALLG_HILFE_LINK_SPEC, tab === 'rueckwaerts' ? { tab, ...rueck, kanton: form.kanton, regime: form.kontext === 'stpo' ? 's' : undefined } : { tab, von, bis }));
+    : permalinkKodieren(ALLG_HILFE_LINK_SPEC, tab === 'rueckwaerts' ? { tab, ...rueck, kanton: form.kanton, regime: form.kontext === 'stpo' ? 'stpo' : undefined } : { tab, von, bis }));
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
     title: stpo ? 'Strafprozessuale Frist' : 'Allgemeine Frist',

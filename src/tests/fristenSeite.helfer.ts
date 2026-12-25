@@ -1,7 +1,7 @@
 // ─── Fristenrechner im Test bedienen: echte Seite in linkedom, gelesen wird nur die Anzeige ─────────────
 // Genutzt von fristen-preset-invariante (oben/unten entkoppelt) und fristen-link-rundreise (Link = Sichtbares).
 import { afterEach, expect, vi } from 'vitest';
-import { act, useState, type ReactNode } from 'react';
+import { act, createElement as h, useState, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { Router } from 'react-router-dom';
 import { parseHTML } from 'linkedom';
@@ -20,7 +20,7 @@ export async function raeume() {
 afterEach(async () => { await raeume(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 /** Router wie im Browser: `navigate` ändert window.location sofort (MemoryRouter tut das nicht). */
-export function Browser({ children }: { children: ReactNode }) {
+function Browser({ children }: { children: ReactNode }) {
   const [ort, setOrt] = useState(() => ({ pathname: '/rechner/tagerechner', search: window.location.search, hash: window.location.hash }));
   const [navigator] = useState(() => {
     const gehe = (to: unknown) => {
@@ -30,7 +30,7 @@ export function Browser({ children }: { children: ReactNode }) {
     };
     return { createHref: () => '', go: () => {}, push: gehe, replace: gehe };
   });
-  return <Router location={ort} navigator={navigator}>{children}</Router>;
+  return h(Router, { location: ort, navigator, children });
 }
 export const HEUTE = '2026-03-07';
 export const deutsch = (iso: string) => iso.split('-').reverse().join('.');
@@ -42,14 +42,14 @@ const zeichne = async (search: string, hash: string, tag: Date, inhalt: ReactNod
   vi.stubGlobal('document', document);
   vi.stubGlobal('location', ort);
   const r = createRoot(document.getElementById('app') as unknown as HTMLElement);
-  await act(async () => { r.render(<LocaleProvider><Browser>{inhalt}</Browser></LocaleProvider>); });
+  await act(async () => { r.render(h(LocaleProvider, null, h(Browser, null, inhalt))); });
   return { d: document as unknown as Dom, r };
 };
 export async function seite(search = '', hash = ''): Promise<Dom> {
   await raeume();
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const { d, r } = await zeichne(search, hash, new Date(2026, 2, 7, 10, 0, 0), <RechnerTagerechner />);
+  const { d, r } = await zeichne(search, hash, new Date(2026, 2, 7, 10, 0, 0), h(RechnerTagerechner));
   root = r;
   return d;
 }

@@ -105,7 +105,7 @@ export function SchkgFristenForm({ oben, wahl }: {
   wahl?: PresetIndexEintrag;
 } = {}) {
   const ausLink = usePermalinkFelder(SCHKG_LINK_SPEC);
-  const linkPreset = PRESETS_SCHKG.find((x) => x.key === ausLink.presetKey);
+  const linkPreset = PRESETS_SCHKG.find((x) => x.key === (ausLink.presetKey ?? ausLink.presetKeyAlt));
   // Vorlage mit zwei Fristen: Ältere Links tragen daneben eine nie sichtbare Dauer und Natur.
   const linkDauer = !linkPreset?.verwirkung;
   const [form, setForm] = useState<FormState>(() => ({

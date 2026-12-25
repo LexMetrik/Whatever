@@ -88,4 +88,64 @@ test.describe('Fristenrechner: Übernahme der Werte von oben', () => {
     await page.getByLabel('Einheit', { exact: true }).last().selectOption('monate')
     await expect(chip).toHaveAttribute('aria-pressed', 'false')
   })
+
+  // Sechste Gegenprüfung (25.12.2026): Neuladen und geteilter Link zeigen genau das, was dastand.
+  const enden = (page: Page) => page.locator('#lc-ergebnis-schkg').getByText(/^\d\d\.\d\d\.\d{4} · 24\.00 Uhr$/)
+  const tage = async (page: Page, ...werte: string[]) => {
+    for (const [i, x] of werte.entries()) await page.locator('input[placeholder="TT.MM.JJJJ"]').nth(i).fill(x)
+  }
+
+  test('F1: zugeklappter zweiter Zeitraum (Art. 188 SchKG) kommt nach dem Neuladen nicht zurück', async ({ page, context }) => {
+    await page.goto('/rechner/schkg-fristen')
+    await page.getByRole('button', { name: 'Konkurs', exact: true }).click()
+    await page.getByLabel(/^Frist-Vorlage/).selectOption('konkursbegehren_wechsel')
+    const haken188 = page.getByRole('checkbox', { name: /Art\. 188 Abs\. 2 SchKG/ })
+    await haken188.check()
+    await tage(page, '07.03.2026', '10.03.2026', '20.03.2026', '01.04.2026', '30.04.2026')
+    await expect(enden(page)).toHaveText(['18.05.2026 · 24.00 Uhr'])
+    await haken188.uncheck()
+    await page.getByLabel(/^Frist-Vorlage/).selectOption('')
+    const haken88 = page.getByRole('checkbox', { name: /Art\. 88 Abs\. 2 \/ Art\. 166 Abs\. 2 SchKG/ })
+    await haken88.check()
+    await expect(enden(page)).toHaveText(['20.04.2026 · 24.00 Uhr'])
+    await expect(page).toHaveURL(/ha=1/)
+    await expect(page).not.toHaveURL(/h2v=/)
+    const neu = await context.newPage()
+    await neu.goto(page.url())
+    await page.reload()
+    for (const p of [page, neu]) {
+      await expect(enden(p)).toHaveText(['20.04.2026 · 24.00 Uhr'])
+      await expect(p.getByRole('checkbox', { name: /Art\. 88 Abs\. 2 \/ Art\. 166 Abs\. 2 SchKG/ })).toBeChecked()
+    }
+  })
+
+  test('F2: die Hemmungs-Regel und beide Fristen bleiben nach dem Neuladen, auch mit geändertem Regime', async ({ page, context }) => {
+    await page.goto('/rechner/schkg-fristen')
+    await page.getByRole('button', { name: 'Konkurs', exact: true }).click()
+    await page.getByLabel(/^Frist-Vorlage/).selectOption('konkursbegehren_wechsel')
+    await page.getByRole('checkbox', { name: /Art\. 188 Abs\. 2 SchKG/ }).check()
+    await tage(page, '07.03.2026', '10.03.2026', '20.03.2026')
+    await page.getByLabel(/^Rechtsnatur/).selectOption('klagefrist')
+    await expect(page).toHaveURL(/n=klagefrist.*hn=art188/)
+    const neu = await context.newPage()
+    await neu.goto(page.url())
+    await page.reload()
+    for (const p of [page, neu]) {
+      await expect(enden(p)).toHaveText(['20.04.2026 · 24.00 Uhr'])
+      await expect(p.getByRole('checkbox', { name: /Art\. 188 Abs\. 2 SchKG/ })).toBeChecked()
+    }
+    // Alter Link (Stand vor dem 25.12.2026): Doppelfrist mit geändertem Regime zeigt weiter beide Fristen.
+    await page.goto('/rechner/schkg-fristen?e=2026-03-07&u=tage&l=10&m=kein&n=verwirkung&k=ZH&a=Pf%C3%A4ndung&ph=verwertung&p=verwertung_beweglich&ha=0&ra=0')
+    await expect(enden(page)).toHaveText(['08.04.2026 · 24.00 Uhr', '08.03.2027 · 24.00 Uhr'])
+  })
+
+  test('oben BGG: Das ZPO-Formular sagt, dass das Regime nicht mitkommt', async ({ page }) => {
+    await page.goto('/rechner/tagerechner')
+    await reiter(page, 'Zivilprozess (ZPO)').click()
+    await page.getByRole('radio', { name: 'BGG-Stillstand (Bundesgericht)' }).check()
+    const satz = page.getByRole('status').filter({ hasText: 'von oben nicht übernommen' })
+    await expect(satz).toHaveCount(0)
+    await uebernehmen(page)
+    await expect(satz).toContainText('beginnt mit den Regeln nach ZPO')
+  })
 })
