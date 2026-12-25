@@ -2,6 +2,7 @@ import { parseISO, addDays, addYears, isAfter, isBefore } from 'date-fns';
 import type { Berechnungsergebnis, Rechenschritt, Normverweis, Kanton } from '../types/legal';
 import { formatDatum, formatISO } from './datumsUtils';
 import { werktagsEnde } from './verjaehrung';
+import { WERK_FRISTEN } from './werkvertragFristen';
 import { rechtsprechung } from '../data/verifikation';
 
 // ─── Gewährleistung & Mängelrüge (Art. 197 ff., 219/219a, 367 ff. OR) ──────
@@ -19,6 +20,7 @@ export type GwVertragstyp = 'fahrniskauf' | 'werkvertrag' | 'grundstueckkauf';
 export type GwObjekt =
   | 'beweglich'     // bewegliche Sache / bewegliches Werk
   | 'integriert'    // bestimmungsgemäss in ein unbewegliches Werk integriert (kausal für dessen Mangel)
+  | 'plan'          // Architekten-/Ingenieurwerk als Grundlage eines unbeweglichen Werks (kausal für dessen Mangel; nur Werkvertrag)
   | 'unbeweglich';  // unbewegliches Werk (nur Werkvertrag)
 export type GwMangelTyp = 'offen' | 'versteckt';
 
@@ -26,7 +28,8 @@ export type GewaehrleistungInput = {
   vertragstyp: GwVertragstyp;
   vertragsdatum: string;          // Recht-Schalter: vor / ab 1.1.2026 (Art. 1 SchlT ZGB)
   objekt: GwObjekt;
-  uebergabe: string;              // Ablieferung (Kauf) / Abnahme (Werk) / Besitzesantritt (Grundstück)
+  uebergabe: string;              // Ablieferung (Kauf) / Abnahme (Werk; bei 'plan': des Bauwerks) / Besitzesantritt (Grundstück)
+  planAblieferung?: string;       // nur 'plan': Ablieferung des Plans (dies a quo der Rüge offener Mängel)
   eigentumserwerb?: string;       // Grundstück: Grundbucheintrag (Verjährungsbeginn)
   mangelTyp: GwMangelTyp;
   entdeckung?: string;            // versteckter Mangel: dies a quo der Rüge
@@ -59,6 +62,7 @@ export type GewaehrleistungErgebnis = Berechnungsergebnis & {
     beginnISO?: string;
     endeISO?: string;
     verjaehrtAmStichtag?: boolean;
+    andereLesartEndeISO?: string; // Plan mit Täuschung: Ende, wenn die Frist erst ab Abnahme läuft
   };
 };
 
@@ -68,6 +72,7 @@ const N = (artikel: string, bemerkung?: string): Normverweis => ({ artikel, beme
 const fmt = formatDatum;
 const iso = formatISO;
 
+const REVISION_2013 = parseISO('2013-01-01'); // Verjährung 2 bzw. 5 Jahre (AS 2012 5415)
 const REVISION = parseISO('2026-01-01'); // Inkrafttreten Teilrevision Baumängel (AS 2025 270)
 
 const TYP_LABEL: Record<GwVertragstyp, string> = {
@@ -79,8 +84,13 @@ const TYP_LABEL: Record<GwVertragstyp, string> = {
 const OBJEKT_LABEL: Record<GwObjekt, string> = {
   beweglich: 'bewegliche Sache / bewegliches Werk',
   integriert: 'bestimmungsgemäss in ein unbewegliches Werk integriert',
+  plan: 'Werk eines Architekten oder Ingenieurs, Grundlage für ein unbewegliches Werk',
   unbeweglich: 'unbewegliches Werk',
 };
+
+// Bauleitung ist Auftrag (BGE 127 III 543 E. 2a): keine Rügefrist nach Art. 367/370 OR. Art. 371 Abs. 2
+// OR erfasst nur Ansprüche aus Mängeln des Bauwerks, sonst Art. 127 OR (BGE 102 II 413 E. 3).
+const BAULEITUNG = 'Bauleitung durch Architekt oder Ingenieur: Für Mängel des Bauwerks gilt dieselbe Verjährungsfrist (Art. 371 Abs. 2 OR); die gezeigte Rügefrist gilt dafür nicht, weil die Bauleitung ein Auftrag ist (Art. 394 OR; BGE 127 III 543 E. 2a). Pflichtverletzungen, aus denen kein Mangel des Bauwerks entstanden ist, verjähren in zehn Jahren (Art. 127 OR; BGE 102 II 413 E. 3).';
 
 // ─── Hauptfunktion ──────────────────────────────────────────────────────────
 
@@ -111,7 +121,19 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
   if (!istWerk && objekt === 'unbeweglich' && !istGrundstueck) {
     return { ...leer, ergebnis: 'Unbewegliche Objekte beim Kauf bitte als Grundstückkauf erfassen.', status: 'unzulaessig' };
   }
-  const sia = istWerk && (input.sia118 ?? false);
+  if (!istWerk && objekt === 'plan') {
+    return { ...leer, ergebnis: 'Pläne und andere Werke eines Architekten oder Ingenieurs bitte als Werkvertrag erfassen.', status: 'unzulaessig' };
+  }
+  const istPlan = objekt === 'plan';
+  const planAblieferung = istPlan && input.planAblieferung ? parseISO(input.planAblieferung) : null;
+  if (istPlan && (!planAblieferung || isNaN(planAblieferung.getTime()))) {
+    return { ...leer, ergebnis: 'Bei Plänen ist das Datum ihrer Ablieferung anzugeben (Beginn der Rügefrist für offene Mängel).', status: 'unzulaessig' };
+  }
+  if (planAblieferung && isAfter(planAblieferung, uebergabe)) {
+    return { ...leer, ergebnis: 'Ungültige Eingabe: Die Ablieferung des Plans liegt nach der Abnahme des Bauwerks, dessen Grundlage er ist.', status: 'unzulaessig' };
+  }
+  // SIA-Norm 118 regelt die Bauarbeiten, nicht den Vertrag mit Architekt oder Ingenieur.
+  const sia = istWerk && !istPlan && (input.sia118 ?? false);
 
   // Schritt 1 – Regime
   rechenweg.push({
@@ -130,12 +152,20 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
   if (versteckt && (!entdeckung || isNaN(entdeckung.getTime()))) {
     return { ...leer, ergebnis: 'Für versteckte Mängel ist das Entdeckungsdatum anzugeben (dies a quo der Rüge).', status: 'unzulaessig' };
   }
-  const ruegeBasis = versteckt ? entdeckung! : uebergabe;
+  if (versteckt && isBefore(entdeckung!, planAblieferung ?? uebergabe)) {
+    return { ...leer, ergebnis: 'Ungültige Eingabe: Die Entdeckung liegt vor der Ablieferung bzw. Abnahme. Ein damals schon bekannter Mangel ist nicht versteckt; bitte «offen erkennbar» wählen.', status: 'unzulaessig' };
+  }
+  // Bis 31.12.2012 galt für bewegliche Sachen und Werke, auch integrierte, eine einjährige Frist
+  // (Art. 210 Abs. 1 / 371 Abs. 1 OR in der Fassung vor AS 2012 5415) – nicht abgebildet.
+  if ((objekt === 'beweglich' || objekt === 'integriert') && !input.arglist && isBefore(uebergabe, REVISION_2013)) {
+    return { ...leer, ergebnis: 'Nicht abgebildet: Ablieferung oder Abnahme vor dem 1.1.2013. Damals galt für bewegliche Sachen und Werke eine einjährige Verjährungsfrist (AS 2012 5415).', status: 'unzulaessig' };
+  }
+  const ruegeBasis = versteckt ? entdeckung! : planAblieferung ?? uebergabe;
 
   // Gilt die 60-Tage-Frist? (nur neues Recht; Bau-Konstellationen)
   const sechzig = neu && (
     (input.vertragstyp === 'fahrniskauf' && objekt === 'integriert') ||  // Art. 201 Abs. 4
-    (istWerk && (objekt === 'unbeweglich' || objekt === 'integriert')) || // Art. 367 Abs. 1bis / 370 Abs. 4
+    (istWerk && WERK_FRISTEN[objekt].ruege60Tage) ||                      // Art. 367 Abs. 1bis / 370 Abs. 4
     istGrundstueck                                                        // Art. 219a Abs. 1
   );
 
@@ -146,7 +176,7 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
     rechenweg.push({
       beschreibung: 'Schritt 2 – Mängelrüge bei absichtlicher Täuschung',
       zwischenergebnis: 'Bei arglistiger Täuschung ist die Mängelhaftung nicht durch unterlassene oder verspätete Rüge beschränkt – die Rügeobliegenheit entfällt.',
-      normen: [N('Art. 203 OR', 'Arglist: Rügeversäumnis unschädlich')],
+      normen: [istWerk ? N('Art. 370 Abs. 1 OR', 'absichtlich verschwiegene Mängel: keine Genehmigung') : N('Art. 203 OR', 'Arglist: Rügeversäumnis unschädlich')],
     });
   } else if (sechzig) {
     ruege.art = 'tage60';
@@ -160,7 +190,7 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
       : versteckt ? 'Art. 370 Abs. 4 OR' : 'Art. 367 Abs. 1bis OR';
     rechenweg.push({
       beschreibung: 'Schritt 2 – Mängelrüge: 60-Tage-Frist (zwingend, neues Recht)',
-      zwischenergebnis: `${versteckt ? 'Versteckter Mangel: Frist läuft ab Entdeckung' : 'Frist läuft ab ' + (istWerk ? 'Abnahme' : istGrundstueck ? 'Besitzesantritt' : 'Ablieferung')} (${fmt(ruegeBasis)}); 60 Tage → ${fmt(ende)}. Die Vereinbarung kürzerer Fristen ist unwirksam. Versäumnis führt zur Genehmigungsfiktion (Verwirkung der Mängelrechte).`,
+      zwischenergebnis: `${versteckt ? 'Versteckter Mangel: Frist läuft ab Entdeckung' : 'Frist läuft ab ' + (istPlan ? 'Ablieferung des Plans' : istWerk ? 'Abnahme' : istGrundstueck ? 'Besitzesantritt' : 'Ablieferung')} (${fmt(ruegeBasis)}); 60 Tage → ${fmt(ende)}. Die Vereinbarung kürzerer Fristen ist unwirksam. Versäumnis führt zur Genehmigungsfiktion (Verwirkung der Mängelrechte).`,
       normen: [N(norm, '60 Tage, zwingend'), N('Art. 78 OR', 'Werktagsregel für das Fristende')],
     });
     // F5-08 (RL-06): Art. 367 Abs. 1bis / 370 Abs. 4 OR (Fassung 1.1.2026) machen nur
@@ -203,6 +233,15 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
     annahmen.push('Die «sofort»-Rüge ist einzelfallabhängig (Art des Mangels, Verschlimmerungsgefahr – bei sich fortentwickelnden Mängeln kürzer); die Tagesangaben sind Näherungen der Rechtsprechung.');
   }
 
+  // Plan, offener Mangel: Art. 367 Abs. 1bis lit. b OR regelt die Dauer, nicht den Beginn. Gerechnet
+  // ist die für den Besteller vorsichtigere Lesart; die andere wird gezeigt.
+  const planOffen = istPlan && !versteckt && ruege.art !== 'entfaellt';
+  if (planOffen) {
+    warnungen.push(`Beginn der Rügefrist beim Plan nicht geklärt: Gerechnet ist vorsichtshalber ab Ablieferung des Plans (${fmt(planAblieferung!)}). ${
+      sechzig ? `Läuft sie erst ab Abnahme des Bauwerks, endet sie am ${fmt(werktagsEnde(addDays(uebergabe, 60), input.kanton))}.` : `Nach anderer Lesart ist erst ab Abnahme des Bauwerks (${fmt(uebergabe)}) sofort zu rügen.`
+    } «Offen erkennbar» meint einen Mangel, der bei ordnungsmässiger Prüfung des Plans erkennbar war; war er es nicht, «versteckt» mit dem Datum der Entdeckung wählen.`);
+  }
+
   // Beurteilung einer erhobenen Rüge
   if (input.ruegeErhobenAm && ruege.art !== 'entfaellt') {
     const r = parseISO(input.ruegeErhobenAm);
@@ -217,7 +256,7 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
         const ende = parseISO(ruege.endeISO!);
         text = !isAfter(r, ende) ? `rechtzeitig (Frist bis ${fmt(ende)})` : `verspätet (Frist bis ${fmt(ende)}) – Genehmigungsfiktion droht`;
       }
-      ruege.beurteilung = `Rüge vom ${fmt(r)}: ${text}.`;
+      ruege.beurteilung = `Rüge vom ${fmt(r)}: ${text}${planOffen ? ' – vorsichtige Berechnung ab Ablieferung des Plans, Beginn nicht geklärt' : ''}.`;
       rechenweg.push({
         beschreibung: 'Beurteilung der erhobenen Rüge',
         zwischenergebnis: ruege.beurteilung,
@@ -227,7 +266,7 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
   }
 
   // ── Verjährungsfrist (Einrede) ──
-  const verjBeginn = istGrundstueck
+  let verjBeginn = istGrundstueck
     ? (input.eigentumserwerb ? parseISO(input.eigentumserwerb) : null)
     : uebergabe;
   if (!verjBeginn || isNaN(verjBeginn.getTime())) {
@@ -238,15 +277,29 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
   let jahre: number;
   let dauerNorm: Normverweis;
   let teilzwingend = false;
+  let andereLesart: Date | null = null; // nur Plan mit Täuschung: Ende bei Beginn ab Abnahme des Bauwerks
   if (input.arglist) {
     jahre = 10;
     dauerNorm = N('Art. 210 Abs. 6 OR', 'Arglist: Berufung auf Verjährung ausgeschlossen → Art. 127 OR');
+    // Plan: Ob die zehn Jahre ab Ablieferung des Plans (Fälligkeit, Art. 130 Abs. 1 OR) oder
+    // ab Abnahme des Bauwerks (Art. 371 Abs. 2 OR) laufen, ist nicht geklärt. Gerechnet wird
+    // das frühere Ende, aber nie vor Ablauf der fünf Jahre, die auch ohne Täuschung gelten.
+    if (planAblieferung) {
+      andereLesart = werktagsEnde(addYears(uebergabe, 10), input.kanton);
+      warnungen.push(`Beginn der zehn Jahre bei absichtlicher Täuschung nicht geklärt: Gerechnet ist vorsichtshalber ab Ablieferung des Plans (${fmt(planAblieferung)}), mindestens aber bis zum Ablauf von fünf Jahren seit der Abnahme des Bauwerks. Läuft die Frist ab dieser Abnahme, endet sie erst am ${fmt(andereLesart)}.`);
+      if (isBefore(addYears(planAblieferung, 10), addYears(uebergabe, WERK_FRISTEN.plan.jahre))) {
+        jahre = WERK_FRISTEN.plan.jahre;
+        dauerNorm = N('Art. 371 Abs. 2 OR', '5 Jahre ab Abnahme des Bauwerks; länger als zehn Jahre ab Ablieferung des Plans');
+      } else {
+        verjBeginn = planAblieferung;
+      }
+    }
   } else if (istGrundstueck) {
     jahre = 5;
     teilzwingend = neu;
     dauerNorm = neu ? N('Art. 219a Abs. 3 OR', '5 Jahre ab Eigentumserwerb, teilzwingend') : N('Art. 219 Abs. 3 OR', '5 Jahre ab Eigentumserwerb für sämtliche Grundstücksmängel, BGE 104 II 265 E. 3 (aufgehoben per 1.1.2026)');
   } else if (istWerk) {
-    jahre = sia ? 5 : objekt === 'beweglich' ? 2 : 5;
+    jahre = sia ? 5 : WERK_FRISTEN[objekt].jahre;
     // S3-b (RL-06): Teilzwingend ist die GESETZLICHE 5-Jahres-Frist (Art. 371 Abs. 1
     // Satz 2 / Abs. 2 i.V.m. Abs. 3 OR, Fassung 1.1.2026: «kann nicht zu Lasten des
     // Bestellers abgeändert werden»). Die Vereinbarung von SIA 118 ist Vertragsinhalt
@@ -254,11 +307,12 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
     // Beim beweglichen Werk beruhen die 5 Jahre nur auf SIA 118 (gesetzlich 2 Jahre) →
     // nicht teilzwingend.
     teilzwingend = neu && objekt !== 'beweglich';
-    dauerNorm = objekt === 'unbeweglich'
-      ? N('Art. 371 Abs. 2 OR', '5 Jahre ab Abnahme (unbewegliches Werk, inkl. Architekt/Ingenieur)')
-      : objekt === 'integriert'
-        ? N('Art. 371 Abs. 1 OR', '5 Jahre (integriertes bewegliches Werk)')
-        : N('Art. 371 Abs. 1 OR', '2 Jahre ab Abnahme');
+    dauerNorm = N(WERK_FRISTEN[objekt].verjaehrungsNorm, {
+      unbeweglich: '5 Jahre ab Abnahme (unbewegliches Werk, inkl. Architekt/Ingenieur)',
+      plan: '5 Jahre ab Abnahme des Bauwerks, auch gegen Architekt und Ingenieur (BGE 130 III 362 E. 4.2)',
+      integriert: '5 Jahre (integriertes bewegliches Werk)',
+      beweglich: '2 Jahre ab Abnahme',
+    }[objekt]);
   } else {
     jahre = objekt === 'integriert' ? 5 : 2;
     dauerNorm = objekt === 'integriert'
@@ -318,8 +372,8 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
 
   rechenweg.push({
     beschreibung: 'Schritt 3 – Verjährung der Mängelrechte',
-    zwischenergebnis: `${jahre} Jahre ab ${istGrundstueck ? 'Eigentumserwerb (Grundbucheintrag)' : istWerk ? 'Abnahme des Werks' : 'Ablieferung'} (${fmt(verjBeginn)}) → ${fmt(verjEnde)}${
-      input.arglist ? ' – bei nachgewiesener absichtlicher Täuschung kann sich der Verkäufer/Unternehmer nicht auf die kurze Verjährung berufen' : ''}${
+    zwischenergebnis: `${jahre} Jahre ab ${istGrundstueck ? 'Eigentumserwerb (Grundbucheintrag)' : istPlan ? (verjBeginn === planAblieferung ? 'Ablieferung des Plans' : 'Abnahme des Bauwerks') : istWerk ? 'Abnahme des Werks' : 'Ablieferung'} (${fmt(verjBeginn)}) → ${fmt(verjEnde)}${
+      andereLesart && jahre === 5 ? ' – später als zehn Jahre ab Ablieferung des Plans, darum massgebend' : input.arglist ? ' – bei nachgewiesener absichtlicher Täuschung kann sich der Verkäufer/Unternehmer nicht auf die kurze Verjährung berufen' : ''}${
       !istGrundstueck && objekt !== 'unbeweglich' && !input.arglist ? '; massgeblich ist die Ablieferung/Abnahme, selbst wenn der Mangel erst später entdeckt wird' : ''}.`,
     normen: [dauerNorm, N('Art. 132 OR', 'Beginntag zählt nicht; Ende am zahlengleichen Tag'), N('Art. 78 OR', 'Werktagsregel')],
   });
@@ -342,6 +396,15 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
   // dauerNorm. Quellen: https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F104-II-265%3Ade&lang=de&type=show_document
   // · https://www.fedlex.admin.ch/eli/fga/2022/2743/de (beide abgerufen 24.9.2026). Die bis
   // 74eba7e7b hier ausgegebene «nur Gebäude / Art. 221 → 2 Jahre»-Warnung war falsch (Gegenprüfung 24.9.2026).
+  if (istPlan) {
+    annahmen.push('Der Mangel des Plans hat einen Mangel des Bauwerks verursacht. Ist kein Baumangel entstanden, verjähren die Ansprüche in zwei Jahren ab Ablieferung des Plans (Art. 371 Abs. 1 OR; BGE 130 III 362 E. 4.2): dann «Bewegliches Werk» wählen.');
+    annahmen.push('Massgebend ist die Abnahme des Bauwerkteils, den der Plan betrifft; bei mehreren Nebenunternehmern läuft die Frist je Teilwerk (BGE 115 II 456 E. 2 und 4). Endet der Vertrag vorzeitig (Art. 377 OR), läuft sie ab der Auflösung oder der Übergabe des unvollendeten Werks (BGE 130 III 362 E. 4.2).');
+    annahmen.push(BAULEITUNG);
+    annahmen.push('Fristen nach den Ordnungen SIA 102 und 103 sind Vertragsinhalt und nicht abgebildet.');
+  }
+  if (istWerk && objekt === 'unbeweglich') {
+    annahmen.push(BAULEITUNG);
+  }
   if (input.konsumentenkauf) {
     annahmen.push('Konsumentenkauf: Es wird unterstellt, dass alle drei Merkmale von Art. 210 Abs. 4 OR kumulativ erfüllt sind (persönlicher/familiärer Gebrauch, gewerblicher Verkäufer, Verkürzungsabrede).');
   }
@@ -353,7 +416,7 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
     ...(input.vertragstyp === 'fahrniskauf' ? [N('Art. 197 OR', 'Sachgewährleistung'), N('Art. 201 OR', 'Prüf-/Rügeobliegenheit'), N('Art. 210 OR', 'Verjährung')] : []),
     ...(istWerk ? [N('Art. 367 OR', 'Prüfung/Rüge'), N('Art. 368 OR', 'Mängelrechte'), N('Art. 370 OR', 'Genehmigung'), N('Art. 371 OR', 'Verjährung')] : []),
     ...(istGrundstueck ? (neu ? [N('Art. 219a OR', 'Rüge/Nachbesserung/Verjährung (neu)')] : [N('Art. 219 OR', 'Gewährleistung Grundstückkauf'), N('Art. 201 OR', 'Rüge analog')]) : []),
-    ...(input.arglist ? [N('Art. 203 OR'), N('Art. 210 Abs. 6 OR')] : []),
+    ...(input.arglist ? [N(istWerk ? 'Art. 370 Abs. 1 OR' : 'Art. 203 OR'), N('Art. 210 Abs. 6 OR')] : []),
     N('Art. 132 OR'), N('Art. 142 OR'),
   ];
 
@@ -366,7 +429,7 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
         : `Mängelrüge «sofort» – Richtwert bis ${fmt(parseISO(ruege.richtwertISO!))} (sicher: ${fmt(parseISO(ruege.sicherISO!))}, äusserstens: ${fmt(parseISO(ruege.maximalISO!))}).`;
 
   return {
-    ergebnis: `${ruegeText} Verjährung der Mängelrechte: ${jahre} Jahre, bis ${fmt(verjEnde)}${verjaehrt ? ` – am Stichtag ${fmt(stichtag)} VERJÄHRT (Einrede, Art. 142 OR)` : ''}.`,
+    ergebnis: `${ruegeText} Verjährung der Mängelrechte: ${jahre} Jahre, bis ${fmt(verjEnde)}${verjaehrt ? ` – am Stichtag ${fmt(stichtag)} ${andereLesart && !isAfter(stichtag, andereLesart) ? `nach der vorsichtigen Berechnung verjährt; ab Abnahme des Bauwerks gerechnet läuft die Frist bis ${fmt(andereLesart)}` : 'VERJÄHRT (Einrede, Art. 142 OR)'}` : ''}.`,
     status: 'ok',
     rechenweg, annahmen, warnungen, normverweise,
     rechtsstand,
@@ -376,6 +439,7 @@ export function berechneGewaehrleistung(input: GewaehrleistungInput): Gewaehrlei
       beginnISO: iso(verjBeginn),
       endeISO: iso(verjEnde),
       verjaehrtAmStichtag: verjaehrt,
+      ...(andereLesart ? { andereLesartEndeISO: iso(andereLesart) } : {}),
     },
   };
 }
