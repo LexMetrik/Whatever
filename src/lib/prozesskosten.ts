@@ -13,7 +13,7 @@ import type { Berechnungsergebnis, Rechenschritt, Normverweis } from '../types/l
 import { chfBedingt, chfGanz } from './format';
 import { auswertenTarif, skaliereErgebnis, type TarifErgebnis } from './tarif/staffel';
 import { MODIFIKATOREN } from '../data/tarif/modifikatoren';
-import { EIGENE_TARIFE as EIGENE_TARIFE_UEBRIGE, mitHinweis, vermerkText, type EigeneTarife } from '../data/tarif/verfahrensart-tarife';
+import { EIGENE_TARIFE as EIGENE_TARIFE_UEBRIGE, mitHinweis, vermerkText, type EigeneTarife, type TarifPaar } from '../data/tarif/verfahrensart-tarife';
 import { BL_PE_BESCHWERDE, EIGENE_TARIFE_DEUTSCHSCHWEIZ } from '../data/tarif/verfahrensart-tarife-deutschschweiz';
 import { EIGENE_TARIFE_ROMANDIE } from '../data/tarif/verfahrensart-tarife-romandie';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
@@ -115,6 +115,8 @@ interface TarifQuelle {
   mwstInbegriffen?: boolean;
   /** Norm dazu, wenn sie nicht in `artikel` steht. */
   mwstNorm?: string;
+  /** Bedingung dazu (SZ). */
+  mwstBedingung?: string;
   /** I4 — Bemessungskriterien der kantonalen Norm (Anzeige bei Spanne, §8). */
   kriterien?: string[];
   /** Bezeichnung der Bemessungsnorm, aus der `kriterien` stammen. */
@@ -152,7 +154,7 @@ export interface ProzesskostenErgebnis {
 
 const quelle = (t: KantonalerTarif): TarifQuelle => ({
   erlassName: t.erlassName, erlassNr: t.erlassNr, artikel: t.artikel,
-  quelleUrl: t.quelleUrl, stand: t.stand, verifiziert: t.verifiziert, hinweis: t.hinweis, mwstInbegriffen: t.mwstInbegriffen, mwstNorm: t.mwstNorm,
+  quelleUrl: t.quelleUrl, stand: t.stand, verifiziert: t.verifiziert, hinweis: t.hinweis, mwstInbegriffen: t.mwstInbegriffen, mwstNorm: t.mwstNorm, mwstBedingung: t.mwstBedingung,
   kriterien: t.kriterien, kriterienNorm: t.kriterienNorm,
 });
 
@@ -372,7 +374,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const peKanton = eigenPe ?? (peZusatz ? mitHinweis(peBasis, peZusatz.hinweis) : peBasis);
   // SZ: Unter 2000 bemisst sich das Honorar in der Regel nach Zeitaufwand (§ 8 Abs. 1 GebT); dann ist die MwSt. nicht enthalten (§ 2 Abs. 2).
   const szZeitaufwand = e.kanton === 'SZ' && !eigenPe && !nv && e.streitwertCHF < 2000;
-  const peTarif = szZeitaufwand ? { ...peKanton, mwstInbegriffen: undefined, mwstNorm: undefined } : peKanton;
+  const peTarif = szZeitaufwand ? { ...peKanton, mwstInbegriffen: undefined, mwstNorm: undefined, mwstBedingung: undefined } : peKanton;
 
   // Gerichtskosten (Art. 95 II): im Entscheidverfahren die Entscheidgebühr
   // (lit. b) nach kantonalem Tarif; im Schlichtungsverfahren die Pauschale für
@@ -405,7 +407,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     : e.kanton === 'VS' && e.phase === 'entscheid' && e.instanz === 'rechtsmittel' ? ' (ausser der Kürzung im Rechtsmittelverfahren)' : '';
   const mwstSatz = !parteientschaedigung.kostenlos && peTarif.mwstInbegriffen
     ? ', Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen'
-      + (peTarif.mwstNorm ? ` (${peTarif.mwstNorm}).` : '.')
+      + `${peTarif.mwstNorm ? ` (${peTarif.mwstNorm})` : ''}${peTarif.mwstBedingung ? `, ${peTarif.mwstBedingung}` : ''}.`
     : ', Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.';
   const hinweise = [
     'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).',
@@ -443,6 +445,10 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   if (vermerkGk) gerichtskosten = { ...gerichtskosten, vermerk: vermerkGk };
   if (vermerkPe) parteientschaedigung = { ...parteientschaedigung, vermerk: vermerkPe };
   if (eigen?.vermerkAufKarte || glArbeit || bsMiete || schlichtungFrei) hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
+  // SG, AR, AI (RV-271): Rahmen der einzigen kantonalen Instanz für die Übersichten; auf der Karte steht er schon im Tarifhinweis.
+  const einzig = stufe === 'erstinstanz' && verfahren === 'summarisch' ? eigene?.einzigeInstanzSummarisch : undefined;
+  if (einzig && !gerichtskosten.kostenlos) gerichtskosten = { ...gerichtskosten, vermerk: [vermerkGk, einzig.vermerkGerichtskosten(nv)].filter(Boolean).join(' ') };
+  if (einzig?.vermerkParteientschaedigung && !nv && !parteientschaedigung.kostenlos) parteientschaedigung = { ...parteientschaedigung, vermerk: [vermerkPe, einzig.vermerkParteientschaedigung].filter(Boolean).join(' ') };
   // Das ordentliche Verfahren erster Instanz ist der Basistarif selbst: kein eigener Satz.
   // Stehen Gebühr und Honorar in zwei Erlassen, trägt jeder Teil seine Nummer.
   const eigenPeGilt = parteientschaedigung.kostenlos ? undefined : eigenPe;
@@ -672,7 +678,7 @@ export function berechneMwstParteientschaedigung(
   // wird KEIN Aufschlag gerechnet — sonst Doppelzählung (§1/§8, Bug-Check 15.6.2026).
   if (pe.quelle.mwstInbegriffen && !pe.kostenlos) {
     return { satzProzent, betrag: null, bruttoSpanne: s,
-      hinweis: `Die Parteientschädigung enthält die MwSt bereits (${pe.quelle.mwstNorm ?? pe.quelle.artikel}) — kein zusätzlicher Aufschlag.` };
+      hinweis: `Die Parteientschädigung enthält die MwSt bereits${pe.quelle.mwstBedingung ? `, ${pe.quelle.mwstBedingung}` : ''} (${pe.quelle.mwstNorm ?? pe.quelle.artikel}) — kein zusätzlicher Aufschlag.` };
   }
   const basis = `MwSt-Normalsatz ${satzProzent.toLocaleString('de-CH')} % (seit 1.1.2024) auf die Parteientschädigung — anwendbar, wenn die berechtigte Partei nicht vorsteuerabzugsberechtigt ist (z. B. Privatperson); die kantonale Behandlung ist uneinheitlich (inkl./zzgl./ohne).`;
   if (!s || (s.vonChf === 0 && s.bisChf === 0)) {
@@ -902,13 +908,22 @@ export function schlichtungsbefund(
  *  `verlaeufe`: je Verfahrensart, die vor ihr gilt, einer. Vor der Instanz nach Art. 5, 6 und 8 gibt es kein
  *  vereinfachtes Verfahren (Art. 243 Abs. 3 ZPO); vor jener nach Art. 7 bleibt es dabei. */
 function einzigeInstanzBefund(kanton: KantonCode, streitwertCHF: number, materie: Materie, verfahren: Verfahrensart, nv: boolean):
-  { text: string; ordentlichNach?: string; verlaeufe: { titel: string; verfahren: Verfahrensart }[] } | undefined {
+  { text: string; ordentlichNach?: string; verlaeufe: { titel: string; verfahren: Verfahrensart; gerichtskosten?: TarifPaar }[] } | undefined {
   const art8 = !nv && streitwertCHF >= VERZICHT_GRENZE_CHF && verfahren !== 'summarisch' && materie !== 'gewaltschutz';
   const art7 = materie === 'zusatzversicherung_kvg';
   const artikel = [...(materie === 'allgemein' ? ['5', ...(HANDELSGERICHT_KANTONE.includes(kanton) ? ['6'] : [])] : []), ...(art7 ? ['7'] : []), ...(art8 ? ['8'] : [])];
   if (!artikel.length) return undefined;
   const nachArt243 = verfahren === 'vereinfacht' ? 'ordentlich' : verfahren;
   const titel = 'eine kantonale Instanz';
+  // SG, AR, AI: im summarischen Verfahren je Fall der Norm ein Verlauf mit der Gebühr der einzigen Instanz (RV-271); nur «allgemein» umfasst Art. 5 und 6.
+  const eigene = materie === 'allgemein' && verfahren === 'summarisch' ? EIGENE_TARIFE[kanton]?.einzigeInstanzSummarisch : undefined;
+  if (eigene) return {
+    verlaeufe: eigene.faelle.map((f) => ({ titel: `${titel} (${f.titel})`, verfahren, gerichtskosten: f.gerichtskosten })),
+    text: [
+      `Entscheidet im Kanton eine einzige Instanz (Art. ${oder(artikel)} ZPO), gibt es dort kein Rechtsmittel (Art. 75 Abs. 2 BGG); dafür ${eigene.faelle.length > 1 ? 'steht je Fall eine eigene Summe' : 'steht eine eigene Summe'} da. Die Gerichtskosten sind darin nach dem Tarif der einzigen Instanz gerechnet, die Parteientschädigung nach dem Tarif der ersten Instanz. Die Rahmen und Normen stehen in den Hinweisen.`,
+      eigene.ohneSumme,
+    ].filter(Boolean).join(' '),
+  };
   const verlaeufe = art7 && art8 && nachArt243 !== verfahren ? [{ titel: `${titel} nach Art. 7 ZPO`, verfahren }, { titel: `${titel} nach Art. 8 ZPO`, verfahren: nachArt243 }]
     : [{ titel, verfahren: art7 ? verfahren : nachArt243 }];
   const ohneArt7 = artikel.filter((a) => a !== '7');
@@ -947,10 +962,14 @@ export function berechneInstanzenzug(
 ): Instanzenzug {
   pruefeStreitwert(streitwertCHF);
   const schlichtung = wahl.schlichtung ? schlichtungsbefund({ kanton, streitwertCHF, materie, verfahren, nichtVermoegensrechtlich }) : undefined;
-  const rechne = (s: (typeof STUFEN_REIHENFOLGE)[number], kantonal: Verfahrensart): InstanzStufe => {
+  const rechne = (s: (typeof STUFEN_REIHENFOLGE)[number], kantonal: Verfahrensart, einzige?: TarifPaar): InstanzStufe => {
     // Verfahrensart wirkt nur auf den kantonalen Tatsachen-/Rechtsmittelzweig.
     const vf: Verfahrensart = (s.instanz === 'bundesgericht' || s.phase === 'schlichtung') ? 'ordentlich' : kantonal;
-    const ergebnis = berechneProzesskosten({ kanton, streitwertCHF, phase: s.phase, materie, instanz: s.instanz, verfahren: vf, nichtVermoegensrechtlich });
+    let ergebnis = berechneProzesskosten({ kanton, streitwertCHF, phase: s.phase, materie, instanz: s.instanz, verfahren: vf, nichtVermoegensrechtlich });
+    if (einzige && s.schluessel === 'erstinstanz' && !ergebnis.gerichtskosten.kostenlos) {
+      const t = einzige[nichtVermoegensrechtlich ? 'nichtVermoegensrechtlich' : 'vermoegensrechtlich'];
+      ergebnis = { ...ergebnis, gerichtskosten: { kostenlos: false, ergebnis: auswertenTarif(t.regel, streitwertCHF), quelle: quelle(t), vermerk: vermerkText(einzige.vermerk, nichtVermoegensrechtlich ? 0 : streitwertCHF) } };
+    }
     return { schluessel: s.schluessel, label: s.label, ergebnis, gk: postenSpanne(ergebnis.gerichtskosten), pe: postenSpanne(ergebnis.parteientschaedigung) };
   };
   const stufen: InstanzStufe[] = STUFEN_REIHENFOLGE
@@ -964,7 +983,7 @@ export function berechneInstanzenzug(
     { titel: einzig ? 'zwei kantonale Instanzen' : '', liste: stufen },
     ...(einzig?.verlaeufe ?? []).map((v) => ({
       titel: v.titel,
-      liste: STUFEN_REIHENFOLGE.filter((s) => s.schluessel !== 'rechtsmittel' && stufen.some((x) => x.schluessel === s.schluessel)).map((s) => rechne(s, v.verfahren)),
+      liste: STUFEN_REIHENFOLGE.filter((s) => s.schluessel !== 'rechtsmittel' && stufen.some((x) => x.schluessel === s.schluessel)).map((s) => rechne(s, v.verfahren, v.gerichtskosten)),
     })),
   ];
   const summen = instanzen.flatMap((v) => [true, ...(schlichtung?.status === 'offen' ? [false] : [])].map((mitSchlichtung): InstanzenzugSumme => {
@@ -1044,7 +1063,7 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
   if (zusatz.mwst && zusatz.mwst.bruttoSpanne) {
     rechenweg.push({
       beschreibung: `Parteientschädigung inkl. MwSt ${zusatz.mwst.satzProzent.toLocaleString('de-CH')} %`,
-      zwischenergebnis: `${spanneAlsText(zusatz.mwst.bruttoSpanne)} (${zusatz.mwst.betrag ? `MwSt-Anteil ${spanneAlsText(zusatz.mwst.betrag)}` : 'MwSt im Tarif bereits enthalten'})`,
+      zwischenergebnis: `${spanneAlsText(zusatz.mwst.bruttoSpanne)} (${zusatz.mwst.betrag ? `MwSt-Anteil ${spanneAlsText(zusatz.mwst.betrag)}` : `MwSt im Tarif bereits enthalten${e.parteientschaedigung.quelle.mwstBedingung ? `, ${e.parteientschaedigung.quelle.mwstBedingung}` : ''}`})`,
       normen: [bgg ? norm('Art. 68 BGG', 'Reglement SR 173.110.210.3, Art. 12 Abs. 1: MwSt inbegriffen') : norm('Art. 95 ZPO', 'Abs. 3 lit. b i.V.m. MWSTG')],
     });
   }

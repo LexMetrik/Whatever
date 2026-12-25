@@ -80,6 +80,18 @@ export interface EigeneTarife {
   jeMaterie?: Partial<Record<'arbeit' | 'miete_pacht', { erstinstanz: JeVerfahren; rechtsmittel: JeVerfahren }>>;
   /** Handelsgericht (Art. 6 ZPO); fehlt er, gilt dort der ordentliche Tarif erster Instanz. */
   handelsgericht?: EigenerTarif;
+  /** Summarisches Verfahren vor der einzigen kantonalen Instanz (Art. 5 und 6 ZPO), wo der Kanton dafür eigene Gebühren kennt (RV-271). */
+  einzigeInstanzSummarisch?: EinzigeInstanz;
+}
+/** Ob eine einzige Instanz entscheidet und worüber, fragt der Rechner nicht: Der Instanzenzug rechnet je Fall der Norm eine Summe,
+ *  Kantonsvergleich und Instanzenzug nennen die Rahmen als Vermerk; auf der Karte stehen sie im Tarifhinweis. */
+export interface EinzigeInstanz {
+  faelle: { titel: string; gerichtskosten: TarifPaar }[];
+  /** Fälle ohne eigene Summe (§8). */
+  ohneSumme?: string;
+  vermerkGerichtskosten: (nv: boolean) => string;
+  /** Nur mit Vermögensinteresse. */
+  vermerkParteientschaedigung?: string;
 }
 
 export type Rahmenregel = Extract<TarifRegel, { typ: 'rahmen' | 'staffel_rahmen' }>;
@@ -601,7 +613,9 @@ const honorarRechtsmittel = (n: HonorarNormen, vf: Verfahren): EigenerTarif['hon
 // EG-ZPO (sGS 961.2) Art. 6 Abs. 1 lit. a/b: Einzelrichter für summarische und
 // vereinfachte Verfahren. Art. 15 Abs. 1: Einzelrichter des Kantonsgerichts für
 // Berufungen gegen Summarentscheide und für alle Beschwerden; Art. 16: sonst Kammer.
-const SG_HONORAR: HonorarNormen = { summarisch: 'Art. 16', prozentSummarisch: '10–60 %', rechtsmittel: 'Art. 26 Abs. 1', streitwert: 'Als Streitwert zählt der Umfang der Anfechtung (Art. 13 Abs. 2).', doppelt: '2–45 %', familie: 'in Familiensachen' };
+/** Art. 15 und 16 HonO nennen je einen Prozentsatz des mittleren Honorars, ohne ihr Verhältnis zu regeln: im Hinweis, nicht gerechnet (RV-271). */
+const SG_HONORAR_EINZIGE = 'Vor Handelsgericht und vor Kantonsgericht als erster Instanz wird das mittlere Honorar um 20 % erhöht (Art. 15 HonO). Ob das auch im summarischen Verfahren gilt, sagt der Tarif nicht ausdrücklich; es ist nicht eingerechnet.';
+const SG_HONORAR: HonorarNormen = { summarisch: 'Art. 16', prozentSummarisch: '10–60 %', rechtsmittel: 'Art. 26 Abs. 1', streitwert: 'Als Streitwert zählt der Umfang der Anfechtung (Art. 13 Abs. 2).', doppelt: '2–45 %', familie: 'in Familiensachen', zusatz: SG_HONORAR_EINZIGE };
 const sgGk = (artikel: string, regel: Rahmenregel, hinweis: (nv: boolean) => string, vermerk?: Vermerk) => paar(GERICHTSKOSTEN.SG, GERICHTSKOSTEN_NV.SG, artikel, regel, hinweis, vermerk);
 /** Rahmen mit Erhöhung nach Streitwert (SG Art. 11 GKV, AI Art. 15 GGV, AR Art. 20 Gebührenordnung), nur mit Vermögensinteresse. */
 const mitErhoehung = (p: TarifPaar): TarifPaar => {
@@ -629,6 +643,19 @@ const SG_EINZEL_KG = rahmen(300, 5000); // Art. 10 Ziff. 211
 /** RV-114: Der Rechner fragt nicht, ob das Bundesrecht eine einzige kantonale Instanz vorsieht (Art. 5 ZPO); der Rahmen steht darum
  *  nur im Hinweis. Ziff. 211 gilt für Endentscheide, zu ihnen zählt der Rechtsschutz in klaren Fällen; die Erhöhung nach Art. 11 kommt dazu. */
 const SG_EINZIGE_INSTANZ = (nv: boolean) => `Sieht das Bundesrecht eine einzige kantonale Instanz vor und ist nicht das Handelsgericht zuständig, entscheidet über den Rechtsschutz in klaren Fällen die Einzelrichterin oder der Einzelrichter des Kantonsgerichts (Art. 12 lit. a EG-ZPO). Dafür gilt der ausgewiesene Rahmen nicht, sondern ${rahmenText(SG_EINZEL_KG)} (Art. 10 Ziff. 211)${nv ? '' : ', bei Streitwerten über 50 000 mit höherer Obergrenze (Art. 11)'}.`;
+const SG_SUMMAR_HANDELSGERICHT = 'Im Zuständigkeitsbereich des Handelsgerichts entscheidet dessen Präsidentin oder Präsident: 300–3000 (Art. 10 Ziff. 312).';
+/** RV-271, Wortlaut gelesen am 25.12.2026 (EG-ZPO Fassung 1.7.2018, GKV Fassung 1.7.2026): Art. 11 Abs. 2 EG-ZPO gibt dem Präsidium des Handelsgerichts
+ *  alle Summarsachen, Art. 12 lit. a dem Einzelrichter des Kantonsgerichts nur den Rechtsschutz in klaren Fällen; das Übrige bleibt bei Art. 13 lit. a.
+ *  Ob Art. 11 GKV («Zwischen- und Endentscheide») auch Ziff. 312 erhöht, ist so offen wie bei Ziff. 112: gleicher Vermerk, nicht eingerechnet. */
+const SG_EINZIGE: EinzigeInstanz = {
+  faelle: [
+    { titel: 'Kantonsgericht, Rechtsschutz in klaren Fällen', gerichtskosten: mitErhoehung(sgGk('Art. 10 Ziff. 211, Art. 11 (Einzelrichter des Kantonsgerichts)', SG_EINZEL_KG, SG_EINZIGE_INSTANZ, SG_STUFEN)) },
+    { titel: 'Handelsgericht', gerichtskosten: sgGk('Art. 10 Ziff. 312 (Präsidium des Handelsgerichts)', rahmen(300, 3000), () => SG_SUMMAR_HANDELSGERICHT, summarVermerk('SG', 'Art. 11 GKV')) },
+  ],
+  ohneSumme: 'Für vorsorgliche Massnahmen des Kantonsgerichts als einziger Instanz steht keine Summe da: Der Tarif nennt 200–3000 für die Einzelrichterin oder den Einzelrichter und 200–2000 für die verfahrensleitende Richterin oder den verfahrensleitenden Richter einer Kammer (Art. 10 Ziff. 212 und 223 GKV).',
+  vermerkGerichtskosten: (nv) => satz('SG, Gerichtskosten im summarischen Verfahren erster Instanz:', SG_EINZIGE_INSTANZ(nv), SG_SUMMAR_HANDELSGERICHT),
+  vermerkParteientschaedigung: `SG, Parteientschädigung im summarischen Verfahren: ${SG_HONORAR_EINZIGE}`,
+};
 const sgRechtsmittel = (vf: Verfahren): EigenerTarif => ({
   gerichtskosten: vf === 'summarisch'
     ? mitErhoehung(sgGk('Art. 10 Ziff. 211, Art. 11 (Einzelrichter des Kantonsgerichts)', SG_EINZEL_KG, (nv) => satz('Die Einzelrichterin oder der Einzelrichter des Kantonsgerichts entscheidet über Berufungen gegen Entscheide im summarischen Verfahren und über Beschwerden (Art. 15 Abs. 1 EG-ZPO, sGS 961.2); für beide gilt derselbe Rahmen.', !nv && erhoehungSG(SG_EINZEL_KG.bisChf), SCHKG_RECHTSMITTEL), SG_STUFEN))
@@ -657,13 +684,14 @@ const sgHandelsgericht: EigenerTarif = {
 };
 const SG_TARIFE: EigeneTarife = {
   handelsgericht: sgHandelsgericht,
+  einzigeInstanzSummarisch: SG_EINZIGE,
   erstinstanz: {
     ordentlich: { vermerkGerichtskosten: SG_STUFEN },
     vereinfacht: {
       gerichtskosten: mitErhoehung(sgGk('Art. 10 Ziff. 111, Art. 11 (Einzelrichter)', rahmen(500, 5000), (nv) => satz('Die Einzelrichterin oder der Einzelrichter des Kreisgerichts entscheidet im vereinfachten Verfahren (Art. 6 Abs. 1 lit. b EG-ZPO, sGS 961.2). Ist in Ehesachen oder bei eingetragener Partnerschaft das Kreisgericht als Kollegialgericht zuständig (Art. 7 Abs. 2 EG-ZPO), gilt 500–6000 (Art. 10 Ziff. 121).', !nv && erhoehungSG(5000)), SG_STUFEN)),
     },
     summarisch: {
-      gerichtskosten: sgGk('Art. 10 Ziff. 112 (Einzelrichter)', SUMMARENTSCHEID, (nv) => satz('Summarentscheide trifft die Einzelrichterin oder der Einzelrichter des Kreisgerichts (Art. 6 Abs. 1 lit. a EG-ZPO, sGS 961.2), in Familiensachen die Familienrichterin oder der Familienrichter (Art. 7 Abs. 1 lit. b EG-ZPO). Im Zuständigkeitsbereich des Handelsgerichts entscheidet dessen Präsidentin oder Präsident: 300–3000 (Art. 10 Ziff. 312).', SG_EINZIGE_INSTANZ(nv), !nv && summarErhoehung('Art. 11'), SCHKG_ERSTE), summarVermerk('SG', 'Art. 11 GKV')),
+      gerichtskosten: sgGk('Art. 10 Ziff. 112 (Einzelrichter)', SUMMARENTSCHEID, (nv) => satz('Summarentscheide trifft die Einzelrichterin oder der Einzelrichter des Kreisgerichts (Art. 6 Abs. 1 lit. a EG-ZPO, sGS 961.2), in Familiensachen die Familienrichterin oder der Familienrichter (Art. 7 Abs. 1 lit. b EG-ZPO).', SG_SUMMAR_HANDELSGERICHT, SG_EINZIGE_INSTANZ(nv), !nv && summarErhoehung('Art. 11'), SCHKG_ERSTE), summarVermerk('SG', 'Art. 11 GKV')),
       honorarBasis: honorarSummarisch(SG_HONORAR),
       vermerkAufKarte: true,
     },
@@ -676,7 +704,8 @@ const SG_TARIFE: EigeneTarife = {
 // Verfahren. Art. 7 Ziff. 2: gegen seine Entscheide ist der Kantonsgerichtspräsident
 // Rechtsmittelinstanz (Berufung und Beschwerde); Art. 9 Abs. 1 Ziff. 2: gegen Entscheide
 // des Bezirksgerichts die Abteilung. Der Rahmen hängt also nicht am Rechtsmittel.
-const AI_HONORAR: HonorarNormen = { summarisch: 'Art. 11', prozentSummarisch: '10–50 %', rechtsmittel: 'Art. 26', streitwert: 'Als Streitwert zählt der Umfang der Anfechtung (Art. 9 Abs. 2).', doppelt: '2–37,5 %', familie: 'in Familiensachen' };
+const AI_HONORAR_EINZIGE = 'Vor Kantonsgericht, Abteilung Zivil- und Strafgericht, als einziger Instanz wird das mittlere Honorar um einen Fünftel erhöht (Art. 12 AnwHV). Ob das auch gilt, wenn der Kantonsgerichtspräsident im summarischen Verfahren entscheidet, sagt der Tarif nicht ausdrücklich; es ist nicht eingerechnet.';
+const AI_HONORAR: HonorarNormen = { summarisch: 'Art. 11', prozentSummarisch: '10–50 %', rechtsmittel: 'Art. 26', streitwert: 'Als Streitwert zählt der Umfang der Anfechtung (Art. 9 Abs. 2).', doppelt: '2–37,5 %', familie: 'in Familiensachen', zusatz: AI_HONORAR_EINZIGE };
 const aiGk = (artikel: string, regel: Rahmenregel, hinweis: (nv: boolean) => string, vermerk?: Vermerk) => paar(GERICHTSKOSTEN.AI, GERICHTSKOSTEN_NV.AI, artikel, regel, hinweis, vermerk);
 const AI_STUFEN = stufenVermerk('AI', 'Art. 15 GGV');
 const aiRechtsmittel = (vf: Verfahren): EigenerTarif => ({
@@ -690,8 +719,18 @@ const AI_SCHEIDUNG = 'Wer über eine Scheidungsklage entscheidet, ist offen: Fü
 const AI_EINZEL_KG = rahmen(300, 5000); // Art. 12 lit. a
 /** RV-270: wie SG und AR. Art. 7 Abs. 1 Ziff. 1 EG ZPO erfasst alle summarischen Verfahren vor Kantonsgericht nach Art. 248 lit. a–d ZPO,
  *  Art. 12 GGV trennt Endentscheide und vorsorgliche Massnahmen. Wortlaut gelesen am 25.12.2026 (Fassungen 1.6.2021 und 1.1.2024). */
-const AI_EINZIGE_INSTANZ = (nv: boolean) => `Ist das Kantonsgericht einzige kantonale Instanz, ist für summarische Verfahren nach Art. 248 lit. a–d ZPO der Kantonsgerichtspräsident zuständig (Art. 7 Abs. 1 Ziff. 1 EG ZPO). Dann gilt nicht der ausgewiesene Rahmen, sondern ${rahmenText(AI_EINZEL_KG)} für Endentscheide (Art. 12 lit. a)${nv ? '' : ', bei Streitwerten über 50 000 mit höherer Obergrenze (Art. 15)'}, und 200–3000 für vorsorgliche Massnahmen (Art. 12 lit. b).`;
+const AI_EINZIGE_INSTANZ = (nv: boolean) => `Ist das Kantonsgericht einzige kantonale Instanz, ist für summarische Verfahren nach Art. 248 lit. a–d ZPO der Kantonsgerichtspräsident zuständig (Art. 7 Abs. 1 Ziff. 1 EG ZPO). Dann gilt statt des ausgewiesenen Rahmens ${rahmenText(AI_EINZEL_KG)} für Endentscheide (Art. 12 lit. a)${nv ? '' : ', bei Streitwerten über 50 000 mit höherer Obergrenze (Art. 15)'}; unverändert bleibt es bei 200–3000 für vorsorgliche Massnahmen (Art. 12 lit. b).`;
+/** RV-271: Art. 15 Abs. 1 GGV erhöht nur Zwischen- und Endentscheide, nicht die vorsorglichen Massnahmen (Art. 12 lit. b). */
+const AI_EINZIGE: EinzigeInstanz = {
+  faelle: [
+    { titel: 'Endentscheid', gerichtskosten: mitErhoehung(aiGk('Art. 12 lit. a, Art. 15 (Kantonsgerichtspräsident)', AI_EINZEL_KG, AI_EINZIGE_INSTANZ, AI_STUFEN)) },
+    { titel: 'vorsorgliche Massnahmen', gerichtskosten: aiGk('Art. 12 lit. b (Kantonsgerichtspräsident)', rahmen(200, 3000), AI_EINZIGE_INSTANZ) },
+  ],
+  vermerkGerichtskosten: (nv) => `AI, Gerichtskosten im summarischen Verfahren erster Instanz: ${AI_EINZIGE_INSTANZ(nv)}`,
+  vermerkParteientschaedigung: `AI, Parteientschädigung im summarischen Verfahren: ${AI_HONORAR_EINZIGE}`,
+};
 const AI_TARIFE: EigeneTarife = {
+  einzigeInstanzSummarisch: AI_EINZIGE,
   erstinstanz: {
     ordentlich: { vermerkGerichtskosten: AI_STUFEN },
     vereinfacht: { gerichtskosten: mitErhoehung(aiGk('Art. 10 lit. a, Art. 15 (Bezirksgerichtspräsident)', rahmen(300, 5000), (nv) => satz('Der Bezirksgerichtspräsident entscheidet im vereinfachten Verfahren (Art. 4 Abs. 1 Ziff. 2 EG ZPO, GS 270.000).', AI_SCHEIDUNG, !nv && erhoehungAI(5000)), AI_STUFEN)) },
@@ -718,6 +757,12 @@ const arErhoehung = (nv: boolean, hoechst: number) => (nv ? 'In besonders aufwen
 const arScheidung = (vf: Verfahren, artikel: string) => `In Scheidungssachen: 500–6000 (${artikel}).${vf === 'summarisch' ? ' Ob dazu auch vorsorgliche Massnahmen im Scheidungsverfahren (Art. 276 ZPO) zählen, sagt die Gebührenordnung nicht.' : ''}`;
 /** RV-114: wie SG; Art. 25 Abs. 1 lit. b JG nennt auch die vorsorglichen Massnahmen. */
 const AR_EINZIGE_INSTANZ = (nv: boolean) => `Sieht das Bundesrecht eine einzige kantonale Instanz vor, entscheidet über vorsorgliche Massnahmen und den Rechtsschutz in klaren Fällen die Einzelrichterin oder der Einzelrichter des Obergerichts (Art. 25 Abs. 1 lit. b JG). Dafür gilt der ausgewiesene Rahmen nicht, sondern ${rahmenText(AR_EINZEL_OG)} (Art. 16 Abs. 1)${nv ? '' : ', bei Streitwerten über 50 000 mit höherer Obergrenze (Art. 20 Abs. 1)'}.`;
+/** RV-271: Art. 16 kennt einen Rahmen «für einen Entscheid oder eine Verfügung», darum eine Summe für beide Fälle von Art. 25 Abs. 1 lit. b JG. */
+const AR_EINZIGE: EinzigeInstanz = {
+  faelle: [{ titel: 'Rechtsschutz in klaren Fällen oder vorsorgliche Massnahmen', gerichtskosten: mitErhoehung(arGk('Art. 16 Abs. 1, Art. 20 (Einzelrichter des Obergerichts)', AR_EINZEL_OG, AR_EINZIGE_INSTANZ, AR_STUFEN)) }],
+  ohneSumme: 'Andere summarische Sachen, für die eine einzige kantonale Instanz zuständig ist, entscheidet das Obergericht (Art. 24 Abs. 1 lit. a JG, bGS 145.31): 100–3000 für einen Beschluss, 200–5000 für ein Urteil oder einen Vorentscheid (Art. 19 lit. a und b der Gebührenordnung); dafür steht keine Summe da.',
+  vermerkGerichtskosten: (nv) => `AR, Gerichtskosten im summarischen Verfahren erster Instanz: ${AR_EINZIGE_INSTANZ(nv)}`,
+};
 const arErste = (vf: 'vereinfacht' | 'summarisch') => mitErhoehung(arGk('Art. 14 Abs. 1, Art. 20 (Einzelrichter)', rahmen(30, 1500), (nv) => satz(
   'Die Einzelrichterin oder der Einzelrichter des Kantonsgerichts entscheidet alle vereinfachten und summarischen Verfahren (Art. 14 Abs. 1 lit. a und c JG, bGS 145.31).',
   vf === 'summarisch' && AR_EINZIGE_INSTANZ(nv), arScheidung(vf, 'Art. 14 Abs. 2'), arErhoehung(nv, 1500), vf === 'summarisch' && SCHKG_ERSTE), AR_STUFEN));
@@ -731,6 +776,7 @@ const arRechtsmittel = (vf: Verfahren): EigenerTarif => ({
   honorarBasis: honorarRechtsmittel(AR_HONORAR, vf),
 });
 const AR_TARIFE: EigeneTarife = {
+  einzigeInstanzSummarisch: AR_EINZIGE,
   erstinstanz: {
     ordentlich: { vermerkGerichtskosten: AR_STUFEN },
     vereinfacht: { gerichtskosten: arErste('vereinfacht') },

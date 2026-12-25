@@ -400,6 +400,9 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
       ['zusatzversicherung_kvg', 'vereinfacht', 50_000, false, ['eine kantonale Instanz']],
       ['miete_pacht', 'ordentlich', 100_000, false, ['eine kantonale Instanz']],
     ] as [M, V, number, boolean, string[]][]) {
+      // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3, RV-271): SG, AR und AI kennen für summarische Sachen vor der einzigen Instanz eigene
+      // Gebühren (SG Art. 10 Ziff. 211 und 312 GKV, AR Art. 16 Gebührenordnung, AI Art. 12 GGV); Beträge in prozesskosten-rv271.test.ts.
+      if (v === 'summarisch' && ['SG', 'AR', 'AI'].includes(kanton)) continue;
       const z = berechneInstanzenzug(kanton, sw, materie, v, alle, nv);
       expect(z.gesamtTitel).toMatch(/zwei kantonale Instanzen$/);
       expect(z.weitereSummen.filter((s) => s.titel.endsWith('eine kantonale Instanz')).map((s) => s.titel)).toEqual(titel);
