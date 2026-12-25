@@ -1,17 +1,21 @@
 import { BeispielChips, BeruehrtRahmen, Checkbox, FehlerBox, Field, GruppenTitel, inputCls } from '../vorlagen/ui';
 import { NormText } from '../NormText';
 import { ErgebnisBlock } from '../ErgebnisBlock';
+import { BekannteFehlerRahmen } from '../BekannterFehler';
 import { useState } from 'react';
 import { BetragsFeld } from '../BetragsFeld';
 import type { LohnfortzahlungInput, Kanton, Verhinderungsgrund } from '../../types/legal';
-import { berechneLohnfortzahlung } from '../../lib/lohnfortzahlung';
+import { erweitertGewaehlt, kalenderLabels, rechneLohnfortzahlung } from './lohnfortzahlungEingaben';
 import type { PdfDocConfig } from '../../lib/pdf/pdfModel';
 import { ErgebnisAnzeige } from '../ErgebnisAnzeige';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
-import { permalinkKodieren, permalinkLesen, istISO, istKanton, einerVon, type PermalinkSpec } from '../../lib/permalink';
+import { permalinkKodieren, permalinkLesen } from '../../lib/permalink';
+import { LF_LINK_SPEC } from '../../lib/rechnerPermalinks';
+import { useAdresse } from '../../hooks/useAdresse';
+import { useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { FristenKalender } from '../FristenKalender';
 import { getStandardKanton } from '../../lib/einstellungen';
 
@@ -59,55 +63,12 @@ const DEFAULTS: LohnfortzahlungInput = {
 };
 
 
-// §6 Eingabevalidierung
-function validiere(f: LohnfortzahlungInput): string[] {
-  const fehler: string[] = [];
-  if (f.verhinderungBeginn < f.vertragsbeginn) fehler.push('Beginn der Verhinderung liegt vor dem Vertragsbeginn.');
-  if (f.verhinderungEnde && f.verhinderungEnde < f.verhinderungBeginn) fehler.push('Ende der Verhinderung liegt vor dem Beginn.');
-  if (f.arbeitsunfaehigkeitProzent <= 0 || f.arbeitsunfaehigkeitProzent > 100) fehler.push('Arbeitsunfähigkeit muss zwischen 1 und 100 % liegen.');
-  if (f.pensumProzent != null && (f.pensumProzent <= 0 || f.pensumProzent > 100)) fehler.push('Beschäftigungsgrad muss zwischen 1 und 100 % liegen.');
-  if (f.monatslohnBrutto != null && f.monatslohnBrutto < 0) fehler.push('Monatslohn darf nicht negativ sein.');
-  if (f.bereitsBezogeneTageImDienstjahr != null && f.bereitsBezogeneTageImDienstjahr < 0) fehler.push('Bereits bezogene Tage dürfen nicht negativ sein.');
-  if (f.arbeitsverhaeltnisEnde && f.arbeitsverhaeltnisEnde < f.vertragsbeginn) fehler.push('Ende des Arbeitsverhältnisses liegt vor dem Vertragsbeginn.');
-  return fehler;
-}
-
 const BEISPIELE: { label: string; form: Partial<LohnfortzahlungInput> }[] = [
   { label: 'Krankheit 3. DJ (BS)', form: { vertragsbeginn: '2024-01-01', verhinderungBeginn: '2026-01-01', arbeitsunfaehigkeitProzent: 100, kanton: 'BS' } },
   { label: 'Teil-AUF 50 %', form: { vertragsbeginn: '2024-01-01', verhinderungBeginn: '2026-01-01', arbeitsunfaehigkeitProzent: 50, kanton: 'BS' } },
   { label: 'DJ-übergreifend', form: { vertragsbeginn: '2024-01-01', verhinderungBeginn: '2025-12-01', verhinderungEnde: '2026-06-01', kanton: 'BS' } },
   { label: 'KTG vorhanden', form: { ktgGleichwertigVorhanden: true, kanton: 'ZH' } },
 ];
-
-// Permalink (FAHRPLAN-PRAXIS 1.3)
-const LF_LINK_SPEC: PermalinkSpec<LohnfortzahlungInput & Record<string, unknown>> = {
-  vertragsbeginn: { p: 'vb', typ: 'str', gueltig: istISO },
-  verhinderungBeginn: { p: 'a', typ: 'str', gueltig: istISO },
-  verhinderungsgrund: { p: 'g', typ: 'str', gueltig: einerVon('krankheit', 'unfall', 'schwangerschaft', 'dienst', 'amt', 'uebrige') },
-  verhinderungEnde: { p: 've', typ: 'str', gueltig: istISO },
-  arbeitsunfaehigkeitProzent: { p: 'au', typ: 'num', gueltig: (n) => n >= 1 && n <= 100 },
-  pensumProzent: { p: 'pp', typ: 'num', gueltig: (n) => n >= 1 && n <= 100 },
-  kanton: { p: 'k', typ: 'str', gueltig: istKanton },
-  ktgGleichwertigVorhanden: { p: 'kt', typ: 'bool' },
-  monatslohnBrutto: { p: 'ml', typ: 'num', gueltig: (n) => n >= 0 },
-  // B3/B4-Fix 10.6.2026 (SHK-Abgleich): Vorabsenzen-Verrechnung + AV-Ende-Kappung
-  bereitsBezogeneTageImDienstjahr: { p: 'bz', typ: 'num', gueltig: (n) => n >= 0 },
-  arbeitsverhaeltnisEnde: { p: 'ave', typ: 'str', gueltig: istISO },
-};
-
-// RL-25b (rechtslogik-rest-01/-05): Kalender-Beschriftung. Nach Karenzfrist
-// beginnt der Zeitraum nicht mit der Verhinderung; bei Unfall/Dienst ist er
-// nur die «beschränkte Zeit» einer Differenzpflicht (Art. 324b Abs. 2 OR).
-function kalenderLabels(nachKarenz: boolean, grund: Verhinderungsgrund | undefined) {
-  const beginn = nachKarenz ? 'Beginn des Anspruchs (nach Karenzfrist)' : 'Beginn der Verhinderung';
-  const differenz = grund === 'unfall' || grund === 'dienst';
-  return {
-    ereignis: beginn,
-    aquo: beginn,
-    adquem: differenz ? 'Ende der beschränkten Zeit' : 'Letzter bezahlter Tag',
-    band: differenz ? 'beschränkte Zeit (Differenz zu 80 %, Art. 324b Abs. 2 OR)' : 'bezahlter Zeitraum',
-  };
-}
 
 export function LohnfortzahlungForm() {
   const [form, setForm] = useState<LohnfortzahlungInput>(() => {
@@ -116,7 +77,8 @@ export function LohnfortzahlungForm() {
     try { return { ...DEFAULTS, kanton: getStandardKanton(), ...permalinkLesen(LF_LINK_SPEC, window.location.search) }; }
     catch { return { ...DEFAULTS, kanton: getStandardKanton() }; }
   });
-  const [erweitert, setErweitert] = useState(false);
+  const gewaehlt = erweitertGewaehlt(form);
+  const [erweitert, setErweitert] = useState(gewaehlt.length > 0); // trägt der Link solche Angaben, ist der Block offen
 
   const set = <K extends keyof LohnfortzahlungInput>(k: K, v: LohnfortzahlungInput[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
@@ -126,10 +88,8 @@ export function LohnfortzahlungForm() {
 
   const ladeBeispiel = (b: Partial<LohnfortzahlungInput>) => setForm({ ...DEFAULTS, ...b });
 
-  // Live-Berechnung
-  const fehler = validiere(form);
-  let ergebnis: ReturnType<typeof berechneLohnfortzahlung> | null = null;
-  if (fehler.length === 0) { try { ergebnis = berechneLohnfortzahlung(form); } catch { ergebnis = null; } }
+  // Live-Berechnung, dieselbe wie Teil A in «Kombiniert».
+  const { sichtbar, fehler, ergebnis, rv184 } = rechneLohnfortzahlung(form);
 
   const eingaben = {
     'Vertragsbeginn': form.vertragsbeginn,
@@ -161,8 +121,12 @@ export function LohnfortzahlungForm() {
       'und vor Produktiveinsatz gegen die aktuelle kantonale Praxis abzugleichen.',
   };
 
+  const lfQuery = () => permalinkKodieren(LF_LINK_SPEC, sichtbar as LohnfortzahlungInput & Record<string, unknown>);
+  useAdresse(ergebnis ? null : lfQuery());
+  const standAusAdresse = useStandAusAdresse();
+
   return (
-    <BeruehrtRahmen>
+    <BeruehrtRahmen start={standAusAdresse}>
     <div className="space-y-6 lc-rechner-spalten">
       {/* Skalen-Hinweis – kompakt, aufklappbar */}
       <PflichtDisclaimer kurz="Skalen = Gerichtspraxis, nicht gerichtsverbindlich (Art. 324a Abs. 2 OR)." text={SKALEN_HINWEIS} />
@@ -173,11 +137,11 @@ export function LohnfortzahlungForm() {
       {/* Eingaben */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label="Vertragsbeginn">
-          <DatumsFeld value={form.vertragsbeginn} onChange={(v) => set('vertragsbeginn', v)} className={inputCls} />
+          <DatumsFeld value={form.vertragsbeginn} onChange={(_, v) => set('vertragsbeginn', v)} className={inputCls} />
         </Field>
 
         <Field label="Beginn der Arbeitsverhinderung" hint="Stichtag für Dienstjahr-Berechnung">
-          <DatumsFeld value={form.verhinderungBeginn} onChange={(v) => set('verhinderungBeginn', v)} className={inputCls} />
+          <DatumsFeld value={form.verhinderungBeginn} onChange={(_, v) => set('verhinderungBeginn', v)} className={inputCls} />
         </Field>
 
         <Field label="Verhinderungsgrund" hint="Steuert die Koordination mit Versicherungen (Art. 324b OR)">
@@ -294,14 +258,14 @@ export function LohnfortzahlungForm() {
         <button type="button" onClick={() => setErweitert(!erweitert)}
           aria-expanded={erweitert} aria-controls="lf-erweiterte-eingaben"
           className={`w-full flex items-center justify-between px-4 py-3 bg-surface hover:bg-brass-100 text-left ${erweitert ? '' : ''}`}>
-          <span className="text-body-s font-medium text-ink-700">Erweiterte Eingaben (Anspruch, DJ-übergreifend, Lohnbasis)</span>
+          <span className="text-body-s font-medium text-ink-700">Erweiterte Eingaben (Anspruch, DJ-übergreifend, Lohnbasis){!erweitert && gewaehlt.length > 0 && ` · gewählt: ${gewaehlt.join(', ')}`}</span>
           <span className="text-ink-500" aria-hidden="true">{erweitert ? '▲' : '▼'}</span>
         </button>
         {erweitert && (
           <div id="lf-erweiterte-eingaben" className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Ende der Verhinderung" optional hint="§2.1 für DJ-übergreifende Verhinderung (zwei Kredite)">
               <DatumsFeld value={form.verhinderungEnde ?? ''} className={inputCls}
-                onChange={(v) => set('verhinderungEnde', v || undefined)} />
+                onChange={(_, v) => set('verhinderungEnde', v || undefined)} />
             </Field>
             <Field label="Bereits bezogene Tage im laufenden Dienstjahr" optional hint="frühere Absenzen verbrauchen das Kontingent (SHK Art. 324a N 52)">
               <input type="number" inputMode="decimal" min={0} className={inputCls} placeholder="0"
@@ -310,7 +274,7 @@ export function LohnfortzahlungForm() {
             </Field>
             <Field label="Ende des Arbeitsverhältnisses" optional hint="Lohnfortzahlung endet mit dem AV (BGE 127 III 318); KTG-Nachdeckung prüfen">
               <DatumsFeld value={form.arbeitsverhaeltnisEnde ?? ''} className={inputCls}
-                onChange={(v) => set('arbeitsverhaeltnisEnde', v || undefined)} />
+                onChange={(_, v) => set('arbeitsverhaeltnisEnde', v || undefined)} />
             </Field>
             <Field label="Vereinbarte Kündigungsfrist (Monate)" optional hint="§2.2 > 3 Monate → Anspruch ab Tag 1">
               <input type="number" inputMode="decimal" min={0} className={inputCls} placeholder="Leer = Standard"
@@ -337,7 +301,7 @@ export function LohnfortzahlungForm() {
       <FehlerBox fehler={fehler} />
 
       {ergebnis && (
-        <ErgebnisBlock>
+        <BekannteFehlerRahmen werkzeug={rv184 ? 'lohnfortzahlung' : ''}><ErgebnisBlock>
           <ErgebnisAnzeige titel="Lohnfortzahlung (Art. 324a OR)" ergebnis={ergebnis} />
           {ergebnis.status === 'ok' && ergebnis.zeitraumVonISO && ergebnis.letzterTagISO && (
             <FristenKalender
@@ -352,8 +316,8 @@ export function LohnfortzahlungForm() {
           )}
           <BegruendungSlot ergebnis={ergebnis} />
           <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
-            query={() => permalinkKodieren(LF_LINK_SPEC, form as LohnfortzahlungInput & Record<string, unknown>)} />
-        </ErgebnisBlock>
+            query={lfQuery} />
+        </ErgebnisBlock></BekannteFehlerRahmen>
       )}
     </div>
     </BeruehrtRahmen>

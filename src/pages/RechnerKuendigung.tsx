@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ThemenEinstieg } from '../components/ThemenEinstieg';
 import { Card } from '../components/ui/Card';
@@ -10,7 +10,10 @@ import { BekannteFehlerRahmen } from '../components/BekannterFehler';
 import { RechnerKopf } from '../components/layout/RechnerKopf';
 import { TagerechnerRueckverweis } from '../components/TagerechnerRueckverweis';
 import { EreignisFristenSektion } from '../components/forms/EreignisFristen';
+import { kuendigungAusAdresse } from '../components/forms/kuendigungEingaben';
 import { getCalculator } from '../lib/calculators';
+import { KOMBI_LINK_SPEC, KSP_LINK_SPEC, LF_LINK_SPEC } from '../lib/rechnerPermalinks';
+import { ReiterAdresse } from '../hooks/useAdresse';
 
 type Tab = 'a' | 'b_c' | 'kombiniert';
 const TABS: { id: Tab; label: string; sub: string }[] = [
@@ -32,6 +35,12 @@ const TAB_HASH: Record<Tab, string> = {
   kombiniert: '#kombiniert',
 };
 
+// Die drei Reiter teilen sich die Adresse: Gleiche Angaben (Vertragsbeginn, Kanton …) stehen einmal darin, die übrigen
+// lässt der offene Reiter stehen. Sonst löschte schon ein Blick in einen anderen Reiter, was hier erfasst ist.
+const parameter = (spec: object) => Object.values(spec).map((f: { p: string }) => f.p);
+const PARAMETER: Record<Tab, string[]> = { a: parameter(LF_LINK_SPEC), b_c: parameter(KSP_LINK_SPEC), kombiniert: parameter(KOMBI_LINK_SPEC) };
+const fremdFuer = (tab: Tab) => new Set(Object.values(PARAMETER).flat().filter((p) => !PARAMETER[tab].includes(p)));
+
 // Arbeitsrechts-Rechner unter /rechner/kuendigung. Berechnungslogik UNVERÄNDERT;
 // nur der Seitenrahmen (Kopf + Tabs + Disclaimer) ist neu.
 export function RechnerKuendigung() {
@@ -44,11 +53,18 @@ export function RechnerKuendigung() {
   // gewählt ⇒ Adresse und gespeicherter Reiter blieben `#kuendigung`, ein Reload öffnete «B+C»; von der
   // blanken Seite aus blieb die Adresse ganz ohne Hash, das Neuladen öffnete «Lohnfortzahlung». Jetzt
   // folgt die Adresse dem Reiter — wie die Weiche der Zuständigkeit (`RechnerZustaendigkeit.wegWechsel`):
-  // `replace` (kein History-Eintrag je Reiter-Klick), `search` bleibt. Der Titel-Reiter bleibt gleich
+  // `replace` (kein History-Eintrag je Reiter-Klick), `search` trägt den Stand des verlassenen Reiters. Der Titel-Reiter bleibt gleich
   // (`splitKarte`: diese Seite folgt dem Hash nicht, Titelwahl offen).
+  // `stand` ist die Adresse mit dem jetzigen Stand, auch während ihre Wartezeit noch läuft; der offene Reiter meldet sie.
+  const [stand, setStand] = useState<string | null>(null);
+  const reiterAdresse = useMemo(() => ({ fremd: fremdFuer(tab), melde: setStand }), [tab]);
+  // Block 336b: Sein Datum folgt der Kündigung in der Adresse, gleich in welchem Reiter sie sich ändert. Darum rechnet
+  // die Seite das Ende, nicht der Reiter, der gerade offen ist. Es wird nur hergeleitet, nie in den Block geschrieben:
+  // Ein eigenes Datum dort bleibt stehen (`EreignisFristen`).
+  const kuendigung = useMemo(() => kuendigungAusAdresse(stand ?? ''), [stand]);
   const tabWechsel = (t: Tab) => {
     setTab(t);
-    if (TAB_HASH[t] !== hash) navigate({ pathname, search, hash: TAB_HASH[t] }, { replace: true });
+    if (TAB_HASH[t] !== hash) navigate({ pathname, search: stand ?? search, hash: TAB_HASH[t] }, { replace: true });
   };
 
   // Hash-Navigation (z. B. «Verwandte Rechner»-Link von der anderen Split-Karte) —
@@ -58,10 +74,6 @@ export function RechnerKuendigung() {
     setLetzterHash(hash);
     if (HASH_TAB[hash]) setTab(HASH_TAB[hash]);
   }
-
-  // S-5c: Beendigungsdatum (inkl. Sperrfristen-Verschiebung) aus dem
-  // B+C-Rechner → Vorgabe für den 336b-Ereignis-Block unten.
-  const [beendigung, setBeendigung] = useState<string | null>(null);
 
   return (
     <div className="space-y-6">
@@ -95,20 +107,22 @@ export function RechnerKuendigung() {
         }))}
         value={tab} onChange={tabWechsel} groesse="zweizeilig" ariaLabel="Berechnungs-Variante" />
 
+      <ReiterAdresse.Provider value={reiterAdresse}>
       <Card>
         {tab === 'a' && <LohnfortzahlungForm />}
         {/* WARNHINWEIS: Kündigung/Sperrfristen (B+C, auch in «Kombiniert») und
             die 336b-Fristen unten sind das Werkzeug `kuendigung-sperrfristen`. */}
-        {tab === 'b_c' && <BekannteFehlerRahmen werkzeug="kuendigung-sperrfristen"><KuendigungSperrForm onBeendigung={setBeendigung} /></BekannteFehlerRahmen>}
+        {tab === 'b_c' && <BekannteFehlerRahmen werkzeug="kuendigung-sperrfristen"><KuendigungSperrForm /></BekannteFehlerRahmen>}
         {tab === 'kombiniert' && <BekannteFehlerRahmen werkzeug="kuendigung-sperrfristen"><KombinierteAnsicht /></BekannteFehlerRahmen>}
       </Card>
+      </ReiterAdresse.Provider>
 
       {/* S-5c (Fristenspiegel-Auflösung): die 336b-Fristen (Einsprache &
           Klagefrist, beide Parteien) leben auf DIESER Seite; der
           Sperrfristen-Rechner verweist per Anker hierher. */}
       <BekannteFehlerRahmen werkzeug="kuendigung-sperrfristen">
         <EreignisFristenSektion ereignisse={['agkuendigung']} id="ereignis-336b"
-          zustellungVorgabe={beendigung} />
+          vorgabe={kuendigung} />
       </BekannteFehlerRahmen>
 
       {/* Themen-Einstieg (Konsolidierung 7.6.2026, E3): die Schreiben-Masken

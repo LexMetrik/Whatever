@@ -99,6 +99,13 @@ describe('O-69b — Seed-Bereinigung der Adresse', () => {
     expect(ersetze).toHaveBeenCalledWith('/gesetze/bund/ZGB?r=2&ansicht=einzel#art-5');
   });
 
+  it('die Frist-Vorlage eines alten Rechner-Links (?p=<Schlüssel>) ist kein Layout und bleibt stehen', async () => {
+    const ersetze = vi.fn();
+    await oeffne('/rechner/schkg-fristen?e=2026-03-07&p=pfandverwertung_faust', ersetze);
+    expect(ersetze).not.toHaveBeenCalled();
+    expect(replaceState).not.toHaveBeenCalled();
+  });
+
   it('ohne ?p= wird nichts ersetzt', async () => {
     const ersetze = vi.fn();
     await oeffne('/gesetze/bund/ZGB#art-5', ersetze);

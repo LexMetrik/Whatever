@@ -1,7 +1,7 @@
 import { BeruehrtRahmen, Checkbox, FehlerBox, Field, inputCls } from '../vorlagen/ui';
 import { ErgebnisBlock } from '../ErgebnisBlock';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { SperrfristenInput } from '../../types/legal';
 import { berechneSperrfristen, type SperrfristenErgebnis } from '../../lib/sperrfristen';
 import type { PdfDocConfig } from '../../lib/pdf/pdfModel';
@@ -9,12 +9,15 @@ import { ErgebnisAnzeige } from '../ErgebnisAnzeige';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
-import { permalinkKodieren, permalinkLesen } from '../../lib/permalink';
+import { permalinkKodieren } from '../../lib/permalink';
+import { useAdresse } from '../../hooks/useAdresse';
+import { usePermalinkFelder, useStandAusAdresse } from '../../hooks/usePermalinkFelder';
 import { KSP_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { KuendigungTimeline } from '../KuendigungTimeline';
 import { SperrtageZaehler } from '../SperrtageZaehler';
 import { SperrereignisseEditor } from './SperrereignisseEditor';
 import { ArbeitstageFeld } from './ArbeitstageFeld';
+import { fuerAdresse, KSP_VORGABE, kuendigungFehler, probezeitHinweis, sichtbareEingaben, zahlenFehler } from './kuendigungEingaben';
 import { arbeitstageText, STANDARD_ARBEITSTAGE } from '../../lib/kuendigungsfristProbezeit';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import { datumOderStrich } from '../ui/datumText';
@@ -26,75 +29,32 @@ const KSP_DISCLAIMER =
   'keine Rechtsberatung. Massgeblich sind GAV, Einzelvertrag und der konkrete Sachverhalt; abweichende ' +
   'Regelungen gehen vor. Norm- und Rechtsprechungsverweise sind im Einzelfall zu prüfen.';
 
-const DEFAULTS: SperrfristenInput = {
-  vertragsbeginn: '2020-01-01',
-  zugangKuendigung: '2025-04-15',
-  kuendigendePartei: 'arbeitgeber',
-  probezeitMonate: 1,
-  kuendigungsterminMonatsende: true,
-  abweichendeFristFormGueltig: true,
-  // RL-16b: Standard Mo–Fr (Art. 335b Abs. 3 OR, BGE 148 III 126)
-  arbeitstageWoche: [1, 2, 3, 4, 5],
-  sperrereignisse: [],
-};
-
-// §6 Eingabevalidierung
-function validiere(f: SperrfristenInput): string[] {
-  const fehler: string[] = [];
-  if (f.zugangKuendigung < f.vertragsbeginn) fehler.push('Zugang der Kündigung liegt vor dem Vertragsbeginn.');
-  (f.sperrereignisse ?? []).forEach((e, i) => {
-    if (e.bis < e.von) fehler.push(`Sperrereignis ${i + 1}: «Bis» liegt vor «Von».`);
-  });
-  return fehler;
-}
-
 // Typen-Katalog + Editor-Markup leben seit 6.6.2026 im geteilten
 // SperrereignisseEditor (§10) — genutzt auch von der Vorlagen-Maske
 // «Kündigung durch Arbeitgeber:in».
 
-export function KuendigungSperrForm({ onBeendigung }: {
-  /** S-5c: meldet das (sperrfristen-verschobene) Beendigungsdatum an die
-   *  Seite, für beide Parteien (Art. 336a Abs. 1, 336b OR; RV-33) — sie füllt damit den Ereignis-Block
-   *  «336b-Fristen» vor (ersetzt die alte Fristenspiegel-Brücke). */
-  onBeendigung?: (iso: string | null) => void;
-} = {}) {
-  const [form, setForm] = useState<SperrfristenInput>(() => {
-    try { return { ...DEFAULTS, ...permalinkLesen(KSP_LINK_SPEC, window.location.search) }; }
-    catch { return DEFAULTS; }
-  });
-  // Bug-Check §9 10.6.2026 (Code-Lupe, MITTEL): Die Demo-DEFAULTS rechnen
-  // ab Mount ein Beendigungsdatum — das darf eine per Alt-Link
-  // (?ev=agkuendigung&zu=…) hydratisierte 336b-Zustellung NICHT
-  // überschreiben. Gemeldet wird erst, wenn der Nutzer die Form berührt
-  // hat oder sie aus einem eigenen KSP-Permalink stammt.
-  const [beruehrt, setBeruehrt] = useState<boolean>(() => {
-    try { return Object.keys(permalinkLesen(KSP_LINK_SPEC, window.location.search)).length > 0; }
-    catch { return false; }
-  });
+export function KuendigungSperrForm() {
+  const ausLink = usePermalinkFelder(KSP_LINK_SPEC);
+  const [form, setForm] = useState<SperrfristenInput>({ ...KSP_VORGABE, ...ausLink });
+  const [zugangErfasst, setZugangErfasst] = useState(ausLink.zugangKuendigung !== undefined);
 
   const pk = usePaneKlasse();
 
-  const set = <K extends keyof SperrfristenInput>(k: K, v: SperrfristenInput[K]) => {
-    setBeruehrt(true);
+  const set = <K extends keyof SperrfristenInput>(k: K, v: SperrfristenInput[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
-  };
 
   // Live-Berechnung – EIN kohärentes Ergebnis (Kündigungsfrist inkl. Sperrfristen).
-  const fehler = validiere(form);
+  const sichtbar = sichtbareEingaben(form);
+  const zahlen = zahlenFehler(form);
+  const fehler = kuendigungFehler(form);
   let gesamt: SperrfristenErgebnis | null = null;
   if (fehler.length === 0) {
-    try { gesamt = berechneSperrfristen(form); } catch {
+    try { gesamt = berechneSperrfristen(sichtbar); } catch {
       // Alle Daten da und trotzdem kein Ergebnis: sagen, statt leer zu bleiben (§8).
-      if (form.vertragsbeginn && form.zugangKuendigung && (form.sperrereignisse ?? []).every((e) => e.von && e.bis)) {
-        fehler.push('Mit diesen Angaben nicht berechenbar. Bitte die Daten prüfen.');
-      }
+      fehler.push('Mit diesen Angaben nicht berechenbar. Bitte die Daten prüfen.');
     }
   }
   const hatEreignisse = (form.sperrereignisse ?? []).length > 0;
-
-  const beendigungFuer336b = beruehrt && gesamt && gesamt.status !== 'nichtig'
-    ? gesamt.beendigungISO ?? null : null;
-  useEffect(() => { onBeendigung?.(beendigungFuer336b); }, [beendigungFuer336b, onBeendigung]);
 
   const eingaben = {
     'Vertragsbeginn': form.vertragsbeginn,
@@ -110,7 +70,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
   // FAHRPLAN-PRAXIS 1.2: Mandats-Referenz für den PDF-Kopf (optional).
   const [aktenzeichen, setAktenzeichen] = useState('');
   // Geteilte Permalink-Closure für «Link teilen» UND Kalender-Eintrag (§5).
-  const kspQuery = () => permalinkKodieren(KSP_LINK_SPEC, form as SperrfristenInput & Record<string, unknown>);
+  const kspQuery = () => permalinkKodieren(KSP_LINK_SPEC, fuerAdresse(sichtbar, zugangErfasst) as SperrfristenInput & Record<string, unknown>);
   const normen = form.kuendigendePartei === 'arbeitnehmer' ? 'Art. 335c / 336d OR' : 'Art. 335c / 336c OR';
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
@@ -135,19 +95,22 @@ export function KuendigungSperrForm({ onBeendigung }: {
     disclaimer: KSP_DISCLAIMER,
   };
 
+  useAdresse(gesamt ? null : kspQuery());
+  const standAusAdresse = useStandAusAdresse();
+
   return (
-    <BeruehrtRahmen>
+    <BeruehrtRahmen start={standAusAdresse}>
     <div className="space-y-6 lc-rechner-spalten">
       <PflichtDisclaimer
         kurz="Kündigungsfrist und Sperrfristen nach Art. 335c / 336c OR; massgeblich sind GAV und Einzelvertrag."
         text={KSP_DISCLAIMER} />
       <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
         <Field label="Vertragsbeginn">
-          <DatumsFeld value={form.vertragsbeginn} onChange={(v) => set('vertragsbeginn', v)} className={inputCls} />
+          <DatumsFeld value={form.vertragsbeginn} onChange={(_, v) => set('vertragsbeginn', v)} className={inputCls} />
         </Field>
 
         <Field label="Zugang der Kündigung (Empfänger)" hint="Stichtag für Dienstjahr und Sperrfrist-Prüfung">
-          <DatumsFeld value={form.zugangKuendigung} onChange={(v) => set('zugangKuendigung', v)} className={inputCls} />
+          <DatumsFeld value={form.zugangKuendigung} onChange={(_, v) => { set('zugangKuendigung', v); setZugangErfasst(true); }} className={inputCls} />
         </Field>
 
         <Field label="Kündigende Partei">
@@ -157,7 +120,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
           </select>
         </Field>
 
-        <Field label="Probezeit (Monate)" hint="0 = keine Probezeit, max. 3 Monate">
+        <Field label="Probezeit (Monate)" hint={probezeitHinweis(form.probezeitMonate)} fehlt={zahlen.probezeit}>
           <input
             type="number" inputMode="decimal" min={0} max={3} step={1}
             value={form.probezeitMonate}
@@ -174,7 +137,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
           </Field>
         )}
 
-        <Field label="Abweichende Frist (Monate)" optional hint="§3.2 schriftlich/GAV; ≥ 1 Monat gilt (auch kürzer)">
+        <Field label="Abweichende Frist (Monate)" optional fehlt={zahlen.frist} hint="§3.2 schriftlich/GAV; ≥ 1 Monat gilt (auch kürzer)">
           <input
             type="number" inputMode="decimal" min={0} step={0.5}
             value={form.abweichendeFristMonate ?? ''}
@@ -198,7 +161,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
         )}
 
         {form.kuendigendePartei === 'arbeitgeber' && (
-          <Field label="Urlaub des andern Elternteils (Art. 329g) – nicht bezogene Tage" optional hint="Art. 335c Abs. 3 OR (vormals Vaterschaftsurlaub), verlängert die Frist taggenau">
+          <Field label="Urlaub des andern Elternteils (Art. 329g) – nicht bezogene Tage" optional fehlt={zahlen.urlaub} hint="Art. 335c Abs. 3 OR (vormals Vaterschaftsurlaub), verlängert die Frist taggenau">
             <input
               type="number" inputMode="decimal" min={0} step={1}
               value={form.vaterschaftsurlaubResttage ?? ''}
@@ -224,7 +187,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
       </div>
 
       {/* Sperrereignisse — geteilter Editor (verhaltensneutral extrahiert, §10) */}
-      <SperrereignisseEditor
+      <SperrereignisseEditor unmoeglicheDaten
         wert={form.sperrereignisse ?? []}
         onChange={(liste) => set('sperrereignisse', liste)}
         partei={form.kuendigendePartei}
@@ -300,8 +263,8 @@ export function KuendigungSperrForm({ onBeendigung }: {
                   beschreibung: gesamt.ergebnis, dateiName: 'Beendigung-Arbeitsverhaeltnis.ics' }]}>
             {/* S-5c (Fristenspiegel-Auflösung): die 336b-Fristen leben jetzt
                 als Ereignis-Block UNTEN AUF DIESER SEITE; das Beendigungs-
-                datum (inkl. Sperrfristen-Verschiebung!) fliesst live über
-                onBeendigung hinein — der Anker springt nur hin. */}
+                datum (inkl. Sperrfristen-Verschiebung!) fliesst live über die
+                Seite hinein (RechnerKuendigung) — der Anker springt nur hin. */}
             {gesamt.status !== 'nichtig' && gesamt.beendigungISO && (
               <a className="lc-btn-outline no-underline" href="#ereignis-336b">
                 336b-Fristen (Einsprache &amp; Klage) unten anzeigen →

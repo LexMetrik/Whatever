@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { BekannteFehlerRahmen } from '../components/BekannterFehler';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { EinfacheFristForm } from '../components/forms/EinfacheFristForm';
 import { FristKalenderKompakt, type FristMarkierung } from '../components/forms/FristKalenderKompakt';
-import type { EinfacheFristMeldung, Ferien } from '../components/forms/einfacheFristTexte';
+import { startEingaben, type Ferien } from '../components/forms/einfacheFristTexte';
 import { AllgemeineFristForm } from '../components/forms/AllgemeineFristForm';
 import { ZpoFristenForm } from '../components/forms/ZpoFristenForm';
 import { SchkgFristenForm } from '../components/forms/SchkgFristenForm';
@@ -44,11 +44,8 @@ const VERFAHREN: { code: Verfahren; label: string }[] = [
 // «Allgemein» und sah die Parameter nie.
 const HASH_VERFAHREN: Record<string, Verfahren> = { '#zpo': 'zpo', '#schkg': 'schkg', '#allgemein': 'allgemein' };
 
-// Live-Brücke (Auftrag David 1.9.2026 «der Rechenweg aktualisiert sich nicht
-// automatisch»): das Ferien-Regime des einfachen Rechners oben bestimmt den
-// Voll-Tab unten. VwVG/BGG haben unten kein Formular — dort keine Zuordnung
-// (der einfache Rechner bleibt für diese Regimes die einzige Anzeige).
-// RV-103: «Strafverfahren (StPO)» rechnet unten im Allgemein-Formular (Fristart «Strafprozessuale Frist (StPO)»).
+// Formular zur Ferien-Wahl oben, für den Knopf «Werte von oben übernehmen». VwVG/BGG haben unten kein Formular:
+// der offene Reiter bleibt und sagt es. RV-103: «Strafverfahren (StPO)» rechnet unten im Allgemein-Formular.
 const FERIEN_VERFAHREN: Partial<Record<Ferien, Verfahren>> = {
   keine: 'allgemein', stpo: 'allgemein', zpo: 'zpo', schkg: 'schkg',
 };
@@ -66,50 +63,35 @@ export function RechnerTagerechner() {
   const { hash } = useLocation();
   const navigate = useNavigate();
   const [verfahren, setVerfahren] = useState<Verfahren>(HASH_VERFAHREN[hash] ?? 'allgemein');
+  // Oben und unten sind entkoppelt (RV-104–106, RV-121): Ein Formular liest `oben` nur beim Öffnen (Seitenaufruf, Wechsel
+  // auf seinen Reiter, Knopf «Werte von oben übernehmen»). Danach ändert oben unten nichts, auch nicht den Reiter.
+  const [oben, setOben] = useState(startEingaben);
+  const [oeffnung, setOeffnung] = useState(0); // je Öffnen ein neues Formular
+  const beginne = (v: Verfahren) => {
+    setVerfahren(v);
+    setOeffnung((n) => n + 1);
+  };
   // Hash-Navigation: Sync während des Renderns (React-Muster «adjusting
   // state», kein setState-im-Effect — Lint).
   const [letzterHash, setLetzterHash] = useState(hash);
   if (hash !== letzterHash) {
     setLetzterHash(hash);
-    if (HASH_VERFAHREN[hash]) setVerfahren(HASH_VERFAHREN[hash]);
+    if (HASH_VERFAHREN[hash] && HASH_VERFAHREN[hash] !== verfahren) beginne(HASH_VERFAHREN[hash]);
   }
-  // Live-Brücke: gültige ÄNDERUNGEN im einfachen Rechner oben fliessen als
-  // EIN stabiles Objekt (Referenz aus dem State) in das aktive Voll-Formular —
-  // dessen Rechenweg rechnet damit automatisch mit den oben eingegebenen
-  // Werten. Der Voll-Tab wird NUR umgeschaltet, wenn das Ferien-Regime oben
-  // wirklich wechselt (GP-Nebenfund 1.9.2026: nicht bei jeder Wertänderung
-  // die manuelle Tab-Wahl überstimmen) — und dann MIT navigate, damit Hash
-  // und sichtbarer Tab nie auseinanderlaufen (GP-Befund B1: der Live-URL-Sync
-  // des LinkTeilenButton schrieb sonst eine ZPO-Query unter #schkg, nach
-  // Reload rechnete das falsche Regime mit den Werten — §1). Ein navigate je
-  // Tastendruck entsteht so nicht: Werte-Meldungen navigieren nie.
-  const [live, setLive] = useState<EinfacheFristMeldung | null>(null);
   // W2·23-STARTSEITE-V4 §3 #3: der kompakte Kalender kommt von «/» hierher. Er
   // ist reine VISUALISIERUNG des Ergebnisses, das der einfache Rechner ohnehin
   // meldet (#7) — keine zweite Eingabe, keine zweite Rechnung (§3/§5).
   const [fristErgebnis, setFristErgebnis] = useState<{ markierung: FristMarkierung; kanton: Kanton } | null>(null);
-  const verfahrenRef = useRef(verfahren);
-  useEffect(() => { verfahrenRef.current = verfahren; });
-  const uebernehmeEingaben = useCallback((m: EinfacheFristMeldung) => {
-    const v = FERIEN_VERFAHREN[m.ferien];
-    if (!v) { setLive(null); return; } // VwVG/BGG: unten kein Formular (GP-Befund B4 — keine veralteten Syncs stehen lassen)
-    setLive(m);
-    if (v !== verfahrenRef.current) {
-      setVerfahren(v);
-      navigate({ search: '', hash: v === 'allgemein' ? '' : `#${v}` }, { replace: true });
-    }
-  }, [navigate]);
+  const oeffne = (v: Verfahren) => {
+    beginne(v);
+    // Such-Parameter gehören zum bisherigen Stand (die Forms hydratisieren nur beim Mount).
+    navigate({ search: '', hash: v === 'allgemein' ? '' : `#${v}` }, { replace: true });
+  };
+  const uebernimm = () => oeffne((oben.ferien && FERIEN_VERFAHREN[oben.ferien]) ?? verfahren);
   const wechsle = (v: Verfahren) => {
     // Bug-Check 10.6.2026 (MITTEL): Klick auf den AKTIVEN Tab darf die
     // Query (und damit hydratisierte Eingaben) nicht verwerfen.
-    if (v === verfahren) return;
-    setVerfahren(v);
-    // Manuelle Wahl gewinnt: alte Live-Werte dürfen ein danach (re)gemountetes
-    // Formular nicht mehr überschreiben (Stomp-Loch, Bug-Check 1.9.2026).
-    setLive(null);
-    // Such-Parameter gehören zum bisherigen Tab — beim manuellen Wechsel
-    // fallen sie weg (die Forms hydratisieren ohnehin nur beim Mount).
-    navigate({ search: '', hash: v === 'allgemein' ? '' : `#${v}` }, { replace: true });
+    if (v !== verfahren) oeffne(v);
   };
   // FE-2 (FAHRPLAN-FRISTEN-EINHEIT): geführte Regime-Frage. Die Weiche
   // FRAGT, sie rät nicht (§2 — keine Erkennung aus Freitext); die Tabs
@@ -121,31 +103,17 @@ export function RechnerTagerechner() {
   };
   // FE-3: EIN Preset-Katalog über alle Regimes (lib/presetIndex.ts) — die
   // Wahl setzt Regime-Tab UND Parameter (Link-Kodierung der Ziel-Form, §5).
-  // Bug-Check 10.6.2026 (HOCH): Remount NICHT am search-String aufhängen —
-  // der Teilen-Knopf schreibt die Query ebenfalls (replace) und hätte die
-  // Form samt Aktenzeichen/Phase/Hinweis zurückgesetzt; ausserdem blieb die
-  // erneute Wahl DESSELBEN Presets wirkungslos (identischer Key). Stattdessen
-  // eine explizite Remount-Nonce, die nur die Preset-Wahl erhöht.
+  // Ist der Reiter schon offen, wirkt die Wahl wie im Formular selbst (Datum, Kanton usw. bleiben); sonst öffnet er mit
+  // der Vorlage aus dem Link. Je Wahl ein neues Objekt, damit auch die erneute Wahl DERSELBEN Vorlage wirkt.
   const [presetQuery, setPresetQuery] = useState('');
-  const [presetNonce, setPresetNonce] = useState(0);
-  // RV-104: ein Familienrecht-Preset aus der Suche montiert das Formular neu — es muss trotzdem
-  // ankündigen, dass es den StPO-Modus verlassen hat (nur Anzeige; Eingaben und Link unberührt).
-  const stpoUnten = useRef(false);
-  const meldeStpo = useCallback((s: boolean) => { stpoUnten.current = s; }, []);
-  const [presetAusStpo, setPresetAusStpo] = useState(false);
+  const [wahl, setWahl] = useState<PresetIndexEintrag>();
   const treffer = presetSuche(presetQuery);
   const abzweigungen = presetQuery.trim() === '' ? []
     : REGIME_ABZWEIGUNGEN.filter((a) => sucheTrifft(a.karte, presetQuery));
   const waehlePreset = (e: PresetIndexEintrag) => {
     setPresetQuery('');
-    setVerfahren(e.regime);
-    setPresetAusStpo(stpoUnten.current);
-    // Preset gewinnt: ohne dieses Leeren würde der Render-Sync der frisch
-    // aus der Preset-URL hydratisierten Form sofort die ALTEN Live-Werte
-    // darüberschreiben (letzterLive startet beim Remount undefined —
-    // Stomp-Loch, Bug-Check 1.9.2026; e2e-Fall «Preset-Klick gewinnt»).
-    setLive(null);
-    setPresetNonce((n) => n + 1);
+    if (e.regime !== verfahren) beginne(e.regime);
+    setWahl({ ...e });
     navigate({ search: e.query, hash: e.hash }, { replace: true });
   };
 
@@ -163,7 +131,7 @@ export function RechnerTagerechner() {
           Zustellarten, gerichtliche Fristen, Hemmung oder Presets die
           Rechner mit Vorauswahl darunter verwenden.
         </AbschnittKopf>
-        <EinfacheFristForm onEingaben={uebernehmeEingaben} onErgebnis={setFristErgebnis} />
+        <EinfacheFristForm onEingaben={setOben} onErgebnis={setFristErgebnis} />
         <div className="space-y-2 border-t border-line pt-4">
           <span className="lc-overline">Kalender-Ansicht</span>
           <FristKalenderKompakt markierung={fristErgebnis?.markierung ?? null}
@@ -308,7 +276,7 @@ export function RechnerTagerechner() {
               </ol>
               <p className="text-body-s text-ink-500 max-w-reading-s">
                 <span className="font-medium text-ink-700">Strafverfahren (StPO):</span> Unter «Allgemein»
-                die Fristart «Strafprozessuale Frist (StPO)» wählen, oder oben «Strafverfahren (StPO)» –
+                die Fristart «Strafprozessuale Frist (StPO)» wählen –
                 ohne Gerichtsferien (Art. 89 Abs. 2 StPO), mit den Feiertagen des Kantons der Partei oder
                 ihres Rechtsbeistands (Art. 90 Abs. 2 StPO).
               </p>
@@ -325,18 +293,18 @@ export function RechnerTagerechner() {
             {verfahren === 'schkg' && 'Betreibungsferien und Rechtsstillstand (Art. 56 ff. SchKG) – getrennt vom ZPO-Stillstand gerechnet.'}
           </p>
         </div>
-        {/* Nonce-Key: NUR die Preset-Wahl erzwingt einen Remount (die Form
-            hydratisiert dann aus der frisch gesetzten URL — dieselbe Mechanik
-            wie die Prefill-Brücken); Teilen-Klicks remounten nicht. */}
-        {/* Live-Brücke: `live` erreicht nur die zum Regime passende Form
-            (sonst rechnete etwa die ZPO-Form mit «Keine Ferien»-Eingaben —
-            §1: zwei rechtlich verschiedene Regimes nie stillschweigend
-            gleich behandeln). */}
-        {verfahren === 'allgemein' && <AllgemeineFristForm key={presetNonce} onStpo={meldeStpo} ausStpo={presetAusStpo} live={live?.ferien === 'keine' || live?.ferien === 'stpo' ? live : undefined} />}
+        <div className="my-5 flex flex-wrap items-center gap-3">
+          <button type="button" className="lc-btn-outline lc-btn-sm" onClick={uebernimm}>Werte von oben übernehmen</button>
+          <p className="text-body-s text-ink-500 max-w-reading-s">
+            Dieses Formular rechnet für sich; Änderungen oben wirken hier nicht von selbst. Der Knopf und jeder Wechsel
+            des Verfahrens beginnen es neu mit den Werten von oben.
+          </p>
+        </div>
+        {verfahren === 'allgemein' && <AllgemeineFristForm key={oeffnung} oben={oben} wahl={wahl} />}
         {/* WARNHINWEIS: eingebettete ZPO-/SchKG-Rechner tragen zusätzlich die
             Fehler ihres eigenen Werkzeugs (Rahmen vereinigen sich). */}
-        {verfahren === 'zpo' && <BekannteFehlerRahmen werkzeug="zpo-fristen"><ZpoFristenForm key={presetNonce} live={live?.ferien === 'zpo' ? live : undefined} /></BekannteFehlerRahmen>}
-        {verfahren === 'schkg' && <BekannteFehlerRahmen werkzeug="schkg-fristen"><SchkgFristenForm key={presetNonce} live={live?.ferien === 'schkg' ? live : undefined} /></BekannteFehlerRahmen>}
+        {verfahren === 'zpo' && <BekannteFehlerRahmen werkzeug="zpo-fristen"><ZpoFristenForm key={oeffnung} oben={oben} wahl={wahl} /></BekannteFehlerRahmen>}
+        {verfahren === 'schkg' && <BekannteFehlerRahmen werkzeug="schkg-fristen"><SchkgFristenForm key={oeffnung} oben={oben} wahl={wahl} /></BekannteFehlerRahmen>}
       </Card>
     </div>
     </BekannteFehlerRahmen>

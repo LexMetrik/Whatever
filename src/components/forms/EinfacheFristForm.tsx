@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { allgemeineFristErgebnis, berechneAllgemeineFrist, type Einheit } from '../../lib/allgemeineFrist';
 import { feiertagsKontextFuer, schkgFerienzustellungHinweis } from '../../lib/fristenSchnellrechner';
@@ -16,9 +16,8 @@ import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisPlatzhalter, FehlerBox, Field, LiveHeader } from '../vorlagen/ui';
 import { IcsExportButton } from '../IcsExportButton';
 import type { FristMarkierung } from './FristKalenderKompakt';
-import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
-import { EINHEITEN, FERIEN_OPTIONEN, SCHKG_WECHSEL_ZUSATZ, icsTitelSchnellrechner, kantonFeldLabel, type EinfacheFristEingaben, type EinfacheFristMeldung, type Ferien } from './einfacheFristTexte';
+import { EINHEITEN, FERIEN_OPTIONEN, SCHKG_WECHSEL_ZUSATZ, icsTitelSchnellrechner, kantonFeldLabel, startEingaben, type EinfacheFristEingaben, type Ferien } from './einfacheFristTexte';
 
 // ─── Einfacher Fristenrechner (S-5a FAHRPLAN-STRUKTUR-UMBAU) ────────────────
 //
@@ -85,19 +84,14 @@ export function EinfacheFristForm({ minimal = false, variante = 'block', onErgeb
   /** #7: meldet die Kalender-Markierung (Ereignis + Fristende) nach oben — für
    *  ALLE Regimes (jede Engine liefert ein ISO-Enddatum); null bei Fehleingabe. */
   onErgebnis?: (e: { markierung: FristMarkierung; kanton: Kanton } | null) => void;
-  /** Live-Brücke (Auftrag David 1.9.2026): meldet gültige Eingaben nach
-   *  oben, damit der Tagerechner sie in das Voll-Formular (mit Rechenweg)
-   *  weiterreicht. Meldet erst ab der ersten ÄNDERUNG nach dem Mount und
-   *  kennzeichnet die tatsächlich BERÜHRTEN Felder — Permalink-/Preset-
-   *  hydratisierte Voll-Formulare würden sonst von unberührten Defaults
-   *  dieses Rechners überschrieben (GP-Befunde P0/B2, 1.9.2026). */
-  onEingaben?: (m: EinfacheFristMeldung) => void;
+  /** Meldet die Eingaben, wie sie hier stehen; der Tagerechner öffnet damit seine Formulare. */
+  onEingaben?: (e: EinfacheFristEingaben) => void;
 } = {}) {
   // Datum-Default heute in LOKALER Zeit (Bug-Check §9, NIEDRIG: toISOString
   // wäre UTC — zwischen 00:00 und 02:00 Schweizer Zeit der Vortag). Auftrag David:
   // standardmässig heute, auch auf der Startseite. Die App hydratisiert nicht
   // (main.tsx createRoot render-then-replace) → kein date-input-Hydration-Mismatch.
-  const heute = new Date().toLocaleDateString('sv-SE');
+  const [anfang] = useState(startEingaben);
   // `zeile` erbt alles, was `minimal` an KNAPPHEIT bedeutet (Ferien als
   // Dropdown statt Radiokarten, Ergebnis ohne Rechenweg-Zeilen) — es ordnet nur
   // zusätzlich anders an. Eine eigene Knappheits-Regel wäre eine zweite
@@ -107,15 +101,15 @@ export function EinfacheFristForm({ minimal = false, variante = 'block', onErgeb
   // Split-View: Grids richten sich nach der Pane-Breite (Container-Query) statt
   // nach dem Viewport. Ausserhalb eines Panes liefert pk den Viewport-String.
   const pk = usePaneKlasse();
-  const [start, setStart] = useState(heute);
-  const [laenge, setLaenge] = useState(10);
-  const [einheit, setEinheit] = useState<Einheit>('tage');
+  const [start, setStart] = useState(anfang.start);
+  const [laenge, setLaenge] = useState(anfang.laenge);
+  const [einheit, setEinheit] = useState<Einheit>(anfang.einheit);
   // Auftrag David 10.6.2026 war «standardmässig ZPO (Gerichtsferien)». Ersetzt
   // durch Entscheid W-12 (c), David 24.9.2026 (RL-24/UI-07, Prüfung
   // Rechtslogik 23.9.2026): Pflichtwahl OHNE Voreinstellung — die ZPO-Vorgabe
   // verlängerte summarische/SchKG-Fristen still über die Gerichtsferien.
-  const [ferien, setFerien] = useState<Ferien | null>(null);
-  const [kanton, setKanton] = useState<Kanton>(getStandardKanton);
+  const [ferien, setFerien] = useState<Ferien | null>(anfang.ferien);
+  const [kanton, setKanton] = useState<Kanton>(anfang.kanton);
 
   // Die SchKG-Engine führt keine Wochenfristen (gesetzliche SchKG-Fristen
   // sind tage-/monatsbasiert; types/schkg.ts) — die Option entfällt dort.
@@ -208,36 +202,9 @@ export function EinfacheFristForm({ minimal = false, variante = 'block', onErgeb
     onErgebnis(markierung ? { markierung, kanton } : null);
   }, [onErgebnis, markierung, kanton]);
 
-  // Live-Brücke: gemeldet wird erst, sobald sich mindestens EIN Wert gegenüber
-  // dem Mount-Stand geändert hat (wertbasiert statt «ersten Lauf überspringen» —
-  // StrictMode doppelt Mount-Effekte, ein Lauf-Zähler wäre dort undicht), und
-  // nur bei gültigen Eingaben (kein NaN/Leerdatum in die Voll-Formulare drücken).
-  // `beruehrt` trägt kumulativ die je angefassten Felder (GP-Befund B2) — ein
-  // einmal angefasstes Feld bleibt Nutzer-Absicht, auch wenn es später wieder
-  // auf dem Mount-Wert steht.
-  const mountEingaben = useRef<EinfacheFristEingaben | null>(null);
-  const beruehrt = useRef<Set<'start' | 'laenge' | 'einheit' | 'kanton'>>(new Set());
-  const brueckeAktiv = useRef(false);
   useEffect(() => {
-    if (!onEingaben || !gueltig) return;
-    const e: EinfacheFristEingaben = { start, laenge, einheit: einheitEffektiv, ferien, kanton };
-    mountEingaben.current ??= e;
-    const i = mountEingaben.current;
-    (['start', 'laenge', 'einheit', 'kanton'] as const).forEach((k) => {
-      if (e[k] !== i[k]) beruehrt.current.add(k);
-    });
-    if (!brueckeAktiv.current) {
-      if (beruehrt.current.size === 0 && e.ferien === i.ferien) return;
-      brueckeAktiv.current = true; // ab der ersten echten Änderung meldet jede weitere
-    }
-    // RL-24/UI-07: ohne gewähltes Regime nichts nach unten reichen.
-    if (e.ferien === null) return;
-    onEingaben({
-      ferien: e.ferien,
-      werte: { start: e.start, laenge: e.laenge, einheit: e.einheit, kanton: e.kanton },
-      beruehrt: [...beruehrt.current],
-    });
-  }, [onEingaben, gueltig, start, laenge, einheitEffektiv, ferien, kanton]);
+    onEingaben?.({ start, laenge: laenge || 0, einheit: einheitEffektiv, ferien, kanton }); // leeres Feld: NaN → 0
+  }, [onEingaben, start, laenge, einheitEffektiv, ferien, kanton]);
 
   const verfeinernZiel = ferien === 'zpo'
     ? zpoFristenLink({ ereignis: start, einheit: einheitEffektiv, laenge, verfahren: 'ordentlich', kanton, fristnatur: 'gesetzlich' })
