@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -11,6 +11,7 @@ import {
   deckt,
   stufeEin,
   leseArgumente,
+  main,
   type AbstractKandidat,
   type Konsolidierung,
 } from '../../scripts/fedlex-eli-aufloesen';
@@ -396,6 +397,88 @@ describe('waehleKonsolidierung / gruppiereAbstracts', () => {
     ];
     expect(gruppiereAbstracts(rows)).toEqual(gruppiereAbstracts([...rows].reverse()));
     expect(gruppiereAbstracts(rows)[0]).toEqual({ eli: 'cc/a', von: '1990-01-01', bis: '2000-01-01', status: null, endApp: null });
+  });
+});
+
+// ── CLI-Zusagen von main(): Exit-Codes, Vorschau-Marke, Bestimmung von «heute» ──
+describe('main — Exit-Wege und Ausgabe', () => {
+  const alt = { argv: process.argv, exitCode: process.exitCode, tz: process.env.TZ };
+  let stdout: string[];
+  let stderr: string[];
+
+  beforeEach(() => {
+    stdout = [];
+    stderr = [];
+    process.exitCode = undefined;
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(`${HEUTE}T10:00:00Z`) });
+    vi.spyOn(console, 'log').mockImplementation((...a: unknown[]) => void stdout.push(a.join(' ')));
+    vi.spyOn(console, 'error').mockImplementation((...a: unknown[]) => void stderr.push(a.join(' ')));
+    vi.spyOn(process, 'exit').mockImplementation((code) => { throw new Error(`exit ${code}`); });
+    // main() fragt die SR der Reihe nach ab: die Abstract-Abfrage nennt die SR, die übrigen gehören zu ihr.
+    let attrappe: typeof fetch;
+    vi.stubGlobal('fetch', ((url: string, init: { body: string }) => {
+      const sr = /"([\d.]+)"\^\^/.exec(decodeURIComponent(init.body))?.[1];
+      if (sr) attrappe = endpointAttrappe(sr).fetchImpl;
+      return attrappe(url, init as RequestInit);
+    }) as unknown as typeof fetch);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    process.argv = alt.argv;
+    process.exitCode = alt.exitCode;
+    if (alt.tz === undefined) delete process.env.TZ;
+    else process.env.TZ = alt.tz;
+  });
+
+  const rufe = async (...args: string[]): Promise<string[]> => {
+    process.argv = ['node', 'fedlex-eli-aufloesen.ts', ...args];
+    await main();
+    return stdout.join('\n').split('\n').filter((z) => z.trim() !== '');
+  };
+
+  it('--vorschau mit künftigem Stichtag: Kopfzeile und JEDE Pin-Zeile tragen «nicht pinnen vor …»', async () => {
+    const [kopf, ...zeilen] = await rufe('--datum=2026-10-08', '--vorschau', '954.1', '823.11');
+    expect(kopf).toContain('2/2 aufgelöst');
+    expect(zeilen).toHaveLength(2);
+    for (const z of [kopf, ...zeilen]) expect(z).toContain('VORSCHAU: nicht pinnen vor 2026-10-08');
+  });
+
+  it('Stichtag heute: keine Vorschau-Marke, alles aufgelöst ⇒ kein Fehler-Exit', async () => {
+    const zeilen = await rufe('954.1', '823.11');
+    expect(zeilen).toHaveLength(3);
+    expect(zeilen.join('\n')).not.toContain('VORSCHAU');
+    expect(process.exitCode).toBeUndefined();
+  });
+
+  it('künftiger Stichtag ohne --vorschau ⇒ Exit 2, stdout leer', async () => {
+    await expect(rufe('--datum=2026-10-08', '954.1')).rejects.toThrow('exit 2');
+    expect(stdout).toEqual([]);
+    expect(stderr.join('\n')).toContain('--vorschau');
+  });
+
+  it('eine SR OFFEN ⇒ Exit 1, auch wenn eine andere aufgelöst ist', async () => {
+    const zeilen = await rufe('954.1', '0.142.114.239');
+    expect(zeilen[0]).toContain('1/2 aufgelöst');
+    expect(zeilen.join('\n')).toContain('1 OFFEN');
+    expect(process.exitCode).toBe(1);
+  });
+
+  // «heute» ist das LOKALE Datum des Rechners. In der Schweiz ist das der Schweizer Kalendertag;
+  // auf einem UTC-Rechner (CI) hinkt es 00:00–01:00 (Winter) bzw. 00:00–02:00 (Sommer) Schweizer
+  // Zeit um einen Tag nach, greift also nie vor (kein Zukunfts-Pin).
+  it.each([
+    ['Europe/Zurich', '2026-12-31T22:30:00Z', '2026-12-31'], // 23:30 Schweizer Zeit
+    ['Europe/Zurich', '2026-12-31T23:30:00Z', '2027-01-01'], // 00:30 Schweizer Zeit
+    ['Europe/Zurich', '2026-06-30T22:30:00Z', '2026-07-01'], // 00:30 Sommerzeit
+    ['UTC', '2026-06-30T22:30:00Z', '2026-06-30'],
+  ])('heute = lokales Datum: %s um %s ⇒ %s', async (tz, jetzt, tag) => {
+    process.env.TZ = tz;
+    vi.setSystemTime(new Date(jetzt));
+    const [kopf] = await rufe('954.1');
+    expect(kopf).toContain(`(Stand ${tag})`);
   });
 });
 
