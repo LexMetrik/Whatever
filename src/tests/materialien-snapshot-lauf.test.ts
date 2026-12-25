@@ -115,8 +115,8 @@ describe('Netz-Tor: Schlüssel-Kollision ist ein Werkzeugdefekt, keine Störung'
     const anker = (pfad: string): string => `<a class="download-item" href="https://www.estv.admin.ch/dam/de/sd-web/${pfad}"><h4 class="download-item__title">Kreisschreiben Nr. 37A</h4><span class="meta-info__item">6. November 2026</span></a>`;
     const ks = [...Array.from({ length: 70 }, (_, i) => anker(`F${i}/dbst-ks-2020-1-${100 + i}-d-de.pdf`)), anker('A/dbst-ks-2018-1-037a-d-de.pdf'), anker('B/dbst-ks-2018-1-037a-d-de.pdf')];
     const r = fahre('scripts/materialien/check-materialien-netz.ts', [], { doks: [], ks });
-    expect(r.stderr).toMatch(/^ROT   materialien-netz: estv-ks: Arbiter-Fehler — adapter-estv-ks: Key-Kollision 'ESTV-KS-DBG-37A'/m);
-    expect(r.stderr).toMatch(/^ROT   materialien-netz: SECO: Live-Crawl ROT — fetchMitWiederholung/m);
+    expect(r.stderr).toMatch(/^ROT {3}materialien-netz: estv-ks: Arbiter-Fehler — adapter-estv-ks: Key-Kollision 'ESTV-KS-DBG-37A'/m);
+    expect(r.stderr).toMatch(/^ROT {3}materialien-netz: SECO: Live-Crawl ROT — fetchMitWiederholung/m);
   }, 60_000);
 });
 

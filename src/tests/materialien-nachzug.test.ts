@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import {
   ERLAUBTE_PFADE, MWST_LADEN_BIS_MINUTE, NACHZUG_ZWEIG_PRAEFIX, NETZ_ZETTEL_LABEL, ROT_ZETTEL_LABEL, Werkzeugfehler, echtesErgebnis, netzZettelAktion, rotGrund, stoerung,
-  type NachzugErgebnis, fremdePfade, klassifiziereZustand, nachzug, stoerungAus,
+  fremdePfade, klassifiziereZustand, nachzug, stoerungAus,
   parseQuellenFilter, prText, vorpruefung, werteNetzAus, type Lauf, type Werkzeuge,
 } from '../../scripts/materialien/nachzug';
 import { istRisikoPfad, behalten } from '../../scripts/gegenpruefung/kern';
