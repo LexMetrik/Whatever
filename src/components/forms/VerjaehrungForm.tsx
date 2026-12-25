@@ -2,13 +2,14 @@ import { KANTONE } from '../../lib/kantone';
 import { NormText } from '../NormText';
 import { BeispielChips, Checkbox, EckdatenKachel, Field, GruppenTitel, inputCls, ListenEditor } from '../vorlagen/ui';
 import { ErgebnisBlock } from '../ErgebnisBlock';
+import { BekannteFehlerRahmen } from '../BekannterFehler';
 import { useState } from 'react';
 import { format } from 'date-fns';
 import type { Kanton } from '../../types/legal';
 import {
-  berechneVerjaehrung, REGIME,
+  BEGINN_LABEL, berechneVerjaehrung, fristbeginne, REGIME,
   type VerjaehrungInput, type VerjaehrungRegime, type VerjaehrungErgebnis,
-  type Unterbrechung, type UnterbrechungsTyp, type Stillstand,
+  type Fristbeginn, type Unterbrechung, type UnterbrechungsTyp, type Stillstand,
 } from '../../lib/verjaehrung';
 // Disclaimer und Anspruchstypen teilt sich dieses Formular mit der Schnellform
 // der Startseite (§5, W2·29-WERKBANK-START-UEBERARBEITUNG U2).
@@ -122,6 +123,20 @@ export function VerjaehrungForm() {
 
   let ergebnis: VerjaehrungErgebnis | null;
   try { ergebnis = beginnRelativ && stichtag ? berechneVerjaehrung(input) : null; } catch { ergebnis = null; }
+
+  // Eckdaten: wovon jede Frist wirklich läuft (RV-180) und was bei Altfällen offenbleibt (Art. 49 SchlT ZGB).
+  const beginne = ergebnis?.status === 'ok' ? fristbeginne(input) : null;
+  const altrecht = ergebnis?.uebergangsrecht?.art === 'bisheriges_recht';
+  const unsicher = ergebnis?.uebergangsrecht?.art === 'unsicher';
+  // RV-182: Hinweis nur, wo das Ende nach bisherigem Recht ohne die eingegebenen Umstände gerechnet ist.
+  const rv182 = unsicher && (input.unterbrechungen!.length > 0 || input.stillstaende!.length > 0);
+  const zehnJahre = !altrecht && !!beginne?.stetsZehnJahre;
+  const abText = (b: Fristbeginn | undefined, label: string) =>
+    altrecht ? 'gilt hier nicht (Art. 49 Abs. 1 SchlT ZGB)'
+      : beginne && !b ? 'Neubeginn frühestens mit Abschluss des Verfahrens'
+        : !b || b.grund === 'beginn' ? `ab ${label}` : `ab ${BEGINN_LABEL[b.grund]} (${datumOderStrich(b.abISO)})`;
+  const fristWert = (endeISO?: string) =>
+    altrecht || !beginne ? '–' : endeISO ? datumOderStrich(endeISO) : 'steht still (Art. 138 Abs. 1)';
 
   const eingaben: Record<string, string> = {
     'Anspruchstyp': R.label,
@@ -272,37 +287,40 @@ export function VerjaehrungForm() {
       </div>
 
       {ergebnis && (
-        <ErgebnisBlock>
+        <BekannteFehlerRahmen werkzeug={rv182 ? 'verjaehrung' : ''}><ErgebnisBlock>
           {/* Eckdaten – relative und absolute Frist getrennt; die massgebliche trägt das Badge */}
           <div className={hatAbsolut ? 'lc-kachelraster [--kacheln:4]' : 'lc-kachelraster'}>
             <FristKarte
-              label={hatAbsolut ? `Relative Frist – ${REGIME[regime].relativJahre} Jahre` : `Frist – ${REGIME[regime].relativJahre} Jahre`}
-              sub={`ab ${beginnLabel}`}
-              wert={ergebnis.relativEndeISO ? datumOderStrich(ergebnis.relativEndeISO) : 'steht still (Art. 138 Abs. 1)'}
-              massgeblich={hatAbsolut && ergebnis.massgeblicheFrist === 'relativ'}
+              label={zehnJahre ? 'Neue Frist – 10 Jahre (Art. 137 Abs. 2)'
+                : hatAbsolut ? `Relative Frist – ${REGIME[regime].relativJahre} Jahre` : `Frist – ${REGIME[regime].relativJahre} Jahre`}
+              sub={abText(beginne?.relativ, zehnJahre && hatAbsolut ? absolutLabel : beginnLabel)}
+              wert={fristWert(ergebnis.relativEndeISO)}
+              massgeblich={hatAbsolut && !unsicher && ergebnis.massgeblicheFrist === 'relativ'}
             />
-            {hatAbsolut && (
+            {hatAbsolut && !zehnJahre && (
               <FristKarte
                 label={`Absolute Frist – ${REGIME[regime].absolutJahre} Jahre`}
-                sub={`ab ${absolutLabel}`}
-                wert={ergebnis.absolutEndeISO ? datumOderStrich(ergebnis.absolutEndeISO) : '–'}
-                massgeblich={ergebnis.massgeblicheFrist === 'absolut'}
+                sub={abText(beginne?.absolut, absolutLabel)}
+                wert={fristWert(ergebnis.absolutEndeISO)}
+                massgeblich={!unsicher && ergebnis.massgeblicheFrist === 'absolut'}
               />
             )}
             {/* LM-034: «noch offen» ist ein Satz, keine Zahl — Mono nur, wenn
                 ein Datum steht (DESIGN-REGLEMENT §4b(e)). */}
-            <EckdatenKachel akzent num={!!ergebnis.verjaehrungISO} label="Verjährungseintritt"
-              wert={ergebnis.verjaehrungISO ? `${datumOderStrich(ergebnis.verjaehrungISO)} · 24.00 Uhr` : 'noch offen'} />
+            <EckdatenKachel akzent num={!unsicher && !!ergebnis.verjaehrungISO} label="Verjährungseintritt"
+              wert={unsicher ? 'nicht geklärt, siehe Ergebnis' : ergebnis.verjaehrungISO ? `${datumOderStrich(ergebnis.verjaehrungISO)} · 24.00 Uhr` : 'noch offen'} />
             <div className="lc-tile">
               <p className="text-xs text-ink-500 mb-1">Am Stichtag ({datumOderStrich(stichtag)})</p>
               <p className="text-body-l font-semibold">
                 {ergebnis.status !== 'ok'
                   ? <span className="text-ink-500">Eingaben unvollständig</span>
+                  : unsicher
+                    ? <span className="text-warn-700">nicht geklärt, siehe Ergebnis</span>
                   : ergebnis.verjaehrtAmStichtag && ergebnis.einredeAusgeschlossenAmStichtag && ergebnis.verzichtBisISO
                     // F5-03 (RL-14): Verjährung eingetreten, Einrede aber durch Verzicht ausgeschlossen — kein Rot.
                     ? <span className="text-warn-700"><NormText text={`verjährt – Einrede durch Verzicht bis ${datumOderStrich(ergebnis.verzichtBisISO)} ausgeschlossen (Art. 141 OR)`} /></span>
                   : ergebnis.verjaehrtAmStichtag
-                    ? <span className="text-danger-700"><NormText text={`verjährt (Einrede, Art. 142 OR)`} /></span>
+                    ? <span className="text-danger-700"><NormText text={ergebnis.verdiktOffen ? 'verjährt – nicht geklärt, siehe Ergebnis' : 'verjährt (Einrede, Art. 142 OR)'} /></span>
                     : <span className="text-ok-text">nicht verjährt</span>}
               </p>
             </div>
@@ -321,9 +339,9 @@ export function VerjaehrungForm() {
               verzichtBis: verzichtBis || undefined,
             })}
             ics={[{ endISO: ergebnis.verjaehrungISO,
-              titel: `Verjährungseintritt – ${(REGIMES.find((r) => r.code === regime)?.label ?? '').split(' – ')[0]}`,
+              titel: `Verjährungseintritt${unsicher ? ' (unsicher, Übergangsrecht)' : ''} – ${(REGIMES.find((r) => r.code === regime)?.label ?? '').split(' – ')[0]}`,
               beschreibung: ergebnis.ergebnis, dateiName: 'Verjaehrung.ics' }]} />
-        </ErgebnisBlock>
+        </ErgebnisBlock></BekannteFehlerRahmen>
       )}
     </div>
   );
