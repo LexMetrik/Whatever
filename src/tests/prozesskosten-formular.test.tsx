@@ -169,6 +169,46 @@ describe('Prozesskosten: Sicherheit und Bundesgericht', () => {
   });
 });
 
+describe('Prozesskosten: Instanzenzug, BGG-Texte, Staatsverträge (RV-170, RV-171, RV-172)', () => {
+  it('Schlichtung offen: beide Summen auf Karte und im PDF; Gewaltschutz: keine Stufe Schlichtung', async () => {
+    await oeffnen(<ProzesskostenForm />, '?kt=ZH&sw=50000');
+    await klick('Gesamtkosten über den Instanzenzug');
+    expect(text()).toMatch(/Summe mit Schlichtung.*Summe ohne Schlichtung.*Gesamt: .*\(mit Schlichtung\).*Ohne Schlichtung: /);
+    expect(pdf).toMatch(/Mit Schlichtung: Gerichtskosten .*Ohne Schlichtung: Gerichtskosten /);
+    await waehle('Materie', 'gewaltschutz');
+    for (const t of [text(), pdf]) {
+      expect(t).toContain('Art. 198 lit. abis ZPO');
+      expect(t).not.toMatch(/Schlichtungsverfahren →|[Oo]hne Schlichtung/);
+    }
+    expect([...doc.querySelectorAll('td')].map((z) => z.textContent)).not.toContain('Schlichtungsverfahren');
+  });
+  it('Bundesgericht mit Kostenrisiko und unentgeltlicher Rechtspflege: BGG statt ZPO', async () => {
+    await oeffnen(<ProzesskostenForm />, '?kt=ZH&sw=50000&in=bundesgericht&q=50');
+    await haken('Unentgeltliche Rechtspflege bewilligt (Art. 64 BGG)');
+    for (const t of [text(), pdf]) {
+      expect(t).toContain('Art. 64 Abs. 4 BGG');
+      expect(t).not.toMatch(/ZPO|10 Jahre/);
+    }
+    await waehle('Verfahrensausgang', 'rueckzug');
+    expect(text()).toContain('beschwerdeführende Partei als unterliegend');
+    // Zurück an die kantonale Instanz: wieder ZPO.
+    await waehle('Instanz', 'erstinstanz');
+    expect(text()).toContain('Art. 123 ZPO');
+  });
+  it('Sicherheit: Links auf beide Staatsverträge, auch vor Bundesgericht; nicht bei Ausschluss', async () => {
+    const links = () => [...doc.querySelectorAll('a')].map((a) => a.getAttribute('href')).filter((h) => h?.includes('/eli/cc/1957/467_467_485') || h?.includes('/eli/cc/1994/2835_2835_2835'));
+    await oeffnen(<ProzesskostenForm />, '?kt=ZH&sw=50000');
+    await klick('Sicherheit für die Parteientschädigung');
+    expect(links()).toHaveLength(2);
+    expect(pdf).toContain('SR 0.274.133');
+    await waehle('Instanz', 'bundesgericht');
+    expect(links()).toHaveLength(2);
+    await waehle('Instanz', 'erstinstanz');
+    await waehle('Verfahrensart', 'summarisch');
+    expect(links()).toHaveLength(0);
+  });
+});
+
 describe('Betreibungskosten: Art. 48 Abs. 2 und 3 GebV SchKG', () => {
   it('beide Angaben wirken; Abs. 3 geht vor', async () => {
     await oeffnen(<GebvKostenForm />, '?f=50000&sw=50000');

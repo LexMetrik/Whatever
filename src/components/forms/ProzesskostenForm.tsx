@@ -14,8 +14,8 @@ import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
 import {
   berechneProzesskosten, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung,
   berechneInstanzenzug, berechneSicherheitsleistung, verfahrensausgang, prozesskostenBericht, verfahrensartVorgabe, verfahrensartHinweis, verfahrensartWarnt, bundestarifHinweis,
-  vergleichAlleKantone, rahmenVermerke, postenText, richtpunktText, MATERIEN, VERFAHRENSPHASEN, VERFAHRENSARTEN, INSTANZEN, KANTONE, WEITERE_KOSTENPOSTEN,
-  VERFAHRENSAUSGAENGE, KOSTENVERTEILUNG_SONDERFAELLE,
+  vergleichAlleKantone, rahmenVermerke, postenText, richtpunktText, MATERIEN, VERFAHRENSPHASEN, VERFAHRENSARTEN, INSTANZEN, KANTONE, weitereKostenposten,
+  verfahrensausgaenge, kostenverteilungSonderfaelle,
   type KantonCode, type Verfahrensphase, type Materie, type Verfahrensart, type Instanz, type Verfahrensausgang, type PostenErgebnis, type ProzesskostenEingabe,
 } from '../../lib/prozesskosten';
 import { KANTON_NAMEN } from '../../data/tarif/typen';
@@ -32,6 +32,12 @@ const DISCLAIMER =
   'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO). ' +
   'Angezeigt werden die Grund-/Entscheidgebühr bzw. das Grundhonorar nach Streitwert. Ermessenstarife erscheinen als Spanne, nie als erfundener Punktwert. ' +
   'Gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten. Kostenvorschuss höchstens die Hälfte der mutmasslichen Gerichtskosten, in den Fällen von Art. 98 Abs. 2 ZPO und vor Bundesgericht (Art. 62 BGG) bis zur vollen Höhe. Keine Rechtsberatung.';
+
+/** Bericht vor Bundesgericht: Tarif und Vorschuss nach dem BGG (RV-171). */
+const DISCLAIMER_BGG =
+  'Kosten vor Bundesgericht = Gerichtskosten (Art. 65 BGG) + Parteientschädigung (Art. 68 BGG); die Tarife setzt das Bundesgericht fest. ' +
+  'Angezeigt werden die Gerichtsgebühr und das Honorar nach Streitwert als Spanne, nie als erfundener Punktwert. ' +
+  'Erhöhungen über den Rahmen hinaus und Auslagen sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen. Kostenvorschuss in der Höhe der mutmasslichen Gerichtskosten (Art. 62 BGG). Keine Rechtsberatung.';
 
 const PK_LINK_SPEC: PermalinkSpec<Record<string, unknown>> = {
   kanton: { p: 'kt', typ: 'str', gueltig: einerVon(...KANTONE) },
@@ -151,14 +157,14 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
     () => (vergleich && eingabe && !einzelinstanz) ? vergleichAlleKantone(eingabe.streitwertCHF, eingabe.phase, eingabe.materie, eingabe.instanz, eingabe.verfahren, nv) : null,
     [vergleich, eingabe, einzelinstanz, nv],
   );
-  const ausgangInfo = verfahrensausgang(ausgang, quote / 100);
+  const ausgangInfo = verfahrensausgang(ausgang, quote / 100, instanz);
   const kostenrisiko = useMemo(
     () => {
       if (!risiko || !ergebnis) return null;
-      const a = verfahrensausgang(ausgang, quote / 100);
+      const a = verfahrensausgang(ausgang, quote / 100, instanz);
       return a.quote === null ? null : berechneKostenrisiko(ergebnis.gerichtskosten, ergebnis.parteientschaedigung, a.quote, ur);
     },
-    [risiko, ergebnis, ausgang, quote, ur],
+    [risiko, ergebnis, ausgang, quote, ur, instanz],
   );
   const vorschuss = useMemo(
     () => ergebnis ? berechneKostenvorschuss(ergebnis.gerichtskosten, effektivePhase, instanz, verfahrenRelevant ? verfahren : 'ordentlich') : null,
@@ -182,7 +188,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
     if (!ergebnis) return null;
     return {
       aktenzeichen: aktenzeichen.trim() || undefined,
-      title: 'Prozesskosten (Art. 95/96 ZPO)',
+      title: bger ? 'Prozesskosten vor Bundesgericht (Art. 65/68 BGG)' : 'Prozesskosten (Art. 95/96 ZPO)',
       rechtsgrundlage: `${KANTON_NAMEN[kanton]} · ${VERFAHRENSPHASEN.find((p) => p.wert === effektivePhase)?.label}${verfahrenRelevant && verfahren !== 'ordentlich' ? `, ${VERFAHRENSARTEN.find((v) => v.wert === verfahren)?.label}` : ''} · ${INSTANZEN.find((i) => i.wert === instanz)?.label}`,
       domain: 'prozesskosten',
       fileBase: 'Prozesskosten',
@@ -198,20 +204,20 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
       sections: [{ titel: 'Kostenschätzung', ergebnis: prozesskostenBericht(ergebnis, {
         vorschuss: vorschuss ?? undefined, mwst: mwstAufschlag, kostenrisiko, instanzenzug, sicherheit, verfahrensart: verfahrenHinweis,
       }) }],
-      disclaimer: DISCLAIMER,
+      disclaimer: bger ? DISCLAIMER_BGG : DISCLAIMER,
     };
-  }, [ergebnis, aktenzeichen, kanton, streitwertRoh, nv, effektivePhase, verfahren, verfahrenRelevant, instanz, materie, vorschuss, mwstAufschlag, kostenrisiko, instanzenzug, sicherheit, verfahrenHinweis]);
+  }, [ergebnis, aktenzeichen, bger, kanton, streitwertRoh, nv, effektivePhase, verfahren, verfahrenRelevant, instanz, materie, vorschuss, mwstAufschlag, kostenrisiko, instanzenzug, sicherheit, verfahrenHinweis]);
 
   return (
     <BeruehrtRahmen>
     <div className="space-y-6 lc-rechner-spalten">
       {/* Startseite-Schnellrechner (minimal): kein per-Tab-Disclaimer — die Startseite
           trägt den globalen Pflicht-Hinweis (§8). Voll-Rechner: Disclaimer bleibt. */}
-      {!minimal && <PflichtDisclaimer kurz="Gerichtskosten + Parteientschädigung nach kantonalem Tarif (Art. 95/96 ZPO); Ermessenstarife als Spanne." text={DISCLAIMER} />}
+      {!minimal && <PflichtDisclaimer kurz={bger ? 'Gerichtskosten + Parteientschädigung nach dem Tarif des Bundesgerichts (Art. 65/68 BGG); als Spanne.' : 'Gerichtskosten + Parteientschädigung nach kantonalem Tarif (Art. 95/96 ZPO); Ermessenstarife als Spanne.'} text={bger ? DISCLAIMER_BGG : DISCLAIMER} />}
 
       <label className="flex items-start gap-2 text-body-s text-ink-700">
         <input type="checkbox" checked={nv} onChange={(e) => setNv(e.target.checked)} className="mt-0.5" aria-label="Nicht vermögensrechtliche Streitigkeit" />
-        <span>Nicht vermögensrechtliche Streitigkeit (kein Streitwert) — eigener kantonaler Gebührenrahmen, Festsetzung nach Bedeutung/Aufwand</span>
+        <span>Nicht vermögensrechtliche Streitigkeit (kein Streitwert) — {bger ? 'eigener Gebührenrahmen (Art. 65 Abs. 3 lit. a BGG)' : 'eigener kantonaler Gebührenrahmen, Festsetzung nach Bedeutung/Aufwand'}</span>
       </label>
 
       <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
@@ -221,7 +227,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
           </select>
         </Field>
         {!nv && (
-          <Field label="Streitwert (CHF)" hint={`vermögensrechtliche Streitigkeit nach Art. 91 ff. ZPO${instanz === 'rechtsmittel' ? '; für die Verfahrensart zählt der Streitwert vor der Vorinstanz' : ''}`}>
+          <Field label="Streitwert (CHF)" hint={bger ? 'vermögensrechtliche Streitigkeit; vor Bundesgericht nach Art. 51 ff. BGG' : `vermögensrechtliche Streitigkeit nach Art. 91 ff. ZPO${instanz === 'rechtsmittel' ? '; für die Verfahrensart zählt der Streitwert vor der Vorinstanz' : ''}`}>
             <BetragsFeld value={sw} onChange={setSw} className={inputCls} placeholder="z. B. 50'000" />
           </Field>
         )}
@@ -244,7 +250,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
             </select>
           </Field>
         )}
-        <Field label="Materie" hint="für die Verfahrensart (Art. 243 ZPO) und kostenlose Verfahren (Art. 113/114 ZPO)">
+        <Field label="Materie" hint={bger ? 'für den reduzierten Ansatz (Art. 65 Abs. 4 BGG)' : 'für die Verfahrensart (Art. 243 ZPO) und kostenlose Verfahren (Art. 113/114 ZPO)'}>
           <select value={materie} onChange={(e) => setMaterie(e.target.value as Materie)} className={inputCls} aria-label="Materie">
             {MATERIEN.map((m) => <option key={m.wert} value={m.wert}>{m.label}</option>)}
           </select>
@@ -303,13 +309,13 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
           <details className="mt-3 border border-line bg-surface p-3">
             <summary className="cursor-pointer text-body-s text-ink-700 hover:text-ink-900">Weitere Kostenposten (nicht beziffert)</summary>
             <ul className="mt-2 space-y-1 text-xs text-ink-500 list-disc pl-5">
-              {WEITERE_KOSTENPOSTEN.map((h, i) => <li key={i}><NormText text={h} /></li>)}
+              {weitereKostenposten(instanz).map((h, i) => <li key={i}><NormText text={h} /></li>)}
             </ul>
           </details>
 
           {/* I9: Querverweis auf die GebV SchKG (Art. 16 SchKG, vorbehalten in Art. 96 ZPO). */}
           <p className="mt-3 text-xs text-ink-500">
-            Betreibungsrechtliche Verfahren (Rechtsöffnung, Arrest, Aberkennung): Für die Betreibungshandlungen gilt die bundesrechtlich abschliessende GebV SchKG (Art. 16 SchKG, vorbehalten in Art. 96 ZPO) — siehe{' '}
+            Betreibungsrechtliche Verfahren (Rechtsöffnung, Arrest, Aberkennung): Für die Betreibungshandlungen gilt die bundesrechtlich abschliessende GebV SchKG (Art. 16 SchKG{bger ? '' : ', vorbehalten in Art. 96 ZPO'}) — siehe{' '}
             <a href="/rechner/betreibungskosten" className="underline hover:text-ink-800">Betreibungskosten-Rechner</a> (auch für die Entscheidgebühr nach Art. 48 GebV SchKG).
             {!bger && !ergebnis.hinweise.includes(bundestarifHinweis(instanz)) && <>{' '}<NormText text={bundestarifHinweis(instanz)} /></>}
           </p>
@@ -348,7 +354,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
               <div className="flex items-center gap-3 flex-wrap mb-3">
                 <label htmlFor="pk-ausgang" className="text-body-s text-ink-700">Verfahrensausgang</label>
                 <select id="pk-ausgang" value={ausgang} onChange={(e) => setAusgang(e.target.value as Verfahrensausgang)} className={inputCls + ' sm:max-w-[20rem]'} aria-label="Verfahrensausgang">
-                  {VERFAHRENSAUSGAENGE.map((a) => <option key={a.wert} value={a.wert}>{a.label}</option>)}
+                  {verfahrensausgaenge(instanz).map((a) => <option key={a.wert} value={a.wert}>{a.label}</option>)}
                 </select>
               </div>
               {ausgang === 'quote' && (
@@ -359,7 +365,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
                 </div>
               )}
               <p className="mt-2 text-xs text-ink-500"><NormText text={ausgangInfo.hinweis} /> <span className="text-ink-500">({ausgangInfo.norm})</span></p>
-              <Checkbox checked={ur} onChange={setUr} className="mt-2" label="Unentgeltliche Rechtspflege bewilligt (Art. 117 ff. ZPO) — befreit von Vorschuss/Gerichtskosten, aber nicht von der gegnerischen Parteientschädigung" />
+              <Checkbox checked={ur} onChange={setUr} className="mt-2" label={bger ? 'Unentgeltliche Rechtspflege bewilligt (Art. 64 BGG) — befreit von Gerichtskosten, aber nicht von der gegnerischen Parteientschädigung' : 'Unentgeltliche Rechtspflege bewilligt (Art. 117 ff. ZPO) — befreit von Vorschuss/Gerichtskosten, aber nicht von der gegnerischen Parteientschädigung'} />
               {!kostenrisiko ? (
                 <p className="mt-3 text-body-s text-ink-600">Ermessensverteilung — kein bezifferter Wert; massgebend ist die richterliche Würdigung.</p>
               ) : kostenrisiko.berechenbar ? (
@@ -387,9 +393,9 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
                 <p className="mt-3 text-body-s text-ink-600"><NormText text={kostenrisiko.hinweise[kostenrisiko.hinweise.length - 1]} /></p>
               )}
               <details className="mt-3">
-                <summary className="cursor-pointer text-xs text-ink-600 hover:text-ink-800">Verteilungs-Sonderfälle (Art. 106 III / 107–109 ZPO)</summary>
+                <summary className="cursor-pointer text-xs text-ink-600 hover:text-ink-800">Verteilungs-Sonderfälle ({bger ? 'Art. 66–68 BGG' : 'Art. 106 III / 107–109 ZPO'})</summary>
                 <ul className="mt-2 space-y-1 text-xs text-ink-500 list-disc pl-5">
-                  {KOSTENVERTEILUNG_SONDERFAELLE.map((h, i) => <li key={i}><NormText text={h} /></li>)}
+                  {kostenverteilungSonderfaelle(instanz).map((h, i) => <li key={i}><NormText text={h} /></li>)}
                 </ul>
               </details>
             </div>
@@ -429,6 +435,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
               <p className="lc-overline">Gesamtkostenrisiko über den Instanzenzug</p>
               <p className="mt-2 text-body-s text-ink-700"><NormText text={instanzenzug.verfahrensart} /></p>
               {!verfahrenRelevant && <div className="mt-2">{verfahrenNotiz}</div>}
+              {[instanzenzug.schlichtung?.text, instanzenzug.einzigeInstanz].map((t) => t && <p key={t} className="mt-2 text-body-s text-ink-700"><NormText text={t} /></p>)}
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[30rem] text-body-s border-collapse">
                   <thead>
@@ -447,16 +454,28 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
                       </tr>
                     ))}
                     <tr className="font-semibold text-ink-900 border-t border-line">
-                      <td className="py-2 pr-3">Summe (Unterliegen auf jeder Stufe)</td>
+                      <td className="py-2 pr-3">Summe{instanzenzug.ohneSchlichtung ? ' mit Schlichtung' : ''} (Unterliegen auf jeder Stufe)</td>
                       <td className="py-2 px-3 text-right num">{spanneText(instanzenzug.gesamtGk ?? undefined)}</td>
                       <td className="py-2 pl-3 text-right num">{spanneText(instanzenzug.gesamtPe ?? undefined)}</td>
                     </tr>
+                    {instanzenzug.ohneSchlichtung && (
+                      <tr className="font-semibold text-ink-900">
+                        <td className="py-2 pr-3">Summe ohne Schlichtung</td>
+                        <td className="py-2 px-3 text-right num">{spanneText(instanzenzug.ohneSchlichtung.gesamtGk ?? undefined)}</td>
+                        <td className="py-2 pl-3 text-right num">{spanneText(instanzenzug.gesamtPe ?? undefined)}</td>
+                      </tr>
+                    )}
                   </tbody>
                 </table>
               </div>
               <p className="mt-3 num text-body-l font-semibold text-ink-900">
-                Gesamt: {spanneText(instanzenzug.gesamt ?? undefined)}{instanzenzug.unbeziffert ? ' (Untergrenze)' : ''}
+                Gesamt: {spanneText(instanzenzug.gesamt ?? undefined)}{instanzenzug.unbeziffert ? ' (Untergrenze)' : ''}{instanzenzug.ohneSchlichtung ? ' (mit Schlichtung)' : ''}
               </p>
+              {instanzenzug.ohneSchlichtung && (
+                <p className="mt-1 num text-body-l font-semibold text-ink-900">
+                  Ohne Schlichtung: {spanneText(instanzenzug.ohneSchlichtung.gesamt ?? undefined)}{instanzenzug.unbeziffert ? ' (Untergrenze)' : ''}
+                </p>
+              )}
               <ul className="mt-2 space-y-1 text-xs text-ink-500 list-disc pl-5">
                 {instanzenzug.hinweise.map((h, i) => <li key={i}><NormText text={h} /></li>)}
               </ul>
@@ -472,6 +491,10 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
                   <ul className="mt-2 space-y-1 text-xs text-ink-500 list-disc pl-5">
                     {sicherheit.hinweise.map((h, i) => <li key={i}><NormText text={h} /></li>)}
                   </ul>
+                  <p className="mt-2 text-xs text-ink-500">
+                    Staatsverträge:{' '}
+                    {sicherheit.staatsvertraege.map((v, i) => <span key={v.url}>{i > 0 && ' · '}<a href={v.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-800">{v.artikel.replace('SR', '· SR')} ↗</a></span>)}
+                  </p>
                 </>
               ) : (
                 <p className="mt-2 text-body-s text-ink-700"><NormText text={sicherheit.ausschluss!} /></p>

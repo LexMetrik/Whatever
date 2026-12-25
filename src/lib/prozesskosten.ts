@@ -152,6 +152,11 @@ const bgerQuelle = (t: BgerTarif): TarifQuelle => ({
   quelleUrl: t.quelleUrl, stand: t.stand, verifiziert: 'doppelt', hinweis: t.hinweis, mwstInbegriffen: t.mwstInbegriffen,
 });
 
+/** true = Posten nach dem Tarif des Bundesgerichts; dann gilt für Vorschuss, Verteilung und unentgeltliche
+ *  Rechtspflege das BGG (Art. 62–68), nicht die ZPO. Am Tarif gelesen, damit Posten und Norm nie auseinanderlaufen. */
+const nachBgg = (p: PostenErgebnis): boolean =>
+  p.quelle.erlassNr === BGER_GERICHTSKOSTEN.erlassNr || p.quelle.erlassNr === BGER_PARTEIENTSCHAEDIGUNG.erlassNr;
+
 interface KostenlosBefund { kostenlos: boolean; norm?: string; grund?: string; }
 
 /** Gerichtskosten-Kostenlosigkeit nach Art. 113 Abs. 2 (Schlichtung) bzw.
@@ -448,6 +453,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
 // zugesprochene Parteientschädigung (Art. 111 Abs. 2). Vorbehalten bleibt die
 // Verteilung nach Ermessen (Art. 107, u. a. Familienrecht) und Art. 108 — daher
 // als Schätzung mit Hinweis. Ermessenstarife → Spanne (von/bis).
+// Vor Bundesgericht gelten Art. 64, 66 und 68 BGG (Fassung 1.4.2026, Fedlex 25.12.2026): gleiche Rechnung, eigene Sätze (RV-171).
 
 interface Spanne { vonChf: number; bisChf: number }
 
@@ -490,21 +496,31 @@ const skaliere = (s: Spanne, f: number): Spanne =>
  *  `unentgeltlich` = bewilligte unentgeltliche Rechtspflege (Art. 118 ZPO):
  *  eigene Gerichtskosten befreit, Vorschuss entfällt, Rechtsbeistand vom Kanton —
  *  ABER die Parteientschädigung an die Gegenpartei bleibt geschuldet (Abs. 3),
- *  Nachzahlungsvorbehalt (Art. 123). */
+ *  Nachzahlungsvorbehalt (Art. 123). Vor Bundesgericht ebenso nach Art. 64 BGG
+ *  (Abs. 1 nennt die Parteientschädigung nicht; Ersatzpflicht Abs. 4 ohne Frist). */
 export function berechneKostenrisiko(gk: PostenErgebnis, pe: PostenErgebnis, obsiegensquote: number, unentgeltlich = false): Kostenrisiko {
   const q = Math.min(1, Math.max(0, obsiegensquote));
   const gkS = postenSpanne(gk);
   const peS = postenSpanne(pe);
-  const hinweise = [
+  const bgg = nachBgg(gk);
+  const hinweise = bgg ? [
+    'Verteilung: Die Gerichtskosten trägt in der Regel die unterliegende Partei (Art. 66 Abs. 1 BGG); sie ersetzt der obsiegenden Partei in der Regel auch die notwendigen Kosten nach dem Tarif des Bundesgerichts (Art. 68 Abs. 2 BGG).',
+    'Schätzung: Bei teilweisem Obsiegen ist nach der Quote gerechnet; eine feste Regel dafür nennt das BGG nicht. Das Bundesgericht kann die Gerichtskosten anders verteilen oder auf sie verzichten, wenn die Umstände es rechtfertigen (Art. 66 Abs. 1 BGG), und bestimmt, in welchem Mass Parteikosten zu ersetzen sind (Art. 68 Abs. 1 BGG). Unnötige Kosten zahlt, wer sie verursacht (Art. 66 Abs. 3 BGG, Art. 68 Abs. 4 BGG).',
+    'Deckungslücke: die zugesprochene Parteientschädigung (Tarif) kann unter dem effektiv vereinbarten Anwaltshonorar liegen.',
+  ] : [
     'Verteilung nach Ausgang des Verfahrens (Art. 106 ZPO); die unterliegende Partei zahlt die zugesprochene Parteientschädigung (Art. 111 Abs. 2 ZPO).',
     'Schätzung: das Gericht kann nach Ermessen abweichen (Art. 107 ZPO, u. a. familienrechtliche Verfahren) und unnötige Kosten gesondert auferlegen (Art. 108 ZPO).',
     'Deckungslücke: die zugesprochene Parteientschädigung (Tarif) kann unter dem effektiv vereinbarten Anwaltshonorar liegen.',
   ];
-  if (unentgeltlich) hinweise.push(
+  if (unentgeltlich) hinweise.push(...(bgg ? [
+    'Unentgeltliche Rechtspflege bewilligt: Befreiung von den Gerichtskosten und von der Sicherstellung der Parteientschädigung (Art. 64 Abs. 1 BGG); einen Anwalt oder eine Anwältin bestellt das Bundesgericht, wenn es zur Wahrung der Rechte notwendig ist (Art. 64 Abs. 2 BGG).',
+    'ABER: keine Befreiung von der Parteientschädigung an die Gegenpartei. Art. 64 Abs. 1 BGG nennt sie nicht; dieses Risiko bleibt (Art. 68 Abs. 2 BGG).',
+    'Ersatzpflicht: Wer später dazu in der Lage ist, hat der Gerichtskasse Ersatz zu leisten (Art. 64 Abs. 4 BGG). Eine Frist nennt das BGG dafür nicht.',
+  ] : [
     'Unentgeltliche Rechtspflege bewilligt: Befreiung von Vorschuss/Sicherheit und Gerichtskosten, unentgeltlicher Rechtsbeistand (Art. 118 Abs. 1 ZPO).',
     'ABER: keine Befreiung von der Parteientschädigung an die Gegenpartei (Art. 118 Abs. 3 ZPO) — dieses Risiko bleibt.',
     'Nachzahlungspflicht, sobald die Partei dazu in der Lage ist; der Anspruch des Kantons verjährt 10 Jahre nach Verfahrensabschluss (Art. 123 ZPO).',
-  );
+  ]));
   // VS: Rahmen über 1 Mio und im Rechtsmittelverfahren weiter als der Ansatz im Einzelfall (Art. 32, 35 LTar).
   if (pe.quelle.erlassNr === PARTEIENTSCHAEDIGUNG.VS.erlassNr) hinweise.push(...[gk.vermerk, pe.vermerk].filter((v) => v !== undefined));
   if (!gkS || !peS) {
@@ -636,7 +652,23 @@ export interface Sicherheitsleistung {
   vorbehalt?: string;
   norm: string;
   hinweise: string[];
+  /** Vorbehalt der Staatsverträge beim fehlenden Wohnsitz (auch in `hinweise`), mit den Verträgen; fehlt bzw. leer, wo keine Sicherheit verlangt werden kann. */
+  vertragsHinweis?: string;
+  staatsvertraege: readonly Staatsvertrag[];
 }
+
+interface Staatsvertrag { artikel: string; name: string; url: string }
+
+/** Haager Verträge, die eine Sicherheit wegen fehlenden Wohnsitzes ausschliessen (Fedlex, gelesen am 25.12.2026: Fassungen
+ *  23.5.2023 und 13.7.2020). Die Vertragsstaaten stehen bewusst nicht hier: massgebend ist der Geltungsbereich auf Fedlex (§5, §7). */
+const STAATSVERTRAEGE: readonly Staatsvertrag[] = [
+  { artikel: 'Art. 14 SR 0.274.133', name: 'Haager Übereinkommen über den internationalen Zugang zur Rechtspflege', url: 'https://www.fedlex.admin.ch/eli/cc/1994/2835_2835_2835/de' },
+  { artikel: 'Art. 17 SR 0.274.12', name: 'Haager Übereinkunft betreffend Zivilprozessrecht', url: 'https://www.fedlex.admin.ch/eli/cc/1957/467_467_485/de' },
+];
+
+/** Vorbehalt der Staatsverträge; `grund` = Fundstelle des fehlenden Wohnsitzes, `rest` = Gründe, die davon unberührt bleiben. */
+const staatsvertragHinweis = (grund: string, rest: string): string =>
+  `Fehlender Wohnsitz oder Sitz in der Schweiz (${grund}): Allein deswegen darf keine Sicherheit verlangt werden, wenn ein Staatsvertrag die Partei befreit. Das tun namentlich das Haager Übereinkommen über den internationalen Zugang zur Rechtspflege (SR 0.274.133, Artikel 14: gewöhnlicher Aufenthalt in einem Vertragsstaat) und die Haager Übereinkunft betreffend Zivilprozessrecht (SR 0.274.12, Artikel 17: Angehörige eines Vertragsstaats mit Wohnsitz in einem Vertragsstaat). Ob ein Staat beteiligt ist, zeigt der Geltungsbereich am Ende des Vertrags auf Fedlex; Vorbehalte einzelner Staaten sind zu beachten. ${rest}`;
 
 /** Unsicherheit bis CHF 30 000 (§8), je mit dem Fall, zu dem ein Entscheid fehlt. Beide Entscheide
  *  (9.4.2018 und 9.2.2023, gelesen am 25.12.2026) betrafen Abs.-1-Forderungen aus Miete. */
@@ -646,14 +678,17 @@ const nichtGesichert = (fall: string): string => `Bis CHF 30 000 ist das nicht a
 export function berechneSicherheitsleistung(pe: PostenErgebnis, e: ProzesskostenEingabe): Sicherheitsleistung {
   pruefeStreitwert(e.streitwertCHF);
   if (e.instanz === 'bundesgericht') {
+    const vertragsHinweis = staatsvertragHinweis('Art. 62 Abs. 2 BGG', 'Bei nachweislicher Zahlungsunfähigkeit hilft der Vertrag nicht. Die Verträge nennen klagende und intervenierende Parteien; ob sie auch eine beklagte Partei schützen, die Beschwerde führt, ist nicht geprüft.');
     return {
       moeglich: true, spanne: postenSpanne(pe), norm: 'Art. 62 Abs. 2 BGG',
       voraussetzung: 'auf Begehren der Gegenpartei, Gründe nach Art. 62 Abs. 2 BGG',
       hinweise: [
         'Auf Begehren der Gegenpartei kann das Bundesgericht die Partei, die es anruft, zur Sicherstellung einer allfälligen Parteientschädigung verpflichten, wenn diese in der Schweiz keinen festen Wohnsitz hat oder nachweislich zahlungsunfähig ist (Art. 62 Abs. 2 BGG).',
+        vertragsHinweis,
         'Höhe der Sicherheit = mutmassliche Parteientschädigung der Gegenpartei (Tarif des Bundesgerichts).',
         'Wird die Sicherheit auch innert der Nachfrist nicht geleistet, tritt das Bundesgericht auf die Eingabe nicht ein (Art. 62 Abs. 3 BGG).',
       ],
+      vertragsHinweis, staatsvertraege: STAATSVERTRAEGE,
     };
   }
   const { phase, materie } = e;
@@ -692,14 +727,16 @@ export function berechneSicherheitsleistung(pe: PostenErgebnis, e: Prozesskosten
     : ueberGrenze ? 'Über CHF 30 000 gilt in dieser Sache das ordentliche statt des vereinfachten Verfahrens (Art. 243 ZPO); auch dort kann Sicherheit verlangt werden.'
     : materie === 'allgemein' ? kinderbelangeBisGrenze
     : undefined;
+  const vertragsHinweis = moeglich ? staatsvertragHinweis('Art. 99 Abs. 1 lit. a ZPO; Vorbehalt der Staatsverträge in Art. 2 ZPO', 'Die Gründe nach lit. b–d bleiben vorbehalten.') : undefined;
   const hinweise = moeglich ? [
     'Auf Antrag der beklagten Partei (Art. 99 Abs. 1 ZPO), wenn die klagende Partei: keinen Wohnsitz/Sitz in der Schweiz hat (lit. a); zahlungsunfähig erscheint — Konkurs, Nachlassverfahren, Verlustscheine (lit. b); Prozesskosten aus früheren Verfahren schuldet (lit. c); oder die Parteientschädigung aus anderen Gründen erheblich gefährdet ist (lit. d).',
+    vertragsHinweis!,
     'Höhe der Sicherheit = mutmassliche Parteientschädigung der Gegenpartei (kantonaler Tarif).',
     'Bei notwendiger Streitgenossenschaft nur, wenn bei allen Streitgenossen ein Grund vorliegt (Art. 99 Abs. 2 ZPO).',
     'Nicht im Scheidungsverfahren (Art. 99 Abs. 3 lit. b ZPO).',
     ...(vorbehalt ? [vorbehalt] : []),
   ] : [ausschluss];
-  return { moeglich, spanne: moeglich ? postenSpanne(pe) : null, ausschluss, vorbehalt, norm: 'Art. 99 ZPO', voraussetzung: 'auf Antrag der beklagten Partei, Kautionsgründe Art. 99 Abs. 1 lit. a–d', hinweise };
+  return { moeglich, spanne: moeglich ? postenSpanne(pe) : null, ausschluss, vorbehalt, norm: 'Art. 99 ZPO', voraussetzung: 'auf Antrag der beklagten Partei, Kautionsgründe Art. 99 Abs. 1 lit. a–d', hinweise, vertragsHinweis, staatsvertraege: moeglich ? STAATSVERTRAEGE : [] };
 }
 
 /** Nicht bezifferbare weitere Kostenposten (Art. 95 II lit. c–e / III lit. a ZPO)
@@ -712,6 +749,17 @@ export const WEITERE_KOSTENPOSTEN: readonly string[] = [
   'Notwendige Auslagen der Partei (z. B. Reise-/Porto-/Kopierkosten) — Art. 95 Abs. 3 lit. a ZPO.',
   'Unentgeltliche Rechtspflege bei Mittellosigkeit und nicht aussichtsloser Sache: Befreiung von Vorschüssen und Gerichtskosten, unentgeltlicher Rechtsbeistand (Art. 117–118 ZPO) — mit Nachzahlungspflicht binnen 10 Jahren (Art. 123 ZPO); die Parteientschädigung an die Gegenpartei bleibt geschuldet.',
 ];
+
+/** Dasselbe vor Bundesgericht (Art. 63–65, 68 BGG). */
+const WEITERE_KOSTENPOSTEN_BGG: readonly string[] = [
+  'Weitere Gerichtskosten neben der Gerichtsgebühr: Kopien von Rechtsschriften, Auslagen für Übersetzungen (ausgenommen zwischen Amtssprachen), Entschädigungen für Sachverständige, Zeuginnen und Zeugen — Art. 65 Abs. 1 BGG: aufwandabhängig, nicht im Voraus beziffert.',
+  'Barauslagen, die durch die eigenen Anträge entstehen, hat jede Partei vorzuschiessen (Art. 63 Abs. 1 BGG).',
+  'Weitere notwendige Kosten der obsiegenden Partei, die der Rechtsstreit verursacht hat (Art. 68 Abs. 2 BGG).',
+  'Unentgeltliche Rechtspflege bei fehlenden Mitteln und nicht aussichtslosem Rechtsbegehren: Befreiung von den Gerichtskosten und von der Sicherstellung der Parteientschädigung, wenn nötig ein Anwalt oder eine Anwältin (Art. 64 Abs. 1 und 2 BGG). Wer später dazu in der Lage ist, hat der Gerichtskasse Ersatz zu leisten (Art. 64 Abs. 4 BGG); die Parteientschädigung an die Gegenpartei bleibt geschuldet.',
+];
+
+export const weitereKostenposten = (instanz: Instanz): readonly string[] =>
+  instanz === 'bundesgericht' ? WEITERE_KOSTENPOSTEN_BGG : WEITERE_KOSTENPOSTEN;
 
 // ─── Instanz-Akkumulation (I7 — Gesamtkostenrisiko über den Instanzenzug) ───
 // Eine Streitsache durchläuft oft mehrere Stufen (Schlichtung → erste Instanz →
@@ -740,6 +788,12 @@ interface InstanzStufe {
 
 export interface Instanzenzug {
   stufen: InstanzStufe[];
+  /** Schlichtung nach Art. 197–199 ZPO; fehlt, wenn die Stufe nicht gewählt ist. */
+  schlichtung?: Schlichtungsbefund;
+  /** Nur bei `schlichtung.status === 'offen'`: dieselben Summen ohne die Schlichtung. */
+  ohneSchlichtung?: { gesamtGk: Spanne | null; gesamt: Spanne | null };
+  /** Einzige kantonale Instanz möglich: dann ist die Stufe Rechtsmittel abzuziehen. */
+  einzigeInstanz?: string;
   gesamtGk: Spanne | null;
   gesamtPe: Spanne | null;
   /** Gerichtskosten + Parteientschädigung über alle gewählten Stufen summiert. */
@@ -749,6 +803,44 @@ export interface Instanzenzug {
   /** Satz zur Verfahrensart, mit der die kantonalen Gerichte gerechnet sind (Karte und Bericht, §5). */
   verfahrensart: string;
   hinweise: string[];
+}
+
+/** `entfaellt`: keine Stufe Schlichtung. `kostenlos`: ob sie stattfindet, ändert die Summe nicht.
+ *  `offen`: hängt an Angaben, die der Rechner nicht kennt (z. B. Verzicht); dann stehen beide Summen (§8). */
+export interface Schlichtungsbefund { status: 'entfaellt' | 'kostenlos' | 'offen'; text: string }
+
+/** Streitwert, ab dem die Parteien gemeinsam auf die Schlichtung verzichten (Art. 199 Abs. 1 ZPO) und
+ *  mit Zustimmung direkt an das obere Gericht gelangen können (Art. 8 Abs. 1 ZPO). */
+const VERZICHT_GRENZE_CHF = 100_000;
+
+/** Findet vor dem Entscheidverfahren eine Schlichtung statt? Art. 197–199 ZPO, Fassung 1.7.2026 (Fedlex, 25.12.2026). */
+export function schlichtungsbefund(
+  e: Pick<ProzesskostenEingabe, 'kanton' | 'streitwertCHF' | 'materie' | 'verfahren' | 'nichtVermoegensrechtlich'>,
+): Schlichtungsbefund {
+  pruefeStreitwert(e.streitwertCHF);
+  const ohneKosten = 'Die Summe enthält darum keine Schlichtungskosten.';
+  if (e.verfahren === 'summarisch') return { status: 'entfaellt', text: `Im summarischen Verfahren entfällt die Schlichtung (Art. 198 lit. a ZPO). ${ohneKosten}` };
+  if (e.materie === 'gewaltschutz') return { status: 'entfaellt', text: `Bei Klagen wegen Gewalt, Drohungen oder Nachstellungen entfällt die Schlichtung (Art. 198 lit. abis ZPO). ${ohneKosten}` };
+  const nv = e.nichtVermoegensrechtlich === true;
+  const frei = gerichtskostenKostenlos('schlichtung', e.materie, e.streitwertCHF, nv);
+  if (frei.kostenlos) return { status: 'kostenlos', text: `Die Schlichtung ist hier kostenlos (${frei.norm}); ob sie stattfindet, ändert die Summe nicht.` };
+  const allgemein = e.materie === 'allgemein';
+  const gemeinsam = !nv && e.streitwertCHF >= VERZICHT_GRENZE_CHF;
+  const direkt = [...(allgemein ? ['Art. 5 oder 6'] : []), ...(gemeinsam ? ['Art. 8'] : [])].join(' oder ');
+  return { status: 'offen', text: [
+    'Ob eine Schlichtung stattfindet, weiss der Rechner nicht; darum stehen beide Summen da. Grundsätzlich geht dem Gerichtsverfahren ein Schlichtungsversuch voraus (Art. 197 ZPO).',
+    `Er entfällt ${allgemein ? 'unter anderem bei Klagen über den Personenstand, bei Kinderbelangen, in der Scheidung, bei der Auflösung einer eingetragenen Partnerschaft, ' : ''}bei bestimmten Klagen aus dem SchKG (z. B. ${allgemein ? 'Aberkennungsklage' : 'Kollokationsklage'}), bei einer Widerklage und wenn das Gericht eine Klagefrist gesetzt hat (Art. 198 ZPO).`,
+    `${gemeinsam ? 'Ab CHF 100 000 Streitwert können die Parteien gemeinsam darauf verzichten (Art. 199 Abs. 1 ZPO). ' : ''}Allein verzichten kann die klagende Partei, wenn die beklagte Partei Sitz oder Wohnsitz im Ausland hat oder ihr Aufenthaltsort unbekannt ist (Art. 199 Abs. 2 ZPO)${direkt ? `, und wenn eine einzige kantonale Instanz nach ${direkt} ZPO zuständig ist (Art. 199 Abs. 3 ZPO)` : ''}.`,
+  ].join(' ') };
+}
+
+/** Fälle, in denen der Kanton nur eine Instanz kennt (Art. 5–8 ZPO, Art. 75 Abs. 2 BGG); undefined = keiner denkbar. */
+function einzigeInstanzHinweis(streitwertCHF: number, materie: Materie, verfahren: Verfahrensart, nv: boolean): string | undefined {
+  const art8 = !nv && streitwertCHF >= VERZICHT_GRENZE_CHF && verfahren !== 'summarisch' && materie !== 'gewaltschutz';
+  const artikel = [...(materie === 'allgemein' ? ['5', '6'] : []), ...(materie === 'zusatzversicherung_kvg' ? ['7'] : []), ...(art8 ? ['8'] : [])];
+  if (!artikel.length) return undefined;
+  const liste = artikel.length === 1 ? artikel[0] : `${artikel.slice(0, -1).join(', ')} oder ${artikel.at(-1)}`;
+  return `Entscheidet im Kanton eine einzige Instanz (Art. ${liste} ZPO), gibt es dort kein Rechtsmittel (Art. 75 Abs. 2 BGG): Die Stufe «Rechtsmittel» ist dann von der Summe abzuziehen.${materie === 'zusatzversicherung_kvg' ? ' In den Fällen von Art. 7 ZPO entfällt auch die Schlichtung (Art. 198 lit. f ZPO).' : ''}`;
 }
 
 const addiere = (a: Spanne | null, b: Spanne | null): Spanne | null => {
@@ -777,8 +869,9 @@ export function berechneInstanzenzug(
   nichtVermoegensrechtlich = false,
 ): Instanzenzug {
   pruefeStreitwert(streitwertCHF);
+  const schlichtung = wahl.schlichtung ? schlichtungsbefund({ kanton, streitwertCHF, materie, verfahren, nichtVermoegensrechtlich }) : undefined;
   const stufen: InstanzStufe[] = STUFEN_REIHENFOLGE
-    .filter((s) => wahl[s.schluessel])
+    .filter((s) => wahl[s.schluessel] && !(s.schluessel === 'schlichtung' && schlichtung?.status === 'entfaellt'))
     .map((s) => {
       // Verfahrensart wirkt nur auf den kantonalen Tatsachen-/Rechtsmittelzweig.
       const vf: Verfahrensart = (s.instanz === 'bundesgericht' || s.phase === 'schlichtung') ? 'ordentlich' : verfahren;
@@ -786,20 +879,24 @@ export function berechneInstanzenzug(
       return { schluessel: s.schluessel, label: s.label, ergebnis, gk: postenSpanne(ergebnis.gerichtskosten), pe: postenSpanne(ergebnis.parteientschaedigung) };
     });
 
-  const gesamtGk = stufen.reduce<Spanne | null>((acc, s) => addiere(acc, s.gk), null);
+  const summeGk = (liste: InstanzStufe[]) => liste.reduce<Spanne | null>((acc, s) => addiere(acc, s.gk), null);
+  const gesamtGk = summeGk(stufen);
   const gesamtPe = stufen.reduce<Spanne | null>((acc, s) => addiere(acc, s.pe), null);
   const gesamt = addiere(gesamtGk, gesamtPe);
+  const gkOhne = schlichtung?.status === 'offen' ? summeGk(stufen.filter((s) => s.schluessel !== 'schlichtung')) : null;
+  const ohneSchlichtung = schlichtung?.status === 'offen' ? { gesamtGk: gkOhne, gesamt: addiere(gkOhne, gesamtPe) } : undefined;
+  const einzigeInstanz = wahl.rechtsmittel ? einzigeInstanzHinweis(streitwertCHF, materie, verfahren, nichtVermoegensrechtlich) : undefined;
   const unbeziffert = stufen.some((s) => s.gk === null || s.pe === null);
 
   const hinweise = [
     'Kumulative Maximalbetrachtung über den Instanzenzug: Gerichtskosten fallen je Stufe an, die Parteientschädigung schuldet die jeweils unterliegende Partei (Unterliegen auf jeder Stufe).',
-    'Bei (teilweisem) Obsiegen verschiebt sich die Verteilung nach Art. 106 ff. ZPO; die effektive Belastung liegt dann tiefer.',
+    `Bei (teilweisem) Obsiegen verschiebt sich die Verteilung nach Art. 106 ff. ZPO${wahl.bundesgericht ? ', vor Bundesgericht nach Art. 66 und 68 BGG' : ''}; die effektive Belastung liegt dann tiefer.`,
   ];
   hinweise.push(...rahmenVermerke(stufen.map((s) => s.ergebnis)));
   if (unbeziffert) hinweise.push('Mindestens eine Stufe ist nicht beziffert (Schlichtungspauschale oder aufwandbasierter Tarif) — die Summe ist insoweit eine Untergrenze.');
 
   const verfahrensart = `Verfahrensart der kantonalen Gerichte in dieser Rechnung: ${VERFAHRENSARTEN.find((v) => v.wert === verfahren)!.label}.`;
-  return { stufen, gesamtGk, gesamtPe, gesamt, unbeziffert, verfahrensart, hinweise };
+  return { stufen, schlichtung, ohneSchlichtung, einzigeInstanz, gesamtGk, gesamtPe, gesamt, unbeziffert, verfahrensart, hinweise };
 }
 
 // ─── PDF-Rechenbericht (I8 — mandatstauglicher Output) ──────────────────────
@@ -827,8 +924,10 @@ export interface BerichtZusatz {
  *  Hauptergebnis (eine Instanz); die optionalen Zusatzposten werden, wenn
  *  übergeben, als eigene Rechenschritte ausgewiesen. */
 export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZusatz = {}): Berechnungsergebnis {
+  // Vor Bundesgericht trägt jede Aussage ihre Norm aus dem BGG, nicht aus der ZPO (RV-171).
+  const bgg = nachBgg(e.gerichtskosten);
   const norm = (artikel: string, bemerkung?: string, url?: string): Normverweis => ({ artikel, bemerkung, url });
-  const postenSchritt = (titel: string, p: PostenErgebnis): Rechenschritt => {
+  const postenSchritt = (titel: string, p: PostenErgebnis, grundnorm: string): Rechenschritt => {
     const detail = !p.kostenlos && !p.schlichtungspauschale && p.ergebnis?.deterministisch && p.ergebnis.schritte.length
       ? ` (${p.ergebnis.schritte.join('; ')})` : '';
     const zwischen = p.kostenlos ? `keine Kosten — ${p.kostenlosGrund ?? ''}`
@@ -837,13 +936,13 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
     return {
       beschreibung: `${titel}: ${p.quelle.erlassName} (${p.quelle.erlassNr}), ${p.quelle.artikel}, Stand ${p.quelle.stand}${p.quelle.verifiziert === 'recherche' ? ' — nicht abgenommen' : ''}`,
       zwischenergebnis: zwischen,
-      normen: [norm('Art. 95 ZPO'), norm(`${p.quelle.artikel} (${p.quelle.erlassNr})`, p.quelle.erlassName, p.quelle.quelleUrl)],
+      normen: [norm(grundnorm), norm(`${p.quelle.artikel} (${p.quelle.erlassNr})`, p.quelle.erlassName, p.quelle.quelleUrl)],
     };
   };
 
   const rechenweg: Rechenschritt[] = [
-    postenSchritt('Gerichtskosten', e.gerichtskosten),
-    postenSchritt('Parteientschädigung', e.parteientschaedigung),
+    postenSchritt('Gerichtskosten', e.gerichtskosten, bgg ? 'Art. 65 BGG' : 'Art. 95 ZPO'),
+    postenSchritt('Parteientschädigung', e.parteientschaedigung, bgg ? 'Art. 68 BGG' : 'Art. 95 ZPO'),
   ];
 
   if (zusatz.vorschuss) {
@@ -856,8 +955,8 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
   if (zusatz.mwst && zusatz.mwst.bruttoSpanne) {
     rechenweg.push({
       beschreibung: `Parteientschädigung inkl. MwSt ${zusatz.mwst.satzProzent.toLocaleString('de-CH')} %`,
-      zwischenergebnis: `${spanneAlsText(zusatz.mwst.bruttoSpanne)} (MwSt-Anteil ${spanneAlsText(zusatz.mwst.betrag)})`,
-      normen: [norm('Art. 95 ZPO', 'Abs. 3 lit. b i.V.m. MWSTG')],
+      zwischenergebnis: `${spanneAlsText(zusatz.mwst.bruttoSpanne)} (${zusatz.mwst.betrag ? `MwSt-Anteil ${spanneAlsText(zusatz.mwst.betrag)}` : 'MwSt im Tarif bereits enthalten'})`,
+      normen: [bgg ? norm('Art. 68 BGG', 'Reglement SR 173.110.210.3, Art. 12 Abs. 1: MwSt inbegriffen') : norm('Art. 95 ZPO', 'Abs. 3 lit. b i.V.m. MWSTG')],
     });
   }
   if (zusatz.kostenrisiko && zusatz.kostenrisiko.berechenbar) {
@@ -865,15 +964,17 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
     rechenweg.push({
       beschreibung: `Kostenrisiko bei ${Math.round(k.obsiegensquote * 100)} % Obsiegen`,
       zwischenergebnis: `geschätzte Netto-Kostenbelastung ${spanneAlsText(k.nettoBelastung ?? null)}; Parteientschädigungs-Saldo ${spanneAlsText(k.parteientschaedigungSaldo ?? null)} (+ erhalten / − zu zahlen)`,
-      normen: [norm('Art. 106 ZPO'), norm('Art. 111 ZPO')],
+      normen: bgg ? [norm('Art. 66 BGG'), norm('Art. 68 BGG')] : [norm('Art. 106 ZPO'), norm('Art. 111 ZPO')],
     });
   }
   if (zusatz.instanzenzug) {
     const z = zusatz.instanzenzug;
+    const summe = (titel: string, gk: Spanne | null, gesamt: Spanne | null) =>
+      `${titel}Gerichtskosten ${spanneAlsText(gk)} + Parteientschädigung ${spanneAlsText(z.gesamtPe)} = ${spanneAlsText(gesamt)}${z.unbeziffert ? ' (Untergrenze — nicht bezifferte Stufen)' : ''}`;
     rechenweg.push({
       beschreibung: `Gesamtkostenrisiko über den Instanzenzug (${z.stufen.map((s) => s.label).join(' → ')})`,
-      zwischenergebnis: `Gerichtskosten ${spanneAlsText(z.gesamtGk)} + Parteientschädigung ${spanneAlsText(z.gesamtPe)} = ${spanneAlsText(z.gesamt)}${z.unbeziffert ? ' (Untergrenze — nicht bezifferte Stufen)' : ''}. ${z.verfahrensart}`,
-      normen: [norm('Art. 106 ZPO')],
+      zwischenergebnis: `${summe(z.ohneSchlichtung ? 'Mit Schlichtung: ' : '', z.gesamtGk, z.gesamt)}.${z.ohneSchlichtung ? ` ${summe('Ohne Schlichtung: ', z.ohneSchlichtung.gesamtGk, z.ohneSchlichtung.gesamt)}.` : ''} ${z.verfahrensart}`,
+      normen: [norm('Art. 106 ZPO'), ...(z.schlichtung ? [norm(z.schlichtung.status === 'entfaellt' ? 'Art. 198 ZPO' : 'Art. 197 ZPO')] : []), ...(z.stufen.some((s) => s.schluessel === 'bundesgericht') ? [norm('Art. 66 BGG'), norm('Art. 68 BGG')] : [])],
     });
   }
   if (zusatz.sicherheit) {
@@ -881,7 +982,7 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
     rechenweg.push({
       beschreibung: 'Sicherheit für die Parteientschädigung (Kaution)',
       zwischenergebnis: si.moeglich ? `mutmasslich ${spanneAlsText(si.spanne)} (${si.voraussetzung})${si.vorbehalt ? `. ${si.vorbehalt}` : ''}` : (si.ausschluss ?? 'im aktuellen Verfahren ausgeschlossen'),
-      normen: [norm(si.norm)],
+      normen: [norm(si.norm), ...si.staatsvertraege.map((v) => norm(v.artikel, v.name, v.url))],
     });
   }
 
@@ -891,15 +992,24 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
   const tarifhinweise = ([['Gerichtskosten', e.gerichtskosten], ['Parteientschädigung', e.parteientschaedigung]] as const)
     .filter(([, p]) => !p.kostenlos && EIGENE_TARIFE[e.kanton] && [GERICHTSKOSTEN, PARTEIENTSCHAEDIGUNG].some((t) => t[e.kanton].erlassNr === p.quelle.erlassNr) && p.quelle.hinweis)
     .map(([titel, p]) => `Tarif ${titel}: ${p.quelle.hinweis}`);
-  const warnungen = [...(zusatz.verfahrensart ? [zusatz.verfahrensart] : []), ...tarifhinweise, ...e.hinweise];
+  const z = zusatz.instanzenzug;
+  // Schlichtung, einzige Instanz und Staatsverträge stehen im Bericht wie auf der Karte (RV-170, RV-172).
+  const kartenSaetze = [z?.schlichtung?.text, z?.einzigeInstanz, zusatz.sicherheit?.vertragsHinweis].filter((t) => t !== undefined);
+  const warnungen = [...(zusatz.verfahrensart ? [zusatz.verfahrensart] : []), ...kartenSaetze, ...tarifhinweise, ...e.hinweise];
   // Derselbe Vermerk (VS) steht in Karte, Kostenrisiko und Instanzenzug: im Bericht nur einmal.
   for (const h of [...(zusatz.kostenrisiko?.hinweise ?? []), ...(zusatz.instanzenzug?.hinweise ?? [])]) if (!warnungen.includes(h)) warnungen.push(h);
-  warnungen.push(...WEITERE_KOSTENPOSTEN);
+  warnungen.push(...weitereKostenposten(bgg ? 'bundesgericht' : 'erstinstanz'));
 
   const normverweise: Normverweis[] = [
-    norm('Art. 95 ZPO', 'Begriffe der Prozesskosten'),
-    norm('Art. 96 ZPO', 'kantonale Tarife; vorbehalten Gebühren nach Art. 16 Abs. 1 SchKG'),
-    norm('Art. 98 ZPO', 'Kostenvorschuss'),
+    ...(bgg ? [
+      norm('Art. 65 BGG', 'Gerichtskosten'),
+      norm('Art. 68 BGG', 'Parteientschädigung'),
+      norm('Art. 62 BGG', 'Kostenvorschuss'),
+    ] : [
+      norm('Art. 95 ZPO', 'Begriffe der Prozesskosten'),
+      norm('Art. 96 ZPO', 'kantonale Tarife; vorbehalten Gebühren nach Art. 16 Abs. 1 SchKG'),
+      norm('Art. 98 ZPO', 'Kostenvorschuss'),
+    ]),
     norm(`${e.gerichtskosten.quelle.erlassName} (${e.gerichtskosten.quelle.erlassNr}), ${e.gerichtskosten.quelle.artikel}`, 'Gerichtskosten-Tarif', e.gerichtskosten.quelle.quelleUrl),
     norm(`${e.parteientschaedigung.quelle.erlassName} (${e.parteientschaedigung.quelle.erlassNr}), ${e.parteientschaedigung.quelle.artikel}`, 'Parteientschädigungs-Tarif', e.parteientschaedigung.quelle.quelleUrl),
   ];
@@ -931,16 +1041,48 @@ export const VERFAHRENSAUSGAENGE: { wert: Verfahrensausgang; label: string }[] =
   { wert: 'billigkeit', label: 'Billigkeitsverteilung (Art. 107)' },
 ];
 
+const VERFAHRENSAUSGAENGE_BGG: typeof VERFAHRENSAUSGAENGE = [
+  { wert: 'quote', label: 'Obsiegen nach Quote (Art. 66, 68 BGG)' },
+  { wert: 'anerkennung', label: 'Gegenpartei anerkennt (sie unterliegt)' },
+  { wert: 'rueckzug', label: 'Rückzug / Nichteintreten (beschwerdeführende Partei unterliegt)' },
+  { wert: 'vergleich', label: 'Vergleich (Art. 66 Abs. 2 BGG)' },
+  { wert: 'billigkeit', label: 'Andere Verteilung nach den Umständen (Art. 66 Abs. 1 BGG)' },
+];
+
+export const verfahrensausgaenge = (instanz: Instanz): typeof VERFAHRENSAUSGAENGE =>
+  instanz === 'bundesgericht' ? VERFAHRENSAUSGAENGE_BGG : VERFAHRENSAUSGAENGE;
+
 export interface AusgangResolved {
-  /** Obsiegensquote 0..1 aus Sicht der klagenden Partei; null = Ermessen (nicht beziffert). */
+  /** Obsiegensquote 0..1 aus Sicht der klagenden (vor Bundesgericht: der beschwerdeführenden) Partei; null = Ermessen (nicht beziffert). */
   quote: number | null;
   norm: string;
   hinweis: string;
 }
 
+/** Das BGG kennt keine Fiktion des Unterliegens wie Art. 106 Abs. 1 Satz 2 ZPO und keinen Katalog wie Art. 107 ZPO:
+ *  Quote 1 und 0 folgen der Regel «unterliegende Partei» und sind als Annahme bezeichnet (§8). */
+function ausgangBgg(a: Verfahrensausgang, quoteManuell: number): AusgangResolved {
+  const abstand = 'Wird der Fall durch Abstandserklärung erledigt, kann das Bundesgericht ganz oder teilweise auf Gerichtskosten verzichten (Art. 66 Abs. 2 BGG).';
+  switch (a) {
+    case 'anerkennung':
+      return { quote: 1, norm: 'Art. 66 Abs. 1 und Art. 68 Abs. 2 BGG', hinweis: `Anerkennung: Gerechnet ist, dass die Gegenpartei als unterliegend gilt; eine eigene Regel dafür enthält das BGG nicht. ${abstand}` };
+    case 'rueckzug':
+      return { quote: 0, norm: 'Art. 66 Abs. 1 und Art. 68 Abs. 2 BGG', hinweis: `Rückzug oder Nichteintreten: Gerechnet ist, dass die beschwerdeführende Partei als unterliegend gilt; eine eigene Regel dafür enthält das BGG nicht. ${abstand}` };
+    case 'vergleich':
+      return { quote: null, norm: 'Art. 66 Abs. 2 BGG', hinweis: 'Vergleich: Das Bundesgericht kann ganz oder teilweise auf Gerichtskosten verzichten. Eine Regel, wer die übrigen Kosten trägt, enthält das BGG für den Vergleich nicht — kein berechenbarer Wert.' };
+    case 'billigkeit':
+      return { quote: null, norm: 'Art. 66 Abs. 1 BGG', hinweis: 'Andere Verteilung: Wenn die Umstände es rechtfertigen, kann das Bundesgericht die Gerichtskosten anders verteilen oder auf sie verzichten — kein berechenbarer Wert.' };
+    case 'quote':
+    default:
+      return { quote: Math.min(1, Math.max(0, quoteManuell)), norm: 'Art. 66 Abs. 1 und Art. 68 Abs. 1 BGG', hinweis: 'Verteilung nach dem Mass des Obsiegens (Obsiegensquote).' };
+  }
+}
+
 /** Bildet den Verfahrensausgang auf eine Obsiegensquote ab, soweit deterministisch
- *  (Art. 106 I). `quoteManuell` (0..1) gilt nur im Modus 'quote'. */
-export function verfahrensausgang(a: Verfahrensausgang, quoteManuell: number): AusgangResolved {
+ *  (Art. 106 I). `quoteManuell` (0..1) gilt nur im Modus 'quote'. Vor Bundesgericht
+ *  gleiche Quoten, Begründung nach Art. 66 und 68 BGG (RV-171). */
+export function verfahrensausgang(a: Verfahrensausgang, quoteManuell: number, instanz: Instanz = 'erstinstanz'): AusgangResolved {
+  if (instanz === 'bundesgericht') return ausgangBgg(a, quoteManuell);
   switch (a) {
     case 'anerkennung':
       return { quote: 1, norm: 'Art. 106 Abs. 1 ZPO', hinweis: 'Klageanerkennung: die beklagte Partei gilt als unterliegend (volles Obsiegen der klagenden Partei). Billigkeitskorrektur nach Art. 107 Abs. 1 lit. b vorbehalten.' };
@@ -964,6 +1106,19 @@ export const KOSTENVERTEILUNG_SONDERFAELLE: readonly string[] = [
   'Unnötige Prozesskosten trägt, wer sie verursacht hat — auch eine obsiegende Partei oder ein Dritter (Art. 108 ZPO).',
   'Bei einem Vergleich gilt die vereinbarte Kostenregelung; fehlt sie, wird nach Art. 106–108 ZPO verteilt (Art. 109 ZPO).',
 ];
+
+/** Dasselbe vor Bundesgericht (Art. 66–68 BGG). */
+const KOSTENVERTEILUNG_SONDERFAELLE_BGG: readonly string[] = [
+  'Mehrere Personen tragen gemeinsam auferlegte Gerichtskosten zu gleichen Teilen und haften solidarisch, wenn nichts anderes bestimmt ist (Art. 66 Abs. 5 BGG); für die Parteientschädigung gilt das sinngemäss (Art. 68 Abs. 4 BGG).',
+  'Wenn die Umstände es rechtfertigen, kann das Bundesgericht die Gerichtskosten anders verteilen oder auf sie verzichten (Art. 66 Abs. 1 BGG).',
+  'Unnötige Kosten hat zu bezahlen, wer sie verursacht (Art. 66 Abs. 3 BGG, Art. 68 Abs. 4 BGG).',
+  'Bei Abstandserklärung oder Vergleich kann das Bundesgericht ganz oder teilweise auf Gerichtskosten verzichten (Art. 66 Abs. 2 BGG).',
+  'Ändert das Bundesgericht den angefochtenen Entscheid, kann es die Kosten der Vorinstanz anders verteilen (Art. 67 BGG); die Parteientschädigung der Vorinstanz bestätigt, ändert oder hebt es je nach Ausgang auf (Art. 68 Abs. 5 BGG).',
+  'Wird die Sache gegenstandslos, entscheidet das Gericht über die Kosten nach der Sachlage vor dem Erledigungsgrund (Art. 72 BZP, sinngemäss nach Art. 71 BGG).',
+];
+
+export const kostenverteilungSonderfaelle = (instanz: Instanz): readonly string[] =>
+  instanz === 'bundesgericht' ? KOSTENVERTEILUNG_SONDERFAELLE_BGG : KOSTENVERTEILUNG_SONDERFAELLE;
 
 /** Interkantonaler Vergleich: dieselbe Konstellation über ALLE 26 Kantone
  *  (Auftrag David — Vergleichstabelle «was kostet es anderswo»). */
