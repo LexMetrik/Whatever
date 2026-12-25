@@ -57,14 +57,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-33', text: 'Bestimmung der Schlichtungsbehörde doppelt vorhanden, die beiden Fassungen weichen voneinander ab.' },
     { fb: 'RV-79', text: 'Zwischenentscheide: Rechtsmittel als «zulässig» ausgewiesen, obwohl Art. 92/93 BGG es einschränken.' },
   ],
-  'schkg-fristen': [
-    { fb: 'RV-63', text: 'Monats- und Jahresfristen: die Kachel «Fristbeginn» zeigt bei Ferienzustellung den letzten Ferientag statt des Fristbeginns.' },
-  ],
-  erbteilung: [
-    { fb: 'RV-08', text: 'Stammesteilung über mehrere Generationen fehlt; Hinweis zu Art. 457 Abs. 3 ZGB nur bedingt.' },
-    { fb: 'RV-29', text: 'Weitere offene Befunde der Erbteilung aus der Rechtslogik-Prüfung.' },
-    { fb: 'RV-38', text: 'Überschuldeter Nachlass: negative Erb- und Pflichtteile ohne Warnung und ohne Hinweis auf die Ausschlagung (Art. 566 ZGB).' },
-  ],
   // Der Rechner zeigt den Eintrag nur bei betroffenen Eingaben (VerjaehrungForm, `rv182`).
   verjaehrung: [
     { fb: 'RV-182', text: 'Fristbeginn vor dem 1.1.2020 mit Unterbrechung oder Stillstand: Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet und kann deshalb zu früh sein; das Ende mit ihnen fehlt (Art. 49 SchlT ZGB).' },

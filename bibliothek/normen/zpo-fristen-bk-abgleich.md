@@ -316,6 +316,9 @@ Der Rechner rechnet hier nicht, er informiert (Rechenweg-Schritt
 - Engine: Ereignis in Periode → dies a quo = Periodenende, gleichbezeichneter
   Tag ab dort (`fristenEngine.ts:113–117`); Rechenweg legt die
   Art.-146-Begründung offen (`zpoFristen.ts:147`).
+- Anzeige seit 25.12.2026 (RV-63): Fristbeginn = erster Tag nach dem
+  Stillstand; BGE 138 III 610 E. 2.8 zählt ab diesem Tag (16.8. → 16.9.),
+  der Rechner nennt dieses spätere Datum im Hinweis.
 - Sonde 5: Zustellung 20.12.2024 + 3 Monate → dies a quo 2.1.2025, Ende
   2.4.2025 ✓ (BK-Beispiel «2. April»).
 - **Verdikt: Engine korrekt im Sinne der BK-/KuKo-Linie**; der Punkt ist in

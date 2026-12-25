@@ -285,7 +285,7 @@ export function useLeserV3Modell({ ebene: routenSegment, schluessel }: { ebene: 
   // (die Rolle unterscheidet, nicht `imPane` — B1-Falle). Quellensonde: `src/tests/leser-v3-adresse.test.ts`.
   // Im EINZELMODUS schreibt der Router (`einzelSprung`, `./sprungWege`): dort IST die Adresse der gezeigte Artikel.
   const einzelSprung = useEinzelSprung(basisPfad, !istSekundaer);
-  const planeSprung = useSprungZeitplan(); // ein neuer Sprung verwirft den laufenden (PE-B10-B03)
+  const planeSprung = useSprungZeitplan(jumpLockRef, loeseSpyNachlauf); // ein neuer Sprung verwirft den laufenden (PE-B10-B03)
   const springeZuArtikel = useCallback((token: string, behalteSuche?: boolean, ziffer?: string | null) => {
     if (!behalteSuche) { scrollVorSucheRef.current = null; setSuche(''); } // Landkarte: der Klick ins Feld ohne Treffer beendet die Suche nicht
     // B1: das Gliederungs-BLATT geht mit zu — Befund, Messreihe und die
@@ -329,7 +329,7 @@ export function useLeserV3Modell({ ebene: routenSegment, schluessel }: { ebene: 
       el.classList.add('lc-ziel-blink');
       window.setTimeout(() => el.classList.remove('lc-ziel-blink'), 2400);
     };
-    planeSprung(scrolle, () => { scrolle(); jumpLockRef.current = false; loeseSpyNachlauf(); });
+    planeSprung(scrolle);
     // Deps byte-gleich zur Ist-Hülle (Setter/Refs sind stabil, Herleitung dort); neu nur die zwei Sprung-Hilfen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sektionen, basisPfad, istSekundaer, imPane, wurzel, einzelSprung, planeSprung, gliederung.knoten, gliederung.umhaengPraefix]);
@@ -379,7 +379,7 @@ export function useLeserV3Modell({ ebene: routenSegment, schluessel }: { ebene: 
   } = useSuchTreffer({
     erlassKey: erlass?.key ?? null, eintraege, struktur, sucheTrim, sucheFeldLeer, sektionen, aktivIds,
     internRefs, aktArtikel, offen, setOffen, imPane, wurzel, bereich: suchBereich, markenAus,
-    einzelSprung: einzelSprung.navigiere, // Einzelmodus: der Fundstellen-Sprung wechselt den Artikel (PE-C3-B02)
+    planeSprung, einzelSprung: einzelSprung.navigiere, // Einzelmodus: der Fundstellen-Sprung wechselt den Artikel (PE-C3-B02)
   });
 
   // «↑ Anfang» — genau EIN Knopf pro Seite (Pos. 15). Bezugsraum ist derselbe,

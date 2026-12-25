@@ -119,7 +119,10 @@ test('Suche aus der Sammlung füllt DENSELBEN Reiter — kein zweiter, die Zahl 
   await warteAufSuchindex(page)
   await feld.press('Enter')
   await expect(page).toHaveURL(/\/gesetze\/bund\/OR#art-257_d$/)
-  // Genau EIN Reiter — der leere ist gefüllt, nicht verdoppelt.
+  // Genau EIN Reiter — der leere ist gefüllt, nicht verdoppelt. Die Adresse wechselt VOR dem
+  // Effekt, der den Reiter schreibt (Zettel #1481: gelesen wurde noch «/»), darum erst auf
+  // den geschriebenen Reiter warten, dann zählen.
+  await expect.poll(() => tabs(page)).toContainEqual(expect.stringContaining('/gesetze/bund/OR'))
   const t = await tabs(page)
   expect(t.length).toBe(1)
   expect(t[0]).toContain('/gesetze/bund/OR')

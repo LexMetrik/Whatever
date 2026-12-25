@@ -143,10 +143,11 @@ describe('WARNHINWEIS · echte Seiten (Vorgabewerte tragen schon ein Ergebnis)',
     <LocaleProvider><MemoryRouter initialEntries={[pfad]}><C /></MemoryRouter></LocaleProvider>);
 
   // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): RV-06, RV-33, RV-40 und RV-44 sind an Mietrecht und
-  // Kündigung behoben; den Beleg «echte Seite zeigt ihre Fehler» trägt jetzt die Erbteilung.
-  it('Erbteilung zeigt ihre Fehler; Mietrecht, Kündigung (B+C), Tagerechner und Verjährung (ohne Eintrag) nicht', () => {
-    const erb = seite(RechnerErbteilung, '/rechner/erbteilung');
-    for (const { fb } of BEKANNTE_FEHLER.erbteilung) expect(erb).toContain(`(${fb})`);
+  // Kündigung behoben. Keine Seite trägt mehr einen Eintrag am Vorgabe-Ergebnis; dass eine echte Seite
+  // Einträge am Ergebnis zeigt, belegt der Rahmen eines Werkzeugs mit Eintrag um den Mietrechner.
+  it('echte Seite zeigt Einträge ihres Rahmens; Mietrecht, Kündigung (B+C), Tagerechner und Verjährung (ohne Eintrag) nicht', () => {
+    const gerahmt = seite(() => <BekannteFehlerRahmen werkzeug={WERKZEUGE[0]}><RechnerMietrecht /></BekannteFehlerRahmen>, '/rechner/mietrecht');
+    for (const { fb } of BEKANNTE_FEHLER[WERKZEUGE[0]]) expect(gerahmt).toContain(`(${fb})`);
     const miete = seite(RechnerMietrecht, '/rechner/mietrecht');
     expect(miete).toContain('id="lc-ergebnis');
     expect(miete).not.toContain(BEKANNTER_FEHLER_TITEL);
@@ -160,11 +161,12 @@ describe('WARNHINWEIS · echte Seiten (Vorgabewerte tragen schon ein Ergebnis)',
     expect(verj).not.toContain(BEKANNTER_FEHLER_TITEL);
   });
 
-  it('Verzugszins, Inkasso-Strecke und Teuerung rechnen und tragen keinen Hinweis mehr (RV-29, RV-80 behoben)', () => {
+  it('Verzugszins, Inkasso-Strecke, Teuerung und Erbteilung rechnen und tragen keinen Hinweis mehr (RV-08, RV-29, RV-38, RV-80 behoben)', () => {
     for (const [C, pfad] of [
       [RechnerVerzugszins, '/rechner/verzugszins'],
       [RechnerInkassoStrecke, '/rechner/inkasso-strecke'],
       [RechnerTeuerung, '/rechner/teuerung'],
+      [RechnerErbteilung, '/rechner/erbteilung'],
     ] as const) {
       const html = seite(C, pfad);
       expect(html, pfad).toContain('id="lc-ergebnis');

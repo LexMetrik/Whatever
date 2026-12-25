@@ -3,7 +3,7 @@ import { NormText } from '../NormText';
 import { ErgebnisBlock } from '../ErgebnisBlock';
 import { useState } from 'react';
 import { BetragsFeld } from '../BetragsFeld';
-import type { ErbteilungInput, Zivilstand, Gueterstand, ErbteilungErgebnis } from '../../types/erbrecht';
+import type { ErbteilungInput, Zivilstand, Gueterstand, ErbteilungErgebnis, Elternpaar, Seitenlinie, Stamm } from '../../types/erbrecht';
 import { berechneErbteilung } from '../../lib/erbteilung';
 import { fmtB, zahl, istNull } from '../../lib/bruch';
 import { chf as fmtCHF } from '../../lib/vorlagen/datum';
@@ -37,22 +37,179 @@ const GUETERSTAENDE: { code: Gueterstand; label: string }[] = [
   { code: 'guetertrennung', label: 'Gütertrennung' },
   { code: 'guetergemeinschaft', label: 'Gütergemeinschaft' },
 ];
+// Eingetragene Partnerschaft: Von Gesetzes wegen behält jede Person ihr Vermögen (Art. 18, 25 PartG).
+const PARTNERSCHAFT_VERMOEGEN: typeof GUETERSTAENDE = [
+  { code: 'guetertrennung', label: 'eigenes Vermögen (gesetzliche Regel)' },
+  { code: 'errungenschaftsbeteiligung', label: 'Teilung wie Errungenschaftsbeteiligung (nur mit Vermögensvertrag)' },
+];
+const gesetzlicherGueterstand = (z: Zivilstand): Gueterstand =>
+  z === 'eingetragene_partnerschaft' ? 'guetertrennung' : 'errungenschaftsbeteiligung';
 
 type ElternStatus = 'lebt' | 'vorverstorben_mit' | 'vorverstorben_ohne' | 'keine_angabe';
 
 const ELTERN_OPTIONEN: { code: ElternStatus; label: string }[] = [
   { code: 'keine_angabe', label: '– keine Angabe / nicht vorhanden –' },
   { code: 'lebt', label: 'lebt' },
-  { code: 'vorverstorben_mit', label: 'vorverstorben, hat Nachkommen (Geschwister des Erblassers)' },
-  { code: 'vorverstorben_ohne', label: 'vorverstorben, ohne Nachkommen' },
+  { code: 'vorverstorben_mit', label: 'vorverstorben, mit weiteren lebenden Nachkommen' },
+  { code: 'vorverstorben_ohne', label: 'vorverstorben, ohne weitere lebende Nachkommen' },
 ];
 
+// Elternpaar (Eltern oder Grosseltern einer Seite) samt seinen Kindern, soweit
+// sie an die Stelle eines vorverstorbenen Teils treten (Art. 458/459 Abs. 3 ZGB).
+type PaarStand = { vater: ElternStatus; mutter: ElternStatus; kinder: Seitenlinie };
+type LinienFeld = { feld: keyof Seitenlinie; label: string };
+type PaarTexte = { vater: string; mutter: string } & Record<keyof Seitenlinie, string>;
+
+const ELTERN_TEXTE: PaarTexte = {
+  vater: 'Vater', mutter: 'Mutter', voll: 'Vollgeschwister',
+  halbVater: 'Halbgeschwister väterlicherseits', halbMutter: 'Halbgeschwister mütterlicherseits',
+};
+const grosselternTexte = (seite: string): PaarTexte => ({
+  vater: `Grossvater ${seite}`, mutter: `Grossmutter ${seite}`,
+  voll: `Onkel/Tanten ${seite} (Kinder beider Grosseltern)`,
+  halbVater: `Onkel/Tanten ${seite} (nur vom Grossvater)`,
+  halbMutter: `Onkel/Tanten ${seite} (nur von der Grossmutter)`,
+});
+const GROSSELTERN_V_TEXTE = grosselternTexte('väterlicherseits');
+const GROSSELTERN_M_TEXTE = grosselternTexte('mütterlicherseits');
+const PAAR_LEER: PaarStand = { vater: 'keine_angabe', mutter: 'keine_angabe', kinder: {} };
+
+/** Nur Linien, die erben können: Gemeinsame Kinder sind Nachkommen beider Teile. */
+function linienFelder({ vater, mutter }: PaarStand, t: PaarTexte): LinienFeld[] {
+  const mit = (e: ElternStatus) => e === 'vorverstorben_mit';
+  const kannStamm = (e: ElternStatus) => mit(e) || e === 'lebt';
+  return [
+    ...((mit(vater) || mit(mutter)) && kannStamm(vater) && kannStamm(mutter) ? [{ feld: 'voll', label: t.voll } as const] : []),
+    ...(mit(vater) ? [{ feld: 'halbVater', label: t.halbVater } as const] : []),
+    ...(mit(mutter) ? [{ feld: 'halbMutter', label: t.halbMutter } as const] : []),
+  ];
+}
+
+const elternteil = (e: ElternStatus) =>
+  e === 'keine_angabe' ? undefined : { lebt: e === 'lebt', stammNachkommen: e === 'vorverstorben_mit' };
+
+/** Engine-Eingabe eines Paares; ausgeblendete Linien gelangen nicht ins Ergebnis. */
+const alsElternpaar = (p: PaarStand): Elternpaar => ({
+  vater: elternteil(p.vater), mutter: elternteil(p.mutter),
+  kinder: Object.fromEntries(linienFelder(p, ELTERN_TEXTE).map(({ feld }) => [feld, p.kinder[feld]])),
+});
+/** Kein lebender Teil und keine Nachkommen: Die nächste Parentel ist berufen. */
+const paarLeer = (p: PaarStand) => [p.vater, p.mutter].every((e) => e === 'keine_angabe' || e === 'vorverstorben_ohne');
+
+const MAX_PERSONEN = 30;
+const MAX_STUFEN = 5;
+const istAnzahl = (n: unknown): boolean => Number.isInteger(n) && (n as number) >= 0;
+const anzahlOk = (n: unknown): boolean => istAnzahl(n) && (n as number) <= MAX_PERSONEN;
+const stammOk = (s: Stamm): boolean => anzahlOk(s.lebend) && (s.vorverstorben ?? []).every(stammOk);
+
+const stammText = (s: Stamm): string =>
+  `${s.lebend} lebend` + (s.vorverstorben ?? []).map((u, i) => `, Nr. ${s.lebend + i + 1} vorverstorben (Kinder: ${stammText(u)})`).join('');
+const paarText = (p: PaarStand, t: PaarTexte): Record<string, string> => ({
+  ...(p.vater !== 'keine_angabe' ? { [t.vater]: ELTERN_OPTIONEN.find((o) => o.code === p.vater)!.label } : {}),
+  ...(p.mutter !== 'keine_angabe' ? { [t.mutter]: ELTERN_OPTIONEN.find((o) => o.code === p.mutter)!.label } : {}),
+  ...Object.fromEntries(linienFelder(p, t).flatMap(({ feld, label }) => (p.kinder[feld] ? [[label, stammText(p.kinder[feld])]] : []))),
+});
+
+// Permalink-Wächter: Tiefe und Breite begrenzt; zu hohe Kopfzahlen meldet das Formular.
+const istStamm = (v: unknown, tiefe = 0): v is Stamm => {
+  const s = v as Stamm | null;
+  return !!s && typeof s === 'object' && istAnzahl(s.lebend)
+    && (s.vorverstorben === undefined || (tiefe < MAX_STUFEN && istStammListe(s.vorverstorben, tiefe + 1)));
+};
+const istStammListe = (v: unknown, tiefe = 0): v is Stamm[] =>
+  Array.isArray(v) && v.length <= MAX_PERSONEN && v.every((s) => istStamm(s, tiefe));
+const istSeitenlinie = (v: unknown): v is Seitenlinie =>
+  !!v && typeof v === 'object' && !Array.isArray(v)
+  && Object.entries(v).every(([k, s]) => ['voll', 'halbVater', 'halbMutter'].includes(k) && istStamm(s));
+const istPaarStand = (v: unknown): v is PaarStand => {
+  const p = v as PaarStand | null;
+  return !!p && typeof p === 'object' && istElternStatus(p.vater) && istElternStatus(p.mutter) && istSeitenlinie(p.kinder);
+};
+const istElternStatus = einerVon('lebt', 'vorverstorben_mit', 'vorverstorben_ohne', 'keine_angabe');
+/** Links aus der Zeit vor der Stammes-Rekursion tragen `enkel` statt `lebend`. */
+const alsStamm = (s: Stamm | { enkel: number }): Stamm => ('enkel' in s ? { lebend: s.enkel } : s);
+
+/** Vorverstorbene Kinder einer Person, jedes mit seinen Nachkommen (rekursiv). */
+function StammListe({ staemme, onChange, lebend, element = 'Stamm', pfad = '', stufe = 0 }: {
+  staemme: readonly Stamm[]; onChange: (s: Stamm[]) => void; lebend: number; element?: string; pfad?: string; stufe?: number;
+}) {
+  const nummer = (i: number) => `${pfad}${lebend + i + 1}`;
+  return (
+    <ListenEditor
+      element={element}
+      eintraege={staemme}
+      className="space-y-2"
+      hoechstens={stufe < MAX_STUFEN ? MAX_PERSONEN : 0}
+      kopf={(_, i) => `Vorverstorbene Person ${nummer(i)}`}
+      onHinzufuegen={() => onChange([...staemme, { lebend: 1 }])}
+      onEntfernen={(i) => onChange(staemme.filter((_, j) => j !== i))}
+      kinder={(s, i) => (
+        <StammFelder stamm={s} name={`von Person ${nummer(i)}`} pfad={`${nummer(i)}.`} stufe={stufe + 1}
+          onChange={(neu) => onChange(staemme.map((x, j) => (j === i ? neu : x)))} />
+      )}
+    />
+  );
+}
+
+function StammFelder({ stamm, onChange, name, einheit = 'lebende Kinder', pfad = '', stufe = 0 }: {
+  stamm: Stamm; onChange: (s: Stamm) => void; name: string; einheit?: string; pfad?: string; stufe?: number;
+}) {
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center gap-2">
+        <input type="number" inputMode="numeric" min={0} max={MAX_PERSONEN} step={1} value={stamm.lebend}
+          aria-label={`${einheit} ${name}`} aria-invalid={!anzahlOk(stamm.lebend)}
+          onChange={(e) => onChange({ ...stamm, lebend: Number(e.target.value) })}
+          className={inputCls + ' w-24'} />
+        <span className="text-body-s text-ink-500">{einheit}</span>
+      </div>
+      {(stufe < MAX_STUFEN || !!stamm.vorverstorben?.length) && (
+        <StammListe staemme={stamm.vorverstorben ?? []} lebend={stamm.lebend} pfad={pfad} stufe={stufe}
+          element={pfad ? `vorverstorbenes Kind ${name}` : 'vorverstorbene Person mit Nachkommen'}
+          onChange={(v) => onChange({ lebend: stamm.lebend, ...(v.length ? { vorverstorben: v } : {}) })} />
+      )}
+    </div>
+  );
+}
+
+/** Zwei Statusfelder und die Linien, die an die Stelle Vorverstorbener treten. */
+function PaarFelder({ stand, onChange, texte }: { stand: PaarStand; onChange: (p: PaarStand) => void; texte: PaarTexte }) {
+  const pk = usePaneKlasse();
+  const raster = pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4');
+  const felder = linienFelder(stand, texte);
+  return (
+    <>
+      <div className={raster}>
+        {(['vater', 'mutter'] as const).map((teil) => (
+          <Field key={teil} label={texte[teil]}>
+            <select value={stand[teil]} onChange={(e) => onChange({ ...stand, [teil]: e.target.value as ElternStatus })} className={inputCls}>
+              {ELTERN_OPTIONEN.map((o) => <option key={o.code} value={o.code}>{o.label}</option>)}
+            </select>
+          </Field>
+        ))}
+      </div>
+      {felder.length > 0 && (
+        <div className={raster}>
+          {felder.map(({ feld, label }) => (
+            <Field key={feld} label={label}>
+              <div>
+                <StammFelder stamm={stand.kinder[feld] ?? { lebend: 0 }} name={label} einheit="lebend"
+                  onChange={(s) => onChange({ ...stand, kinder: { ...stand.kinder, [feld]: s } })} />
+              </div>
+            </Field>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
 
 // Permalink (FAHRPLAN-PRAXIS 1.3)
 type BetraegeLink = { eigengut: string; vorschlagE: string; vorschlagU: string; gesamtgut: string; vermoegen: string; direkt: string };
 type EtLink = {
   todesdatum: string; zivilstand: string; scheidung?: boolean; scheidung472?: boolean;
-  kinderLebend?: number; staemme?: { enkel: number }[]; vater?: string; mutter?: string;
+  kinderLebend?: number; staemme?: (Stamm | { enkel: number })[]; vater?: string; mutter?: string;
+  geschwister?: Seitenlinie; grosselternV?: PaarStand; grosselternM?: PaarStand;
   dritteParentel?: boolean; gueterrechtAn?: boolean; gueterstand?: string; betraege?: BetraegeLink;
 };
 const BETRAG_FELDER = ['eigengut', 'vorschlagE', 'vorschlagU', 'gesamtgut', 'vermoegen', 'direkt'] as const;
@@ -62,9 +219,12 @@ const ET_LINK_SPEC: PermalinkSpec<EtLink & Record<string, unknown>> = {
   scheidung: { p: 'sc', typ: 'bool' },
   scheidung472: { p: 's4', typ: 'bool' },
   kinderLebend: { p: 'kl', typ: 'num', gueltig: (n) => Number.isInteger(n) && n >= 0 && n <= 30 },
-  staemme: { p: 'st', typ: 'json', gueltig: (v): boolean => Array.isArray(v) && v.length <= 30 && v.every((e) => e && Number.isInteger((e as { enkel?: number }).enkel) && ((e as { enkel: number }).enkel) >= 0) },
-  vater: { p: 'va', typ: 'str', gueltig: einerVon('lebt', 'vorverstorben_mit', 'vorverstorben_ohne', 'keine_angabe') },
-  mutter: { p: 'mu', typ: 'str', gueltig: einerVon('lebt', 'vorverstorben_mit', 'vorverstorben_ohne', 'keine_angabe') },
+  staemme: { p: 'st', typ: 'json', gueltig: (v): boolean => Array.isArray(v) && istStammListe(v.map((e) => (e && typeof e === 'object' ? alsStamm(e) : e))) },
+  vater: { p: 'va', typ: 'str', gueltig: istElternStatus },
+  mutter: { p: 'mu', typ: 'str', gueltig: istElternStatus },
+  geschwister: { p: 'ge', typ: 'json', gueltig: istSeitenlinie },
+  grosselternV: { p: 'gv', typ: 'json', gueltig: istPaarStand },
+  grosselternM: { p: 'gm', typ: 'json', gueltig: istPaarStand },
   dritteParentel: { p: 'dp', typ: 'bool' },
   gueterrechtAn: { p: 'ga', typ: 'bool' },
   gueterstand: { p: 'gs', typ: 'str', gueltig: einerVon('errungenschaftsbeteiligung', 'guetertrennung', 'guetergemeinschaft') },
@@ -79,25 +239,39 @@ export function ErbteilungForm() {
   const [scheidung, setScheidung] = useState(ausLink.scheidung ?? false);
   const [scheidung472, setScheidung472] = useState(ausLink.scheidung472 ?? false);
   const [kinderLebend, setKinderLebend] = useState(ausLink.kinderLebend ?? 2);
-  const [staemme, setStaemme] = useState<{ enkel: number }[]>(ausLink.staemme ?? []);
-  const [vater, setVater] = useState<ElternStatus>((ausLink.vater as ElternStatus | undefined) ?? 'keine_angabe');
-  const [mutter, setMutter] = useState<ElternStatus>((ausLink.mutter as ElternStatus | undefined) ?? 'keine_angabe');
+  const [staemme, setStaemme] = useState<Stamm[]>(() => (ausLink.staemme ?? []).map(alsStamm));
+  const [eltern, setEltern] = useState<PaarStand>(() => ({
+    vater: (ausLink.vater as ElternStatus | undefined) ?? 'keine_angabe',
+    mutter: (ausLink.mutter as ElternStatus | undefined) ?? 'keine_angabe',
+    kinder: ausLink.geschwister ?? {},
+  }));
+  const [grosselternV, setGrosselternV] = useState<PaarStand>(ausLink.grosselternV ?? PAAR_LEER);
+  const [grosselternM, setGrosselternM] = useState<PaarStand>(ausLink.grosselternM ?? PAAR_LEER);
   const [dritteParentel, setDritteParentel] = useState(ausLink.dritteParentel ?? false);
   const [gueterrechtAn, setGueterrechtAn] = useState(ausLink.gueterrechtAn ?? false);
-  const [gueterstand, setGueterstand] = useState<Gueterstand>((ausLink.gueterstand as Gueterstand | undefined) ?? 'errungenschaftsbeteiligung');
+  const [gueterstand, setGueterstand] = useState<Gueterstand>(() => {
+    const z = (ausLink.zivilstand as Zivilstand | undefined) ?? 'verheiratet';
+    // Ohne geöffnete Vorstufe ist der Güterstand im Link nur die Vorgabe, keine Wahl.
+    const wahl = ausLink.gueterrechtAn ? (ausLink.gueterstand as Gueterstand | undefined) : undefined;
+    const moeglich = z !== 'eingetragene_partnerschaft' || PARTNERSCHAFT_VERMOEGEN.some((g) => g.code === wahl);
+    return wahl && moeglich ? wahl : gesetzlicherGueterstand(z);
+  });
   const [betraege, setBetraege] = useState<{ eigengut: string; vorschlagE: string; vorschlagU: string; gesamtgut: string; vermoegen: string; direkt: string }>(() => ({
     eigengut: '', vorschlagE: '', vorschlagU: '', gesamtgut: '', vermoegen: '', direkt: '',
     ...(ausLink.betraege ?? {}),
   }));
 
-  const elternteil = (s: ElternStatus) =>
-    s === 'keine_angabe' ? undefined : { lebt: s === 'lebt', stammNachkommen: s === 'vorverstorben_mit' };
   // Transiente Tipp-Zustände («-», «.») nie als NaN weiterreichen (Bug-Check 5.6.2026)
   // Bewusst lokal (B15/§1): plainer Number-Parse OHNE CH-Normalisierung
   // (Apostroph/Komma), leer/ungültig→undefined statt `vorlagen/datum.zahl`→null. Nicht mergen.
   const num = (s: string) => { const n = Number(s); return s.trim() === '' || !Number.isFinite(n) ? undefined : n; };
 
-  const hatErste = kinderLebend > 0 || staemme.some((s) => s.enkel > 0);
+  const erbt = (s: Stamm): boolean => s.lebend > 0 || (s.vorverstorben ?? []).some(erbt);
+  const hatErste = kinderLebend > 0 || staemme.some(erbt);
+  const dritteMoeglich = !hatErste && zivilstand === 'ledig' && paarLeer(eltern);
+  // Güterrecht nur, wenn beim Tod eine Ehe bestand.
+  const gueterrechtAktiv = gueterrechtAn && zivilstand !== 'ledig';
+  const elternInput = alsElternpaar(eltern);
 
   const input: ErbteilungInput = {
     todesdatum,
@@ -106,12 +280,16 @@ export function ErbteilungForm() {
     scheidung472Erfuellt: zivilstand !== 'ledig' && scheidung ? scheidung472 : undefined,
     kinderLebend,
     kinderVorverstorben: staemme.length ? staemme : undefined,
-    vater: elternteil(vater),
-    mutter: elternteil(mutter),
+    vater: elternInput.vater,
+    mutter: elternInput.mutter,
+    geschwister: elternInput.kinder,
     dritteParentelVorhanden: dritteParentel,
+    ...(dritteMoeglich && dritteParentel
+      ? { grosselternVaeterlich: alsElternpaar(grosselternV), grosselternMuetterlich: alsElternpaar(grosselternM) }
+      : {}),
     // Beträge: güterrechtliche Herleitung (Panel offen) hat Vorrang,
     // sonst zählt der direkt erfasste Nachlass; leer = nur Quoten.
-    ...(gueterrechtAn
+    ...(gueterrechtAktiv
       ? {
           gueterstand,
           eigengutErblasser: num(betraege.eigengut),
@@ -131,7 +309,10 @@ export function ErbteilungForm() {
   // nur >=0 geprueft, dieselbe Grenze wie die Permalink-Validierung (ET_LINK_SPEC.kinderLebend,
   // <= 30) fehlte hier. Ohne sie rendert die Tabelle ungeprueft z. B. 5000 Zeilen (§15).
   if (!Number.isInteger(kinderLebend) || kinderLebend < 0 || kinderLebend > 30) fehler.push('Anzahl lebender Kinder: ganze Zahl zwischen 0 und 30 (realistische Obergrenze).');
-  staemme.forEach((s, i) => { if (!Number.isInteger(s.enkel) || s.enkel < 0) fehler.push(`Stamm ${i + 1}: Anzahl Nachkommen als ganze Zahl ≥ 0.`); });
+  const linien = (p: PaarStand) => linienFelder(p, ELTERN_TEXTE).flatMap(({ feld }) => p.kinder[feld] ?? []);
+  if (![...staemme, ...(hatErste ? [] : linien(eltern)), ...(dritteMoeglich && dritteParentel ? [...linien(grosselternV), ...linien(grosselternM)] : [])].every(stammOk)) {
+    fehler.push(`Personen je Stamm: ganze Zahl zwischen 0 und ${MAX_PERSONEN}.`);
+  }
 
   let ergebnis: ErbteilungErgebnis | null = null;
   if (fehler.length === 0) {
@@ -143,10 +324,9 @@ export function ErbteilungForm() {
     'Zivilstand': ZIVILSTAENDE.find((z) => z.code === zivilstand)?.label ?? zivilstand,
     ...(zivilstand !== 'ledig' && scheidung ? { 'Scheidungsverfahren hängig': scheidung472 ? 'ja, Voraussetzungen Art. 472 ZGB erfüllt' : 'ja, Voraussetzungen Art. 472 ZGB nicht erfüllt' } : {}),
     'Lebende Kinder': String(kinderLebend),
-    ...(staemme.length ? { 'Stämme vorverstorbener Kinder': staemme.map((s, i) => `Stamm ${i + 1}: ${s.enkel} Nachkommen`).join('; ') } : {}),
-    ...(vater !== 'keine_angabe' ? { 'Vater': ELTERN_OPTIONEN.find((o) => o.code === vater)!.label } : {}),
-    ...(mutter !== 'keine_angabe' ? { 'Mutter': ELTERN_OPTIONEN.find((o) => o.code === mutter)!.label } : {}),
-    ...(dritteParentel ? { '3. Parentel vorhanden': 'ja' } : {}),
+    ...(staemme.length ? { 'Vorverstorbene Kinder': staemme.map((s, i) => `Nr. ${kinderLebend + i + 1} (Kinder: ${stammText(s)})`).join('; ') } : {}),
+    ...(hatErste ? {} : paarText(eltern, ELTERN_TEXTE)),
+    ...(dritteMoeglich && dritteParentel ? { '3. Parentel vorhanden': 'ja', ...paarText(grosselternV, GROSSELTERN_V_TEXTE), ...paarText(grosselternM, GROSSELTERN_M_TEXTE) } : {}),
     ...(ergebnis?.nachlassChf != null ? { 'Nachlass (CHF)': fmtCHF(ergebnis.nachlassChf) } : {}),
   };
 
@@ -179,17 +359,22 @@ export function ErbteilungForm() {
           <DatumsFeld value={todesdatum} onChange={(v) => setTodesdatum(v)} className={inputCls} />
         </Field>
         <Field label="Zivilstand des Erblassers" hint="Eingetragene Partner sind Ehegatten gleichgestellt (Art. 462 ZGB)">
-          <select value={zivilstand} onChange={(e) => setZivilstand(e.target.value as Zivilstand)} className={inputCls}>
+          <select value={zivilstand} onChange={(e) => {
+            const z = e.target.value as Zivilstand;
+            setZivilstand(z);
+            // Der Güterstand hängt am Zivilstand (Art. 181 ZGB, Art. 18 PartG).
+            if (gesetzlicherGueterstand(z) !== gesetzlicherGueterstand(zivilstand)) setGueterstand(gesetzlicherGueterstand(z));
+          }} className={inputCls}>
             {ZIVILSTAENDE.map((z) => <option key={z.code} value={z.code}>{z.label}</option>)}
           </select>
         </Field>
         <Field label="Nachlass (CHF)" optional
-          hint={gueterrechtAn
+          hint={gueterrechtAktiv
             ? 'Wird unten güterrechtlich hergeleitet – Direkteingabe ist deaktiviert'
-            : 'Leer = nur Quoten; mit Betrag werden Erb- und Pflichtteile in CHF ausgewiesen'}>
-          <input type="number" inputMode="decimal" min={0} value={betraege.direkt} disabled={gueterrechtAn}
+            : 'Nach Abzug der Schulden (Art. 474 ZGB); negativ = überschuldet. Leer = nur Quoten'}>
+          <input type="number" inputMode="text" value={betraege.direkt} disabled={gueterrechtAktiv}
             onChange={(e) => setBetraege((b) => ({ ...b, direkt: e.target.value }))}
-            placeholder="z. B. 500'000" className={inputCls + (gueterrechtAn ? ' lc-deaktiviert' : '')} />
+            placeholder="z. B. 500'000" className={inputCls + (gueterrechtAktiv ? ' lc-deaktiviert' : '')} />
         </Field>
       </div>
 
@@ -216,30 +401,11 @@ export function ErbteilungForm() {
                 die Zusammengehörigkeit. */}
             <input type="number" inputMode="decimal" min={0} max={30} step={1} value={kinderLebend} onChange={(e) => setKinderLebend(Number(e.target.value))} className={inputCls} aria-invalid={!Number.isInteger(kinderLebend) || kinderLebend < 0 || kinderLebend > 30} />
           </Field>
-          <Field label="Vorverstorbene Kinder mit Nachkommen (Stämme)" hint="Deren Nachkommen treten nach Stämmen ein (Art. 457 Abs. 3)">
+          <Field label="Vorverstorbene Kinder mit Nachkommen (Stämme)" hint="Deren Nachkommen treten in allen Graden nach Stämmen ein (Art. 457 Abs. 3)">
             {/* Der Wrapper-<div> bleibt: `Field` verknüpft nur ein natives
                 Einzel-Control, hier steht eine ganze Liste darin. */}
             <div>
-              {/* R2-F/F1-9: Repeater auf den geteilten ListenEditor. Die
-                  Stamm-Nummer trägt jetzt die Kopfzeile des Eintrags statt
-                  eines Inline-«Stamm N:»; das Zahlenfeld behält sie als
-                  aria-label, damit die Zuordnung vorgelesen bleibt. */}
-              <ListenEditor
-                element="Stamm"
-                eintraege={staemme}
-                className="space-y-2"
-                onHinzufuegen={() => setStaemme((arr) => [...arr, { enkel: 1 }])}
-                onEntfernen={(i) => setStaemme((arr) => arr.filter((_, j) => j !== i))}
-                kinder={(s, i) => (
-                  <div className="flex items-center gap-2">
-                    <input type="number" inputMode="decimal" min={0} step={1} value={s.enkel}
-                      aria-label={`Nachkommen Stamm ${i + 1}`}
-                      onChange={(e) => setStaemme((arr) => arr.map((x, j) => (j === i ? { enkel: Number(e.target.value) } : x)))}
-                      className={inputCls + ' w-24'} />
-                    <span className="text-body-s text-ink-500">Nachkommen</span>
-                  </div>
-                )}
-              />
+              <StammListe staemme={staemme} onChange={setStaemme} lebend={kinderLebend} />
             </div>
           </Field>
         </div>
@@ -249,26 +415,21 @@ export function ErbteilungForm() {
       {!hatErste && (
         <div className="space-y-3">
           <GruppenTitel><NormText text={`2. Parentel – elterlicher Stamm (Art. 458 ZGB)`} /></GruppenTitel>
-          <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
-            <Field label="Vater">
-              <select value={vater} onChange={(e) => setVater(e.target.value as ElternStatus)} className={inputCls}>
-                {ELTERN_OPTIONEN.map((o) => <option key={o.code} value={o.code}>{o.label}</option>)}
-              </select>
-            </Field>
-            <Field label="Mutter">
-              <select value={mutter} onChange={(e) => setMutter(e.target.value as ElternStatus)} className={inputCls}>
-                {ELTERN_OPTIONEN.map((o) => <option key={o.code} value={o.code}>{o.label}</option>)}
-              </select>
-            </Field>
-          </div>
-          {vater === 'keine_angabe' && mutter === 'keine_angabe' && zivilstand === 'ledig' && (
+          <PaarFelder stand={eltern} onChange={setEltern} texte={ELTERN_TEXTE} />
+          {dritteMoeglich && (
             <Checkbox checked={dritteParentel} onChange={setDritteParentel} label="3. Parentel vorhanden (Grosseltern oder deren Nachkommen, Art. 459 ZGB)" />
+          )}
+          {dritteMoeglich && dritteParentel && (
+            <>
+              <PaarFelder stand={grosselternV} onChange={setGrosselternV} texte={GROSSELTERN_V_TEXTE} />
+              <PaarFelder stand={grosselternM} onChange={setGrosselternM} texte={GROSSELTERN_M_TEXTE} />
+            </>
           )}
         </div>
       )}
 
       {/* Güterrechtliche Herleitung (optional) – übersteuert das Direktfeld oben */}
-      <div className="border border-line ">
+      {zivilstand !== 'ledig' && <div className="border border-line ">
         <button type="button" onClick={() => setGueterrechtAn(!gueterrechtAn)}
           className={`w-full flex items-center justify-between px-4 py-3 bg-surface hover:bg-brass-100 text-left ${gueterrechtAn ? '' : ''}`}>
           <span className="text-body-s font-medium text-ink-700">Güterrechtliche Vorstufe – Nachlass herleiten (optional)</span>
@@ -278,7 +439,7 @@ export function ErbteilungForm() {
           <div className="p-4 space-y-4">
             <Field label="Güterstand">
               <select value={gueterstand} onChange={(e) => setGueterstand(e.target.value as Gueterstand)} className={inputCls}>
-                {GUETERSTAENDE.map((s) => <option key={s.code} value={s.code}>{s.label}</option>)}
+                {(zivilstand === 'eingetragene_partnerschaft' ? PARTNERSCHAFT_VERMOEGEN : GUETERSTAENDE).map((s) => <option key={s.code} value={s.code}>{s.label}</option>)}
               </select>
             </Field>
             {gueterstand === 'errungenschaftsbeteiligung' && (
@@ -299,7 +460,7 @@ export function ErbteilungForm() {
             )}
           </div>
         )}
-      </div>
+      </div>}
 
       <FehlerBox fehler={fehler} />
 
@@ -320,7 +481,7 @@ export function ErbteilungForm() {
                 Zahlen, Aktenzeichen und Struktur-Etiketten — ein Satz ist
                 keines davon. `num` hängt darum jetzt am Wert. */}
             <EckdatenKachel num={nachlass != null} label="Nachlass"
-              wert={nachlass != null ? `CHF ${fmtCHF(nachlass)}` : 'nur Quoten (keine Beträge erfasst)'} />
+              wert={nachlass != null ? `CHF ${fmtCHF(nachlass)}${nachlass < 0 ? ' (überschuldet)' : ''}` : 'nur Quoten (keine Beträge erfasst)'} />
           </div>
 
           {/* QS-UI 8b (R4 Ziff. 2 / B1 «Verdikt zuerst»): Die ErgebnisAnzeige stand
@@ -351,7 +512,7 @@ export function ErbteilungForm() {
               <tbody>
                 {ergebnis.erben.map((e) => (
                   <tr key={e.bezeichnung} className="border-b border-line last:border-0">
-                    <td className="py-1.5 pr-3 text-ink-900">{e.bezeichnung}{e.anzahl ? ` – ${e.anzahl} Personen, je:` : ''}</td>
+                    <td className="py-1.5 pr-3 text-ink-900">{e.bezeichnung}{e.anzahl ? ` – ${e.anzahl === 1 ? '1 Person' : `${e.anzahl} Personen`}` : ''}</td>
                     <td className="py-1.5 pr-3 num text-ink-900">{fmtB(e.erbteil)}</td>
                     <td className="py-1.5 pr-3 num">{istNull(e.pflichtteil) ? <span className="text-ink-500">– kein PT</span> : <span className="text-ink-900">{fmtB(e.pflichtteil)}</span>}</td>
                     {e.erbteilChf != null && <td className="py-1.5 pr-3 num text-ink-700">{fmtCHF(e.erbteilChf)}</td>}
@@ -395,7 +556,11 @@ export function ErbteilungForm() {
           <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig}
             query={() => permalinkKodieren(ET_LINK_SPEC, {
               todesdatum, zivilstand, scheidung, scheidung472, kinderLebend, staemme,
-              vater, mutter, dritteParentel, gueterrechtAn, gueterstand, betraege,
+              vater: eltern.vater, mutter: eltern.mutter,
+              geschwister: Object.keys(eltern.kinder).length ? eltern.kinder : undefined,
+              grosselternV: grosselternV === PAAR_LEER ? undefined : grosselternV,
+              grosselternM: grosselternM === PAAR_LEER ? undefined : grosselternM,
+              dritteParentel, gueterrechtAn, gueterstand, betraege,
             })} />
         </ErgebnisBlock>
       )}
