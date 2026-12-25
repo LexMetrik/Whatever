@@ -16,6 +16,10 @@ function ggt(a: number, b: number): number {
 /** Erzeugt einen gekürzten Bruch. */
 export function br(z: number, n = 1): Bruch {
   if (n === 0) throw new Error('Nenner 0');
+  // Lieber abbrechen als einen gerundeten Bruch weiterreichen (> 2^53).
+  if (!Number.isSafeInteger(z) || !Number.isSafeInteger(n)) {
+    throw new Error('Die Quoten sind zu fein für eine exakte Bruchrechnung (zu viele Stämme mit verschiedener Kopfzahl).');
+  }
   if (n < 0) { z = -z; n = -n; }
   const t = ggt(z, n);
   return { z: z / t, n: n / t };
