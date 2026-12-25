@@ -31,7 +31,7 @@ vi.mock('../components/ErgebnisAnzeige', () => ({ ErgebnisAnzeige: (p: object) =
 vi.mock('../components/FristenKalender', () => ({ FristenKalender: (p: object) => <pre>{JSON.stringify(p)}</pre> }));
 vi.mock('../components/BegruendungSlot', () => ({ BegruendungSlot: (p: object) => <pre>{JSON.stringify(p)}</pre> }));
 vi.mock('../components/PdfExport', () => ({ PdfExportButton: (p: { config: unknown }) => <pre>{JSON.stringify(p.config)}</pre> }));
-vi.mock('../components/IcsExportButton', () => ({ IcsExportButton: (p: { query?: () => string }) => <pre>{JSON.stringify({ ...p, query: p.query?.() })}</pre> }));
+vi.mock('../components/IcsExportButton', () => ({ IcsExportButton: (p: { query?: () => string }) => <code>{JSON.stringify({ ...p, query: p.query?.() })}</code> }));
 
 const formular = (d: Dom) => [...d.querySelectorAll('.lc-rechner-spalten')].at(-1)!;
 const optional = (d: Dom) => [...formular(d).querySelectorAll('button')].find((b) => b.textContent!.trim().startsWith('Optionale Funktionen'));
@@ -53,7 +53,7 @@ async function rundreise(d: Dom, spur: string, einzeln: boolean): Promise<boolea
   const search = link(d);
   if (search === null) {
     expect(enden(d), spur).toEqual([]);
-    expect(formular(d).querySelector('pre'), spur).toBeNull();
+    expect(formular(d).querySelector('pre, code'), spur).toBeNull();
     return false;
   }
   const [soll, r, auf] = [stand(d), reiter(d), offen(d)];
@@ -141,7 +141,7 @@ describe('Feste Fälle der sechsten Gegenprüfung (Ereignis 7.3.2026)', () => {
 
 // ── Zufallsfolgen über alle Bedienelemente ────────────────────────────────────────────────────────
 const SEED = Number(process.env.FRISTEN_SEED ?? 20261225);
-const FOLGEN = Number(process.env.FRISTEN_FOLGEN ?? 2000);
+const FOLGEN = Number(process.env.FRISTEN_RUNDREISEN ?? 2000);
 const SCHRITTE = 6;
 function zufall(seed: number) { // mulberry32
   let a = seed;
@@ -195,7 +195,7 @@ describe('Zufallsfolgen', () => {
           const leer = felder('[placeholder="TT.MM.JJJJ"]').slice(1).filter((e) => !wert(e));
           if (an && leer.length && r() < 0.8) {
             const n = leer.length === 4 && r() < 0.3 ? 2 : leer.length;
-            for (let k = 0; k < n; k++) await setze(felder('[placeholder="TT.MM.JJJJ"]').slice(1).filter((e) => !wert(e))[0], ZEITRAUM[k]);
+            for (let k = 0; k < n; k++) await setze(felder('[placeholder="TT.MM.JJJJ"]').slice(1).filter((e) => !wert(e))[0], ZEITRAUM[k % 4]);
             spur.push(`${n} Daten`); zahl.zeitraum++;
           }
         } else if (w < 0.62 && felder('[placeholder="TT.MM.JJJJ"]').length) {
