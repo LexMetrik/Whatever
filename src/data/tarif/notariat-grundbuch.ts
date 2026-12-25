@@ -10,6 +10,7 @@
 // Promille-Staffeln sind MARGINAL kodiert (staffel_sockel_prozent, prozent=‰/10).
 
 import type { KantonCode, KantonalerTarif } from './typen';
+import type { TarifRegel } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
 const R = 'recherche' as const;
@@ -35,6 +36,18 @@ export const urOhneAmtlichenTarif = (): KantonalerTarif => ({
   hinweis: UR_OHNE_TARIF_HINWEIS,
   regel: { typ: 'formel_extern', hinweis: UR_OHNE_TARIF_HINWEIS },
 });
+
+/** SZ SRSZ 213.512 § 5 Abs. 1 Nr. 2: EINE Gebühr für Beurkundung und Eintragung eines
+ *  Grundpfandrechts. Eine Quelle für beurkundung.ts und grundbuch.ts (§5). */
+export const SZ_GRUNDPFAND_REGEL: TarifRegel = { typ: 'staffel_sockel_prozent', basisRundung: { schrittChf: 50000, richtung: 'auf' }, baender: [
+  { bisChf: 8000000, sockelChf: 0, abChf: 0, prozent: 0.09, maxChf: 10350 },
+  { bisChf: INF, sockelChf: 7200, abChf: 8000000, prozent: 0.045, maxChf: 10350 },
+] };
+
+/** JU RSJU 176.331 Art. 6 und 7: Lesart des Promillesatzes, gleich für Eigentum, Erbgang und Grundpfand (RV-99). */
+export const JU_LESART =
+  'Nach der gewählten Lesart ist der Promillesatz auf Franken gerechnet; nur Mindest- und Höchstbetrag stehen in Punkten (40 und 10’000 Punkte zu CHF 1.05, Punktwert nach RSJU 176.210.12, in Kraft seit 1.1.2025, laut LexFind am 25.12.2026 geltend). ' +
+  'Würde auch der Satz als Punkte gelesen, wäre die Gebühr 5 % höher.';
 
 // ─── 1. Notariat / Beurkundung Kaufvertrag (über Kaufpreis) ─────────────────
 export const NOTARIAT: Record<KantonCode, KantonalerTarif> = {
@@ -127,7 +140,7 @@ export const NOTARIAT: Record<KantonCode, KantonalerTarif> = {
     { bisChf: 50000000, sockelChf: 17375, abChf: 10000000, prozent: 0.05 },
     { bisChf: INF, sockelChf: 37375, abChf: 50000000, prozent: 0 },
   ] } },
-  VD: { kanton: 'VD', erlassName: 'Tarif des notaires (TNo)', erlassNr: 'BLV 178.11.2', artikel: 'Art. 14 al. 1', stand: '1.3.2016', verifiziert: R, quelleUrl: 'https://www.lexfind.ch/tolv/210344/fr', hinweis: 'Freies Notariat, Basistarif für Handänderungen mit sofortiger Ausführung (Art. 14 al. 1) mit Minimum CHF 300; Fassung in Kraft seit 1.3.2016, die Fortgeltung über den Abrufstand vom 11.11.2021 hinaus ist am Portal des Kantons Waadt noch nicht bestätigt.', regel: { typ: 'staffel_sockel_prozent', baender: [
+  VD: { kanton: 'VD', erlassName: 'Tarif des honoraires dus aux notaires pour des opérations ministérielles (TNo)', erlassNr: 'BLV 178.11.2', artikel: 'Art. 14 al. 1', stand: '1.3.2016', verifiziert: R, quelleUrl: 'https://www.lexfind.ch/tolv/210344/fr', hinweis: 'Freies Notariat, Basistarif für Handänderungen mit sofortiger Ausführung (Art. 14 al. 1) mit Minimum CHF 300; Fassung vom 1.3.2016, laut LexFind am 25.12.2026 geltend.', regel: { typ: 'staffel_sockel_prozent', baender: [
     { bisChf: 100000, sockelChf: 0, abChf: 0, prozent: 0.7, minChf: 300 },
     { bisChf: 300000, sockelChf: 700, abChf: 100000, prozent: 0.4 },
     { bisChf: 500000, sockelChf: 1500, abChf: 300000, prozent: 0.25 },
@@ -138,13 +151,13 @@ export const NOTARIAT: Record<KantonCode, KantonalerTarif> = {
     { bisChf: 20000000, sockelChf: 12625, abChf: 10000000, prozent: 0.05 },
     { bisChf: INF, sockelChf: 17625, abChf: 20000000, prozent: 0.025 },
   ] } },
-  VS: { kanton: 'VS', erlassName: 'Tarif des émoluments des notaires', erlassNr: 'RS 178.104', artikel: 'Art. 13 al. 1', stand: '1.1.2011', verifiziert: R, quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/178.104', hinweis: 'Freies Notariat, kumulative Staffel für den Grundstückkauf (Art. 11 al. 1 let. d ch. 1) mit Minimum CHF 200 und ohne Höchstbetrag, zuzüglich Mehrwertsteuer.', regel: { typ: 'staffel_sockel_prozent', baender: [
+  VS: { kanton: 'VS', erlassName: 'Règlement fixant le tarif des émoluments et des débours des notaires', erlassNr: 'RS 178.104', artikel: 'Art. 13 al. 1', stand: '1.1.2011', verifiziert: R, quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/178.104', hinweis: 'Freies Notariat, kumulative Staffel für den Grundstückkauf (Art. 11 al. 1 let. d ch. 1) mit Minimum CHF 200 und höchstens CHF 100’000 (Art. 50 LN, RS 178.1), zuzüglich Mehrwertsteuer.', regel: { typ: 'staffel_sockel_prozent', baender: [
     { bisChf: 5000, sockelChf: 200, abChf: 0, prozent: 0, minChf: 200 },
     { bisChf: 200000, sockelChf: 200, abChf: 5000, prozent: 0.5 },
     { bisChf: 500000, sockelChf: 1175, abChf: 200000, prozent: 0.4 },
     { bisChf: 1000000, sockelChf: 2375, abChf: 500000, prozent: 0.3 },
     { bisChf: 10000000, sockelChf: 3875, abChf: 1000000, prozent: 0.2 },
-    { bisChf: INF, sockelChf: 21875, abChf: 10000000, prozent: 0.1 },
+    { bisChf: INF, sockelChf: 21875, abChf: 10000000, prozent: 0.1, maxChf: 100000 }, // LN Art. 50 al. 1 (RS 178.1, Fassung 1.1.2024)
   ] } },
   NE: { kanton: 'NE', erlassName: 'Arrêté fixant le tarif des émoluments des notaires', erlassNr: 'RSN 166.31', artikel: 'Art. 14 ch. 54', stand: '13.5.2015', verifiziert: R, quelleUrl: 'https://rsn.ne.ch/DATA/program/books/RSN2015/20154/htm/16631.htm', hinweis: 'Freies Notariat, feste Pauschale je Preistranche für die Vente immobilière (Art. 14 ch. 54, Stand 13.5.2015), exkl. Mehrwertsteuer; die obere Grenze jeder Tranche gehört noch dazu, ab CHF 8’000’001 gilt CHF 10’000.', regel: { typ: 'staffel_inklusiv', baender: [
     { bisChf: 100000, chf: 800 }, { bisChf: 200000, chf: 1100 }, { bisChf: 300000, chf: 1400 }, { bisChf: 400000, chf: 1650 }, { bisChf: 500000, chf: 1900 },
@@ -171,7 +184,7 @@ export const NOTARIAT: Record<KantonCode, KantonalerTarif> = {
     { bisChf: 20000000, sockelChf: 21450, abChf: 10000000, prozent: 0.075 },
     { bisChf: INF, sockelChf: 28950, abChf: 20000000, prozent: 0.05 },
   ] } },
-  JU: { kanton: 'JU', erlassName: 'Décret fixant les émoluments des notaires', erlassNr: 'RSJU 189.61', artikel: 'Art. 9 al. 1', stand: '1.1.2005', verifiziert: R, quelleUrl: 'https://rsju.jura.ch/fr/viewdocument.html?idn=20029&id=37829&download=1', hinweis: 'Freies Notariat, degressive Staffel von 7‰ bis 0,5‰ mit Minimum CHF 200 und Höchstbetrag CHF 15’000 in Franken (Art. 9 al. 1).', regel: { typ: 'staffel_sockel_prozent', baender: [
+  JU: { kanton: 'JU', erlassName: 'Décret concernant les émoluments des notaires', erlassNr: 'RSJU 189.61', artikel: 'Art. 9 al. 1', stand: '1.1.2007', verifiziert: R, quelleUrl: 'https://rsju.jura.ch/fr/viewdocument.html?idn=20029&id=37829&download=1', hinweis: 'Freies Notariat, degressive Staffel von 7‰ bis 0,5‰ mit Minimum CHF 200 und Höchstbetrag CHF 15’000 in Franken (Art. 9 al. 1).', regel: { typ: 'staffel_sockel_prozent', baender: [
     { bisChf: 100000, sockelChf: 0, abChf: 0, prozent: 0.7, minChf: 200, maxChf: 15000 },
     { bisChf: 300000, sockelChf: 700, abChf: 100000, prozent: 0.5, maxChf: 15000 },
     { bisChf: 500000, sockelChf: 1700, abChf: 300000, prozent: 0.35, maxChf: 15000 },
@@ -214,18 +227,18 @@ export const GRUNDBUCH: Record<KantonCode, KantonalerTarif> = {
   GR: { kanton: 'GR', erlassName: 'Verordnung über die Gebühren der Grundbuchämter', erlassNr: 'BR 217.200', artikel: 'Art. 13 Abs. 1 lit. a', stand: '1.1.2025', verifiziert: R, quelleUrl: 'https://www.gr-lex.gr.ch/app/de/texts_of_law/217.200', regel: { typ: 'promille', promille: 1, minChf: 50, maxChf: 15000 } },
   AG: { kanton: 'AG', erlassName: 'Gesetz über die Grundbuchabgaben (GBAG)', erlassNr: 'SAR 725.100', artikel: '§ 4 Abs. 1, § 8 Abs. 1', stand: '1.1.2020', verifiziert: R, quelleUrl: 'https://gesetzessammlungen.ag.ch/app/de/texts_of_law/725.100', hinweis: 'Grundbuchabgabe (Gemengsteuer); ersetzt eine separate Handänderungssteuer. Solidarisch (§ 5). Die Summe, von der die Abgabe berechnet wird, ist auf jeweils Fr. 1’000 auf- oder abzurunden (§ 4 Abs. 1); bei genau Fr. x’500 ist die Rundungsrichtung nicht ausdrücklich geregelt, gerechnet wird aufwärts.', regel: { typ: 'promille', promille: 4, minChf: 100, basisRundung: { schrittChf: 1000, richtung: 'naechste' } } }, // GBAG § 4 Abs. 1: «auf jeweils Fr. 1'000 auf- oder abzurunden» (Gleichstand x'500: Annahme aufwärts)
   TG: { kanton: 'TG', erlassName: 'Gesetz über Gebühren der Grundbuchämter und Notariate (GGG)', erlassNr: 'RB 632.1', artikel: '§ 14 Abs. 2 Ziff. 1', stand: '1.1.2016', verifiziert: R, quelleUrl: 'https://www.rechtsbuch.tg.ch/app/de/texts_of_law/632.1', hinweis: 'Sonderfälle 1‰ (Erbgang/Ehegatten, max. 2’000).', regel: { typ: 'promille', promille: 4, minChf: 100, maxChf: 20000 } },
-  TI: { kanton: 'TI', erlassName: 'Legge sulle tasse e gli emolumenti del registro fondiario (LTORF)', erlassNr: 'RL 216.200', artikel: 'Art. 11 cpv. 1', stand: '1.1.2017', verifiziert: R, quelleUrl: 'https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181', hinweis: '11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12).', regel: { typ: 'staffel_voll_prozent', baender: [
+  TI: { kanton: 'TI', erlassName: 'Legge sulle tasse e gli emolumenti del registro fondiario (LTORF)', erlassNr: 'RL 216.200', artikel: 'Art. 11 cpv. 1', stand: '17.5.2024', verifiziert: R, quelleUrl: 'https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181', hinweis: '11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12). Ab 1.1.2027 gelten 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht.', regel: { typ: 'staffel_voll_prozent', baender: [
     { bisChf: 2000000, fixChf: 0, prozent: 1.1 },
     { bisChf: INF, fixChf: 0, prozent: 1.3 },
   ] } },
   VD: { kanton: 'VD', erlassName: 'Loi sur le registre foncier (LRF)', erlassNr: 'BLV 211.61', artikel: 'Art. 26', stand: '1.1.2018', verifiziert: R, quelleUrl: 'https://www.lexfind.ch/tolv/200292/fr', regel: { typ: 'promille', promille: 1.5, minChf: 100, maxChf: 20000 } },
   VS: { kanton: 'VS', erlassName: 'Ordonnance cantonale sur le registre foncier (OcRF)', erlassNr: 'RS 211.611', artikel: 'Art. 32 al. 2 let. a, al. 3 OcRF', stand: '1.10.2025', verifiziert: R, quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/211.611', hinweis: 'Eintragungsgebühr Grundeigentum: 2‰, mindestens 100 / höchstens 5’000 CHF (Deckel greift ab 2,5 Mio.); Bemessungsbasis auf den nächsten Tausender aufgerundet (al. 3). QS-GP 2.7.2026: min/max am amtlichen OcRF-PDF (lex.vs.ch/api/fr/versions/3515) verifiziert — vorher fälschlich 50/3000.', regel: { typ: 'promille', promille: 2, minChf: 100, maxChf: 5000, basisRundung: { schrittChf: 1000, richtung: 'auf' } } }, // OcRF Art. 32 al. 3: «arrondie au millier de francs supérieurs»
-  NE: { kanton: 'NE', erlassName: 'Loi sur l’émolument du registre foncier (LERF)', erlassNr: 'RSN 215.411.6', artikel: 'Art. 9 al. 2', stand: '1.8.2013', verifiziert: R, quelleUrl: 'https://rsn.ne.ch/DATA/program/books/RSN2016/20163/htm/2154116.htm', hinweis: '1,5‰ bis 800k, 0,8‰ auf Überschuss.', regel: { typ: 'staffel_sockel_prozent', baender: [
-    { bisChf: 800000, sockelChf: 0, abChf: 0, prozent: 0.15, minChf: 50 },
-    { bisChf: INF, sockelChf: 1200, abChf: 800000, prozent: 0.08 },
+  NE: { kanton: 'NE', erlassName: 'Loi sur l’émolument du registre foncier (LERF)', erlassNr: 'RSN 215.411.6', artikel: 'Art. 9 al. 2, Art. 3', stand: '1.1.2026', verifiziert: R, quelleUrl: 'https://rsn.ne.ch/DATA/program/books/rsne/pdf/2154116.pdf', hinweis: '1,5 ‰ bis CHF 800’000 und 0,8 ‰ auf dem Mehrbetrag, mindestens CHF 50 und höchstens CHF 40’000 (erreicht bei CHF 49,3 Mio.). Der Wert wird auf die nächsten CHF 1’000 aufgerundet, die Gebühr auf den nächsten ganzen Franken (Art. 3 al. 1 und 2). Je Grundstück kommen CHF 10 hinzu (Arrêté RSN 215.411.60 Art. 12 al. 1 let. b); sie sind nicht eingerechnet.', regel: { typ: 'staffel_sockel_prozent', basisRundung: { schrittChf: 1000, richtung: 'auf' }, ergebnisRundung: { schrittChf: 1, richtung: 'auf' }, baender: [
+    { bisChf: 800000, sockelChf: 0, abChf: 0, prozent: 0.15, minChf: 50, maxChf: 40000 },
+    { bisChf: INF, sockelChf: 1200, abChf: 800000, prozent: 0.08, minChf: 50, maxChf: 40000 }, // Höchstbetrag seit 1.1.2022 (FO 2021 Nr. 46)
   ] } },
-  GE: { kanton: 'GE', erlassName: 'Règlement émoluments registre foncier (REmORFDIT)', erlassNr: 'RSG E 1 50.06', artikel: 'Art. 3 al. 6', stand: '1.7.2011', verifiziert: R, quelleUrl: 'https://silgeneve.ch/legis/data/rsg_e1_50p06.htm', hinweis: '0,21 % (2,1‰), max. 40’000.', regel: { typ: 'promille', promille: 2.1, maxChf: 40000 } },
-  JU: { kanton: 'JU', erlassName: 'Décret fixant les émoluments du registre foncier', erlassNr: 'RSJU 176.331', artikel: 'Art. 6', stand: '1.1.2017 (Punktwert 1.1.2025)', verifiziert: R, quelleUrl: 'https://rsju.jura.ch/fr/viewdocument.html?idn=20021&id=37773&download=1', hinweis: '1,5‰; min. 40 / max. 10’000 Punkte × Punktwert CHF 1.05 (Stand 2025, jährlich indexiert) ≈ CHF 42 / 10’500.', regel: { typ: 'promille', promille: 1.5, minChf: 42, maxChf: 10500 } },
+  GE: { kanton: 'GE', erlassName: 'Règlement émoluments registre foncier (REmORFDIT)', erlassNr: 'RSG E 1 50.06', artikel: 'Art. 3 let. a, Art. 1 al. 5', stand: '24.4.2024', verifiziert: R, quelleUrl: 'https://silgeneve.ch/legis/data/rsg_e1_50p06.htm', hinweis: '0,21 % des Preises, höchstens CHF 40’000 je Vorgang. Der Betrag wird vor der Berechnung auf volle CHF 1’000 aufgerundet (Art. 1 al. 5).', regel: { typ: 'promille', promille: 2.1, maxChf: 40000, basisRundung: { schrittChf: 1000, richtung: 'auf' } } },
+  JU: { kanton: 'JU', erlassName: 'Décret fixant les émoluments du registre foncier', erlassNr: 'RSJU 176.331', artikel: 'Art. 6', stand: '1.1.2017 (Punktwert 1.1.2025)', verifiziert: R, quelleUrl: 'https://rsju.jura.ch/fr/viewdocument.html?idn=20021&id=37773&download=1', hinweis: `1,5 ‰, mindestens CHF 42 und höchstens CHF 10’500. ${JU_LESART}`, regel: { typ: 'promille', promille: 1.5, minChf: 42, maxChf: 10500 } },
 };
 
 // ─── 3. Grundpfand / Schuldbrief: Tabelle entfernt (RL-28, §5) ─────────────────
@@ -233,42 +246,56 @@ export const GRUNDBUCH: Record<KantonCode, KantonalerTarif> = {
 // und grundbuch.ts lesen aus dieser Datei).
 
 // ─── 4. Handänderungssteuer (über Kaufpreis) — kantonale/kommunale STEUER ────
-// `formel_extern` = keine separate Handänderungssteuer (klarer Hinweis).
+// Kantone ohne Steuer: fest CHF 0 (Marker: Erlass-Nr. und Artikel «—»).
 const keineSteuer = (kanton: KantonCode, erlassName: string, hinweis: string, quelleUrl = ''): KantonalerTarif =>
-  ({ kanton, erlassName, erlassNr: '—', artikel: '—', stand: '2026', verifiziert: R, quelleUrl, hinweis, regel: { typ: 'formel_extern', hinweis } });
+  ({ kanton, erlassName, erlassNr: '—', artikel: '—', stand: '2026', verifiziert: R, quelleUrl, hinweis, regel: { typ: 'fix', chf: 0 } });
 
 export const HANDAENDERUNGSSTEUER: Record<KantonCode, KantonalerTarif> = {
   ZH: keineSteuer('ZH', 'Keine Handänderungssteuer', 'ZH erhebt keine Handänderungssteuer (abgeschafft per 1.1.2005).'),
-  BE: { kanton: 'BE', erlassName: 'Gesetz über die Handänderungssteuer (HStG)', erlassNr: 'BSG 215.326.2', artikel: 'Art. 11 Abs. 1', stand: '1.4.2023', verifiziert: R, quelleUrl: 'https://www.belex.sites.be.ch/app/de/texts_of_law/215.326.2', hinweis: '1,8 % der Gegenleistung; Hauptwohnsitz-Befreiung erste CHF 800’000 (Art. 11a/11b).', regel: { typ: 'promille', promille: 18 } },
-  LU: { kanton: 'LU', erlassName: 'Handänderungssteuergesetz (HStG)', erlassNr: 'SRL Nr. 645', artikel: '§ 6', stand: '1.1.2025', verifiziert: R, quelleUrl: 'https://srl.lu.ch/app/de/texts_of_law/645', hinweis: '1,5 %; befreit sind — je selbständig — Rechtsgeschäfte zwischen Ehegatten/eingetragenen Partnern/Lebenspartnern und Verwandten in auf- und absteigender Linie (§ 3 Ziff. 2) sowie Rechtsgeschäfte mit einem Handänderungswert unter Fr. 20’000 (§ 3 Ziff. 6).', regel: { typ: 'promille', promille: 15 } },
+  BE: { kanton: 'BE', erlassName: 'Gesetz über die Handänderungssteuer (HStG)', erlassNr: 'BSG 215.326.2', artikel: 'Art. 11 Abs. 1 und 3', stand: '1.4.2023', verifiziert: R, quelleUrl: 'https://www.belex.sites.be.ch/app/de/texts_of_law/215.326.2', hinweis: '1,8 % der Gegenleistung; eine Steuer unter CHF 100 wird nicht erhoben (Art. 11 Abs. 3). Hauptwohnsitz-Befreiung erste CHF 800’000 (Art. 11a/11b).', regel: { typ: 'staffel_voll_prozent', baender: [
+    { bisChf: 5555.55, fixChf: 0, prozent: 0 }, // 5’555.55 × 1,8 % = 99.9999
+    { bisChf: INF, fixChf: 0, prozent: 1.8 },
+  ] } },
+  LU: { kanton: 'LU', erlassName: 'Handänderungssteuergesetz (HStG)', erlassNr: 'SRL Nr. 645', artikel: '§ 6, § 3 Ziff. 6', stand: '1.1.2025', verifiziert: R, quelleUrl: 'https://srl.lu.ch/app/de/texts_of_law/645', hinweis: '1,5 % des ganzen Handänderungswerts; unter CHF 20’000 ist das Geschäft steuerfrei (§ 3 Ziff. 6). Befreit sind auch Geschäfte zwischen Ehegatten, eingetragenen Partnern, Lebenspartnern nach mindestens zwei Jahren eheähnlicher Beziehung und Verwandten in auf- und absteigender Linie einschliesslich deren Partner (§ 3 Ziff. 2) sowie der Erbgang (§ 3 Ziff. 3).', regel: { typ: 'staffel_voll_prozent', baender: [
+    { bisChf: 19999.99, fixChf: 0, prozent: 0 }, // «weniger als Fr. 20 000»
+    { bisChf: INF, fixChf: 0, prozent: 1.5 },
+  ] } },
   UR: keineSteuer('UR', 'Keine Handänderungssteuer', 'UR erhebt keine Handänderungssteuer (stattdessen die Grundbuchgebühr 2‰).'),
-  SZ: { kanton: 'SZ', erlassName: 'Gesetz über die Handänderungssteuer', erlassNr: 'SRSZ 172.500', artikel: '§ 7', stand: '1.2.2007', verifiziert: R, quelleUrl: 'https://www.lexfind.ch/tolv/82040/de', hinweis: '1 % (durch die Gemeinde); Befreiungen § 5/§ 6 (Ehegatten/gerade Linie/Geschwister/Erbgang).', regel: { typ: 'promille', promille: 10 } },
-  OW: { kanton: 'OW', erlassName: 'Steuergesetz', erlassNr: 'GDB 641.4', artikel: 'Art. 162', stand: '1.1.2026', verifiziert: R, quelleUrl: 'https://gdb.ow.ch/app/de/texts_of_law/641.4', hinweis: '1,5 % (Käufer/Verkäufer solidarisch); Befreiung Erbgang/Ehegatten/gerade Linie (Art. 159).', regel: { typ: 'promille', promille: 15 } },
+  // SRSZ 172.500 ist per 1.1.2009 aufgehoben (LexFind 25.12.2026); ESTV, Geltende Steuern (Stand 1.1.2026), Ziff. 3.1.12: SZ kennt keine.
+  SZ: keineSteuer('SZ', 'Keine Handänderungssteuer', 'SZ erhebt seit dem 1.1.2009 keine Handänderungssteuer mehr; das Gesetz SRSZ 172.500 ist aufgehoben.', 'https://www.estv2.admin.ch/stp/ds/c-geltende-steuern-de.pdf'),
+  OW: { kanton: 'OW', erlassName: 'Steuergesetz', erlassNr: 'GDB 641.4', artikel: 'Art. 162, Art. 159 Abs. 1 lit. a', stand: '1.1.2026', verifiziert: R, quelleUrl: 'https://gdb.ow.ch/app/de/texts_of_law/641.4', hinweis: '1,5 % des ganzen Kaufpreises, von beiden Parteien solidarisch geschuldet, je zur Hälfte, wenn nichts anderes vereinbart ist (Art. 158 Abs. 1); unter CHF 5’000 ist die Veräusserung steuerfrei (Art. 159 Abs. 1 lit. a). Befreit sind auch Erbgang, Erbvorbezug und Schenkung sowie Geschäfte unter Ehegatten, Geschwistern und Verwandten in gerader Linie (Art. 159 Abs. 1 lit. b und c).', regel: { typ: 'staffel_voll_prozent', baender: [
+    { bisChf: 4999.99, fixChf: 0, prozent: 0 }, // «Kaufpreis unter Fr. 5 000.–»
+    { bisChf: INF, fixChf: 0, prozent: 1.5 },
+  ] } },
   NW: { kanton: 'NW', erlassName: 'Steuergesetz', erlassNr: 'NG 521.1', artikel: 'Art. 140', stand: '1.1.2026', verifiziert: R, quelleUrl: 'https://gesetze.nw.ch/app/de/texts_of_law/521.1', hinweis: '1 % des Handänderungswerts; Befreiung Eltern/Kinder/Ehegatten/Erbgang (Art. 139).', regel: { typ: 'promille', promille: 10 } },
   GL: keineSteuer('GL', 'Keine Handänderungssteuer', 'GL erhebt keine Handänderungssteuer (die 3,5‰-Grundbuchgebühr wirkt faktisch ersatzweise).'),
   ZG: keineSteuer('ZG', 'Keine Handänderungssteuer', 'ZG erhebt keine Handänderungssteuer (per Revision 2019 gestrichen).'),
   FR: { kanton: 'FR', erlassName: 'Loi sur les droits de mutation et les droits sur les gages immobiliers', erlassNr: 'RSF 635.1.1', artikel: 'Art. 21', stand: '1.3.2024', verifiziert: R, quelleUrl: 'https://bdlf.fr.ch/app/fr/texts_of_law/635.1.1', hinweis: '1,5 % kantonal + Gemeindezuschlag bis 100 % → effektiv bis 3,0 %; Erstwohnungs-Abzug Art. 19a.', regel: { typ: 'promille', promille: 15 } },
-  SO: { kanton: 'SO', erlassName: 'Steuergesetz (StG)', erlassNr: 'BGS 614.11', artikel: '§ 212', stand: '1.1.2025', verifiziert: R, quelleUrl: 'https://bgs.so.ch/app/de/texts_of_law/614.11', hinweis: '2,2 % (Ehegatten/eingetr. Partner/Nachkommen die Hälfte = 1,1 %); keine Eigenheim-Befreiung.', regel: { typ: 'promille', promille: 22 } },
+  SO: { kanton: 'SO', erlassName: 'Steuergesetz (StG)', erlassNr: 'BGS 614.11', artikel: '§ 212, § 207', stand: '1.1.2025', verifiziert: R, quelleUrl: 'https://bgs.so.ch/app/de/texts_of_law/614.11', hinweis: '2,2 %; beim Erwerb unter Ehegatten, eingetragenen Partnern und durch Nachkommen die Hälfte, also 1,1 % (§ 212). Steuerfrei sind der Erwerb als dauernd und ausschliesslich selbst genutztes Wohneigentum und der Erbgang (§ 207 Abs. 1 lit. a und g).', regel: { typ: 'promille', promille: 22 } },
   BS: { kanton: 'BS', erlassName: 'Handänderungssteuergesetz', erlassNr: 'SG 650.100', artikel: '§ 1 Abs. 2', stand: '1.7.2014', verifiziert: R, quelleUrl: 'https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/650.100', hinweis: '3 %; ermässigt 1,5 % bei ≥6 J selbstbewohnt / Ersatzbeschaffung (§ 4); Befreiung Nachkommen/Ehegatten/Erbteilung.', regel: { typ: 'promille', promille: 30 } },
   BL: { kanton: 'BL', erlassName: 'Steuergesetz (StG)', erlassNr: 'SGS 331', artikel: '§ 84 Abs. 1', stand: '1.1.2023', verifiziert: R, quelleUrl: 'https://bl.clex.ch/app/de/texts_of_law/331', hinweis: 'Je 1,25 % Veräusserer UND Erwerber = 2,5 % total; Erwerber CHF 0 bei selbstgenutztem Wohneigentum (§ 82 II).', regel: { typ: 'promille', promille: 25 } },
   SH: keineSteuer('SH', 'Keine Handänderungssteuer', 'SH erhebt keine Handänderungssteuer (nur Grundstückgewinnsteuer).', 'https://rechtsbuch.sh.ch/app/de/texts_of_law/641.100'),
   AR: { kanton: 'AR', erlassName: 'Steuergesetz', erlassNr: 'bGS 621.11', artikel: 'Art. 238', stand: '1.1.2025', verifiziert: R, quelleUrl: 'https://ar.clex.ch/app/de/texts_of_law/621.11', hinweis: '2 % (Gemeindesteuer; Gemeinden dürfen tiefer ansetzen); halber Satz 1 % Eltern→Nachkommen.', regel: { typ: 'promille', promille: 20 } },
   AI: { kanton: 'AI', erlassName: 'Steuergesetz', erlassNr: 'GS 640.000', artikel: 'Art. 119 Abs. 1', stand: '1.1.2024', verifiziert: R, quelleUrl: 'https://ai.clex.ch/app/de/texts_of_law/640.000', hinweis: '1 %; Befreiung u. a. unter Ehegatten (Art. 118).', regel: { typ: 'promille', promille: 10 } },
-  SG: { kanton: 'SG', erlassName: 'Steuergesetz', erlassNr: 'sGS 811.1', artikel: 'Art. 245', stand: '2026', verifiziert: R, quelleUrl: 'https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/811.1', hinweis: '1 % (Gemeindesteuer, kantonal einheitlich); reduziert 0,5 % (Eltern–Kinder/Geschwister Nachlassteilung); Befreiung Ehegatten (Art. 244).', regel: { typ: 'promille', promille: 10 } },
-  GR: { kanton: 'GR', erlassName: 'Gesetz über die Gemeinde- und Kirchensteuern (GKStG)', erlassNr: 'BR 720.200', artikel: 'Art. 12 Abs. 1', stand: '1.1.2025', verifiziert: R, quelleUrl: 'https://www.gr-lex.gr.ch/app/de/texts_of_law/720.200', hinweis: 'Reine GEMEINDESTEUER (Kanton erhebt keine), Gemeinde max. 2 % — konkreter Satz nur im kommunalen Gesetz; Befr. Erbgang/Schenkung/Ehegatten (Art. 9).', regel: { typ: 'rahmen', vonChf: 0, bisChf: 20000, hinweis: 'Gemeindesteuer 0–2 % (konkreter Satz kommunal).' } },
+  SG: { kanton: 'SG', erlassName: 'Steuergesetz', erlassNr: 'sGS 811.1', artikel: 'Art. 245', stand: '1.1.2026', verifiziert: R, quelleUrl: 'https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/811.1', hinweis: '1 % (Gemeindesteuer, kantonal einheitlich); reduziert 0,5 % (Eltern–Kinder/Geschwister Nachlassteilung); Befreiung Ehegatten (Art. 244).', regel: { typ: 'promille', promille: 10 } },
+  GR: { kanton: 'GR', erlassName: 'Gesetz über die Gemeinde- und Kirchensteuern (GKStG)', erlassNr: 'BR 720.200', artikel: 'Art. 12 Abs. 1', stand: '1.1.2025', verifiziert: R, quelleUrl: 'https://www.gr-lex.gr.ch/app/de/texts_of_law/720.200', hinweis: 'Reine Gemeindesteuer: Jede Gemeinde legt den Satz in ihrem Gesetz fest, höchstens 2 % des Verkehrswerts. Befreit sind unter anderem Erbgang, Schenkung und Geschäfte unter Ehegatten (Art. 9).', regel: { typ: 'staffel_rahmen', baender: [
+    { grenzeChf: INF, minChf: 0, maxProzent: 2, hinweis: 'Gemeindesteuer von 0 bis 2 % des Werts; den Satz bestimmt das Gesetz der Gemeinde.' },
+  ] } },
   AG: keineSteuer('AG', 'Keine separate Handänderungssteuer', 'AG erhebt keine separate Handänderungssteuer; abgedeckt durch die Grundbuchabgabe 4‰ (§ 8 GBAG, = Grundbuch-Posten).', 'https://gesetzessammlungen.ag.ch/app/de/texts_of_law/725.100'),
   TG: { kanton: 'TG', erlassName: 'Steuergesetz', erlassNr: 'RB 640.1', artikel: '§ 140 Abs. 1', stand: '1.1.2025', verifiziert: R, quelleUrl: 'https://www.rechtsbuch.tg.ch/app/de/texts_of_law/640.1', hinweis: '1 %; Befreiung Eltern–Nachkommen/Geschwister (§ 138).', regel: { typ: 'promille', promille: 10 } },
-  TI: keineSteuer('TI', 'Keine separate Handänderungssteuer', 'TI erhebt keine separate Handänderungssteuer; die Grundbuchgebühr (11‰/13‰, LTORF Art. 11) erfüllt die Funktion (= Grundbuch-Posten).', 'https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181'),
-  VD: { kanton: 'VD', erlassName: 'Loi sur les droits de mutation (LMSD)', erlassNr: 'BLV 648.11', artikel: 'Art. 10', stand: '2024', verifiziert: R, quelleUrl: 'https://www.lexfind.ch/tolv/106879/fr', hinweis: '2,2 % Kanton + Gemeindezuschlag bis 50 % → max. 3,3 %; kein Eigenheim-Rabatt; Befr. Ehegatten (Art. 3).', regel: { typ: 'promille', promille: 22 } },
-  VS: { kanton: 'VS', erlassName: 'Loi sur les droits de mutations (LDM)', erlassNr: 'RS 643.1', artikel: 'Art. 14 al. 1', stand: '1.1.2013', verifiziert: R, quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/643.1', hinweis: 'Pauschal-stufig 1 % (50k–500k) / 1,3 % (500k–1 Mio) / 1,5 % (>1 Mio) auf Gesamtwert + Gemeindezuschlag bis 50 %; Befr. gerade Linie/Ehegatten (Art. 18).', regel: { typ: 'staffel_voll_prozent', baender: [
+  TI: keineSteuer('TI', 'Keine separate Handänderungssteuer', 'TI erhebt keine separate Handänderungssteuer; die Grundbuchgebühr (11‰/13‰, ab 1.1.2027 12‰/15‰, LTORF Art. 11) erfüllt die Funktion (= Grundbuch-Posten).', 'https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181'),
+  VD: { kanton: 'VD', erlassName: 'Loi sur les droits de mutation (LMSD)', erlassNr: 'BLV 648.11', artikel: 'Art. 10', stand: '1.1.2025', verifiziert: R, quelleUrl: 'https://www.lexfind.ch/tol/20265/fr', hinweis: '2,2 % Kanton + Gemeindezuschlag bis 50 % → max. 3,3 %; kein Eigenheim-Rabatt; Befr. Ehegatten (Art. 3).', regel: { typ: 'promille', promille: 22 } },
+  VS: { kanton: 'VS', erlassName: 'Loi sur les droits de mutations (LDM)', erlassNr: 'RS 643.1', artikel: 'Art. 14 al. 1 et 2, Art. 18 al. 1 let. a', stand: '1.1.2013', verifiziert: R, quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/643.1', hinweis: 'CHF 20 für Werte bis CHF 50’000, darüber auf dem ganzen Wert 1 % (bis CHF 500’000), 1,3 % (bis CHF 1 Mio.) oder 1,5 %. Jeder Wert wird auf die nächsten CHF 100 aufgerundet (Art. 14 al. 2). Der Gemeindezuschlag von bis zu 50 % ist nicht gerechnet. Befreit sind Werte bis CHF 1’000 sowie Übertragungen in gerader Linie, unter Ehegatten und unter eingetragenen Partnern (Art. 18).', regel: { typ: 'staffel_voll_prozent', basisRundung: { schrittChf: 100, richtung: 'auf' }, baender: [
+    { bisChf: 1000, fixChf: 0, prozent: 0 },
+    { bisChf: 50000, fixChf: 20, prozent: 0 },
     { bisChf: 500000, fixChf: 0, prozent: 1 },
     { bisChf: 1000000, fixChf: 0, prozent: 1.3 },
     { bisChf: INF, fixChf: 0, prozent: 1.5 },
   ] } },
-  NE: { kanton: 'NE', erlassName: 'Loi sur les lods et droits de mutation immobilière (LDMI)', erlassNr: 'RSN 635.0', artikel: 'Art. 6', stand: '2024', verifiziert: R, quelleUrl: 'https://rsn.ne.ch/DATA/program/books/RSN2015/20155/htm/6350.htm', hinweis: '3,3 %; reduziert 2,2 % bei erster Selbstbewohnung (Art. 11); Befr. Erbgang/Ehegatten/gerade Linie (Art. 8).', regel: { typ: 'promille', promille: 33 } },
-  GE: { kanton: 'GE', erlassName: 'Loi sur les droits d’enregistrement (LDE)', erlassNr: 'RSG D 3 30', artikel: 'Art. 33', stand: '2024', verifiziert: R, quelleUrl: 'https://silgeneve.ch/legis/data/rsg_d3_30.htm', hinweis: '3 % (Käufer); Abzug CHF 15’000 bei eigenem Hauptwohnsitz, wenn Preis ≤ 1 Mio (Art. 8A).', regel: { typ: 'promille', promille: 30 } },
-  JU: { kanton: 'JU', erlassName: 'Loi sur les droits de mutation et les gages (LDMG)', erlassNr: 'RSJU 215.326.2', artikel: 'Art. 6', stand: '1.3.2024', verifiziert: R, quelleUrl: 'https://rsju.jura.ch/fr/viewdocument.html?idn=20037&id=33943&download=1', hinweis: '2,5 % (≤ 1 Mio); für den Teil über 1 Mio 3,2 % (marginal, «pour la part»); reduziert 1,5 % Nachkommen/Vorfahren (Art. 9); Befr. Ehegatten/Konkubinat (Art. 10).', regel: { typ: 'staffel_sockel_prozent', baender: [
-    { bisChf: 1000000, sockelChf: 0, abChf: 0, prozent: 2.5 },
+  NE: { kanton: 'NE', erlassName: 'Loi sur les lods et droits de mutation immobilière (LDMI)', erlassNr: 'RSN 635.0', artikel: 'Art. 6', stand: '1.1.2026', verifiziert: R, quelleUrl: 'https://rsn.ne.ch/DATA/program/books/rsne/pdf/6350.pdf', hinweis: '3,3 %; 2,2 % für einen dauerhaft selbst bewohnten Hauptwohnsitz (Art. 11) und beim Tausch auf dem Wert der getauschten Grundstücke (Art. 10). Befreit sind Erbgang sowie Geschäfte unter Ehegatten und in gerader Linie (Art. 8).', regel: { typ: 'promille', promille: 33 } },
+  GE: { kanton: 'GE', erlassName: 'Loi sur les droits d’enregistrement (LDE)', erlassNr: 'RSG D 3 30', artikel: 'Art. 33 und Art. 8', stand: '21.3.2026', verifiziert: R, quelleUrl: 'https://silgeneve.ch/legis/data/rsg_d3_30.htm', hinweis: '3 % (Käufer), mindestens CHF 2; der Wert zählt in Schritten von CHF 10, ein angefangener Schritt ganz (Art. 8). Bei eigenem Hauptwohnsitz sinkt die Steuer um CHF 15’000, wenn der Preis CHF 1 Mio. nicht übersteigt; beide Beträge werden jährlich der Teuerung angepasst (Art. 8A).', regel: { typ: 'promille', promille: 30, minChf: 2, basisRundung: { schrittChf: 10, richtung: 'auf' } } },
+  JU: { kanton: 'JU', erlassName: 'Loi sur les droits de mutation et les gages (LDMG)', erlassNr: 'RSJU 215.326.2', artikel: 'Art. 6', stand: '1.3.2024', verifiziert: R, quelleUrl: 'https://rsju.jura.ch/fr/viewdocument.html?idn=20037&id=33943&download=1', hinweis: '2,5 % (≤ 1 Mio), mindestens CHF 30; für den Teil über 1 Mio 3,2 % (marginal, «pour la part»); reduziert 1,5 % Nachkommen/Vorfahren (Art. 9); Befr. Ehegatten/Konkubinat (Art. 10).', regel: { typ: 'staffel_sockel_prozent', baender: [
+    { bisChf: 1000000, sockelChf: 0, abChf: 0, prozent: 2.5, minChf: 30 },
     { bisChf: INF, sockelChf: 25000, abChf: 1000000, prozent: 3.2 },
   ] } },
 };

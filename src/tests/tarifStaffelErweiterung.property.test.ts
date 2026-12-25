@@ -55,7 +55,9 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
     const o = r as { basisRundung?: unknown; ergebnisRundung?: unknown; streitwertFaktor?: unknown };
     // RV-21: der Richtpunkt (`interpoliert`, TG AnwT § 5 Abs. 2) ist ebenfalls eine RL-27-Option (je Band)
     const interpoliert = r.typ === 'staffel_rahmen' && r.baender.some((b) => b.interpoliert);
-    return interpoliert || o.basisRundung !== undefined || o.ergebnisRundung !== undefined || o.streitwertFaktor !== undefined;
+    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): RV-18-Rest, Prozentzuschlag auf die feste Obergrenze (SO, BL)
+    const zuschlag = r.typ === 'staffel_rahmen' && r.baender.some((b) => b.maxZuschlagProzent !== undefined);
+    return interpoliert || zuschlag || o.basisRundung !== undefined || o.ergebnisRundung !== undefined || o.streitwertFaktor !== undefined;
   };
   const OHNE_OPTION = KORPUS.filter((r) => !hatOption(r));
   /** Alle gesetzten Optionen einer Regel als Text (Teil des Inventars). */
@@ -67,6 +69,7 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
       o.ergebnisRundung && `ergebnis ${o.ergebnisRundung.richtung} ${o.ergebnisRundung.schrittChf}`,
       o.streitwertFaktor !== undefined && `faktor ${JSON.stringify(o.streitwertFaktor)}`,
       baender.length > 0 && `interpoliert bis ${baender.join('/')}`,
+      ...(r.typ === 'staffel_rahmen' ? r.baender.filter((b) => b.maxZuschlagProzent !== undefined).map((b) => `Obergrenze ${b.maxChf} plus ${b.maxZuschlagProzent} % ab Band ${b.grenzeChf}`) : []),
     ].filter(Boolean).join(' + ');
   };
 
@@ -80,6 +83,13 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
       'notariat.NOTARIAT.SZ': 'staffel_sockel_prozent: basis auf 50000',
       'beurkundung.GRUNDSTUECKKAUF_BEURKUNDUNG.SZ': 'staffel_sockel_prozent: basis auf 50000',
       'beurkundung.SONDERTARIFE.schuldbrief.SZ': 'staffel_sockel_prozent: basis auf 50000',
+      // DEKLARIERTE ÄNDERUNG (RV-97, 25.12.2026, §6.3): übrige SZ-Posten nach Nr. 1 und 2; Stockwerkeigentum auf 70 % (50’000 ÷ 0,7).
+      'beurkundung.SONDERTARIFE.baurecht.SZ': 'staffel_sockel_prozent: basis auf 50000',
+      'beurkundung.SONDERTARIFE.vorkaufsrecht.SZ': 'staffel_sockel_prozent: basis auf 50000',
+      'beurkundung.SONDERTARIFE.dienstbarkeit.SZ': 'staffel_sockel_prozent: basis auf 50000',
+      'beurkundung.SONDERTARIFE.schenkung.SZ': 'staffel_sockel_prozent: basis auf 50000',
+      'grundbuch.GRUNDBUCH_EINTRAG.grundpfand.SZ': 'staffel_sockel_prozent: basis auf 50000',
+      'grundbuch.GRUNDBUCH_EINTRAG.stockwerkeigentum.SZ': `staffel_sockel_prozent: basis auf ${50000 / 0.7}`,
       // Eigentum Kauf (RL-29 T3); GRUNDBUCH_EIGENTUM_KAUF ist Alias von GRUNDBUCH.
       // BS V EG ZGB § 51 Abs. 1 lit. b · AG GBAG § 4 Abs. 1 · VS OcRF Art. 32 al. 3
       'notariat.GRUNDBUCH.BS': 'promille 1: basis auf 1000',
@@ -92,6 +102,31 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
       'grundbuch.GRUNDBUCH_EINTRAG.grundpfand.BS': 'promille 1: basis auf 1000',
       'grundbuch.GRUNDBUCH_EINTRAG.grundpfand.AG': 'promille 1.5: basis naechste 1000',
       'grundbuch.GRUNDBUCH_EINTRAG.grundpfand.VS': 'promille 1: basis auf 1000',
+      // DEKLARIERTE ÄNDERUNG (RV-97, 25.12.2026, §6.3): übrige Eintragungsarten derselben Erlasse
+      'grundbuch.GRUNDBUCH_EINTRAG.eigentum_erbgang.AG': 'promille 2: basis naechste 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.dienstbarkeit.AG': 'promille 1: basis naechste 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.baurecht.AG': 'promille 2.5: basis naechste 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.vormerkung.AG': 'promille 1: basis naechste 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.stockwerkeigentum.AG': 'promille 2: basis naechste 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.parzellierung.AG': 'promille 1: basis naechste 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.eigentum_erbgang.BS': 'promille 0.5: basis auf 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.baurecht.BS': 'promille 0.25: basis auf 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.stockwerkeigentum.BS': 'promille 0.25: basis auf 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.eigentum_erbgang.VS': 'promille 2: basis auf 1000',
+      // NE LERF RSN 215.411.6 Art. 3 al. 1 («arrondis au franc supérieur») und al. 2 («tranche de 1000 francs supérieure»)
+      'notariat.GRUNDBUCH.NE': 'staffel_sockel_prozent: basis auf 1000 + ergebnis auf 1',
+      'grundbuch.GRUNDBUCH_EIGENTUM_KAUF.NE': 'staffel_sockel_prozent: basis auf 1000 + ergebnis auf 1',
+      'grundbuch.GRUNDBUCH_EINTRAG.eigentum_erbgang.NE': 'staffel_sockel_prozent: basis auf 1000 + ergebnis auf 1',
+      'grundbuch.GRUNDBUCH_EINTRAG.grundpfand.NE': 'staffel_sockel_prozent: basis auf 1000 + ergebnis auf 1',
+      // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Baurecht NE nach dem Wert (Arrêté RSN 215.411.60 Art. 20), vorher fest 170
+      'grundbuch.GRUNDBUCH_EINTRAG.baurecht.NE': 'staffel_sockel_prozent: basis auf 1000 + ergebnis auf 1',
+      // GE REmORFDIT RSG E 1 50.06 Art. 1 al. 5 («arrondi au millier de francs supérieur»)
+      'notariat.GRUNDBUCH.GE': 'promille 2.1: basis auf 1000',
+      'grundbuch.GRUNDBUCH_EIGENTUM_KAUF.GE': 'promille 2.1: basis auf 1000',
+      'grundbuch.GRUNDBUCH_EINTRAG.grundpfand.GE': 'promille 0.85: basis auf 1000',
+      // Handänderungssteuer: GE LDE Art. 8 («de 10 en 10 francs … sans fraction»), VS LDM Art. 14 al. 2
+      'notariat.HANDAENDERUNGSSTEUER.GE': 'promille 30: basis auf 10',
+      'notariat.HANDAENDERUNGSSTEUER.VS': 'staffel_voll_prozent: basis auf 100',
       // RV-21: NE LTFrais Art. 12 al. 1 «arrondi à la dizaine inférieure»
       'gerichtskosten.GERICHTSKOSTEN.NE': 'staffel_sockel_prozent: ergebnis ab 10',
       // RV-21 (25.12.2026): Obergrenze nach Streitwert, SG Art. 11 GKV, AI Art. 15 GGV (Deckel Art. 45 Abs. 2 GOG), AR Art. 20 GebO
@@ -99,6 +134,9 @@ describe('Opt-out-Pfad — identisch mit Default-Pfad', () => {
         `rahmen: faktor {"stufen":[{"ueberChf":50000,"faktor":2},{"ueberChf":100000,"faktor":3},{"ueberChf":250000,"faktor":3}],"jeWeitereChf":250000,"plusFaktor":1,"stufenZaehlung":"angefangen","seite":"bis"${k === 'AI' ? ',"hoechstChf":360000' : ''}}`])),
       // RV-21: TG AnwT § 5 Abs. 2 «nach dem Streitwert interpoliert»; oberstes Band offen, ohne Richtpunkt
       'parteientschaedigung.PARTEIENTSCHAEDIGUNG.TG': 'staffel_rahmen: interpoliert bis 2000/5000/10000/30000/100000/500000/2000000',
+      // RV-18-Rest: SO § 145 Abs. 2 GT (über 1 Mio), BL § 7 Abs. 1 Tarifordnung (über 2 Mio)
+      'gerichtskosten.GERICHTSKOSTEN.SO': 'staffel_rahmen: Obergrenze 50000 plus 1 % ab Band Infinity',
+      'parteientschaedigung.PARTEIENTSCHAEDIGUNG.BL': 'staffel_rahmen: Obergrenze 75000 plus 2 % ab Band Infinity',
     });
   });
 

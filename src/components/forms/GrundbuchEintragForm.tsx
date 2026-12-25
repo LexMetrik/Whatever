@@ -18,7 +18,7 @@ import {
 } from '../../data/tarif/grundbuch-typen';
 import { KANTONE, KANTON_NAMEN, type KantonCode } from '../../data/tarif/typen';
 import { getStandardKanton } from '../../lib/einstellungen';
-import { chfGanz as chf } from '../../lib/vorlagen/datum';
+import { chfBedingt as chf } from '../../lib/format';
 
 // ─── Grundbuchgebühren je Eintragungsart (reine Darstellung, §3) ────────────
 // Gerechnet wird in lib/grundbuchgebuehren.ts; §8: fehlt ein kantonaler Tarif
@@ -49,6 +49,8 @@ export function GrundbuchEintragForm() {
 
   const def = gbEintragsart(art);
   const wertNoetig = istWertbasiertGb(art, kanton);
+  // Im Vergleich ist das Feld auch bei Fixtarif nötig, sobald ein anderer Kanton nach dem Wert rechnet.
+  const wertSichtbar = wertNoetig || (vergleich && KANTONE.some((k) => istWertbasiertGb(art, k)));
   const w = zahl(wert);
   const bereit = !wertNoetig || w !== undefined;
 
@@ -101,7 +103,7 @@ export function GrundbuchEintragForm() {
             {KANTONE.map((k) => <option key={k} value={k}>{k} — {KANTON_NAMEN[k]}</option>)}
           </select>
         </Field>
-        {wertNoetig && (
+        {wertSichtbar && (
           <Field label={def.wertLabel ?? 'Wert (CHF)'} hint={def.wertHinweis}>
             <BetragsFeld value={wert} onChange={setWert} className={inputCls} placeholder="z. B. 800'000" />
           </Field>
@@ -143,7 +145,7 @@ export function GrundbuchEintragForm() {
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[26rem] text-body-s border-collapse">
                 <caption className="text-xs text-ink-500 text-left mb-2">
-                  Interkantonaler Vergleich – Grundbuchgebühr {def.label}{wertNoetig && w ? ` bei Wert ${chf(w)}` : ''}, aufsteigend (günstigste zuoberst; offene/nicht bezifferbare Tarife zuunterst).
+                  Interkantonaler Vergleich – Grundbuchgebühr {def.label}{wertSichtbar && w ? ` bei Wert ${chf(w)}` : ''}, aufsteigend (günstigste zuoberst; offene/nicht bezifferbare Tarife zuunterst).
                 </caption>
                 <thead>
                   <tr className="lc-overline border-b border-line">

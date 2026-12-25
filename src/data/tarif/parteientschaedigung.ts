@@ -8,7 +8,8 @@
 // Parteientschädigung gesprochen (Engine-Vorschalter). Abnahme David offen (§7).
 
 import type { KantonCode, KantonalerTarif } from './typen';
-import { PE_HINWEIS, VS_RECHTSBEISTAND } from './hinweistexte';
+import { PE_HINWEIS, VS_RECHTSBEISTAND, VS_SCHKG_HONORAR } from './hinweistexte';
+import { FR_HONORAR, GE_MWST, JU_HONORAR_ZUSCHLAG, TI_MWST, VD_HONORAR } from './hinweistexte-romandie';
 import type { SockelProzentBand } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
@@ -75,7 +76,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 2 AnwGebV (Modulation § 4 Abs. 2)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-215_3-2010_09_08-2011_01_01-087.html',
-    hinweis: 'Grundgebühr; § 4 Abs. 2 ±⅓, § 9 summarisch ⅔–⅕ («in der Regel auf zwei Drittel bis einen Fünftel ermässigt»).',
+    hinweis: 'Grundgebühr; bei besonders hoher oder tiefer Verantwortung, Schwierigkeit oder besonders hohem oder tiefem Zeitaufwand bis zu einem Drittel mehr oder weniger (§ 4 Abs. 2). Für weitere Verhandlungen und Rechtsschriften gibt es Zuschläge (§ 11).',
     regel: { typ: 'staffel_sockel_prozent', baender: ZH_SKALA },
   },
   BE: {
@@ -176,7 +177,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 33 Abs. 1 PKoG',
     verifiziert: 'doppelt',
     quelleUrl: 'https://gesetze.nw.ch/app/de/texts_of_law/261.2',
-    hinweis: 'Rahmen je Band; >1,5 Mio: 2–4 % des Streitwerts.',
+    hinweis: 'Honorar nach Streitwert, über 1 500 000 sind es 2–4 % des Streitwerts. Es gilt vor erster Instanz für alle Verfahrensarten. Besteht zwischen Aufwand und Rahmen ein Missverhältnis, gilt Zeitaufwand, 220–250 je Stunde (Art. 34).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 200, maxChf: 1300 },
       { grenzeChf: 5000, minChf: 800, maxChf: 2600 },
@@ -195,7 +196,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 20 Abs. 1 EG ZPO',
     verifiziert: 'doppelt',
     quelleUrl: 'https://gesetze.gl.ch/app/de/texts_of_law/III-C.1',
-    hinweis: 'Kein Streitwert-Tarif — Bemessung nach Ermessen (Zeitaufwand, Interessenwert, Schwierigkeit). Art. 20 Abs. 3: Arbeit bis 30 000 keine Parteientschädigung.',
+    hinweis: 'Einen Tarif nach Streitwert gibt es nicht; das Gericht bemisst die Parteientschädigung in jeder Instanz nach Zeitaufwand, Streit- oder Interessenwert und Schwierigkeit (Art. 20 Abs. 1). Den Tarif des Obergerichts, den Art. 20 Abs. 2 vorsieht, enthält die Gesetzessammlung des Kantons nicht. In arbeitsrechtlichen Streitigkeiten bis 30 000 trägt jede Partei ihre Parteikosten selbst, ausser bei mutwilliger Prozessführung (Art. 20 Abs. 3).',
     regel: { typ: 'formel_extern', hinweis: 'Parteientschädigung nach richterlichem Ermessen (Art. 20 Abs. 1 EG ZPO); kein streitwertabhängiger Tarif.' },
   },
   ZG: {
@@ -204,17 +205,17 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 2 AnwT (Modulation § 3 Abs. 3)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://bgs.zg.ch/app/de/texts_of_law/163.4',
-    hinweis: 'Grundhonorar nach der autonomen Zuger Tabelle (§ 3); Abs. 3 ±⅓.',
+    hinweis: 'Grundhonorar; nach den Umständen des Falls bis zu einem Drittel mehr oder weniger (§ 3 Abs. 3). Für weitere Verhandlungen und Rechtsschriften gibt es Zuschläge (§ 5).',
     regel: { typ: 'staffel_sockel_prozent', baender: ZH_SKALA.map((b, i) => i === 0 ? { ...b, minChf: 200 } : b) },
   },
   FR: {
-    kanton: 'FR', erlassName: 'Règlement sur la justice (RJ)', erlassNr: 'RSF 130.11',
-    artikel: 'Art. 64–66', stand: '1.12.2025', kriterien: ['Art des Verfahrens', 'Schwierigkeit', 'Umfang', 'notwendiger Arbeitsaufwand', 'wirtschaftliches Interesse und Lage der Parteien'],
-    kriterienNorm: 'Art. 63 RJ',
+    kanton: 'FR', erlassName: 'Justizreglement (JR)', erlassNr: 'SGF 130.11',
+    artikel: 'Art. 65 und 66', stand: '1.12.2025', kriterien: ['Art des Verfahrens', 'Schwierigkeit', 'Umfang', 'notwendiger Arbeitsaufwand', 'wirtschaftliches Interesse und Lage der Parteien'],
+    kriterienNorm: 'Art. 63 JR',
     verifiziert: 'doppelt',
-    quelleUrl: 'https://bdlf.fr.ch/app/fr/texts_of_law/130.11',
-    hinweis: 'Aufwandbasiert: Stundenansatz CHF 250 + streitwertabhängiger Zuschlag (max 350 %). Pauschale ≤30k: max CHF 6000, ausser Scheidungsverfahren (Art. 274 ff. ZPO) — Ausnahme seit 1.12.2025.',
-    regel: { typ: 'formel_extern', hinweis: 'Honorar = Zeitaufwand × CHF 250, zzgl. streitwertabhängiger Zuschlag (Art. 66); kein direkter Streitwert-Tarif.' },
+    quelleUrl: 'https://bdlf.fr.ch/app/de/texts_of_law/130.11',
+    hinweis: FR_HONORAR,
+    regel: { typ: 'formel_extern', hinweis: 'Honorar nach Zeitaufwand zu 250 je Stunde, dazu ein Zuschlag nach Streitwert (Art. 65 und 66).' },
   },
   SO: {
     kanton: 'SO', erlassName: 'Gebührentarif (GT)', erlassNr: 'BGS 615.11',
@@ -222,7 +223,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 160 GT (i.V.m. § 3 analog)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://bgs.so.ch/app/de/texts_of_law/615.11',
-    hinweis: 'Aufwandbasiert: Zeitaufwand × Stundenansatz CHF 230–330 (zzgl. MwSt). Kein Streitwert-Tarif.',
+    hinweis: 'Bemessen nach dem Aufwand, den eine sorgfältige Vertretung erfordert, 230–330 je Stunde, dazu die Mehrwertsteuer (§ 160 Abs. 1 und 2). Gilt für jede Instanz und jede Verfahrensart; einen Tarif nach Streitwert gibt es nicht.',
     regel: { typ: 'formel_extern', hinweis: 'Honorar = Zeitaufwand × Stundenansatz CHF 230–330 (§ 160 GT); Streitwert nur mittelbar (§ 3).' },
   },
   BS: {
@@ -231,7 +232,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 2 HoR',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/291.400',
-    hinweis: 'Grundhonorar als Rahmen je Band; >5 Mio: 1–3 % des Streitwerts. § 5 Abs. 2: vereinfachtes Verfahren >30k −⅓. § 4: Schlichtung max ⅓.',
+    hinweis: 'Grundhonorar nach Streitwert, über 5 000 000 sind es 1–3 % des Streitwerts. Bei überdurchschnittlichem Aufwand sind Zuschläge, in einfachen Fällen Abzüge möglich (§ 8). Für ein Schlichtungsverfahren ohne anschliessende Klage höchstens ein Drittel (§ 4). Familienrechtliche Verfahren: nach Zeitaufwand, 200–400 je Stunde (§§ 10 und 19).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 1000, minChf: 100, maxChf: 500 },
       { grenzeChf: 5000, minChf: 500, maxChf: 1000 },
@@ -250,7 +251,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 9 i.V.m. § 3 Abs. 1 Tarifordnung Anwälte',
     verifiziert: 'doppelt',
     quelleUrl: 'https://bl.clex.ch/app/de/texts_of_law/178.112',
-    hinweis: 'Rahmen je Band; >2 Mio: CHF 75 000 zzgl. Zuschlag bis 2 % des Streitwerts.',
+    hinweis: 'Honorar nach Streitwert; über 2 000 000 sind es 75 000 und ein Zuschlag von höchstens 2 % des Streitwerts. Je nach Schwierigkeit und Umfang gilt der untere, mittlere oder obere Ansatz (§ 7 Abs. 1). Bei aussergewöhnlichem Aufwand sind Zuschläge möglich (§ 8). Familienrechtliche Streitigkeiten: nach Zeitaufwand, 200–350 je Stunde (§ 2 Abs. 1 und § 3).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 350, maxChf: 750 },
       { grenzeChf: 5000, minChf: 675, maxChf: 1500 },
@@ -262,7 +263,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
       { grenzeChf: 500000, minChf: 16500, maxChf: 34500 },
       { grenzeChf: 1000000, minChf: 33000, maxChf: 55500 },
       { grenzeChf: 2000000, minChf: 52500, maxChf: 82500 },
-      { grenzeChf: INF, minChf: 75000, maxChf: null, hinweis: 'über 2 Mio: CHF 75 000 zzgl. Zuschlag bis 2 % des Streitwerts' },
+      { grenzeChf: INF, minChf: 75000, maxChf: 75000, maxZuschlagProzent: 2 },
     ] },
   },
   SH: {
@@ -271,7 +272,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 86 JG',
     verifiziert: 'doppelt',
     quelleUrl: 'https://rechtsbuch.sh.ch/app/de/texts_of_law/173.200',
-    hinweis: 'Kein Streitwert-Tarif — Festsetzung nach Ermessen, ausgehend von der Anwaltsrechnung (üblicher Ansatz, angemessener Aufwand).',
+    hinweis: 'Einen Tarif nach Streitwert gibt es nicht. Das Gericht setzt die Parteientschädigung in jeder Instanz nach Ermessen fest und geht dabei von der Anwaltsrechnung aus, soweit der Ansatz üblich und der Aufwand angemessen ist (Art. 86 Abs. 1 und 2).',
     regel: { typ: 'formel_extern', hinweis: 'Parteientschädigung nach Ermessen (Art. 86 JG), ausgehend von der eingereichten Anwaltsrechnung; kein streitwertabhängiger Tarif.' },
   },
   AR: {
@@ -342,7 +343,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§§ 6/7 AnwT (Zu-/Abschläge; Grundentschädigung § 3)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://gesetzessammlungen.ag.ch/app/de/texts_of_law/291.150',
-    hinweis: 'Grundentschädigung (Fix + % vom Gesamtstreitwert); § 3 Abs. 2 reduziert (Vollstreckung 10–50 %, summarisch 25–100 %).',
+    hinweis: 'Grundentschädigung aus einem festen Betrag und einem Prozentsatz des ganzen Streitwerts. Zusätzliche Rechtsschriften und Verhandlungen erhöhen sie um je 5–30 % (§ 6 Abs. 3); bei ausserordentlichem oder geringem Aufwand bis zu 50 % mehr oder weniger (§ 7).',
     regel: { typ: 'staffel_voll_prozent', baender: [
       { bisChf: 6160, fixChf: 1110, prozent: 22 },
       { bisChf: 12300, fixChf: 1230, prozent: 20 },
@@ -369,7 +370,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: '§ 2 AnwT',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.rechtsbuch.tg.ch/app/de/texts_of_law/176.31',
-    hinweis: 'Rahmen je Band; >2 Mio: CHF 60 000 bis 3 % des Streitwerts (§ 5 Abs. 1). Schlichtung im Grundhonorar inbegriffen (§ 5 Abs. 4), vorbehältlich Zuschlag für die Teilnahme an der Schlichtungsverhandlung (§ 7 Abs. 1 Ziff. 1).',
+    hinweis: 'Rahmen je Band; >2 Mio: CHF 60 000 bis 3 % des Streitwerts (§ 5 Abs. 1). Schlichtung im Grundhonorar inbegriffen (§ 5 Abs. 4), vorbehältlich Zuschlag für die Teilnahme an der Schlichtungsverhandlung (§ 7 Abs. 1 Ziff. 1). Wird nach der Schlichtung keine Klage eingereicht, höchstens 50 % des Grundhonorars (§ 5 Abs. 4). Familienrechtliche Verfahren: nach Zeitaufwand, 250 je Stunde (§§ 3 und 8).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 200, maxChf: 1000, vonGrenzeChf: 0, interpoliert: true },
       { grenzeChf: 5000, minChf: 1000, maxChf: 2000, interpoliert: true },
@@ -382,12 +383,12 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   TI: {
-    kanton: 'TI', erlassName: 'Tariffa dell’Ordine degli avvocati (onorari)', erlassNr: 'RL 178.310',
-    artikel: 'Art. 11', stand: '29.5.2026', kriterien: ['Bedeutung des Streits', 'Schwierigkeit', 'Umfang der Arbeit', 'aufgewendete Zeit', 'Verlauf des Mandats'],
-    kriterienNorm: 'Art. 11 Abs. 5 Tarif-Regolamento (RL 178.310)',
+    kanton: 'TI', erlassName: 'Regolamento sulla tariffa per i casi di patrocinio d’ufficio e di assistenza giudiziaria e per la fissazione delle ripetibili', erlassNr: 'RL 178.310',
+    artikel: 'Art. 11 Abs. 1', stand: '1.1.2015', kriterien: ['Bedeutung des Streits', 'Schwierigkeit', 'Umfang der Arbeit', 'aufgewendete Zeit', 'Verlauf des Mandats'],
+    kriterienNorm: 'Art. 11 Abs. 5',
     verifiziert: 'doppelt',
     quelleUrl: 'https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/141',
-    hinweis: 'Prozent-Rahmen vom Streitwert je Band; Rechtsmittel 30–60 %, Spezialverfahren 20–70 %. Ohne bestimmten Streitwert: Zeitaufwand (CHF 280/Std.).',
+    hinweis: `Je Streitwertstufe ein Prozentsatz des ganzen Streitwerts, über 5 000 000 genau 2 %. ${TI_MWST} Lässt sich der Streitwert nicht bestimmen, gilt Zeitaufwand zu 280 je Stunde (Art. 12). Bei einem offensichtlichen Missverhältnis zu Streitwert oder Arbeit darf das Gericht abweichen (Art. 13 Abs. 1).`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 20000, minProzent: 15, maxProzent: 25 },
       { grenzeChf: 50000, minProzent: 10, maxProzent: 20 },
@@ -401,11 +402,11 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
   },
   VD: {
     kanton: 'VD', erlassName: 'Tarif des dépens en matière civile (TDC)', erlassNr: 'BLV 270.11.6',
-    artikel: 'Art. 4 (i.V.m. Art. 3)', stand: '1.5.2019', kriterien: ['Bedeutung der Sache', 'Schwierigkeit', 'Umfang der Arbeit', 'aufgewendete Zeit'],
+    artikel: 'Art. 4', stand: '1.5.2019', kriterien: ['Bedeutung der Sache', 'Schwierigkeit', 'Umfang der Arbeit', 'aufgewendete Zeit'],
     kriterienNorm: 'Art. 3 Abs. 2 TDC',
     verifiziert: 'recherche',
     quelleUrl: 'https://www.lexfind.ch/tolv/135783/fr',
-    hinweis: 'Rahmen je Band (Art. 4 TDC; Art. 3 = allgemeine Bemessungsregel). >5 Mio: 40 000 bis 2 % des Streitwerts. Art. 2 Abs. 2: keine dépens in der Schlichtung. Mietsachen (LJB) max CHF 1500. Anker/Obergrenze korrigiert (Re-Verifikation 21.6.): Staffel in Art. 4, alle Bänder amtlich bestätigt.',
+    hinweis: `Über 5 000 000 Streitwert: 40 000 bis 2 % des Streitwerts. ${VD_HONORAR}`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 30000, minChf: 1000, maxChf: 9000 },
       { grenzeChf: 100000, minChf: 3000, maxChf: 15000 },
@@ -414,7 +415,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
       { grenzeChf: 1000000, minChf: 12000, maxChf: 60000 },
       { grenzeChf: 2000000, minChf: 16000, maxChf: 80000 },
       { grenzeChf: 5000000, minChf: 20000, maxChf: 100000 },
-      { grenzeChf: INF, minChf: 40000, maxProzent: 2, hinweis: 'über 5 Mio: 40 000 bis 2 % des Streitwerts (Art. 4 TDC)' },
+      { grenzeChf: INF, minChf: 40000, maxProzent: 2 },
     ] },
   },
   VS: {
@@ -422,7 +423,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     artikel: 'Art. 32 (i.V.m. Art. 27/28)', stand: '1.1.2025', kriterien: ['Natur und Bedeutung der Sache', 'Schwierigkeit', 'Umfang der Arbeit', 'sinnvoll aufgewendete Zeit', 'finanzielle Lage der Partei'],
     kriterienNorm: 'Art. 27 Abs. 1 LTar',
     verifiziert: 'doppelt', mwstInbegriffen: true,
-    hinweis: `Rahmen je Streitwertstufe (Art. 32 Abs. 1), MwSt. inbegriffen. Über 1 000 000 nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000. Das Kantonsgericht geht dort von einem Rahmen von 33 000 bis 140 000 aus (Urteile C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025); so rechnet auch dieser Rechner. Der Rahmen beginnt darum knapp tiefer als in der Stufe davor. Im Urteil C1 22 116 hielt das Kantonsgericht ein Honorar von 52 000 für angemessen, etwas mehr als 3,3 % des Streitwerts von rund 1,5 Millionen. Die deutsche und die französische Fassung weichen in zwei Stufen voneinander ab: Über 300 000 bis 350 000 endet der Rahmen bei 24 000 (deutsch) oder 24 900 (französisch), über 900 000 bis 1 000 000 beginnt er bei 33 100 (deutsch) oder 33 300 (französisch); ausgewiesen ist jeweils der weitere Rahmen. ${VS_RECHTSBEISTAND}`,
+    hinweis: `Rahmen je Streitwertstufe (Art. 32 Abs. 1), MwSt. inbegriffen. Über 1 000 000 nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000. Das Kantonsgericht geht dort von einem Rahmen von 33 000 bis 140 000 aus (Urteile C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025); so rechnet auch dieser Rechner. Der Rahmen beginnt darum knapp tiefer als in der Stufe davor. Im Urteil C1 22 116 hielt das Kantonsgericht ein Honorar von 52 000 für angemessen, etwas mehr als 3,3 % des Streitwerts von rund 1,5 Millionen. Die deutsche und die französische Fassung weichen in zwei Stufen voneinander ab: Über 300 000 bis 350 000 endet der Rahmen bei 24 000 (deutsch) oder 24 900 (französisch), über 900 000 bis 1 000 000 beginnt er bei 33 100 (deutsch) oder 33 300 (französisch); ausgewiesen ist jeweils der weitere Rahmen. ${VS_SCHKG_HONORAR} ${VS_RECHTSBEISTAND}`,
     quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/173.8',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 550, maxChf: 1400 },
@@ -460,12 +461,12 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   NE: {
-    kanton: 'NE', erlassName: 'Loi sur les tarifs des frais (LTFrais)', erlassNr: 'RSN 164.1',
+    kanton: 'NE', erlassName: 'Loi fixant le tarif des frais (LTFrais)', erlassNr: 'RSN 164.1',
     artikel: 'Art. 58/59', stand: '1.4.2023', kriterien: ['Streitwert', 'erforderliche Zeit', 'Natur und Bedeutung', 'Schwierigkeit', 'erzieltes Ergebnis', 'übernommene Verantwortung'],
     kriterienNorm: 'Art. 58 LTFrais',
     verifiziert: 'doppelt',
     quelleUrl: 'https://rsn.ne.ch/DATA/program/books/RSN2024/20245/htm/164.1.htm',
-    hinweis: 'Höchstbeträge je Band («jusqu’à»), ermessensweise; >2 Mio: bis 3 % des Streitwerts. Familienrecht max CHF 15 000.',
+    hinweis: 'Das Gesetz nennt nur Höchstbeträge; sie gelten für jede Verfahrensart und jede Instanz. Über 2 000 000 Streitwert höchstens 3 % des Streitwerts. Familienrecht: höchstens 15 000, ausser bei bedeutenden Vermögensinteressen (Art. 60). Bei besonders viel Arbeit darf es mehr sein (Art. 61 Abs. 1). Die MwSt. kommt dazu (Art. 59 Abs. 1).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 8000, minChf: null, maxChf: 2500 },
       { grenzeChf: 20000, minChf: null, maxChf: 5000 },
@@ -479,21 +480,21 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   GE: {
-    kanton: 'GE', erlassName: 'Règlement fixant le tarif des frais (RTFMC, défraiement)', erlassNr: 'rsGE E 1 05.10',
-    artikel: 'Art. 84/85', stand: '1.7.2025', kriterien: ['Streitwert', 'Bedeutung der Sache', 'Schwierigkeiten', 'Umfang der Arbeit', 'aufgewendete Zeit'],
-    kriterienNorm: 'Art. 84 RTFMC (Modulation ±10 % Art. 85)',
+    kanton: 'GE', erlassName: 'Règlement fixant le tarif des frais en matière civile (RTFMC)', erlassNr: 'rsGE E 1 05.10',
+    artikel: 'Art. 85', stand: '1.7.2025', kriterien: ['Streitwert', 'Bedeutung der Sache', 'Schwierigkeiten', 'Umfang der Arbeit', 'aufgewendete Zeit'],
+    kriterienNorm: 'Art. 84 RTFMC',
     verifiziert: 'recherche',
     quelleUrl: 'https://silgeneve.ch/legis/data/rsg_e1_05p10.htm',
-    hinweis: 'Défraiement nach der autonomen GE-Prozentstaffel (Art. 85 RTFMC); Abweichung ±10 % nach Art. 84. Nicht bestimmbar: CHF 600–18 000 (Art. 86). Etikett korrigiert (Re-Verifikation 21.6.): eigenständige GE-Staffel (kein Verweis auf die ZH-Skala), betragsgleich, Tranchen amtlich bestätigt.',
+    hinweis: `Das Gericht darf um 10 % nach oben oder unten abweichen (Art. 85 Abs. 1). ${GE_MWST} Lässt sich der Streitwert nicht beziffern, setzt es die Entschädigung frei fest (Art. 85 Abs. 2).`,
     regel: { typ: 'staffel_sockel_prozent', baender: GE_STAFFEL },
   },
   JU: {
     kanton: 'JU', erlassName: "Ordonnance fixant le tarif des honoraires d'avocat", erlassNr: 'RSJU 188.61',
-    artikel: 'Art. 7 i.V.m. Art. 13', stand: '1.9.2015', kriterien: ['Art der Sache', 'Bedeutung (Streitwert)', 'Schwierigkeit (tatsächlich/rechtlich)', 'übernommene Verantwortung', 'Arbeit des Anwalts'],
-    kriterienNorm: 'Art. 8 Abs. 1 i.V.m. Art. 13 Ordonnance (RSJU 188.61)',
+    artikel: 'Art. 13 Abs. 1 lit. a', stand: '1.9.2015', kriterien: ['Art der Sache', 'Bedeutung (Streitwert)', 'Schwierigkeit (tatsächlich/rechtlich)', 'übernommene Verantwortung', 'Arbeit des Anwalts'],
+    kriterienNorm: 'Art. 8 Abs. 1 und Art. 13',
     verifiziert: 'doppelt',
     quelleUrl: 'https://rsju.jura.ch/fr/viewdocument.html?idn=20028&id=27021&download=1',
-    hinweis: 'Rahmen je Band; >2 Mio: bis 3,8 % des Streitwerts. Zuschlag bis 75 % bei ausserordentlichem Aufwand (Art. 13).',
+    hinweis: `Über 2 000 000 Streitwert höchstens 3,8 % des Streitwerts; eine Untergrenze nennt der Tarif dort nicht, darum beginnt der Rahmen bei 0. Endet der Streit ohne Urteil, sind es 25–100 % (Art. 13 Abs. 1 lit. d). ${JU_HONORAR_ZUSCHLAG}`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 100, maxChf: 1530 },
       { grenzeChf: 5000, minChf: 800, maxChf: 2900 },
@@ -505,7 +506,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
       { grenzeChf: 600000, minChf: 11500, maxChf: 48000 },
       { grenzeChf: 1000000, minChf: 19000, maxChf: 57000 },
       { grenzeChf: 2000000, minChf: 29000, maxChf: 76000 },
-      { grenzeChf: INF, minChf: 29000, maxProzent: 3.8 },
+      { grenzeChf: INF, minChf: 0, maxProzent: 3.8 }, // «jusqu'à 3,8 %», ohne Untergrenze (RV-22)
     ] },
   },
 };

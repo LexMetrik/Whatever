@@ -144,7 +144,9 @@ describe('sammlePdfInventar (PDF-Volltext-Quellen)', () => {
 
   it('erfasst die erwarteten PDF-Kantone mit dem richtigen Profil', () => {
     const kantone = new Set(pdf.map((g) => g.kanton));
-    expect([...kantone].sort()).toEqual(['AR', 'GR', 'JU', 'LU', 'SG', 'SZ', 'TI', 'VD', 'VS']);
+    // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): TI entfällt. Die LTG war hier in der Fassung von 2010 verlinkt
+    // (lexfind 125101); alle Einträge zeigen jetzt auf die geltende Fassung in der amtlichen Sammlung (m3.ti.ch, atto 137).
+    expect([...kantone].sort()).toEqual(['AR', 'GR', 'JU', 'LU', 'SG', 'SZ', 'VD', 'VS']);
     const profilVon: Record<string, string> = {
       SZ: 'sz', VD: 'vd', JU: 'ju', TI: 'ti',
       AR: 'olexAt', GR: 'olexAt', SG: 'olexAt', VS: 'olexAt', LU: 'olexPar',

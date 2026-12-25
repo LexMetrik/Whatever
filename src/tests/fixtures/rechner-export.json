@@ -185,7 +185,7 @@
   "/rechner/erbteilung": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Erbteilung & Pflichtteil (ZGB)\",\"fileBase\":\"Erbteilung-Pflichtteil\",\"domain\":\"erbrecht\",\"sha\":\"90dddb50fb547da3\"}",
+      "PDF {\"title\":\"Erbteilung & Pflichtteil (ZGB)\",\"fileBase\":\"Erbteilung-Pflichtteil\",\"domain\":\"erbrecht\",\"sha\":\"9e948697856f39dc\"}",
       "Teilen {\"query\":\"?td=2025-06-01&zs=verheiratet&sc=0&s4=0&kl=2&va=keine_angabe&mu=keine_angabe&dp=0&ga=0&gs=errungenschaftsbeteiligung&be=%7B%22eigengut%22%3A%22%22%2C%22vorschlagE%22%3A%22%22%2C%22vorschlagU%22%3A%22%22%2C%22gesamtgut%22%3A%22%22%2C%22vermoegen%22%3A%22%22%2C%22direkt%22%3A%22%22%7D\"}"
     ],
     "zeilen": [
@@ -196,9 +196,9 @@
       "+ Stamm",
       "Güterrechtliche Vorstufe – Nachlass herleiten (optional)▼",
       "Ergebnis kopieren",
-      "Hinweise / Vorbehalte (5)▸",
+      "Hinweise / Vorbehalte (6)▸",
       "Rechenweg (5 Schritte)▸",
-      "Annahmen (4)▸",
+      "Annahmen (5)▸",
       "Absatz kopieren",
       "PDF-Rechenbericht",
       "Link teilen"
@@ -255,7 +255,7 @@
   "/rechner/verjaehrung": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Verjährung (Art. 127 ff. OR)\",\"fileBase\":\"Verjaehrung\",\"domain\":\"verjaehrung\",\"sha\":\"8429d21d04d845bf\"}",
+      "PDF {\"title\":\"Verjährung (Art. 127 ff. OR)\",\"fileBase\":\"Verjaehrung\",\"domain\":\"verjaehrung\",\"sha\":\"6428cb73aeed4063\"}",
       "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Nicht verjährt: Die Verjährung tritt mit unbenütztem Ablauf des 01.03.2034 ein.\",\"dateiName\":\"Verjaehrung.ics\",\"endISO\":\"2034-03-01\",\"query\":\"?re=ordentlich&br=2024-03-01&s=2026-03-01&k=ZH&st=0&va=0\",\"titel\":\"Verjährungseintritt – Ordentliche Forderung\"}",
       "Teilen {\"query\":\"?re=ordentlich&br=2024-03-01&s=2026-03-01&k=ZH&st=0&va=0\"}"
     ],
@@ -615,7 +615,7 @@
   "/rechner/prozesskosten?kt=BS&sw=50000&ph=entscheid": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Prozesskosten (Art. 95/96 ZPO)\",\"fileBase\":\"Prozesskosten\",\"domain\":\"prozesskosten\",\"sha\":\"4606f18bfafcc4da\"}",
+      "PDF {\"title\":\"Prozesskosten (Art. 95/96 ZPO)\",\"fileBase\":\"Prozesskosten\",\"domain\":\"prozesskosten\",\"sha\":\"88e7e11a08d4a378\"}",
       "Teilen {\"query\":\"?kt=BS&sw=50000&ph=entscheid&ma=allgemein&in=erstinstanz\"}"
     ],
     "zeilen": [
@@ -707,7 +707,7 @@
   "/rechner/notariat-grundbuch?ga=baurecht&kt=ZH&gw=500000": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Beurkundungskosten – Baurecht (Baurechtsvertrag)\",\"fileBase\":\"Beurkundungskosten\",\"domain\":\"notariat-grundbuch\",\"sha\":\"8b5430c39a88af2a\"}",
+      "PDF {\"title\":\"Beurkundungskosten – Baurecht (Baurechtsvertrag)\",\"fileBase\":\"Beurkundungskosten\",\"domain\":\"notariat-grundbuch\",\"sha\":\"720bd5db361858a2\"}",
       "Teilen {\"query\":\"?ga=baurecht&gw=500000&kt=ZH\"}"
     ],
     "zeilen": [

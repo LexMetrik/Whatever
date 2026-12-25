@@ -28,9 +28,9 @@ import { panelAufziehen } from './helpers/panelOeffnen'
 
 const SPLIT = `/gesetze/bund/ZGB?p=${encodeURIComponent('/gesetze/bund/OR')}#art-5`
 
-async function oeffneSplit(page: Page, breite = 1600): Promise<void> {
+async function oeffneSplit(page: Page, breite = 1600, adresse = SPLIT): Promise<void> {
   await page.setViewportSize({ width: breite, height: 900 })
-  await page.goto(SPLIT)
+  await page.goto(adresse)
   await expect(page.locator('[data-pane="sekundaer"]')).toBeVisible({ timeout: 30_000 })
   await expect(page.locator('[data-pane="primaer"] [data-v3-kopf]')).toBeVisible({ timeout: 30_000 })
   await expect(page.locator('[data-pane="sekundaer"] [data-v3-kopf]')).toBeVisible({ timeout: 30_000 })
@@ -159,7 +159,10 @@ test.describe('W2·17 Split — Tastatur, Esc, Fokus', () => {
 
   test('F1-B03: «Hauptfenster schliessen» gibt den Fokus an den Hauptinhalt, nicht an <body>', async ({ page }) => {
     test.slow()
-    await oeffneSplit(page)
+    // Zettel #1484: mit ZGB und OR baut der Klick 1686 Artikel neu auf; auf dem CI-Runner stand
+    // der Haupt-Thread dabei über 5 s, die Abfrage kam gar nicht zum Zug. Geprüft wird die
+    // Fokus-Rückgabe, nicht die Grösse des Erlasses, darum zwei kleine Erlasse.
+    await oeffneSplit(page, 1600, `/gesetze/bund/BGFA?p=${encodeURIComponent('/gesetze/bund/BGBM')}`)
     await page.getByRole('button', { name: 'Hauptfenster schliessen' }).click()
     await expect(page.locator('[data-pane]')).toHaveCount(0) // ein Fenster übrig ⇒ Einzelansicht
     await expect.poll(

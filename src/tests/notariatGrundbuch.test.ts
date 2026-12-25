@@ -74,9 +74,10 @@ describe('Notariat/Grundbuch — amtliche Stützstellen bei Kaufpreis CHF 1 Mio'
     expect(det(h('NE'))).toBe(33000);   // 3,3 %
     expect(det(h('VS'))).toBe(13000);   // pauschal-stufig 1,3 %
     expect(det(h('JU'))).toBe(25000);   // 2,5 % bis 1 Mio
-    // keine Handänderungssteuer → nicht bezifferbar
-    for (const k of ['ZH', 'UR', 'GL', 'ZG', 'SH', 'AG', 'TI'] as const) {
-      expect(h(k).ergebnis.deterministisch, k).toBe(false);
+    // Fachänderung 25.12.2026: keine Handänderungssteuer → CHF 0 (vorher fälschlich «nicht bezifferbar»)
+    for (const k of ['ZH', 'UR', 'SZ', 'GL', 'ZG', 'SH', 'AG', 'TI'] as const) { // SZ: SRSZ 172.500 per 1.1.2009 aufgehoben
+      expect(det(h(k)), k).toBe(0);
+      expect(ngPostenText(h(k)), k).toBe('CHF 0');
     }
   });
 
@@ -102,7 +103,7 @@ describe('Notariat/Grundbuch — Ehrlichkeit & Robustheit', () => {
     for (const k of KANTONE) {
       for (const tarif of [NOTARIAT[k], GRUNDBUCH[k], GRUNDPFAND[k], HANDAENDERUNGSSTEUER[k]]) {
         expect(tarif, k).toBeDefined();
-        const ok = tarif.quelleUrl.startsWith('https://') || tarif.regel.typ === 'formel_extern';
+        const ok = tarif.quelleUrl.startsWith('https://') || tarif.regel.typ === 'formel_extern' || tarif.erlassNr === '—';
         expect(ok, `${k} ${tarif.erlassNr}`).toBe(true);
         expect(tarif.verifiziert).not.toBe('geprüft' as never);
       }
@@ -154,7 +155,7 @@ describe('Notariat — Staffeln Grundstückkauf nach Norm (RL-29)', () => {
     expect(det(b('FR', 10_000_000))).toBe(9955);
     expect(det(b('FR', 20_000_000))).toBe(10_000); // Deckel
   });
-  it('VS Art. 13 al. 1: kumulative Staffel ohne Höchstbetrag', () => {
+  it('VS Art. 13 al. 1: kumulative Staffel', () => {
     expect(det(b('VS', 1_000_000))).toBe(3875);
     expect(det(b('VS', 5_000))).toBe(200);
     expect(det(b('VS', 200_000))).toBe(1175);     // Staffelgrenze
@@ -316,5 +317,70 @@ describe('RL-29 Teil 3: Basisrundung AG/BS/VS (Grundbuch) und SZ (Notariat)', ()
   it('SZ Grundbuch Nr. 5/6/15: Fixbeträge 8 + 35 + 20 in der Fassung 1.7.2026 unverändert', () => {
     expect(det(gb('SZ', 1_000_000))).toBe(63);
     expect(GRUNDBUCH.SZ.stand).toBe('1.7.2026');
+  });
+});
+
+// ─── Handänderungssteuer: Rundung und Mindestbeträge nach Norm (25.12.2026) ──
+// VS LDM RS 643.1 Art. 14 al. 1 und 2, Art. 18 al. 1 let. a · GE LDE D 3 30 Art. 8 und 33 · JU RSJU 215.326.2 Art. 6 · BE HStG BSG 215.326.2 Art. 11.
+describe('Handänderungssteuer — Rundung und Mindestbeträge', () => {
+  const h = (kanton: KantonCode, kaufpreisCHF: number) =>
+    det(berechneNotariatGrundbuch({ kanton, kaufpreisCHF, mitHandaenderungssteuer: true }).handaenderungssteuer!);
+  it('VS: bis 1’000 befreit, bis 50’000 fest 20, darüber auf 100 aufgerundet', () => {
+    expect(h('VS', 1_000)).toBe(0);
+    expect(h('VS', 1_001)).toBe(20);
+    expect(h('VS', 50_000)).toBe(20);
+    expect(h('VS', 50_001)).toBe(501);          // 50’100 × 1 %
+    expect(h('VS', 500_000)).toBe(5000);
+    expect(h('VS', 500_001)).toBe(6501.3);      // 500’100 × 1,3 %
+    expect(h('VS', 1_000_001)).toBe(15_001.5);  // 1’000’100 × 1,5 %
+  });
+  it('GE in Schritten von 10, JU mindestens 30, BE unter 100 nicht erhoben', () => {
+    expect(h('GE', 1_000_000)).toBe(30_000);
+    expect(h('GE', 1_000_001)).toBe(30_000.3);
+    expect(h('JU', 1_000)).toBe(30);
+    expect(h('JU', 1_200)).toBe(30);
+    expect(h('JU', 2_000)).toBe(50);
+    expect(h('BE', 5_555.55)).toBe(0);
+    expect(h('BE', 5_555.56)).toBe(100);
+    expect(h('BE', 1_000_000)).toBe(18_000);
+  });
+  // LU HStG SRL 645 § 3 Ziff. 6 («weniger als Fr. 20 000») · OW StG GDB 641.4 Art. 159 Abs. 1 lit. a («Kaufpreis unter Fr. 5 000.–»)
+  it('LU unter 20’000 und OW unter 5’000 steuerfrei, ab der Grenze auf dem ganzen Wert', () => {
+    expect(h('LU', 19_999)).toBe(0);
+    expect(h('LU', 19_999.99)).toBe(0);
+    expect(h('LU', 20_000)).toBe(300);
+    expect(h('LU', 1_000_000)).toBe(15_000);
+    expect(h('OW', 4_999)).toBe(0);
+    expect(h('OW', 4_999.99)).toBe(0);
+    expect(h('OW', 5_000)).toBe(75);
+    expect(h('OW', 1_000_000)).toBe(15_000);
+  });
+  it('GR: Gemeindesteuer bis 2 % des Werts (GKStG BR 720.200 Art. 12 Abs. 1), nicht fest bis 20’000', () => {
+    for (const [w, bis] of [[500_000, 10_000], [1_000_000, 20_000], [5_000_000, 100_000]] as const) {
+      const e = berechneNotariatGrundbuch({ kanton: 'GR', kaufpreisCHF: w, mitHandaenderungssteuer: true }).handaenderungssteuer!.ergebnis;
+      expect(e).toMatchObject({ deterministisch: false, vonChf: 0, bisChf: bis });
+    }
+  });
+  it('Kantone ohne Steuer: Das Total mit Steuer ist gleich den Gebühren', () => {
+    const r = (kanton: KantonCode) => berechneNotariatGrundbuch({ kanton, kaufpreisCHF: 1_000_000, mitHandaenderungssteuer: true });
+    const soll = { ZH: 2000 /* 1000 + 1000 */, SZ: 963 /* 20 × 45 + 63 */, TI: 14_875 /* 1250 + 1000 + 875 + 750 + 11’000 */ } as const;
+    for (const k of ['ZH', 'SZ', 'TI'] as const) {
+      expect(r(k).gesamtGebuehren, k).toEqual({ vonChf: soll[k], bisChf: soll[k] });
+      expect(r(k).gesamtMitSteuer, k).toEqual({ vonChf: soll[k], bisChf: soll[k] });
+      expect(notariatGrundbuchBericht(r(k)).ergebnis, k).not.toContain('nicht beziffert');
+    }
+    expect(r('ZG').gesamtMitSteuer).toEqual({ vonChf: 500, bisChf: 10_000 }); // 300–4000 + 200–6000
+    expect(r('UR').gesamtMitSteuer).toBeNull(); // Notariat ohne amtlichen Tarif
+  });
+  it('NE Grundbuch: Höchstbetrag 40’000 auch im Kostenbild (LERF Art. 9 al. 2 und Art. 10)', () => {
+    const r = berechneNotariatGrundbuch({ kanton: 'NE', kaufpreisCHF: 250_000_000, mitGrundpfand: true });
+    expect(det(r.grundbuch)).toBe(40_000);
+    expect(det(r.grundpfand!)).toBe(44_700); // Beurkundung 4700 + Eintrag 40’000
+  });
+  it('Anzeige: Rappen, wo sie anfallen, auch in der Summe und im Bericht (RV-98)', () => {
+    const r = berechneNotariatGrundbuch({ kanton: 'VS', kaufpreisCHF: 20_001, mitGrundpfand: true });
+    expect(ngPostenText(r.pfandsteuer!)).toBe('CHF 40.20');
+    expect(notariatGrundbuchBericht(r).ergebnis).toContain('Pfandsteuer CHF 40.20');
+    expect(ngPostenText(berechneNotariatGrundbuch({ kanton: 'VS', kaufpreisCHF: 1_000_000 }).grundbuch)).toBe("CHF 2'000");
   });
 });

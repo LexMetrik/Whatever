@@ -36,7 +36,7 @@ Todesdatum); der VERIFY-Vorbehalt im Engine-Kopf ist damit eingelöst
 ### Art. 457 — I. Nachkommen (1. Parentel)
 **Wortlaut-Kern (verbatim):** „Die nächsten Erben eines Erblassers sind seine Nachkommen. / Die Kinder erben zu gleichen Teilen. / An die Stelle vorverstorbener Kinder treten ihre Nachkommen, und zwar in allen Graden nach Stämmen."
 **Regel:** Kinder kopfgleich; Eintrittsprinzip (Repräsentation) zugunsten der Nachkommen vorverstorbener Kinder, stammweise in allen Graden.
-**Engine-Hinweis:** Stammquote = Rest/Stammzahl, je Enkel = Stammquote/Enkelzahl — bestätigt umgesetzt.
+**Engine-Hinweis:** Stammquote = Rest/Stammzahl, je Stufe weiter geteilt, in allen Graden (RV-08).
 
 ### Art. 458 — II. Elterlicher Stamm (2. Parentel)
 **Wortlaut-Kern:** „Hinterlässt der Erblasser keine Nachkommen, so gelangt die Erbschaft an den Stamm der Eltern. / Vater und Mutter erben nach Hälften. / An die Stelle von Vater oder Mutter, die vorverstorben sind, treten ihre Nachkommen … nach Stämmen. / Fehlt es an Nachkommen auf einer Seite, so fällt die ganze Erbschaft an die Erben der andern Seite."
@@ -45,7 +45,7 @@ Todesdatum); der VERIFY-Vorbehalt im Engine-Kopf ist damit eingelöst
 
 ### Art. 459 — III. Grosselterlicher Stamm (3. Parentel)
 **Wortlaut-Kern:** Erbschaft an den Stamm der Grosseltern, wenn weder Nachkommen noch Erben des elterlichen Stammes; väterliche und mütterliche Seite je zur Hälfte; Eintritt der Nachkommen vorverstorbener Grosseltern nach Stämmen; gestufte Anwachsung (innerhalb der Seite, dann auf die andere Seite).
-**Engine-Hinweis:** Engine fasst die 3. Parentel pauschal als „zusammen, Quote 1" und warnt explizit, dass die Binnenaufteilung nicht im Detail berechnet wird — bestätigt.
+**Engine-Hinweis:** seit 25.12.2026 mit Einzelangaben je Seite aufgeteilt (RV-08); ohne sie Sammelposition mit Hinweis.
 
 ### Art. 460 — IV. Umfang der Erbberechtigung
 **Wortlaut-Kern:** „Mit dem Stamm der Grosseltern hört die Erbberechtigung der Verwandten auf."

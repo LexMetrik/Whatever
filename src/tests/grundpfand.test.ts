@@ -94,7 +94,8 @@ describe('RL-28 Grundpfand-Posten Deutschschweiz — Beurkundung + Grundbucheint
     expect(text).toMatch(/Beurkundung: Teilbetrag/);
     expect(text).toMatch(/Grundbucheintrag: Teilbetrag/);
     expect(text).toMatch(/Summe der Teile/);
-    expect(ngPostenText(pfand('AG', 1_000_000))).toBe("CHF 3'633");
+    // DEKLARIERTE ÄNDERUNG (RV-98, 25.12.2026, §6.3): die Anzeige zeigt Rappen, wo sie anfallen.
+    expect(ngPostenText(pfand('AG', 1_000_000))).toBe("CHF 3'633.33");
   });
 
   it('BE bleibt nicht beziffert (Beurkundung nach Zeitaufwand)', () => {
@@ -290,9 +291,13 @@ describe('RL-28 Teil 2 Grundpfand Romandie/TI — Beurkundung + Eintrag (RV-19)'
     ['VD', 50_000_000, 35425, 'N 15425 + G 20000 (Deckel)'],
     // NE: Tarif notaires RSN 166.31 Ziff. 44 (Pauschalstufen) + LERF RSN 215.411.6 Art. 10 (2 ‰ bis 2 Mio, 1,5 ‰ darüber, min 50)
     ['NE', 100_000, 700, 'N 500 + G 200 (Stufe «jusqu’à 100.000» gehört noch zur ersten Stufe)'],
-    ['NE', 100_001, 900.0, 'N 700 (Stufe 100.001–200.000) + G 200.002 → 200'],
+    // DEKLARIERTE ÄNDERUNG (RV-97, 25.12.2026, §6.3): LERF Art. 3 rundet den Wert auf 1’000 und die Gebühr auf den Franken auf.
+    ['NE', 100_001, 902, 'N 700 (Stufe 100.001–200.000) + G 101’000 × 2 ‰ = 202'],
     ['NE', 1_000_000, 4300, 'N 2300 + G 2000'],
-    ['NE', 1_000_001, 4500, 'N 2500 (Stufe 1.000.001–1.100.000) + G 2000'],
+    ['NE', 1_000_001, 4502, 'N 2500 (Stufe 1.000.001–1.100.000) + G 1’001’000 × 2 ‰ = 2002'],
+    ['GE', 1_000_001, 4550.85, 'N 3700 + G 1’001’000 × 0,085 % = 850.85 (REmORFDIT Art. 1 al. 5)'],
+    ['SZ', 15_000_000, 10_350, 'Höchstbetrag § 5 Abs. 1 Nr. 2 genau erreicht'],
+    ['SZ', 8_000_001, 7222.5, '7200 + halbe Tranche 22.50'],
     ['NE', 1_300_000, 5500, 'N 2900 + G 2600'],
     ['NE', 3_000_000, 10100, 'N 4600 + G 4000 + 1500'],
     ['NE', 10_000_000, 20700, 'N 4700 (ab 3.000.001) + G 4000 + 12000'],
@@ -335,7 +340,7 @@ describe('RL-28 Teil 2 Grundpfand Romandie/TI — Beurkundung + Eintrag (RV-19)'
     if (t.regel.typ !== 'staffel_sockel_prozent') throw new Error('unerwarteter Regeltyp');
     const sockel = t.regel.baender.map((b) => b.sockelChf);
     expect(sockel).toEqual([0, 500, 875, 1375, 1812.5, 2187.5, 3437.5, 6437.5, 8937.5, 18937.5]);
-    // Golden bk:schuldbrief:TI bleibt byte-gleich: die Offenlegung der Lesarten steht im Posten Grundpfand.
+    // Der Einzelrechner Schuldbrief TI legt beide Lesarten ebenfalls offen (RV-99, beurkundung.test.ts).
     expect(GRUNDPFAND.TI.hinweis).toMatch(/Lesart A/);
     expect(GRUNDPFAND.TI.hinweis).toMatch(/Lesart B/);
     expect(GRUNDPFAND.TI.hinweis).toMatch(/1 937\.50/);
