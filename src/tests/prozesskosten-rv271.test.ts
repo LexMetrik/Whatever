@@ -55,7 +55,7 @@ describe('RV-271 · kein Weg zeigt SG, AR, AI im summarischen Verfahren erster I
   });
   it('nur im summarischen Verfahren erster Instanz und nur in diesen drei Kantonen', () => {
     for (const k of KANTONE) for (const verfahren of ['ordentlich', 'vereinfacht', 'summarisch'] as const) for (const instanz of ['erstinstanz', 'rechtsmittel', 'handelsgericht', 'bundesgericht'] as const) {
-      const v = berechneProzesskosten({ kanton: k, streitwertCHF: 20_000, phase: 'entscheid', materie: 'allgemein', instanz, verfahren }).gerichtskosten.vermerk ?? '';
+      const v = berechneProzesskosten({ kanton: k, streitwertCHF: 20_000, phase: 'entscheid', materie: 'allgemein', instanz, verfahren }).gerichtskosten.vermerkEinzigeInstanz ?? '';
       expect(/einzige kantonale Instanz/.test(v), `${k} ${verfahren} ${instanz}`).toBe((DREI as string[]).includes(k) && verfahren === 'summarisch' && instanz === 'erstinstanz');
     }
   });

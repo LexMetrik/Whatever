@@ -140,6 +140,8 @@ export interface PostenErgebnis {
   quelle: TarifQuelle;
   /** Kurztext zum Rahmen für Übersichten ohne Tarifhinweis (Kantonsvergleich, Instanzenzug). */
   vermerk?: string;
+  /** Rahmen, der vor der einzigen kantonalen Instanz gilt (SG, AR, AI summarisch); ebenfalls für Übersichten, auf der Karte steht er im Tarifhinweis. */
+  vermerkEinzigeInstanz?: string;
 }
 
 export interface ProzesskostenErgebnis {
@@ -447,8 +449,8 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   if (eigen?.vermerkAufKarte || glArbeit || bsMiete || schlichtungFrei) hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
   // SG, AR, AI (RV-271): Rahmen der einzigen kantonalen Instanz für die Übersichten; auf der Karte steht er schon im Tarifhinweis.
   const einzig = stufe === 'erstinstanz' && verfahren === 'summarisch' ? eigene?.einzigeInstanzSummarisch : undefined;
-  if (einzig && !gerichtskosten.kostenlos) gerichtskosten = { ...gerichtskosten, vermerk: [vermerkGk, einzig.vermerkGerichtskosten(nv)].filter(Boolean).join(' ') };
-  if (einzig?.vermerkParteientschaedigung && !nv && !parteientschaedigung.kostenlos) parteientschaedigung = { ...parteientschaedigung, vermerk: [vermerkPe, einzig.vermerkParteientschaedigung].filter(Boolean).join(' ') };
+  if (einzig && !gerichtskosten.kostenlos) gerichtskosten = { ...gerichtskosten, vermerkEinzigeInstanz: einzig.vermerkGerichtskosten(nv) };
+  if (einzig?.vermerkParteientschaedigung && !nv && !parteientschaedigung.kostenlos) parteientschaedigung = { ...parteientschaedigung, vermerkEinzigeInstanz: einzig.vermerkParteientschaedigung };
   // Das ordentliche Verfahren erster Instanz ist der Basistarif selbst: kein eigener Satz.
   // Stehen Gebühr und Honorar in zwei Erlassen, trägt jeder Teil seine Nummer.
   const eigenPeGilt = parteientschaedigung.kostenlos ? undefined : eigenPe;
@@ -943,7 +945,7 @@ const addiere = (a: Spanne | null, b: Spanne | null): Spanne | null => {
 
 /** Vermerke zu den Rahmen einer Übersicht (Kantonsvergleich, Instanzenzug), je einmal. */
 export const rahmenVermerke = (liste: ProzesskostenErgebnis[]): string[] =>
-  [...new Set(liste.flatMap((r) => [r.gerichtskosten.vermerk, r.parteientschaedigung.vermerk]).filter((v) => v !== undefined))];
+  [...new Set(liste.flatMap((r) => [r.gerichtskosten, r.parteientschaedigung].flatMap((p) => [p.vermerk, p.vermerkEinzigeInstanz])).filter((v) => v !== undefined))];
 
 const STUFEN_REIHENFOLGE: { schluessel: keyof InstanzenzugWahl; label: string; phase: Verfahrensphase; instanz: Instanz }[] = [
   { schluessel: 'schlichtung', label: 'Schlichtungsverfahren', phase: 'schlichtung', instanz: 'erstinstanz' },
