@@ -247,7 +247,7 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
         <div role="status" className={abweichend ? 'lc-notice-warn text-body-s' : 'text-xs text-ink-500'}>
           <NormText text={verfahrenHinweis} />
           {abweichend && (
-            <>{' '}<button type="button" onClick={() => setHandWahl(undefined)} className="underline hover:text-ink-900">Vorgabe übernehmen</button></>
+            <button type="button" onClick={() => setHandWahl(undefined)} className="lc-btn-mini mt-2 block">Vorgabe übernehmen</button>
           )}
         </div>
       )}
