@@ -156,4 +156,14 @@ describe('RL-08 — nicht eindeutig abbildbar → «unsicher» statt falscher Si
     expect(r.uebergangsrecht?.altrechtEndeISO).toBe('2025-03-03');
     expect(r.ergebnis).toContain('03.03.2025');
   });
+
+  it('RV-182: das Ende nach bisherigem Recht ist als «ohne Unterbrechung gerechnet» bezeichnet, der Rechenweg nennt kein unbedingtes «verjährt»', () => {
+    // bisher mit Klage: 10 J. ab Abschluss 3.6.2019 = So 3.6.2029 → Mo 4.6.2029 (Art. 127, 137 Abs. 1, 138 Abs. 1 OR); fehlt noch.
+    const r = berechneVerjaehrung(base({
+      regime: 'vertrag_person', beginnAbsolut: '2015-03-02', beginnRelativ: '2015-03-02', stichtag: '2026-12-25',
+      unterbrechungen: [{ typ: 'klage_schlichtung', datum: '2016-02-01', prozessEnde: '2019-06-03' }],
+    }));
+    expect(r.ergebnis).toContain('03.03.2025 (ohne Unterbrechung gerechnet); Ende nach neuem Recht 03.06.2022');
+    expect(r.rechenweg.at(-1)!.zwischenergebnis).toMatch(/^Nur nach neuem Recht gerechnet; ob es gilt, ist unsicher/);
+  });
 });

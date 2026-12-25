@@ -69,6 +69,7 @@ export function VerjaehrungSchnellForm() {
   let ergebnis: VerjaehrungErgebnis | null;
   try { ergebnis = beginnRelativ && stichtag ? berechneVerjaehrung(input) : null; } catch { ergebnis = null; }
 
+  const unsicher = ergebnis?.uebergangsrecht?.art === 'unsicher'; // Art. 49 SchlT ZGB
   const rechnerZiel = '/rechner/verjaehrung' + permalinkKodieren(VJ_LINK_SPEC, {
     regime, beginnRelativ, beginnAbsolut: beginnAbsolut || undefined, stichtag, kanton,
   });
@@ -115,11 +116,11 @@ export function VerjaehrungSchnellForm() {
         <ErgebnisBlock id="lc-ergebnis-schnell-verjaehrung" sprung={false} live={false}>
           <div className="lc-notice space-y-1.5">
             <p className="lc-overline">Verjährungseintritt</p>
-            <p className={`text-h3 font-semibold text-ink-900 ${ergebnis.verjaehrungISO ? 'num' : ''}`}>
-              {ergebnis.verjaehrungISO ? `${datumOderStrich(ergebnis.verjaehrungISO)} · 24.00 Uhr` : 'noch offen'}
+            <p className={`text-h3 font-semibold text-ink-900 ${!unsicher && ergebnis.verjaehrungISO ? 'num' : ''}`}>
+              {unsicher ? 'nicht geklärt' : ergebnis.verjaehrungISO ? `${datumOderStrich(ergebnis.verjaehrungISO)} · 24.00 Uhr` : 'noch offen'}
             </p>
             <p className="text-body-s text-ink-600">
-              {ergebnis.status !== 'ok'
+              {ergebnis.status !== 'ok' || unsicher
                 ? ergebnis.ergebnis
                 : `Am Stichtag ${ergebnis.verjaehrtAmStichtag ? 'verjährt (Einrede, Art. 142 OR)' : 'nicht verjährt'}`
                   + (hatAbsolut && ergebnis.massgeblicheFrist ? ` · massgeblich: ${ergebnis.massgeblicheFrist === 'relativ' ? 'relative' : 'absolute'} Frist` : '')}

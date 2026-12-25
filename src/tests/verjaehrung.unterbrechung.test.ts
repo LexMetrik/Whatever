@@ -1,12 +1,13 @@
 // RV-180 (25.12.2026): Unterbrechung und absolute Frist (Art. 60, 67, 128a, 135, 137, 138 OR).
 // Eine Unterbrechung setzt relative UND absolute Frist neu an (BGE 112 II 231 E. 3e/aa; BGE 123 III
 // 213 E. 6a); nach Urkunde/Urteil läuft stets eine zehnjährige Frist, auch nach weiteren
-// Unterbrechungen («de même durée que celui qui a été interrompu», BGer 4A_671/2016 E. 2.4).
+// Unterbrechungen: Folgerung aus Art. 137 OR; dass die neue Frist gleich lang dauert wie die
+// unterbrochene, sagt BGer 4A_671/2016 E. 2.4 (Schlichtungsgesuch, nicht Urkunde oder Urteil).
 // Vorher kappte der Rechner an der ursprünglichen absoluten Frist und meldete «verjährt» vor
 // einer wirksamen Unterbrechung. RV-181: Beginn der Frist während eines Stillstands.
 // OR, SR 220, Fassung 1.10.2026: https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_137
 import { describe, expect, it } from 'vitest';
-import { berechneVerjaehrung, REGIME, type Unterbrechung, type VerjaehrungInput, type VerjaehrungRegime } from '../lib/verjaehrung';
+import { berechneVerjaehrung, fristbeginne, REGIME, type Unterbrechung, type VerjaehrungInput, type VerjaehrungRegime } from '../lib/verjaehrung';
 
 const A = (datum: string): Unterbrechung => ({ typ: 'anerkennung', datum });
 const B = (datum: string): Unterbrechung => ({ typ: 'betreibungsakt', datum });
@@ -80,7 +81,19 @@ const FAELLE: Fall[] = [
   ['Anerkennung vor der Fälligkeit: 5 J. ab Fälligkeit (Art. 130 Abs. 1 OR)', { ...kurzKuenftig, unterbrechungen: [A('2025-05-01')] }, '2031-07-01'],
   ['Anerkennung vor der Fälligkeit: 10 J. ab Fälligkeit', { ...kurzKuenftig, regime: 'ordentlich', unterbrechungen: [A('2025-05-01')] }, '2036-07-01'],
   ['Urteil vor der Fälligkeit: 5 J. (BGer 5C.171/2000 E. 6a)', { ...kurzKuenftig, unterbrechungen: [K('2024-05-02', '2026-05-01', true)] }, '2031-07-01'],
+  // Am Tag des Urteils fällig genügt (Art. 137 Abs. 2 OR; BGer 5C.171/2000 E. 6a): 10 J. ab 10.1.2024 = Di 10.1.2034, nicht 5
+  ['kurze Frist: Urteil am Fälligkeitstag', { ...kurz, unterbrechungen: [K('2023-12-05', '2024-01-10', true)] }, '2034-01-10'],
+  // Massgeblich ist die Fälligkeit beim Urteil, nicht bei der Klage; Neubeginn mit dem Abschluss (Art. 138 Abs. 1 OR): Mi 20.9.2034
+  ['kurze Frist: Klage vor, Urteil nach der Fälligkeit', { ...kurz, unterbrechungen: [K('2023-12-05', '2024-09-20', true)] }, '2034-09-20'],
+  // Es zählt die zeitliche Folge, nicht die Reihenfolge der Eingabe: 10.5.2023 rechtzeitig (bis 1.6.2023) → So 10.5.2026 → Mo;
+  // 8.5.2026 also rechtzeitig → 3 J. = Di 8.5.2029 (Art. 135, 137 Abs. 1 OR)
+  ['Handlungen in umgekehrter Reihenfolge eingegeben', { ...delikt, unterbrechungen: [B('2026-05-08'), B('2023-05-10')] }, '2029-05-08'],
+  // Rückzug oder Einigung am Tag der Klage: unterbrochen, neue Frist ab diesem Tag (Art. 135 Ziff. 2, 138 Abs. 1 OR) → Fr 10.1.2025
+  ['Verfahren am Tag der Klage abgeschlossen', { ...delikt, unterbrechungen: [K('2022-01-10', '2022-01-10')] }, '2025-01-10'],
   // Stillstand rund um den Fristbeginn (RV-181)
+  // Der Tag des Fristbeginns zählt nicht mit (Art. 132 Abs. 1 OR); erster Tag der Frist ist der 11.1.2024
+  ['Stillstand nur am Tag des Fristbeginns: ohne Wirkung', { ...ordentlich, stillstaende: [{ von: '2024-01-10', bis: '2024-01-10' }] }, '2034-01-10'],
+  ['Stillstand nur am ersten Tag der Frist: 10 J. ab 11.1.2024', { ...ordentlich, stillstaende: [{ von: '2024-01-11', bis: '2024-01-11' }] }, '2034-01-11'],
   ['Stillstand von vor Fristbeginn bis 1.2.2024: 10 J. ab 1.2.2024', { ...ordentlich, stillstaende: [{ von: '2024-01-01', bis: '2024-02-01' }] }, '2034-02-01'],
   ['Stillstand bis 31.3.2024 mit 29.2.2024: 10 J. ab 31.3.2024, nicht 1.4.2034', { ...ordentlich, stillstaende: [{ von: '2024-01-01', bis: '2024-03-31' }] }, '2034-03-31'],
   ['ebenso, wenn er am ersten Tag nach dem Fristbeginn einsetzt', { ...ordentlich, stillstaende: [{ von: '2024-01-11', bis: '2024-03-31' }] }, '2034-03-31'],
@@ -101,8 +114,46 @@ describe('Verjährung: Unterbrechungsketten, von Hand gerechnet (RV-180, RV-181)
     expect(r.annahmen.some((a) => a.includes('BGE 112 II 231'))).toBe(true);
     const titel = rechne({ ...delikt, unterbrechungen: [U('2022-01-01'), A('2024-04-05')] });
     expect(titel.absolutEndeISO).toBeUndefined();
-    expect(titel.neubeginn).toEqual({ abISO: '2024-04-05', stetsZehnJahre: true });
+    expect(fristbeginne({ ...basis, ...delikt, unterbrechungen: [U('2022-01-01'), A('2024-04-05')] }))
+      .toEqual({ relativ: { abISO: '2024-04-05', grund: 'neubeginn' }, stetsZehnJahre: true });
     expect(titel.ergebnis).toContain('stets 10 Jahre, Art. 137 Abs. 2 OR');
+  });
+
+  it('Rechenweg, Annahmen und Ergebnis nennen Dauer und Beginn, von denen gerechnet ist', () => {
+    const weg = (i: Partial<VerjaehrungInput>) => rechne(i).rechenweg.map((s) => `${s.beschreibung}: ${s.zwischenergebnis}`).join('\n');
+    // Urkunde: eine zehnjährige Frist, nicht «relativ und absolut neu»
+    const urkunde = weg({ ...delikt, unterbrechungen: [U('2022-01-03')] });
+    expect(urkunde).toContain('die Verjährung beginnt neu mit einer Frist von 10 Jahren (stets 10 Jahre, Art. 137 Abs. 2 OR)');
+    expect(urkunde).not.toContain('absolute Frist von');
+    // Hängiges Verfahren: spätere Handlungen setzen nichts neu an (Art. 138 Abs. 1 OR)
+    expect(weg({ ...delikt, unterbrechungen: [K('2022-01-10'), B('2023-02-01')] }).match(/^Unterbrechung –/gm)).toHaveLength(1);
+    // Annahme zur absoluten Frist nur nach Unterbrechung, Zusatz nur bei 20 Jahren
+    const annahmen = (i: Partial<VerjaehrungInput>) => rechne(i).annahmen.join(' ');
+    expect(annahmen(delikt)).not.toContain('BGE 112 II 231');
+    expect(annahmen({ ...delikt, unterbrechungen: [B('2023-05-10')] })).not.toContain('20-jährige');
+    expect(annahmen({ ...person, unterbrechungen: [A('2024-09-08')] })).toContain('Für die 20-jährige Frist haben wir keinen Entscheid gefunden');
+    // Unterbrechung vor der Kenntnis: absolut ab Neubeginn, relativ ab Kenntnis
+    expect(weg({ ...deliktSpaet, unterbrechungen: [A('2021-03-05')] })).toContain('10 Jahre ab Neubeginn durch Unterbrechung (05.03.2021) → 05.03.2031');
+    expect(rechne({ ...deliktSpaet, unterbrechungen: [A('2021-03-05')] }).ergebnis).toContain('absolute Frist (10 Jahre ab Neubeginn durch Unterbrechung)');
+    expect(rechne({ ...deliktSpaet, unterbrechungen: [A('2025-10-14')] }).ergebnis).toContain('relative Frist (3 Jahre ab Kenntnis');
+    // Beginn im Stillstand: 11.1.–1.2.2024 = 22 Tage, die Frist läuft ab dessen Ende
+    const still = rechne({ ...ordentlich, stillstaende: [{ von: '2024-01-01', bis: '2024-02-01' }] });
+    expect(still.gehemmtTage).toBe(22);
+    expect(still.rechenweg.some((s) => s.zwischenergebnis.includes('sie beginnt erst nach dem Ende des Stillstands am 01.02.2024'))).toBe(true);
+    expect(rechne({ ...delikt, stillstaende: [{ von: '2019-12-01', bis: '2020-08-31' }] }).ergebnis).toContain('relative Frist (3 Jahre ab Ende des Stillstands)');
+  });
+
+  it('zwei offene Fragen zugleich: beide stehen im Ergebnis', () => {
+    // 5 J. ab Fälligkeit 5.7.2026 = Sa 5.7.2031 → Mo 7.7.2031 = erster Tag des Stillstands; dazu Urkunde vor der Fälligkeit
+    const r = rechne({ regime: 'kurz', beginnRelativ: '2026-07-05', unterbrechungen: [U('2025-05-01')], stillstaende: [{ von: '2031-07-07', bis: '2031-09-30' }] });
+    expect(r.verjaehrungISO).toBe('2031-07-07');
+    expect(r.ergebnis.match(/Nicht geklärt:/g)).toHaveLength(2);
+  });
+
+  it('«wirkungslos» trägt den Vorbehalt nur, wenn die Handlung nach der anderen Lesart rechtzeitig wäre', () => {
+    const spaet = (datum: string) => rechne({ ...kurzKuenftig, unterbrechungen: [U('2025-05-01'), A(datum)] }).warnungen.find((w) => w.includes('bleibt wirkungslos'))!;
+    expect(spaet('2034-01-10')).toContain('nach der anderen ist die Handlung rechtzeitig'); // vor dem 1.7.2036
+    expect(spaet('2037-01-10')).not.toContain('nach der anderen'); // nach beiden Enden
   });
 
   it('offene Fragen: beide Daten nur in den abhängigen Fällen', () => {

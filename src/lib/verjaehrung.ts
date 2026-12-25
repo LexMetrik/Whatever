@@ -74,9 +74,6 @@ export type VerjaehrungErgebnis = Berechnungsergebnis & {
    *  wirksamen Verzicht ausgeschlossen (Art. 141 Abs. 1 / 142 OR). */
   einredeAusgeschlossenAmStichtag?: boolean;
   gehemmtTage?: number;
-  /** Nur bei wirksamer Unterbrechung in Regimen mit absoluter Frist und nach
-   *  Art. 137 Abs. 2 OR: ab wann die ausgewiesenen Fristen neu laufen. */
-  neubeginn?: { abISO: string; stetsZehnJahre: boolean };
   /** Verjährt am Stichtag nur nach der gerechneten Lesart einer nicht geklärten Rechtsfrage;
    *  nach der anderen nicht. `ergebnis` nennt beide Daten (§8). */
   verdiktOffen?: true;
@@ -86,6 +83,15 @@ export type VerjaehrungErgebnis = Berechnungsergebnis & {
    *  eindeutig abbildbar (Ergebnis-Text + Warnung nennen beide Daten). */
   uebergangsrecht?: { art: 'bisheriges_recht' | 'neues_recht' | 'unsicher'; altrechtEndeISO: string };
 };
+
+/** Wovon die ausgewiesenen Fristen tatsächlich laufen (Eckdaten der Anzeige). `beginn` =
+ *  eingegebener Beginn, `neubeginn` = Unterbrechung bzw. Abschluss des Verfahrens,
+ *  `stillstand` = die Frist beginnt erst nach dem Stillstand (Art. 134 Abs. 2 OR). */
+export type Fristbeginn = { abISO: string; grund: 'beginn' | keyof typeof BEGINN_LABEL };
+/** `relativ`/`absolut` fehlen, solange ein Verfahren hängig ist. `stetsZehnJahre`: statt beider
+ *  Fristen läuft eine zehnjährige (Art. 137 Abs. 2 OR), ab `relativ`. */
+export type Fristbeginne = { relativ?: Fristbeginn; absolut?: Fristbeginn; stetsZehnJahre?: boolean };
+export const BEGINN_LABEL = { neubeginn: 'Neubeginn durch Unterbrechung', stillstand: 'Ende des Stillstands' } as const;
 
 // ─── Regime-Tabelle ─────────────────────────────────────────────────────────
 
@@ -311,8 +317,9 @@ function pruefeAltrecht(
 // für die Betreibung (Art. 760 OR). Für die 20-jährige Frist (Art. 60 Abs. 1bis, 128a OR, seit
 // 2020) kein Entscheid gefunden; die Botschaft spricht sich gegen eine «Höchstfrist» aus, «die
 // weder gehemmt noch unterbrochen werden kann» (BBl 2014 235 S. 253).
-// Dauer: «de même durée que celui qui a été interrompu» (BGer 4A_671/2016 E. 2.4); war es die
-// zehnjährige nach Art. 137 Abs. 2 OR, sind es wieder zehn Jahre. Die relative Frist beginnt
+// Dauer: «de même durée que celui qui a été interrompu» (BGer 4A_671/2016 E. 2.4, zu einem
+// Schlichtungsgesuch). War es die zehnjährige nach Art. 137 Abs. 2 OR, sind es wieder zehn Jahre:
+// Folgerung aus Art. 137 OR, der Entscheid betrifft keine Urkunde und kein Urteil. Die relative Frist beginnt
 // nie vor der Kenntnis, die Frist nach Art. 127/128 OR nie vor der Fälligkeit (Art. 130 Abs. 1 OR).
 // Vorher kappte der Rechner eine spätere Frist an der ursprünglichen absoluten und liess nach
 // Urteil/Urkunde wieder die kurze Frist laufen: «verjährt» vor einer wirksamen Unterbrechung.
@@ -411,7 +418,14 @@ export function berechneVerjaehrung(input: VerjaehrungInput): VerjaehrungErgebni
   return ergebnis;
 }
 
-function rechne(input: VerjaehrungInput, lesart?: Lesart): VerjaehrungErgebnis {
+/** Fristbeginne zum Ergebnis von `berechneVerjaehrung` (gleiche Eingabe, gleiche Rechnung). */
+export function fristbeginne(input: VerjaehrungInput): Fristbeginne {
+  const beginne: Fristbeginne = {};
+  rechne(input, undefined, beginne);
+  return beginne;
+}
+
+function rechne(input: VerjaehrungInput, lesart?: Lesart, beginne: Fristbeginne = {}): VerjaehrungErgebnis {
   const R = REGIME[input.regime];
   const rechenweg: Rechenschritt[] = [];
   const annahmen: string[] = [];
@@ -500,6 +514,13 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart): VerjaehrungErgebnis {
     return { relativ, absolut, massgeblich: absolutFrueher ? 'absolut' : 'relativ' };
   };
 
+  const laufAb = (start: Date, f: Frist): Fristbeginn => ({
+    abISO: iso(f.ab),
+    grund: isAfter(f.ab, neustart ? spaeter(start, neustart) : start) ? 'stillstand'
+      : neustart && isAfter(neustart, start) ? 'neubeginn' : 'beginn',
+  });
+  const abText = (b: Fristbeginn, label: string): string => (b.grund === 'beginn' ? label : BEGINN_LABEL[b.grund]);
+
   for (const u of unterbrechungen) {
     const d = parseISO(u.datum);
     const laufend = laufendeFristen();
@@ -574,11 +595,13 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart): VerjaehrungErgebnis {
   let gehemmtTage = 0;
   let verjaehrung: Date | null = null; // null = steht prozessbedingt still
   let massgeblicheFrist: 'relativ' | 'absolut' | undefined;
+  beginne.stetsZehnJahre = titel;
   if (!offeneHemmungSeit) {
     const { relativ, absolut, massgeblich } = laufendeFristen();
     relativEnde = relativ.ende;
     gehemmtTage = relativ.tage;
     massgeblicheFrist = massgeblich;
+    beginne.relativ = laufAb(titel && beginnAbs ? beginnAbs : beginn, relativ);
     const angehaengt = differenceInCalendarDays(relativ.ende, relativ.roh);
     const beginntSpaeter = relativ.tage > angehaengt
       ? `Am ersten Tag der Frist steht die Verjährung still; sie beginnt erst nach dem Ende des Stillstands am ${fmt(relativ.ab)} (Art. 134 OR). ` : '';
@@ -590,11 +613,12 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart): VerjaehrungErgebnis {
     });
     if (absolut) {
       absolutEnde = absolut.ende;
-      const absolutAb = neustart ? spaeter(beginnAbs!, neustart) : beginnAbs!;
+      beginne.absolut = laufAb(beginnAbs!, absolut);
+      const absolutTage = differenceInCalendarDays(absolut.ende, absolut.roh);
       rechenweg.push({
         beschreibung: 'Absolute Frist',
-        zwischenergebnis: `${R.absolutJahre} Jahre ab ${neustart ? 'Neubeginn durch Unterbrechung' : R.absolutLabel} (${fmt(absolutAb)}) → ${fmt(absolut.ende)}${
-          absolut.tage > 0 ? ` (inkl. ${absolut.tage} stillgestandene Tage)` : ''}. Sie läuft unabhängig von Kenntnis und Schadenseintritt.`,
+        zwischenergebnis: `${R.absolutJahre} Jahre ab ${abText(beginne.absolut, R.absolutLabel!)} (${fmt(absolut.ab)}) → ${fmt(absolut.ende)}${
+          absolutTage > 0 ? ` (inkl. ${absolutTage} stillgestandene Tage)` : ''}. Sie läuft unabhängig von Kenntnis und Schadenseintritt.`,
         normen: R.normen,
         rechtsprechung: input.regime === 'delikt' || input.regime === 'delikt_person'
           ? [rechtsprechung('BGE_146_III_25')] : undefined,
@@ -676,13 +700,14 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart): VerjaehrungErgebnis {
 
   // ── Ergebnis am Stichtag ──
   const verjaehrt = verschoben ? isAfter(stichtag, verschoben) : false;
+  const unsicher = ue?.art === 'unsicher';
   rechenweg.push({
     beschreibung: 'Ergebnis am Stichtag (Art. 142 OR)',
-    zwischenergebnis: verschoben
+    zwischenergebnis: (unsicher ? 'Nur nach neuem Recht gerechnet; ob es gilt, ist unsicher (Art. 49 SchlT ZGB): ' : '') + (verschoben
       ? verjaehrt
         ? `Am Stichtag ${fmt(stichtag)} ist die Forderung verjährt (letzter Tag: ${fmt(verschoben)}). Die Verjährung wird nur auf Einrede hin beachtet; die Forderung besteht als Naturalobligation weiter.`
         : `Am Stichtag ${fmt(stichtag)} ist die Forderung nicht verjährt; die Verjährung tritt mit unbenütztem Ablauf des ${fmt(verschoben)} ein.`
-      : `Die Verjährung steht seit ${fmt(offeneHemmungSeit!)} prozessbedingt still (Art. 138 Abs. 1 OR); während des Verfahrens ruht auch eine allfällige absolute Frist – ein Fristende lässt sich erst nach dessen Abschluss bestimmen.`,
+      : `Die Verjährung steht seit ${fmt(offeneHemmungSeit!)} prozessbedingt still (Art. 138 Abs. 1 OR); während des Verfahrens ruht auch eine allfällige absolute Frist – ein Fristende lässt sich erst nach dessen Abschluss bestimmen.`),
     normen: [N_142],
   });
 
@@ -814,18 +839,20 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart): VerjaehrungErgebnis {
   // Bei Zwei-Fristen-Regimes die massgebliche Frist im Ergebnis benennen; nach einer
   // Unterbrechung läuft sie nicht mehr ab Kenntnis bzw. Verhalten (§8).
   const fristZusatz = R.absolutJahre != null && massgeblicheFrist
-    ? !absolutEnde
+    ? !beginne.absolut
       ? ' Massgeblich ist die durch Unterbrechung neu angesetzte Frist (stets 10 Jahre, Art. 137 Abs. 2 OR).'
       : ` Massgeblich ist die ${massgeblicheFrist === 'absolut'
-        ? `absolute Frist (${R.absolutJahre} Jahre ab ${neustart ? 'Neubeginn durch Unterbrechung' : R.absolutLabel})`
-        : `relative Frist (${R.relativJahre} Jahre ab ${neustart && isAfter(neustart, beginn) ? 'Neubeginn durch Unterbrechung' : R.beginnLabel})`}.`
+        ? `absolute Frist (${R.absolutJahre} Jahre ab ${abText(beginne.absolut, R.absolutLabel!)})`
+        : `relative Frist (${R.relativJahre} Jahre ab ${abText(beginne.relativ!, R.beginnLabel)})`}.`
     : '';
+  // RV-182: Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet (§8).
+  const altOhne = [unterbrechungen.length > 0 && 'Unterbrechung', hemmungen.length > 0 && 'Stillstand'].filter(Boolean).join(' und ');
   const ergebnisText = ue?.art === 'bisheriges_recht' && verschoben
     ? verjaehrt
       ? `Verjährt nach bisherigem Recht (Art. 49 Abs. 1 SchlT ZGB): Die Verjährung ist nach bisherigem Recht (${ue.norm}) mit Ablauf des ${fmt(verschoben)} eingetreten, also vor Inkrafttreten der Revision am 01.01.2020; die längeren neuen Fristen gelten nicht (Stichtag ${fmt(stichtag)}).${verzichtZusatzVerjaehrt}`
       : `Nicht verjährt am Stichtag ${fmt(stichtag)}: Nach bisherigem Recht (${ue.norm}) tritt die Verjährung mit unbenütztem Ablauf des ${fmt(verschoben)} ein, also vor dem 01.01.2020; die längeren neuen Fristen gelten nicht (Art. 49 Abs. 1 SchlT ZGB).`
     : ue?.art === 'unsicher'
-      ? `Unsicher (Übergangsrecht, Art. 49 SchlT ZGB): Ende nach bisherigem Recht (${ue.norm}) ${fmt(ue.altEnde)}; Ende nach neuem Recht ${verschoben ? fmt(verschoben) : 'offen (Verfahren hängig)'}. ${ue.grund} Ergebnis fachlich prüfen.`
+      ? `Unsicher (Übergangsrecht, Art. 49 SchlT ZGB): Ende nach bisherigem Recht (${ue.norm}) ${fmt(ue.altEnde)}${altOhne ? ` (ohne ${altOhne} gerechnet)` : ''}; Ende nach neuem Recht ${verschoben ? fmt(verschoben) : 'offen (Verfahren hängig)'}. ${ue.grund} Ergebnis fachlich prüfen.`
       : verschoben
     ? verjaehrt
       ? `Verjährt: Die Verjährung ist mit Ablauf des ${fmt(verschoben)} eingetreten (Stichtag ${fmt(stichtag)}).${fristZusatz}${verzichtZusatzVerjaehrt}`
@@ -847,8 +874,6 @@ function rechne(input: VerjaehrungInput, lesart?: Lesart): VerjaehrungErgebnis {
     verzichtBisISO: verzichtBis ? iso(verzichtBis) : undefined,
     ...(verzichtBis ? { einredeAusgeschlossenAmStichtag: einredeAusgeschlossen } : {}),
     gehemmtTage: gehemmtTage || undefined,
-    ...(neustart && !offeneHemmungSeit && (titel || beginnAbs)
-      ? { neubeginn: { abISO: iso(neustart), stetsZehnJahre: titel && !absolutEnde } } : {}),
     ...(ue ? { uebergangsrecht: { art: ue.art, altrechtEndeISO: iso(ue.altEnde) } } : {}),
   };
 }
