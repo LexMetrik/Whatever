@@ -65,7 +65,7 @@ export const VERFAHRENSPHASEN: { wert: Verfahrensphase; label: string }[] = [
 /** Instanz. 'erstinstanz' = kantonale erste Instanz; 'rechtsmittel' = obere
  *  kantonale Instanz (Berufung/Beschwerde, Faktor auf den kant. Tarif);
  *  'handelsgericht' = einzige kantonale Instanz für handelsrechtliche
- *  Streitigkeiten (Art. 6 ZPO; nur ZH/BE/AG/SG), ordentlicher Tarif, direkt → BGer;
+ *  Streitigkeiten (Art. 6 ZPO; nur ZH/BE/AG/SG), in BE und SG eigener Tarif, direkt → BGer;
  *  'bundesgericht' = Beschwerde ans BGer (bundesrechtlicher Tarif, Art. 65/68 BGG). */
 export type Instanz = 'erstinstanz' | 'rechtsmittel' | 'handelsgericht' | 'bundesgericht';
 
@@ -288,6 +288,13 @@ function vorschussHinweis(kostenlos: boolean, phase: Verfahrensphase, instanz: I
 }
 
 const GL_ARBEIT = 'Art. 20 Abs. 3 EG ZPO (GS III C/1): In arbeitsrechtlichen Streitigkeiten bis 30 000 trägt jede Partei ihre Parteikosten selbst, ausser bei mutwilliger Prozessführung';
+/** BS, § 2a des Gesetzes über die Gerichtsgebühren (SG 154.800, Fassung 5.7.2018, gelesen 25.12.2026). Summarverfahren
+ *  haben keine Schlichtung (Art. 198 lit. a ZPO), die übrigen Mietsachen beginnen dort (Art. 197, 200 Abs. 1 ZPO). */
+const BS_MIETE = 'Paragraf 2a Abs. 1 des Gesetzes über die Gerichtsgebühren (SG 154.800): In Verfahren, die bei der Staatlichen Schlichtungsstelle für Mietstreitigkeiten begonnen haben, wird keine Parteientschädigung gesprochen';
+const BS_MIETE_VERMERK = {
+  gk: 'BS, Gerichtskosten in Mietsachen: Beträgt die monatliche Nettomiete höchstens 2500 (Wohnung) oder 3500 (Geschäftsräume) und hat das Verfahren bei der Staatlichen Schlichtungsstelle für Mietstreitigkeiten begonnen, gilt statt des ausgewiesenen Rahmens 200–500 (Paragraf 2a Abs. 2 des Gesetzes über die Gerichtsgebühren, SG 154.800).',
+  pe: `BS, Parteientschädigung: ${BS_MIETE}. Die eigenen Anwaltskosten sind darum nicht beziffert. Ging keine Schlichtung voraus, etwa bei Verzicht (Art. 199 ZPO), gilt der Tarif nach Streitwert (HoR, SG 291.400).`,
+};
 
 /** Anteil als Text: in Prozent, wo beide Grenzen glatt sind, sonst als Bruch (z. B. «1/5–2/3»). */
 function anteilText(von: number, bis: number): string {
@@ -335,11 +342,11 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
 
   const nv = e.nichtVermoegensrechtlich === true;
   // Eigener kantonaler Tarif für Verfahrensart/Rechtsmittel (RV-22) ersetzt den
-  // Faktor. Handelsgericht: ordentliches Verfahren erster Instanz; Schlichtung: Basistarif.
+  // Faktor. Handelsgericht: eigener Tarif, sonst ordentliches Verfahren erster Instanz; Schlichtung: Basistarif.
   const verfahren = e.instanz === 'handelsgericht' ? 'ordentlich' : e.verfahren ?? 'ordentlich';
-  const eigen = e.phase === 'entscheid'
-    ? EIGENE_TARIFE[e.kanton]?.[e.instanz === 'rechtsmittel' ? 'rechtsmittel' : 'erstinstanz'][verfahren]
-    : undefined;
+  const eigene = e.phase === 'entscheid' ? EIGENE_TARIFE[e.kanton] : undefined;
+  const eigen = (e.instanz === 'handelsgericht' ? eigene?.handelsgericht : undefined)
+    ?? eigene?.[e.instanz === 'rechtsmittel' ? 'rechtsmittel' : 'erstinstanz'][verfahren];
   const gegenstand = nv ? 'nichtVermoegensrechtlich' : 'vermoegensrechtlich';
   const eigenGk = eigen?.gerichtskosten?.[gegenstand];
   const eigenPe = eigen?.parteientschaedigung?.[gegenstand];
@@ -366,20 +373,24 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   // gesprochen (Art. 113 Abs. 1 ZPO); im Entscheidverfahren nach kant. Tarif.
   // GL, Art. 20 Abs. 3 EG ZPO: in Arbeitssachen bis 30 000 trägt jede Partei ihre Parteikosten selbst.
   const glArbeit = e.phase === 'entscheid' && e.kanton === 'GL' && e.materie === 'arbeit' && !nv && e.streitwertCHF <= 30000;
+  const bsMiete = e.phase === 'entscheid' && e.kanton === 'BS' && e.materie === 'miete_pacht' && e.instanz !== 'handelsgericht' && verfahren !== 'summarisch';
   let parteientschaedigung: PostenErgebnis = e.phase === 'schlichtung'
     ? { kostenlos: true, kostenlosGrund: 'Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung', quelle: quelle(peTarif) }
-    : glArbeit ? { kostenlos: true, kostenlosGrund: GL_ARBEIT, quelle: quelle(peTarif) }
+    : glArbeit || bsMiete ? { kostenlos: true, kostenlosGrund: glArbeit ? GL_ARBEIT : BS_MIETE, quelle: quelle(peTarif) }
     : { kostenlos: false, ergebnis: auswertenTarif(peTarif.regel, e.streitwertCHF), quelle: quelle(peTarif) };
 
   // Was im Rahmen schon steckt, darf der Standardsatz nicht verneinen (§8).
-  const gkErhoeht = !gkFrei.kostenlos && e.phase === 'entscheid' && e.instanz !== 'rechtsmittel' && gkTarif.regel.typ === 'rahmen'
+  const gkErhoeht = !gkFrei.kostenlos && e.phase === 'entscheid' && gkTarif.regel.typ === 'rahmen'
     && gkTarif.regel.streitwertFaktor !== undefined && e.streitwertCHF > 50000;
   const eingerechnet = gkErhoeht ? ` (ausser der Erhöhung der Gerichtsgebühr nach Streitwert${e.kanton === 'AR' ? ', die das Gericht vornehmen kann' : ''})`
     : e.kanton === 'VS' && e.phase === 'entscheid' && e.instanz === 'rechtsmittel' ? ' (ausser der Kürzung im Rechtsmittelverfahren)' : '';
+  const mwstSatz = !parteientschaedigung.kostenlos && peTarif.mwstInbegriffen
+    ? ', Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.'
+    : ', Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.';
   const hinweise = [
     'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).',
     vorschussHinweis(gkFrei.kostenlos, e.phase, e.instanz, verfahren, e.kanton),
-    `Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen${eingerechnet}, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.`,
+    `Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen${eingerechnet}${mwstSatz}`,
   ];
   if (e.phase === 'entscheid' && verfahren === 'summarisch' && !gkFrei.kostenlos) hinweise.push(bundestarifHinweis(e.instanz));
   if (e.phase === 'schlichtung') {
@@ -401,18 +412,18 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   }
   if (e.instanz === 'handelsgericht') {
     hinweise.push(HANDELSGERICHT_KANTONE.includes(e.kanton)
-      ? `Handelsgericht ${e.kanton}: einzige kantonale Instanz für handelsrechtliche Streitigkeiten (Art. 6 ZPO; Voraussetzungen Abs. 2). Die klagende Partei kann die Klage direkt beim Gericht einreichen (Art. 199 Abs. 3 ZPO, Fassung seit 1.1.2025) — ein Schlichtungsverfahren ist nicht erforderlich (nicht mehr Art. 198 lit. f, der seit 1.1.2025 die Art.-7-Instanzen betrifft). Weiterzug direkt mit Beschwerde in Zivilsachen ans Bundesgericht (Art. 75 Abs. 2 lit. b BGG). ${HANDELSGERICHT_TARIF[e.kanton] ?? 'Es gilt der ordentliche erstinstanzliche Tarif.'}`
+      ? `Handelsgericht ${e.kanton}: einzige kantonale Instanz für handelsrechtliche Streitigkeiten (Art. 6 ZPO; Voraussetzungen Abs. 2). Die klagende Partei kann die Klage direkt beim Gericht einreichen (Art. 199 Abs. 3 ZPO, Fassung seit 1.1.2025) — ein Schlichtungsverfahren ist nicht erforderlich (nicht mehr Art. 198 lit. f, der seit 1.1.2025 die Art.-7-Instanzen betrifft). Weiterzug direkt mit Beschwerde in Zivilsachen ans Bundesgericht (Art. 75 Abs. 2 lit. b BGG). ${HANDELSGERICHT_TARIF[e.kanton]}`
       : `Der Kanton ${e.kanton} führt kein Handelsgericht (nur ZH/BE/AG/SG, Art. 6 ZPO); angezeigt ist zum Vergleich der ordentliche erstinstanzliche Tarif.`);
   }
 
   // Nur ausgewiesene Posten nennen (Art. 114 ZPO: keine Gerichtskosten).
   const swVermerk = nv ? 0 : e.streitwertCHF;
-  const vermerkGk = gkFrei.kostenlos ? undefined : vermerkText(eigen?.gerichtskosten?.vermerk ?? eigen?.vermerkGerichtskosten, swVermerk);
-  const vermerkPe = glArbeit ? `GL, Parteientschädigung: ${GL_ARBEIT}. Die eigenen Anwaltskosten sind darum nicht beziffert.` : vermerkText(eigen?.parteientschaedigung?.vermerk ?? eigen?.vermerkParteientschaedigung, swVermerk);
+  const vermerkGk = gkFrei.kostenlos ? undefined
+    : [bsMiete && BS_MIETE_VERMERK.gk, vermerkText(eigen?.gerichtskosten?.vermerk ?? eigen?.vermerkGerichtskosten, swVermerk)].filter(Boolean).join(' ') || undefined;
+  const vermerkPe = glArbeit ? `GL, Parteientschädigung: ${GL_ARBEIT}. Die eigenen Anwaltskosten sind darum nicht beziffert.` : bsMiete ? BS_MIETE_VERMERK.pe : vermerkText(eigen?.parteientschaedigung?.vermerk ?? eigen?.vermerkParteientschaedigung, swVermerk);
   if (vermerkGk) gerichtskosten = { ...gerichtskosten, vermerk: vermerkGk };
   if (vermerkPe) parteientschaedigung = { ...parteientschaedigung, vermerk: vermerkPe };
-  // VS, TG: der Vermerk nennt die Beträge zum eingegebenen Streitwert, darum auch auf der Karte; GL: die eigenen Anwaltskosten.
-  if (e.kanton === 'VS' || e.kanton === 'TG' || glArbeit) hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
+  if (eigen?.vermerkAufKarte || glArbeit || bsMiete) hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
   // Das ordentliche Verfahren erster Instanz ist der Basistarif selbst: kein eigener Satz.
   // Stehen Gebühr und Honorar in zwei Erlassen, trägt jeder Teil seine Nummer.
   const zweiErlasse = !!eigenGk && !!eigenPe && !gkFrei.kostenlos && eigenGk.erlassNr !== eigenPe.erlassNr;
@@ -700,7 +711,7 @@ const nichtGesichert = (fall: string): string => `Bis CHF 30 000 ist das nicht a
 export function berechneSicherheitsleistung(pe: PostenErgebnis, e: ProzesskostenEingabe): Sicherheitsleistung {
   pruefeStreitwert(e.streitwertCHF);
   if (e.instanz === 'bundesgericht') {
-    const vertragsHinweis = staatsvertragHinweis('Art. 62 Abs. 2 BGG', 'Bei nachweislicher Zahlungsunfähigkeit hilft der Vertrag nicht. Die Verträge nennen klagende und intervenierende Parteien; ob sie auch eine beklagte Partei schützen, die Beschwerde führt, ist nicht geprüft.');
+    const vertragsHinweis = staatsvertragHinweis('Art. 62 Abs. 2 BGG', 'Bei nachweislicher Zahlungsunfähigkeit hilft der Vertrag nicht. Die Verträge nennen Parteien, die «als Kläger oder Intervenienten» auftreten; das Bundesgericht hat Artikel 17 der Übereinkunft von 1954 auch zugunsten einer beschwerdeführenden Partei angewandt, die im Schiedsverfahren beklagt war (Verfügung 4A_396/2017 vom 23. November 2017, E. 2.2 und 2.3). Zum Übereinkommen von 1980 ist hier kein Entscheid bekannt.');
     return {
       moeglich: true, spanne: postenSpanne(pe), norm: 'Art. 62 Abs. 2 BGG',
       voraussetzung: 'auf Begehren der Gegenpartei, Gründe nach Art. 62 Abs. 2 BGG',
@@ -808,14 +819,18 @@ interface InstanzStufe {
   pe: Spanne | null;
 }
 
+interface InstanzenzugSumme { titel: string; gesamtGk: Spanne | null; gesamtPe: Spanne | null; gesamt: Spanne | null; unbeziffert: boolean }
+
 export interface Instanzenzug {
   stufen: InstanzStufe[];
   /** Schlichtung nach Art. 197–199 ZPO; fehlt, wenn die Stufe nicht gewählt ist. */
   schlichtung?: Schlichtungsbefund;
-  /** Nur bei `schlichtung.status === 'offen'`: dieselben Summen ohne die Schlichtung. */
-  ohneSchlichtung?: { gesamtGk: Spanne | null; gesamt: Spanne | null };
-  /** Einzige kantonale Instanz möglich: dann ist die Stufe Rechtsmittel abzuziehen. */
+  /** Satz, wenn im Kanton eine einzige Instanz entscheiden kann (Art. 5–8 ZPO); dann stehen auch die Summen ohne Rechtsmittel da. */
   einzigeInstanz?: string;
+  /** Wofür die Hauptsumme gilt (z. B. «mit Schlichtung»); leer, wenn es nur eine Summe gibt. */
+  gesamtTitel: string;
+  /** Summen der übrigen Verläufe, die nach den Eingaben möglich sind (ohne Schlichtung, eine kantonale Instanz). */
+  weitereSummen: InstanzenzugSumme[];
   gesamtGk: Spanne | null;
   gesamtPe: Spanne | null;
   /** Gerichtskosten + Parteientschädigung über alle gewählten Stufen summiert. */
@@ -835,6 +850,9 @@ export interface Schlichtungsbefund { status: 'entfaellt' | 'kostenlos' | 'offen
  *  mit Zustimmung direkt an das obere Gericht gelangen können (Art. 8 Abs. 1 ZPO). */
 const VERZICHT_GRENZE_CHF = 100_000;
 
+/** Aufzählung von Artikelnummern: «5», «5 oder 6», «5, 6 oder 8». */
+const oder = (a: string[]): string => a.length === 1 ? a[0] : `${a.slice(0, -1).join(', ')} oder ${a.at(-1)}`;
+
 /** Findet vor dem Entscheidverfahren eine Schlichtung statt? Art. 197–199 ZPO, Fassung 1.7.2026 (Fedlex, 25.12.2026). */
 export function schlichtungsbefund(
   e: Pick<ProzesskostenEingabe, 'kanton' | 'streitwertCHF' | 'materie' | 'verfahren' | 'nichtVermoegensrechtlich'>,
@@ -848,21 +866,34 @@ export function schlichtungsbefund(
   if (frei.kostenlos) return { status: 'kostenlos', text: `Die Schlichtung ist hier kostenlos (${frei.norm}); ob sie stattfindet, ändert die Summe nicht.` };
   const allgemein = e.materie === 'allgemein';
   const gemeinsam = !nv && e.streitwertCHF >= VERZICHT_GRENZE_CHF;
-  const direkt = allgemein ? (gemeinsam ? 'Art. 5, 6 oder 8' : 'Art. 5 oder 6') : gemeinsam ? 'Art. 8' : '';
+  const direkt = [...(allgemein ? ['5', ...(HANDELSGERICHT_KANTONE.includes(e.kanton) ? ['6'] : [])] : []), ...(gemeinsam ? ['8'] : [])];
   return { status: 'offen', text: [
-    'Ob eine Schlichtung stattfindet, weiss der Rechner nicht; darum stehen beide Summen da. Grundsätzlich geht dem Gerichtsverfahren ein Schlichtungsversuch voraus (Art. 197 ZPO).',
-    `Er entfällt ${allgemein ? 'unter anderem bei Klagen über den Personenstand, bei Kinderbelangen, in der Scheidung, bei der Auflösung einer eingetragenen Partnerschaft, ' : ''}bei bestimmten Klagen aus dem SchKG (z. B. ${allgemein ? 'Aberkennungsklage' : 'Kollokationsklage'}), bei einer Widerklage und wenn das Gericht eine Klagefrist gesetzt hat (Art. 198 ZPO).`,
-    `${gemeinsam ? 'Ab CHF 100 000 Streitwert können die Parteien gemeinsam darauf verzichten (Art. 199 Abs. 1 ZPO). ' : ''}Allein verzichten kann die klagende Partei, wenn die beklagte Partei Sitz oder Wohnsitz im Ausland hat oder ihr Aufenthaltsort unbekannt ist (Art. 199 Abs. 2 ZPO)${direkt ? `, und wenn eine einzige kantonale Instanz nach ${direkt} ZPO zuständig ist (Art. 199 Abs. 3 ZPO)` : ''}.`,
+    'Ob eine Schlichtung stattfindet, weiss der Rechner nicht; darum stehen die Summen mit und ohne Schlichtung da. Grundsätzlich geht dem Gerichtsverfahren ein Schlichtungsversuch voraus (Art. 197 ZPO).',
+    `Er entfällt unter anderem ${allgemein ? 'bei Klagen über den Personenstand, bei Kinderbelangen, in der Scheidung, bei der Auflösung einer eingetragenen Partnerschaft, ' : ''}bei bestimmten Klagen aus dem SchKG (z. B. ${allgemein ? 'Aberkennungsklage' : 'Kollokationsklage'}), bei einer Widerklage und wenn das Gericht eine Klagefrist gesetzt hat (Art. 198 ZPO).`,
+    `${gemeinsam ? 'Ab CHF 100 000 Streitwert können die Parteien gemeinsam darauf verzichten (Art. 199 Abs. 1 ZPO). ' : ''}Allein verzichten kann die klagende Partei, wenn die beklagte Partei Sitz oder Wohnsitz im Ausland hat oder ihr Aufenthaltsort unbekannt ist (Art. 199 Abs. 2 ZPO)${direkt.length ? `, und wenn eine einzige kantonale Instanz nach Art. ${oder(direkt)} ZPO zuständig ist (Art. 199 Abs. 3 ZPO)` : ''}.`,
   ].join(' ') };
 }
 
-/** Fälle, in denen der Kanton nur eine Instanz kennt (Art. 5–8 ZPO, Art. 75 Abs. 2 BGG); undefined = keiner denkbar. */
-function einzigeInstanzHinweis(streitwertCHF: number, materie: Materie, verfahren: Verfahrensart, nv: boolean): string | undefined {
+/** Fälle, in denen der Kanton nur eine Instanz kennt (Art. 5–8 ZPO, Art. 75 Abs. 2 BGG); undefined = keiner denkbar.
+ *  `verlaeufe`: je Verfahrensart, die vor ihr gilt, einer. Vor der Instanz nach Art. 5, 6 und 8 gibt es kein
+ *  vereinfachtes Verfahren (Art. 243 Abs. 3 ZPO); vor jener nach Art. 7 bleibt es dabei. */
+function einzigeInstanzBefund(kanton: KantonCode, streitwertCHF: number, materie: Materie, verfahren: Verfahrensart, nv: boolean):
+  { text: string; ordentlichNach?: string; verlaeufe: { titel: string; verfahren: Verfahrensart }[] } | undefined {
   const art8 = !nv && streitwertCHF >= VERZICHT_GRENZE_CHF && verfahren !== 'summarisch' && materie !== 'gewaltschutz';
-  const artikel = [...(materie === 'allgemein' ? ['5', '6'] : []), ...(materie === 'zusatzversicherung_kvg' ? ['7'] : []), ...(art8 ? ['8'] : [])];
+  const art7 = materie === 'zusatzversicherung_kvg';
+  const artikel = [...(materie === 'allgemein' ? ['5', ...(HANDELSGERICHT_KANTONE.includes(kanton) ? ['6'] : [])] : []), ...(art7 ? ['7'] : []), ...(art8 ? ['8'] : [])];
   if (!artikel.length) return undefined;
-  const liste = artikel.length === 1 ? artikel[0] : `${artikel.slice(0, -1).join(', ')} oder ${artikel.at(-1)}`;
-  return `Entscheidet im Kanton eine einzige Instanz (Art. ${liste} ZPO), gibt es dort kein Rechtsmittel (Art. 75 Abs. 2 BGG): Die Stufe «Rechtsmittel» ist dann von der Summe abzuziehen.${materie === 'zusatzversicherung_kvg' ? ' In den Fällen von Art. 7 ZPO entfällt auch die Schlichtung (Art. 198 lit. f ZPO).' : ''}`;
+  const nachArt243 = verfahren === 'vereinfacht' ? 'ordentlich' : verfahren;
+  const titel = 'eine kantonale Instanz';
+  const verlaeufe = art7 && art8 && nachArt243 !== verfahren ? [{ titel: `${titel} nach Art. 7 ZPO`, verfahren }, { titel: `${titel} nach Art. 8 ZPO`, verfahren: nachArt243 }]
+    : [{ titel, verfahren: art7 ? verfahren : nachArt243 }];
+  const ohneArt7 = artikel.filter((a) => a !== '7');
+  const ordentlichNach = verfahren === 'vereinfacht' && ohneArt7.length ? oder(ohneArt7) : undefined;
+  return { verlaeufe, ordentlichNach, text: [
+    `Entscheidet im Kanton eine einzige Instanz (Art. ${oder(artikel)} ZPO), gibt es dort kein Rechtsmittel (Art. 75 Abs. 2 BGG); dafür steht eine eigene Summe da, gerechnet mit dem Tarif der ersten Instanz (für die einzige Instanz kann der Kanton einen eigenen Tarif haben).`,
+    ...(ordentlichNach ? [`Vor der einzigen Instanz nach Art. ${ordentlichNach} ZPO gilt das vereinfachte Verfahren nicht (Art. 243 Abs. 3 ZPO); die Summe dafür ist mit dem ordentlichen Verfahren gerechnet.`] : []),
+    ...(art7 ? ['In den Fällen von Art. 7 ZPO entfällt auch die Schlichtung (Art. 198 lit. f ZPO).'] : []),
+  ].join(' ') };
 }
 
 const addiere = (a: Spanne | null, b: Spanne | null): Spanne | null => {
@@ -892,33 +923,44 @@ export function berechneInstanzenzug(
 ): Instanzenzug {
   pruefeStreitwert(streitwertCHF);
   const schlichtung = wahl.schlichtung ? schlichtungsbefund({ kanton, streitwertCHF, materie, verfahren, nichtVermoegensrechtlich }) : undefined;
+  const rechne = (s: (typeof STUFEN_REIHENFOLGE)[number], kantonal: Verfahrensart): InstanzStufe => {
+    // Verfahrensart wirkt nur auf den kantonalen Tatsachen-/Rechtsmittelzweig.
+    const vf: Verfahrensart = (s.instanz === 'bundesgericht' || s.phase === 'schlichtung') ? 'ordentlich' : kantonal;
+    const ergebnis = berechneProzesskosten({ kanton, streitwertCHF, phase: s.phase, materie, instanz: s.instanz, verfahren: vf, nichtVermoegensrechtlich });
+    return { schluessel: s.schluessel, label: s.label, ergebnis, gk: postenSpanne(ergebnis.gerichtskosten), pe: postenSpanne(ergebnis.parteientschaedigung) };
+  };
   const stufen: InstanzStufe[] = STUFEN_REIHENFOLGE
     .filter((s) => wahl[s.schluessel] && !(s.schluessel === 'schlichtung' && schlichtung?.status === 'entfaellt'))
-    .map((s) => {
-      // Verfahrensart wirkt nur auf den kantonalen Tatsachen-/Rechtsmittelzweig.
-      const vf: Verfahrensart = (s.instanz === 'bundesgericht' || s.phase === 'schlichtung') ? 'ordentlich' : verfahren;
-      const ergebnis = berechneProzesskosten({ kanton, streitwertCHF, phase: s.phase, materie, instanz: s.instanz, verfahren: vf, nichtVermoegensrechtlich });
-      return { schluessel: s.schluessel, label: s.label, ergebnis, gk: postenSpanne(ergebnis.gerichtskosten), pe: postenSpanne(ergebnis.parteientschaedigung) };
-    });
+    .map((s) => rechne(s, verfahren));
 
-  const summeGk = (liste: InstanzStufe[]) => liste.reduce<Spanne | null>((acc, s) => addiere(acc, s.gk), null);
-  const gesamtGk = summeGk(stufen);
-  const gesamtPe = stufen.reduce<Spanne | null>((acc, s) => addiere(acc, s.pe), null);
-  const gesamt = addiere(gesamtGk, gesamtPe);
-  const gkOhne = schlichtung?.status === 'offen' ? summeGk(stufen.filter((s) => s.schluessel !== 'schlichtung')) : null;
-  const ohneSchlichtung = schlichtung?.status === 'offen' ? { gesamtGk: gkOhne, gesamt: addiere(gkOhne, gesamtPe) } : undefined;
-  const einzigeInstanz = wahl.rechtsmittel ? einzigeInstanzHinweis(streitwertCHF, materie, verfahren, nichtVermoegensrechtlich) : undefined;
-  const unbeziffert = stufen.some((s) => s.gk === null || s.pe === null);
+  const einzig = wahl.rechtsmittel ? einzigeInstanzBefund(kanton, streitwertCHF, materie, verfahren, nichtVermoegensrechtlich) : undefined;
+  const einzigeInstanz = einzig?.text;
+  // Je möglichem Verlauf eine Summe: zwei/eine kantonale Instanz (RV-188) × mit/ohne Schlichtung (RV-170).
+  const instanzen = [
+    { titel: einzig ? 'zwei kantonale Instanzen' : '', liste: stufen },
+    ...(einzig?.verlaeufe ?? []).map((v) => ({
+      titel: v.titel,
+      liste: STUFEN_REIHENFOLGE.filter((s) => s.schluessel !== 'rechtsmittel' && stufen.some((x) => x.schluessel === s.schluessel)).map((s) => rechne(s, v.verfahren)),
+    })),
+  ];
+  const summen = instanzen.flatMap((v) => [true, ...(schlichtung?.status === 'offen' ? [false] : [])].map((mitSchlichtung): InstanzenzugSumme => {
+    const liste = v.liste.filter((s) => mitSchlichtung || s.schluessel !== 'schlichtung');
+    const gk = liste.reduce<Spanne | null>((acc, s) => addiere(acc, s.gk), null);
+    const pe = liste.reduce<Spanne | null>((acc, s) => addiere(acc, s.pe), null);
+    const titel = [schlichtung?.status === 'offen' ? (mitSchlichtung ? 'mit Schlichtung' : 'ohne Schlichtung') : '', v.titel].filter(Boolean).join(', ');
+    return { titel, gesamtGk: gk, gesamtPe: pe, gesamt: addiere(gk, pe), unbeziffert: liste.some((s) => s.gk === null || s.pe === null) };
+  }));
+  const [{ titel: gesamtTitel, gesamtGk, gesamtPe, gesamt, unbeziffert }, ...weitereSummen] = summen;
 
   const hinweise = [
     'Kumulative Maximalbetrachtung über den Instanzenzug: Gerichtskosten fallen je Stufe an, die Parteientschädigung schuldet die jeweils unterliegende Partei (Unterliegen auf jeder Stufe).',
     `Bei (teilweisem) Obsiegen verschiebt sich die Verteilung nach Art. 106 ff. ZPO${wahl.bundesgericht ? ', vor Bundesgericht nach Art. 66 und 68 BGG' : ''}; die effektive Belastung liegt dann tiefer.`,
   ];
-  hinweise.push(...rahmenVermerke(stufen.map((s) => s.ergebnis)));
-  if (unbeziffert) hinweise.push('Mindestens eine Stufe ist nicht beziffert (Schlichtungspauschale oder aufwandbasierter Tarif) — die Summe ist insoweit eine Untergrenze.');
+  hinweise.push(...rahmenVermerke(instanzen.flatMap((v) => v.liste).map((s) => s.ergebnis)));
+  if (summen.some((s) => s.unbeziffert)) hinweise.push('Mindestens eine Stufe ist nicht beziffert (Schlichtungspauschale oder aufwandbasierter Tarif) — die Summe ist insoweit eine Untergrenze.');
 
-  const verfahrensart = `Verfahrensart der kantonalen Gerichte in dieser Rechnung: ${VERFAHRENSARTEN.find((v) => v.wert === verfahren)!.label}.`;
-  return { stufen, schlichtung, ohneSchlichtung, einzigeInstanz, gesamtGk, gesamtPe, gesamt, unbeziffert, verfahrensart, hinweise };
+  const verfahrensart = `Verfahrensart der kantonalen Gerichte in dieser Rechnung: ${VERFAHRENSARTEN.find((v) => v.wert === verfahren)!.label}${einzig?.ordentlichNach ? `; vor der einzigen Instanz nach Art. ${einzig.ordentlichNach} ZPO: Ordentliches Verfahren` : ''}.`;
+  return { stufen, schlichtung, einzigeInstanz, gesamtTitel, weitereSummen, gesamtGk, gesamtPe, gesamt, unbeziffert, verfahrensart, hinweise };
 }
 
 // ─── PDF-Rechenbericht (I8 — mandatstauglicher Output) ──────────────────────
@@ -991,11 +1033,11 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
   }
   if (zusatz.instanzenzug) {
     const z = zusatz.instanzenzug;
-    const summe = (titel: string, gk: Spanne | null, gesamt: Spanne | null) =>
-      `${titel}Gerichtskosten ${spanneAlsText(gk)} + Parteientschädigung ${spanneAlsText(z.gesamtPe)} = ${spanneAlsText(gesamt)}${z.unbeziffert ? ' (Untergrenze — nicht bezifferte Stufen)' : ''}`;
+    const summe = (s: InstanzenzugSumme) =>
+      `${s.titel ? `${s.titel[0].toUpperCase()}${s.titel.slice(1)}: ` : ''}Gerichtskosten ${spanneAlsText(s.gesamtGk)} + Parteientschädigung ${spanneAlsText(s.gesamtPe)} = ${spanneAlsText(s.gesamt)}${s.unbeziffert ? ' (Untergrenze — nicht bezifferte Stufen)' : ''}.`;
     rechenweg.push({
       beschreibung: `Gesamtkostenrisiko über den Instanzenzug (${z.stufen.map((s) => s.label).join(' → ')})`,
-      zwischenergebnis: `${summe(z.ohneSchlichtung ? 'Mit Schlichtung: ' : '', z.gesamtGk, z.gesamt)}.${z.ohneSchlichtung ? ` ${summe('Ohne Schlichtung: ', z.ohneSchlichtung.gesamtGk, z.ohneSchlichtung.gesamt)}.` : ''} ${z.verfahrensart}`,
+      zwischenergebnis: `${[{ ...z, titel: z.gesamtTitel }, ...z.weitereSummen].map(summe).join(' ')} ${z.verfahrensart}`,
       normen: [norm('Art. 106 ZPO'), ...(z.schlichtung ? [norm(z.schlichtung.status === 'entfaellt' ? 'Art. 198 ZPO' : 'Art. 197 ZPO')] : []), ...(z.stufen.some((s) => s.schluessel === 'bundesgericht') ? [norm('Art. 66 BGG'), norm('Art. 68 BGG')] : [])],
     });
   }

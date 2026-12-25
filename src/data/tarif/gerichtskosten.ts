@@ -17,11 +17,16 @@ const INF = Infinity;
 /** RV-21: Erhöhung der Obergrenze nach Streitwert, in drei Erlassen gleich gestuft: SG Art. 11 Abs. 1 GKV (sGS 941.12,
  *  Fassung 1.7.2026), AI Art. 15 Abs. 1 GGV (GS 173.810, 1.1.2024), AR Art. 20 Abs. 1 Gebührenordnung (bGS 233.3,
  *  1.12.2017); am Wortlaut gelesen 25.12.2026. Über 50'000 ×2, über 100'000 bis 250'000 ×3, je weitere 250'000 +1.
+ *  Gilt auch vereinfacht, im Rechtsmittelverfahren, vor Handelsgericht (SG) und in AR summarisch (verfahrensart-tarife.ts).
  *  Angefangene Stufe zählt ganz: Entscheid 25.12.2026 (plan/ENTSCHEIDE.md), Wortlaut offen, im Hinweis genannt. */
-const ERHOEHUNG_NACH_STREITWERT: StreitwertFaktor = {
+export const ERHOEHUNG_NACH_STREITWERT: StreitwertFaktor = {
   stufen: [{ ueberChf: 50000, faktor: 2 }, { ueberChf: 100000, faktor: 3 }, { ueberChf: 250000, faktor: 3 }],
   jeWeitereChf: 250000, plusFaktor: 1, stufenZaehlung: 'angefangen', seite: 'bis',
 };
+
+/** AI: dazu der Höchstrahmen von Art. 45 GOG (GS 173.000, Fassung 1.1.2024): 90'000 (Abs. 1), bei Streitwert über 1 Mio
+ *  das Vierfache (Abs. 2). Bis 1 Mio sind höchstens 6 × 8000 = 48'000 möglich, darum genügt der Deckel 360'000. */
+export const ERHOEHUNG_AI: StreitwertFaktor = { ...ERHOEHUNG_NACH_STREITWERT, hoechstChf: 360000 };
 
 export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
   ZH: {
@@ -277,9 +282,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     verifiziert: 'doppelt',
     quelleUrl: 'https://ai.clex.ch/app/de/texts_of_law/173.810',
     hinweis: GK_HINWEIS.AI.v,
-    // Art. 11 lit. a, Art. 15 Abs. 1. Höchstrahmen Art. 45 GOG (GS 173.000, Fassung 1.1.2024): 90'000 (Abs. 1), bei
-    // Streitwert über 1 Mio das Vierfache (Abs. 2). Bis 1 Mio sind höchstens 36'000 möglich, darum genügt der Deckel 360'000.
-    regel: { typ: 'rahmen', vonChf: 500, bisChf: 6000, streitwertFaktor: { ...ERHOEHUNG_NACH_STREITWERT, hoechstChf: 360000 } },
+    regel: { typ: 'rahmen', vonChf: 500, bisChf: 6000, streitwertFaktor: ERHOEHUNG_AI }, // Art. 11 lit. a, Art. 15 Abs. 1
   },
   SG: {
     kanton: 'SG', erlassName: 'Gerichtskostenverordnung (GKV)', erlassNr: 'sGS 941.12',

@@ -7494,7 +7494,7 @@
     "quelleUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
     "stand": "1.1.2025",
     "verifiziert": "doppelt",
-    "hinweis": "Rahmen je Streitwertstufe (Art. 32 Abs. 1), MwSt. inbegriffen. Über 1 000 000 nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000. Das Kantonsgericht geht dort von einem Rahmen von 33 000 bis 140 000 aus (Urteile C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025); so rechnet auch dieser Rechner. Der Rahmen beginnt darum knapp tiefer als in der Stufe davor. Im Urteil C1 22 116 hielt das Kantonsgericht ein Honorar von 52 000 für angemessen, etwas mehr als 3,3 % des Streitwerts von rund 1,5 Millionen. Die deutsche und die französische Fassung weichen in zwei Stufen voneinander ab: Über 300 000 bis 350 000 endet der Rahmen bei 24 000 (deutsch) oder 24 900 (französisch), über 900 000 bis 1 000 000 beginnt er bei 33 100 (deutsch) oder 33 300 (französisch); ausgewiesen ist jeweils der weitere Rahmen. Unentgeltlicher Rechtsbeistand: 70 % des Honorars, mindestens aber eine angemessene Entschädigung nach der Rechtsprechung des Bundesgerichts (Art. 30 Abs. 1).",
+    "hinweis": "Rahmen je Streitwertstufe (Art. 32 Abs. 1), MwSt. inbegriffen. Über 1 000 000 nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000. Das Kantonsgericht geht dort von einem Rahmen von 33 000 bis 140 000 aus (Urteile C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025); so rechnet auch dieser Rechner. Der Rahmen beginnt darum knapp tiefer als in der Stufe davor. Im Urteil C1 22 116 hielt das Kantonsgericht ein Honorar von 52 000 für angemessen, etwas mehr als 3,3 % des Streitwerts von rund 1,5 Millionen. Die deutsche und die französische Fassung weichen in zwei Stufen voneinander ab: Über 300 000 bis 350 000 endet der Rahmen bei 24 000 (deutsch) oder 24 900 (französisch), über 900 000 bis 1 000 000 beginnt er bei 33 100 (deutsch) oder 33 300 (französisch); ausgewiesen ist jeweils der weitere Rahmen. In Betreibungs- und Konkurssachen gilt 250–3300, unabhängig vom Streitwert (Art. 33); im ausgewiesenen Rahmen ist das nicht berücksichtigt. Unentgeltlicher Rechtsbeistand: 70 % des Honorars, mindestens aber eine angemessene Entschädigung nach der Rechtsprechung des Bundesgerichts (Art. 30 Abs. 1).",
     "mwstInbegriffen": true,
     "kriterien": [
      "Natur und Bedeutung der Sache",
@@ -7509,7 +7509,7 @@
   "hinweise": [
    "Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).",
    "Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).",
-   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.",
+   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.",
    "Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif."
   ]
  },
@@ -7559,7 +7559,7 @@
     "quelleUrl": "https://lex.vs.ch/app/fr/texts_of_law/173.8",
     "stand": "1.1.2025",
     "verifiziert": "doppelt",
-    "hinweis": "Rahmen je Streitwertstufe (Art. 32 Abs. 1), MwSt. inbegriffen. Über 1 000 000 nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000. Das Kantonsgericht geht dort von einem Rahmen von 33 000 bis 140 000 aus (Urteile C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025); so rechnet auch dieser Rechner. Der Rahmen beginnt darum knapp tiefer als in der Stufe davor. Im Urteil C1 22 116 hielt das Kantonsgericht ein Honorar von 52 000 für angemessen, etwas mehr als 3,3 % des Streitwerts von rund 1,5 Millionen. Die deutsche und die französische Fassung weichen in zwei Stufen voneinander ab: Über 300 000 bis 350 000 endet der Rahmen bei 24 000 (deutsch) oder 24 900 (französisch), über 900 000 bis 1 000 000 beginnt er bei 33 100 (deutsch) oder 33 300 (französisch); ausgewiesen ist jeweils der weitere Rahmen. Unentgeltlicher Rechtsbeistand: 70 % des Honorars, mindestens aber eine angemessene Entschädigung nach der Rechtsprechung des Bundesgerichts (Art. 30 Abs. 1).",
+    "hinweis": "Rahmen je Streitwertstufe (Art. 32 Abs. 1), MwSt. inbegriffen. Über 1 000 000 nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000. Das Kantonsgericht geht dort von einem Rahmen von 33 000 bis 140 000 aus (Urteile C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025); so rechnet auch dieser Rechner. Der Rahmen beginnt darum knapp tiefer als in der Stufe davor. Im Urteil C1 22 116 hielt das Kantonsgericht ein Honorar von 52 000 für angemessen, etwas mehr als 3,3 % des Streitwerts von rund 1,5 Millionen. Die deutsche und die französische Fassung weichen in zwei Stufen voneinander ab: Über 300 000 bis 350 000 endet der Rahmen bei 24 000 (deutsch) oder 24 900 (französisch), über 900 000 bis 1 000 000 beginnt er bei 33 100 (deutsch) oder 33 300 (französisch); ausgewiesen ist jeweils der weitere Rahmen. In Betreibungs- und Konkurssachen gilt 250–3300, unabhängig vom Streitwert (Art. 33); im ausgewiesenen Rahmen ist das nicht berücksichtigt. Unentgeltlicher Rechtsbeistand: 70 % des Honorars, mindestens aber eine angemessene Entschädigung nach der Rechtsprechung des Bundesgerichts (Art. 30 Abs. 1).",
     "mwstInbegriffen": true,
     "kriterien": [
      "Natur und Bedeutung der Sache",
@@ -7574,7 +7574,7 @@
   "hinweise": [
    "Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).",
    "Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).",
-   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.",
+   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.",
    "Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif."
   ]
  },

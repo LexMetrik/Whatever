@@ -81,6 +81,7 @@ const zhRechtsmittel: EigenerTarif = {
   honorarBasis: zhHonorar(`${ZH_PE_RECHTSMITTEL} ${ZH_PE_FAMILIE}`, '§ 13 Abs. 2', 'der vollen Gebühr'),
 };
 const ZH_TARIFE: EigeneTarife = {
+  handelsgericht: {}, // Tarif wie im ordentlichen Verfahren, ohne die Hinweise zu Familien- und Mietsachen
   erstinstanz: {
     ordentlich: zhErste,
     vereinfacht: zhErste,
@@ -343,6 +344,7 @@ const agRechtsmittel: EigenerTarif = {
   honorarBasis: anteilHonorar(`${AG_RECHTSMITTEL_PE} ${AG_FAMILIE_PE}`, '§ 8'),
 };
 const AG_TARIFE: EigeneTarife = {
+  handelsgericht: {}, // wie ZH
   erstinstanz: {
     ordentlich: agErste,
     vereinfacht: agErste,
@@ -417,6 +419,7 @@ const tgRechtsmittel = (vf: Verfahren): EigenerTarif => {
       nichtVermoegensrechtlich: mitHinweis(PARTEIENTSCHAEDIGUNG_NV.TG, 'Das gilt auch im Rechtsmittelverfahren (§ 12).'),
       vermerk: summ ? tgSummarischVermerk('nach einem summarischen Verfahren') : tgRechtsmittelVermerk,
     },
+    vermerkAufKarte: true,
   };
 };
 const TG_TARIFE: EigeneTarife = {
@@ -430,6 +433,7 @@ const TG_TARIFE: EigeneTarife = {
         nichtVermoegensrechtlich: PARTEIENTSCHAEDIGUNG_NV.TG,
         vermerk: tgSummarischVermerk('im summarischen Verfahren'),
       },
+      vermerkAufKarte: true,
     },
   },
   rechtsmittel: jeVorinstanz(tgRechtsmittel),

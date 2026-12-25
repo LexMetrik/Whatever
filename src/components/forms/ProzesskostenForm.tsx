@@ -31,7 +31,7 @@ import { usePaneKlasse } from '../layout/PaneKontext';
 const DISCLAIMER =
   'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO). ' +
   'Angezeigt werden die Grund-/Entscheidgebühr bzw. das Grundhonorar nach Streitwert. Ermessenstarife erscheinen als Spanne, nie als erfundener Punktwert. ' +
-  'Gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten. Kostenvorschuss höchstens die Hälfte der mutmasslichen Gerichtskosten, in den Fällen von Art. 98 Abs. 2 ZPO und vor Bundesgericht (Art. 62 BGG) bis zur vollen Höhe. Keine Rechtsberatung.';
+  'Gerichtliche Erhöhungen/Ermässigungen über die ausgewiesenen Beträge hinaus, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist nur enthalten, wo der Tarif sie einschliesst. Kostenvorschuss höchstens die Hälfte der mutmasslichen Gerichtskosten, in den Fällen von Art. 98 Abs. 2 ZPO und vor Bundesgericht (Art. 62 BGG) bis zur vollen Höhe. Keine Rechtsberatung.';
 
 /** Bericht vor Bundesgericht: Tarif und Vorschuss nach dem BGG (RV-171). */
 const DISCLAIMER_BGG =
@@ -454,28 +454,28 @@ export function ProzesskostenForm({ minimal = false }: { minimal?: boolean } = {
                       </tr>
                     ))}
                     <tr className="font-semibold text-ink-900 border-t border-line">
-                      <td className="py-2 pr-3">Summe{instanzenzug.ohneSchlichtung ? ' mit Schlichtung' : ''} (Unterliegen auf jeder Stufe)</td>
+                      <td className="py-2 pr-3">Summe{instanzenzug.gesamtTitel && ` ${instanzenzug.gesamtTitel}`} (Unterliegen auf jeder Stufe)</td>
                       <td className="py-2 px-3 text-right num">{spanneText(instanzenzug.gesamtGk ?? undefined)}</td>
                       <td className="py-2 pl-3 text-right num">{spanneText(instanzenzug.gesamtPe ?? undefined)}</td>
                     </tr>
-                    {instanzenzug.ohneSchlichtung && (
-                      <tr className="font-semibold text-ink-900">
-                        <td className="py-2 pr-3">Summe ohne Schlichtung</td>
-                        <td className="py-2 px-3 text-right num">{spanneText(instanzenzug.ohneSchlichtung.gesamtGk ?? undefined)}</td>
-                        <td className="py-2 pl-3 text-right num">{spanneText(instanzenzug.gesamtPe ?? undefined)}</td>
+                    {instanzenzug.weitereSummen.map((s) => (
+                      <tr key={s.titel} className="font-semibold text-ink-900">
+                        <td className="py-2 pr-3">Summe {s.titel}</td>
+                        <td className="py-2 px-3 text-right num">{spanneText(s.gesamtGk ?? undefined)}</td>
+                        <td className="py-2 pl-3 text-right num">{spanneText(s.gesamtPe ?? undefined)}</td>
                       </tr>
-                    )}
+                    ))}
                   </tbody>
                 </table>
               </div>
               <p className="mt-3 num text-body-l font-semibold text-ink-900">
-                Gesamt: {spanneText(instanzenzug.gesamt ?? undefined)}{instanzenzug.unbeziffert ? ' (Untergrenze)' : ''}{instanzenzug.ohneSchlichtung ? ' (mit Schlichtung)' : ''}
+                Gesamt: {spanneText(instanzenzug.gesamt ?? undefined)}{instanzenzug.unbeziffert ? ' (Untergrenze)' : ''}{instanzenzug.gesamtTitel && ` (${instanzenzug.gesamtTitel})`}
               </p>
-              {instanzenzug.ohneSchlichtung && (
-                <p className="mt-1 num text-body-l font-semibold text-ink-900">
-                  Ohne Schlichtung: {spanneText(instanzenzug.ohneSchlichtung.gesamt ?? undefined)}{instanzenzug.unbeziffert ? ' (Untergrenze)' : ''}
+              {instanzenzug.weitereSummen.map((s) => (
+                <p key={s.titel} className="mt-1 num text-body-l font-semibold text-ink-900">
+                  Gesamt: {spanneText(s.gesamt ?? undefined)}{s.unbeziffert ? ' (Untergrenze)' : ''} ({s.titel})
                 </p>
-              )}
+              ))}
               <ul className="mt-2 space-y-1 text-xs text-ink-500 list-disc pl-5">
                 {instanzenzug.hinweise.map((h, i) => <li key={i}><NormText text={h} /></li>)}
               </ul>

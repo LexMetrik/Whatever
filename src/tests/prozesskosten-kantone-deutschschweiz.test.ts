@@ -33,6 +33,20 @@ const pruefer = (kanton: KantonCode, posten: 'gerichtskosten' | 'parteientschaed
 const ORD = ['ordentlich', 'vereinfacht'] as const;
 const SUMM = ['summarisch'] as const;
 
+describe('BS, Mietsachen: § 2a Gesetz über die Gerichtsgebühren (SG 154.800)', () => {
+  it('ausser im summarischen Verfahren keine Parteientschädigung; Gebühr 200–500 bei tiefer Miete steht auf der Karte und im Bericht', () => {
+    for (const inst of INSTANZEN) for (const vf of ORD) {
+      const e = rechne('BS', 50000, inst, vf, 'miete_pacht');
+      expect(e.parteientschaedigung.kostenlos).toBe(true);
+      expect(e.hinweise.join(' ')).toContain('gilt statt des ausgewiesenen Rahmens 200–500');
+      expect(JSON.stringify(prozesskostenBericht(e))).toContain('Staatlichen Schlichtungsstelle für Mietstreitigkeiten');
+    }
+    for (const inst of INSTANZEN) expect(rechne('BS', 50000, inst, 'summarisch', 'miete_pacht').parteientschaedigung.kostenlos).toBe(false);
+    expect(rechne('BS', 50000, 'erstinstanz', 'ordentlich').parteientschaedigung.kostenlos).toBe(false);
+    expect(rechne('BL', 50000, 'erstinstanz', 'ordentlich', 'miete_pacht').parteientschaedigung.kostenlos).toBe(false);
+  });
+});
+
 describe('ZH: GebV OG (LS 211.11), AnwGebV (LS 215.3)', () => {
   const gk = pruefer('ZH', 'gerichtskosten'); const pe = pruefer('ZH', 'parteientschaedigung');
   it('summarisch: Gebühr ½–¾ (§ 8), Honorar 1/5–2/3 (§ 9)', () => {
