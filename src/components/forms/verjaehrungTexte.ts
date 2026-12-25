@@ -13,9 +13,11 @@ import { istISO, istKanton, einerVon, type PermalinkSpec } from '../../lib/perma
 export const VERJ_DISCLAIMER =
   'Automatisierte Orientierungsberechnung der Verjährung (Art. 60, 67, 127 ff. OR, Stand Revision 1.1.2020) – ' +
   'keine Rechtsberatung. Der Kenntniszeitpunkt (Art. 60/67 OR) ist eine Tatfrage und wird als Eingabe übernommen. ' +
-  'Nicht abgebildet: strafrechtliche Längerfrist (Art. 60 Abs. 2 OR i.V.m. StGB), Spezialgesetze (z. B. SVG, VG, PrHG), ' +
-  'Übergangsrecht für Altfälle vor dem 1.1.2020 (Art. 49 SchlT ZGB) sowie die Wirkung unter Mitverpflichteten ' +
-  '(Art. 136 OR). Die Verjährung ist Einrede (Art. 142 OR); der konkrete Fall ist fachlich zu prüfen.';
+  'Nicht abgebildet: strafrechtliche Längerfrist (Art. 60 Abs. 2 OR i.V.m. StGB), Spezialgesetze (z. B. SVG, VG, PrHG) ' +
+  'sowie die Wirkung unter Mitverpflichteten (Art. 136 OR). ' +
+  'Übergangsrecht bei Fristbeginn vor dem 1.1.2020 (Art. 49 SchlT ZGB): abgebildet nur für Art. 60, 67 und 128a OR, durch ' +
+  'Vergleich mit der Frist nach bisherigem Recht. Diese ist ohne Unterbrechung und Stillstand gerechnet; kommt es darauf ' +
+  'oder auf eine nicht geklärte Frage an, lautet das Ergebnis «Unsicher». Die Verjährung ist Einrede (Art. 142 OR); der konkrete Fall ist fachlich zu prüfen.';
 
 // UI-Texte und Reihenfolge lokal; die Fristzahlen kommen aus dem Engine-REGIME (§5: eine Quelle).
 export const REGIMES: { code: VerjaehrungRegime; label: string; hint: string }[] = [
