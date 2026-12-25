@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 72 | 37 | 0 | 109 |
+| 5 Rechner und Vorlagen | 71 | 38 | 0 | 109 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **216** | **130** | **37** | **383** |
+| **gesamt** | **215** | **131** | **37** | **383** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -330,9 +330,9 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-267 | N | ZPO-Fristenrechner ohne Vorlage für Art. 51, 148, 260, 260b, 270 Abs. 3 und 350 ZPO | zpoPresets.ts (kein Treffer) | ja | – | Hinweis Filed 13.11.2026 |
 | RV-257 | N | KTG-Checkliste nimmt unmögliche Zahlen an (Taggeld 9999 %, Karenzfrist −5 Tage) und meldet «Kriterien erfüllt»; über den Link auch Zahl statt ja/nein und Leistungsdauer 1e999 (rechnerPermalinks.ts:154) | lohnfortzahlung.ts, ktgIndikation; lohnfortzahlungEingaben.ts prüft sie nicht | ja | – | Nebenfund RV-184, 25.12.2026 |
 | RV-268 | N | PDF des Reiters Lohnfortzahlung druckt «Kriterien erfüllt», führt unter den Eingaben aber nur «KTG gleichwertig: Ja», nicht die Checklisten-Werte | LohnfortzahlungForm.tsx:93-103 | ja (aus dem Code gelesen) | – | GP #1500 25.12.2026 |
-| RV-275 | R | Eintritt 29.2., Krankheit über den 28.2.: Bei anderem Zugang als am 28.2. fehlt das Gegenergebnis, falls das Dienstjahr erst am 1.3. beginnt; die auflebende Sperrfrist endet dann einen Tag später | sperrfristen.ts, `zugangAmOffenenJahrestag`; Eintritt 29.2.2020, krank 1.1.–31.12.2021, Zugang 29.4.2021: gültig | ja | – | Nebenfund RV-243, 25.12.2026 |
-| RV-276 | R | Lohnfortzahlung, Eintritt 29.2.: Am 28.2. gilt noch das alte Dienstjahr, ohne Hinweis auf die offene Zählung | lohnfortzahlung.ts, `berechneDienstjahr`; Eintritt 29.2.2020, krank ab 28.2.2021, BS: 3 Wochen, ab 1.3.: 2 Monate | ja | – | Nebenfund RV-243, 25.12.2026 |
 | RV-277 | N | PDF-Eingaben unvollständig: «Kombiniert» ohne Probezeit, «Kündigung» ohne nicht bezogene Tage nach Art. 329g OR | KombinierteAnsicht.tsx, KuendigungSperrForm.tsx (`eingaben`) | ja | – | Nebenfund RV-243, 25.12.2026 |
+| RV-278 | R | Lohnfortzahlung: Dauert die Verhinderung über zwei Jahrestage, fehlt der Kredit des dritten Dienstjahrs ohne Hinweis | lohnfortzahlung.ts, Schritt 6b; Eintritt 1.1.2020, krank 1.12.2020–31.12.2022, BS: Ende 28.2.2021, Kredit ab 1.1.2022 fehlt | ja | – | Nebenfund RV-276, 25.12.2026 |
+| RV-279 | N | Lohnfortzahlung, Eintritt 29.2., Beginn am 28.2. mit Enddatum: «1. Kredit bis 27.02.», also vor dem Beginn; Enddatum und Hinweis stimmen | lohnfortzahlung.ts, Schritt 6b; Eintritt 29.2.2020, krank 28.2.–1.6.2021 | ja | – | Nebenfund RV-276, 25.12.2026 |
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | RV-215 | N | Rechtsmittel gegen Endentscheide: Ab 10 000 oder ohne Vermögensinteresse steht nur die Berufung offen (Art. 308, 309 ZPO), darunter nur die Beschwerde; der gemeinsame Rahmen enthält beide und ist zu weit, im Vermerk offengelegt | NW 3 Mio: 300–70 000 statt 40 000–70 000; auch BS, BL, OW, SZ, GR, BE, SG, VS | ja | – | Bau PR B, 25.12.2026 |
 | RV-217 | N | Handelsgericht: Die Verfahrensart ist ausgeblendet; summarische Entscheide der Präsidentin oder des Präsidenten (SG 300–3000, Art. 10 Ziff. 312 GKV) nennt nur der Tarifhinweis | prozesskosten.ts; SG 1 Mio: 1000–90 000 | ja | – | Gegenprüfung #1495, 25.12.2026 |
