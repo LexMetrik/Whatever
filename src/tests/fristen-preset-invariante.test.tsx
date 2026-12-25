@@ -204,17 +204,19 @@ describe('Übernahme von oben: beim Öffnen und mit dem Knopf, sonst nie', () =>
 describe('Adresse bei Fehlermeldung: nie der letzte gerechnete Stand', () => {
   const warte = () => act(async () => { await new Promise((r) => setTimeout(r, LIVE_SYNC_DEBOUNCE_MS + 100)); });
   const adresse = () => window.location.search;
-  it('leeres Datum oder ungültige Länge: Die Adresse nennt nichts, bis wieder ein Ergebnis dasteht', async () => {
+  it('leeres Datum oder ungültige Länge: Die Adresse nennt genau das, bis wieder ein Ergebnis dasteht', async () => {
     for (const r of ['allgemein', 'zpo', 'schkg'] as const) {
       const d = await seite();
       if (r !== 'allgemein') await klick(d, REITER[r]);
-      for (const [f, falsch, gut] of [[feld.start, '31.02.2026', '17.03.2026'], [feld.laenge, '', '12']] as const) {
+      for (const [f, falsch, gut, nennt] of [[feld.start, '31.02.2026', '17.03.2026', /[?&](e=(&|$)|sx=1)/], [feld.laenge, '', '12', /[?&]lx?=0/]] as const) {
         await setze(f(d), gut);
         await warte();
         expect(adresse(), r).toContain('2026-03-17');
         await setze(f(d), falsch);
         await warte();
-        expect([enden(d), adresse()], r).toEqual([[], '']);
+        expect(enden(d), r).toEqual([]);
+        expect(adresse(), r).toMatch(nennt);
+        expect(adresse(), r).not.toMatch(f === feld.start ? /2026-03-17/ : /[?&]l=12/);
         await setze(f(d), gut);
         await warte();
         expect(adresse(), r).toContain('2026-03-17');
@@ -226,7 +228,7 @@ describe('Adresse bei Fehlermeldung: nie der letzte gerechnete Stand', () => {
     expect(adresse()).toContain('zv=');
     await setze(daten(d)[0], '31.02.2026');
     await warte();
-    expect(adresse()).toBe('');
+    expect(adresse()).toMatch(/[?&]zv=&zb=/);
   });
   it('SchKG, Hemmung ohne Daten: Die Adresse trägt den Haken, das Neuladen zeigt kein Ergebnis', async () => {
     const d = await seite();
