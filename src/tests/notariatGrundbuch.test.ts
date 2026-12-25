@@ -154,7 +154,7 @@ describe('Notariat — Staffeln Grundstückkauf nach Norm (RL-29)', () => {
     expect(det(b('FR', 10_000_000))).toBe(9955);
     expect(det(b('FR', 20_000_000))).toBe(10_000); // Deckel
   });
-  it('VS Art. 13 al. 1: kumulative Staffel ohne Höchstbetrag', () => {
+  it('VS Art. 13 al. 1: kumulative Staffel', () => {
     expect(det(b('VS', 1_000_000))).toBe(3875);
     expect(det(b('VS', 5_000))).toBe(200);
     expect(det(b('VS', 200_000))).toBe(1175);     // Staffelgrenze

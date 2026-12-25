@@ -138,13 +138,13 @@ export const NOTARIAT: Record<KantonCode, KantonalerTarif> = {
     { bisChf: 20000000, sockelChf: 12625, abChf: 10000000, prozent: 0.05 },
     { bisChf: INF, sockelChf: 17625, abChf: 20000000, prozent: 0.025 },
   ] } },
-  VS: { kanton: 'VS', erlassName: 'Règlement fixant le tarif des émoluments et des débours des notaires', erlassNr: 'RS 178.104', artikel: 'Art. 13 al. 1', stand: '1.1.2011', verifiziert: R, quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/178.104', hinweis: 'Freies Notariat, kumulative Staffel für den Grundstückkauf (Art. 11 al. 1 let. d ch. 1) mit Minimum CHF 200 und ohne Höchstbetrag, zuzüglich Mehrwertsteuer.', regel: { typ: 'staffel_sockel_prozent', baender: [
+  VS: { kanton: 'VS', erlassName: 'Règlement fixant le tarif des émoluments et des débours des notaires', erlassNr: 'RS 178.104', artikel: 'Art. 13 al. 1', stand: '1.1.2011', verifiziert: R, quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/178.104', hinweis: 'Freies Notariat, kumulative Staffel für den Grundstückkauf (Art. 11 al. 1 let. d ch. 1) mit Minimum CHF 200 und höchstens CHF 100’000 (Art. 50 LN, RS 178.1), zuzüglich Mehrwertsteuer.', regel: { typ: 'staffel_sockel_prozent', baender: [
     { bisChf: 5000, sockelChf: 200, abChf: 0, prozent: 0, minChf: 200 },
     { bisChf: 200000, sockelChf: 200, abChf: 5000, prozent: 0.5 },
     { bisChf: 500000, sockelChf: 1175, abChf: 200000, prozent: 0.4 },
     { bisChf: 1000000, sockelChf: 2375, abChf: 500000, prozent: 0.3 },
     { bisChf: 10000000, sockelChf: 3875, abChf: 1000000, prozent: 0.2 },
-    { bisChf: INF, sockelChf: 21875, abChf: 10000000, prozent: 0.1 },
+    { bisChf: INF, sockelChf: 21875, abChf: 10000000, prozent: 0.1, maxChf: 100000 }, // LN Art. 50 al. 1 (RS 178.1, Fassung 1.1.2024)
   ] } },
   NE: { kanton: 'NE', erlassName: 'Arrêté fixant le tarif des émoluments des notaires', erlassNr: 'RSN 166.31', artikel: 'Art. 14 ch. 54', stand: '13.5.2015', verifiziert: R, quelleUrl: 'https://rsn.ne.ch/DATA/program/books/RSN2015/20154/htm/16631.htm', hinweis: 'Freies Notariat, feste Pauschale je Preistranche für die Vente immobilière (Art. 14 ch. 54, Stand 13.5.2015), exkl. Mehrwertsteuer; die obere Grenze jeder Tranche gehört noch dazu, ab CHF 8’000’001 gilt CHF 10’000.', regel: { typ: 'staffel_inklusiv', baender: [
     { bisChf: 100000, chf: 800 }, { bisChf: 200000, chf: 1100 }, { bisChf: 300000, chf: 1400 }, { bisChf: 400000, chf: 1650 }, { bisChf: 500000, chf: 1900 },

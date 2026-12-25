@@ -341,6 +341,19 @@ describe('Beurkundung — FR, VD, VS, JU, NE und GE nach geltendem Tarif (RV-82,
     }
   });
 
+  it('VS Art. 50 al. 1 LN (RS 178.1): höchstens 100’000 in beiden Staffeln', () => {
+    const al1 = Object.entries(SONDERTARIFE).filter(([, m]) => m?.VS?.artikel === 'Art. 13 al. 1').map(([a]) => a as Art);
+    expect(al1.length).toBe(9);
+    for (const art of ['grundstueckkauf', ...al1] as Art[]) {
+      expect(wert(art, 'VS', 88_115_000), art).toBe(99_990);       // 21’875 + 1 ‰ × 78’115’000
+      expect(wert(art, 'VS', 88_125_000), art).toBe(100_000);      // 21’875 + 1 ‰ × 78’125’000
+      expect(wert(art, 'VS', 100_000_000), art).toBe(100_000);     // ungedeckelt 111’875
+    }
+    expect(wert('schuldbrief', 'VS', 98_040_000)).toBe(99_990);    // 2’950 + 1 ‰ × 97’040’000
+    expect(wert('schuldbrief', 'VS', 98_050_000)).toBe(100_000);   // 2’950 + 1 ‰ × 97’050’000
+    expect(wert('schuldbrief', 'VS', 200_000_000)).toBe(100_000);  // ungedeckelt 201’950
+  });
+
   it('die acht neuen und die zwei neu unbezifferten Einträge', () => {
     expect(wert('vorsorgeauftrag', 'NE')).toEqual([150, 2000]);
     expect(wert('vorsorgeauftrag', 'VS')).toEqual([200, 3000]);

@@ -145,7 +145,7 @@ export const GRUNDPFAND: Record<KantonCode, KantonalerTarif> = {
   VS: kombi('VS', {
     erlassName: 'Tarif des émoluments des notaires / Ordonnance cantonale sur le registre foncier', erlassNr: 'RS 178.104 / 211.611',
     artikel: 'Art. 13 al. 2 / Art. 32 al. 2 let. c, al. 3', stand: '1.1.2011 / 1.10.2025',
-    hinweis: 'Beurkundung gages immobiliers (200 bis 10 000, dann 5 ‰ / 4 ‰ / 3 ‰ / 2 ‰ / 1 ‰, ohne Maximum) + Eintrag Register-Schuldbrief und Hypothek 1 ‰ (100–2 500), die Pfandsumme für den Eintrag auf volle 1 000 aufgerundet. Pfandsteuer separat (Posten Pfandsteuer, LDM RS 643.1 Art. 16). Nicht enthalten: Papier-Schuldbrief 2,5 ‰ (let. b).',
+    hinweis: 'Beurkundung gages immobiliers (200 bis 10 000, dann 5 ‰ / 4 ‰ / 3 ‰ / 2 ‰ / 1 ‰, höchstens 100 000 nach Art. 50 LN, RS 178.1) + Eintrag Register-Schuldbrief und Hypothek 1 ‰ (100–2 500), die Pfandsumme für den Eintrag auf volle 1 000 aufgerundet. Pfandsteuer separat (Posten Pfandsteuer, LDM RS 643.1 Art. 16). Nicht enthalten: Papier-Schuldbrief 2,5 ‰ (let. b).',
   }),
   VD: kombi('VD', {
     erlassName: 'Tarif des honoraires dus aux notaires (TNo) / Loi sur le registre foncier (LRF)', erlassNr: 'BLV 178.11.2 / 211.61',
