@@ -1544,7 +1544,7 @@
    },
    {
     "beschreibung": "Schritt 2 – Monatefrist (gleichbezeichneter Tag, Art. 142 Abs. 2)",
-    "zwischenergebnis": "dies a quo: 26.01.2026 (Ereignistag selbst; Art. 142 Abs. 1 findet keine Anwendung). [Mindermeinung: Beginn am Folgetag.] Naives Ende: 27.02.2026.",
+    "zwischenergebnis": "dies a quo: 27.01.2026. [Mindermeinung: Beginn am Folgetag.] Naives Ende: 27.02.2026.",
     "normen": [
      {
       "artikel": "Art. 142 Abs. 2 ZPO",
@@ -1639,10 +1639,10 @@
    }
   ],
   "massgeblicherEreignistag": "26.01.2026",
-  "diesAQuo": "26.01.2026",
+  "diesAQuo": "27.01.2026",
   "diesAdQuem": "27.02.2026",
   "ereignisISO": "2026-01-26",
-  "diesAQuoISO": "2026-01-26",
+  "diesAQuoISO": "2026-01-27",
   "diesAdQuemISO": "2026-02-27",
   "stillstandAktiv": true
  },

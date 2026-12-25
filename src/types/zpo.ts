@@ -50,7 +50,7 @@ export type ZpoInput = {
 // Erweitert das gemeinsame Ergebnis um die ZPO-spezifischen Eckdaten.
 export type ZpoErgebnis = Berechnungsergebnis & {
   massgeblicherEreignistag: string; // dd.MM.yyyy
-  diesAQuo: string;                 // Beginn des Fristenlaufs
+  diesAQuo: string;                 // Beginn des Fristenlaufs (im Stillstand: erster Tag danach)
   diesAdQuem: string;               // Fristende (24.00 Uhr)
   erstrecktBis?: string;            // optional, bei Erstreckung
   // ISO-Daten + Kontext für die Kalender-Visualisierung
