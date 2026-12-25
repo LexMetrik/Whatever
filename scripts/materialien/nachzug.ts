@@ -451,9 +451,8 @@ export function nachzug(datum: string, filter: Quelle[] | null, w: Werkzeuge, mw
   const kl = klassifiziereZustand(w.zustandHead(), zustandNeu);
   const offen = geladen.includes('estv-mwst') ? mwstRest(zustandNeu, 'Arbeitsbaum') : restVorher;
   if (offen.length) w.warnung(`ESTV-MWST: ${offen.length} Publikation(en) noch nicht nachgeladen, folgen im nächsten Lauf: ${offen.join(', ')}`);
-  // Reihenfolge zählt mit: Gestörtes hinten anzustellen ist die Änderung, die den Rest vor dem
-  // Verhungern schützt. Ohne jede Änderung landet nichts, sonst entstünde jede Woche ein PR.
-  const restBewegt = offen.join() !== restVorher.join();
+  // Gleicher Rest in anderer Reihenfolge landet nicht, sonst entstünde bei Dauerstörung jede Woche ein PR.
+  const restBewegt = offen.length !== restVorher.length || offen.some((id) => !restVorher.includes(id));
   if (geladen.includes('estv-mwst') && offen.length && !restBewegt && gestoert.length === 0) {
     gestoert.push('estv-mwst: Zeitbudget reichte für keine offene Publikation');
   }

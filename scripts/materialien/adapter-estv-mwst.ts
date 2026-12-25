@@ -521,7 +521,9 @@ export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = 
   };
   let inFolge = 0;
   for (const { id, bereich, eintrag } of plan) {
-    if (inFolge >= MAX_STOERUNGEN_IN_FOLGE || portion.zeitUm?.()) break;
+    // Ein kurzer Rest wird immer ganz versucht: sonst käme hinter fünf dauerhaft Gestörten nichts mehr dran.
+    if (inFolge >= MAX_STOERUNGEN_IN_FOLGE && plan.length > 2 * MAX_STOERUNGEN_IN_FOLGE) break;
+    if (portion.zeitUm?.()) break;
     try {
       // Kurz-URL-302 (Zweitsignal): Inventar-publicationId muss dem 302-Ziel entsprechen.
       await holeSeite(() => pruefeKurzUrl(kurzUrl(bereich, eintrag.nummer), eintrag.publicationId, opt.fetchImpl));
