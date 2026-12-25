@@ -103,6 +103,7 @@ _(Tranche 1, Fortsetzung — übrige Deutschschweizer Kantone:)_
 ### AR — Gebührenordnung (bGS 233.3), Art. 17/20 · Stand 1.12.2017
 - Quelle: https://ar.clex.ch/app/de/texts_of_law/233.3
 - Typ: **Rahmen + Streitwert-Multiplikator** (komplex): Grundrahmen 100–5'000; Art. 20: >50k–100k ×2 (max 10'000), >100k–250k ×3 (max 15'000), je +250k +100 %, besonders aufwendig ×4. REGEL (Basis): `{"typ":"rahmen","vonChf":100,"bisChf":5000}` + Multiplikator-Hinweis. Kostenlos: Art. 113/114 ZPO; Art. 8 Einschreibgebühr-Befreiung.
+- **Ergänzung 25.12.2026 (RV-21), auch SG und AI:** Erhöhung im ordentlichen Verfahren erster Instanz gerechnet, angefangene Stufe zählt ganz; AI Deckel 360'000.
 
 ### AI — GGV (173.810), Art. 11/15 · Stand 1.1.2024
 - Quelle: https://ai.clex.ch/api/de/versions/2244/pdf_file

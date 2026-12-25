@@ -64,4 +64,6 @@ Datum | Entscheid | Grenze/Geltung | Quelle | Vault
 6.10. | Omnilex-Sichtung | | R:147 | fehlt
 7.10. | Ebenen E1–E4 | | R:8, 16, 51, 104 | [[mandat-bund-zuerst-2026-09-14]]
 7.10. | «suche zurückfahren. nur noch nach gesetzen und werkzeugen suchen lassen. separat für entscheide»; Kurzname CH-<SR>; Leser-Logik nach src/lib/leser | | R:85, 89, 150 | fehlt
+25.12. | «frag mich nichts mehr der code gehört dir. bau weiter»; Lesart KI: Gerichtskosten SG, AR, AI ordentlich, eine angefangene Stufe von 250'000 zählt als ganze | Hinweis nennt die offene Zählung; nur erste Instanz ordentlich | src/data/tarif/gerichtskosten.ts | [[freigaben-und-grenzen]]
+25.12. | «frag mich nichts mehr der code gehört dir. bau weiter»; Lesart KI: VS Honorar über 1 Mio als Rahmen 33'000–140'000 (Kantonsgericht C1 23 80), 3,3 % als Richtwert im Hinweis | nur Art. 32 LTar über 1 Mio | src/data/tarif/parteientschaedigung.ts | [[freigaben-und-grenzen]]
 o. D. | Quergurte Bugcheck, doppelt verifizieren | | WV:25 | [[weisungen-arbeitsweise]]
