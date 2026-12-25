@@ -43,7 +43,7 @@ function fahre(skript: string, args: string[], o: { doks: DokZeile[]; offen?: st
     process.argv.push(...${JSON.stringify(args)});
     await import(${JSON.stringify(join(ROOT, skript))});
   `);
-  const r = spawnSync(join(ROOT, 'node_modules/.bin/vite-node'), [join(dir, 'start.ts')], { cwd: dir, encoding: 'utf8' });
+  const r = spawnSync(join(ROOT, 'node_modules/.bin/vite-node'), [join(dir, 'start.ts')], { cwd: dir, encoding: 'utf8', env: { ...process.env, NODE_NO_WARNINGS: '1' } });
   const abrufe = readFileSync(join(dir, 'abrufe.log'), 'utf8').trim().split('\n');
   return { ...r, dir, abrufe, zustand: ladeZustand(join(dir, ZUSTAND)) };
 }

@@ -40,7 +40,8 @@ interface Bericht {
   pr: boolean; rot: boolean; zettel: string;
 }
 class Brauche extends Error {
-  constructor(readonly args: string[]) { super('Snapshot'); }
+  readonly args: string[];
+  constructor(args: string[]) { super('Snapshot'); this.args = args; }
 }
 
 async function fahre(wochen: Woche[]): Promise<Bericht[]> {
