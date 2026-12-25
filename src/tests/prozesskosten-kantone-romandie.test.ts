@@ -134,6 +134,7 @@ describe('VD: TFJC (BLV 270.11.5), TDC (BLV 270.11.6)', () => {
     expect(postenText(klein)).toBe('CHF 200');
     expect(klein.vermerk).toContain('unter 10 000 Streitwert steht die Berufung nicht offen (Art. 308 Abs. 2 ZPO)');
     expect(klein.vermerk).toContain('kostet die Berufung bei diesem Betrag 650 (Art. 62 TFJC)');
+    expect(rechne('VD', 5000, 'rechtsmittel', 'summarisch').gerichtskosten.vermerk).toContain('gegen vorsorgliche Massnahmen 800 (Art. 65 TFJC)');
     expect(klein.quelle.hinweis).toContain('Art. 62 Abs. 3 und Art. 70 Abs. 4');
   });
   it('Rechtsmittel, Honorar: Art. 7 und 8 TDC zusammen; unter 10 000 nur die Beschwerde', () => {

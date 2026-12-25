@@ -150,7 +150,7 @@ const tiRechtsmittelGk = (vf: Verfahren, miete: boolean): TarifPaar => {
     `Tarif des Pretore für das Verfahren, in dem er entschieden hat (Art. 13 mit ${norm}), ${ohne ? rahmenText(nv) : `je nach Streitwert ${rahmenText(v)}`}`,
     `${rahmenText(TI_BESCHWERDE)} (Art. 14)`, !ohne && NUR_BESCHWERDE_UNTER_10000, summ && !miete && TI_KLARE_FAELLE_TEXT, !miete && TI_MIETE_TEXT, TI_ABWEICHUNG, summ && SCHKG_RECHTSMITTEL),
   (sw) => (nurBeschwerde(sw) ? `TI, Gerichtskosten im Rechtsmittelverfahren: Ausgewiesen ist die Beschwerde, ${rahmenText(TI_BESCHWERDE)} (Art. 14 LTG); unter 10 000 Streitwert steht die Berufung nicht offen (Art. 308 Abs. 2 ZPO). ${MASSGEBEND_308}.`
-    : satz((typeof vermerk === 'function' && vermerk(sw)) ?? '', summ && !miete && sw > 0 && 'Berufung bei Rechtsschutz in klaren Fällen und vorsorglichen Massnahmen: 100–20 000 (Art. 13 mit Art. 9 Abs. 2 und Art. 10).')));
+    : satz(vermerk(sw), summ && !miete && sw > 0 && 'Berufung bei Rechtsschutz in klaren Fällen und vorsorglichen Massnahmen: 100–20 000 (Art. 13 mit Art. 9 Abs. 2 und Art. 10).')));
 };
 const tiHonorar = (artikel: string, von: number, bis: number, hinweis: string): TarifPaar => ({
   vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.TI, artikel, anteil(rahmenregel(PARTEIENTSCHAEDIGUNG.TI), von, bis), satz(hinweis, TI_MWST)),
@@ -256,14 +256,14 @@ const vdRechtsmittelGk = (vf: Verfahren, arbeit: boolean): TarifPaar => {
       'Bei der Ausweisung wegen Zahlungsrückstands zählt der verlangte Rückstand; liegt er unter 10 000, kostet auch die Berufung nur so viel wie die Beschwerde (Art. 62 Abs. 3 und Art. 70 Abs. 4).', arbeit && 'In Arbeitssachen bis 100 000 ist es die Hälfte, hier eingerechnet (Art. 67 Abs. 3 und Art. 76 Abs. 5).'),
   summ && 'Berufung gegen vorsorgliche Massnahmen: 800, in besonders aufwendigen Fällen bis 30 000; im Eheschutz 600, je nach Unterhalt 1200 oder bis 10 000 (Art. 65).',
   'Familienrecht: Berufung 600, je nach Unterhalt und Vermögen 1200 oder bis 20 000 (Art. 63); Beschwerde 300, 800 oder bis 20 000 (Art. 71).', VD_ERHOEHUNG, summ && SCHKG_RECHTSMITTEL),
-  (sw) => (nurBeschwerde(sw) ? `VD, Gerichtskosten im Rechtsmittelverfahren: Ausgewiesen ist die Beschwerde (Art. 69 TFJC); unter 10 000 Streitwert steht die Berufung nicht offen (Art. 308 Abs. 2 ZPO). ${MASSGEBEND_308}: Waren es mindestens 10 000 und ist jetzt weniger strittig, kostet die Berufung bei diesem Betrag ${rahmenBei(berufung, sw)} (Art. 62 TFJC).`
-    : sw > 0 ? satz((typeof vermerk === 'function' && vermerk(sw)) ?? '', summ && 'Berufung gegen vorsorgliche Massnahmen: 800 (Art. 65).') : undefined));
+  (sw) => (nurBeschwerde(sw) ? `VD, Gerichtskosten im Rechtsmittelverfahren: Ausgewiesen ist die Beschwerde (Art. 69 TFJC); unter 10 000 Streitwert steht die Berufung nicht offen (Art. 308 Abs. 2 ZPO). ${MASSGEBEND_308}: Waren es mindestens 10 000 und ist jetzt weniger strittig, kostet die Berufung bei diesem Betrag ${rahmenBei(berufung, sw)} (Art. 62 TFJC)${summ ? ', gegen vorsorgliche Massnahmen 800 (Art. 65 TFJC)' : ''}.`
+    : sw > 0 ? satz(vermerk(sw), summ && 'Berufung gegen vorsorgliche Massnahmen: 800 (Art. 65).') : undefined));
 };
 const vdRechtsmittel = (vf: Verfahren): EigenerTarif => ({
   gerichtskosten: vdRechtsmittelGk(vf, false),
   parteientschaedigung: honorar('VD', { v: 'Art. 7 (Berufung), Art. 8 (Beschwerde)', nv: 'Art. 9 Abs. 2' }, { v: VD_PE_RECHTSMITTEL, nv: rahmen(100, 25000) }, (nv) => (nv ? VD_HONORAR
     : beideRechtsmittel(false, `je nach Streitwert ${rahmenText(VD_PE_BERUFUNG)}; der Tarif beginnt bei 10 000 (Art. 7)`, `je nach Streitwert ${rahmenText(VD_PE_BESCHWERDE)} (Art. 8)`, VD_HONORAR)),
-  (sw) => (sw >= 10000 && typeof vdPeVermerk === 'function' ? vdPeVermerk(sw) : sw > 0 ? 'VD, Parteientschädigung im Rechtsmittelverfahren: Ausgewiesen ist die Beschwerde (Art. 8 TDC); für die Berufung nennt der Tarif unter 10 000 Streitwert keinen Ansatz.' : undefined)),
+  (sw) => (sw >= 10000 ? vdPeVermerk(sw) : sw > 0 ? 'VD, Parteientschädigung im Rechtsmittelverfahren: Ausgewiesen ist die Beschwerde (Art. 8 TDC); für die Berufung nennt der Tarif unter 10 000 Streitwert keinen Ansatz.' : undefined)),
   vermerkAufKarte: true,
 });
 const vdHonorarErste = (artikel: string, regel: Rahmenregel, hinweis: string): TarifPaar => ({

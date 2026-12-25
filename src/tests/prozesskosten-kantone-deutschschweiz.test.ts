@@ -178,7 +178,20 @@ describe('BL: GebT (SGS 170.31), Tarifordnung (SGS 178.112)', () => {
   const gk = pruefer('BL', 'gerichtskosten'); const pe = pruefer('BL', 'parteientschaedigung');
   it('§ 7 Abs. 1 Tarifordnung: über 2 Mio 75 000 plus höchstens 2 % des Streitwerts', () => {
     pe('erstinstanz', ARTEN, [[2000, 350, 750], [2000000, 52500, 82500], [2000001, 75000, 115000], [3000000, 75000, 135000]]);
-    pe('rechtsmittel', ARTEN, [[2000, 175, 750], [2000000, 26250, 82500], [3000000, 37500, 135000]]); // § 10: 50–100 %
+    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): unter 10 000 steht nur die Beschwerde offen, sie wird nach Zeitaufwand entschädigt (§ 2 Abs. 1).
+    pe('rechtsmittel', ARTEN, [[10000, 750, 2400], [2000000, 26250, 82500], [3000000, 37500, 135000]]); // § 10: 50–100 %
+  });
+  it('Rechtsmittel unter 10 000: nur die Beschwerde, Honorar nach Zeitaufwand, Gebühr ab 200', () => {
+    for (const vf of ['vereinfacht', 'summarisch'] as const) {
+      const r = rechne('BL', 9999, 'rechtsmittel', vf);
+      expect(r.gerichtskosten.ergebnis).toMatchObject({ vonChf: 200, bisChf: 10000 });
+      expect(r.parteientschaedigung.ergebnis).not.toHaveProperty('vonChf');
+      expect(r.parteientschaedigung.vermerk).toContain('nur die Beschwerde offen (Art. 308 Abs. 2 ZPO)');
+      expect(berechneKostenrisiko(r.gerichtskosten, r.parteientschaedigung, 0.5).berechenbar).toBe(false);
+    }
+    expect(rechne('BL', 5000, 'rechtsmittel', 'vereinfacht').parteientschaedigung.vermerk).toContain('für die Berufung bei diesem Betrag 338–1500');
+    expect(rechne('BL', 5000, 'rechtsmittel', 'summarisch').gerichtskosten.vermerk).toContain('kostet die Berufung bei diesem Betrag 100–5000 (§ 9 Abs. 1 GebT)');
+    expect(rechne('NW', 5000, 'rechtsmittel', 'vereinfacht').gerichtskosten.vermerk).toContain('Die Berufung steht nur offen, wenn vor erster Instanz zuletzt mindestens 10 000 verlangt waren');
   });
   it('summarisch: 100–5000 (§ 8 Abs. 1 lit. a, b GebT)', () => {
     gk('erstinstanz', SUMM, [['nv', 100, 5000], [1000, 100, 5000], [3000000, 100, 5000]]);

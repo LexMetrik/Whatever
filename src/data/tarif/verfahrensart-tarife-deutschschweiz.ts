@@ -58,8 +58,8 @@ export const rahmenBei = (r: TarifRegel, sw: number): string => {
   return e.deterministisch ? zahlText(e.betragChf) : `${zahlText(e.vonChf!)}–${zahlText(e.bisChf!)}`;
 };
 /** Vermerk, wo für Berufung und Beschwerde verschiedene Ansätze gelten: mit den Beträgen zum Streitwert. */
-export const beideVermerk = (kanton: KantonCode, posten: string, norm: string, berufung: TarifRegel, beschwerde: TarifRegel): Vermerk =>
-  (sw) => satz(huelleVermerk(kanton, posten, norm), sw > 0 && `Bei diesem Streitwert: Berufung ${rahmenBei(berufung, sw)}, Beschwerde ${rahmenBei(beschwerde, sw)}.`);
+export const beideVermerk = (kanton: KantonCode, posten: string, norm: string, berufung: TarifRegel, beschwerde: TarifRegel): ((streitwertCHF: number) => string) =>
+  (sw) => satz(huelleVermerk(kanton, posten, norm), sw > 0 && `Bei diesem Streitwert: Berufung ${rahmenBei(berufung, sw)}, Beschwerde ${rahmenBei(beschwerde, sw)}.${sw < 10000 ? ' Die Berufung steht nur offen, wenn vor erster Instanz zuletzt mindestens 10 000 verlangt waren (Art. 308 Abs. 2 ZPO).' : ''}`);
 
 // ─── Zürich: GebV OG (LS 211.11), AnwGebV (LS 215.3) ────────────────────────
 // Gebühr und Honorar sind Formeln: Anteile daran als Faktor (modifikatoren.ts), hier Norm und Hinweis.
@@ -278,22 +278,30 @@ const BL_SUMMARISCH = rahmen(100, 5000); // § 8 Abs. 1 lit. a und b
 const BL_ANDERE_SUMMARISCHE = 'Eheschutz: 200–3000 (§ 8 Abs. 1 lit. h). Gerichtliches Verbot: 100–1000 (lit. d). Vollstreckung von Entscheiden und öffentlichen Urkunden: 100–1000 (§ 8 Abs. 2 lit. i). Kraftloserklärung: 100–3000 (§ 8 Abs. 2 lit. e). Andere summarische Endentscheide mit Streitwert können unter die Ansätze nach Streitwert fallen (§ 8 Abs. 1 lit. f) und dann höher liegen.';
 const BL_ZEIT_SUMMARISCH = 'Bei vorsorglichen Massnahmen, provisorischen Handwerkerpfandrechten und vorsorglichen Gutachten gilt stattdessen Zeitaufwand, 200–350 je Stunde (§ 2 Abs. 1 und § 3 Abs. 1). Zeitaufwand gilt auch in betreibungsrechtlichen Verfahren wie Rechtsöffnung und Konkurseröffnung; dort ist ein Zuschlag von bis zu 2,5 % des Streitwerts möglich (§ 5).';
 const BL_BESCHWERDE = rahmen(200, 10000); // § 9 Abs. 2 lit. a
+const BL_PE_BERUFUNG = anteil(rahmenregel(PARTEIENTSCHAEDIGUNG.BL), 50, 100); // § 10
+const BL_BESCHWERDE_ZEIT = 'Beschwerde: Honorar nach Zeitaufwand, 200–350 je Stunde (§ 2 Abs. 1 und § 3 Abs. 1).';
+/** Unter 10 000 Streitwert steht nur die Beschwerde offen (Art. 308 Abs. 2 ZPO); sie wird nach Zeitaufwand entschädigt, nicht nach Streitwert. */
+export const BL_PE_BESCHWERDE = tarif(PARTEIENTSCHAEDIGUNG.BL, '§ 2 Abs. 1 und § 3 Abs. 1', { typ: 'formel_extern', hinweis: BL_BESCHWERDE_ZEIT }, BL_BESCHWERDE_ZEIT);
 const blRechtsmittel = (vf: Verfahren): EigenerTarif => {
   const summ = vf === 'summarisch';
   const v = summ ? alsStaffel(BL_SUMMARISCH) : rahmenregel(GERICHTSKOSTEN.BL);
   const nv = summ ? BL_SUMMARISCH : rahmenregel(GERICHTSKOSTEN_NV.BL);
+  const zusammen = beideVermerk('BL', 'Gerichtskosten', '§ 9 GebT', v, alsStaffel(BL_BESCHWERDE));
   return {
-    gerichtskosten: gebuehr('BL', beide('§ 9 (i.V.m. § 8)'), { v: huelle(v, alsStaffel(BL_BESCHWERDE)), nv: huelle(nv, BL_BESCHWERDE) }, (ohne) => beideRechtsmittel(ohne,
+    gerichtskosten: gebuehr('BL', beide('§ 9 (i.V.m. § 8)'), { v: { typ: 'staffel_rahmen', baender: [{ grenzeChf: 9999.99, minChf: 200, maxChf: 10000 }, ...(huelle(v, alsStaffel(BL_BESCHWERDE)) as Staffel).baender.filter((b) => b.grenzeChf >= 10000)] }, nv: huelle(nv, BL_BESCHWERDE) }, (ohne) => beideRechtsmittel(ohne,
       `Ansätze der ersten Instanz (§ 9 Abs. 1), ${summ ? `für vorsorgliche Massnahmen und Rechtsschutz in klaren Fällen ${rahmenText(BL_SUMMARISCH)}` : ohne ? rahmenText(nv) : `je nach Streitwert ${rahmenText(v)}`}`,
       `${rahmenText(BL_BESCHWERDE)} (§ 9 Abs. 2 lit. a)`,
       summ ? BL_ANDERE_SUMMARISCHE : BL_FAMILIE, BL_ERHOEHUNG, summ && SCHKG_RECHTSMITTEL),
-    beideVermerk('BL', 'Gerichtskosten', '§ 9 GebT', v, alsStaffel(BL_BESCHWERDE))),
+    (sw) => (sw > 0 && sw < 10000
+      ? `BL, Gerichtskosten im Rechtsmittelverfahren: Ausgewiesen ist die Beschwerde (§ 9 Abs. 2 lit. a GebT); unter 10 000 Streitwert steht die Berufung nicht offen (Art. 308 Abs. 2 ZPO). Waren vor erster Instanz zuletzt mindestens 10 000 verlangt und ist jetzt weniger strittig, kostet die Berufung bei diesem Betrag ${rahmenBei(v, sw)} (§ 9 Abs. 1 GebT).`
+      : zusammen(sw))),
     parteientschaedigung: {
-      vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.BL, '§ 10 (i.V.m. § 7)', anteil(rahmenregel(PARTEIENTSCHAEDIGUNG.BL), 50, 100), satz(
+      vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.BL, '§ 10 (i.V.m. § 7)', BL_PE_BERUFUNG, satz(
         'Ausgewiesen ist der Rahmen der Berufung: ohne schriftliche Berufungsbegründung 50 %, mit einer solchen bis zu 100 % des Honorars nach § 7. Massgebend ist der Streitwert vor zweiter Instanz (§ 10). Bei Beschwerden gilt Zeitaufwand, 200–350 je Stunde (§ 2 Abs. 1 und § 3 Abs. 1).',
         summ && BL_ZEIT_SUMMARISCH)),
       nichtVermoegensrechtlich: PARTEIENTSCHAEDIGUNG_NV.BL,
-      vermerk: (sw) => (sw > 0 ? 'BL, Parteientschädigung im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen der Berufung (§ 10 Tarifordnung). Bei Beschwerden gilt Zeitaufwand, 200–350 je Stunde.' : undefined),
+      vermerk: (sw) => (sw >= 10000 ? 'BL, Parteientschädigung im Rechtsmittelverfahren: Ausgewiesen ist der Rahmen der Berufung (§ 10 Tarifordnung). Bei Beschwerden gilt Zeitaufwand, 200–350 je Stunde.'
+        : sw > 0 ? `BL, Parteientschädigung im Rechtsmittelverfahren: Unter 10 000 Streitwert steht nur die Beschwerde offen (Art. 308 Abs. 2 ZPO); sie wird nach Zeitaufwand entschädigt, 200–350 je Stunde. Waren vor erster Instanz zuletzt mindestens 10 000 verlangt und ist jetzt weniger strittig, gilt für die Berufung bei diesem Betrag ${rahmenBei(BL_PE_BERUFUNG, sw)} (§ 10 Tarifordnung).` : undefined),
     },
   };
 };

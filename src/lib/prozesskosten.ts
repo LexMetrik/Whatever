@@ -14,7 +14,7 @@ import { chfBedingt, chfGanz } from './format';
 import { auswertenTarif, skaliereErgebnis, type TarifErgebnis } from './tarif/staffel';
 import { MODIFIKATOREN } from '../data/tarif/modifikatoren';
 import { EIGENE_TARIFE as EIGENE_TARIFE_UEBRIGE, mitHinweis, vermerkText, type EigeneTarife } from '../data/tarif/verfahrensart-tarife';
-import { EIGENE_TARIFE_DEUTSCHSCHWEIZ } from '../data/tarif/verfahrensart-tarife-deutschschweiz';
+import { BL_PE_BESCHWERDE, EIGENE_TARIFE_DEUTSCHSCHWEIZ } from '../data/tarif/verfahrensart-tarife-deutschschweiz';
 import { EIGENE_TARIFE_ROMANDIE } from '../data/tarif/verfahrensart-tarife-romandie';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
 import { SCHLICHTUNG, SCHLICHTUNG_ARBEIT } from '../data/tarif/schlichtung';
@@ -357,7 +357,9 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const swVermerk = nv ? 0 : e.streitwertCHF;
   const gegenstand = nv ? 'nichtVermoegensrechtlich' : 'vermoegensrechtlich';
   const eigenGk = eigen?.gerichtskosten?.[gegenstand];
-  const eigenPe = eigen?.parteientschaedigung?.[gegenstand];
+  // BL: Die Berufung wird nach Streitwert entschädigt, die Beschwerde nach Zeitaufwand; unter 10 000 bleibt nur sie (Art. 308 Abs. 2 ZPO).
+  const blBeschwerde = e.kanton === 'BL' && e.phase === 'entscheid' && e.instanz === 'rechtsmittel' && !nv && e.streitwertCHF < 10000;
+  const eigenPe = blBeschwerde ? BL_PE_BESCHWERDE : eigen?.parteientschaedigung?.[gegenstand];
   const gkZusatz = eigenGk ? undefined : eigen?.gerichtskostenBasis?.[gegenstand];
   const gkBasis = nv ? GERICHTSKOSTEN_NV[e.kanton] : GERICHTSKOSTEN[e.kanton];
   const gkTarif = eigenGk ?? (gkZusatz ? mitHinweis(gkBasis, gkZusatz.hinweis) : gkBasis);
