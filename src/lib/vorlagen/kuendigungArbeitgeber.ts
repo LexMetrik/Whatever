@@ -115,8 +115,9 @@ export function kagIstProbezeit(a: KagAntworten): boolean {
 
 export type KagGateErgebnis = { blocker: string[]; warnungen: string[]; hinweise: string[] };
 
-export function pruefeKagGates(a: KagAntworten, engine: SperrfristenErgebnis | null): KagGateErgebnis {
+export function pruefeKagGates(a: KagAntworten, engine: SperrfristenErgebnis | null, nichtBerechenbar = false): KagGateErgebnis {
   const blocker: string[] = [];
+  if (nichtBerechenbar) blocker.push('Das Ende des Arbeitsverhältnisses ist mit diesen Angaben nicht berechenbar. Bitte die Daten und die abweichende Frist prüfen.');
   const warnungen: string[] = [];
   const hinweise: string[] = [
     // Befristung ist in dieser Maske bewusst KEIN Eingabepfad (Spez. G-Befristung).
@@ -204,7 +205,11 @@ export const KAG_SCHEMA: VorlageSchema = {
 // ── Zusammenstellung ────────────────────────────────────────────────────────
 
 export function kagZusammenstellen(a: KagAntworten) {
-  const engine = kagEngine(a);
+  // Angaben ausserhalb des Rechenbaren (z. B. ein geleertes Datum in einem Sperrereignis): Meldung
+  // statt Absturz der Seite, kein Datum im Brief, Export gesperrt (pruefeKagGates).
+  let engine: SperrfristenErgebnis | null = null;
+  let nichtBerechenbar = false;
+  try { engine = kagEngine(a); } catch { nichtBerechenbar = true; }
   const nichtig = engine?.status === 'nichtig';
   // Nachname-Heuristik bewusst NICHT geraten: das letzte Wort des Namensfelds
   // dient nur als Anrede-Vorschlag und bleibt im Brief sichtbar editierbar.
@@ -219,5 +224,5 @@ export function kagZusammenstellen(a: KagAntworten) {
     istProbezeit: engine != null && kagIstProbezeit(a),
     freistellungAbFmt: fmtDatumLang(a.freistellungAb),
   };
-  return { ergebnis: assemble(KAG_SCHEMA, antworten), engine };
+  return { ergebnis: assemble(KAG_SCHEMA, antworten), engine, nichtBerechenbar };
 }

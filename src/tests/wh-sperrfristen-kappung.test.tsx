@@ -75,11 +75,12 @@ describe('Sperrfristen: der Stillstand wird nicht nach 24 Runden abgeschnitten (
 });
 
 describe('Sperrfristen: nicht rechenbare Angaben', () => {
-  // Krankheit über 26 Jahre ab der Probezeit: Die Verlängerung der Probezeit (Art. 335b Abs. 3 OR) rechnet höchstens 20 Jahre.
-  it('Art. 335b Abs. 3 OR: das Formular meldet es nach einer Eingabe und zeigt kein Datum', async () => {
+  // Eine Frist, die über den Bereich gültiger Daten hinausgeht. (Bis 25.12.2026 stand hier eine Krankheit von über
+  // 20 Jahren ab der Probezeit; sie ist seit RV-176 rechenbar, siehe wh-sperrfristen-auflagen.test.tsx.)
+  it('Art. 335c Abs. 2 OR: das Formular meldet es nach einer Eingabe und zeigt kein Datum', async () => {
     const { window, document } = parseHTML('<!doctype html><html><body><div id="w"></div></body></html>');
     const search = permalinkKodieren(KSP_LINK_SPEC, { vertragsbeginn: '2025-01-01', zugangKuendigung: '2025-03-10', kuendigendePartei: 'arbeitgeber',
-      probezeitMonate: 1, kuendigungsterminMonatsende: true, sperrereignisse: krank(['2025-01-20', '2051-01-01']) });
+      probezeitMonate: 1, kuendigungsterminMonatsende: true, abweichendeFristMonate: 1e9, abweichendeFristFormGueltig: true, sperrereignisse: [] });
     Object.defineProperty(window, 'location', { value: { search, hash: '', pathname: '/', origin: 'https://lexmetrik.ch' }, configurable: true });
     vi.stubGlobal('window', window);
     vi.stubGlobal('document', document);
@@ -219,11 +220,14 @@ describe('Sperrfristen: Wechsel des Dienstjahrs während der Krankheit (BGE 133 
     expect(frage).toContain('ist die Kündigung nichtig und frühestens am 31.07.2026 zu wiederholen');
   });
 
-  // Rückfall über den Jahrestag 1.3.2026 hinweg: Kontingent des Ersteintritts, die andere Lesart ist genannt.
+  // Rückfall über den Jahrestag 1.3.2026 hinweg: 90 Tage des 2. Dienstjahrs, die andere Lesart steht mit Ergebnis da
+  // (deklarierte Änderung RV-175; vorher 30 Tage und nur ein allgemeiner Hinweis).
   it('Art. 336c Abs. 1 lit. b OR: ein Rückfall über den Jahrestag hinweg nennt das andere Kontingent', () => {
     const r = kuendigung('2025-03-01', '2026-01-10', [...krank(['2025-08-20', '2025-08-29']),
       { typ: 'krankheit_unfall', von: '2026-02-20', bis: '2026-04-30', gleicheUrsacheWieEreignis: 0 }]);
-    expect(r.warnungen.join(' ')).toContain('Rückfall (Ereignis 2) dauert bis ins 2. Dienstjahr');
+    // Frist 1.–28.2.; Sperrfrist 20.2.–30.4. = 70 Tage: 28.2. + 70 = 9.5. → 31.5. Mit 30 Tagen: bis 12.3. = 21 Tage: 21.3. → 31.3.
+    expect(r).toMatchObject({ gehemmtTage: 70, beendigungISO: '2026-05-31' });
+    expect(r.offeneRechtsfragen!.find((t) => t.startsWith('Rückfall und neues Dienstjahr'))).toMatch(/endet am 31\.05\.2026.*endet am 31\.03\.2026/);
   });
 });
 

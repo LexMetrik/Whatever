@@ -148,6 +148,9 @@ function mietdauerAnnahme(beginn: Date): string | null {
 // Meldung und nie ein Datum. Die längste Eingabe des Formulars (Frist 9999 Monate,
 // ein Vertragstermin im Jahr) braucht rund 10 000 Schritte.
 const MAX_SCHRITTE = 20_000;
+/** Längste vereinbarte Frist, die gerechnet wird (über 800 Jahre). Ab einigen Millionen
+ *  Monaten fiele die Rechnung aus dem Bereich gültiger Daten und käme nicht zum Ende (RV-177). */
+export const HOECHSTE_FRIST_MONATE = 9999;
 const nichtBerechenbar = () => new Error('Der Kündigungstermin ist mit diesen Angaben nicht berechenbar. Bitte Daten und vereinbarte Frist prüfen.');
 
 /** Erstes Ende einer Mietdauer-Periode am oder nach dem Tag `ab`, als Zahl der Perioden. */
@@ -445,6 +448,7 @@ function rechneMietkuendigung(eingabe: MietInput): MietErgebnis {
   const sonderGesetzlich = input.kuendigungsart === 'tod_mieter' || input.kuendigungsart === 'eigenbedarf';
   if (!sonderGesetzlich && frist.monate != null && input.vereinbarteFristMonate != null) {
     if (!Number.isInteger(input.vereinbarteFristMonate)) throw new Error('Bitte die vereinbarte Kündigungsfrist in ganzen Monaten angeben.');
+    if (input.vereinbarteFristMonate > HOECHSTE_FRIST_MONATE) throw nichtBerechenbar();
     if (input.vereinbarteFristMonate < frist.monate) {
       warnungen.push(
         `Die vereinbarte Frist von ${input.vereinbarteFristMonate} Monaten unterschreitet das gesetzliche Minimum von ${frist.monate} Monaten ` +

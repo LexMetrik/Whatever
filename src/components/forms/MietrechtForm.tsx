@@ -4,7 +4,7 @@ import { ErgebnisBlock } from '../ErgebnisBlock';
 import { useState } from 'react';
 import type { Kanton } from '../../types/legal';
 import type { MietInput, MietErgebnis, Mietobjekt, Kuendigungsart, TerminQuelle, MietPartei } from '../../types/mietrecht';
-import { berechneMietkuendigung, istWohnOderGeschaeftsraum, KUENDIGENDE_PARTEI } from '../../lib/mietrecht';
+import { berechneMietkuendigung, HOECHSTE_FRIST_MONATE, istWohnOderGeschaeftsraum, KUENDIGENDE_PARTEI } from '../../lib/mietrecht';
 import { ORTSUEBLICHE_TERMINE } from '../../data/mietTermine';
 import type { PdfDocConfig } from '../../lib/pdf/pdfModel';
 import { ErgebnisAnzeige } from '../ErgebnisAnzeige';
@@ -140,7 +140,11 @@ export function MietrechtForm() {
     zahlungsaufforderungZugang: art === 'zahlungsverzug' && zaZugang ? zaZugang : undefined,
   };
 
+  const fristZuLang = Number(vereinbarteFrist) > HOECHSTE_FRIST_MONATE
+    ? `Bitte eine Kündigungsfrist von höchstens ${HOECHSTE_FRIST_MONATE} Monaten angeben.` : undefined;
+
   const fehler: string[] = [];
+  if (fristZuLang) fehler.push(fristZuLang);
   if (!zugang) fehler.push('Bitte das Zugangsdatum der Kündigung angeben.');
   if (brauchtMietbeginn && !mietbeginn) fehler.push('Für diese Konstellation wird der Mietbeginn benötigt (Ende einer Mietdauer-Periode).');
   if (quelleWirksam === 'vertraglich_monate' && monate.length === 0) fehler.push('Bitte mindestens einen vertraglichen Kündigungstermin (Monat) wählen.');
@@ -248,7 +252,7 @@ export function MietrechtForm() {
           </Field>
         )}
         {fristWaehlbar && (
-          <Field label="Vereinbarte Kündigungsfrist in Monaten" optional hint="Länger als das Gesetz zulässig; kürzer wäre nichtig (Art. 266a Abs. 1 OR)">
+          <Field label="Vereinbarte Kündigungsfrist in Monaten" optional hint="Länger als das Gesetz zulässig; kürzer wäre nichtig (Art. 266a Abs. 1 OR)" fehlt={fristZuLang}>
             {/* LM-072 (B12, 4.9.2026): die feste Feldbreite ist weg — das Feld folgt jetzt
                 seiner Rasterzelle wie jedes andere `Field` derselben Reihe. GEMESSEN
                 @1440 stand es als 112 px neben Feldern von 495 px, ohne dass die
@@ -256,7 +260,7 @@ export function MietrechtForm() {
                 die erwartete Eingabelänge). Die schmalen Felder der INLINE-Reihen
                 (Zahl + Einheit nebeneinander, `w-24`) bleiben, dort trägt die Breite
                 die Zusammengehörigkeit. */}
-            <input type="number" inputMode="decimal" min={1} value={fristMonate} onChange={(e) => setFristMonate(e.target.value)} className={inputCls} />
+            <input type="number" inputMode="decimal" min={1} max={HOECHSTE_FRIST_MONATE} value={fristMonate} onChange={(e) => setFristMonate(e.target.value)} className={inputCls} />
           </Field>
         )}
         {art === 'zahlungsverzug' && (

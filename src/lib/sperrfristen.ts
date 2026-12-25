@@ -55,7 +55,7 @@ const kontingentFuerDj = (dj: number): number => (dj <= 1 ? 30 : dj <= 5 ? 90 : 
 // UI-06 / W-04 (Entscheid David 24.9.2026): Vorbehalt im Ergebnis, sobald ein
 // Rückfall aus dem Restkontingent gerechnet wird (§8 — Lesart offenlegen).
 const RUECKFALL_VORBEHALT =
-  ' Vorbehalt: Rückfall aus dem Restkontingent gerechnet — diese Lesart ist nicht gerichtlich bestätigt (siehe Hinweise).';
+  ' Vorbehalt: Rückfall aus dem Restkontingent gerechnet — diese Lesart ist nicht höchstrichterlich bestätigt (siehe Hinweise).';
 
 // ─── Hilfsfunktion: Sperrfrist-Intervall berechnen ───────────────────────
 
@@ -79,11 +79,13 @@ type SperrfristIntervall = {
 
 type FolgeKandidat = {
   von: Date; bis: Date; zusatzTage: number; neueMaxTage: number; jahrestag: Date; dj: number;
-  /** Erste (kürzere) Sperrfrist und Ende der Verhinderung, für die Gegenprobe der Anrechnung. */
-  ersteSperrfrist: { von: Date; bis: Date }; endeVerhinderung: Date;
+  /** Bezogene Sperrtage derselben Ursache bis und mit `bis`. */
+  bezogen: number;
+  /** Frühere Sperrzeiten derselben Ursache und Ende der Verhinderung, für die Gegenprobe der Anrechnung. */
+  fruehere: Iv[]; endeVerhinderung: Date;
 };
 
-/** Gegenprobe zu zwei nicht einheitlich beantworteten Fragen bei Krankheit/Unfall
+/** Gegenprobe zu nicht einheitlich beantworteten Fragen bei Krankheit/Unfall
  *  (Art. 336c Abs. 1 lit. b OR). Leer = gerechnete Lesart des Hauptergebnisses. */
 type Lesart = {
   /** Der erste Tag der Verhinderung zählt mit (BGE 133 III 517 E. 3.3/3.4). */
@@ -96,6 +98,12 @@ type Lesart = {
   /** Die am Jahrestag auflebende Sperrfrist macht auch eine Kündigung nichtig,
    *  die während ihr zugeht (Art. 336c Abs. 2 OR). */
   auflebenMachtNichtig?: boolean;
+  /** Endet die kürzere Sperrfrist am Vortag des Jahrestags, gilt sie als beendet:
+   *  Im neuen Dienstjahr steht nur eine laufende Kündigungsfrist erneut still. */
+  anschlussBeendet?: boolean;
+  /** Ein Rückfall im neuen Dienstjahr zehrt weiter vom Kontingent des Dienstjahrs,
+   *  in dem die Ursache zuerst auftrat. */
+  rueckfallErsteintritt?: boolean;
 };
 
 function berechneSperrfristIntervall(
@@ -131,13 +139,17 @@ function berechneSperrfristIntervall(
         // addYears statt Date-Konstruktor: bei Vertragsbeginn 29.2. fällt der Jahrestag
         // auf den 28.2. (wie differenceInYears in berechneDienstjahr) – kein Monatsüberlauf zum 1.3.
         const jahrestag = addYears(vertragsbeginn, dj);
-        // Endet die kürzere Sperrfrist am Vortag des Jahrestags, schliesst das neue Dienstjahr
-        // lückenlos an: Sie endet nicht «avant le début de la nouvelle année de service»
-        // (E. 3.3). Sonst wäre der Jahrestag mitten in der Krankheit frei (Fachänderung
-        // 25.12.2026, RV-161).
+        // Endet die kürzere Sperrfrist am Vortag des Jahrestags, ist offen, welcher der beiden
+        // Fälle von E. 3.3 gilt. Der erste verlangt, dass sie nicht «avant le début de la
+        // nouvelle année de service» endet; der zweite setzt voraus, dass die Kündigungsfrist
+        // dazwischen wieder läuft («recommence à courir») und «derechef suspendu» wird — ohne
+        // Lücke ist das nicht möglich. Gerechnet ist die durchgehende Sperrfrist (längerer
+        // Schutz, für den Kündigenden vorsichtiger); das Gegenergebnis steht beim Ergebnis
+        // (RV-161, RV-174).
+        const ohneLuecke = isEqual(jahrestag, addDays(kurzeEnde, 1));
         const laeuftNoch =
           !isBefore(jahrestag, von) && !isBefore(bis, jahrestag) &&
-          !isAfter(jahrestag, addDays(kurzeEnde, 1));
+          (!isAfter(jahrestag, kurzeEnde) || (ohneLuecke && !lesart.anschlussBeendet));
         if (laeuftNoch) {
           const neueMaxTage = dj === 1 ? 90 : 180;
           const neuEndeMax = kontingentEnde(von, neueMaxTage); // ab erstem AUF-Tag, Art. 77 OR
@@ -148,7 +160,7 @@ function berechneSperrfristIntervall(
             kontingent: neueMaxTage,
             beschreibung:
               `Krankheit/Unfall: Sperrfrist ${kurzeMaxTage} Tage (${dj}. DJ). Dienstjahreswechsel zum ${dj + 1}. DJ ` +
-              `am ${formatDatum(jahrestag)} während laufender Sperrfrist → längere Sperrfrist ${neueMaxTage} Tage ` +
+              `am ${formatDatum(jahrestag)} ${ohneLuecke ? 'unmittelbar nach dem letzten Tag dieser Sperrfrist' : 'während laufender Sperrfrist'} → längere Sperrfrist ${neueMaxTage} Tage ` +
               `ab erstem AUF-Tag (Art. 77 OR), alte Tage angerechnet. Effektives Ende: ${formatDatum(neuEnde)}. ` +
               `(BGE 133 III 517, zu verifizieren.)`,
             normen: [N_336c_1, N_77],
@@ -179,7 +191,8 @@ function berechneSperrfristIntervall(
             normen: [N_336c_1, N_77],
             folgeKandidat: {
               von: jahrestag, bis: folgeEnde, zusatzTage, neueMaxTage, jahrestag, dj,
-              ersteSperrfrist: { von, bis: kurzeEnde }, endeVerhinderung: bis,
+              bezogen: kurzeMaxTage + differenceInDays(folgeEnde, jahrestag) + 1,
+              fruehere: [{ von, bis: kurzeEnde }], endeVerhinderung: bis,
             },
           };
         }
@@ -394,6 +407,37 @@ function unionIntervalle(ivs: Iv[]): Iv[] {
   return merged;
 }
 
+/** Sperrzeiten eines Rückfalls: Jeder Tag der erneuten Verhinderung zählt gegen den Rest — der
+ *  ausgenommene Anfangstag (Art. 77 OR) gehört zum Ersteintritt; eine zweigeteilte Krankheit gibt
+ *  so nie mehr Schutz als dieselbe am Stück. Beginnt während des Rückfalls das 2. oder 6. Dienstjahr,
+ *  gilt ab dann dessen Kontingent, die bezogenen Tage angerechnet. */
+type RueckfallZeit = Iv & { kontingent: number; bezogenVorher: number; bezogen: number };
+function rueckfallSperrzeiten(
+  von: Date, bis: Date, vertragsbeginn: Date, kontingentBeginn: number, bezogenVorher: number, lesart: Lesart,
+): RueckfallZeit[] {
+  const wechsel = lesart.rueckfallErsteintritt ? [] : [1, 5]
+    .map((jahre) => ({ tag: addYears(vertragsbeginn, jahre), kontingent: kontingentFuerDj(jahre + 1) }))
+    .filter((w) => isAfter(w.tag, von) && !isAfter(w.tag, bis) && w.kontingent > kontingentBeginn);
+  const zeiten: RueckfallZeit[] = [];
+  let bezogen = bezogenVorher;
+  [{ tag: von, kontingent: kontingentBeginn }, ...wechsel].forEach(({ tag, kontingent }, k) => {
+    const grenze = k < wechsel.length ? addDays(wechsel[k].tag, -1) : bis;
+    const max = addDays(tag, kontingent - bezogen - 1);
+    const ende = isBefore(grenze, max) ? grenze : max;
+    if (isBefore(ende, tag)) return;
+    const vorher = zeiten.at(-1);
+    const neu = bezogen + differenceInDays(ende, tag) + 1;
+    // Ohne Lücke läuft die Sperrfrist durch (wie bei andauernder Krankheit).
+    if (vorher && isEqual(addDays(vorher.bis, 1), tag) && !(lesart.anschlussBeendet && bezogen === vorher.kontingent)) {
+      Object.assign(vorher, { bis: ende, kontingent, bezogen: neu });
+    } else {
+      zeiten.push({ von: tag, bis: ende, kontingent, bezogenVorher: bezogen, bezogen: neu });
+    }
+    bezogen = neu;
+  });
+  return zeiten;
+}
+
 // Probezeitverlängerung Art. 335b Abs. 3 OR: seit RL-16b (W-08 Stufe 2,
 // 25.9.2026) GERECHNET in berechneKuendigungsfrist (kuendigungsfristProbezeit.ts)
 // aus denselben Sperrereignissen — die Stufe-1-Warnung «nicht gerechnet» entfällt.
@@ -441,6 +485,23 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
     offen(
       'Kündigung während der am Jahrestag wiederauflebenden Sperrfrist: Nach BGE 133 III 517 E. 3.3 steht die Kündigungsfrist einer früher ausgesprochenen Kündigung ab Beginn des neuen Dienstjahrs erneut still. ' +
       `Ob auch eine Kündigung nichtig ist, die erst in dieser Zeit zugeht, ist, soweit ersichtlich, höchstrichterlich nicht geklärt. Gerechnet ist ohne diese Folge: Danach ${folge(ergebnis)}. Tritt sie ein, ${auflebenNichtig}.`,
+    );
+  }
+  const anschlussBeendet = gegenprobe({ anschlussBeendet: true });
+  if (anschlussBeendet) {
+    offen(
+      'Neues Dienstjahr unmittelbar nach der kürzeren Sperrfrist: Diese endet am Tag vor dem Beginn des neuen Dienstjahrs, die Arbeitsunfähigkeit dauert an. ' +
+      'Nach BGE 133 III 517 E. 3.3 zählt die längere Sperrfrist ab dem ersten Krankheitstag, wenn die kürzere nicht vor Beginn des neuen Dienstjahrs endet. Endet sie vorher und läuft die Kündigungsfrist wieder, ' +
+      'steht diese im neuen Dienstjahr erneut still. Den Anschluss ohne Lücke behandelt der Entscheid nicht. ' +
+      `Gerechnet ist eine durchgehende Sperrfrist: Danach ${folge(ergebnis)}. Gilt die kürzere Sperrfrist als beendet und steht im neuen Dienstjahr nur eine laufende Kündigungsfrist still, ${anschlussBeendet}.`,
+    );
+  }
+  const rueckfallErsteintritt = gegenprobe({ rueckfallErsteintritt: true });
+  if (rueckfallErsteintritt) {
+    offen(
+      'Rückfall und neues Dienstjahr: Gerechnet ist die längere Sperrfrist des neuen Dienstjahrs (90 bzw. 180 Tage, Art. 336c Abs. 1 lit. b OR), abzüglich der für dieselbe Ursache schon bezogenen Tage. ' +
+      `Danach ${folge(ergebnis)}. BGE 133 III 517 E. 3.3 entscheidet das für eine Arbeitsunfähigkeit, die ins neue Dienstjahr hinein andauert; für einen Rückfall nach einem Unterbruch ist es, soweit ersichtlich, nicht entschieden. ` +
+      `Bleibt es bei der Sperrfrist des Dienstjahrs, in dem die Ursache zuerst auftrat, ${rueckfallErsteintritt}.`,
     );
   }
   const nurStillstand = gegenprobe({ nurStillstandAngerechnet: true });
@@ -622,8 +683,19 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
   // 124 E. 3d/e entscheidet nur, dass Ereignisse «n'ayant aucun lien entre eux»
   // je eine NEUE Sperrfrist auslösen. Die Lesart ist gerichtlich nicht bestätigt
   // und wird im Ergebnis offengelegt. Vorher: Rückfall = null Schutz (V10: HOCH).
-  // Konto je Ursprungsereignis (Index): Rest, Kontingent, Dienstjahr am Ersteintritt.
-  const konten = new Map<number, { rest: number; kontingent: number; dj: number }>();
+  // Ergänzung 25.12.2026: Das Kantonsgericht St. Gallen rechnet ebenso (BO.2016.47 vom
+  // 9.6.2017, E. III.3: alle früheren Krankheitstage derselben Ursache zählen, auch vor der
+  // Kündigung; es bleibt der Rest einer nicht vollständig konsumierten Sperrfrist).
+  //
+  // Dienstjahreswechsel beim Rückfall (Fachänderung 25.12.2026, RV-175): Massgebend ist das
+  // Dienstjahr, in dem die Verhinderung besteht, nicht das der ersten Erkrankung. BGE 133
+  // III 517 E. 3.3 verwirft das Abstellen auf den Beginn der Verhinderung (das Gesetz nenne
+  // ihn nicht) und gibt bei andauernder Verhinderung 90 bzw. 180 Tage unter Anrechnung.
+  // Für den Rückfall ist das nicht entschieden; die andere Lesart steht als Gegenergebnis
+  // beim Ergebnis. Vorher galt das Kontingent der ersten Erkrankung: Wer zwischendurch
+  // arbeitete, hatte weniger Schutz als bei durchgehender Krankheit.
+  // Konto je Ursprungsereignis (Index): bezogene Tage, Kontingent, Dienstjahr am Ersteintritt.
+  const konten = new Map<number, { bezogen: number; kontingent: number; kontingentErsteintritt: number; dj: number; sperrzeiten: Iv[] }>();
   const wurzelVon = new Map<number, number>(); // Ereignis-Index → Index des Ursprungsereignisses
   let mitRueckfall = false;
   // RV-68: Art. 336c Abs. 1 OR gilt erst «nach Ablauf der Probezeit» — der
@@ -646,23 +718,44 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
         mitRueckfall = true;
         wurzelVon.set(i, wurzel);
         const von = parseISO(e.von);
-        const restVorher = konto.rest;
-        // Jeder Tag der erneuten Verhinderung zählt gegen den Rest — der
-        // ausgenommene Anfangstag (Art. 77 OR) gehört zum Ersteintritt; eine
-        // zweigeteilte Krankheit gibt so nie mehr Schutz als dieselbe am Stück.
-        const bisMax = addDays(von, restVorher - 1);
         const bisEingabe = parseISO(e.bis);
-        const bis = isBefore(bisEingabe, bisMax) ? bisEingabe : bisMax;
-        const tage = restVorher > 0 && !isBefore(bis, von) ? differenceInDays(bis, von) + 1 : 0;
-        konto.rest = restVorher - (verbrauchtNichts(e.bis) ? 0 : tage);
-        const djRueckfall = berechneDienstjahr(vb, bisEingabe); // auch ein Rückfall über den Jahrestag hinweg
+        const djBeginn = berechneDienstjahr(vb, von);
+        const kontingentBeginn = lesart.rueckfallErsteintritt
+          ? konto.kontingentErsteintritt : Math.max(konto.kontingent, kontingentFuerDj(djBeginn));
+        const restVorher = Math.max(0, kontingentBeginn - konto.bezogen);
+        const zeiten = rueckfallSperrzeiten(von, bisEingabe, vb, kontingentBeginn, konto.bezogen, lesart);
+        // Ab dem ersten Tag geschützt: gewöhnliche Sperrfrist. Erst ab einem Jahrestag: Die
+        // Sperrfrist lebt auf wie bei andauernder Krankheit (Folgekandidat).
+        const erste = zeiten.length > 0 && isEqual(zeiten[0].von, von) ? zeiten[0] : null;
+        const bis = erste?.bis ?? von;
+        const tage = erste ? differenceInDays(bis, von) + 1 : 0;
+        const kontingent = erste?.kontingent ?? kontingentBeginn;
+        const verbleibend = Math.max(0, kontingent - konto.bezogen - (verbrauchtNichts(e.bis) ? 0 : tage));
         const kopf =
           `Rückfall derselben Ursache wie Ereignis ${wurzel + 1}: kein neues Kontingent (BGE 120 II 124 E. 3d/e — nur voneinander ` +
-          `unabhängige Ereignisse lösen je eine neue Sperrfrist aus). Weiter gilt das Kontingent von Ereignis ${wurzel + 1} ` +
-          `(${konto.kontingent} Tage; Ersteintritt im ${konto.dj}. DJ), davon vor diesem Rückfall noch ${restVorher} Tage offen.`;
+          `unabhängige Ereignisse lösen je eine neue Sperrfrist aus). ` +
+          (kontingentBeginn === konto.kontingent
+            ? `Weiter gilt das Kontingent von Ereignis ${wurzel + 1} ` +
+              `(${konto.kontingent} Tage; Ersteintritt im ${konto.dj}. DJ), davon vor diesem Rückfall noch ${restVorher} Tage offen.`
+            : `Der Rückfall beginnt im ${djBeginn}. DJ: Es gilt dessen Kontingent von ${kontingentBeginn} Tagen unter Anrechnung der bezogenen Tage ` +
+              `(vgl. BGE 133 III 517 E. 3.3), davon vor diesem Rückfall noch ${restVorher} Tage offen.`) +
+          (kontingent === kontingentBeginn ? ''
+            : ` Während des Rückfalls beginnt ein Dienstjahr mit längerer Sperrfrist: Es gelten ${kontingent} Tage unter Anrechnung der bezogenen Tage (vgl. BGE 133 III 517 E. 3.3).`);
+        for (const z of zeiten) {
+          if (z !== erste) {
+            folgeKandidaten.push({
+              ereignis: i + 1, typ: e.typ, von: z.von, bis: z.bis, jahrestag: z.von, dj: berechneDienstjahr(vb, z.von) - 1,
+              zusatzTage: z.kontingent - z.bezogenVorher, neueMaxTage: z.kontingent, bezogen: z.bezogen,
+              fruehere: [...konto.sperrzeiten], endeVerhinderung: bisEingabe,
+            });
+          }
+          konto.sperrzeiten.push({ von: z.von, bis: z.bis });
+          konto.kontingent = z.kontingent;
+          if (!verbrauchtNichts(e.bis)) konto.bezogen = z.bezogen;
+        }
         if (tage > 0) {
           intervalle.push({
-            von, bis, kontingent: konto.kontingent,
+            von, bis, kontingent,
             beschreibung: `Rückfall Ereignis ${i + 1} aus dem Restkontingent von Ereignis ${wurzel + 1}`,
             normen: [N_336c_1, N_77],
           });
@@ -671,7 +764,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
         sperrtage.push({
           ereignis: i + 1, typ: e.typ,
           vonISO: tage > 0 ? iso(von) : e.von, bisISO: tage > 0 ? iso(bis) : e.bis,
-          beansprucht: tage, kontingent: konto.kontingent, verbleibend: konto.rest, rueckfall: true,
+          beansprucht: tage, kontingent, verbleibend, rueckfall: true,
         });
         rechenweg.push({
           beschreibung: `Sperrereignis ${i + 1} – ${e.typ}: Rückfall (gleiche Ursache wie Ereignis ${ref + 1})`,
@@ -679,27 +772,22 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
             kopf + ' ' +
             (tage > 0
               ? `Im Rückfall zählt jeder Tag der Verhinderung (der Anfangstag ist nur beim Ersteintritt ausgenommen, Art. 77 OR): ` +
-                `Sperrfrist ${formatDatum(von)} – ${formatDatum(bis)} (${tage} Tage), danach verbleibend ${konto.rest} Tage.`
-              : `Das Kontingent ist aufgebraucht — dieser Rückfall löst keinen Kündigungsschutz aus.`) +
+                `Sperrfrist ${formatDatum(von)} – ${formatDatum(bis)} (${tage} Tage), danach verbleibend ${verbleibend} Tage.`
+              : zeiten.length > 0
+                ? `Das Kontingent ist aufgebraucht; ab dem Dienstjahreswechsel am ${formatDatum(zeiten[0].von)} steht eine dann noch laufende Kündigungsfrist erneut still.`
+                : `Das Kontingent ist aufgebraucht — dieser Rückfall löst keinen Kündigungsschutz aus.`) +
             probezeitSatz(von),
           normen: [N_336c_1, N_77],
         });
         warnungen.push(
-          `Rückfall (Ereignis ${i + 1}, gleiche Ursache wie Ereignis ${ref + 1}): Gerechnet wird kein neues Kontingent, sondern der Rest des ` +
-          `ursprünglichen (${konto.kontingent} Tage, noch ${restVorher} offen). Diese Lesart stützt sich auf den Wortlaut von ` +
-          `Art. 336c Abs. 1 lit. b OR (Schutz während der Verhinderung, höchstens ${konto.kontingent} Tage je Ursache); gerichtlich bestätigt ist ` +
-          `sie nicht — BGE 120 II 124 entscheidet nur, dass voneinander unabhängige Krankheiten oder Unfälle je eine neue Sperrfrist auslösen. ` +
+          `Rückfall (Ereignis ${i + 1}, gleiche Ursache wie Ereignis ${ref + 1}): Gerechnet wird kein neues Kontingent, sondern der Rest ` +
+          `(${kontingentBeginn} Tage, noch ${restVorher} offen). Diese Lesart stützt sich auf den Wortlaut von ` +
+          `Art. 336c Abs. 1 lit. b OR (Schutz während der Verhinderung, höchstens ${kontingent} Tage je Ursache); so auch das Kantonsgericht St. Gallen ` +
+          `(BO.2016.47 vom 9.6.2017, E. III.3). Höchstrichterlich bestätigt ist sie nicht — BGE 120 II 124 entscheidet nur, dass voneinander unabhängige Krankheiten oder Unfälle je eine neue Sperrfrist auslösen. ` +
           // RL-13 PR 2 (Gegenprüfung PR 1): die Zählweise gehört zur offengelegten Auslegung.
           `Teil derselben Lesart ist die Zählweise: Im Rückfall zählt jeder Tag der Verhinderung; der Anfangstag ist nur beim Ersteintritt ` +
           `nicht mitgezählt (Art. 77 OR), damit eine unterbrochene Krankheit nicht mehr Schutz erhält als dieselbe am Stück.`,
         );
-        if (kontingentFuerDj(djRueckfall) !== konto.kontingent) {
-          warnungen.push(
-            `Rückfall (Ereignis ${i + 1}) ${berechneDienstjahr(vb, von) === djRueckfall ? 'im' : 'dauert bis ins'} ${djRueckfall}. Dienstjahr, Ersteintritt im ${konto.dj}. Dienstjahr: gerechnet wird mit dem ` +
-            `Kontingent des Ersteintritts (${konto.kontingent} Tage). Ob stattdessen das Kontingent des neuen Dienstjahrs ` +
-            `(${kontingentFuerDj(djRueckfall)} Tage) unter Anrechnung der bezogenen Tage gilt, ist nicht geklärt.`,
-          );
-        }
         return;
       }
       // Bezug ungültig (kein früheres Krankheits-/Unfallereignis): nicht still
@@ -738,7 +826,13 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
     // UI-06: Konto für spätere Rückfälle derselben Ursache eröffnen.
     if (e.typ === 'krankheit_unfall' && iv.kontingent != null) {
       wurzelVon.set(i, i);
-      konten.set(i, { rest: Math.max(0, iv.kontingent - beansprucht), kontingent: iv.kontingent, dj: berechneDienstjahr(vb, iv.von) });
+      const f = iv.folgeKandidat;
+      konten.set(i, {
+        // Am Jahrestag auflebende Tage sind bezogen, wie bei einer Krankheit am Stück.
+        bezogen: f?.bezogen ?? beansprucht, kontingent: f?.neueMaxTage ?? iv.kontingent,
+        kontingentErsteintritt: iv.kontingent, dj: berechneDienstjahr(vb, iv.von),
+        sperrzeiten: [{ von: iv.von, bis: iv.bis }, ...(f ? [{ von: f.von, bis: f.bis }] : [])],
+      });
     }
     rechenweg.push({
       beschreibung: `Sperrereignis ${i + 1} – ${e.typ} (Art. 336c Abs. 1 OR)`,
@@ -846,7 +940,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
   if (lesart.nurStillstandAngerechnet) {
     folgeKandidaten.forEach((f) => {
       const still = Math.min(f.neueMaxTage - f.zusatzTage,
-        intervallSchnittTage({ von: beginn_frist, bis: f.ersteSperrfrist.bis }, f.ersteSperrfrist));
+        f.fruehere.reduce((n, z) => n + intervallSchnittTage({ von: beginn_frist, bis: z.bis }, z), 0));
       const max = addDays(f.jahrestag, f.neueMaxTage - still - 1);
       f.bis = isBefore(f.endeVerhinderung, max) ? f.endeVerhinderung : max;
     });
@@ -889,10 +983,9 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
     sperrIntervalle.push({ von: iso(f.von), bis: iso(f.bis), typ: f.typ });
     const zaehler = sperrtage.find((s) => s.ereignis === f.ereignis);
     if (zaehler && zaehler.kontingent != null) {
-      const folgeTage = differenceInDays(f.bis, f.von) + 1; // der Jahrestag zählt mit
       zaehler.kontingent = f.neueMaxTage;
-      zaehler.beansprucht += folgeTage;
-      zaehler.verbleibend = Math.max(0, f.neueMaxTage - zaehler.beansprucht);
+      zaehler.beansprucht += differenceInDays(f.bis, f.von) + 1; // der Jahrestag zählt mit
+      zaehler.verbleibend = Math.max(0, f.neueMaxTage - f.bezogen);
     }
     rechenweg.push({
       beschreibung: `C3a – Erneuter Unterbruch am Dienstjahres-Jahrestag (Art. 336c Abs. 1 lit. b und Abs. 2 OR)`,

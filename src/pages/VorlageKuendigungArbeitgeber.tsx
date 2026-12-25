@@ -265,7 +265,7 @@ const CONFIG: VorlagenSeitenConfig<KagAntworten, KagZusammenstellung> = {
   // (Ist-Zustand vor dem Umzug, §6).
   profilPrefill: false,
   zusammenstellen: kagZusammenstellen,
-  pruefeGates: (a, z) => pruefeKagGates(a, z.engine),
+  pruefeGates: (a, z) => pruefeKagGates(a, z.engine, z.nichtBerechenbar),
   schritte: SCHRITTE,
   overlineFallback: 'Arbeit',
   titel: 'Kündigung durch Arbeitgeber:in',
