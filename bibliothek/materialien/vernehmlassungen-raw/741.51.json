@@ -6,6 +6,45 @@
     },
     "cons": {
       "type": "uri",
+      "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/81/cons_1"
+    },
+    "status": {
+      "type": "uri",
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/2"
+    },
+    "titelDe": {
+      "type": "literal",
+      "xml:lang": "de",
+      "value": "Teilrevision von sieben Verordnungen des Strassenverkehrsrechts"
+    },
+    "titelFr": {
+      "type": "literal",
+      "xml:lang": "fr",
+      "value": "Révision partielle de sept ordonnances du droit de la circulation routière"
+    },
+    "titelIt": {
+      "type": "literal",
+      "xml:lang": "it",
+      "value": "Revisione parziale di sette ordinanze in materia di circolazione stradale"
+    },
+    "start": {
+      "type": "literal",
+      "datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "value": "2026-12-11"
+    },
+    "ende": {
+      "type": "literal",
+      "datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "value": "2027-03-31"
+    }
+  },
+  {
+    "sr": {
+      "type": "literal",
+      "value": "741.51"
+    },
+    "cons": {
+      "type": "uri",
       "value": "https://fedlex.data.admin.ch/eli/dl/proj/2021/52/cons_1"
     },
     "status": {
@@ -283,7 +322,7 @@
     },
     "status": {
       "type": "uri",
-      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/2"
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/3"
     },
     "titelDe": {
       "type": "literal",
@@ -864,6 +903,35 @@
     },
     "cons": {
       "type": "uri",
+      "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/112/cons_1"
+    },
+    "status": {
+      "type": "uri",
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/1"
+    },
+    "titelDe": {
+      "type": "literal",
+      "xml:lang": "de",
+      "value": "Teilrevision von 5 Verordnungen des Strassenverkehrsrechts; \nTeilrevision der Verordnung des UVEK vom 19. Dezember 2025 über die besonderen Markierungen"
+    },
+    "titelFr": {
+      "type": "literal",
+      "xml:lang": "fr",
+      "value": "Révision partielle de cinq ordonnances du droit de la circulation routière ;\nRévision partielle de l’ordonnance du DETEC du 19 décembre 2025 sur les marques particulières"
+    },
+    "titelIt": {
+      "type": "literal",
+      "xml:lang": "it",
+      "value": "Revisione parziale di cinque ordinanze in materia di circolazione stradale;\nRevisione parziale dell’ordinanza del DATEC del 19 dicembre 2025 sulle demarca-zioni speciali."
+    }
+  },
+  {
+    "sr": {
+      "type": "literal",
+      "value": "741.51"
+    },
+    "cons": {
+      "type": "uri",
       "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/78/cons_1"
     },
     "status": {
@@ -878,41 +946,12 @@
     "titelFr": {
       "type": "literal",
       "xml:lang": "fr",
-      "value": "Révision partielle de l’Ordonnance réglant l’admission à la circulation routière (OAC) : Harmonisation des catégories de permis de conduire avec celles de l’UE et autres modifications"
+      "value": "Révision partielle de l’Ordonnance réglant l’admission à la circulation routière (OAC): Harmonisation des catégories de permis de conduire avec celles de l’UE et autres modifications"
     },
     "titelIt": {
       "type": "literal",
       "xml:lang": "it",
       "value": "Revisione parziale dell’Ordinanza sull’ammissione alla circolazione (OAC): Armonizzazione delle categorie delle patenti di guida con quelle dell’UE e altre modifiche"
-    }
-  },
-  {
-    "sr": {
-      "type": "literal",
-      "value": "741.51"
-    },
-    "cons": {
-      "type": "uri",
-      "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/81/cons_1"
-    },
-    "status": {
-      "type": "uri",
-      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/1"
-    },
-    "titelDe": {
-      "type": "literal",
-      "xml:lang": "de",
-      "value": "Teilrevision von sieben Verordnungen des Strassenverkehrsrechts"
-    },
-    "titelFr": {
-      "type": "literal",
-      "xml:lang": "fr",
-      "value": "Révision partielle de sept ordonnances du droit de la circulation routière"
-    },
-    "titelIt": {
-      "type": "literal",
-      "xml:lang": "it",
-      "value": "Revisione parziale di sette ordinanze in materia di circolazione stradale"
     }
   }
 ]
