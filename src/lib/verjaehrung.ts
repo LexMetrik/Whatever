@@ -769,7 +769,7 @@ function rechne(input: VerjaehrungInput, lesarten: Lesart[] = [], beginne: Frist
 
   // ── Übergangsrecht: welches Recht gilt (Art. 49 SchlT ZGB) ──
   // (Die Zuweisung in `haltStand2020` sieht die Typverengung nicht.)
-  const alt = altAbgelaufen ?? bisherige ?? (altAnzeige as AltFrist | null);
+  const alt = altAbgelaufen ?? (altAnzeige as AltFrist | null);
   const altEnde = alt ? werktagsEnde(alt.ende, input.kanton) : null;
   const ue = !altfall ? null : {
     art: altAbgelaufen && strafrechtOffen ? 'unsicher' as const : bisherige ? 'bisheriges_recht' as const : 'neues_recht' as const,
@@ -790,7 +790,8 @@ function rechne(input: VerjaehrungInput, lesarten: Lesart[] = [], beginne: Frist
             ? `Nach bisherigem Recht (${alt.norm}): ${altText}, also vor Inkrafttreten der Revision am 01.01.2020. Die Verjährung ist damit nach bisherigem Recht eingetreten; die längeren neuen Fristen gelten nicht (Art. 49 Abs. 1 SchlT ZGB).`
             : `Nach bisherigem Recht (${alt.norm}): ${altText}, also nicht vor dem 01.01.2020. ${
               alt.titel ? 'Diese Frist hat die Revision nicht geändert.'
-                : ue.art === 'bisheriges_recht' ? 'Die neue Frist von 3 Jahren ab Kenntnis endet nicht später; sie verkürzt die laufende Frist nicht (Art. 49 Abs. 2 SchlT ZGB).'
+                : ue.art === 'bisheriges_recht' ? `Die neue Frist von 3 Jahren ab Kenntnis endet nicht später; sie verkürzt die laufende Frist nicht (Art. 49 Abs. 2 SchlT ZGB).${
+                  bisherige && bisherige.ende.getTime() !== alt.ende.getTime() ? ` Mit dem seit 2020 geltenden Stillstandsgrund von Art. 134 Abs. 1 Ziff. 8 OR endet sie am ${fmt(werktagsEnde(bisherige.ende, input.kanton))}.` : ''}`
                   : person ? `Neu gelten 3 Jahre ab Kenntnis und 20 Jahre ab Pflichtverletzung (Art. 128a OR); die Frist von 3 Jahren ${
                     lesarten.includes('zehnJahreBleiben') ? 'endet hier später als die bisherige und geht ihr deshalb vor (Art. 49 Abs. 1 SchlT ZGB).' : 'läuft frühestens ab Inkrafttreten (Art. 49 Abs. 4 SchlT ZGB).'}`
                     : 'Es gilt das neue Recht mit den längeren Fristen (Art. 49 Abs. 1 SchlT ZGB); der Beginn der laufenden Verjährung bleibt unberührt (Art. 49 Abs. 3 SchlT ZGB).'}`,

@@ -255,6 +255,16 @@ describe('RV-182 — vertraglicher Personenschaden, zehnjährige Frist am 1.1.20
     expect(r.ergebnis).toContain('endet die Frist erst am 03.01.2023 oder am 03.02.2031 (Art. 128a OR');
   });
 
+  it('bisherige Frist bleibt, Ziff. 8 ab 2020 verlängert sie: der Rechenweg trennt beides (Art. 49 Abs. 2 und 4 SchlT ZGB)', () => {
+    // fällig 1.2.2011 + 10 J = Mo 1.2.2021; + 121 Tage (1.2.–31.5.2020) = Mi 2.6.2021
+    const r = person({ beginnAbsolut: '2011-02-01', beginnRelativ: '2017-02-01', stillstaende: [{ von: '2020-02-01', bis: '2020-05-31', grund: 'Streitbeilegung (Ziff. 8, schriftlich)' }] });
+    expect(r.verjaehrungISO).toBe('2021-06-02');
+    expect(r.uebergangsrecht).toEqual({ art: 'bisheriges_recht', absatz: 2, altrechtEndeISO: '2021-02-01' });
+    const weg = r.rechenweg.map((x) => x.zwischenergebnis).join(' ');
+    expect(weg).toContain('10 Jahre ab 01.02.2011 → 01.02.2021');
+    expect(weg).toContain('Ziff. 8 OR endet sie am 02.06.2021');
+  });
+
   it('zweite offene Frage (Stillstand nach dem Wochenende) rechnet auf derselben Auffassung weiter', () => {
     // fällig 6.2.2011 + 10 J = Sa 6.2.2021 → Mo 8.2.; Stillstand 8.2.–10.3.2021 → nach der anderen Lesart Do 11.3.2021
     const r = person({ beginnAbsolut: '2011-02-06', beginnRelativ: '2012-03-01', stillstaende: [{ von: '2021-02-08', bis: '2021-03-10', grund: 'Ehegatten (Ziff. 3)' }] });
