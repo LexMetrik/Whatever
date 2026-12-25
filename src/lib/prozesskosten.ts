@@ -434,12 +434,13 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     else if (e.verfahren === 'summarisch') { fak = mod.summarisch; label = 'summarisches Verfahren'; }
     else if (e.verfahren === 'vereinfacht') { fak = mod.vereinfacht; label = 'vereinfachtes Verfahren'; }
     if (fak && !(fak.gkMin === 1 && fak.gkMax === 1 && fak.peMin === 1 && fak.peMax === 1)) {
+      const auf3 = (x: number) => Math.round(x * 1000) / 1000;
       const caveat = mod.verifiziert === 'recherche' ? ', nicht abschliessend verifiziert' : '';
       if (!eigenGk && !gerichtskosten.kostenlos && gerichtskosten.ergebnis) {
-        gerichtskosten = { ...gerichtskosten, ergebnis: skaliereErgebnis(gerichtskosten.ergebnis, fak.gkMin, fak.gkMax, `${label}: Faktor ${fak.gkMin}–${fak.gkMax} (${mod.artikel}${caveat})`) };
+        gerichtskosten = { ...gerichtskosten, ergebnis: skaliereErgebnis(gerichtskosten.ergebnis, fak.gkMin, fak.gkMax, `${label}: Faktor ${auf3(fak.gkMin)}–${auf3(fak.gkMax)} (${mod.artikel}${caveat})`) };
       }
       if (!eigenPe && !parteientschaedigung.kostenlos && parteientschaedigung.ergebnis) {
-        parteientschaedigung = { ...parteientschaedigung, ergebnis: skaliereErgebnis(parteientschaedigung.ergebnis, fak.peMin, fak.peMax, `${label}: Faktor ${fak.peMin}–${fak.peMax} (${mod.artikel}${caveat})`) };
+        parteientschaedigung = { ...parteientschaedigung, ergebnis: skaliereErgebnis(parteientschaedigung.ergebnis, fak.peMin, fak.peMax, `${label}: Faktor ${auf3(fak.peMin)}–${auf3(fak.peMax)} (${mod.artikel}${caveat})`) };
       }
       if (!eigenGk && !gkZusatz && !peZusatz) hinweise.push(`Modifikator «${label}»: Faktor auf den erstinstanzlichen Basistarif (${mod.artikel})${caveat}.`);
       if (gkZusatz?.anteilNorm && !gkFrei.kostenlos) hinweise.push(`Gerichtskosten, ${label}: ${anteilText(fak.gkMin, fak.gkMax)} ${gkZusatz.anteilVon} (${gkZusatz.anteilNorm}, ${gkBasis.erlassNr})${caveat}.`);
