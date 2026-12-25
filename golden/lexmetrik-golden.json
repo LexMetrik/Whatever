@@ -2550,7 +2550,8 @@
   "annahmen": [
    "Unbefristetes Mietverhältnis (befristete enden ohne Kündigung durch Zeitablauf, Art. 266 OR).",
    "Kündigende Partei: Mieter; Kanton ZH (Feiertage für Art. 78 OR).",
-   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich."
+   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich.",
+   "Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR)."
   ],
   "warnungen": [
    "Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.",
@@ -2581,7 +2582,7 @@
   "zugangISO": "2026-02-10"
  },
  "miet:zahlungsverzug": {
-  "ergebnis": "Das Mietverhältnis endet am 31.03.2026.",
+  "ergebnis": "Das Mietverhältnis endet am 31.03.2026. Vorausgesetzt ist, dass die Zahlungsfrist beim Aussprechen der Kündigung abgelaufen war (Art. 257d OR); ohne Zugang der Zahlungsaufforderung ist das nicht geprüft.",
   "status": "ok",
   "rechenweg": [
    {
@@ -2607,7 +2608,7 @@
     "normen": [
      {
       "artikel": "Art. 257d OR",
-      "bemerkung": "Zahlungsverzug: Frist ≥ 30 Tage, dann Kündigung ≥ 30 Tage auf Monatsende"
+      "bemerkung": "Zahlungsverzug: Zahlungsfrist mindestens 10 Tage, bei Wohn- und Geschäftsräumen 30; Kündigung erst nach ihrem Ablauf"
      },
      {
       "artikel": "Art. 77 OR",
@@ -2640,17 +2641,19 @@
   "annahmen": [
    "Unbefristetes Mietverhältnis (befristete enden ohne Kündigung durch Zeitablauf, Art. 266 OR).",
    "Kündigende Partei: Vermieter; Kanton ZH (Feiertage für Art. 78 OR).",
-   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich."
+   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich.",
+   "Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR)."
   ],
   "warnungen": [
    "Die Erstreckung des Mietverhältnisses ist bei Kündigung nach Art. 257d/257f OR ausgeschlossen (Art. 272a OR).",
+   "Ohne den Zugang der Zahlungsaufforderung ist nicht geprüft, ob die Zahlungsfrist von mindestens 30 Tagen abgelaufen war. Eine vorher ausgesprochene Kündigung ist unwirksam (Art. 257d OR; BGE 119 II 147 E. 3, BGE 121 III 156 E. 1c).",
    "Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.",
    "Bei Wohn-/Geschäftsräumen: Schriftform; Vermieterkündigung nur mit amtlich genehmigtem Formular; Familienwohnung mit Sonderschutz (Art. 266l–266n OR) – Verstoss macht die Kündigung nichtig (Art. 266o OR)."
   ],
   "normverweise": [
    {
     "artikel": "Art. 257d OR",
-    "bemerkung": "Zahlungsverzug: Frist ≥ 30 Tage, dann Kündigung ≥ 30 Tage auf Monatsende"
+    "bemerkung": "Zahlungsverzug: Zahlungsfrist mindestens 10 Tage, bei Wohn- und Geschäftsräumen 30; Kündigung erst nach ihrem Ablauf"
    },
    {
     "artikel": "Art. 272a OR",
@@ -23232,7 +23235,8 @@
    "annahmen": [
     "Unbefristetes Mietverhältnis (befristete enden ohne Kündigung durch Zeitablauf, Art. 266 OR).",
     "Kündigende Partei: Mieter; Kanton BS (Feiertage für Art. 78 OR).",
-    "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich."
+    "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich.",
+    "Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR)."
    ],
    "warnungen": [
     "Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.",
@@ -23480,7 +23484,8 @@
    "annahmen": [
     "Unbefristetes Mietverhältnis (befristete enden ohne Kündigung durch Zeitablauf, Art. 266 OR).",
     "Kündigende Partei: Mieter; Kanton BS (Feiertage für Art. 78 OR).",
-    "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich."
+    "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich.",
+    "Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR)."
    ],
    "warnungen": [
     "Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.",
@@ -23778,7 +23783,8 @@
   "annahmen": [
    "Unbefristetes Mietverhältnis (befristete enden ohne Kündigung durch Zeitablauf, Art. 266 OR).",
    "Kündigende Partei: Vermieter; Kanton BS (Feiertage für Art. 78 OR).",
-   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich."
+   "Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich.",
+   "Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR)."
   ],
   "warnungen": [
    "Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.",

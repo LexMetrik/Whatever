@@ -38,7 +38,6 @@ const N_266o: Normverweis = { artikel: 'Art. 266o OR', bemerkung: 'Nichtigkeit b
 const N_257d: Normverweis = { artikel: 'Art. 257d OR', bemerkung: 'Zahlungsverzug: Zahlungsfrist mindestens 10 Tage, bei Wohn- und Geschäftsräumen 30; Kündigung erst nach ihrem Ablauf' };
 const N_257f: Normverweis = { artikel: 'Art. 257f OR', bemerkung: 'Pflichtverletzung: ≥ 30 Tage auf Monatsende (Abs. 3); fristlos bei vorsätzlich schwerer Schädigung (Abs. 4)' };
 const N_261: Normverweis = { artikel: 'Art. 261 OR', bemerkung: 'Eigentümerwechsel: dringender Eigenbedarf, gesetzliche Frist auf nächsten gesetzlichen Termin' };
-const N_253a: Normverweis = { artikel: 'Art. 253a OR', bemerkung: 'Geltung der Bestimmungen über Wohn- und Geschäftsräume' };
 const N_273: Normverweis = { artikel: 'Art. 273 OR', bemerkung: 'Anfechtung/Erstreckung: 30 Tage ab Empfang (Schlichtungsbehörde)' };
 const N_273a: Normverweis = { artikel: 'Art. 273a OR', bemerkung: 'Wohnung der Familie: auch der Ehegatte kann anfechten und die Erstreckung verlangen' };
 const N_272a: Normverweis = { artikel: 'Art. 272a OR', bemerkung: 'Erstreckung ausgeschlossen (u.a. Art. 257d/257f/266h)' };
@@ -545,11 +544,9 @@ function abschluss(
       (input.objekt === 'moebliertes_zimmer' ? 'Das möblierte Zimmer dient zum Wohnen und gilt als Wohnraum. ' : '') +
       'Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR).',
     );
-    normverweise.push(N_253a);
   }
   if (input.objekt === 'einstellplatz') {
     annahmen.push('Der Platz ist gesondert vermietet. Überlässt ihn der Vermieter zusammen mit Wohn- oder Geschäftsräumen, gelten deren Bestimmungen, auch bei getrennten Verträgen (Art. 253a Abs. 1 OR; BGE 125 III 231 E. 2).');
-    normverweise.push(N_253a);
   }
   warnungen.push(
     'Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.',

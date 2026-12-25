@@ -156,6 +156,11 @@ describe('Mietrecht: Zahlungsverzug (Art. 257d OR, RV-141)', () => {
     expect(verzug('2025-06-01', '2025-07-02').ergebnis).not.toContain('nicht geprüft');
   });
 
+  it('Art. 257d, 266i OR: kündigt nach Gesetz nur eine Partei, gilt sie auch bei anderer Eingabe', () => {
+    expect(verzug('2025-06-01', '2025-07-02', { partei: 'mieter' }).anfechtungBis).toBe('04.08.2025');
+    expect(berechneMietkuendigung(miete({ kuendigungsart: 'tod_mieter', partei: 'vermieter' })).anfechtungBis).toBeUndefined();
+  });
+
   it('Art. 257d OR: das Formular zeigt «UNWIRKSAM» statt eines Mietendes und rechnet immer für den Vermieter', () => {
     const t = mietSeite('?a=zahlungsverzug&o=wohnung&zz=2025-06-01&z=2025-06-10&k=ZH&pa=mieter');
     expect(t).toContain('UNWIRKSAM (Art. 257d OR)');
@@ -431,6 +436,12 @@ describe('Kündigung durch den Arbeitnehmer: Ereignisse sind nicht bedeutungslos
     expect(r.warnungen.join(' ')).not.toContain('vier Wochen');
     expect(an(dj2).beendigungISO).toBe('2025-08-31');
     expect(berechneSperrfristen(sperr({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-11')] })).beendigungISO).toBe('2025-08-31');
+  });
+
+  // 28.8.–3.9. = 7 Tage: vier im August, drei in der dadurch verlängerten Frist → 7.9. → 30.9.
+  it('Art. 336d Abs. 2 OR: Dienst vor Fristbeginn zählt nicht, Dienst über das Fristende hinaus ganz', () => {
+    expect(an({ ...dj2, sperrereignisse: [dienst('2025-06-26', '2025-06-30')] })).toMatchObject({ gehemmtTage: 0, beendigungISO: '2025-08-31' });
+    expect(an({ ...dj2, sperrereignisse: [dienst('2025-08-28', '2025-09-03')] })).toMatchObject({ gehemmtTage: 7, beendigungISO: '2025-09-30' });
   });
 
   it('Art. 336d Abs. 2 OR: freies Datum ohne Verlängerung auf das Monatsende → 15.08.2025', () => {
