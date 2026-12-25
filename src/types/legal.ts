@@ -141,13 +141,7 @@ export type SperrfristenInput = KuendigungsfristInput & {
 
 // ─── Combined module ──────────────────────────────────────────────────────
 
-export type ArbeitsrechtInput = SperrfristenInput & {
-  verhinderungBeginn?: string;
-  arbeitsunfaehigkeitProzent?: number;
-  kanton?: Kanton;
-  ktgGleichwertigVorhanden?: boolean;
-  monatslohnBrutto?: number;
-};
+export type ArbeitsrechtInput = SperrfristenInput & LohnfortzahlungInput;
 
 
 // ─── Scale table types ────────────────────────────────────────────────────

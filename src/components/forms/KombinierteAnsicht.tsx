@@ -3,7 +3,7 @@ import { ErgebnisBlock } from '../ErgebnisBlock';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { useState } from 'react';
 import type { ArbeitsrechtInput, Kanton } from '../../types/legal';
-import { berechneLohnfortzahlung } from '../../lib/lohnfortzahlung';
+import type { berechneLohnfortzahlung } from '../../lib/lohnfortzahlung';
 import { berechneSperrfristen, type SperrfristenErgebnis } from '../../lib/sperrfristen';
 import type { PdfDocConfig } from '../../lib/pdf/pdfModel';
 import { ErgebnisAnzeige } from '../ErgebnisAnzeige';
@@ -16,9 +16,11 @@ import { KANTONE } from '../../lib/kantone';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
 import { SperrereignisseEditor } from './SperrereignisseEditor';
+import { kalenderLabels, nurInReiterA, rechneLohnfortzahlung } from './lohnfortzahlungEingaben';
+import { BekannteFehlerRahmen } from '../BekannterFehler';
 import { ArbeitstageFeld } from './ArbeitstageFeld';
-import { kuendigungFehler, probezeitHinweis, sichtbareEingaben, zahlenFehler } from './kuendigungEingaben';
-import { istISO, permalinkKodieren } from '../../lib/permalink';
+import { KSP_VORGABE, kuendigungFehler, probezeitHinweis, sichtbareEingaben, zahlenFehler } from './kuendigungEingaben';
+import { permalinkKodieren } from '../../lib/permalink';
 import { KOMBI_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { useAdresse } from '../../hooks/useAdresse';
 import { usePermalinkFelder, useStandAusAdresse } from '../../hooks/usePermalinkFelder';
@@ -31,20 +33,11 @@ import { arbeitstageText, STANDARD_ARBEITSTAGE } from '../../lib/kuendigungsfris
 // Niederkunfts-Felder aus EINER Quelle.
 
 const DEFAULTS: ArbeitsrechtInput = {
-  vertragsbeginn: '2020-01-01',
-  zugangKuendigung: '2025-04-15',
-  kuendigendePartei: 'arbeitgeber',
-  probezeitMonate: 1,
-  kuendigungsterminMonatsende: true,
-  // wie KuendigungSperrForm: wirkt erst, wenn eine abweichende Frist erfasst ist
-  abweichendeFristFormGueltig: true,
+  ...KSP_VORGABE,
   verhinderungBeginn: '2025-04-01',
   arbeitsunfaehigkeitProzent: 100,
   kanton: 'BS',
   ktgGleichwertigVorhanden: false,
-  // RL-16b: Standard Mo–Fr (Art. 335b Abs. 3 OR, BGE 148 III 126)
-  arbeitstageWoche: [1, 2, 3, 4, 5],
-  sperrereignisse: [],
 };
 
 export function KombinierteAnsicht({ startwerte }: {
@@ -63,26 +56,15 @@ export function KombinierteAnsicht({ startwerte }: {
   // Live-Berechnung – B+C als EIN kohärentes Ergebnis (Sperrfristen integrieren die Kündigungsfrist).
   const sichtbar = sichtbareEingaben(form);
   const zahlen = zahlenFehler(form);
-  const auf = form.arbeitsunfaehigkeitProzent ?? 100;
   const fehlerBC = kuendigungFehler(form);
-  const fehlerA: string[] = []; // hindert nur die Lohnfortzahlung
-  if (form.verhinderungBeginn) { // leer: ohne Lohnfortzahlung
-    if (!istISO(form.verhinderungBeginn)) fehlerA.push('Beginn der Verhinderung: Dieses Datum gibt es nicht.');
-    else if (istISO(form.vertragsbeginn) && form.verhinderungBeginn < form.vertragsbeginn) fehlerA.push('Beginn der Verhinderung liegt vor dem Vertragsbeginn.');
-    if (auf <= 0 || auf > 100) fehlerA.push('Arbeitsunfähigkeit muss zwischen 1 und 100 % liegen.');
-  }
+  // Teil A rechnet wie Reiter A, mit allen Angaben von dort; ohne Beginn der Verhinderung entfällt er. Seine Fehler
+  // hindern nur die Lohnfortzahlung.
+  const teilA = rechneLohnfortzahlung(form);
+  const fehlerA = form.verhinderungBeginn ? teilA.fehler.filter((x) => !fehlerBC.includes(x)) : [];
+  const ausA = nurInReiterA(form);
   const ergebnisse: { lohnfortzahlung?: ReturnType<typeof berechneLohnfortzahlung>; kuendigung?: SperrfristenErgebnis } = {};
+  if (form.verhinderungBeginn && teilA.ergebnis) ergebnisse.lohnfortzahlung = teilA.ergebnis;
   try {
-    if (form.verhinderungBeginn && istISO(form.vertragsbeginn) && fehlerA.length === 0) {
-      ergebnisse.lohnfortzahlung = berechneLohnfortzahlung({
-        vertragsbeginn: form.vertragsbeginn,
-        verhinderungBeginn: form.verhinderungBeginn,
-        arbeitsunfaehigkeitProzent: auf,
-        kanton: form.kanton ?? getStandardKanton(),
-        ktgGleichwertigVorhanden: form.ktgGleichwertigVorhanden ?? false,
-        monatslohnBrutto: form.monatslohnBrutto,
-      });
-    }
     if (fehlerBC.length === 0) ergebnisse.kuendigung = berechneSperrfristen(sichtbar);
   } catch { /* unvollständige Eingabe – Ergebnis ausgelassen */ }
 
@@ -95,9 +77,10 @@ export function KombinierteAnsicht({ startwerte }: {
     'Vertragsbeginn': form.vertragsbeginn,
     'Zugang Kündigung': form.zugangKuendigung,
     'Kündigende Partei': form.kuendigendePartei === 'arbeitgeber' ? 'Arbeitgeber' : 'Arbeitnehmer',
-    'Beginn Verhinderung': form.verhinderungBeginn ?? '',
-    'AUF %': String(form.arbeitsunfaehigkeitProzent ?? 100),
-    'Kanton': form.kanton ?? '',
+    'Beginn Verhinderung': form.verhinderungBeginn,
+    'AUF %': String(form.arbeitsunfaehigkeitProzent),
+    'Kanton': form.kanton,
+    ...(ausA.length > 0 ? { 'Weitere Angaben zur Lohnfortzahlung': ausA.join(' · ') } : {}),
     'Kündigungstermin Monatsende': form.kuendigungsterminMonatsende ? 'Ja' : 'Nein',
     ...(form.probezeitMonate > 0 ? { 'Arbeitstage pro Woche': arbeitstageText(form.arbeitstageWoche ?? STANDARD_ARBEITSTAGE) } : {}),
     ...(form.abweichendeFristMonate != null ? { 'Abweichende Frist (Monate)': String(form.abweichendeFristMonate) } : {}),
@@ -124,7 +107,7 @@ export function KombinierteAnsicht({ startwerte }: {
         : ''),
   };
 
-  const kombiQuery = () => permalinkKodieren(KOMBI_LINK_SPEC, sichtbar as ArbeitsrechtInput & Record<string, unknown>);
+  const kombiQuery = () => permalinkKodieren(KOMBI_LINK_SPEC, { ...sichtbar, ktgKriterien: teilA.sichtbar.ktgKriterien } as ArbeitsrechtInput & Record<string, unknown>);
   const hatErgebnis = !!(ergebnisse.lohnfortzahlung || ergebnisse.kuendigung);
   useAdresse(hatErgebnis ? null : kombiQuery()); // sonst schreibt «Link teilen»
   const standAusAdresse = useStandAusAdresse();
@@ -160,7 +143,7 @@ export function KombinierteAnsicht({ startwerte }: {
             <DatumsFeld value={form.zugangKuendigung} onChange={(_, v) => set('zugangKuendigung', v)} className={inputCls} />
           </Field>
           <Field label={<>Beginn Verhinderung <span className="text-ink-500 font-normal">(Stichtag A)</span></>}>
-            <DatumsFeld value={form.verhinderungBeginn ?? ''} onChange={(_, v) => set('verhinderungBeginn', v)} className={inputCls} />
+            <DatumsFeld value={form.verhinderungBeginn} onChange={(_, v) => set('verhinderungBeginn', v)} className={inputCls} />
           </Field>
         </div>
 
@@ -172,13 +155,13 @@ export function KombinierteAnsicht({ startwerte }: {
         </Field>
 
         <Field label="Kanton">
-          <select value={form.kanton ?? getStandardKanton()} onChange={(e) => set('kanton', e.target.value as Kanton)} className={inputCls}>
+          <select value={form.kanton} onChange={(e) => set('kanton', e.target.value as Kanton)} className={inputCls}>
             {KANTONE.map((k) => <option key={k} value={k}>{k}</option>)}
           </select>
         </Field>
 
         <Field label="AUF % (Lohnfortzahlung)">
-          <input type="number" inputMode="decimal" min={1} max={100} value={form.arbeitsunfaehigkeitProzent ?? 100} onChange={(e) => set('arbeitsunfaehigkeitProzent', Number(e.target.value))} className={inputCls} />
+          <input type="number" inputMode="decimal" min={1} max={100} value={form.arbeitsunfaehigkeitProzent} onChange={(e) => set('arbeitsunfaehigkeitProzent', Number(e.target.value))} className={inputCls} />
         </Field>
 
         <Field label="Probezeit (Monate)" hint={probezeitHinweis(form.probezeitMonate)} fehlt={zahlen.probezeit}>
@@ -253,10 +236,18 @@ export function KombinierteAnsicht({ startwerte }: {
         hinweis={form.kuendigendePartei === 'arbeitnehmer' ? 'nur bei Arbeitgeberkündigung relevant' : undefined}
       />
 
+      {ausA.length > 0 && (
+        <div className="lc-notice">
+          <p className="text-body-s text-ink-600">
+            Die Lohnfortzahlung rechnet auch mit diesen Angaben aus dem Reiter «A – Lohnfortzahlung»: {ausA.join(' · ')}. Ändern lassen sie sich dort.
+          </p>
+        </div>
+      )}
+
       <FehlerBox fehler={[...fehlerBC, ...fehlerA]} />
 
       {hatErgebnis && (
-      <ErgebnisBlock>
+      <BekannteFehlerRahmen werkzeug={ergebnisse.lohnfortzahlung && teilA.rv184 ? 'lohnfortzahlung' : ''}><ErgebnisBlock>
       {ergebnisse.kuendigung?.status === 'nichtig' && (
         <div role="alert" className="lc-notice-danger">
           <p className="lc-overline text-danger-700 mb-1">Kündigung nichtig</p>
@@ -288,10 +279,10 @@ export function KombinierteAnsicht({ startwerte }: {
             ereignisISO={ergebnisse.lohnfortzahlung.zeitraumVonISO}
             aQuoISO={ergebnisse.lohnfortzahlung.zeitraumVonISO}
             adQuemISO={ergebnisse.lohnfortzahlung.letzterTagISO}
-            kanton={form.kanton ?? getStandardKanton()}
+            kanton={form.kanton}
             stillstandAktiv={false}
             feiertage={false}
-            labels={{ ereignis: 'Beginn der Verhinderung', aquo: 'Beginn der Verhinderung', adquem: 'Letzter bezahlter Tag', band: 'bezahlter Zeitraum' }}
+            labels={kalenderLabels(ergebnisse.lohnfortzahlung.zeitraumVonISO !== form.verhinderungBeginn, form.verhinderungsgrund)}
           />
         )}
         {ergebnisse.kuendigung && (
@@ -303,7 +294,7 @@ export function KombinierteAnsicht({ startwerte }: {
         )}
         <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig} query={kombiQuery} />
       </div>
-      </ErgebnisBlock>
+      </ErgebnisBlock></BekannteFehlerRahmen>
       )}
     </div>
     </BeruehrtRahmen>

@@ -107,13 +107,16 @@ function ZeileAnzeige({ z, aktenzeichen, query }: { z: SpiegelZeile; aktenzeiche
   );
 }
 
+/** Ereignisdatum aus dem Rechner derselben Seite; eine höhere `runde` heisst: übernehmen. */
+export interface EreignisVorgabe { ende: string | null; runde: number }
+
 /** Karten-Sektion für die Fach-Rechner-Seiten: Überschrift + Ereignis-Block.
  *  `id` dient als Sprungziel (z. B. #ereignis-336b aus dem Sperrfristen-
- *  Rechner); `zustellungVorgabe` füllt das Ereignisdatum live vom Rechner
+ *  Rechner); `vorgabe` füllt das Ereignisdatum live vom Rechner
  *  derselben Seite vor (ersetzt die alte Permalink-Brücke verlustfrei —
  *  die Sperrfristen-VERSCHIEBUNG bleibt im Datum enthalten). */
-export function EreignisFristenSektion({ ereignisse, id, zustellungVorgabe }: {
-  ereignisse: Ereignis[]; id?: string; zustellungVorgabe?: string | null;
+export function EreignisFristenSektion({ ereignisse, id, vorgabe }: {
+  ereignisse: Ereignis[]; id?: string; vorgabe?: EreignisVorgabe;
 }) {
   return (
     <section id={id} aria-label="Ereignis-Fristen"
@@ -125,13 +128,13 @@ export function EreignisFristenSektion({ ereignisse, id, zustellungVorgabe }: {
         mit Norm und Fristnatur, einzeln oder gesammelt als Kalender-Export
         (gerechnet von denselben Engines wie der Rechner oben).
       </AbschnittKopf>
-      <EreignisFristen ereignisse={ereignisse} zustellungVorgabe={zustellungVorgabe} />
+      <EreignisFristen ereignisse={ereignisse} vorgabe={vorgabe} />
     </section>
   );
 }
 
-function EreignisFristen({ ereignisse, zustellungVorgabe }: {
-  ereignisse: Ereignis[]; zustellungVorgabe?: string | null;
+function EreignisFristen({ ereignisse, vorgabe }: {
+  ereignisse: Ereignis[]; vorgabe?: EreignisVorgabe;
 }) {
   const erlaubt = EREIGNISSE.filter((e) => ereignisse.includes(e.code));
   // Vorbefüllung aus dem Permalink (Brücken-/Redirect-Ziel; SSR-sicher).
@@ -150,13 +153,12 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
 
   // ── A.1 Zivilentscheid ──
   const [zustellung, setZustellung] = useState<string>(start.zustellung ?? '');
-  // Live-Vorgabe vom Rechner derselben Seite (S-5c, z. B. 336b-Beendigung):
-  // Sync während des Renderns («adjusting state»); manuelle Edits bleiben
-  // erhalten, bis sich die Vorgabe erneut ändert.
-  const [letzteVorgabe, setLetzteVorgabe] = useState(zustellungVorgabe ?? null);
-  if ((zustellungVorgabe ?? null) !== letzteVorgabe) {
-    setLetzteVorgabe(zustellungVorgabe ?? null);
-    if (zustellungVorgabe && istISO(zustellungVorgabe)) setZustellung(zustellungVorgabe);
+  // Live-Vorgabe vom Rechner derselben Seite: Jede neue Runde setzt das Datum, auch auf leer, wenn der Rechner keines
+  // mehr zeigt. Sync während des Renderns («adjusting state»); dazwischen gilt, was hier von Hand steht.
+  const [runde, setRunde] = useState(0);
+  if (vorgabe && vorgabe.runde !== runde) {
+    setRunde(vorgabe.runde);
+    setZustellung(vorgabe.ende ?? '');
   }
   const [vermoegensrechtlich, setVermoegensrechtlich] = useState<boolean>(start.vermoegensrechtlich ?? true);
   const [streitwertRoh, setStreitwertRoh] = useState<string>(start.streitwertCHF != null ? String(start.streitwertCHF) : '');
@@ -305,7 +307,9 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
             <Field label={ereignis === 'agkuendigung' ? 'Ende der Kündigungsfrist' : 'Ereignisdatum'}
               hint={ereignis === 'zahlungsbefehl' ? 'Löst Fristen für Rechtsvorschlag (Art. 74 SchKG) und Fortsetzungsbegehren (Art. 88 SchKG) aus'
                 : ereignis === 'klagebewilligung' ? 'Eröffnung/Zustellung der Klagebewilligung'
-                : ereignis === 'agkuendigung' ? 'Beendigung des Arbeitsverhältnisses — im Sperrfristen-Rechner berechnen'
+                : ereignis === 'agkuendigung' ? (vorgabe?.ende && zustellung && zustellung !== vorgabe.ende
+                  ? `Eigenes Datum; nach dem Reiter «B+C – Kündigung» endet das Arbeitsverhältnis am ${vorgabe.ende.split('-').reverse().join('.')}`
+                  : 'Beendigung des Arbeitsverhältnisses — im Sperrfristen-Rechner berechnen')
                 : erbenstellung === 'gesetzlich' ? 'Kenntnis vom Tod des Erblassers (Art. 567 Abs. 2 ZGB)'
                 : 'Zugang der amtlichen Mitteilung von der Verfügung (Art. 567 Abs. 2 ZGB)'}>
               <DatumsFeld value={zustellung} onChange={(_, v) => setZustellung(v)} aria-label="Ereignisdatum" />

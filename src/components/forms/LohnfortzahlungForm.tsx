@@ -5,14 +5,14 @@ import { BekannteFehlerRahmen } from '../BekannterFehler';
 import { useState } from 'react';
 import { BetragsFeld } from '../BetragsFeld';
 import type { LohnfortzahlungInput, Kanton, Verhinderungsgrund } from '../../types/legal';
-import { berechneLohnfortzahlung } from '../../lib/lohnfortzahlung';
+import { erweitertGewaehlt, kalenderLabels, rechneLohnfortzahlung } from './lohnfortzahlungEingaben';
 import type { PdfDocConfig } from '../../lib/pdf/pdfModel';
 import { ErgebnisAnzeige } from '../ErgebnisAnzeige';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
 import { BegruendungSlot } from '../BegruendungSlot';
-import { permalinkKodieren, permalinkLesen, istISO } from '../../lib/permalink';
+import { permalinkKodieren, permalinkLesen } from '../../lib/permalink';
 import { LF_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import { useAdresse } from '../../hooks/useAdresse';
 import { useStandAusAdresse } from '../../hooks/usePermalinkFelder';
@@ -63,61 +63,12 @@ const DEFAULTS: LohnfortzahlungInput = {
 };
 
 
-// §6 Eingabevalidierung
-function validiere(f: LohnfortzahlungInput): string[] {
-  const fehler: string[] = [];
-  if (!istISO(f.vertragsbeginn)) fehler.push('Vertragsbeginn: Bitte ein Datum angeben.');
-  if (!istISO(f.verhinderungBeginn)) fehler.push('Beginn der Verhinderung: Bitte ein Datum angeben.');
-  if (f.verhinderungEnde && !istISO(f.verhinderungEnde)) fehler.push('Ende der Verhinderung: Dieses Datum gibt es nicht.');
-  if (f.arbeitsverhaeltnisEnde && !istISO(f.arbeitsverhaeltnisEnde)) fehler.push('Ende des Arbeitsverhältnisses: Dieses Datum gibt es nicht.');
-  if (fehler.length > 0) return fehler;
-  if (f.verhinderungBeginn < f.vertragsbeginn) fehler.push('Beginn der Verhinderung liegt vor dem Vertragsbeginn.');
-  if (f.verhinderungEnde && f.verhinderungEnde < f.verhinderungBeginn) fehler.push('Ende der Verhinderung liegt vor dem Beginn.');
-  if (f.arbeitsunfaehigkeitProzent <= 0 || f.arbeitsunfaehigkeitProzent > 100) fehler.push('Arbeitsunfähigkeit muss zwischen 1 und 100 % liegen.');
-  if (f.pensumProzent != null && (f.pensumProzent <= 0 || f.pensumProzent > 100)) fehler.push('Beschäftigungsgrad muss zwischen 1 und 100 % liegen.');
-  if (f.monatslohnBrutto != null && f.monatslohnBrutto < 0) fehler.push('Monatslohn darf nicht negativ sein.');
-  const keineGanzeZahl = (n: number | undefined) => n != null && !(Number.isInteger(n) && n >= 0);
-  if (keineGanzeZahl(f.bereitsBezogeneTageImDienstjahr)) fehler.push('Bereits bezogene Tage: nur ganze Tage, 0 oder mehr.');
-  if (keineGanzeZahl(f.anrechenbareVordienstzeitMonate)) fehler.push('Anrechenbare Vordienstzeit: nur ganze Monate, 0 oder mehr.');
-  if (f.vereinbarteKuendigungsfristMonate != null && f.vereinbarteKuendigungsfristMonate < 0) fehler.push('Vereinbarte Kündigungsfrist darf nicht negativ sein.');
-  if (f.arbeitsverhaeltnisEnde && f.arbeitsverhaeltnisEnde < f.vertragsbeginn) fehler.push('Ende des Arbeitsverhältnisses liegt vor dem Vertragsbeginn.');
-  return fehler;
-}
-
 const BEISPIELE: { label: string; form: Partial<LohnfortzahlungInput> }[] = [
   { label: 'Krankheit 3. DJ (BS)', form: { vertragsbeginn: '2024-01-01', verhinderungBeginn: '2026-01-01', arbeitsunfaehigkeitProzent: 100, kanton: 'BS' } },
   { label: 'Teil-AUF 50 %', form: { vertragsbeginn: '2024-01-01', verhinderungBeginn: '2026-01-01', arbeitsunfaehigkeitProzent: 50, kanton: 'BS' } },
   { label: 'DJ-übergreifend', form: { vertragsbeginn: '2024-01-01', verhinderungBeginn: '2025-12-01', verhinderungEnde: '2026-06-01', kanton: 'BS' } },
   { label: 'KTG vorhanden', form: { ktgGleichwertigVorhanden: true, kanton: 'ZH' } },
 ];
-
-// RL-25b (rechtslogik-rest-01/-05): Kalender-Beschriftung. Nach Karenzfrist
-// beginnt der Zeitraum nicht mit der Verhinderung; bei Unfall/Dienst ist er
-// nur die «beschränkte Zeit» einer Differenzpflicht (Art. 324b Abs. 2 OR).
-function kalenderLabels(nachKarenz: boolean, grund: Verhinderungsgrund | undefined) {
-  const beginn = nachKarenz ? 'Beginn des Anspruchs (nach Karenzfrist)' : 'Beginn der Verhinderung';
-  const differenz = grund === 'unfall' || grund === 'dienst';
-  return {
-    ereignis: beginn,
-    aquo: beginn,
-    adquem: differenz ? 'Ende der beschränkten Zeit' : 'Letzter bezahlter Tag',
-    band: differenz ? 'beschränkte Zeit (Differenz zu 80 %, Art. 324b Abs. 2 OR)' : 'bezahlter Zeitraum',
-  };
-}
-
-/** Was im Block «Erweiterte Eingaben» gewählt ist; steht zugeklappt in dessen Kopf. */
-const erweitertGewaehlt = (f: LohnfortzahlungInput): string[] => {
-  const tag = (iso: string) => iso.split('-').reverse().join('.');
-  return [
-    f.verhinderungEnde ? `Verhinderung bis ${tag(f.verhinderungEnde)}` : '',
-    f.bereitsBezogeneTageImDienstjahr != null ? `bereits bezogen ${f.bereitsBezogeneTageImDienstjahr} Tage` : '',
-    f.arbeitsverhaeltnisEnde ? `Arbeitsverhältnis bis ${tag(f.arbeitsverhaeltnisEnde)}` : '',
-    f.vereinbarteKuendigungsfristMonate != null ? `Kündigungsfrist ${f.vereinbarteKuendigungsfristMonate} Monate` : '',
-    f.anrechenbareVordienstzeitMonate != null ? `Vordienstzeit ${f.anrechenbareVordienstzeitMonate} Monate` : '',
-    f.befristetFest ? 'befristet über 3 Monate' : '',
-    f.dreizehnterMonatslohn ? '13. Monatslohn' : '',
-  ].filter(Boolean);
-};
 
 export function LohnfortzahlungForm() {
   const [form, setForm] = useState<LohnfortzahlungInput>(() => {
@@ -137,16 +88,8 @@ export function LohnfortzahlungForm() {
 
   const ladeBeispiel = (b: Partial<LohnfortzahlungInput>) => setForm({ ...DEFAULTS, ...b });
 
-  // Live-Berechnung. Die KTG-Checkliste steht nur beim KTG-Regime da, sonst zählt sie nirgends.
-  const sichtbar: LohnfortzahlungInput = form.ktgGleichwertigVorhanden ? form : { ...form, ktgKriterien: undefined };
-  const fehler = validiere(form);
-  let ergebnis: ReturnType<typeof berechneLohnfortzahlung> | null = null;
-  if (fehler.length === 0) { try { ergebnis = berechneLohnfortzahlung(sichtbar); } catch { ergebnis = null; } }
-
-  // RV-184: Hinweis nur, wo der Rechenweg «Kriterien erfüllt» meldet, obwohl Angaben der Checkliste fehlen.
-  const kk = sichtbar.ktgKriterien;
-  const rv184 = !!kk && [kk.taggeldProzent, kk.leistungsdauerTage, kk.karenzTage, kk.praemienAnteilArbeitgeberProzent, kk.schriftlichVereinbart].includes(undefined)
-    && !!ergebnis?.rechenweg.some((s) => s.zwischenergebnis?.includes('Kriterien erfüllt'));
+  // Live-Berechnung, dieselbe wie Teil A in «Kombiniert».
+  const { sichtbar, fehler, ergebnis, rv184 } = rechneLohnfortzahlung(form);
 
   const eingaben = {
     'Vertragsbeginn': form.vertragsbeginn,

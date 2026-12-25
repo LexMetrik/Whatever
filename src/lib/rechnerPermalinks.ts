@@ -130,14 +130,6 @@ export const KSP_LINK_SPEC: PermalinkSpec<SperrfristenInput & Record<string, unk
   },
 };
 
-/** Reiter «Kombiniert»: dieselben Eingaben, dazu die drei der Lohnfortzahlung unter deren Parametern. */
-export const KOMBI_LINK_SPEC: PermalinkSpec<ArbeitsrechtInput & Record<string, unknown>> = {
-  ...(KSP_LINK_SPEC as PermalinkSpec<ArbeitsrechtInput & Record<string, unknown>>),
-  verhinderungBeginn: { p: 'a', typ: 'str', gueltig: istDatumsEingabe, leer: true },
-  arbeitsunfaehigkeitProzent: { p: 'au', typ: 'num' },
-  kanton: { p: 'k', typ: 'str', gueltig: istKanton },
-};
-
 /** Reiter «Lohnfortzahlung» (FAHRPLAN-PRAXIS 1.3). */
 export const LF_LINK_SPEC: PermalinkSpec<LohnfortzahlungInput & Record<string, unknown>> = {
   vertragsbeginn: { p: 'vb', typ: 'str', gueltig: istDatumsEingabe, leer: true },
@@ -158,6 +150,12 @@ export const LF_LINK_SPEC: PermalinkSpec<LohnfortzahlungInput & Record<string, u
   befristetFest: { p: 'bf', typ: 'bool' },
   dreizehnterMonatslohn: { p: 'dm', typ: 'bool' },
   ktgKriterien: { p: 'kk', typ: 'json', gueltig: (v) => !!v && !Array.isArray(v) && Object.values(v).every((x) => typeof x === 'number' || typeof x === 'boolean') },
+};
+
+/** Reiter «Kombiniert»: die Eingaben beider Reiter, damit Teil A gleich rechnet wie Reiter A. */
+export const KOMBI_LINK_SPEC: PermalinkSpec<ArbeitsrechtInput & Record<string, unknown>> = {
+  ...(KSP_LINK_SPEC as PermalinkSpec<ArbeitsrechtInput & Record<string, unknown>>),
+  ...(LF_LINK_SPEC as PermalinkSpec<ArbeitsrechtInput & Record<string, unknown>>),
 };
 
 /** Vorbefüllter Link in den Kündigungs-/Sperrfristen-Rechner (Brücke 2.1c).

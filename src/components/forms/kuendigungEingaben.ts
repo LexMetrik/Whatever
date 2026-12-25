@@ -1,11 +1,27 @@
 import type { SperrfristenInput } from '../../types/legal';
-import { istISO } from '../../lib/permalink';
+import { adressTeil, istISO, permalinkKodieren, permalinkLesen } from '../../lib/permalink';
+import { KSP_LINK_SPEC } from '../../lib/rechnerPermalinks';
+import { berechneSperrfristen } from '../../lib/sperrfristen';
 import { STANDARD_ARBEITSTAGE } from '../../lib/kuendigungsfristProbezeit';
 import { MIT_NIEDERKUNFT } from './sperrereignisseShared';
 
 // ─── Eingabeprüfung der Reiter «Kündigung» und «Kombiniert» ─────────────────
 // Nur die Eingabe (§3): Womit die Engine nicht genau rechnen kann, wird gemeldet statt still gerundet.
 // Eigene Datei: Komponenten-Dateien exportieren nur Komponenten (react-refresh).
+
+/** Beispielwerte der beiden Reiter, bis etwas erfasst ist. */
+export const KSP_VORGABE: SperrfristenInput = {
+  vertragsbeginn: '2020-01-01',
+  zugangKuendigung: '2025-04-15',
+  kuendigendePartei: 'arbeitgeber',
+  probezeitMonate: 1,
+  kuendigungsterminMonatsende: true,
+  // wirkt erst, wenn eine abweichende Frist erfasst ist
+  abweichendeFristFormGueltig: true,
+  // RL-16b: Standard Mo–Fr (Art. 335b Abs. 3 OR, BGE 148 III 126)
+  arbeitstageWoche: [...STANDARD_ARBEITSTAGE],
+  sperrereignisse: [],
+};
 
 /** Meldungen je Zahlenfeld; sie stehen am Feld und in der Fehlerbox. */
 export function zahlenFehler(f: SperrfristenInput): { probezeit?: string; frist?: string; urlaub?: string } {
@@ -44,4 +60,18 @@ export function sichtbareEingaben<T extends SperrfristenInput>(f: T): T {
     ...(f.kuendigendePartei === 'arbeitgeber' ? {} : { vaterschaftsurlaubResttage: undefined }),
     sperrereignisse: (f.sperrereignisse ?? []).map((e) => (MIT_NIEDERKUNFT.includes(e.typ) || !e.niederkunft ? e : { ...e, niederkunft: undefined })),
   };
+}
+
+/** Kündigung laut Seiten-Adresse: ihre Angaben und das Ende, das die Reiter dafür zeigen (nur Arbeitgeberkündigung, sonst
+ *  `null`). Ohne Zugang (`z`) in der Adresse ist keine Kündigung erfasst: `angaben` leer. */
+export function kuendigungAusAdresse(search: string): { angaben: string; ende: string | null } {
+  const query = adressTeil(search, 'formular');
+  if (!new URLSearchParams(query).has('z')) return { angaben: '', ende: null };
+  const f = sichtbareEingaben({ ...KSP_VORGABE, ...permalinkLesen(KSP_LINK_SPEC, query) });
+  const angaben = permalinkKodieren(KSP_LINK_SPEC, f as SperrfristenInput & Record<string, unknown>);
+  if (f.kuendigendePartei !== 'arbeitgeber' || kuendigungFehler(f).length > 0) return { angaben, ende: null };
+  try {
+    const e = berechneSperrfristen(f);
+    return { angaben, ende: e.status === 'nichtig' ? null : e.beendigungISO ?? null };
+  } catch { return { angaben, ende: null }; }
 }

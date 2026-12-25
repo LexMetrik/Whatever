@@ -10,6 +10,8 @@ import { BekannteFehlerRahmen } from '../components/BekannterFehler';
 import { RechnerKopf } from '../components/layout/RechnerKopf';
 import { TagerechnerRueckverweis } from '../components/TagerechnerRueckverweis';
 import { EreignisFristenSektion } from '../components/forms/EreignisFristen';
+import { kuendigungAusAdresse } from '../components/forms/kuendigungEingaben';
+import { adressTeil } from '../lib/permalink';
 import { getCalculator } from '../lib/calculators';
 import { KOMBI_LINK_SPEC, KSP_LINK_SPEC, LF_LINK_SPEC } from '../lib/rechnerPermalinks';
 import { ReiterAdresse } from '../hooks/useAdresse';
@@ -55,7 +57,23 @@ export function RechnerKuendigung() {
   // `replace` (kein History-Eintrag je Reiter-Klick), `search` trägt den Stand des verlassenen Reiters. Der Titel-Reiter bleibt gleich
   // (`splitKarte`: diese Seite folgt dem Hash nicht, Titelwahl offen).
   const ziel = useRef<string | null>(null);
-  const reiterAdresse = useMemo(() => ({ fremd: fremdFuer(tab), melde: (z: string) => { ziel.current = z; } }), [tab]);
+  // Block 336b: Sein Datum folgt der Kündigung in der Adresse, gleich in welchem Reiter sie sich ändert. Darum rechnet
+  // die Seite das Ende, nicht der Reiter, der gerade offen ist. Übernommen wird, sobald sich eine Angabe der Kündigung
+  // ändert; beim Öffnen nur, wenn der Block keinen eigenen Stand mitbringt (RV-156). Beispielwerte zählen erst danach.
+  const [kuendigung, setKuendigung] = useState(() => {
+    const k = kuendigungAusAdresse(search);
+    return { ...k, runde: k.angaben && !adressTeil(search, 'block') ? 1 : 0 };
+  });
+  const reiterAdresse = useMemo(() => ({
+    fremd: fremdFuer(tab),
+    melde: (z: string) => {
+      ziel.current = z;
+      setKuendigung((alt) => {
+        const neu = kuendigungAusAdresse(z);
+        return neu.angaben === alt.angaben ? alt : { ...neu, runde: alt.runde + (alt.angaben ? 1 : 0) };
+      });
+    },
+  }), [tab]);
   const tabWechsel = (t: Tab) => {
     setTab(t);
     if (TAB_HASH[t] !== hash) navigate({ pathname, search: ziel.current ?? search, hash: TAB_HASH[t] }, { replace: true });
@@ -68,10 +86,6 @@ export function RechnerKuendigung() {
     setLetzterHash(hash);
     if (HASH_TAB[hash]) setTab(HASH_TAB[hash]);
   }
-
-  // S-5c: Beendigungsdatum (inkl. Sperrfristen-Verschiebung) aus dem
-  // B+C-Rechner → Vorgabe für den 336b-Ereignis-Block unten.
-  const [beendigung, setBeendigung] = useState<string | null>(null);
 
   return (
     <div className="space-y-6">
@@ -110,7 +124,7 @@ export function RechnerKuendigung() {
         {tab === 'a' && <LohnfortzahlungForm />}
         {/* WARNHINWEIS: Kündigung/Sperrfristen (B+C, auch in «Kombiniert») und
             die 336b-Fristen unten sind das Werkzeug `kuendigung-sperrfristen`. */}
-        {tab === 'b_c' && <BekannteFehlerRahmen werkzeug="kuendigung-sperrfristen"><KuendigungSperrForm onBeendigung={setBeendigung} /></BekannteFehlerRahmen>}
+        {tab === 'b_c' && <BekannteFehlerRahmen werkzeug="kuendigung-sperrfristen"><KuendigungSperrForm /></BekannteFehlerRahmen>}
         {tab === 'kombiniert' && <BekannteFehlerRahmen werkzeug="kuendigung-sperrfristen"><KombinierteAnsicht /></BekannteFehlerRahmen>}
       </Card>
       </ReiterAdresse.Provider>
@@ -120,7 +134,7 @@ export function RechnerKuendigung() {
           Sperrfristen-Rechner verweist per Anker hierher. */}
       <BekannteFehlerRahmen werkzeug="kuendigung-sperrfristen">
         <EreignisFristenSektion ereignisse={['agkuendigung']} id="ereignis-336b"
-          zustellungVorgabe={beendigung} />
+          vorgabe={kuendigung} />
       </BekannteFehlerRahmen>
 
       {/* Themen-Einstieg (Konsolidierung 7.6.2026, E3): die Schreiben-Masken
