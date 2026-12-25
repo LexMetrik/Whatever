@@ -314,6 +314,11 @@ export function useLeserSprungSpy(opts: {
   // allein, ausgewertet pro Scroll-Frame. Herleitung + Messprotokoll unten am
   // Observer.
   const letzterArtToken = useRef<string | null>(null);
+  // Zettel #1498 (25.12.2026): die Meldung geht 150 ms entprellt hinaus. Setzt der Effekt den Spy in
+  // dieser Frist neu auf (Suche, Klapp-Zustand, nachgeladene Gliederung), räumt er den Timer ab — der
+  // Token galt aber schon als gemeldet, und Kopf, Blatt und Gliederung blieben beim Vorgänger stehen,
+  // bis der Leser eine weitere Artikelgrenze überschritt. Eine verworfene Meldung gilt darum als offen.
+  const meldungOffen = useRef(false);
   // ── LH (D27, Zusage 2) · DIE GESPEICHERTE LESESTELLUNG GEHÖRT DEM LESEN,
   //    NICHT DEM AUFSETZEN DES SPYS ──────────────────────────────────────────
   // BEFUND (7.9.2026, gebautes `dist/`, Preview 4417, ZGB @1440×900): 1500 px
@@ -390,8 +395,9 @@ export function useLeserSprungSpy(opts: {
       // an der Linie» (§2); WELCHE zur Wahl stehen, ist Darstellung (§3).
       const nochOffen = rects.filter((r) => r.bottom > bezug);
       const token = aktiverArtikel(nochOffen.length > 0 ? nochOffen : rects, bezug);
-      if (!token || token === letzterArtToken.current) return; // dedup: nur bei Wechsel
+      if (!token || (token === letzterArtToken.current && !meldungOffen.current)) return; // dedup: nur bei Wechsel
       letzterArtToken.current = token;
+      meldungOffen.current = false;
       // A3/F: aktuellen Artikel an den Kopf melden (Einzelansicht-Kopf ODER PaneKopf),
       // entprellt (150 ms) → coalesct schnelle Artikelgrenzen, weniger Pane-Re-Renders.
       // W2·17-UI-BEFUNDE (B10-B01): gemeldet wird der TOKEN, nicht das Label. Das
@@ -400,7 +406,7 @@ export function useLeserSprungSpy(opts: {
       // landete immer beim Hauptartikel. Das Label leitet `useArtikelTokens` aus
       // dem Token ab (`artLabelByToken`, echtes artikelLabel des Eintrags).
       if (aktArtikelTimer.current != null) window.clearTimeout(aktArtikelTimer.current);
-      aktArtikelTimer.current = window.setTimeout(() => setAktToken(token), 150);
+      aktArtikelTimer.current = window.setTimeout(() => { aktArtikelTimer.current = null; setAktToken(token); }, 150);
       // (b) Reiter-Live-Label: ?search (Instanz-?r) erhalten, Hash = #art-token.
       //     aktualisiereTabArtikel ist idempotent + no-op ohne passenden Reiter.
       //     Entprellt (trailing): beim schnellen Durchscrollen sonst ein
@@ -670,7 +676,11 @@ export function useLeserSprungSpy(opts: {
       spyNachlauf.delete(wecke);
       if (raf) cancelAnimationFrame(raf);
       if (tabArtikelTimer.current != null) window.clearTimeout(tabArtikelTimer.current);
-      if (aktArtikelTimer.current != null) window.clearTimeout(aktArtikelTimer.current);
+      if (aktArtikelTimer.current != null) {
+        window.clearTimeout(aktArtikelTimer.current);
+        aktArtikelTimer.current = null;
+        meldungOffen.current = true;
+      }
       if (tocBaumTimer.current != null) window.clearTimeout(tocBaumTimer.current); // F3
     };
     // Refs/Setter (jumpLock/…/setAktivIds) sind stabil bzw. bewusst
