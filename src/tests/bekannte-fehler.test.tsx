@@ -10,6 +10,7 @@ import type { ReactElement } from 'react';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { LocaleProvider } from '../components/locale';
+import { RechnerErbteilung } from '../pages/RechnerErbteilung';
 import { RechnerKuendigung } from '../pages/RechnerKuendigung';
 import { RechnerMietrecht } from '../pages/RechnerMietrecht';
 import { RechnerTagerechner } from '../pages/RechnerTagerechner';
@@ -111,13 +112,19 @@ describe('WARNHINWEIS · echte Seiten (Vorgabewerte tragen schon ein Ergebnis)',
   const seite = (C: () => ReactElement, pfad: string) => renderToString(
     <LocaleProvider><MemoryRouter initialEntries={[pfad]}><C /></MemoryRouter></LocaleProvider>);
 
-  it('Mietrecht, Kündigung (B+C) zeigen ihre Fehler; Tagerechner und Verjährung (ohne Eintrag) nicht', () => {
+  // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): RV-06, RV-33, RV-40 und RV-44 sind an Mietrecht und
+  // Kündigung behoben; den Beleg «echte Seite zeigt ihre Fehler» trägt jetzt die Erbteilung.
+  it('Erbteilung zeigt ihre Fehler; Mietrecht, Kündigung (B+C), Tagerechner und Verjährung (ohne Eintrag) nicht', () => {
+    const erb = seite(RechnerErbteilung, '/rechner/erbteilung');
+    for (const { fb } of BEKANNTE_FEHLER.erbteilung) expect(erb).toContain(`(${fb})`);
     const miete = seite(RechnerMietrecht, '/rechner/mietrecht');
-    for (const id of ['RV-06', 'RV-33', 'RV-40']) expect(miete).toContain(`(${id})`);
+    expect(miete).toContain('id="lc-ergebnis');
+    expect(miete).not.toContain(BEKANNTER_FEHLER_TITEL);
     // RV-103 behoben (Voll-Formular und Permalink kennen den StPO-Kontext): der Tagerechner trägt keinen Warnhinweis mehr.
     expect(seite(RechnerTagerechner, '/rechner/tagerechner')).not.toContain(BEKANNTER_FEHLER_TITEL);
     const kuend = seite(RechnerKuendigung, '/rechner/kuendigung#kuendigung');
-    for (const id of ['RV-33', 'RV-44']) expect(kuend).toContain(`(${id})`);
+    expect(kuend).toContain('id="lc-ergebnis');
+    expect(kuend).not.toContain(BEKANNTER_FEHLER_TITEL);
     const verj = seite(RechnerVerjaehrung, '/rechner/verjaehrung');
     expect(verj).toContain('id="lc-ergebnis');
     expect(verj).not.toContain(BEKANNTER_FEHLER_TITEL);

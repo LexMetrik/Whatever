@@ -100,10 +100,12 @@ describe('Rückfall aus Restkontingent (Art. 336c Abs. 1 lit. b, Abs. 2 OR) — 
       ],
     });
     expect(r.status).toBe('ok');
-    // Rückgerechnete Frist 31.8.–30.9. (dies a quo 30.8., Art. 77 Abs. 1 Ziff. 3 OR):
-    // E1 hemmt 31.8.–19.9. = 20 Tage → 30.9. + 20 = 20.10. → Monatsende 31.10.2025.
+    // DEKLARIERTE ÄNDERUNG (RV-44, 25.12.2026, §6.3): vorher 31.8.–30.9. (20 Tage, dies a quo
+    // 30.8.). Eine Monatsfrist auf Ende Juni läuft nach BGE 119 II 449 E. 2b ab dem 1. April,
+    // nicht ab dem 31. März; hier also 1.9.–30.9.
+    // E1 hemmt 1.9.–19.9. = 19 Tage → 30.9. + 19 = 19.10. → Monatsende 31.10.2025.
     expect(r.beendigungISO).toBe('2025-10-31');
-    expect(r.gehemmtTage).toBe(20);
+    expect(r.gehemmtTage).toBe(19);
     const z = r.sperrtage![1];
     expect(z.rueckfall).toBe(true);
     expect(z.beansprucht).toBe(0);

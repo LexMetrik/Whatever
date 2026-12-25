@@ -2131,6 +2131,7 @@
   "fristLaufendeDatum": "2025-10-09T22:00:00.000Z",
   "ordentlichesEndeDatum": "2025-10-31T22:59:59.999Z",
   "istProbezeit": false,
+  "probezeitEndeDatum": "2025-03-31T22:00:00.000Z",
   "fristMonate": 1
  },
  "kuendigung:dj10": {
@@ -2201,6 +2202,7 @@
   "fristLaufendeDatum": "2025-12-09T23:00:00.000Z",
   "ordentlichesEndeDatum": "2025-12-31T22:59:59.999Z",
   "istProbezeit": false,
+  "probezeitEndeDatum": "2015-01-31T23:00:00.000Z",
   "fristMonate": 3
  },
  "sperr:krank": {
@@ -2260,7 +2262,7 @@
    },
    {
     "beschreibung": "C3 – Rückgerechnete Kündigungsfrist (Art. 335c Abs. 1 i.V.m. Art. 336c Abs. 2 OR)",
-    "zwischenergebnis": "Endtermin (ungehemmt): 30.06.2025. Frist 2 Monat/e rückgerechnet → hemmbares Fenster 30.04.2025 – 30.06.2025. Sperrgründe zwischen Zugang (20.04.2025) und Fristbeginn werden NICHT gehemmt.",
+    "zwischenergebnis": "Endtermin (ungehemmt): 30.06.2025. Frist 2 Monat/e rückgerechnet → hemmbares Fenster 01.05.2025 – 30.06.2025. Sperrgründe zwischen Zugang (20.04.2025) und Fristbeginn werden NICHT gehemmt.",
     "normen": [
      {
       "artikel": "Art. 335c Abs. 1 OR",
@@ -2291,7 +2293,7 @@
    },
    {
     "beschreibung": "C3 – Hemmung: Sperrfrist schneidet rückgerechnete Kündigungsfrist",
-    "zwischenergebnis": "Sperrfrist-Abschnitt 01.05.2025 – 20.05.2025 schneidet die (um bisherige Hemmungen verlängerte) Frist 30.04.2025 – 20.07.2025: 20 Hemmungstage.",
+    "zwischenergebnis": "Sperrfrist-Abschnitt 01.05.2025 – 20.05.2025 schneidet die (um bisherige Hemmungen verlängerte) Frist 01.05.2025 – 20.07.2025: 20 Hemmungstage.",
     "normen": [
      {
       "artikel": "Art. 336c Abs. 2 OR",
@@ -2331,7 +2333,7 @@
    "Massgebend ist der Zugang der Kündigung beim Empfänger (Zugangsprinzip), nicht das Datum des Absenders.",
    "Kündigungstermin: Monatsende.",
    "Kündigung durch: Arbeitgeber.",
-   "Hemmung nach Rückrechnungsprinzip: massgeblich ist die rückgerechnete Kündigungsfrist (30.04.2025 – 30.06.2025), nicht das Fenster ab Zugang (20.04.2025). Ein Sperrgrund zwischen Zugang und Fristbeginn löst keine Hemmung aus (Art. 336c N 7, abweichende Lehre vorhanden)."
+   "Hemmung nach Rückrechnungsprinzip: massgeblich ist die rückgerechnete Kündigungsfrist (01.05.2025 – 30.06.2025), nicht das Fenster ab Zugang (20.04.2025). Ein Sperrgrund zwischen Zugang und Fristbeginn löst keine Hemmung aus (Art. 336c N 7, abweichende Lehre vorhanden)."
   ],
   "warnungen": [
    "Sperrfrist (Art. 336c OR) und Lohnfortzahlung (Art. 324a OR) sind voneinander unabhängig. Eine Sperrfrist bedeutet nicht automatisch Lohnfortzahlung in gleicher Dauer (Art. 336c N 2; BGE 115 V 437, zu verifizieren).",
@@ -2478,7 +2480,7 @@
   ]
  },
  "miet:ordentlich": {
-  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Der angestrebte Termin 31.03.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026.",
+  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026. Für den vorangehenden Termin 31.03.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR).",
   "status": "ok",
   "rechenweg": [
    {
@@ -2528,7 +2530,7 @@
    },
    {
     "beschreibung": "Fristwahrung und wirksamer Endtermin",
-    "zwischenergebnis": "Für den Termin 31.03.2026 wäre der Zugang spätestens am 31.12.2025 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
+    "zwischenergebnis": "Für den vorangehenden Termin 31.03.2026 wäre der Zugang spätestens am 31.12.2025 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
     "normen": [
      {
       "artikel": "Art. 266a OR",
@@ -2665,7 +2667,7 @@
   "zugangISO": "2026-02-10"
  },
  "miet:geschaeft": {
-  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Der angestrebte Termin 31.03.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 31.03.2026.",
+  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Spätester rechtzeitiger Zugang für diesen Termin: 31.03.2026. Für den vorangehenden Termin 31.03.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR).",
   "status": "ok",
   "rechenweg": [
    {
@@ -2715,7 +2717,7 @@
    },
    {
     "beschreibung": "Fristwahrung und wirksamer Endtermin",
-    "zwischenergebnis": "Für den Termin 31.03.2026 wäre der Zugang spätestens am 30.09.2025 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 31.03.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
+    "zwischenergebnis": "Für den vorangehenden Termin 31.03.2026 wäre der Zugang spätestens am 30.09.2025 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 31.03.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
     "normen": [
      {
       "artikel": "Art. 266a OR",
@@ -23042,7 +23044,7 @@
  "absatz:zpo:tage10:ZH": "Fristende (dies ad quem): 05.01.2026, 24.00 Uhr. Der Fristenlauf begann am 11.12.2025 (Art. 142 Abs. 1 ZPO). Massgebend sind Art. 142 Abs. 1 ZPO, Art. 142 Abs. 3 ZPO, Art. 145 Abs. 1 ZPO, Art. 143 ZPO, Art. 144 Abs. 1 ZPO, Art. 148 ZPO.",
  "absatz:schkg:rv10": "Letzter zulässiger Tag (Verwirkung): 15.04.2026, 24.00 Uhr. Der Fristenlauf begann am 21.03.2026 (Art. 31 SchKG i.V.m. Art. 142 Abs. 1 ZPO). Massgebend sind Art. 31 SchKG, Art. 142 Abs. 1 ZPO, Art. 142 Abs. 3 ZPO, Art. 56 Abs. 1 SchKG, Art. 63 SchKG, Art. 33 Abs. 4 SchKG.",
  "absatz:kuendigung:sperr:krank": "Kündigung gültig. Kündigungsfrist gehemmt um 20 Tage. Beendigungsdatum nach Hemmung und Erstreckung: 31.07.2025. Massgebend sind Art. 336c Abs. 1 OR, Art. 336c Abs. 2 OR, Art. 336c Abs. 3 OR, Art. 335c Abs. 1 OR, Art. 335a OR, Art. 335b OR u. a.",
- "absatz:miet:ordentlich": "Das Mietverhältnis endet am 30.09.2026. Der angestrebte Termin 31.03.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026. Massgebend sind Art. 266c OR, Art. 266a OR, Art. 77 OR, Art. 78 OR.",
+ "absatz:miet:ordentlich": "Das Mietverhältnis endet am 30.09.2026. Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026. Für den vorangehenden Termin 31.03.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR). Massgebend sind Art. 266c OR, Art. 266a OR, Art. 77 OR, Art. 78 OR.",
  "absatz:verj:or127": "Nicht verjährt: Die Verjährung tritt mit unbenütztem Ablauf des 15.03.2030 ein. Massgebend sind Art. 127 OR, Art. 130 Abs. 1 OR, Art. 132 OR, Art. 78 OR, Art. 142 OR.",
  "absatz:gewaehr:neu": "Mängelrüge «sofort» – Richtwert bis 08.04.2026 (sicher: 04.04.2026, äusserstens: 12.04.2026). Verjährung der Mängelrechte: 2 Jahre, bis 01.03.2028. Massgebend sind Art. 197 OR, Art. 201 OR, Art. 210 OR, Art. 132 OR, Art. 142 OR.",
  "absatz:verzug:einfach": "Verzugszins: CHF 549.32 (5 % auf CHF 10'000.00 für 401 Tage). Total inkl. Kapital: CHF 10'549.32. Massgebend sind Art. 104 Abs. 1 OR, Art. 104 Abs. 2 OR, Art. 104 Abs. 3 OR, Art. 102 OR, Art. 85 OR, Art. 105 Abs. 3 OR u. a.",
@@ -23160,7 +23162,7 @@
    ]
   },
   "engine": {
-   "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Der angestrebte Termin 30.06.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026.",
+   "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026. Für den vorangehenden Termin 31.08.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR).",
    "status": "ok",
    "rechenweg": [
     {
@@ -23210,7 +23212,7 @@
     },
     {
      "beschreibung": "Fristwahrung und wirksamer Endtermin",
-     "zwischenergebnis": "Für den Termin 30.06.2026 wäre der Zugang spätestens am 31.03.2026 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
+     "zwischenergebnis": "Für den vorangehenden Termin 31.08.2026 wäre der Zugang spätestens am 31.05.2026 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
      "normen": [
       {
        "artikel": "Art. 266a OR",
@@ -23257,7 +23259,7 @@
    "endtermin": "30.09.2026",
    "endterminISO": "2026-09-30",
    "spaetesterZugang": "30.06.2026",
-   "verfehlterTermin": "30.06.2026",
+   "verfehlterTermin": "31.08.2026",
    "zugangISO": "2026-06-20"
   },
   "gates": {
@@ -23689,7 +23691,7 @@
   }
  },
  "vorl:kuendigung-vermieter-auskunft-wohnung": {
-  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Der angestrebte Termin 30.06.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026.",
+  "ergebnis": "Das Mietverhältnis endet am 30.09.2026. Spätester rechtzeitiger Zugang für diesen Termin: 30.06.2026. Für den vorangehenden Termin 31.08.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR).",
   "status": "ok",
   "rechenweg": [
    {
@@ -23739,7 +23741,7 @@
    },
    {
     "beschreibung": "Fristwahrung und wirksamer Endtermin",
-    "zwischenergebnis": "Für den Termin 30.06.2026 wäre der Zugang spätestens am 31.03.2026 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
+    "zwischenergebnis": "Für den vorangehenden Termin 31.08.2026 wäre der Zugang spätestens am 31.05.2026 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 30.09.2026. Spätester rechtzeitiger Zugang dafür: 30.06.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
     "normen": [
      {
       "artikel": "Art. 266a OR",
@@ -23803,13 +23805,13 @@
   "endtermin": "30.09.2026",
   "endterminISO": "2026-09-30",
   "spaetesterZugang": "30.06.2026",
-  "verfehlterTermin": "30.06.2026",
+  "verfehlterTermin": "31.08.2026",
   "anfechtungBis": "20.07.2026",
   "erstreckungBis": "20.07.2026",
   "zugangISO": "2026-06-20"
  },
  "vorl:kuendigung-vermieter-auskunft-geschaeftsraum": {
-  "ergebnis": "Das Mietverhältnis endet am 31.01.2027. Der angestrebte Termin 30.06.2026 wurde verfehlt (Art. 266a Abs. 2 OR). Spätester rechtzeitiger Zugang für diesen Termin: 31.07.2026.",
+  "ergebnis": "Das Mietverhältnis endet am 31.01.2027. Spätester rechtzeitiger Zugang für diesen Termin: 31.07.2026. Für den vorangehenden Termin 30.11.2026 ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR).",
   "status": "ok",
   "rechenweg": [
    {
@@ -23859,7 +23861,7 @@
    },
    {
     "beschreibung": "Fristwahrung und wirksamer Endtermin",
-    "zwischenergebnis": "Für den Termin 30.06.2026 wäre der Zugang spätestens am 31.12.2025 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 31.01.2027. Spätester rechtzeitiger Zugang dafür: 31.07.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
+    "zwischenergebnis": "Für den vorangehenden Termin 30.11.2026 wäre der Zugang spätestens am 31.05.2026 nötig gewesen – verfehlt. Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). Wirksamer Endtermin: 31.01.2027. Spätester rechtzeitiger Zugang dafür: 31.07.2026. Art. 78 OR verschiebt diesen Zugangstag NICHT auf den nächsten Werktag: Er liegt vor Beginn der Kündigungsfrist und ist weder Erfüllungszeitpunkt noch letzter Tag einer Frist (Art. 266a Abs. 1 OR). Auch der ENDTERMIN wird nicht verschoben, wenn er auf ein Wochenende fällt.",
     "normen": [
      {
       "artikel": "Art. 266a OR",
@@ -23923,7 +23925,7 @@
   "endtermin": "31.01.2027",
   "endterminISO": "2027-01-31",
   "spaetesterZugang": "31.07.2026",
-  "verfehlterTermin": "30.06.2026",
+  "verfehlterTermin": "30.11.2026",
   "anfechtungBis": "20.07.2026",
   "erstreckungBis": "20.07.2026",
   "zugangISO": "2026-06-20"
@@ -25032,7 +25034,7 @@
     },
     {
      "beschreibung": "C3 – Rückgerechnete Kündigungsfrist (Art. 335c Abs. 1 i.V.m. Art. 336c Abs. 2 OR)",
-     "zwischenergebnis": "Endtermin (ungehemmt): 05.07.2026. Frist 3 Monat/e rückgerechnet → hemmbares Fenster 30.03.2026 – 05.07.2026. Sperrgründe zwischen Zugang (10.03.2026) und Fristbeginn werden NICHT gehemmt.",
+     "zwischenergebnis": "Endtermin (ungehemmt): 05.07.2026. Frist 3 Monat/e rückgerechnet → hemmbares Fenster 01.04.2026 – 05.07.2026. Sperrgründe zwischen Zugang (10.03.2026) und Fristbeginn werden NICHT gehemmt.",
      "normen": [
       {
        "artikel": "Art. 335c Abs. 1 OR",
@@ -25063,7 +25065,7 @@
     },
     {
      "beschreibung": "C3 – Hemmung: Sperrfrist schneidet rückgerechnete Kündigungsfrist",
-     "zwischenergebnis": "Sperrfrist-Abschnitt 01.04.2026 – 20.04.2026 schneidet die (um bisherige Hemmungen verlängerte) Frist 30.03.2026 – 25.07.2026: 20 Hemmungstage.",
+     "zwischenergebnis": "Sperrfrist-Abschnitt 01.04.2026 – 20.04.2026 schneidet die (um bisherige Hemmungen verlängerte) Frist 01.04.2026 – 25.07.2026: 20 Hemmungstage.",
      "normen": [
       {
        "artikel": "Art. 336c Abs. 2 OR",
@@ -25104,7 +25106,7 @@
     "Kündigungstermin: Monatsende.",
     "Während des Urlaubs des andern Elternteils (Art. 329g OR, vormals «Vaterschaftsurlaub») besteht kein zeitlicher Kündigungsschutz (keine Sperrfrist), die Kündigungsfrist verlängert sich aber um die nicht bezogenen Urlaubstage (Art. 335c Abs. 3 OR). Die Verlängerung läuft taggenau; eine zusätzliche Erstreckung auf das nächste Monatsende gilt nur bei entsprechender vertraglicher Abrede und ist hier nicht berücksichtigt.",
     "Kündigung durch: Arbeitgeber.",
-    "Hemmung nach Rückrechnungsprinzip: massgeblich ist die rückgerechnete Kündigungsfrist (30.03.2026 – 05.07.2026), nicht das Fenster ab Zugang (10.03.2026). Ein Sperrgrund zwischen Zugang und Fristbeginn löst keine Hemmung aus (Art. 336c N 7, abweichende Lehre vorhanden)."
+    "Hemmung nach Rückrechnungsprinzip: massgeblich ist die rückgerechnete Kündigungsfrist (01.04.2026 – 05.07.2026), nicht das Fenster ab Zugang (10.03.2026). Ein Sperrgrund zwischen Zugang und Fristbeginn löst keine Hemmung aus (Art. 336c N 7, abweichende Lehre vorhanden)."
    ],
    "warnungen": [
     "Sperrfrist (Art. 336c OR) und Lohnfortzahlung (Art. 324a OR) sind voneinander unabhängig. Eine Sperrfrist bedeutet nicht automatisch Lohnfortzahlung in gleicher Dauer (Art. 336c N 2; BGE 115 V 437, zu verifizieren).",
@@ -25369,6 +25371,7 @@
    "fristLaufendeDatum": "2026-05-09T22:00:00.000Z",
    "ordentlichesEndeDatum": "2026-05-31T21:59:59.999Z",
    "istProbezeit": false,
+   "probezeitEndeDatum": "2020-01-31T23:00:00.000Z",
    "fristMonate": 2
   },
   "gates": {
@@ -25750,6 +25753,7 @@
    "fristLaufendeDatum": "2026-05-09T22:00:00.000Z",
    "ordentlichesEndeDatum": "2026-05-09T22:00:00.000Z",
    "istProbezeit": false,
+   "probezeitEndeDatum": "2020-01-31T23:00:00.000Z",
    "fristMonate": 2
   },
   "gates": {

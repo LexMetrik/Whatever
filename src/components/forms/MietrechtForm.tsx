@@ -101,10 +101,19 @@ export function MietrechtForm() {
 
   const istRaum = objekt === 'wohnung' || objekt === 'geschaeftsraum';
   const terminsucheAktiv = art === 'ordentlich' && objekt !== 'bewegliche_sache';
+  // RV-06: nur Werte SICHTBARER Felder rechnen. Beim möblierten Zimmer ist die
+  // Quelle nicht wählbar (Art. 266e OR), Tod und Eigenbedarf kennen nur den
+  // gesetzlichen Termin (Ortsgebrauch, sonst Ende einer Mietdauer).
+  const quelleWirksam: TerminQuelle | undefined =
+    !terminsucheAktiv ? undefined : objekt === 'moebliertes_zimmer' ? 'gesetzlich' : quelle;
+  const gesetzlicherTermin = (art === 'tod_mieter' || art === 'eigenbedarf') && objekt !== 'bewegliche_sache';
+  const ortsgebrauchFehlt = ['keine', 'unbekannt'].includes(ORTSUEBLICHE_TERMINE[kanton].typ);
   const brauchtMietbeginn =
-    art === 'konsumgueter' ||
-    (terminsucheAktiv && (quelle === 'gesetzlich' || objekt === 'moebliertes_zimmer' ||
-      (quelle === 'ortsueblich' && ['keine', 'unbekannt'].includes(ORTSUEBLICHE_TERMINE[kanton].typ))));
+    art === 'konsumgueter' || quelleWirksam === 'gesetzlich' ||
+    (quelleWirksam === 'ortsueblich' && ortsgebrauchFehlt) ||
+    (gesetzlicherTermin && (objekt === 'moebliertes_zimmer' || ortsgebrauchFehlt));
+  const vereinbarteFrist = art === 'ordentlich' && istRaum ? fristMonate.trim() : '';
+  const istFamilienwohnung = objekt === 'wohnung' && familienwohnung;
 
   const input: MietInput = {
     kuendigungsart: art,
@@ -112,22 +121,22 @@ export function MietrechtForm() {
     zugang,
     kanton,
     partei,
-    terminQuelle: terminsucheAktiv ? quelle : undefined,
-    vertragsTermineMonate: quelle === 'vertraglich_monate' ? monate : undefined,
-    dezemberAusgeschlossen: quelle === 'jedes_monatsende' ? ohneDez : undefined,
-    mietbeginn: mietbeginn || undefined,
-    vereinbarteFristMonate: fristMonate.trim() === '' ? undefined : Number(fristMonate),
+    terminQuelle: quelleWirksam,
+    vertragsTermineMonate: quelleWirksam === 'vertraglich_monate' ? monate : undefined,
+    dezemberAusgeschlossen: quelleWirksam === 'jedes_monatsende' ? ohneDez : undefined,
+    mietbeginn: brauchtMietbeginn && mietbeginn ? mietbeginn : undefined,
+    vereinbarteFristMonate: vereinbarteFrist === '' ? undefined : Number(vereinbarteFrist),
     amtlichesFormular: istRaum && partei === 'vermieter' ? formular : undefined,
-    familienwohnung: istRaum ? familienwohnung : undefined,
-    separateZustellung: istRaum && familienwohnung && partei === 'vermieter' ? separat : undefined,
-    zustimmungEhegatte: istRaum && familienwohnung && partei === 'mieter' ? zustimmung : undefined,
+    familienwohnung: objekt === 'wohnung' ? familienwohnung : undefined,
+    separateZustellung: istFamilienwohnung && partei === 'vermieter' ? separat : undefined,
+    zustimmungEhegatte: istFamilienwohnung && partei === 'mieter' ? zustimmung : undefined,
     zahlungsaufforderungZugang: art === 'zahlungsverzug' && zaZugang ? zaZugang : undefined,
   };
 
   const fehler: string[] = [];
   if (!zugang) fehler.push('Bitte das Zugangsdatum der Kündigung angeben.');
   if (brauchtMietbeginn && !mietbeginn) fehler.push('Für diese Konstellation wird der Mietbeginn benötigt (Ende einer Mietdauer-Periode).');
-  if (quelle === 'vertraglich_monate' && terminsucheAktiv && monate.length === 0) fehler.push('Bitte mindestens einen vertraglichen Kündigungstermin (Monat) wählen.');
+  if (quelleWirksam === 'vertraglich_monate' && monate.length === 0) fehler.push('Bitte mindestens einen vertraglichen Kündigungstermin (Monat) wählen.');
 
   let ergebnis: MietErgebnis | null = null;
   if (fehler.length === 0) {
@@ -140,10 +149,10 @@ export function MietrechtForm() {
     'Kündigende Partei': partei === 'vermieter' ? 'Vermieter' : 'Mieter',
     'Zugang der Kündigung': zugang,
     'Kanton': kanton,
-    ...(terminsucheAktiv ? { 'Termin-Quelle': QUELLEN.find((q) => q.code === quelle)?.label ?? quelle } : {}),
-    ...(quelle === 'vertraglich_monate' && terminsucheAktiv ? { 'Vertragstermine': monate.map((m) => MONATE[m - 1]).join(', ') } : {}),
-    ...(mietbeginn ? { 'Mietbeginn': mietbeginn } : {}),
-    ...(fristMonate ? { 'Vereinbarte Frist (Monate)': fristMonate } : {}),
+    ...(quelleWirksam ? { 'Termin-Quelle': QUELLEN.find((q) => q.code === quelleWirksam)?.label ?? quelleWirksam } : {}),
+    ...(quelleWirksam === 'vertraglich_monate' ? { 'Vertragstermine': monate.map((m) => MONATE[m - 1]).join(', ') } : {}),
+    ...(brauchtMietbeginn && mietbeginn ? { 'Mietbeginn': mietbeginn } : {}),
+    ...(vereinbarteFrist ? { 'Vereinbarte Frist (Monate)': vereinbarteFrist } : {}),
     ...(art === 'zahlungsverzug' && zaZugang ? { 'Zugang Zahlungsaufforderung': zaZugang } : {}),
   };
 
@@ -208,7 +217,7 @@ export function MietrechtForm() {
         )}
       </div>
 
-      {terminsucheAktiv && quelle === 'vertraglich_monate' && (
+      {quelleWirksam === 'vertraglich_monate' && (
         <Field label="Vereinbarte Kündigungstermine (Monatsenden)">
           <div className="flex flex-wrap gap-2">
             {MONATE.map((m, i) => (
@@ -221,15 +230,11 @@ export function MietrechtForm() {
           </div>
         </Field>
       )}
-      {terminsucheAktiv && quelle === 'jedes_monatsende' && (
+      {quelleWirksam === 'jedes_monatsende' && (
         <Checkbox checked={ohneDez} onChange={setOhneDez} label="Ausnahme: nicht auf den 31. Dezember" />
       )}
 
       <div className={`grid grid-cols-1 ${pk('sm:grid-cols-2', '@lg/pane:grid-cols-2')} gap-4`}>
-        {/* brauchtMietbeginn deckt die Fälle moebliertes_zimmer/gesetzlich bereits
-            ab – aber nur, solange terminsucheAktiv gilt; das verhindert, dass ein
-            nach Art-Wechsel (z. B. Zahlungsverzug) stehengebliebener quelle-State
-            das Feld irreführend weiter einblendet. */}
         {brauchtMietbeginn && (
           <Field label="Mietbeginn" hint="Für die gesetzliche Auffangregel (Ende einer Mietdauer-Periode)">
             <DatumsFeld value={mietbeginn} onChange={(v) => setMietbeginn(v)} className={inputCls} />
@@ -266,11 +271,14 @@ export function MietrechtForm() {
           {partei === 'vermieter' && (
             <Checkbox checked={formular} onChange={setFormular} label="Amtlich genehmigtes Kündigungsformular verwendet (Art. 266l Abs. 2 OR)" />
           )}
-          <Checkbox checked={familienwohnung} onChange={setFamilienwohnung} label="Familienwohnung (Sonderschutz Art. 266m/266n OR)" />
-          {familienwohnung && partei === 'vermieter' && (
+          {/* RV-33: Art. 266m/266n OR gelten nur für die Wohnung der Familie. */}
+          {objekt === 'wohnung' && (
+            <Checkbox checked={familienwohnung} onChange={setFamilienwohnung} label="Familienwohnung (Sonderschutz Art. 266m/266n OR)" />
+          )}
+          {istFamilienwohnung && partei === 'vermieter' && (
             <Checkbox checked={separat} onChange={setSeparat} label="Kündigung beiden Ehegatten/Partnern separat zugestellt (Art. 266n OR)" className="pl-6" />
           )}
-          {familienwohnung && partei === 'mieter' && (
+          {istFamilienwohnung && partei === 'mieter' && (
             <Checkbox checked={zustimmung} onChange={setZustimmung} label="Ausdrückliche Zustimmung des Ehegatten/Partners liegt vor (Art. 266m OR)" className="pl-6" />
           )}
         </div>

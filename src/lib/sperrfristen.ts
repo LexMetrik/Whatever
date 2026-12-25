@@ -1,5 +1,5 @@
 // Dossier: bibliothek/recherche/arbeitsrecht-rechner.md
-import { parseISO, addDays, addMonths, addYears, differenceInDays, isAfter, isBefore, isEqual, format } from 'date-fns';
+import { parseISO, addDays, addMonths, addYears, differenceInDays, isAfter, isBefore, isEqual, format, startOfDay } from 'date-fns';
 import type { SperrfristenInput, Sperrereignis, Berechnungsergebnis, Normverweis } from '../types/legal';
 
 // Reicheres Ergebnis: strukturierte Beendigung bzw. – bei Nichtigkeit – das Datum,
@@ -559,9 +559,14 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
       wurzelVon.set(i, i);
       konten.set(i, { rest: Math.max(0, iv.kontingent - beansprucht), kontingent: iv.kontingent, dj: berechneDienstjahr(vb, iv.von) });
     }
+    // RV-68: Art. 336c Abs. 1 OR gilt erst «nach Ablauf der Probezeit» — der
+    // Rechenweg darf für Tage davor keinen Schutz behaupten (Zahlen unverändert).
+    const pzEnde = kb.probezeitEndeDatum;
     rechenweg.push({
       beschreibung: `Sperrereignis ${i + 1} – ${e.typ} (Art. 336c Abs. 1 OR)`,
-      zwischenergebnis: iv.beschreibung,
+      zwischenergebnis: iv.beschreibung + (pzEnde && !isAfter(iv.von, pzEnde)
+        ? ` Bis zum Ende der Probezeit (${formatDatum(pzEnde)}) besteht kein Kündigungsschutz (Art. 336c Abs. 1 OR).`
+        : ''),
       normen: iv.normen,
     });
   });
@@ -622,9 +627,8 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
   annahmen.push(...kb.ergebnis.annahmen);
 
   const ende_ungehemmt = kb.beendigungsdatum!; // Endtermin aus Modul B (inkl. Art.-335c-III-Resttage)
-  // VERIFY: Rückrechnung Fristbeginn = Endtermin − Frist (Kalendermonate). Bei Monatsendtermin
-  // beginnt die Frist effektiv am 1. des auf den Zugang folgenden Monats; Rückrechnungslehre
-  // (h.L., BGE 134 III 354 / 115 V 437), a.M. BGE 131 III 467 (Frist ab Zustellung).
+  // Rückrechnung vom Endtermin (BGE 134 III 354 E. 2.2/3.3, BGE 115 V 437; abweichend
+  // BGE 131 III 467, in BGE 134 III 354 als nicht massgebend klargestellt).
   // B1-Folgefix 10.6.2026: Anker der Rückrechnung ist der ORDENTLICHE Endtermin
   // (ohne Vaterschafts-Resttage) — sonst rutscht das hemmbare Fenster um die
   // Resttage nach hinten und frühe Sperrgründe gingen verloren; das Fenster
@@ -632,13 +636,17 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
   // RL-16 / S3b-a: halber Monat = 15 Tage, zuletzt gezählt (Art. 77 Abs. 1
   // Ziff. 3 OR) → in der Rückrechnung zuerst abgezogen; subMonths(…, 0,5)
   // rechnete vorher einen ganzen Monat zurück.
-  const beginn_frist_roh = subFristMonate(kb.ordentlichesEndeDatum ?? ende_ungehemmt, kb.fristMonate);
-  // Bug-Audit 19.6.2026 (H1): Bei Zugang am Monatsletzten klemmt addMonths/subMonths
-  // (z. B. Februar) asymmetrisch, sodass die Rückrechnung VOR den Zugang rutschen kann
-  // (Zugang 31.12. + 2 Mt. → 28.02. → −2 Mt. → 28.12.). Ein Sperrgrund vor dem Zugang
-  // kann die erst mit/nach Zugang laufende Kündigungsfrist nicht hemmen (Art. 336c
-  // Abs. 2 OR) → Fenster-Untergrenze auf den Zugang klemmen.
-  const beginn_frist = isBefore(beginn_frist_roh, zugang) ? zugang : beginn_frist_roh;
+  // RV-44 (25.12.2026, deklarierte Fachänderung): `beginn_frist` ist der ERSTE Tag
+  // der Frist. Monatsende: vom Folgetag des Endtermins zurück — 30.9., 1 Monat →
+  // 1.9.; 28.2., 2 Monate → 1.1. Beleg: BGE 119 II 449 E. 2b — 3 Monate auf den
+  // 30.6.1992 laufen «du 1er avril au 30 juin 1992», nicht ab 31.3. Vorher ab dem
+  // Endtermin selbst: subMonths klemmt am kürzeren Monat (30.9. → 30.8., 28.2. →
+  // 28.12.), das Fenster begann 1–3 Tage zu früh und eine vor der Frist beendete
+  // Verhinderung konnte das Ende um einen Monat verschieben.
+  // Freies Datum: die Frist läuft ab dem Tag nach dem Zugang (Art. 77 OR).
+  const beginn_frist = input.kuendigungsterminMonatsende
+    ? subFristMonate(startOfDay(addDays(kb.ordentlichesEndeDatum ?? ende_ungehemmt, 1)), kb.fristMonate)
+    : addDays(zugang, 1);
 
   annahmen.push(
     `Hemmung nach Rückrechnungsprinzip: massgeblich ist die rückgerechnete Kündigungsfrist ` +

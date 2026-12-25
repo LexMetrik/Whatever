@@ -53,8 +53,8 @@ function validiere(f: SperrfristenInput): string[] {
 // «Kündigung durch Arbeitgeber:in».
 
 export function KuendigungSperrForm({ onBeendigung }: {
-  /** S-5c: meldet das (sperrfristen-verschobene) Beendigungsdatum der
-   *  AG-Kündigung an die Seite — sie füllt damit den Ereignis-Block
+  /** S-5c: meldet das (sperrfristen-verschobene) Beendigungsdatum an die
+   *  Seite, für beide Parteien (Art. 336a Abs. 1, 336b OR; RV-33) — sie füllt damit den Ereignis-Block
    *  «336b-Fristen» vor (ersetzt die alte Fristenspiegel-Brücke). */
   onBeendigung?: (iso: string | null) => void;
 } = {}) {
@@ -88,7 +88,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
   const hatEreignisse = (form.sperrereignisse ?? []).length > 0;
 
   const beendigungFuer336b = beruehrt && gesamt && gesamt.status !== 'nichtig'
-    && form.kuendigendePartei === 'arbeitgeber' ? gesamt.beendigungISO ?? null : null;
+    ? gesamt.beendigungISO ?? null : null;
   useEffect(() => { onBeendigung?.(beendigungFuer336b); }, [beendigungFuer336b, onBeendigung]);
 
   const eingaben = {
@@ -296,7 +296,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
                 als Ereignis-Block UNTEN AUF DIESER SEITE; das Beendigungs-
                 datum (inkl. Sperrfristen-Verschiebung!) fliesst live über
                 onBeendigung hinein — der Anker springt nur hin. */}
-            {gesamt.status !== 'nichtig' && gesamt.beendigungISO && form.kuendigendePartei === 'arbeitgeber' && (
+            {gesamt.status !== 'nichtig' && gesamt.beendigungISO && (
               <a className="lc-btn-outline no-underline" href="#ereignis-336b">
                 336b-Fristen (Einsprache &amp; Klage) unten anzeigen →
               </a>

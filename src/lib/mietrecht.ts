@@ -39,6 +39,7 @@ const N_257d: Normverweis = { artikel: 'Art. 257d OR', bemerkung: 'Zahlungsverzu
 const N_257f: Normverweis = { artikel: 'Art. 257f OR', bemerkung: 'Pflichtverletzung: ≥ 30 Tage auf Monatsende (Abs. 3); fristlos bei vorsätzlich schwerer Schädigung (Abs. 4)' };
 const N_261: Normverweis = { artikel: 'Art. 261 OR', bemerkung: 'Eigentümerwechsel: dringender Eigenbedarf, gesetzliche Frist auf nächsten gesetzlichen Termin' };
 const N_273: Normverweis = { artikel: 'Art. 273 OR', bemerkung: 'Anfechtung/Erstreckung: 30 Tage ab Empfang (Schlichtungsbehörde)' };
+const N_273a: Normverweis = { artikel: 'Art. 273a OR', bemerkung: 'Wohnung der Familie: auch der Ehegatte kann anfechten und die Erstreckung verlangen' };
 const N_272a: Normverweis = { artikel: 'Art. 272a OR', bemerkung: 'Erstreckung ausgeschlossen (u.a. Art. 257d/257f/266h)' };
 const N_77: Normverweis = { artikel: 'Art. 77 OR', bemerkung: 'Fristberechnung (Tage/Wochen/Monate)' };
 const N_78: Normverweis = { artikel: 'Art. 78 OR', bemerkung: 'Letzter Fristtag an Sa/So/Feiertag → nächster Werktag (nur Fristwahrung)' };
@@ -154,16 +155,20 @@ export function berechneMietkuendigung(input: MietInput): MietErgebnis {
   const zugang = parseISO(input.zugang);
   const istRaum = input.objekt === 'wohnung' || input.objekt === 'geschaeftsraum';
 
+  // Art. 266m Abs. 1 / 266n / 273a Abs. 1 OR schützen nur die «Wohnung der
+  // Familie» — bei Geschäftsräumen bleibt die Angabe unbeachtlich (RV-33).
+  const istFamilienwohnung = input.objekt === 'wohnung' && input.familienwohnung === true;
+
   // ── Form / Nichtigkeit (Wohn-/Geschäftsräume, Art. 266l–266o) ──
   if (istRaum && ['ordentlich', 'zahlungsverzug', 'pflichtverletzung', 'wichtige_gruende', 'eigenbedarf'].includes(input.kuendigungsart)) {
     const maengel: string[] = [];
     if (input.partei === 'vermieter' && input.amtlichesFormular === false) {
       maengel.push('Vermieterkündigung ohne amtlich genehmigtes Formular (Art. 266l Abs. 2 OR)');
     }
-    if (input.familienwohnung && input.partei === 'vermieter' && input.separateZustellung === false) {
+    if (istFamilienwohnung && input.partei === 'vermieter' && input.separateZustellung === false) {
       maengel.push('Familienwohnung: keine separate Zustellung an beide Ehegatten/Partner (Art. 266n OR)');
     }
-    if (input.familienwohnung && input.partei === 'mieter' && input.zustimmungEhegatte === false) {
+    if (istFamilienwohnung && input.partei === 'mieter' && input.zustimmungEhegatte === false) {
       maengel.push('Familienwohnung: Kündigung des Mieters ohne ausdrückliche Zustimmung des Ehegatten/Partners (Art. 266m OR)');
     }
     if (maengel.length > 0) {
@@ -356,11 +361,11 @@ export function berechneMietkuendigung(input: MietInput): MietErgebnis {
   // Frühester Termin, für den der Zugang rechtzeitig war.
   let endtermin: Date | null = null;
   let spaetester: Date | null = null;
-  let verfehlter: Date | null = null;
+  let verfehlter: Date | null = null; // letzter verpasster Termin, unmittelbar vor dem Ersatztermin (RV-40)
   for (const T of liste) {
     const s = spaetesterZugangFuer(T, fristEff);
     if (leq(zugang, s)) { endtermin = T; spaetester = s; break; }
-    if (!verfehlter) verfehlter = T;
+    verfehlter = T;
   }
   if (!endtermin || !spaetester) throw new Error('Kein gültiger Kündigungstermin gefunden – Eingaben prüfen.');
   const spaetesterRuhetag = werktagOderNaechster(spaetester, input.kanton).verschoben;
@@ -369,7 +374,7 @@ export function berechneMietkuendigung(input: MietInput): MietErgebnis {
     beschreibung: 'Fristwahrung und wirksamer Endtermin',
     zwischenergebnis:
       (verfehlter
-        ? `Für den Termin ${fmt(verfehlter)} wäre der Zugang spätestens am ${fmt(spaetesterZugangFuer(verfehlter, fristEff))} nötig gewesen – verfehlt. ` +
+        ? `Für den vorangehenden Termin ${fmt(verfehlter)} wäre der Zugang spätestens am ${fmt(spaetesterZugangFuer(verfehlter, fristEff))} nötig gewesen – verfehlt. ` +
           `Die Kündigung ist deswegen NICHT ungültig, sie wirkt auf den nächstmöglichen Termin (Art. 266a Abs. 2 OR). `
         : '') +
       `Wirksamer Endtermin: ${fmt(endtermin)}. Spätester rechtzeitiger Zugang dafür: ${fmt(spaetester)}` +
@@ -405,6 +410,7 @@ function abschluss(
   let erstreckungBis: Date | undefined;
 
   if (istRaum && input.partei === 'vermieter') {
+    const familienwohnung = input.objekt === 'wohnung' && input.familienwohnung === true;
     anfechtungRoh = addDays(zugang, 30);
     const grenze = werktagOderNaechster(anfechtungRoh, input.kanton).tag;
     anfechtungBis = grenze;
@@ -415,10 +421,14 @@ function abschluss(
         `Anfechtung der Kündigung bei der Schlichtungsbehörde innert 30 Tagen nach Empfang: bis ${fmt(grenze)} (Verwirkungsfrist; Art. 78 OR angewandt). ` +
         (erstreckungAusgeschlossen
           ? 'Eine ERSTRECKUNG ist bei dieser Kündigungsart ausgeschlossen (Art. 272a OR).'
-          : `Erstreckungsbegehren (unbefristetes Verhältnis) ebenfalls innert 30 Tagen: bis ${fmt(grenze)} (Höchstdauer: Wohnräume 4, Geschäftsräume 6 Jahre, Art. 272b OR).`),
-      normen: erstreckungAusgeschlossen ? [N_273, N_272a] : [N_273],
+          : `Erstreckungsbegehren (unbefristetes Verhältnis) ebenfalls innert 30 Tagen: bis ${fmt(grenze)} (Höchstdauer: Wohnräume 4, Geschäftsräume 6 Jahre, Art. 272b OR).`) +
+        (familienwohnung
+          ? ' Bei der Wohnung der Familie stehen diese Rechte auch dem Ehegatten und bei eingetragener Partnerschaft der Partnerin oder dem Partner zu (Art. 273a OR).'
+          : ''),
+      normen: [N_273, ...(erstreckungAusgeschlossen ? [N_272a] : []), ...(familienwohnung ? [N_273a] : [])],
       rechtsprechung: [rechtsprechung('BGer_5A_691_2023')],
     });
+    if (familienwohnung) normverweise.push(N_273a);
   }
 
   annahmen.push(
@@ -442,8 +452,8 @@ function abschluss(
 
   const ergebnisText = endtermin
     ? `Das Mietverhältnis endet am ${fmt(endtermin)}.` +
-      (verfehlter ? ` Der angestrebte Termin ${fmt(verfehlter)} wurde verfehlt (Art. 266a Abs. 2 OR).` : '') +
-      (spaetesterZugang ? ` Spätester rechtzeitiger Zugang für diesen Termin: ${fmt(spaetesterZugang)}.` : '')
+      (spaetesterZugang ? ` Spätester rechtzeitiger Zugang für diesen Termin: ${fmt(spaetesterZugang)}.` : '') +
+      (verfehlter ? ` Für den vorangehenden Termin ${fmt(verfehlter)} ging die Kündigung zu spät zu (Art. 266a Abs. 2 OR).` : '')
     : 'Kein Endtermin berechnet (fristlose Konstellation bzw. fehlende Angaben – siehe Rechenweg).';
 
   return {
