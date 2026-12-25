@@ -191,6 +191,12 @@ describe('Formular · Link', () => {
     expect(seite(st([{ enkel: 31 }]))).toMatch(/aria-invalid="true"[^>]*value="31"/); // bleibt sichtbar statt still zu verschwinden
   });
 
+  it('Partnerschaft: Gütergemeinschaft aus einem Link fällt auf «eigenes Vermögen» zurück', () => {
+    const html = seite('?td=2025-06-01&zs=eingetragene_partnerschaft&kl=1&ga=1&gs=guetergemeinschaft');
+    expect(html).toContain('Vermögen des Erblassers (CHF)');
+    expect(html).not.toContain('Gesamtgut (CHF)');
+  });
+
   it('ausgeblendete Linien gelangen nicht ins Ergebnis: Halbgeschwister der lebenden Mutter', () => {
     const ge = encodeURIComponent(JSON.stringify({ voll: { lebend: 1 }, halbMutter: { lebend: 2 } }));
     const html = seite(`?td=2025-06-01&zs=ledig&kl=0&va=vorverstorben_mit&mu=lebt&ge=${ge}`);

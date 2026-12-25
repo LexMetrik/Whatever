@@ -252,7 +252,9 @@ export function ErbteilungForm() {
   const [gueterstand, setGueterstand] = useState<Gueterstand>(() => {
     const z = (ausLink.zivilstand as Zivilstand | undefined) ?? 'verheiratet';
     // Ohne geöffnete Vorstufe ist der Güterstand im Link nur die Vorgabe, keine Wahl.
-    return ausLink.gueterrechtAn && ausLink.gueterstand ? (ausLink.gueterstand as Gueterstand) : gesetzlicherGueterstand(z);
+    const wahl = ausLink.gueterrechtAn ? (ausLink.gueterstand as Gueterstand | undefined) : undefined;
+    const moeglich = z !== 'eingetragene_partnerschaft' || PARTNERSCHAFT_VERMOEGEN.some((g) => g.code === wahl);
+    return wahl && moeglich ? wahl : gesetzlicherGueterstand(z);
   });
   const [betraege, setBetraege] = useState<{ eigengut: string; vorschlagE: string; vorschlagU: string; gesamtgut: string; vermoegen: string; direkt: string }>(() => ({
     eigengut: '', vorschlagE: '', vorschlagU: '', gesamtgut: '', vermoegen: '', direkt: '',
