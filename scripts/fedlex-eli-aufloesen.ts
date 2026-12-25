@@ -16,8 +16,8 @@
  *      Tragen mehrere Abstracts das Fenster (Fedlex pflegt dateNoLongerInForce
  *      nicht überall: RPG SR 700, PüG SR 942.20, MWSTV SR 641.201 live 7.10.2026),
  *      entscheidet das zweite, ebenfalls amtliche Kriterium: nur ein Abstract mit
- *      einer Konsolidierung, deren Anwendbarkeitsfenster `heute` enthält
- *      (dateApplicability ≤ heute, dateEndApplicability fehlt oder ≥ heute).
+ *      einer jüngsten Konsolidierung ≤ heute, deren Anwendbarkeitsfenster `heute`
+ *      enthält (dateEndApplicability fehlt oder ≥ heute).
  *      Bleibt auch dann nicht genau einer, ist die SR OFFEN.
  *      CURRENCY-PRÜFUNG AUCH BEIM EINZELNEN KANDIDATEN (Gegenprüfung Opus 7.10.2026,
  *      B1): Fedlex setzt bei ausser Kraft getretenen Erlassen oft KEIN
@@ -28,8 +28,8 @@
  *      wenn (a) inForceStatus fehlt oder 0 «In Kraft» ist (Vokabular
  *      enforcement-status: 0 In Kraft · 1 Nicht mehr in der SR publiziert ·
  *      2 Gegenstandslos · 3 Nicht mehr in Kraft · 4 Noch nicht in Kraft ·
- *      5 Sistiert), (b) dateEndApplicability fehlt oder ≥ heute und (c) eine
- *      Konsolidierung `heute` deckt. Sonst OFFEN mit zutreffendem Grund.
+ *      5 Sistiert), (b) dateEndApplicability fehlt oder ≥ heute und (c) die
+ *      jüngste Konsolidierung ≤ heute `heute` deckt. Sonst OFFEN mit zutreffendem Grund.
  *   2. KONSOLIDIERUNG: grösste dateApplicability ≤ heute dieses einen Abstracts
  *      (künftige Fassungen werden NICHT gepinnt, §7). Liste ohne LIMIT, mit
  *      ORDER BY und COUNT-Zähltor (stille Teilergebnisse des Endpoints).
@@ -45,7 +45,8 @@
  * Aufruf:
  *   npx vite-node scripts/fedlex-eli-aufloesen.ts -- 830.1 831.10 …   (SR-Liste)
  *   npx vite-node scripts/fedlex-eli-aufloesen.ts -- --register       (alle nur-live-link-Bund-Erlasse des Registers)
- *   optional: --datum=YYYY-MM-DD  (Stichtag statt heute, reproduzierbar)
+ *   optional: --datum=YYYY-MM-DD  (Stichtag statt heute; inForceStatus kennt kein Datum und
+ *   bleibt der Status am Abruftag — ein anderer Stichtag kann darum OFFEN ergeben)
  * Exit 1, wenn mindestens eine SR OFFEN bleibt.
  */
 import { sparqlSelect, type FetchImpl, type SparqlBinding } from './fedlex-sparql';
