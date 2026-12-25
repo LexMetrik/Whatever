@@ -172,6 +172,12 @@ describe('Nachzug über sechs und mehr Wochen', () => {
     expect(b.some((x) => x.rot)).toBe(false);
   });
 
+  it('sechs verstreut gestörte ⇒ kein Abbruch, die übrigen 42 im selben Lauf', async () => {
+    const b = await fahre(wochen(6, { tot: new Set([1, 3, 5, 7, 9, 11].map((i) => ALLE[i])) }, { neu: ['ESTV-MWST-INFO-20'] }));
+    expect(b[0]).toMatchObject({ geladen: 42, offen: 6, pr: true, rot: false });
+    expect(Math.max(...spalte(b, 'versucht').slice(1))).toBeLessThanOrEqual(6);
+  });
+
   it('fünf gestörte hintereinander: Abbruch, aber hinten angestellt ⇒ der Rest wird im nächsten Lauf fertig', async () => {
     const b = await fahre(wochen(6, { tot: new Set(ALLE.slice(0, 5)) }, { neu: ['ESTV-MWST-INFO-20'] }));
     // Woche 1 beginnt mit der Drift, dann folgen fünf tote ⇒ Schluss.

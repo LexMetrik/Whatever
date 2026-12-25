@@ -20,7 +20,7 @@ const dok = (id: string, p: Partial<DokZeile> = {}): DokZeile => ({
 });
 
 /** Skript in einem frischen Ordner mit eigenem Manifest; `fetch` antwortet der Ersatz-Server. */
-function fahre(skript: string, args: string[], o: { doks: DokZeile[]; offen?: string[]; tot?: string[]; ks?: string[]; kanten?: object }) {
+function fahre(skript: string, args: string[], o: { doks: DokZeile[]; offen?: string[]; tot?: string[]; tocTot?: string[]; ks?: string[]; kanten?: object }) {
   const dir = mkdtempSync(join(tmpdir(), 'mat-sn-'));
   mkdirSync(join(dir, 'bibliothek/register'), { recursive: true });
   mkdirSync(join(dir, 'public/materialien/kanten'), { recursive: true });
@@ -32,11 +32,11 @@ function fahre(skript: string, args: string[], o: { doks: DokZeile[]; offen?: st
     import { FUELL, mwstAntwort } from ${JSON.stringify(join(ROOT, 'src/tests/materialien-ersatzserver.ts'))};
     const echt = globalThis.setTimeout;
     globalThis.setTimeout = ((f: () => void) => echt(f, 0)) as typeof setTimeout;
-    const tot = new Set(${JSON.stringify(o.tot ?? [])});
+    const z = { tot: new Set(${JSON.stringify(o.tot ?? [])}), tocTot: new Set(${JSON.stringify(o.tocTot ?? [])}) };
     globalThis.fetch = (async (u: unknown) => {
       const url = String(u);
       appendFileSync('abrufe.log', url + '\\n');
-      if (url.includes('gate.estv.admin.ch')) return mwstAntwort(url, { tot });
+      if (url.includes('gate.estv.admin.ch')) return mwstAntwort(url, z);
       if (url.includes('www.estv.admin.ch')) return new Response(${JSON.stringify((o.ks ?? []).join(''))} + FUELL, { headers: { 'content-type': 'text/html' } });
       throw new Error('kein Netz');
     }) as typeof fetch;
@@ -110,6 +110,16 @@ describe('ESTV-KS-Schlüssel folgen dem Manifest', () => {
   }, 60_000);
 });
 
+describe('Netz-Tor: Schlüssel-Kollision ist ein Werkzeugdefekt, keine Störung', () => {
+  it('erscheint als Arbiter-Fehler', () => {
+    const anker = (pfad: string): string => `<a class="download-item" href="https://www.estv.admin.ch/dam/de/sd-web/${pfad}"><h4 class="download-item__title">Kreisschreiben Nr. 37A</h4><span class="meta-info__item">6. November 2026</span></a>`;
+    const ks = [...Array.from({ length: 70 }, (_, i) => anker(`F${i}/dbst-ks-2020-1-${100 + i}-d-de.pdf`)), anker('A/dbst-ks-2018-1-037a-d-de.pdf'), anker('B/dbst-ks-2018-1-037a-d-de.pdf')];
+    const r = fahre('scripts/materialien/check-materialien-netz.ts', [], { doks: [], ks });
+    expect(r.stderr).toMatch(/^ROT   materialien-netz: estv-ks: Arbiter-Fehler — adapter-estv-ks: Key-Kollision 'ESTV-KS-DBG-37A'/m);
+    expect(r.stderr).toMatch(/^ROT   materialien-netz: SECO: Live-Crawl ROT — fetchMitWiederholung/m);
+  }, 60_000);
+});
+
 describe('check:materialien-netz — gestörte ESTV-MWST-Publikationen', () => {
   const ids = Array.from({ length: 8 }, (_, i) => `ESTV-MWST-INFO-0${i + 1}`);
   const kanten = {
@@ -117,7 +127,14 @@ describe('check:materialien-netz — gestörte ESTV-MWST-Publikationen', () => {
     dokumente: Object.fromEntries(ids.map((id) => [id, { urlBasis: `https://www.gate.estv.admin.ch/mwst-webpublikationen/public/pages/taxInfos/cipherDisplay.xhtml?publicationId=10${id.slice(-2)}`, stand: '2026-02-01' }])),
     kanten: ids.map((id) => ({ dok: id, quelle: 'amtlich', konfidenz: 'regex-hoch', stand: '2026-02-01', fundstellen: [{ z: 'Ziff. 1', url: '&componentId=1' }] })),
   };
-  const netz = (tot: string[]) => fahre('scripts/materialien/check-materialien-netz.ts', [], { doks: ids.map((id) => dok(id)), kanten, tot });
+  const netz = (tot: string[], tocTot: string[] = []) => fahre('scripts/materialien/check-materialien-netz.ts', [], { doks: ids.map((id) => dok(id)), kanten, tot, tocTot });
+
+  it('unlesbares Inhaltsverzeichnis: gemeldet, aber nicht als entlistet', () => {
+    const r = netz([], [ids[1]]);
+    expect(r.stderr).toContain("ESTV-MWST: Publikation 'ESTV-MWST-INFO-02' nicht lesbar — ");
+    expect(r.stderr).not.toContain("Dokument 'ESTV-MWST-INFO-02' im Manifest, aber live nicht mehr");
+    expect(r.stderr).toContain("drift_token 'ESTV-MWST-INFO-03' abweichend");
+  }, 60_000);
 
   it('drei tote Stand-Proben halten die übrigen nicht auf und gelten nicht als blinde Quelle', () => {
     const r = netz(ids.slice(0, 3));

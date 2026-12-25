@@ -77,6 +77,8 @@ describe('werteNetzAus — Drift nur per Positiv-Liste', () => {
     expect(netzSrc).toContain("Dokument '${id}' im Manifest, aber live nicht mehr");
     expect(netzSrc).toContain("drift_token '${id}' abweichend");
     expect(netzSrc).toContain('`${a.quelle}: Arbiter-Fehler —');
+    // jede Quelle trennt Störung von Werkzeugdefekt, bevor sie «Live-… ROT» meldet
+    expect(netzSrc.match(/if \(!istStoerung\(e\)\) throw e;.*\n\s+return \[`[^`]+ ROT — /g)).toHaveLength(4);
     for (const p of ['SECO', 'EDÖB', 'ESTV-KS']) expect(netzSrc).toContain(`\`${p}: Live-Crawl ROT — `);
     expect(netzSrc).toContain('`ESTV-MWST: Live-Inventar ROT — ');
     for (const p of ['SECO', 'EDÖB', 'ESTV-KS', 'ESTV-MWST']) expect(netzSrc).toContain(`\`${p}: `);
