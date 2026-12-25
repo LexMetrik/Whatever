@@ -43,15 +43,15 @@ test.describe('Startseite · Schnellwerkzeug wählbar', () => {
     await expect(flaeche(page).getByRole('heading', { level: 2 })).toHaveText('Schnellwerkzeug · Frist berechnen')
     await expect(reiter(page, 'Frist')).toHaveAttribute('aria-selected', 'true')
 
-    // Verzugszins: Default 10'000 CHF zu 5 % vom 1.1.2024 bis 1.1.2025 (366 Tage, act/365).
+    // Verzugszins: Default 10'000 CHF zu 5 % bei Mahnung am 1.1.2024 bis 1.1.2025 (Zins ab 2.1.2024, 365 Tage, act/365).
     await reiter(page, 'Verzugszins').click()
     await expect(flaeche(page).getByRole('heading', { level: 2 })).toHaveText('Schnellwerkzeug · Verzugszins berechnen')
     const panel = page.getByRole('tabpanel')
-    await expect(panel).toContainText("CHF 501.37")
-    // Betrag verdoppeln → Zins verdoppelt (20'000 × 5 % × 366/365 = 1'002.74), live.
+    await expect(panel).toContainText("CHF 500.00")
+    // Betrag verdoppeln → Zins verdoppelt (20'000 × 5 % × 365/365 = 1'000.00), live.
     const betrag = panel.getByLabel('Betrag (CHF)')
     await betrag.fill('20000')
-    await expect(panel).toContainText("CHF 1'002.74")
+    await expect(panel).toContainText("CHF 1'000.00")
     // Normbezüge als Links, Weiterweg trägt die Werte.
     await expect(panel.getByRole('link', { name: 'Art. 104 Abs. 1 OR' })).toHaveAttribute('href', /fedlex\.admin\.ch/)
     await expect(panel.getByRole('link', { name: 'Verzugszinsrechner' })).toHaveAttribute('href', /\/rechner\/verzugszins\?.*c=20000/)

@@ -5,7 +5,7 @@ import { BetragsFeld } from '../BetragsFeld';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisBlock } from '../ErgebnisBlock';
 import { Field } from '../vorlagen/ui';
-import { BEGINN, DEFAULTS, GRUENDE, METHODEN, VZ_LINK_SPEC, type VzLink } from './verzugszinsTexte';
+import { BEGINN, DEFAULTS, GRUENDE, METHODEN, VZ_LINK_SPEC, satzAusFeld, satzInsFeld, type VzLink } from './verzugszinsTexte';
 import { datumOderStrich } from '../ui/datumText';
 import { teileWahl } from './schnellFormTexte';
 import { SchnellFormFuss } from './SchnellFormFuss';
@@ -64,8 +64,8 @@ export function VerzugszinsSchnellForm() {
           <BetragsFeld value={form.kapital ? String(form.kapital) : ''} onChange={(v) => set('kapital', Number(v) || 0)} className={inputNum} />
         </Field>
         <Field label="Zinssatz (%)">
-          <input type="number" inputMode="decimal" min={0} step={0.25} value={form.zinssatzProzent ?? 5}
-            onChange={(e) => set('zinssatzProzent', Number(e.target.value))} className={inputNum} />
+          <input type="number" inputMode="decimal" min={0} step={0.25} value={satzInsFeld(form.zinssatzProzent)}
+            onChange={(e) => set('zinssatzProzent', satzAusFeld(e.target.value))} className={inputNum} />
         </Field>
         <div className="@[16.5rem]:col-span-2">
           <Field label="Grundlage des Zinssatzes" hint={teileWahl(GRUENDE.find((g) => g.code === form.satzGrund)?.label ?? '').detail}>
@@ -83,7 +83,7 @@ export function VerzugszinsSchnellForm() {
         <div className="@[16.5rem]:col-span-2">
           <Field label="Art des Verzugsbeginns" hint={teileWahl(BEGINN.find((b) => b.code === form.beginnTyp)?.label ?? '').detail}>
             <select value={form.beginnTyp} onChange={(e) => set('beginnTyp', e.target.value as VerzugsbeginnTyp)} className="lc-input w-full">
-              {BEGINN.map((b) => <option key={b.code} value={b.code}>{teileWahl(b.label).name}</option>)}
+              {BEGINN.filter((b) => b.code !== 'anhebung').map((b) => <option key={b.code} value={b.code}>{teileWahl(b.label).name}</option>)}
             </select>
           </Field>
         </div>

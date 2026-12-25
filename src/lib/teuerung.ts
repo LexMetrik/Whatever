@@ -16,7 +16,7 @@ import { chf as fmtCHF } from './vorlagen/datum';
 // [AS 2025 191] betrifft nur Art. 19/19a); Art. 269b OR, Art. 286/128
 // ZGB Anker empirisch verifiziert (5.6.2026).
 // Rein, deterministisch, clientseitig – kein Date.now (Default-Endmonat =
-// letzter publizierter Wert der hinterlegten Reihe).
+// letzter Wert der hinterlegten Reihe).
 
 export type TeuerungModus = 'generisch' | 'indexmiete' | 'unterhalt';
 export type TeuerungRundung = '0.01' | '0.05' | '1';
@@ -62,6 +62,23 @@ export function indexWert(basis: string, monat: string): number | undefined {
   return LIK_REIHEN[basis]?.[monat];
 }
 
+/**
+ * Indexmiete (Art. 17 Abs. 1 VMWG): Die Erhöhung darf die Zunahme des LIK nicht
+ * übersteigen, darum wird ABgerundet; bei einer Senkung (Abs. 2) ebenso, sonst
+ * bliebe ein Teil davon beim Vermieter. Steigt der Index nicht oder nur um weniger
+ * als einen Rundungsschritt, bleibt der bisherige Mietzins stehen. Gerechnet in
+ * Rappen und Zehntel-Indexpunkten (ganze Zahlen), damit aufgehende Beträge nicht
+ * wegen der Gleitkomma-Darstellung einen Schritt verlieren.
+ */
+function mietzinsNeu(betrag: number, indexAlt: number, indexNeu: number, rundung: TeuerungRundung): number {
+  const altRp = Math.round(betrag * 100);
+  const schrittRp = Math.round(Number(rundung) * 100);
+  const zaehler = altRp * Math.round(indexNeu * 10);
+  const nenner = Math.round(indexAlt * 10) * schrittRp;
+  const neuRp = ((zaehler - (zaehler % nenner)) / nenner) * schrittRp;
+  return (indexNeu >= indexAlt ? Math.max(altRp, neuRp) : neuRp) / 100;
+}
+
 function runden(wert: number, rundung: TeuerungRundung): number {
   if (rundung === '1') return Math.round(wert);
   if (rundung === '0.05') return Math.round(wert * 20) / 20;
@@ -81,7 +98,7 @@ export function berechneTeuerung(input: TeuerungInput): TeuerungErgebnis {
     throw new Error('Der Ausgangsmonat muss vor dem Zielmonat liegen.');
   }
   if (input.bisMonat > LIK_LETZTER_MONAT) {
-    throw new Error(`Der Indexstand ${monatLabel(input.bisMonat)} ist noch nicht publiziert – letzter verfügbarer Monat: ${monatLabel(LIK_LETZTER_MONAT)} (BFS publiziert im Folgemonat).`);
+    throw new Error(`Der Indexstand ${monatLabel(input.bisMonat)} ist hier noch nicht hinterlegt – letzter hinterlegter Monat: ${monatLabel(LIK_LETZTER_MONAT)}.`);
   }
   if (input.vonMonat < TEUERUNG_ERSTER_MONAT) {
     throw new Error(`Hinterlegt sind Indexstände ab ${monatLabel(TEUERUNG_ERSTER_MONAT)}.`);
@@ -93,10 +110,14 @@ export function berechneTeuerung(input: TeuerungInput): TeuerungErgebnis {
   const indexNeu = indexWert(basis, input.bisMonat)!;
 
   const faktor = indexNeu / indexAlt;
-  const prozent = Math.round((faktor - 1) * 1000) / 10; // eine Dezimalstelle (BFS)
+  // Aus den publizierten, GERUNDETEN Indexständen — wie der Betrag. Die vom BFS
+  // veröffentlichte Teuerungsrate kann um 0.1 Prozentpunkte abweichen (AV-03, offengelegt).
+  const prozent = Math.round((faktor - 1) * 1000) / 10;
   const rundung = input.rundung ?? (input.modus === 'generisch' ? '0.01' : '0.05');
   const roh = input.betrag * faktor;
-  const betragNeu = runden(roh, rundung);
+  const betragNeu = input.modus === 'indexmiete'
+    ? mietzinsNeu(input.betrag, indexAlt, indexNeu, rundung)
+    : runden(roh, rundung);
 
   const N_269B: Normverweis = { artikel: 'Art. 269b OR', bemerkung: 'Indexmiete: nur LIK, Vertrag ≥ 5 Jahre' };
   const N_17: Normverweis = { artikel: 'Art. 17 VMWG', bemerkung: 'Erhöhung max. im Umfang der LIK-Zunahme; Senkungspflicht (Abs. 2)' };
@@ -125,14 +146,16 @@ export function berechneTeuerung(input: TeuerungInput): TeuerungErgebnis {
       normen: input.modus === 'indexmiete' ? [N_17] : [],
     },
     {
-      beschreibung: `Betrag neu: CHF ${fmtCHF(input.betrag)} × ${indexNeu.toFixed(1)} ÷ ${indexAlt.toFixed(1)}, gerundet ${RUNDUNG_LABEL[rundung]}`,
+      beschreibung: `Betrag neu: CHF ${fmtCHF(input.betrag)} × ${indexNeu.toFixed(1)} ÷ ${indexAlt.toFixed(1)}, ${input.modus === 'indexmiete' ? 'abgerundet' : 'gerundet'} ${RUNDUNG_LABEL[rundung]}`,
       zwischenergebnis: `CHF ${fmtCHF(betragNeu)}`,
-      normen: input.modus === 'unterhalt' ? [N_286] : input.modus === 'indexmiete' ? [N_269B] : [],
+      normen: input.modus === 'unterhalt' ? [N_286] : input.modus === 'indexmiete' ? [N_269B, N_17] : [],
     },
   ];
 
   const annahmen = [
-    `Gerechnet mit den publizierten, GERUNDETEN BFS-Indexreihen auf der Originalbasis ${monatLabel(basis)} = 100 (BFS-«AUTO»-Wahl: jüngste Basis, die beide Monate abdeckt). Eine andere Basis ändert das Ergebnis nicht; Rundungsdifferenzen von ±0.1 Indexpunkt sind möglich und werden vom BFS im Folgemonat kompensiert.`,
+    `Gerechnet mit den publizierten, GERUNDETEN BFS-Indexreihen auf der Originalbasis ${monatLabel(basis)} = 100 (BFS-«AUTO»-Wahl: jüngste Basis, die beide Monate abdeckt). Eine andere Basis ändert das Ergebnis nur im Rahmen dieser Rundung (±0.1 Indexpunkt).`,
+    'Die Veränderung in Prozent ist aus denselben gerundeten Indexständen gerechnet; die vom BFS veröffentlichte Teuerungsrate kann davon um 0.1 Prozentpunkte abweichen. Der neue Betrag wird direkt aus den Indexständen gerechnet, nicht aus der Prozentzahl.',
+    ...(input.modus === 'indexmiete' ? ['Der neue Mietzins wird immer abgerundet, weil die Erhöhung die Zunahme des Landesindexes nicht übersteigen darf (Art. 17 Abs. 1 VMWG).'] : []),
     `${LIK_QUELLE} – ${LIK_STAND}. Freie Nutzung, Quellenangabe Pflicht (OPEN-BY).`,
   ];
 

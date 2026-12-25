@@ -9,10 +9,17 @@ import { rechtsprechung } from '../data/verifikation';
 // Abs. 3: kaufmännischer Diskonto), NICHT die Tageszählung. Eingebaut sind ferner:
 //  • Anrechnung von Teilzahlungen Kosten/Zinsen vor Kapital (Art. 85 OR);
 //  • Zinseszinsverbot (Art. 105 Abs. 3 OR): aufgelaufene Zinsen werden NIE verzinst;
-//  • Verzugsbeginn nach Art. 102 (Mahnung / Verfalltag) bzw. Klagezustellung.
+//  • Verzugsbeginn nach Art. 102 (Mahnung / Verfalltag) bzw. Klagezustellung: der
+//    Zins läuft ab dem FOLGETAG (BGer 4A_58/2019 E. 4.1);
+//  • Zins-, Renten- und Schenkungsforderungen (Art. 105 Abs. 1 OR): Zins erst vom
+//    Tag der Anhebung der Betreibung oder Klage an, dieser Tag eingeschlossen.
+// Tage = Stichtag − erster Zinstag und Rundung erst am Schluss: so rechnet auch der
+// Zinsrechner der Zürcher Gerichte (gerichte-zh.ch/de/themen/zinsrechner, Skript
+// gelesen 25.12.2026). Normtexte: OR, Fassung 1.10.2026 (Fedlex, 25.12.2026).
 
 export type VerzugszinsMethode = 'act365' | 'act360' | '30E360';
-export type VerzugsbeginnTyp = 'mahnung' | 'verfalltag' | 'klage';
+// 'klage' = Zustellung (Art. 102); 'anhebung' = Einreichung (nur Art. 105 Abs. 1).
+export type VerzugsbeginnTyp = 'mahnung' | 'verfalltag' | 'klage' | 'anhebung';
 export type SatzGrund = 'gesetzlich' | 'vertraglich' | 'kaufmaennisch';
 
 export type VzEreignis =
@@ -21,14 +28,14 @@ export type VzEreignis =
 
 export type VerzugszinsInput = {
   kapital: number;                 // CHF, > 0 (geschuldeter Betrag)
-  verzugsbeginn: string;           // yyyy-MM-dd – Mahnungs-/Klagedatum ODER Verfalltag
+  verzugsbeginn: string;           // yyyy-MM-dd – Eintreffen der Mahnung, Zustellung, Verfalltag oder Anhebung
   beginnTyp?: VerzugsbeginnTyp;    // default 'mahnung'
   stichtag: string;                // yyyy-MM-dd – Ende (Zahlung / Urteilstag / heute)
   zinssatzProzent?: number;        // Anfangssatz, default 5
   satzGrund?: SatzGrund;
   methode?: VerzugszinsMethode;    // default 'act365'
   ereignisse?: VzEreignis[];       // Teilzahlungen + Satzänderungen
-  rueckstaendigeZinsforderung?: boolean; // Art. 105 Abs. 1 (Zins-/Rentenforderung)
+  rueckstaendigeZinsforderung?: boolean; // Art. 105 Abs. 1 (Zinsen, Renten, geschenkte Summe)
 };
 
 type VzSegment = {
@@ -60,7 +67,7 @@ const N_104_2: Normverweis = { artikel: 'Art. 104 Abs. 2 OR', bemerkung: 'höher
 const N_104_3: Normverweis = { artikel: 'Art. 104 Abs. 3 OR', bemerkung: 'kaufmännischer Bankdiskonto' };
 const N_102:   Normverweis = { artikel: 'Art. 102 OR', bemerkung: 'Verzug: Mahnung / Verfalltag' };
 const N_85:    Normverweis = { artikel: 'Art. 85 OR', bemerkung: 'Anrechnung: Zinsen/Kosten vor Kapital' };
-const N_105_1: Normverweis = { artikel: 'Art. 105 Abs. 1 OR', bemerkung: 'rückständige Zinsen/Renten: ab Betreibung/Klage' };
+const N_105_1: Normverweis = { artikel: 'Art. 105 Abs. 1 OR', bemerkung: 'Zinsen, Renten, geschenkte Summe: ab Anhebung der Betreibung/Klage' };
 const N_105_3: Normverweis = { artikel: 'Art. 105 Abs. 3 OR', bemerkung: 'Zinseszinsverbot' };
 const N_106:   Normverweis = { artikel: 'Art. 106 OR', bemerkung: 'weiterer Verzugsschaden' };
 
@@ -129,9 +136,42 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
     };
   }
 
-  // Erster Zinstag: bei Verfalltag ab Folgetag (Art. 102 Abs. 2), sonst = Eingabedatum.
+  const saetze = [startSatz, ...(input.ereignisse ?? []).map((e) => (e.typ === 'satzaenderung' ? e.satz : 0))];
+  const zahlungen = (input.ereignisse ?? []).map((e) => (e.typ === 'teilzahlung' ? e.betrag : 0));
+  if (![...saetze, ...zahlungen].every((x) => x >= 0)) {
+    return {
+      ergebnis: 'Kein Ergebnis: Zinssatz und Teilzahlungen müssen angegeben sein und dürfen nicht negativ sein.',
+      status: 'unzulaessig', rechenweg, annahmen,
+      warnungen: ['Bitte Zinssatz und Teilzahlungen prüfen.'],
+      normverweise: [N_104_1], ...leer,
+    };
+  }
+
+  // Art. 105 Abs. 1 OR: Mahnung, Verfalltag und Zustellung lösen auf Zinsen, Renten und
+  // geschenkten Summen keinen Verzugszins aus. Der Tag der Anhebung muss eingegeben sein.
+  const rueckstand = input.rueckstaendigeZinsforderung === true;
+  if (rueckstand && beginnTyp !== 'anhebung') {
+    return {
+      ergebnis: 'Kein Ergebnis: Auf Zinsen, Renten und geschenkten Summen läuft der Verzugszins erst vom Tag an, an dem die Betreibung oder die Klage angehoben wurde (Art. 105 Abs. 1 OR), nicht ab Mahnung, Verfalltag oder Zustellung.',
+      status: 'unzulaessig', rechenweg, annahmen,
+      warnungen: ['Bitte als Verzugsbeginn «Anhebung der Betreibung oder Klage» wählen und diesen Tag eingeben.'],
+      normverweise: [N_105_1], ...leer,
+    };
+  }
+  if (!rueckstand && beginnTyp === 'anhebung') {
+    return {
+      ergebnis: 'Kein Ergebnis: Der Tag der Anhebung ist nur bei Zinsen, Renten und geschenkten Summen massgebend (Art. 105 Abs. 1 OR). Bei anderen Forderungen beginnt der Verzug mit der Mahnung, dem Verfalltag oder der Zustellung (Art. 102 OR).',
+      status: 'unzulaessig', rechenweg, annahmen,
+      warnungen: ['Bitte die Art des Verzugsbeginns prüfen.'],
+      normverweise: [N_102, N_105_1], ...leer,
+    };
+  }
+
+  // Erster Zinstag. Art. 102 OR: Folgetag von Eintreffen/Zustellung (BGer 4A_58/2019 E. 4.1)
+  // bzw. des Verfalltags (Abs. 2 «mit Ablauf dieses Tages»). Art. 105 Abs. 1 OR: «vom Tage
+  // der Anhebung … an», also dieser Tag selbst.
   const eingabeBeginn = parseISO(input.verzugsbeginn);
-  const ersterZinstag = beginnTyp === 'verfalltag' ? addDays(eingabeBeginn, 1) : eingabeBeginn;
+  const ersterZinstag = beginnTyp === 'anhebung' ? eingabeBeginn : addDays(eingabeBeginn, 1);
   const stichtag = parseISO(input.stichtag);
 
   if (differenceInCalendarDays(stichtag, ersterZinstag) < 0) {
@@ -156,8 +196,10 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
     beginnTyp === 'verfalltag'
       ? `Bestimmter Verfalltag am ${fmt(eingabeBeginn)} (Art. 102 Abs. 2 OR): Verzug ohne Mahnung; der Zins läuft ab dem Folgetag ${fmt(ersterZinstag)}.`
       : beginnTyp === 'klage'
-        ? `Klageeinleitung: der Verzugszins läuft ab Zustellung der Klage/Widerklage (${fmt(ersterZinstag)}).`
-        : `Mahnung (Art. 102 Abs. 1 OR): der Zins läuft ab Erhalt der Mahnung (${fmt(ersterZinstag)}).`;
+        ? `Klage oder Betreibung, zugestellt am ${fmt(eingabeBeginn)}: Sie wirkt wie eine Mahnung (Art. 102 Abs. 1 OR); der Zins läuft ab dem Folgetag ${fmt(ersterZinstag)}.`
+        : beginnTyp === 'anhebung'
+          ? `Betreibung oder Klage, angehoben am ${fmt(eingabeBeginn)}: Auf Zinsen, Renten und geschenkten Summen läuft der Zins von diesem Tag an (Art. 105 Abs. 1 OR).`
+          : `Mahnung, eingetroffen am ${fmt(eingabeBeginn)} (Art. 102 Abs. 1 OR): der Zins läuft ab dem Folgetag ${fmt(ersterZinstag)}.`;
   rechenweg.push({
     beschreibung: 'Schritt 2 – Beginn des Zinsenlaufs',
     zwischenergebnis: beginnText,
@@ -165,10 +207,12 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
     // folgt aus Art. 102 Abs. 2 OR; Art. 108 OR betrifft die Entbehrlichkeit der
     // NACHFRIST beim Rücktritt (Ziff. 3: Verfalltag-Geschäft), nicht den Verzugseintritt —
     // der frühere Verweis auf «Art. 108 Ziff. 1» war dogmatisch unzutreffend.
-    normen: beginnTyp === 'verfalltag' ? [N_102] : [N_102, N_104_1],
+    normen: beginnTyp === 'verfalltag' ? [N_102] : beginnTyp === 'anhebung' ? [N_105_1] : [N_102, N_104_1],
     rechtsprechung: beginnTyp === 'verfalltag'
-      ? [rechtsprechung('BGer_4A_58_2019')]
-      : beginnTyp === 'klage' ? [rechtsprechung('BGer_4A_282_2017')] : undefined,
+      ? undefined
+      : beginnTyp === 'anhebung' ? [rechtsprechung('BGE_145_III_345')]
+      : beginnTyp === 'klage' ? [rechtsprechung('BGer_4A_58_2019'), rechtsprechung('BGer_4A_282_2017')]
+      : [rechtsprechung('BGer_4A_58_2019')],
   });
 
   // ── Schritt 3: Satz ──
@@ -188,7 +232,9 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
           : `Vertraglich vereinbarter Verzugszins von ${startSatz} % (Art. 104 Abs. 2 OR); Beweislast für die Vereinbarung beim Gläubiger.`)
       : grund === 'kaufmaennisch'
         ? `Kaufmännischer Verzugszins von ${startSatz} % (Art. 104 Abs. 3 OR): nur im objektiv kaufmännischen Verkehr, soweit der übliche Bankdiskonto (Privatdiskontsatz) 5 % übersteigt.`
-        : `Gesetzlicher Verzugszins von ${startSatz} % pro Jahr (Art. 104 Abs. 1 OR).`;
+        : startSatz === 5
+          ? 'Gesetzlicher Verzugszins von 5 % pro Jahr (Art. 104 Abs. 1 OR).'
+          : `Gerechnet mit dem eingegebenen Satz von ${startSatz} %. Gesetzlich sind 5 % pro Jahr (Art. 104 Abs. 1 OR); ein anderer Satz braucht eine eigene Grundlage.`;
   rechenweg.push({
     beschreibung: 'Schritt 3 – Massgebender Zinssatz',
     zwischenergebnis: satzText,
@@ -200,19 +246,22 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
   });
 
   // ── Event-Timeline aufbauen ──
-  type Ev = { datum: Date; iso: string } & ({ typ: 'teilzahlung'; betrag: number } | { typ: 'satzaenderung'; satz: number });
+  // `datum` = Wirkung im Zinsenlauf, `am` = Tag des Ereignisses. Ein Ereignis am Tag der
+  // Mahnung, der Zustellung oder am Verfalltag liegt vor dem ersten Zinstag und wirkt von Beginn an.
+  type Ev = { datum: Date; am: Date } & ({ typ: 'teilzahlung'; betrag: number } | { typ: 'satzaenderung'; satz: number });
   const events: Ev[] = [];
   (input.ereignisse ?? []).forEach((e) => {
     const d = parseISO(e.datum);
-    if (differenceInCalendarDays(d, ersterZinstag) < 0 || differenceInCalendarDays(stichtag, d) < 0) {
-      warnungen.push(`Ereignis vom ${fmt(d)} liegt ausserhalb des Zeitraums (${fmt(ersterZinstag)}–${fmt(stichtag)}) und wird ignoriert.`);
+    if (differenceInCalendarDays(d, eingabeBeginn) < 0 || differenceInCalendarDays(stichtag, d) < 0) {
+      warnungen.push(`Ereignis vom ${fmt(d)} liegt ausserhalb des Zeitraums (${fmt(eingabeBeginn)}–${fmt(stichtag)}) und wird ignoriert.`);
       return;
     }
+    const datum = d < ersterZinstag ? ersterZinstag : d;
     events.push(e.typ === 'teilzahlung'
-      ? { datum: d, iso: e.datum, typ: 'teilzahlung', betrag: e.betrag }
-      : { datum: d, iso: e.datum, typ: 'satzaenderung', satz: e.satz });
+      ? { datum, am: d, typ: 'teilzahlung', betrag: e.betrag }
+      : { datum, am: d, typ: 'satzaenderung', satz: e.satz });
   });
-  events.sort((a, b) => a.datum.getTime() - b.datum.getTime());
+  events.sort((a, b) => a.am.getTime() - b.am.getTime());
 
   // Grenzpunkte = Event-Daten + Stichtag (in Reihenfolge)
   const grenzen: Date[] = [];
@@ -221,6 +270,7 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
   grenzen.sort((a, b) => a.getTime() - b.getTime());
 
   // ── Timeline ablaufen (Zinseszinsverbot: aufgelaufeneZinsen werden NIE verzinst) ──
+  // Kapital und Zinsen laufen UNGERUNDET mit; gerundet wird erst das Ergebnis (RV-80).
   let kapital = input.kapital;
   let satz = startSatz;
   let aufgelaufeneZinsen = 0;
@@ -232,10 +282,10 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
   for (const g of grenzen) {
     const { tage, basis } = segmentTageBasis(methode, cursor, g);
     if (tage > 0 && kapital > 0) {
-      const zins = round2(kapital * (satz / 100) * (tage / basis));
-      segmente.push({ von: fmt(cursor), bis: fmt(g), tage, kapital: round2(kapital), satz, zins });
-      aufgelaufeneZinsen = round2(aufgelaufeneZinsen + zins);
-      zinsTotal = round2(zinsTotal + zins);
+      const zins = (kapital * satz * tage) / (100 * basis);
+      segmente.push({ von: fmt(cursor), bis: fmt(g), tage, kapital: round2(kapital), satz, zins: round2(zins) });
+      aufgelaufeneZinsen += zins;
+      zinsTotal += zins;
       rechenweg.push({
         beschreibung: `Periode ${fmt(cursor)} – ${fmt(g)} (${tage} Tage)`,
         zwischenergebnis: `CHF ${formatCHF(kapital)} × ${satz} % × ${tage}/${basis} = CHF ${formatCHF(zins)} (${METHODE_LABEL[methode]}).`,
@@ -245,17 +295,19 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
     // Ereignisse an diesem Grenzpunkt anwenden (Teilzahlung zuerst, dann Satzänderung)
     const evHier = events.filter((e) => +e.datum === +g);
     for (const e of evHier.filter((e) => e.typ === 'teilzahlung') as Extract<Ev, { typ: 'teilzahlung' }>[]) {
-      const tilgtZins = Math.min(e.betrag, aufgelaufeneZinsen);
-      const restKapital = round2(e.betrag - tilgtZins);
-      const kapitalVor = kapital;
-      aufgelaufeneZinsen = round2(aufgelaufeneZinsen - tilgtZins);
-      zinsGetilgt = round2(zinsGetilgt + tilgtZins);
-      kapital = round2(Math.max(0, kapital - restKapital));
-      if (restKapital > kapitalVor) warnungen.push(`Teilzahlung vom ${fmt(g)} übersteigt die Restschuld; der Überschuss bleibt unberücksichtigt.`);
+      // Bezahlt werden kann nur auf den Rappen genau: wer die gerundete Schuld zahlt, tilgt sie ganz.
+      const schuld = round2(kapital + aufgelaufeneZinsen);
+      const volltilgung = round2(e.betrag) >= schuld;
+      const tilgtZins = volltilgung ? aufgelaufeneZinsen : Math.min(e.betrag, aufgelaufeneZinsen);
+      const tilgtKapital = volltilgung ? kapital : e.betrag - tilgtZins;
+      aufgelaufeneZinsen -= tilgtZins;
+      zinsGetilgt += tilgtZins;
+      kapital -= tilgtKapital;
+      if (round2(e.betrag) > schuld) warnungen.push(`Teilzahlung vom ${fmt(e.am)} übersteigt die Restschuld; der Überschuss bleibt unberücksichtigt.`);
       rechenweg.push({
-        beschreibung: `Teilzahlung CHF ${formatCHF(e.betrag)} am ${fmt(g)} (Art. 85 OR)`,
+        beschreibung: `Teilzahlung CHF ${formatCHF(e.betrag)} am ${fmt(e.am)} (Art. 85 OR)`,
         zwischenergebnis:
-          `Anrechnung zuerst auf aufgelaufene Zinsen (CHF ${formatCHF(tilgtZins)}), dann auf das Kapital (CHF ${formatCHF(Math.min(restKapital, kapitalVor))}). ` +
+          `Anrechnung zuerst auf aufgelaufene Zinsen (CHF ${formatCHF(tilgtZins)}), dann auf das Kapital (CHF ${formatCHF(tilgtKapital)}). ` +
           `Restkapital neu: CHF ${formatCHF(kapital)}. Aufgelaufene Zinsen werden nicht verzinst (Art. 105 Abs. 3 OR).`,
         normen: [N_85, N_105_3],
         rechtsprechung: [rechtsprechung('BGer_4A_514_2007')],
@@ -264,7 +316,7 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
     for (const e of evHier.filter((e) => e.typ === 'satzaenderung') as Extract<Ev, { typ: 'satzaenderung' }>[]) {
       satz = e.satz;
       rechenweg.push({
-        beschreibung: `Zinssatz-Änderung ab ${fmt(g)}`,
+        beschreibung: `Zinssatz-Änderung ab ${fmt(e.am)}`,
         zwischenergebnis: `Neuer Verzugszinssatz: ${satz} %.`,
         normen: [N_104_1],
       });
@@ -273,8 +325,12 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
     if (kapital <= 0 && aufgelaufeneZinsen <= 0) break;
   }
 
-  const zinsOffen = aufgelaufeneZinsen;
-  const kapitalOffen = kapital;
+  // Rundung auf den Rappen, einmal am Schluss. Der offene Zins ist die Differenz der
+  // gerundeten Werte, damit Kapital + offener Zins = Total und getilgt + offen = gesamt aufgehen.
+  zinsTotal = round2(zinsTotal);
+  zinsGetilgt = round2(zinsGetilgt);
+  const zinsOffen = round2(zinsTotal - zinsGetilgt);
+  const kapitalOffen = round2(kapital);
   const totalOffen = round2(kapitalOffen + zinsOffen);
   // B8-Fix 6.6.2026: tageTotal = Summe der tatsächlich verzinsten Segment-Tage.
   // Vorher wurde die volle Spanne ersterZinstag–Stichtag gemeldet, auch wenn das
@@ -303,7 +359,9 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
     // Präjudizien-Abgleich-Fix 10.6.2026 (NIEDRIG, Geltungsbereich):
     'Dieser Rechner gilt für privatrechtliche Geldforderungen; für öffentlich-rechtliche Forderungen gilt der 5-%-Satz von Art. 104 Abs. 1 OR nicht ohne Weiteres (marktangepasster Satz; Sozialversicherung nur bei gesetzlicher Grundlage).',
   );
-  if (grund === 'vertraglich') warnungen.push('Höherer vertraglicher Zinssatz (Art. 104 Abs. 2 OR): Beweislast für die Vereinbarung beim Gläubiger.');
+  if (grund === 'vertraglich') warnungen.push(vertraglichUnterGesetzlich
+    ? 'Vertraglicher Zinssatz unter 5 %: Er gilt nur, wenn er auch für den Verzug vereinbart ist (Art. 104 Abs. 1 OR).'
+    : 'Höherer vertraglicher Zinssatz (Art. 104 Abs. 2 OR): Beweislast für die Vereinbarung beim Gläubiger.');
   if (grund === 'kaufmaennisch') warnungen.push('Art. 104 Abs. 3 OR gilt nur im objektiv kaufmännischen Verkehr; der Privatdiskontsatz am Zahlungsort ist nachzuweisen.');
   // Präjudizien-Abgleich-Fix 10.6.2026 (MITTEL): Abs. 3 greift nur, SOWEIT der
   // Diskonto 5 % übersteigt — ein kaufmännischer Satz ≤ 5 % unterschritte still
@@ -313,10 +371,14 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
     `Der eingegebene kaufmännische Satz von ${startSatz} % übersteigt 5 % nicht: Art. 104 Abs. 3 OR greift nur, soweit der übliche Bankdiskonto 5 % übersteigt – Abs. 1 garantiert dem Gläubiger mindestens 5 %. Das Ergebnis unterschreitet das gesetzliche Minimum; Satzwahl prüfen.`,
   );
   if (grund === 'gesetzlich' && startSatz !== 5) warnungen.push('Art. 104 Abs. 1 OR ist dispositiv; ein abweichender Satz bedarf einer Grundlage (Vereinbarung/Reglement/Sondergesetz).');
-  if (input.rueckstaendigeZinsforderung) warnungen.push('Rückständige Zins-/Rentenforderung: Verzugszinsen laufen erst ab Anhebung der Betreibung oder gerichtlichen Klage (Art. 105 Abs. 1 OR) – der Verzugsbeginn sollte diesem Datum entsprechen.');
+  if (rueckstand) warnungen.push(
+    'Zinsen, Renten (auch familienrechtliche Unterhaltsbeiträge) und geschenkte Summen: Massgebend ist der Tag, an dem das Betreibungsbegehren gestellt (Postaufgabe) oder die Klage erhoben wurde, nicht die Zustellung (Art. 105 Abs. 1 OR; BGE 145 III 345 E. 4.4). Der eingegebene Betrag darf nur enthalten, was an diesem Tag bereits fällig war.',
+    'Auf Verzugszinsen selbst fällt nie Verzugszins an (Art. 105 Abs. 3 OR). Eine abweichende Vereinbarung wird nach den Grundsätzen über die Konventionalstrafe beurteilt (Art. 105 Abs. 2 OR); der Rechner bildet sie nicht ab.',
+  );
 
   annahmen.push(
-    'Erster Zinstag = Verzugsbeginn (Konvention: Anzahl Tage = Stichtag − erster Zinstag).',
+    `Erster Zinstag: ${fmt(ersterZinstag)}. Er wird mitgezählt, der Stichtag nicht (Anzahl Tage = Stichtag − erster Zinstag).`,
+    'Gerundet wird erst das Ergebnis, auf den Rappen; die gerundet angezeigten Beträge der einzelnen Perioden können in der Summe um Rappen davon abweichen.',
     'Geschuldeter Kapitalbetrag als Zinsbasis; aufgelaufene Zinsen werden separat geführt und nicht verzinst.',
   );
 
@@ -324,8 +386,12 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
     ? `Offener Verzugszins: CHF ${formatCHF(zinsOffen)}; offenes Kapital: CHF ${formatCHF(kapitalOffen)}; Total offen: CHF ${formatCHF(totalOffen)}. Aufgelaufener Verzugszins gesamt: CHF ${formatCHF(zinsTotal)}.`
     : `Verzugszins: CHF ${formatCHF(zinsTotal)} (${startSatz} % auf CHF ${formatCHF(input.kapital)} für ${tageTotal} Tage). Total inkl. Kapital: CHF ${formatCHF(totalOffen)}.`;
 
-  const normverweise = [N_104_1, N_104_2, N_104_3, N_102, N_85, N_105_3, N_106];
-  if (input.rueckstaendigeZinsforderung) normverweise.push(N_105_1);
+  const normverweise = [
+    N_104_1,
+    ...(grund === 'vertraglich' && !vertraglichUnterGesetzlich ? [N_104_2] : []),
+    ...(grund === 'kaufmaennisch' ? [N_104_3] : []),
+    N_102, N_85, ...(rueckstand ? [N_105_1] : []), N_105_3, N_106,
+  ];
 
   return {
     ergebnis: ergebnisText,

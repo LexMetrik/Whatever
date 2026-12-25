@@ -26,7 +26,7 @@ import {
 // Leistung nutzlos geworden / Fixgeschäft).
 //
 // Fachliche Festlegung (§5-Konsistenz mit lib/verzugszins.ts, beginnTyp
-// 'mahnung' = «Zins läuft ab Erhalt der Mahnung»): Der Brief erklärt den
+// 'mahnung' = «Zins läuft ab dem Folgetag des Eintreffens»): Der Brief erklärt den
 // Verzugseintritt AB ZUGANG ausdrücklich und macht damit klar, dass die
 // gesetzte Zahlungsfrist KEIN Zuwarten mit den Verzugsfolgen bedeutet —
 // ohne diese Klarstellung wird die Fristgewährung teilweise als Aufschub
@@ -211,7 +211,7 @@ export const MA_SCHEMA: VorlageSchema = {
       text: 'Ich mahne Sie hiermit. Mit dem Zugang dieser Mahnung befinden Sie sich in Verzug (Art. 102 Abs. 1 OR).',
       includeIf: { and: [{ feld: 'variante', eq: 'zahlung' }, { not: { feld: 'verfalltagVereinbart', eq: true } }] },
       norm: 'Art. 102 Abs. 1 OR',
-      begruendung: 'Verzugseintritt durch Mahnung bei fälliger Verbindlichkeit; der ausdrückliche Satz stellt klar, dass die Zahlungsfrist kein Zuwarten mit den Verzugsfolgen bedeutet (Konsistenz mit dem Verzugszins-Rechner: Zins ab Erhalt der Mahnung).' },
+      begruendung: 'Verzugseintritt durch Mahnung bei fälliger Verbindlichkeit; der ausdrückliche Satz stellt klar, dass die Zahlungsfrist kein Zuwarten mit den Verzugsfolgen bedeutet (Konsistenz mit dem Verzugszins-Rechner: Zins ab dem Folgetag des Eintreffens).' },
     { id: 'MA_verzug_verfalltag',
       text: 'Die Zahlung war auf den {{verfalltagFmt}} vereinbart. Sie befinden sich daher seit Ablauf dieses Tages in Verzug (Art. 102 Abs. 2 OR), ohne dass es einer Mahnung bedurft hätte.',
       includeIf: { and: [{ feld: 'variante', eq: 'zahlung' }, { feld: 'verfalltagVereinbart', eq: true }] },

@@ -61,7 +61,7 @@
   "/rechner/verzugszins": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Verzugszins\",\"fileBase\":\"Verzugszins\",\"domain\":\"verzugszins\",\"sha\":\"d38b6792bd6ad6fc\"}",
+      "PDF {\"title\":\"Verzugszins\",\"fileBase\":\"Verzugszins\",\"domain\":\"verzugszins\",\"sha\":\"149b6cb155859ef9\"}",
       "Teilen {\"query\":\"?c=10000&vb=2024-01-01&bt=mahnung&s=2025-01-01&z=5&sg=gesetzlich&m=act365&zf=0\"}"
     ],
     "zeilen": [
@@ -79,7 +79,7 @@
       "Ergebnis kopieren",
       "Hinweise / Vorbehalte (6)▸",
       "Rechenweg (5 Schritte)▸",
-      "Annahmen (2)▸",
+      "Annahmen (3)▸",
       "Absatz kopieren",
       "PDF-Rechenbericht",
       "Link teilen"
@@ -125,7 +125,7 @@
   "/rechner/inkasso-strecke": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Verzugszins\",\"fileBase\":\"Verzugszins\",\"domain\":\"verzugszins\",\"sha\":\"d38b6792bd6ad6fc\"}",
+      "PDF {\"title\":\"Verzugszins\",\"fileBase\":\"Verzugszins\",\"domain\":\"verzugszins\",\"sha\":\"149b6cb155859ef9\"}",
       "Teilen {\"query\":\"?c=10000&vb=2024-01-01&bt=mahnung&s=2025-01-01&z=5&sg=gesetzlich&m=act365&zf=0\"}"
     ],
     "zeilen": [
@@ -144,7 +144,7 @@
       "Ergebnis kopieren",
       "Hinweise / Vorbehalte (6)▸",
       "Rechenweg (5 Schritte)▸",
-      "Annahmen (2)▸",
+      "Annahmen (3)▸",
       "Absatz kopieren",
       "PDF-Rechenbericht",
       "Link teilen"
@@ -352,7 +352,7 @@
   "/rechner/teuerung": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"LIK-Teuerung\",\"fileBase\":\"Teuerungsrechner\",\"domain\":\"teuerung\",\"sha\":\"5081e2feeab9a738\"}",
+      "PDF {\"title\":\"LIK-Teuerung\",\"fileBase\":\"Teuerungsrechner\",\"domain\":\"teuerung\",\"sha\":\"3c0dfc647ba3d6e0\"}",
       "Teilen {\"query\":\"?m=generisch&b=1000&v=2022-12&bi=2026-09\"}"
     ],
     "zeilen": [
@@ -366,7 +366,7 @@
       "UnterhaltsbeitragArt. 286 / 128 ZGB – Index gemäss Urteil",
       "Ergebnis kopieren",
       "Rechenweg (4 Schritte)▸",
-      "Annahmen (2)▸",
+      "Annahmen (3)▸",
       "Absatz kopieren",
       "PDF-Rechenbericht",
       "Link teilen"

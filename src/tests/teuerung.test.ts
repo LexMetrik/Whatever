@@ -65,7 +65,7 @@ describe('Teuerungsrechner – Berechnung', () => {
   });
 
   it('Validierung: Zukunftsmonat, vertauschte Monate, Betrag 0', () => {
-    expect(() => berechneTeuerung({ modus: 'generisch', betrag: 100, vonMonat: '2025-01', bisMonat: '2099-01' })).toThrow(/noch nicht publiziert/);
+    expect(() => berechneTeuerung({ modus: 'generisch', betrag: 100, vonMonat: '2025-01', bisMonat: '2099-01' })).toThrow(/hier noch nicht hinterlegt/);
     expect(() => berechneTeuerung({ modus: 'generisch', betrag: 100, vonMonat: '2025-01', bisMonat: '2024-01' })).toThrow(/vor dem Zielmonat/);
     expect(() => berechneTeuerung({ modus: 'generisch', betrag: 0, vonMonat: '2024-01', bisMonat: '2025-01' })).toThrow(/grösser als 0/);
     expect(() => berechneTeuerung({ modus: 'generisch', betrag: 100, vonMonat: '1950-01', bisMonat: '2025-01' })).toThrow(/ab September 1966/);
@@ -78,5 +78,46 @@ describe('Teuerungsrechner – Berechnung', () => {
     const r2020 = indexWert('2020-12', '2024-06')! / indexWert('2020-12', '2021-06')!;
     const r2005 = indexWert('2005-12', '2024-06')! / indexWert('2005-12', '2021-06')!;
     expect(Math.abs(r2020 - r2005)).toBeLessThan(0.002); // gerundete Reihen: ±0.1-Punkt-Effekt
+  });
+});
+
+// ─── Teuerung nach Norm (RECHTSLOGIK 25.12.2026; FB RV-29: B3-06, AV-03) ──
+describe('Indexmiete: höchstens die Zunahme des Landesindexes (Art. 17 Abs. 1 VMWG)', () => {
+  const miete = (betrag: number, vonMonat: string, bisMonat: string, rundung?: '0.01' | '0.05' | '1') =>
+    berechneTeuerung({ modus: 'indexmiete', betrag, vonMonat, bisMonat, rundung });
+
+  // Index 100.0 → 108.2 (Basis Dez 2020): 1'234 × 108.2 ÷ 100.0 = 1'335.188
+  it.each([[undefined, 1335.15], ['0.05', 1335.15], ['0.01', 1335.18], ['1', 1335]] as const)(
+    'Rundung %s: abgerundet, nie über 1335.188', (rundung, soll) => {
+      expect(indexWert('2020-12', '2026-07')).toBe(108.2);
+      const r = miete(1234, '2020-12', '2026-07', rundung);
+      expect(r.betragNeu).toBe(soll);
+      expect(r.rechenweg.at(-1)!.beschreibung).toContain('abgerundet auf');
+    });
+
+  it('ein aufgehender Betrag bleibt stehen (2000 × 1.082 = 2164.00)', () => {
+    expect(miete(2000, '2020-12', '2026-07').betragNeu).toBe(2164);
+  });
+
+  it('Senkung (Art. 17 Abs. 2 VMWG): die volle Senkung wird weitergegeben', () => {
+    // Index 107.5 → 106.9: 2'000 × 106.9 ÷ 107.5 = 1988.837 → 1988.80 (kaufmännisch 1988.85)
+    expect(miete(2000, '2025-04', '2025-12').betragNeu).toBe(1988.8);
+  });
+
+  it('ohne Zunahme des Indexes bleibt der Mietzins gleich, auch wenn er nicht auf 5 Rappen lautet', () => {
+    // Dezember 2024 und Dezember 2025: je 106.9 Punkte
+    expect(miete(1234.57, '2024-12', '2025-12').betragNeu).toBe(1234.57);
+  });
+
+  it('die übrigen Modi runden weiter kaufmännisch', () => {
+    expect(berechneTeuerung({ modus: 'unterhalt', betrag: 1234, vonMonat: '2020-12', bisMonat: '2026-07' }).betragNeu).toBe(1335.2);
+  });
+});
+
+describe('Offenlegung der Prozentzahl und der hinterlegten Reihe', () => {
+  it('Prozent beruht auf gerundeten Indexständen (Aug 2022 → Aug 2023: 1.5 % statt amtlich 1.6 %)', () => {
+    const r = berechneTeuerung({ modus: 'generisch', betrag: 1000, vonMonat: '2022-08', bisMonat: '2023-08' });
+    expect(r.prozent).toBe(1.5);
+    expect(r.annahmen.join(' ')).toContain('kann davon um 0.1 Prozentpunkte abweichen');
   });
 });
