@@ -49,9 +49,12 @@ describe('ZPO-Stillstand ohne Rundendeckel (Art. 145/146 ZPO, RV-166)', () => {
     }
   });
 
+  // Seit 25.12.2026 ist bei Jahresfristen das Ende ohne Stillstandstage ausgewiesen
+  // (umstritten); das hier geprüfte Ende mit Stillstand steht im Hinweis.
   it('SchKG-Fristenrechner, Modus ZPO-Stillstand, 20 Jahre', () => {
     const r = berechneSchkgFrist({ ereignis: '2026-01-15', einheit: 'jahre', laenge: 20, modus: 'zpo_stillstand', fristnatur: 'frist', kanton: 'ZH' });
-    expect(r.diesAdQuemISO).toBe(formatISO(zaehle(start, bisNaiv(addYears(start, 20)), 'schkg')));
+    expect(r.diesAdQuem).toBe('15.01.2046');
+    expect(r.warnungen.join(' ')).toContain(formatDatum(zaehle(start, bisNaiv(addYears(start, 20)), 'schkg')));
   });
 });
 

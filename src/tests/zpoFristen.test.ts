@@ -68,11 +68,13 @@ describe('ZPO-Fristenrechner (Art. 142–147 ZPO)', () => {
     expect(berechneFrist(base({ ereignis: '2024-08-01', einheit: 'monate', laenge: 3, verfahren: 'ordentlich' })).diesAdQuem).toBe('15.11.2024');
   });
 
-  // T8b – Ereignis im Weihnachtsstillstand → dies a quo 2.1.
+  // T8b – Ereignis im Weihnachtsstillstand → Fristbeginn 3.1. (Art. 146 Abs. 1 ZPO; RV-63-Nachzug,
+  // vorher letzter Stillstandstag 2.1.); Ende unverändert, BGE 138 III 610 E. 2.8 offengelegt.
   it('T8b: 3 Monate, Ereignis im Weihnachtsstillstand → 2.4.', () => {
     const r = berechneFrist(base({ ereignis: '2024-12-25', einheit: 'monate', laenge: 3, verfahren: 'ordentlich' }));
-    expect(r.diesAQuo).toBe('02.01.2025');
+    expect(r.diesAQuo).toBe('03.01.2025');
     expect(r.diesAdQuem).toBe('02.04.2025');
+    expect(r.warnungen.find((w) => w.includes('BGE 138 III 610'))).toContain('03.04.2025');
   });
 
   // T9 – Dauer der Stillstandsperioden
