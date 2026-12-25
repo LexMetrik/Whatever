@@ -65,6 +65,8 @@ export interface KantonalerTarif {
   /** true = der Tarifbetrag enthält die MwSt bereits (kein zusätzlicher
    *  MwSt-Aufschlag auf die Parteientschädigung — verhindert Doppelzählung). */
   mwstInbegriffen?: boolean;
+  /** Norm dazu, wenn sie nicht in `artikel` steht (SZ: § 2 Abs. 2 GebT). */
+  mwstNorm?: string;
   /** I4 — Bemessungskriterien: wonach die Behörde die konkrete Gebühr / das
    *  Honorar INNERHALB des Rahmens festsetzt. Aufzählung der Faktoren aus der
    *  kantonalen Bemessungsnorm (§7, wörtlich belegt in
