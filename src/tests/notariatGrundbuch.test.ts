@@ -74,9 +74,10 @@ describe('Notariat/Grundbuch — amtliche Stützstellen bei Kaufpreis CHF 1 Mio'
     expect(det(h('NE'))).toBe(33000);   // 3,3 %
     expect(det(h('VS'))).toBe(13000);   // pauschal-stufig 1,3 %
     expect(det(h('JU'))).toBe(25000);   // 2,5 % bis 1 Mio
-    // keine Handänderungssteuer → nicht bezifferbar
+    // Fachänderung 25.12.2026: keine Handänderungssteuer → CHF 0 (vorher fälschlich «nicht bezifferbar»)
     for (const k of ['ZH', 'UR', 'SZ', 'GL', 'ZG', 'SH', 'AG', 'TI'] as const) { // SZ: SRSZ 172.500 per 1.1.2009 aufgehoben
-      expect(h(k).ergebnis.deterministisch, k).toBe(false);
+      expect(det(h(k)), k).toBe(0);
+      expect(ngPostenText(h(k)), k).toBe('CHF 0');
     }
   });
 
@@ -102,7 +103,7 @@ describe('Notariat/Grundbuch — Ehrlichkeit & Robustheit', () => {
     for (const k of KANTONE) {
       for (const tarif of [NOTARIAT[k], GRUNDBUCH[k], GRUNDPFAND[k], HANDAENDERUNGSSTEUER[k]]) {
         expect(tarif, k).toBeDefined();
-        const ok = tarif.quelleUrl.startsWith('https://') || tarif.regel.typ === 'formel_extern';
+        const ok = tarif.quelleUrl.startsWith('https://') || tarif.regel.typ === 'formel_extern' || tarif.erlassNr === '—';
         expect(ok, `${k} ${tarif.erlassNr}`).toBe(true);
         expect(tarif.verifiziert).not.toBe('geprüft' as never);
       }
@@ -359,6 +360,17 @@ describe('Handänderungssteuer — Rundung und Mindestbeträge', () => {
       const e = berechneNotariatGrundbuch({ kanton: 'GR', kaufpreisCHF: w, mitHandaenderungssteuer: true }).handaenderungssteuer!.ergebnis;
       expect(e).toMatchObject({ deterministisch: false, vonChf: 0, bisChf: bis });
     }
+  });
+  it('Kantone ohne Steuer: Das Total mit Steuer ist gleich den Gebühren', () => {
+    const r = (kanton: KantonCode) => berechneNotariatGrundbuch({ kanton, kaufpreisCHF: 1_000_000, mitHandaenderungssteuer: true });
+    const soll = { ZH: 2000 /* 1000 + 1000 */, SZ: 963 /* 20 × 45 + 63 */, TI: 14_875 /* 1250 + 1000 + 875 + 750 + 11’000 */ } as const;
+    for (const k of ['ZH', 'SZ', 'TI'] as const) {
+      expect(r(k).gesamtGebuehren, k).toEqual({ vonChf: soll[k], bisChf: soll[k] });
+      expect(r(k).gesamtMitSteuer, k).toEqual({ vonChf: soll[k], bisChf: soll[k] });
+      expect(notariatGrundbuchBericht(r(k)).ergebnis, k).not.toContain('nicht beziffert');
+    }
+    expect(r('ZG').gesamtMitSteuer).toEqual({ vonChf: 500, bisChf: 10_000 }); // 300–4000 + 200–6000
+    expect(r('UR').gesamtMitSteuer).toBeNull(); // Notariat ohne amtlichen Tarif
   });
   it('NE Grundbuch: Höchstbetrag 40’000 auch im Kostenbild (LERF Art. 9 al. 2 und Art. 10)', () => {
     const r = berechneNotariatGrundbuch({ kanton: 'NE', kaufpreisCHF: 250_000_000, mitGrundpfand: true });

@@ -55,7 +55,13 @@ export interface NgQuelle {
 export interface NgPosten {
   ergebnis: TarifErgebnis;
   quelle: NgQuelle;
+  /** Grund, weshalb kein Betrag ausgewiesen ist (Anzeige statt «nach Vereinbarung/Aufwand»). */
+  ohneBetrag?: 'Betrag eingeben' | 'andere Bemessungsbasis';
 }
+
+/** Posten eines bekannten Tarifs, der mit den Eingaben nicht beziffert werden kann. */
+export const postenOhneBetrag = (q: NgQuelle, grund: NonNullable<NgPosten['ohneBetrag']>): NgPosten =>
+  ({ ergebnis: { deterministisch: false, hinweis: grund }, quelle: q, ohneBetrag: grund });
 
 export interface NotariatGrundbuchEingabe {
   kanton: KantonCode;
@@ -199,6 +205,7 @@ export function notariatGrundbuchBericht(e: NotariatGrundbuchErgebnis): Berechnu
 
 /** Anzeige-Hilfe: ein Posten als kurzer Text (Betrag, Spanne oder «nach Vereinbarung»). */
 export function ngPostenText(p: NgPosten): string {
+  if (p.ohneBetrag) return p.ohneBetrag;
   const e = p.ergebnis;
   const chf = chfBedingt; // Rappen, wo sie anfallen (RV-98)
   if (e.deterministisch) return chf(e.betragChf);

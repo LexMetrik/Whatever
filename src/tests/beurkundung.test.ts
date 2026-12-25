@@ -1,7 +1,7 @@
 // ─── Allgemeine Beurkundungskosten-Engine (Geschäftsart-Dimension) ──────────
 import { describe, expect, it } from 'vitest';
-import { berechneBeurkundung, vergleichBeurkundung, tarifFuer, istWertbasiert } from '../lib/beurkundung';
-import { berechneNotariatGrundbuch } from '../lib/notariatGrundbuch';
+import { berechneBeurkundung, vergleichBeurkundung, tarifFuer, istWertbasiert, wertFeld } from '../lib/beurkundung';
+import { berechneNotariatGrundbuch, ngPostenText } from '../lib/notariatGrundbuch';
 import { notariatsGebuehrGruendung } from '../lib/notariatsgebuehrenGruendung';
 import { GESCHAEFTSART_IDS, geschaeftsart } from '../data/tarif/beurkundung-typen';
 import { KANTONE, type KantonCode, type KantonalerTarif } from '../data/tarif/typen';
@@ -63,6 +63,35 @@ describe('Beurkundung — Ehrlichkeit & Robustheit (§8)', () => {
   it('Geschäftswert negativ wirft, 0 ok', () => {
     expect(() => berechneBeurkundung({ geschaeftsart: 'grundstueckkauf', kanton: 'ZH', geschaeftswertCHF: -1 })).toThrow();
     expect(() => berechneBeurkundung({ geschaeftsart: 'grundstueckkauf', kanton: 'ZH', geschaeftswertCHF: 0 })).not.toThrow();
+  });
+});
+
+describe('Beurkundung — Bemessungsbasis und fehlender Wert', () => {
+  const text = (art: Parameters<typeof vergleichBeurkundung>[0], kanton: KantonCode, wert?: number, basis?: KantonCode) =>
+    ngPostenText(vergleichBeurkundung(art, wert, basis).find((r) => r.kanton === kanton)!.posten!);
+  it('TI Baurecht (RL 952.300 Art. 3 lit. h) und JU Verpfründung (RSJU 189.61 Art. 12 al. 2) tragen ein eigenes Wertfeld', () => {
+    expect(wertFeld('baurecht', 'TI').wertLabel).toBe('Amtliche Schätzung des Grundstücks (CHF)');
+    expect(wertFeld('verpfruendung', 'JU').wertLabel).toBe('Wert aller Einkünfte der begünstigten Person (CHF)');
+    expect(wertFeld('baurecht', 'ZH').wertLabel).toBe('Wert des Baurechts (CHF)');
+  });
+  it('Vergleich: Kantone mit anderer Basis als der gewählte bleiben unbeziffert', () => {
+    // TI: Hälfte von 1 Mio = 500’000 → 250’000 × 5 ‰ + 250’000 × 4 ‰ = 2250
+    expect(text('baurecht', 'TI', 1_000_000, 'TI')).toBe("CHF 2'250");
+    expect(text('baurecht', 'ZH', 1_000_000, 'TI')).toBe('andere Bemessungsbasis');
+    expect(text('baurecht', 'BE', 1_000_000, 'TI')).toBe("CHF 715 – CHF 30'825"); // Rahmen, ohne Wert
+    expect(text('baurecht', 'ZH', 1_000_000, 'ZH')).toBe("CHF 1'000");
+    expect(text('baurecht', 'TI', 1_000_000, 'ZH')).toBe('andere Bemessungsbasis');
+    expect(text('verpfruendung', 'JU', 150_000, 'JU')).toBe('CHF 400'); // 100’000 × 3 ‰ + 50’000 × 2 ‰
+    expect(text('verpfruendung', 'JU', 150_000, 'ZH')).toBe('andere Bemessungsbasis');
+  });
+  it('Wertabhängige Tarife zeigen ohne Betrag keinen Mindestbetrag', () => {
+    for (const art of GESCHAEFTSART_IDS) {
+      for (const r of vergleichBeurkundung(art).filter((x) => x.posten && istWertbasiert(art, x.kanton))) {
+        expect(r.posten!.ohneBetrag, `${art} ${r.kanton}`).toBeDefined();
+      }
+    }
+    expect(text('testament', 'JU')).toBe('Betrag eingeben'); // vorher CHF 200
+    expect(text('testament', 'JU', 150_000)).toBe('CHF 400');
   });
 });
 

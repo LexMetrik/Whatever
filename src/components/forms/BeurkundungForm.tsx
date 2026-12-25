@@ -13,7 +13,7 @@ import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
 import { NotariatGrundbuchForm } from './NotariatGrundbuchForm';
 import { GrundbuchEintragForm } from './GrundbuchEintragForm';
 import {
-  berechneBeurkundung, vergleichBeurkundung, beurkundungBericht, beurkundungSortwert, istWertbasiert,
+  berechneBeurkundung, vergleichBeurkundung, beurkundungBericht, beurkundungSortwert, istWertbasiert, wertFeld,
   type BeurkundungErgebnis,
 } from '../../lib/beurkundung';
 import { ngPostenText, ergebnisSpanne } from '../../lib/notariatGrundbuch';
@@ -100,6 +100,10 @@ function AllgemeineBeurkundung({ art, startKanton, startWert, startAusgabe }: { 
   // Ob ein Wertfeld nötig ist, entscheidet der für (Art, Kanton) aufgelöste
   // Tarif (dieselbe Art kann je Kanton wertbasiert oder fix sein).
   const wertNoetig = istWertbasiert(art, kanton);
+  // Im Vergleich ist das Feld auch bei Fixtarif nötig, sobald ein anderer Kanton nach dem Wert rechnet.
+  const wertSichtbar = wertNoetig || (vergleich && KANTONE.some((k) => istWertbasiert(art, k)));
+  const { wertLabel, wertHinweis } = wertFeld(art, kanton);
+  const basisName = wertLabel === def.wertLabel ? 'Geschäftswert' : `«${wertLabel?.replace(' (CHF)', '')}»`;
   const geschaeftswert = zahl(wert);
   // RL-34: Emissionsabgabe hängt nicht am Kantonstarif (Bund, StG) → eigenes Feld, auch bei Fixtarif/offenem Tarif.
   const emissionNoetig = brauchtEmissionsabgabe(art);
@@ -113,8 +117,8 @@ function AllgemeineBeurkundung({ art, startKanton, startWert, startAusgabe }: { 
     [art, kanton, geschaeftswert, bereit],
   );
   const vergleichsListe = useMemo(
-    () => (vergleich && bereit) ? vergleichBeurkundung(art, geschaeftswert) : null,
-    [vergleich, art, geschaeftswert, bereit],
+    () => (vergleich && bereit) ? vergleichBeurkundung(art, geschaeftswert, kanton) : null,
+    [vergleich, art, geschaeftswert, kanton, bereit],
   );
 
   // Weitere Transaktionskosten (MwSt je Kanton · HReg-Gebühr · Emissionsabgabe).
@@ -138,13 +142,13 @@ function AllgemeineBeurkundung({ art, startKanton, startWert, startAusgabe }: { 
     return {
       aktenzeichen: aktenzeichen.trim() || undefined,
       title: `Beurkundungskosten – ${def.label}`,
-      rechtsgrundlage: `${KANTON_NAMEN[kanton]}${wertNoetig && geschaeftswert ? ` · Geschäftswert ${chf(geschaeftswert)}` : ''}`,
+      rechtsgrundlage: `${KANTON_NAMEN[kanton]}${wertNoetig && geschaeftswert ? ` · ${basisName} ${chf(geschaeftswert)}` : ''}`,
       domain: 'notariat-grundbuch',
       fileBase: 'Beurkundungskosten',
       inputs: {
         'Geschäftsart': def.label,
         'Kanton': `${kanton} — ${KANTON_NAMEN[kanton]}`,
-        ...(wertNoetig ? { [def.wertLabel ?? 'Geschäftswert']: geschaeftswert ? chf(geschaeftswert) : '–' } : {}),
+        ...(wertNoetig ? { [wertLabel ?? 'Geschäftswert']: geschaeftswert ? chf(geschaeftswert) : '–' } : {}),
         ...(ausgabebetrag !== undefined ? { 'Ausgabebetrag inkl. Agio (Emissionsabgabe)': chf(ausgabebetrag) } : {}),
         ...Object.fromEntries((zusatz?.posten ?? []).map((p) => [p.label, p.von === p.bis ? chf(p.von) : `${chf(p.von)} – ${chf(p.bis)}`])),
         ...(zusatz?.mwstHinweis ? { 'MwSt-Behandlung': zusatz.mwstHinweis } : {}),
@@ -153,7 +157,7 @@ function AllgemeineBeurkundung({ art, startKanton, startWert, startAusgabe }: { 
       sections: [{ titel: 'Beurkundungsgebühr', ergebnis: beurkundungBericht(ergebnis) }],
       disclaimer: DISCLAIMER,
     };
-  }, [ergebnis, aktenzeichen, kanton, geschaeftswert, ausgabebetrag, def, wertNoetig, zusatz, total]);
+  }, [ergebnis, aktenzeichen, kanton, geschaeftswert, ausgabebetrag, def, wertNoetig, wertLabel, basisName, zusatz, total]);
 
   return (
     <div className="space-y-4">
@@ -164,8 +168,8 @@ function AllgemeineBeurkundung({ art, startKanton, startWert, startAusgabe }: { 
             {KANTONE.map((k) => <option key={k} value={k}>{k} — {KANTON_NAMEN[k]}</option>)}
           </select>
         </Field>
-        {wertNoetig && (
-          <Field label={def.wertLabel ?? 'Geschäftswert (CHF)'} hint={def.wertHinweis}>
+        {wertSichtbar && (
+          <Field label={wertLabel ?? 'Geschäftswert (CHF)'} hint={wertHinweis}>
             <BetragsFeld value={wert} onChange={setWert} className={inputCls} placeholder="z. B. 1'000'000" />
           </Field>
         )}
@@ -229,7 +233,7 @@ function AllgemeineBeurkundung({ art, startKanton, startWert, startAusgabe }: { 
               <table className="w-full min-w-[26rem] text-body-s border-collapse">
                 <caption className="text-xs text-ink-500 text-left mb-2">
                   Interkantonaler Vergleich – Beurkundungsgebühr {def.label}
-                  {wertNoetig && geschaeftswert ? ` bei Geschäftswert ${chf(geschaeftswert)}` : ''}, aufsteigend (günstigste zuoberst; nicht bezifferbare/offene Tarife zuunterst).
+                  {wertSichtbar && geschaeftswert ? ` bei ${basisName} ${chf(geschaeftswert)}` : ''}, aufsteigend (günstigste zuoberst; nicht bezifferbare/offene Tarife zuunterst).
                 </caption>
                 <thead>
                   <tr className="lc-overline border-b border-line">

@@ -1,7 +1,7 @@
 // ─── Grundbuchgebühren-Engine (Eintragungsart-Dimension) ────────────────────
 import { describe, expect, it } from 'vitest';
-import { berechneGrundbuchgebuehr, vergleichGrundbuchgebuehr, tarifFuerGb } from '../lib/grundbuchgebuehren';
-import { berechneNotariatGrundbuch } from '../lib/notariatGrundbuch';
+import { berechneGrundbuchgebuehr, vergleichGrundbuchgebuehr, tarifFuerGb, istWertbasiertGb, gbSortwert } from '../lib/grundbuchgebuehren';
+import { berechneNotariatGrundbuch, ngPostenText } from '../lib/notariatGrundbuch';
 import { GB_EINTRAGSART_IDS, gbEintragsart } from '../data/tarif/grundbuch-typen';
 import { KANTONE, type KantonCode } from '../data/tarif/typen';
 
@@ -49,6 +49,21 @@ describe('Grundbuch — Ehrlichkeit & Robustheit (§8)', () => {
         expect(vergleichGrundbuchgebuehr(art, bem === 'wert' ? wert : undefined), `${art} ${wert}`).toHaveLength(26);
       }
     }
+  });
+});
+
+describe('Grundbuch — Wert fehlt', () => {
+  it('wertabhängige Tarife zeigen ohne Betrag keinen Mindestbetrag, feste Tarife bleiben beziffert', () => {
+    for (const art of GB_EINTRAGSART_IDS) {
+      for (const r of vergleichGrundbuchgebuehr(art).filter((x) => x.posten && istWertbasiertGb(art, x.kanton))) {
+        expect(ngPostenText(r.posten!), `${art} ${r.kanton}`).toBe('Betrag eingeben');
+        expect(gbSortwert(r), `${art} ${r.kanton}`).toBe(Number.POSITIVE_INFINITY);
+      }
+    }
+    const ne = (wertCHF?: number) => ngPostenText(berechneGrundbuchgebuehr({ eintragsart: 'baurecht', kanton: 'NE', wertCHF }).posten!);
+    expect(ne()).toBe('Betrag eingeben');        // vorher CHF 50
+    expect(ne(1_000_000)).toBe("CHF 1'360");     // 1200 + 160
+    expect(ngPostenText(berechneGrundbuchgebuehr({ eintragsart: 'dienstbarkeit', kanton: 'NE' }).posten!)).toBe('CHF 70');
   });
 });
 

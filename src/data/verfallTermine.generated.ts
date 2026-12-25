@@ -569,6 +569,14 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "rhythmus": "einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7)"
   },
   {
+    "label": "TI LTORF (RL 216.200) Art. 11 cpv. 1 — Grundbuchgebühr Eigentum",
+    "datum": "2027-01-01",
+    "quelle": "Tabelle",
+    "fundstelle": "`src/data/tarif/notariat-grundbuch.ts` (`GRUNDBUCH.TI`), `src/data/tarif/grundbuch.ts` (`eigentum_erbgang.TI`: ein Achtel, Art. 12)",
+    "wert": "bis 31.12.2026 11 ‰ / 13 ‰; ab 1.1.2027 12 ‰ bis CHF 2 Mio., 15 ‰ darüber (Achtel 1,5 ‰ / 1,875 ‰; Änderung vom 9.6.2026, BU 2026, 281, https://www3.ti.ch/CAN/fu/2026/BU_028.pdf S. 3, Abruf 25.12.2026; nur Art. 11 cpv. 1 geändert)",
+    "rhythmus": "einmalig: Sätze, Stand und Hinweise umstellen"
+  },
+  {
     "label": "ZH-Betreibungskreis-Reorganisation (56 → 34 oder 18 Kreise)",
     "datum": "2027-01-01",
     "quelle": "Tabelle",
