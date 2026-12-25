@@ -127,6 +127,9 @@ export interface PostenErgebnis {
   /** Tarif-Ergebnis (Betrag oder Rahmen), wenn nicht kostenlos. */
   ergebnis?: TarifErgebnis;
   quelle: TarifQuelle;
+  /** true = Parteientschädigung im vereinfachten Verfahren bei Streitwert über CHF 30 000
+   *  (Art. 243 ZPO); trägt den Ausschluss der Sicherheit (Art. 99 Abs. 3 lit. a ZPO). */
+  vereinfachtUeberGrenze?: true;
   /** Kurztext zum Rahmen für Übersichten ohne Tarifhinweis (Kantonsvergleich, Instanzenzug). */
   vermerk?: string;
 }
@@ -187,9 +190,32 @@ function gerichtskostenKostenlos(phase: Verfahrensphase, materie: Materie, strei
   }
 }
 
+/** Streitwertgrenze des vereinfachten Verfahrens (Art. 243 Abs. 1 ZPO). */
+const VEREINFACHT_GRENZE_CHF = 30_000;
+
 const pruefeStreitwert = (chf: number): void => {
   if (!Number.isFinite(chf) || chf < 0) throw new RangeError(`Streitwert muss eine Zahl ≥ 0 sein (erhalten: ${chf}).`);
 };
+
+/** Verfahren mit Vorschuss bis zur Höhe der gesamten Gerichtskosten (Art. 98 Abs. 2
+ *  lit. b–d ZPO); null = höchstens die Hälfte (Abs. 1). Lit. a (Art. 6 Abs. 4 lit. c,
+ *  Art. 8 ZPO) hängt an einer Parteivereinbarung und steht darum nur im Hinweis. */
+function vollerVorschuss(phase: Verfahrensphase, instanz: Instanz | undefined, verfahren: Verfahrensart): { name: string; lit: 'b' | 'c' | 'd' } | null {
+  if (phase === 'schlichtung') return { name: 'Schlichtungsverfahren', lit: 'b' };
+  if (instanz === 'rechtsmittel') return { name: 'Rechtsmittelverfahren', lit: 'd' };
+  if (verfahren === 'summarisch') return { name: 'summarisches Verfahren', lit: 'c' };
+  return null;
+}
+
+/** Vorschuss-Satz der Hinweisliste, je Verfahren (Art. 98 ZPO). */
+function vorschussHinweis(kostenlos: boolean, phase: Verfahrensphase, instanz: Instanz | undefined, verfahren: Verfahrensart, kanton: KantonCode): string {
+  if (kostenlos) return 'Kein Kostenvorschuss, weil keine Gerichtskosten anfallen (Art. 98 ZPO).';
+  const voll = vollerVorschuss(phase, instanz, verfahren);
+  if (voll?.lit === 'c') return 'Kostenvorschuss im summarischen Verfahren bis zur Höhe der gesamten mutmasslichen Gerichtskosten, bei vorsorglichen Massnahmen und familienrechtlichen Streitigkeiten nach Art. 271, 276, 302 und 305 ZPO höchstens bis zur Hälfte (Art. 98 Abs. 2 lit. c ZPO).';
+  if (voll) return `Kostenvorschuss im ${voll.name} bis zur Höhe der gesamten mutmasslichen Gerichtskosten (Art. 98 Abs. 2 lit. ${voll.lit} ZPO).`;
+  if (instanz === 'handelsgericht' && HANDELSGERICHT_KANTONE.includes(kanton)) return 'Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten; bis zur vollen Höhe, wenn die Parteien dem Handelsgericht nach Art. 6 Abs. 4 lit. c ZPO zugestimmt haben (Art. 98 Abs. 2 lit. a ZPO).';
+  return 'Kostenvorschuss in der Regel bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 ZPO).';
+}
 
 /** Prozesskosten für EINEN Kanton (Art. 95 ZPO: Gerichtskosten + Parteientschädigung). */
 export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErgebnis {
@@ -221,6 +247,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
         reduziert ? 'Reduzierter Ansatz nach Art. 65 Abs. 4 BGG (CHF 200–1000, streitwertunabhängig; lex specialis, gilt auch ohne Vermögensinteresse).'
           : nv ? 'Streitigkeit ohne Vermögensinteresse: Gerichtsgebühr nach Art. 65 Abs. 3 lit. a BGG (CHF 200–5000), streitwertunabhängig; die Parteientschädigung setzt das Gericht nach Ermessen fest.'
           : 'Gerichtsgebühr nach Streitwert (Art. 65 Abs. 3 lit. b BGG); Überschreitung bis zum Doppelten möglich (Abs. 5).',
+        ...(e.materie === 'behindertengleichstellung' ? ['Der reduzierte Ansatz gilt bei Behindertengleichstellung nur für Streitigkeiten nach Art. 7 und 8 BehiG (Art. 65 Abs. 4 lit. d BGG); sonst gilt der ordentliche Rahmen (Art. 65 Abs. 3 BGG).'] : []),
         'Kostenvorschuss in Höhe der mutmasslichen Gerichtskosten (Art. 62 BGG); unentgeltliche Rechtspflege Art. 64 BGG.',
       ],
     };
@@ -259,6 +286,10 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     ? { kostenlos: true, kostenlosGrund: 'Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung', quelle: quelle(peTarif) }
     : { kostenlos: false, ergebnis: auswertenTarif(peTarif.regel, e.streitwertCHF), quelle: quelle(peTarif) };
 
+  if (e.phase === 'entscheid' && verfahren === 'vereinfacht' && !nv && e.streitwertCHF > VEREINFACHT_GRENZE_CHF) {
+    parteientschaedigung = { ...parteientschaedigung, vereinfachtUeberGrenze: true };
+  }
+
   // Was im Rahmen schon steckt, darf der Standardsatz nicht verneinen (§8).
   const gkErhoeht = !gkFrei.kostenlos && e.phase === 'entscheid' && e.instanz !== 'rechtsmittel' && gkTarif.regel.typ === 'rahmen'
     && gkTarif.regel.streitwertFaktor !== undefined && e.streitwertCHF > 50000;
@@ -266,9 +297,13 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     : e.kanton === 'VS' && e.phase === 'entscheid' && e.instanz === 'rechtsmittel' ? ' (ausser der Kürzung im Rechtsmittelverfahren)' : '';
   const hinweise = [
     'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).',
-    'Kostenvorschuss in der Regel bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 ZPO).',
+    vorschussHinweis(gkFrei.kostenlos, e.phase, e.instanz, verfahren, e.kanton),
     `Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen${eingerechnet}, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.`,
   ];
+  // Art. 96 Abs. 1 Satz 2 ZPO: der Bundestarif (Art. 16 Abs. 1 SchKG) geht dem kantonalen vor.
+  if (e.phase === 'entscheid' && verfahren === 'summarisch' && !gkFrei.kostenlos) {
+    hinweise.push(`In betreibungsrechtlichen Summarsachen (z. B. Rechtsöffnung, Art. 251 ZPO) gilt für die Gerichtsgebühr nicht der kantonale Tarif, sondern ${e.instanz === 'rechtsmittel' ? 'Art. 61 GebV SchKG (höchstens das Anderthalbfache der für die Vorinstanz zulässigen Gebühr)' : 'Art. 48 GebV SchKG'} (Art. 96 Abs. 1 ZPO, Art. 16 Abs. 1 SchKG).`);
+  }
   if (e.phase === 'schlichtung') {
     hinweise.push('Im Schlichtungsverfahren gilt der kantonale Schlichtungstarif (Pauschale, Art. 95 II lit. a ZPO) — ein eigener, vom Entscheidgebühr-Tarif getrennter Ansatz. Fällt die Schlichtungsbehörde einen Entscheid oder unterbreitet sie einen Urteilsvorschlag (Art. 210/212 ZPO), kann er sich erhöhen (siehe Tarif-Hinweis).');
   }
@@ -476,11 +511,7 @@ export function berechneKostenvorschuss(
     return { spanne: s, voll: true, faktor: 1, norm: 'Art. 62 BGG',
       hinweis: 'Beschwerde ans Bundesgericht: Vorschuss in Höhe der mutmasslichen Gerichtskosten (Art. 62 Abs. 1 BGG).' };
   }
-  // Voller Vorschuss (Art. 98 II): Schlichtung, summarisches und Rechtsmittelverfahren.
-  const grundVoll = phase === 'schlichtung' ? 'Schlichtungsverfahren'
-    : instanz === 'rechtsmittel' ? 'Rechtsmittelverfahren'
-    : verfahren === 'summarisch' ? 'summarisches Verfahren'
-    : null;
+  const grundVoll = vollerVorschuss(phase, instanz, verfahren)?.name ?? null;
   const voll = grundVoll !== null;
   const faktor: 0.5 | 1 = voll ? 1 : 0.5;
   const s = postenSpanne(gk);
@@ -490,7 +521,7 @@ export function berechneKostenvorschuss(
     : '';
   const hinweis = voll
     ? `Voller Vorschuss möglich (${grundVoll}, Art. 98 Abs. 2 ZPO)${gk.schlichtungspauschale ? ' — die Schlichtungspauschale ist hier nicht beziffert' : ''}${summarischAusnahme}.`
-    : 'Regel: höchstens die Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO, Fassung seit 1.1.2025).';
+    : 'Regel: höchstens die Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO, Fassung seit 1.1.2025); bis zur vollen Höhe bei Klagen nach Art. 6 Abs. 4 lit. c oder Art. 8 ZPO (Art. 98 Abs. 2 lit. a ZPO).';
   return { spanne, voll, faktor, norm: voll ? 'Art. 98 Abs. 2 ZPO' : 'Art. 98 Abs. 1 ZPO', hinweis };
 }
 
@@ -534,8 +565,8 @@ export function berechneMwstParteientschaedigung(
 // Parteientschädigung verlangen (Kautionsgründe Art. 99 Abs. 1 lit. a–d). Höhe
 // = mutmassliche Parteientschädigung der Gegenpartei. Ausgeschlossen in den
 // Fällen von Art. 99 Abs. 3 (vereinfachtes Verfahren ausser Art. 243 I,
-// Scheidung, summarisch ausser Art. 257, DSG). Wortlaut Fedlex 1.1.2025
-// verifiziert (15.6.2026); Recherche: prozesskosten-sonderkonstellationen.md §3.17–3.19.
+// Scheidung, summarisch ausser Art. 257, DSG). Wortlaut Fedlex 1.7.2026
+// verifiziert (25.12.2026); Recherche: prozesskosten-sonderkonstellationen.md §3.17–3.19.
 
 export interface Sicherheitsleistung {
   /** false = im aktuellen Verfahren von Gesetzes wegen ausgeschlossen (Art. 99 III). */
@@ -544,13 +575,21 @@ export interface Sicherheitsleistung {
   spanne: Spanne | null;
   /** Ausschlussgrund (Art. 99 Abs. 3 ZPO), wenn moeglich = false. */
   ausschluss?: string;
+  /** Vorbehalt zum vereinfachten Verfahren, derselbe Satz auf Karte und im Bericht (§5). */
+  vorbehalt?: string;
   norm: string;
   hinweise: string[];
 }
 
+/** Materien, die unter Art. 243 Abs. 2 ZPO fallen (Miete/Pacht nur teilweise, lit. c).
+ *  Datenschutz fehlt: dort ist die Sicherheit immer ausgeschlossen (Art. 99 Abs. 3 lit. d). */
+const VEREINFACHT_OHNE_STREITWERTGRENZE: readonly Materie[] = ['gleichstellung', 'gewaltschutz', 'miete_pacht', 'mitwirkung', 'zusatzversicherung_kvg'];
+
+/** `pe` muss aus `berechneProzesskosten` mit derselben Verfahrensart stammen (trägt `vereinfachtUeberGrenze`). */
 export function berechneSicherheitsleistung(
   pe: PostenErgebnis, phase: Verfahrensphase, verfahren: Verfahrensart, materie: Materie, nichtVermoegensrechtlich: boolean,
 ): Sicherheitsleistung {
+  const abs2 = VEREINFACHT_OHNE_STREITWERTGRENZE.includes(materie);
   const ausschluss = phase === 'schlichtung'
     ? 'Im Schlichtungsverfahren wird keine Parteientschädigung gesprochen (Art. 113 Abs. 1 ZPO) — keine Sicherheitsleistung.'
     : materie === 'datenschutz'
@@ -559,15 +598,22 @@ export function berechneSicherheitsleistung(
         ? 'Keine Sicherheit im summarischen Verfahren (Art. 99 Abs. 3 lit. c ZPO) — Ausnahme: Rechtsschutz in klaren Fällen (Art. 257 ZPO).'
         : (verfahren === 'vereinfacht' && nichtVermoegensrechtlich)
           ? 'Keine Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a ZPO); Ausnahme nur für vermögensrechtliche Streitigkeiten nach Art. 243 Abs. 1 ZPO.'
-          : undefined;
+          : (verfahren === 'vereinfacht' && abs2 && pe.vereinfachtUeberGrenze)
+            ? 'Keine Sicherheit im vereinfachten Verfahren bei einem Streitwert über CHF 30 000 (Art. 99 Abs. 3 lit. a ZPO); die Ausnahme gilt nur für Streitigkeiten nach Art. 243 Abs. 1 ZPO.'
+            : undefined;
   const moeglich = ausschluss === undefined;
+  const vorbehalt = !moeglich || verfahren !== 'vereinfacht' ? undefined
+    : abs2 ? 'Fällt die Streitigkeit unter Art. 243 Abs. 2 ZPO, lässt der Wortlaut von Art. 99 Abs. 3 lit. a ZPO offen, ob bei einem Streitwert bis CHF 30 000 Sicherheit verlangt werden kann.'
+    : pe.vereinfachtUeberGrenze ? 'Über CHF 30 000 gilt in dieser Sache das ordentliche statt des vereinfachten Verfahrens (Art. 243 ZPO); auch dort kann Sicherheit verlangt werden.'
+    : undefined;
   const hinweise = moeglich ? [
     'Auf Antrag der beklagten Partei (Art. 99 Abs. 1 ZPO), wenn die klagende Partei: keinen Wohnsitz/Sitz in der Schweiz hat (lit. a); zahlungsunfähig erscheint — Konkurs, Nachlassverfahren, Verlustscheine (lit. b); Prozesskosten aus früheren Verfahren schuldet (lit. c); oder die Parteientschädigung aus anderen Gründen erheblich gefährdet ist (lit. d).',
     'Höhe der Sicherheit = mutmassliche Parteientschädigung der Gegenpartei (kantonaler Tarif).',
     'Bei notwendiger Streitgenossenschaft nur, wenn bei allen Streitgenossen ein Grund vorliegt (Art. 99 Abs. 2 ZPO).',
     'Nicht im Scheidungsverfahren (Art. 99 Abs. 3 lit. b ZPO).',
+    ...(vorbehalt ? [vorbehalt] : []),
   ] : [ausschluss];
-  return { moeglich, spanne: moeglich ? postenSpanne(pe) : null, ausschluss, norm: 'Art. 99 ZPO', hinweise };
+  return { moeglich, spanne: moeglich ? postenSpanne(pe) : null, ausschluss, vorbehalt, norm: 'Art. 99 ZPO', hinweise };
 }
 
 /** Nicht bezifferbare weitere Kostenposten (Art. 95 II lit. c–e / III lit. a ZPO)
@@ -743,7 +789,7 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
     const si = zusatz.sicherheit;
     rechenweg.push({
       beschreibung: 'Sicherheit für die Parteientschädigung (Kaution)',
-      zwischenergebnis: si.moeglich ? `mutmasslich ${spanneAlsText(si.spanne)} (auf Antrag der beklagten Partei, Kautionsgründe Art. 99 Abs. 1 lit. a–d)` : (si.ausschluss ?? 'im aktuellen Verfahren ausgeschlossen'),
+      zwischenergebnis: si.moeglich ? `mutmasslich ${spanneAlsText(si.spanne)} (auf Antrag der beklagten Partei, Kautionsgründe Art. 99 Abs. 1 lit. a–d)${si.vorbehalt ? `. ${si.vorbehalt}` : ''}` : (si.ausschluss ?? 'im aktuellen Verfahren ausgeschlossen'),
       normen: [norm('Art. 99 ZPO')],
     });
   }
@@ -761,7 +807,7 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
 
   const normverweise: Normverweis[] = [
     norm('Art. 95 ZPO', 'Begriffe der Prozesskosten'),
-    norm('Art. 96 ZPO', 'kantonale Tarifkompetenz'),
+    norm('Art. 96 ZPO', 'kantonale Tarife; vorbehalten Gebühren nach Art. 16 Abs. 1 SchKG'),
     norm('Art. 98 ZPO', 'Kostenvorschuss'),
     norm(`${e.gerichtskosten.quelle.erlassName} (${e.gerichtskosten.quelle.erlassNr}), ${e.gerichtskosten.quelle.artikel}`, 'Gerichtskosten-Tarif', e.gerichtskosten.quelle.quelleUrl),
     norm(`${e.parteientschaedigung.quelle.erlassName} (${e.parteientschaedigung.quelle.erlassNr}), ${e.parteientschaedigung.quelle.artikel}`, 'Parteientschädigungs-Tarif', e.parteientschaedigung.quelle.quelleUrl),

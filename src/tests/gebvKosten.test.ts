@@ -70,6 +70,27 @@ describe('berechneBetreibungskosten: Posten-Summen + §2-Schnitt', () => {
     expect(e.ergebnis).toContain('Rahmen');
   });
 
+  // RV-28 (B1-03) — GebV SchKG, Fassung 1.1.2026.
+  it('Art. 48 Abs. 3: Anspruch nach Art. 114 ZPO (Rechtsöffnung Lohn 8 000) ohne Entscheidgebühr', () => {
+    const e = berechneBetreibungskosten({ forderungCHF: 8_000, entscheidSummarsache: { streitwertCHF: 8_000, anspruchArt114: true } });
+    expect(e.bandbreite).toBeUndefined();
+    expect(e.totalPunktwerteCHF).toBe(0);
+    expect(e.ergebnis).toContain('keine Gebühr erhoben (Art. 48 Abs. 3 GebV SchKG)');
+  });
+  it('Art. 48 Abs. 2: Exequatur höchstens 1 000, auch bei kleinem und grossem Streitwert', () => {
+    for (const streitwertCHF of [500, 50_000, 2_000_000]) {
+      const e = berechneBetreibungskosten({ forderungCHF: 1, entscheidSummarsache: { streitwertCHF, exequatur: true } });
+      expect(e.bandbreite).toEqual({ vonCHF: 0, bisCHF: 1_000 });
+      expect(e.ergebnis).toContain('höchstens');
+    }
+  });
+  it('ohne Angabe: Rahmen nach Abs. 1, Hinweise auf Abs. 2 und 3', () => {
+    const e = berechneBetreibungskosten({ forderungCHF: 8_000, entscheidSummarsache: { streitwertCHF: 8_000 } });
+    expect(e.bandbreite).toEqual({ vonCHF: 50, bisCHF: 300 });
+    expect(e.warnungen.join(' ')).toContain('Art. 48 Abs. 3 GebV SchKG');
+    expect(e.warnungen.join(' ')).toContain('Art. 48 Abs. 2 GebV SchKG');
+  });
+
   it('Hinweise: Auslagen (13), Rechtsvorschlag gebührenfrei (18), Überwälzung (68); Determinismus', () => {
     const input = { forderungCHF: 5_000, zahlungsbefehl: {} } as const;
     const e = berechneBetreibungskosten(input);
