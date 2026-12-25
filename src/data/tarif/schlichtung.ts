@@ -13,6 +13,7 @@
 // die Spanne (§2/§8); VD/NE sind forfaitaire (deterministisch).
 
 import type { KantonCode, KantonalerTarif } from './typen';
+import { FR_GRENZBETRAG, JU_PUNKTWERT } from './hinweistexte-romandie';
 
 const INF = Infinity;
 
@@ -100,11 +101,18 @@ export const SCHLICHTUNG: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   FR: {
-    kanton: 'FR', erlassName: 'Justizreglement (JR)', erlassNr: 'SGF 130.11',
-    artikel: 'Art. 18', stand: '1.12.2025', verifiziert: 'recherche',
-    quelleUrl: 'https://bdlf.fr.ch/app/de/texts_of_law/130.11',
-    hinweis: 'Weiter Rahmen; Festsetzung nach Streitwert/Aufwand (Art. 11 Abs. 2 JR).',
-    regel: { typ: 'rahmen', vonChf: 50, bisChf: 10000, hinweis: 'Gebührenrahmen CHF 50–10 000; konkrete Festsetzung nach Streitwert und Aufwand (Art. 11 Abs. 2 JR).' },
+    kanton: 'FR', erlassName: 'Tarif des Kantonsgerichts der Gerichtsgebühren für vermögensrechtliche Streitigkeiten', erlassNr: 'SGF 130.16',
+    artikel: 'Art. 1', stand: '1.2.2016', verifiziert: 'recherche',
+    quelleUrl: 'https://bdlf.fr.ch/app/de/texts_of_law/130.16',
+    hinweis: `Stufen zum Rahmen von 50–10 000 (Art. 18 des Justizreglements, SGF 130.11). ${FR_GRENZBETRAG}`,
+    regel: { typ: 'staffel_rahmen', baender: [ // Art. 1 Abs. 1 lit. a–f
+      { grenzeChf: 1000, minChf: 50, maxChf: 250 },
+      { grenzeChf: 5000, minChf: 100, maxChf: 500 },
+      { grenzeChf: 30000, minChf: 250, maxChf: 1500 },
+      { grenzeChf: 100000, minChf: 500, maxChf: 3000 },
+      { grenzeChf: 1000000, minChf: 1000, maxChf: 5000 },
+      { grenzeChf: INF, minChf: 3000, maxChf: 10000 },
+    ] },
   },
   SO: {
     kanton: 'SO', erlassName: 'Gebührentarif (GT)', erlassNr: 'BGS 615.11',
@@ -190,9 +198,9 @@ export const SCHLICHTUNG: Record<KantonCode, KantonalerTarif> = {
   },
   TI: {
     kanton: 'TI', erlassName: 'Legge sulla tariffa giudiziaria (LTG)', erlassNr: 'RL 178.200',
-    artikel: 'Art. 5', stand: '30.11.2010 (geltende Fassung)', verifiziert: 'doppelt',
-    quelleUrl: 'https://www.lexfind.ch/tolv/125101/it',
-    hinweis: 'Streitwertgestuft; oberstes Band CHF 3000 bis 0,5 % des Streitwerts. Bei erfolgreicher Schlichtung kann auf die Gebühr verzichtet werden.',
+    artikel: 'Art. 5', stand: '10.2.2015', verifiziert: 'doppelt',
+    quelleUrl: 'https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/137',
+    hinweis: 'Über 1 000 000 Streitwert: 3000 bis 0,5 % des Streitwerts. Gelingt die Schlichtung, kann auf die Gebühr verzichtet werden (Art. 5 Abs. 3).',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 50, maxChf: 150 },
       { grenzeChf: 5000, minChf: 100, maxChf: 300 },
@@ -204,9 +212,9 @@ export const SCHLICHTUNG: Record<KantonCode, KantonalerTarif> = {
   },
   VD: {
     kanton: 'VD', erlassName: 'Tarif des frais judiciaires civils (TFJC)', erlassNr: 'BLV 270.11.5',
-    artikel: 'Art. 15', stand: '28.9.2010 (geltende Fassung)', verifiziert: 'doppelt',
-    quelleUrl: 'https://www.lexfind.ch/tolv/105539/fr',
-    hinweis: 'Émolument forfaitaire (fest); Reduktion um ⅓, wenn das Verfahren vor der Schlichtungsverhandlung endet (Art. 17).',
+    artikel: 'Art. 15', stand: '1.1.2025', verifiziert: 'doppelt',
+    quelleUrl: 'https://prestations.vd.ch/pub/blv-publication/actes/consolide/270.11.5',
+    hinweis: 'Feste Gebühr. Endet das Verfahren vor der Schlichtungsverhandlung, ist sie um einen Drittel tiefer (Art. 17 Abs. 1). Bei Streitigkeiten aus Arbeitsvertrag und Arbeitsvermittlungsgesetz über 30 000 bis 100 000 beträgt sie die Hälfte (Art. 17 Abs. 2).',
     regel: { typ: 'staffel_sockel_prozent', baender: [
       { bisChf: 2000, sockelChf: 150, abChf: 0, prozent: 0 },
       { bisChf: 5000, sockelChf: 210, abChf: 0, prozent: 0 },
@@ -225,9 +233,9 @@ export const SCHLICHTUNG: Record<KantonCode, KantonalerTarif> = {
   },
   NE: {
     kanton: 'NE', erlassName: 'Loi fixant le tarif des frais (LTFrais)', erlassNr: 'RSN 164.1',
-    artikel: 'Art. 11', stand: '1.1.2020', verifiziert: 'doppelt',
+    artikel: 'Art. 11', stand: '1.4.2023', verifiziert: 'doppelt',
     quelleUrl: 'https://rsn.ne.ch/DATA/program/books/RSN2024/20245/htm/164.1.htm',
-    hinweis: 'Émolument forfaitaire (fest); Reduktion bis CHF 300 bei geringem Aufwand; auch bei erfolgreicher Schlichtung geschuldet.',
+    hinweis: 'Feste Gebühr. Bei geringem Aufwand kann sie bis auf 300 sinken; gelingt die Schlichtung, bleibt sie in der Regel gleich (Art. 11 Abs. 2). Mietstreitigkeiten über Wohnräume sind kostenlos (Art. 56).',
     regel: { typ: 'staffel_inklusiv', baender: [
       { bisChf: 2000, chf: 300 },
       { bisChf: 5000, chf: 400 },
@@ -243,14 +251,47 @@ export const SCHLICHTUNG: Record<KantonCode, KantonalerTarif> = {
     kanton: 'GE', erlassName: 'Règlement fixant le tarif des frais en matière civile (RTFMC)', erlassNr: 'rsGE E 1 05.10',
     artikel: 'Art. 15', stand: '1.7.2025', verifiziert: 'recherche',
     quelleUrl: 'https://silgeneve.ch/legis/data/rsg_e1_05p10.htm',
-    hinweis: 'Émolument forfaitaire de conciliation (Art. 15 RTFMC): bis 30 000 CHF 100, darüber CHF 200. Bei Mehrheit von Klägern oder Beklagten erhöht sich die Gebühr um 20 % (Art. 13 RTFMC, Dispositions communes — gemeinsame Bestimmung auch für die Schlichtung); die Engine kennt keinen Parteien-Input, daher hier nicht eingerechnet.',
+    hinweis: 'Feste Gebühr. Bei mehreren Klägern oder Beklagten erhöht sie sich um 20 % (Art. 13); das ist nicht eingerechnet.',
     regel: { typ: 'staffel_inklusiv', baender: [{ bisChf: 30000, chf: 100 }, { bisChf: INF, chf: 200 }] },
   },
   JU: {
     kanton: 'JU', erlassName: 'Décret fixant les émoluments judiciaires', erlassNr: 'RSJU 176.511',
     artikel: 'Art. 21 Abs. 1 lit. b', stand: '1.1.2024 (Punktwert 1.1.2025)', verifiziert: 'doppelt',
     quelleUrl: 'https://rsju.jura.ch/fr/viewdocument.html?idn=20021&id=34172',
-    hinweis: '200–1000 Punkte × Punktwert CHF 1.05 (Stand 1.1.2025, jährlich indexiert — Verfallskandidat).',
+    hinweis: `200–1000 Punkte. ${JU_PUNKTWERT} In Arbeitssachen ist die Schlichtung in der Regel auch über 30 000 kostenlos; Ausnahmen gelten bei besonders viel Arbeit und bei mutwilliger Prozessführung (Art. 39 Abs. 3 des Gesetzes über das Arbeitsgericht, RSJU 182.34).`,
     regel: { typ: 'rahmen', vonChf: 210, bisChf: 1050 },
   },
+};
+
+/** Arbeitssachen (RV-22): eigener Ansatz oder Kostenfreiheit der Schlichtung, wo der Kanton sie regelt. Bis 30 000
+ *  geht Art. 113 Abs. 2 lit. d ZPO vor. `tarif` nur mit Vermögensinteresse. Am Wortlaut gelesen am 25.12.2026. */
+export interface SchlichtungArbeit {
+  tarif?: KantonalerTarif;
+  /** `norm` für Kurztexte, `grund` für die Karte; `vermerk`: Ausnahmen (ohne Vermögensinteresse: Streitwert 0). */
+  kostenlos?: { norm: string; grund: string; vermerk: (streitwertCHF: number) => string };
+}
+export const SCHLICHTUNG_ARBEIT: Partial<Record<KantonCode, SchlichtungArbeit>> = {
+  // Art. 17 Abs. 2 TFJC: Arbeitsvertrag und AVG, «entre 30'001 et 100'000 francs, l'émolument est réduit de moitié».
+  VD: { tarif: {
+    ...SCHLICHTUNG.VD, artikel: 'Art. 15 und 17 Abs. 2', verifiziert: 'recherche',
+    hinweis: 'Feste Gebühr. Bei Streitigkeiten aus Arbeitsvertrag und Arbeitsvermittlungsgesetz über 30 000 bis 100 000 die Hälfte von 900, hier eingerechnet (Art. 17 Abs. 2); darüber der volle Ansatz (Art. 15). Endet das Verfahren vor der Schlichtungsverhandlung, ist sie um einen Drittel tiefer (Art. 17 Abs. 1).',
+    regel: { typ: 'staffel_sockel_prozent', baender: [
+      { bisChf: 100000, sockelChf: 450, abChf: 0, prozent: 0 },
+      { bisChf: INF, sockelChf: 1200, abChf: 500000, prozent: 0.25, maxChf: 5000 },
+    ] },
+  } },
+  // Art. 24 Abs. 1 LTPH (rsGE E 3 10, Fassung 1.1.2024, silgeneve.ch): «La procédure de conciliation est gratuite.»
+  GE: { kostenlos: {
+    norm: 'Art. 24 Abs. 1 des Gesetzes über das Arbeitsgericht, rsGE E 3 10',
+    grund: 'Art. 24 Abs. 1 des Gesetzes über das Arbeitsgericht (rsGE E 3 10): Die Schlichtung ist vor dem Arbeitsgericht kostenlos',
+    vermerk: (sw) => `GE, Schlichtung in Arbeitssachen: Für Sachen ausserhalb der Zuständigkeit des Arbeitsgerichts gilt der allgemeine Ansatz von ${sw > 30000 ? '200' : '100–200'} (Art. ${sw > 30000 ? '15' : '16'} RTFMC, rsGE E 1 05.10).`,
+  } },
+  // Art. 39 Abs. 3 RSJU 182.34 (Fassung 1.1.2024, rsju.jura.ch): «La conciliation devant le président est exempte
+  // d'émoluments et de débours. Toutefois, dans les litiges dont la valeur litigieuse dépasse 30 000 francs, le
+  // président peut en percevoir […]»: lit. a besonders viel Arbeit, lit. b Verfahrensverstoss oder Mutwille.
+  JU: { kostenlos: {
+    norm: 'Art. 39 Abs. 3 des Gesetzes über das Arbeitsgericht, RSJU 182.34',
+    grund: 'Art. 39 Abs. 3 des Gesetzes über das Arbeitsgericht (RSJU 182.34): Die Schlichtung vor der Präsidentin oder dem Präsidenten des Arbeitsgerichts ist von Gebühren und Auslagen befreit',
+    vermerk: (sw) => `JU, Schlichtung in Arbeitssachen: ${sw > 30000 ? 'Ausnahmsweise ist über 30 000 Streitwert eine Gebühr von 210–1050 möglich, wenn die Sache besonders viel Arbeit verursacht oder eine Partei Verfahrensregeln verletzt oder mutwillig oder missbräuchlich handelt (Art. 39 Abs. 3 des Gesetzes über das Arbeitsgericht, RSJU 182.34). ' : ''}Für andere Sachen als Streitigkeiten aus Arbeitsvertrag, etwa die Arbeitsvermittlung, gilt der allgemeine Ansatz von 210–1050 (Art. 21 Abs. 1 lit. b des Dekrets, RSJU 176.511).`,
+  } },
 };
