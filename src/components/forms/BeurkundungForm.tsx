@@ -108,8 +108,8 @@ function AllgemeineBeurkundung({ art, startKanton, startWert, startAusgabe }: { 
   // RL-34: Emissionsabgabe hängt nicht am Kantonstarif (Bund, StG) → eigenes Feld, auch bei Fixtarif/offenem Tarif.
   const emissionNoetig = brauchtEmissionsabgabe(art);
   const ausgabebetrag = emissionNoetig ? zahl(ausgabe) : undefined;
-  // Ein bei Fixtarif ausgeblendeter Altwert fliesst nie in die Zusatzkosten (kein stiller Rest).
-  const wertFuerZusatz = wertNoetig ? geschaeftswert : undefined;
+  // Ein ausgeblendeter Altwert fliesst nie in die Zusatzkosten (kein stiller Rest); ein sichtbarer immer.
+  const wertFuerZusatz = wertSichtbar ? geschaeftswert : undefined;
   const bereit = !wertNoetig || geschaeftswert !== undefined;
 
   const ergebnis = useMemo(
@@ -175,7 +175,7 @@ function AllgemeineBeurkundung({ art, startKanton, startWert, startAusgabe }: { 
         )}
         {emissionNoetig && (
           <Field label="Ausgabebetrag inkl. Agio (für Emissionsabgabe, CHF)"
-            hint={`Nennwert + Agio, Art. 8 Abs. 1 lit. a StG; leer = ${wertNoetig ? 'Nennwert/Kapital oben' : 'keine Emissionsabgabe ausgewiesen (Betrag über CHF 1 Mio: 1 % auf den Überschuss)'}.`}>
+            hint={`Nennwert + Agio, Art. 8 Abs. 1 lit. a StG; leer = ${wertSichtbar ? 'Nennwert/Kapital oben' : 'keine Emissionsabgabe ausgewiesen (Betrag über CHF 1 Mio: 1 % auf den Überschuss)'}.`}>
             <BetragsFeld value={ausgabe} onChange={setAusgabe} className={inputCls} placeholder="z. B. 1'500'000" />
           </Field>
         )}
