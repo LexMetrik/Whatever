@@ -128,6 +128,18 @@ describe('Feste Fälle der sechsten Gegenprüfung (Ereignis 7.3.2026)', () => {
     expect(await rundreise(d, 'abgewählt', false)).toBe(true);
     expect(enden(d)).toEqual(['01.05.2026']);
   });
+  it('Auch was kein Fristende rechnet, hat einen Link: Info-Vorlage, materielle Frist, «Rückwärts», «Tage zwischen»', async () => {
+    const d = await seite();
+    for (const tun of [
+      () => vorlage(d, 'schkg:anerkennungsklage'),
+      async () => { await klick(d, REITER.zpo); await klick(d, 'Materielle Frist'); },
+      async () => { await klick(d, REITER.allgemein); await klick(d, 'Rückwärts (spätester Tag)'); await setze(feld.kanton(d), 'SO'); },
+      () => klick(d, 'Tage zwischen zwei Daten'),
+    ]) {
+      await tun();
+      for (const einzeln of [false, true]) expect(await rundreise(d, String(link(d)), einzeln)).toBe(true);
+    }
+  });
   it('Verborgenes rechnet nicht: Erstreckung bei gesetzlicher Frist, Gerichtshinweis im ordentlichen Verfahren', async () => {
     const d = await seite('?e=2026-03-07&u=tage&l=10&v=summarisch&k=ZH&n=gerichtlich&ea=1&el=5&eu=tage&gh=0', '#zpo');
     expect(formular(d).textContent).toContain('gewählt: Erstreckung 5 Tage'); // auch zugeklappt
