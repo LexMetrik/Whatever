@@ -266,6 +266,12 @@ describe('Stichtag-Grenzen (inklusive/exklusive Ränder)', () => {
 });
 
 describe('waehleKonsolidierung / gruppiereAbstracts', () => {
+  it('jüngste Konsolidierung abgelaufen, ältere ohne Enddatum: deckt nicht → OFFEN statt abgelaufener Fassung', () => {
+    const kons: Konsolidierung[] = [{ date: '2020-01-01', end: null }, { date: '2024-01-01', end: '2025-12-31' }];
+    expect(deckt(kons, HEUTE)).toBe(false);
+    expect(waehleAbstract([{ eli: 'cc/a', von: '2020-01-01', bis: null }], HEUTE, () => kons).ok).toBe(false);
+  });
+
   it('geltend = grösste dateApplicability ≤ heute, künftige nur als «naechste»', () => {
     const kons: Konsolidierung[] = ['2026-12-01', '2022-01-01', '2026-10-07', '2026-01-01'].map((date) => ({ date, end: null }));
     expect(waehleKonsolidierung(kons, HEUTE)).toEqual({ geltend: '2026-10-07', naechste: '2026-12-01', anzahl: 4 });
@@ -295,9 +301,10 @@ describe('waehleKonsolidierung / gruppiereAbstracts', () => {
 // mit `LIMIT <Zahl|Interpolation|?var>` braucht ein ORDER BY auf DERSELBEN Abfrageebene (Klammertiefe) davor.
 // Dateien ausserhalb der JS-Welt (.sh/.py) werden als ein Block ohne Zeilenkommentare geprüft.
 const FEDLEX_MARKER = /sparqlendpoint|fedlex\.data\.admin\.ch|fedlex-sparql|sparqlSelect|sparqlBatch/i;
-const LIMIT_MIT_WERT = /\bLIMIT\s*(\d|\u0000|\?\w)/gi;
+/** Platzhalter für `${…}`: Private-Use-Zeichen statt NUL (ESLint no-control-regex). */
+const LIMIT_MIT_WERT = /\bLIMIT\s*(\d|\uE000|\?\w)/gi;
 
-/** Zerlegt JS/TS-Quelltext in String-Literal-Inhalte; `${…}` wird zu \u0000, Kommentare/Regex werden übersprungen. */
+/** Zerlegt JS/TS-Quelltext in String-Literal-Inhalte; `${…}` wird zu \uE000, Kommentare/Regex werden übersprungen. */
 function stringLiterale(src: string): string[] {
   const out: string[] = [];
   const n = src.length;
@@ -310,7 +317,7 @@ function stringLiterale(src: string): string[] {
       const c = src[j];
       if (c === '\\') { buf += src.slice(j, j + 2); j += 2; continue; }
       if (c === q) { out.push(buf); return j + 1; }
-      if (q === '`' && c === '$' && src[j + 1] === '{') { buf += '\u0000'; j = code(j + 2, true); continue; }
+      if (q === '`' && c === '$' && src[j + 1] === '{') { buf += '\uE000'; j = code(j + 2, true); continue; }
       buf += c;
       j += 1;
     }
@@ -439,7 +446,7 @@ describe('Tor: SPARQL-Abfragen mit LIMIT brauchen ORDER BY (gehärtet, B2)', () 
 
   it('verschachtelte Template-Literale (`${…`…`}`) werden vollständig zerlegt', () => {
     const src = "import { sparqlSelect } from './fedlex-sparql';\nconst q = `A ${x.map((v) => `B ${v} LIMIT 9`).join(' ')} C`;";
-    expect(stringLiterale(src)).toEqual(expect.arrayContaining(['B \u0000 LIMIT 9']));
+    expect(stringLiterale(src)).toEqual(expect.arrayContaining(['B \uE000 LIMIT 9']));
     expect(sparqlLimitOhneOrder(src)).toHaveLength(1);
   });
 

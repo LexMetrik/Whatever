@@ -114,9 +114,13 @@ export function imAbstractFenster(k: AbstractKandidat, heute: string): boolean {
   return k.von !== null && k.von <= heute && !(k.bis !== null && k.bis <= heute);
 }
 
-/** Fenster-Stufe 2: eine Konsolidierung deckt `heute` (date ≤ heute, end fehlt oder ≥ heute). */
+/**
+ * Fenster-Stufe 2: die jüngste Konsolidierung ≤ heute (genau die, die gepinnt würde) deckt `heute`
+ * (end fehlt oder ≥ heute). Eine ältere ohne Enddatum genügt nicht.
+ */
 export function deckt(kons: Konsolidierung[], heute: string): boolean {
-  return kons.some((c) => c.date <= heute && (c.end === null || c.end >= heute));
+  const { geltend } = waehleKonsolidierung(kons, heute);
+  return kons.some((c) => c.date === geltend && (c.end === null || c.end >= heute));
 }
 
 /**
