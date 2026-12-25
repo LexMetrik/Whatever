@@ -1,5 +1,5 @@
 // RECHTSLOGIK/warnhinweis-mietrecht-sperrfristen (25.12.2026): RV-06, RV-33, RV-40,
-// RV-41, RV-44, RV-68; Nachzug RV-141 bis RV-148. Soll-Werte von Hand gerechnet, Rechenweg je Test.
+// RV-41, RV-44, RV-68; Nachzug RV-141 bis RV-148, RV-151, RV-152. Soll-Werte von Hand gerechnet, Rechenweg je Test.
 // Normen: OR (SR 220), Fassung 1.10.2026, AKN von Fedlex, abgerufen 25.12.2026,
 // https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -74,7 +74,7 @@ describe('Mietrecht: Schutz der Wohnung der Familie (RV-33)', () => {
     ['einstellplatz', 'ok'], ['unbewegliche_sache', 'ok']] as const)(
     'Art. 266m/266n OR: %s als Familienwohnung angegeben, ohne Zustellung bzw. Zustimmung → %s', (objekt, status) => {
       const e = { objekt, familienwohnung: true, mietbeginn: '2024-01-01', terminQuelle: 'gesetzlich' } as const;
-      // Geschäftsräume, Vermieter: Nichtigkeit nur unter Vorbehalt (BGE 137 III 208 E. 2.4/2.5; RV-149).
+      // Geschäftsräume, Vermieter: Nichtigkeit nur unter Vorbehalt (BGE 137 III 208 E. 2.4/2.5; RV-151).
       expect(berechneMietkuendigung(miete({ ...e, partei: 'vermieter', amtlichesFormular: true, separateZustellung: false })).status)
         .toBe(objekt === 'geschaeftsraum' ? 'unzulaessig' : status);
       expect(berechneMietkuendigung(miete({ ...e, partei: 'mieter', zustimmungEhegatte: false })).status).toBe(status);
@@ -97,7 +97,7 @@ describe('Mietrecht: Schutz der Wohnung der Familie (RV-33)', () => {
 
   // BGE 137 III 208 E. 2.4/2.5: Einzug der Familie nicht angezeigt → Nichtigkeit verneint.
   // Zugang 10.1.2025 + 30 Tage = So 9.2. → Mo 10.2.2025 (Art. 78 OR); 6 Monate, Monatsende → 31.7.2025.
-  it('Art. 266n, 266o, 273 OR: Geschäftsraum mit Familie ohne separate Zustellung → weder sicher nichtig noch sicheres Ende (RV-149)', () => {
+  it('Art. 266n, 266o, 273 OR: Geschäftsraum mit Familie ohne separate Zustellung → weder sicher nichtig noch sicheres Ende (RV-151)', () => {
     const e = { objekt: 'geschaeftsraum', partei: 'vermieter', amtlichesFormular: true, familienwohnung: true, terminQuelle: 'jedes_monatsende' } as const;
     const r = berechneMietkuendigung(miete({ ...e, separateZustellung: false }));
     expect(r).toMatchObject({ status: 'unzulaessig', anfechtungBis: '10.02.2025' });
@@ -173,7 +173,7 @@ describe('Mietrecht: Zahlungsverzug (Art. 257d OR, RV-141)', () => {
     expect(weg(r)).toContain('ohne Anfechtung innert 30 Tagen');
   });
 
-  it('Art. 257d OR: die Annahmen widersprechen dem Ergebnis «unwirksam» nicht (RV-150)', () => {
+  it('Art. 257d OR: die Annahmen widersprechen dem Ergebnis «unwirksam» nicht (RV-152)', () => {
     const verfrueht = verzug('2025-06-01', '2025-06-10').annahmen.join(' ');
     expect(verfrueht).toContain('vor Ablauf der Zahlungsfrist ausgesprochen');
     expect(verfrueht).not.toContain('erst nach ihrem Ablauf');

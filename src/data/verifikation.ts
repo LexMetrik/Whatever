@@ -283,7 +283,7 @@ export const VERIFIKATION: Record<string, VerifikationsEintrag> = {
   BGE_137_III_208: {
     aktenzeichen: 'BGE 137 III 208',
     aussage:
-      'Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); keine Nichtigkeit, wenn der Mieter dem Vermieter den Einzug der Familie nicht angezeigt hat (E. 2.4 und 2.5, Rechtsmissbrauch).',
+      'Absolute Empfangstheorie für den Zugang der Kündigung; Schutz der Familienwohnung auch bei Geschäftsräumen, die zugleich Familienwohnung sind (E. 2.3); im beurteilten Fall keine Nichtigkeit, weil der Mieter den Einzug der Familie nicht angezeigt hatte (E. 2.4 und 2.5, Rechtsmissbrauch).',
     verifiziert: false,
     quelleGeprueft: 'Session 25.12.2026, E. 2.3–2.5',
   },
