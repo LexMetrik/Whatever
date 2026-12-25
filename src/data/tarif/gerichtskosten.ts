@@ -8,7 +8,7 @@
 // reiner Rahmen. %-Tails als minProzent/maxProzent des Streitwerts.
 
 import type { KantonCode, KantonalerTarif } from './typen';
-import { GK_HINWEIS } from './hinweistexte';
+import { GK_HINWEIS, VS_VERDOPPELUNG } from './hinweistexte';
 import type { StreitwertFaktor } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
@@ -375,7 +375,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 13 LTar',
     verifiziert: 'doppelt',
     quelleUrl: 'https://lex.vs.ch/app/de/texts_of_law/173.8',
-    hinweis: 'Rahmen je Band.',
+    hinweis: `Rahmen je Streitwertstufe (Art. 16 Abs. 1). Er gilt auch im summarischen Verfahren, wenn es um eine geldwerte Streitigkeit geht und mit einem Endurteil endet (Art. 16 Abs. 3); sonst gilt dort 90–4800 (Art. 18). ${VS_VERDOPPELUNG}`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 180, maxChf: 1200 },
       { grenzeChf: 8000, minChf: 650, maxChf: 1800 },

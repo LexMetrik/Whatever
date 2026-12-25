@@ -8,7 +8,7 @@
 // Parteientschädigung gesprochen (Engine-Vorschalter). Abnahme David offen (§7).
 
 import type { KantonCode, KantonalerTarif } from './typen';
-import { PE_HINWEIS } from './hinweistexte';
+import { PE_HINWEIS, VS_RECHTSBEISTAND } from './hinweistexte';
 import type { SockelProzentBand } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
@@ -422,7 +422,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     artikel: 'Art. 32 (i.V.m. Art. 27/28)', stand: '1.1.2025', kriterien: ['Natur und Bedeutung der Sache', 'Schwierigkeit', 'Umfang der Arbeit', 'sinnvoll aufgewendete Zeit', 'finanzielle Lage der Partei'],
     kriterienNorm: 'Art. 27 Abs. 1 LTar',
     verifiziert: 'doppelt', mwstInbegriffen: true,
-    hinweis: 'Rahmen je Streitwertstufe (Art. 32 Abs. 1), MwSt. inbegriffen. Über 1 000 000 nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000. Das Kantonsgericht geht dort von einem Rahmen von 33 000 bis 140 000 aus (Urteile C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025); so rechnet auch dieser Rechner. Als Richtwert dienen 3,3 % des Streitwerts. Der Rahmen beginnt darum knapp tiefer als in der Stufe davor. Die deutsche und die französische Fassung weichen in zwei Stufen voneinander ab: Über 300 000 bis 350 000 endet der Rahmen bei 24 000 (deutsch) oder 24 900 (französisch), über 900 000 bis 1 000 000 beginnt er bei 33 100 (deutsch) oder 33 300 (französisch); ausgewiesen ist jeweils der weitere Rahmen. Unentgeltlicher Rechtsbeistand: 70 % des Honorars (Art. 30 Abs. 1).',
+    hinweis: `Rahmen je Streitwertstufe (Art. 32 Abs. 1), MwSt. inbegriffen. Über 1 000 000 nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000. Das Kantonsgericht geht dort von einem Rahmen von 33 000 bis 140 000 aus (Urteile C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025); so rechnet auch dieser Rechner. Im Verfahren C1 22 116 hielt es ein Honorar von 52 000 für angemessen, etwas mehr als 3,3 % des Streitwerts von rund 1,5 Millionen. Der Rahmen beginnt darum knapp tiefer als in der Stufe davor. Die deutsche und die französische Fassung weichen in zwei Stufen voneinander ab: Über 300 000 bis 350 000 endet der Rahmen bei 24 000 (deutsch) oder 24 900 (französisch), über 900 000 bis 1 000 000 beginnt er bei 33 100 (deutsch) oder 33 300 (französisch); ausgewiesen ist jeweils der weitere Rahmen. ${VS_RECHTSBEISTAND}`,
     quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/173.8',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 550, maxChf: 1400 },

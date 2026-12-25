@@ -83,7 +83,8 @@ export const MODIFIKATOREN: Record<KantonCode, KantonModifikatoren> = {
   TG: { vereinfacht: EINS, summarisch: f(1, 1, 0.1, 0.6), rechtsmittel: f(1.3, 1.5, 0.333, 0.667), artikel: 'VGG (RB 638.1) § 13 Obergericht ~1,5× § 11 Bezirksgericht (Berufungs-Gerichtsgebühr; QS-GP 2.7.2026); AnwT (RB 176.31) § 6 (summ. 10–60%) / § 11 Abs. 2 (RM: Berufung ½ bzw. ⅔, Beschwerde ⅓–½)', verifiziert: 'recherche' },
   TI: { vereinfacht: EINS, summarisch: f(0.5, 0.5, 1, 1), rechtsmittel: f(1, 1, 0.3, 0.6), artikel: 'LTG (RL 178.200); Tariffa onorari (RL 178.310) Art. 11 II', verifiziert: 'recherche' },
   VD: { vereinfacht: f(0.55, 0.75, 0.5, 0.7), summarisch: f(0.15, 0.8, 0.2, 0.45), rechtsmittel: f(0.2, 0.55, 0.5, 0.5), artikel: 'TFJC (BLV 270.11.5); TDC (BLV 270.11.6)', verifiziert: 'recherche' },
-  VS: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: f(0.6, 1, 0.6, 0.6), artikel: 'GTar/LTar (RS 173.8) Art. 16/32', verifiziert: 'recherche' },
+  // VS Rechtsmittel: eigener Tarif, siehe verfahrensart-tarife.ts (25.12.2026); vorher Faktor 0,6 statt Kürzung um 60 %.
+  VS: { vereinfacht: EINS, summarisch: EINS, rechtsmittel: EINS, artikel: 'GTar/LTar (RS 173.8) Art. 16, 19, 32, 35', verifiziert: 'recherche' },
   NE: { vereinfacht: EINS, summarisch: f(0.5, 0.5, 1, 1), rechtsmittel: EINS, artikel: 'LTFrais (RSN 164.1) Art. 12 (ord./vereinf.) / Art. 13 (summ., halbierter Einstieg) / Art. 58 ff. (Honorar)', verifiziert: 'recherche' },
   GE: { vereinfacht: EINS, summarisch: f(1, 1, 0.2, 0.667), rechtsmittel: f(1, 1, 0.333, 0.667), artikel: 'RTFMC (rsGE E 1 05.10) Art. 17 (Skala); Kürzung dépens Art. 88 (summ. ⅔–⅕) / Art. 90 (Rechtsmittel ⅓–⅔)', verifiziert: 'recherche' },
   JU: { vereinfacht: EINS, summarisch: f(0.3, 1, 0.3, 0.6), rechtsmittel: f(0.3, 1.5, 0.2, 0.5), artikel: 'Décret RSJU 176.511 Art. 21 (summ.) / Art. 22 (Rechtsmittel 30–150%); tarif honoraires RSJU 188.61 Art. 13 (dépens)', verifiziert: 'recherche' },
