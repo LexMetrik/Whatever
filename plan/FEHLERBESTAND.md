@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 109 | 24 | 0 | 133 |
+| 5 Rechner und Vorlagen | 110 | 25 | 0 | 135 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **252** | **112** | **37** | **401** |
+| **gesamt** | **253** | **113** | **37** | **403** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (133 Zeilen)
+## 5 · Rechner und Vorlagen (135 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -357,6 +357,8 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-182 | R | Verjährung, Übergangsrecht (Art. 49 SchlT ZGB): Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet; das Ende mit ihnen fehlt. Ergebnis lautet «Unsicher» und sagt es, das genannte alte Ende kann zu früh sein. Dazu behauptet ein Hinweissatz (Anzeige, Kopie, PDF) in solchen Fällen, eine Unterbrechungshandlung liege «nach dem Verjährungseintritt» und bleibe «wirkungslos – eine verjährte Forderung wird nicht wiederbelebt», obwohl sie vor dem Ende nach bisherigem Recht liegen kann (vertraglicher Personenschaden, 2.3.2015, Betreibung 1.2.2019; 496 von 11 793 unsicheren Rasterfällen); selten ebenso der Satz «Am Stichtag ist die Frist nach beiden Lesarten abgelaufen» | verjaehrung.ts pruefeAltrecht und Warnsatz in der Unterbrechungsschleife; vertraglicher Personenschaden, Pflichtverletzung und Kenntnis 2.3.2015, Klage 1.2.2016–3.6.2019 ohne Urteil, Stichtag 25.12.2026, ZH: 03.03.2025; mit Klage 04.06.2029 (10 Jahre ab 3.6.2019, Art. 127, 137, 138 OR) | ja | – | Gegenprüfung 2 und 3 #1483, 25.12.2026 |
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | RV-240 | R | Sperrfristen: Schliesst ein «Rückfall» lückenlos an, nennt der Hinweis die kürzere Sperrfrist als offene Lesart; für andauernde Krankheit ist die längere entschieden (BGE 133 III 517 E. 3.3). Ergebnis richtig | sperrfristen.ts; Eintritt 1.1.2024, krank 3.9.2024–1.1.2025 und 2.–11.1.2025, Zugang 11.1.2025 | ja | – | Gegenprüfung #1476, 25.12.2026 |
+| RV-241 | R | Sperrfristen, offene Zählweise: Beim Rückfall nach einer Krankheit ganz in der Probezeit zählt der erste Tag mit, beim Ersteintritt nicht (Art. 77 OR); Sperrfrist einen Tag kürzer | sperrfristen.ts; Eintritt 22.5.2020, krank 8.6.2020–21.4.2022 und ab 21.5.2022: frei ab 19. statt 20.8.2022 | ja | – | Gegenprüfung #1476, 25.12.2026 |
+| RV-242 | N | Sperrfristen: Verweist ein Rückfall ungültig und zeigt ein früherer Eintrag auf ihn, entfällt die Meldung «Bitte die Angabe prüfen»; Datum richtig | sperrfristen.ts, `zeitlicheFolge` | ja | – | Gegenprüfung #1476, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)
