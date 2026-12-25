@@ -412,6 +412,17 @@ describe('Beurkundung — Rundung und Höchstbeträge nach Norm', () => {
       expect(erg(art, 'SZ', 60_000_000), art).toBe(13_500);
     }
   });
+  it('TI Baurecht: Staffel von Art. 5 cpv. 1 auf der Hälfte des Werts (RL 952.300 Art. 3 lit. h)', () => {
+    const art5 = (w: number) => erg('schenkung', 'TI', w); // dieselbe Staffel auf dem ganzen Wert
+    expect(erg('baurecht', 'TI', 100_000)).toBe(500);        // 50’000 × 5 ‰ = 250 → Minimum
+    expect(erg('baurecht', 'TI', 1_000_000)).toBe(2250);     // 1250 + 250’000 × 4 ‰
+    expect(erg('baurecht', 'TI', 2_000_000)).toBe(3875);
+    expect(erg('baurecht', 'TI', 100_000_000)).toBe(37_375);
+    expect(erg('baurecht', 'TI', 200_000_000)).toBe(37_375);
+    for (const w of [500_000, 800_000, 1_500_000, 3_000_000, 4_000_000, 7_000_000, 10_000_000, 15_000_000, 20_000_000, 60_000_000]) {
+      expect(erg('baurecht', 'TI', w), String(w)).toBe(art5(w / 2));
+    }
+  });
   it('OW: Grundgebühr 500–1’800 plus 1 ‰, zusammen höchstens 20’000', () => {
     for (const art of ['testament', 'erbvertrag', 'stiftung'] as const) {
       expect(erg(art, 'OW', 1_000_000), art).toEqual([1500, 2800]);

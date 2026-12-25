@@ -8380,7 +8380,7 @@
     "erlassNr": "RL 216.200",
     "artikel": "Art. 11 cpv. 1",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "1.1.2017",
+    "stand": "17.5.2024",
     "verifiziert": "recherche",
     "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12)."
    }
@@ -8494,18 +8494,18 @@
    "quelle": {
     "erlassName": "Legge sulle tariffe per le operazioni nel Registro fondiario (LTORF)",
     "erlassNr": "216.200",
-    "artikel": "LTORF Art. 11/12 (Schwellensatz, Reduktion 1/8 bei Erbgang)",
+    "artikel": "LTORF Art. 11, Art. 12, Art. 18",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "1.1.2017",
+    "stand": "17.5.2024",
     "verifiziert": "recherche",
-    "hinweis": "Schwellensatz auf den GESAMTwert: bis 2 Mio 1,375‰, darüber 1,625‰ (= 11/13‰ × 1/8). Erbengemeinschaft Art. 13 abweichend."
+    "hinweis": "Übergang auf einen einzigen Erben und Erbteilung: ein Achtel von 11 ‰ bzw. 13 ‰ auf dem ganzen Wert, also 1,375 ‰ bis CHF 2 Mio. und 1,625 ‰ darüber. Übersteigt der amtliche Schätzungswert CHF 20’000 nicht, kostet die Eintragung CHF 30 (Art. 18). Der Übergang auf eine Erbengemeinschaft kostet dagegen 5 ‰ (Art. 13); das ist hier nicht gerechnet."
    }
   },
   "herkunft": "eintragsart",
   "status": "ok",
   "hinweise": [
    "Grundbuchgebühr (Eintragung) nach kantonalem Tarif; Notariats-/Beurkundungsgebühr, Handänderungssteuer, Auslagen und MwSt. sind nicht enthalten.",
-   "Schwellensatz auf den GESAMTwert: bis 2 Mio 1,375‰, darüber 1,625‰ (= 11/13‰ × 1/8). Erbengemeinschaft Art. 13 abweichend."
+   "Übergang auf einen einzigen Erben und Erbteilung: ein Achtel von 11 ‰ bzw. 13 ‰ auf dem ganzen Wert, also 1,375 ‰ bis CHF 2 Mio. und 1,625 ‰ darüber. Übersteigt der amtliche Schätzungswert CHF 20’000 nicht, kostet die Eintragung CHF 30 (Art. 18). Der Übergang auf eine Erbengemeinschaft kostet dagegen 5 ‰ (Art. 13); das ist hier nicht gerechnet."
   ]
  },
  "ng:kauf:800k:ZH": {
@@ -8649,7 +8649,7 @@
     "erlassNr": "RL 216.200",
     "artikel": "Art. 11 cpv. 1",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "1.1.2017",
+    "stand": "17.5.2024",
     "verifiziert": "recherche",
     "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12)."
    }

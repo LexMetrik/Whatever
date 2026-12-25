@@ -180,6 +180,9 @@ describe('Pfandsteuer als eigene Quelle (RL-28 Teil 3) — Rechenfunktion', () =
     expect(await b('GE', 1_000_000)).toBe(13_650);
     expect(await b('GE', 100_000)).toBe(1_365);
     expect(await b('GE', 50_001)).toBe(682.64); // LDE Art. 8: 50’010 × 1,365 % = 682.6365
+    expect(await b('GE', 100)).toBe(4.2);  // LDE Art. 8: mindestens 2, dazu 110 % (LCACant Art. 4 lit. b)
+    expect(await b('GE', 307)).toBe(4.23); // 310 × 1,365 % = 4.2315
+    expect(await b('GE', 300)).toBe(4.2);  // 4.095 → Minimum
     expect((await fn())('GE', 1_000_000)?.satzProzentEffektiv).toBe(1.365);
     expect((await fn())('GE', 1_000_000)?.label).toBe('Pfandrechtssteuer (1.365 %)');
   });
