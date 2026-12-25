@@ -363,6 +363,7 @@ const HAND: Record<Kanton, Hand> = {
     familie: { text: (nv) => `Scheidung ohne vermögensrechtliche Ansprüche: ${nv}; sonst nach Streitwert (Art. 7 Abs. 3), Unterhalt ausgenommen`, erlass: 'LTG Art. 7 Abs. 2, RL 178.200' },
   },
   VD: {
+    schlichtungHinweis: "Arbeitssachen über 30'000 bis 100'000: die Hälfte (Art. 17 Abs. 2)",
     nv: { label: 'ordentlich', zusatz: "vereinfacht (Art. 26) CHF 360–200'000", hinweis: "Berufung ohne Vermögenswert 800–6'000, in besonders aufwendigen oder bedeutenden Fällen bis 30'000 (Art. 64)" },
   },
   VS: {
@@ -383,11 +384,11 @@ const HAND: Record<Kanton, Hand> = {
     },
   },
   GE: {
-    nv: { hinweis: "summarisch 150–10'000 (Art. 26)" },
+    nv: { hinweis: "summarisch 150–10'000 (Art. 26); Arbeitsgericht 100–10'000 (Art. 68 und 18; Art. 19 Abs. 3 lit. c LaCC)" },
   },
   JU: {
     einheit: 'Punktwert CHF 1.05 eingerechnet',
-    schlichtungHinweis: 'Punktwert seit 1.1.2025; er wird der Teuerung angepasst',
+    schlichtungHinweis: 'Punktwert seit 1.1.2025; er wird der Teuerung angepasst; in Arbeitssachen grundsätzlich kostenlos (Art. 39 Abs. 3, RSJU 182.34)',
     nv: {
       zusatz: "Miet- und Arbeitsgericht 126–2'310; Zivilkammer des Kantonsgerichts 1'575–37'800",
       hinweis: "summarisch 210–4'200 (Art. 21 Abs. 1 lit. a)",

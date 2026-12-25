@@ -17,7 +17,7 @@ import { EIGENE_TARIFE as EIGENE_TARIFE_UEBRIGE, mitHinweis, vermerkText, type E
 import { EIGENE_TARIFE_DEUTSCHSCHWEIZ } from '../data/tarif/verfahrensart-tarife-deutschschweiz';
 import { EIGENE_TARIFE_ROMANDIE } from '../data/tarif/verfahrensart-tarife-romandie';
 import { GERICHTSKOSTEN } from '../data/tarif/gerichtskosten';
-import { SCHLICHTUNG } from '../data/tarif/schlichtung';
+import { SCHLICHTUNG, SCHLICHTUNG_ARBEIT } from '../data/tarif/schlichtung';
 import { HANDELSGERICHT_TARIF } from '../data/tarif/hinweistexte';
 import { PARTEIENTSCHAEDIGUNG, RICHTPUNKT_GRUNDLAGE } from '../data/tarif/parteientschaedigung';
 import { KANTONE, MWST_NORMALSATZ_PROZENT, type KantonCode, type KantonalerTarif } from '../data/tarif/typen';
@@ -361,7 +361,8 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const gkZusatz = eigenGk ? undefined : eigen?.gerichtskostenBasis?.[gegenstand];
   const gkBasis = nv ? GERICHTSKOSTEN_NV[e.kanton] : GERICHTSKOSTEN[e.kanton];
   const gkTarif = eigenGk ?? (gkZusatz ? mitHinweis(gkBasis, gkZusatz.hinweis) : gkBasis);
-  const schlichtungTarif = nv ? SCHLICHTUNG_NV[e.kanton] : SCHLICHTUNG[e.kanton];
+  const schlichtungArbeit = e.phase === 'schlichtung' && e.materie === 'arbeit' ? SCHLICHTUNG_ARBEIT[e.kanton] : undefined;
+  const schlichtungTarif = nv ? SCHLICHTUNG_NV[e.kanton] : schlichtungArbeit?.tarif ?? SCHLICHTUNG[e.kanton];
   const peZusatz = eigenPe ? undefined : eigen?.honorarBasis?.[gegenstand];
   const peBasis = nv ? PARTEIENTSCHAEDIGUNG_NV[e.kanton] : PARTEIENTSCHAEDIGUNG[e.kanton];
   const peTarif = eigenPe ?? (peZusatz ? mitHinweis(peBasis, peZusatz.hinweis) : peBasis);
@@ -372,7 +373,8 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   // tarif (data/tarif/schlichtung.ts — regime-treu getrennt vom Entscheidgebühr-
   // Tarif, §4). Vorbehältlich Kostenlosigkeit (Art. 113/114 ZPO).
   const gkFreiBund = gerichtskostenKostenlos(e.phase, e.materie, e.streitwertCHF, nv);
-  const gkFreiKanton = gkFreiBund.kostenlos ? undefined : vermerkText(eigen?.kostenlos?.gerichtskosten, swVermerk);
+  const schlichtungFrei = gkFreiBund.kostenlos ? undefined : schlichtungArbeit?.kostenlos;
+  const gkFreiKanton = gkFreiBund.kostenlos ? undefined : schlichtungFrei?.grund ?? vermerkText(eigen?.kostenlos?.gerichtskosten, swVermerk);
   const gkFrei = { kostenlos: gkFreiBund.kostenlos || gkFreiKanton !== undefined, grund: gkFreiKanton ?? `${gkFreiBund.norm}: ${gkFreiBund.grund}` };
   const aktiverGkTarif = e.phase === 'schlichtung' ? schlichtungTarif : gkTarif;
   let gerichtskosten: PostenErgebnis = gkFrei.kostenlos
@@ -426,13 +428,13 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
       : `Der Kanton ${e.kanton} führt kein Handelsgericht (nur ZH/BE/AG/SG, Art. 6 ZPO); angezeigt ist zum Vergleich der ordentliche erstinstanzliche Tarif.`);
   }
 
-  // Nur ausgewiesene Posten nennen (Art. 114 ZPO: keine Gerichtskosten).
-  const vermerkGk = gkFrei.kostenlos ? undefined
+  // Nur ausgewiesene Posten nennen (Art. 114 ZPO: keine Gerichtskosten); kantonal freie Schlichtung: ihre Ausnahmen.
+  const vermerkGk = gkFrei.kostenlos ? schlichtungFrei?.vermerk(swVermerk)
     : [bsMiete && BS_MIETE_VERMERK.gk, vermerkText(eigen?.gerichtskosten?.vermerk, swVermerk), vermerkText(eigen?.vermerkGerichtskosten, swVermerk)].filter(Boolean).join(' ') || undefined;
   const vermerkPe = glArbeit ? `GL, Parteientschädigung: ${GL_ARBEIT}. Die eigenen Anwaltskosten sind darum nicht beziffert.` : bsMiete ? BS_MIETE_VERMERK.pe : [eigen?.parteientschaedigung?.vermerk, eigen?.vermerkParteientschaedigung].map((v) => vermerkText(v, swVermerk)).filter(Boolean).join(' ') || undefined;
   if (vermerkGk) gerichtskosten = { ...gerichtskosten, vermerk: vermerkGk };
   if (vermerkPe) parteientschaedigung = { ...parteientschaedigung, vermerk: vermerkPe };
-  if (eigen?.vermerkAufKarte || glArbeit || bsMiete) hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
+  if (eigen?.vermerkAufKarte || glArbeit || bsMiete || schlichtungFrei) hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
   // Das ordentliche Verfahren erster Instanz ist der Basistarif selbst: kein eigener Satz.
   // Stehen Gebühr und Honorar in zwei Erlassen, trägt jeder Teil seine Nummer.
   const eigenPeGilt = parteientschaedigung.kostenlos ? undefined : eigenPe;
@@ -876,6 +878,8 @@ export function schlichtungsbefund(
   const nv = e.nichtVermoegensrechtlich === true;
   const frei = gerichtskostenKostenlos('schlichtung', e.materie, e.streitwertCHF, nv);
   if (frei.kostenlos) return { status: 'kostenlos', text: `Die Schlichtung ist hier kostenlos (${frei.norm}); ob sie stattfindet, ändert die Summe nicht.` };
+  const freiKanton = e.materie === 'arbeit' ? SCHLICHTUNG_ARBEIT[e.kanton]?.kostenlos : undefined;
+  if (freiKanton) return { status: 'kostenlos', text: `Die Schlichtung ist hier grundsätzlich kostenlos (${freiKanton.norm}); ob sie stattfindet, ändert die Summe dann nicht.` };
   const allgemein = e.materie === 'allgemein';
   const gemeinsam = !nv && e.streitwertCHF >= VERZICHT_GRENZE_CHF;
   const direkt = [...(allgemein ? ['5', ...(HANDELSGERICHT_KANTONE.includes(e.kanton) ? ['6'] : [])] : []), ...(gemeinsam ? ['8'] : [])];
@@ -1227,7 +1231,7 @@ export function postenText(p: PostenErgebnis): string {
   // Merge in chfGanz, sondern lokale Hülle (H-9).
   const f = (n: number | undefined) => n == null ? null : chfGanz(n);
   const von = f(e.vonChf); const bis = f(e.bisChf);
-  if (von && bis) return `${von} – ${bis}`;
+  if (von && bis) return von === bis ? von : `${von} – ${bis}`;
   if (bis) return `bis ${bis}`;
   if (von) return `ab ${von}`;
   return 'nach Aufwand';

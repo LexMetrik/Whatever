@@ -3,7 +3,8 @@
 // Zeile: [Streitwert oder 'nv' (ohne Vermögensinteresse), von, bis].
 import { describe, it, expect } from 'vitest';
 import {
-  KANTONE, berechneInstanzenzug, berechneKostenrisiko, berechneProzesskosten, prozesskostenBericht, rahmenVermerke, vergleichAlleKantone,
+  KANTONE, berechneInstanzenzug, berechneKostenrisiko, berechneKostenvorschuss, berechneMwstParteientschaedigung, berechneProzesskosten, postenText,
+  prozesskostenBericht, rahmenVermerke, vergleichAlleKantone,
   type KantonCode, type Materie, type PostenErgebnis, type Verfahrensart,
 } from '../lib/prozesskosten';
 import { auswertenTarif, type TarifRegel } from '../lib/tarif/staffel';
@@ -34,6 +35,8 @@ const pruefer = (kanton: KantonCode, posten: 'gerichtskosten' | 'parteientschaed
   (instanz: Instanz, arten: readonly Verfahrensart[], zeilen: Zeile[], materie: Materie = 'allgemein') => {
     for (const vf of arten) for (const [sw, von, bis] of zeilen) expect(paar(rechne(kanton, sw, instanz, vf, materie)[posten]), `${kanton} ${posten} ${materie} ${instanz} ${vf} ${sw}`).toEqual([von, bis]);
   };
+const schlichtung = (kanton: KantonCode, sw: Wert, materie: Materie = 'arbeit') =>
+  berechneProzesskosten({ kanton, streitwertCHF: sw === 'nv' ? 0 : sw, nichtVermoegensrechtlich: sw === 'nv', phase: 'schlichtung', materie });
 const kostenlos = (p: PostenErgebnis) => [p.kostenlos, p.kostenlosGrund] as const;
 
 describe('FR: Tarif des Kantonsgerichts (SGF 130.16), Justizreglement (SGF 130.11)', () => {
@@ -80,7 +83,10 @@ describe('TI: LTG (RL 178.200), Regolamento (RL 178.310)', () => {
   it('Rechtsmittel: Berufung nach dem Tarif des Pretore (Art. 13) und Beschwerde 100–10 000 (Art. 14) zusammen; Honorar 30–60 %', () => {
     gk('rechtsmittel', ORD, [['nv', 100, 20000], [50000, 100, 10000], [100000, 100, 10000], [100001, 100, 12000], [200001, 100, 20000], [500001, 100, 40000], [1000001, 100, 60000], [2000001, 100, 80000], [5000001, 100, 100000], [20000000, 100, 200000]]);
     gk('rechtsmittel', SUMM, [['nv', 100, 20000], [500000, 100, 10000], [500001, 100, 20000], [1000001, 100, 30000], [2000001, 100, 40000], [5000001, 100, 50000]]);
-    pe('rechtsmittel', ARTEN, [[50000, 1500, 6000]]);
+    pe('rechtsmittel', ORD, [[50000, 1500, 6000]]);
+    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Nach summarischem Verfahren gelten Art. 11 Abs. 2 lit. a und b zusammen
+    // (Appellationsgericht 12.2016.90, 12.2024.121), nicht lit. a allein: 30–60 % von 20–70 % = 6–42 %.
+    pe('rechtsmittel', SUMM, [[50000, 300, 4200], [100000, 480, 6300]]); // 5000–10 000; 8000–15 000
     expect(rechne('TI', 50000, 'rechtsmittel', 'ordentlich').gerichtskosten.vermerk).toContain('Berufung 2500–5000, Beschwerde 100–10 000');
   });
   it('Miete und Pacht: 100–200 bis 30 000 (Art. 8 Abs. 2), summarisch ohne Grenze (Art. 9 Abs. 3)', () => {
@@ -88,8 +94,24 @@ describe('TI: LTG (RL 178.200), Regolamento (RL 178.310)', () => {
     gk('erstinstanz', SUMM, [['nv', 100, 200], [30001, 100, 200], [3000000, 100, 200]], 'miete_pacht');
     expect(rechne('TI', 20000, 'rechtsmittel', 'vereinfacht', 'miete_pacht').gerichtskosten.vermerk).toContain('Berufung 100–200, Beschwerde 100–10 000');
   });
-  it('MwSt. ist inbegriffen (Art. 14 Abs. 1) und wird nicht aufgeschlagen', () => {
-    for (const sw of [50000, 'nv'] as const) expect(rechne('TI', sw, 'erstinstanz', 'ordentlich').hinweise.join(' ')).toContain('die MwSt. ist in der Parteientschädigung inbegriffen');
+  // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Der Tarifbetrag ist ohne MwSt. und Auslagen; Art. 14 Abs. 1 meint den zugesprochenen
+  // Gesamtbetrag (Appellationsgericht 11.2022.168: 1200, «cui andavano aggiunte» 10 % Spesen und 7,7 % IVA).
+  it('MwSt. und Auslagen kommen zum Tarifbetrag dazu', () => {
+    for (const sw of [50000, 'nv'] as const) {
+      const r = rechne('TI', sw, 'erstinstanz', 'ordentlich');
+      expect(r.hinweise.join(' ')).toContain('und MwSt. sind nicht enthalten');
+      expect(r.parteientschaedigung.quelle.hinweis).toContain('Auslagen (pauschal 4–10 % des Honorars, Art. 6 Abs. 1) und MwSt. kommen dazu');
+    }
+    expect(berechneMwstParteientschaedigung(rechne('TI', 50000, 'erstinstanz', 'ordentlich').parteientschaedigung).bruttoSpanne).toEqual({ vonChf: 5405, bisChf: 10810 });
+  });
+  it('Rechtsmittel unter 10 000: nur die Beschwerde (Art. 308 Abs. 2 ZPO), Rahmen unverändert', () => {
+    gk('rechtsmittel', ARTEN, [[5000, 100, 10000], [9999, 100, 10000]]);
+    for (const vf of ARTEN) {
+      const v = rechne('TI', 9999, 'rechtsmittel', vf).gerichtskosten.vermerk;
+      expect(v).toContain('Ausgewiesen ist die Beschwerde, 100–10 000');
+      expect(v).not.toContain('Berufung 500');
+      expect(rechne('TI', 10000, 'rechtsmittel', vf).gerichtskosten.vermerk).toContain('Beschwerde 100–10 000');
+    }
   });
 });
 
@@ -104,9 +126,15 @@ describe('VD: TFJC (BLV 270.11.5), TDC (BLV 270.11.6)', () => {
     pe('erstinstanz', SUMM, [[2000, 100, 600], [2001, 400, 1000], [5001, 800, 2000], [10001, 1000, 3000], [30001, 1500, 6000], [100001, 3000, 8000], [250001, 4000, 9000], [500001, 5000, 10000], [2000000, 6000, 20000]]);
   });
   it('Rechtsmittel: Berufung (Art. 62) und Beschwerde (Art. 69) zusammen, auf Franken abgerundet', () => {
-    // 2000: 600+20 / 100; 5000: 650 / 200; 10 000: 700 / 400; 30 000: 900 / 600; 30 001: 1300 / 600; 5 Mio: 50 000 / 20 000
-    gk('rechtsmittel', ARTEN, [['nv', 800, 6000], [2000, 100, 620], [5000, 200, 650], [10000, 400, 700], [30000, 600, 900], [30001, 600, 1300], [5000000, 20000, 50000]]);
+    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): unter 10 000 keine Berufung (Art. 308 Abs. 2 ZPO), also nur Art. 69: 2000: 100, 5000: 200, 9999: 400.
+    // 10 000: 700 / 400; 30 000: 900 / 600; 30 001: 1300 / 600; 5 Mio: 50 000 / 20 000
+    gk('rechtsmittel', ARTEN, [['nv', 800, 6000], [2000, 100, 100], [2001, 200, 200], [5000, 200, 200], [5001, 400, 400], [9999, 400, 400], [10000, 400, 700], [30000, 600, 900], [30001, 600, 1300], [5000000, 20000, 50000]]);
     expect(rechne('VD', 50000, 'rechtsmittel', 'ordentlich').gerichtskosten.vermerk).toContain('Berufung 1500, Beschwerde 800');
+    const klein = rechne('VD', 5000, 'rechtsmittel', 'vereinfacht').gerichtskosten;
+    expect(postenText(klein)).toBe('CHF 200');
+    expect(klein.vermerk).toContain('unter 10 000 Streitwert steht die Berufung nicht offen (Art. 308 Abs. 2 ZPO)');
+    expect(klein.vermerk).toContain('kostet die Berufung bei diesem Betrag 650 (Art. 62 TFJC)');
+    expect(klein.quelle.hinweis).toContain('Art. 62 Abs. 3 und Art. 70 Abs. 4');
   });
   it('Rechtsmittel, Honorar: Art. 7 und 8 TDC zusammen; unter 10 000 nur die Beschwerde', () => {
     pe('rechtsmittel', ARTEN, [['nv', 100, 25000], [2000, 100, 500], [2001, 200, 800], [9999, 400, 1500], [10000, 400, 4500], [10001, 600, 4500], [30001, 1000, 7500], [100001, 1200, 12500], [250001, 1500, 20000], [500001, 1500, 30000], [1000001, 1500, 40000], [2000001, 1500, 50000], [10000000, 1500, 100000]]);
@@ -116,6 +144,15 @@ describe('VD: TFJC (BLV 270.11.5), TDC (BLV 270.11.6)', () => {
     gk('erstinstanz', ['ordentlich'], [[30001, 3500, 3500], [100000, 3500, 3500], [100001, 9500, 9500]], 'arbeit');
     gk('erstinstanz', ['vereinfacht'], [[50000, 5000, 5000]], 'arbeit');
     gk('rechtsmittel', ARTEN, [[50000, 400, 750], [100000, 650, 1000], [100001, 1300, 2000]], 'arbeit');
+  });
+  it('Schlichtung in Arbeitssachen über 30 000 bis 100 000: die Hälfte (Art. 17 Abs. 2), auch im Instanzenzug', () => {
+    expect(schlichtung('VD', 30000).gerichtskosten.kostenlos).toBe(true); // Art. 113 Abs. 2 lit. d ZPO
+    for (const [sw, chf] of [[30001, 450], [100000, 450], [100001, 1200], [1000000, 2450]] as const) expect(paar(schlichtung('VD', sw).gerichtskosten), `${sw}`).toEqual([chf, chf]);
+    expect(paar(schlichtung('VD', 50000, 'allgemein').gerichtskosten)).toEqual([900, 900]);
+    expect(paar(schlichtung('VD', 'nv').gerichtskosten)).toEqual([150, 5000]);
+    const zug = berechneInstanzenzug('VD', 50000, 'arbeit', 'ordentlich', { schlichtung: true, erstinstanz: true, rechtsmittel: false, bundesgericht: false });
+    expect(zug.stufen[0].gk).toEqual({ vonChf: 450, bisChf: 450 });
+    expect(zug.gesamtGk).toEqual({ vonChf: 3950, bisChf: 3950 });
   });
   it('Mietgericht, Geschäftsräume: Art. 20 und 25; Wohnräume kostenlos im Vermerk', () => {
     gk('erstinstanz', ['ordentlich'], [[29999, 1500, 1500], [30000, 4000, 4000], [100001, 7500, 7500], [250001, 8000, 8000], [1000000, 15500, 15500], [20000000, 150000, 150000]], 'miete_pacht');
@@ -157,6 +194,15 @@ describe('GE: RTFMC (E 1 05.10), LaCC (E 1 05)', () => {
     pe('rechtsmittel', SUMM, [[50000, 467, 4667]]); // Art. 88 und 90 zusammen: ab 1/15; Art. 90 allein: bis 2/3
     for (const i of INSTANZEN) pe(i, ARTEN, [['nv', 600, 18000]]);
   });
+  it('Honorar ohne MwSt. und Auslagen (Art. 85 RTFMC; Art. 25 und 26 Abs. 1 LaCC)', () => {
+    for (const i of INSTANZEN) for (const vf of ARTEN) for (const sw of [50000, 'nv'] as const) {
+      const r = rechne('GE', sw, i, vf);
+      expect(r.hinweise.join(' ')).toContain('und MwSt. sind nicht enthalten');
+      expect(r.parteientschaedigung.quelle.hinweis).toContain('Auslagen (in der Regel 3 %, Art. 25 LaCC, E 1 05) und MwSt. kommen dazu');
+    }
+    // 7000 × 1,081
+    expect(berechneMwstParteientschaedigung(rechne('GE', 50000, 'erstinstanz', 'ordentlich').parteientschaedigung).bruttoSpanne).toEqual({ vonChf: 7567, bisChf: 7567 });
+  });
   it('Miete: weder Gerichtskosten noch Parteientschädigung (Art. 22 Abs. 1 LaCC), in beiden Instanzen, ohne Vorschuss nach Art. 114 ZPO', () => {
     for (const i of INSTANZEN) for (const vf of ARTEN) for (const sw of [3000, 500000, 'nv'] as const) {
       const r = rechne('GE', sw, i, vf, 'miete_pacht');
@@ -177,6 +223,11 @@ describe('GE: RTFMC (E 1 05.10), LaCC (E 1 05)', () => {
     gk('erstinstanz', ARTEN, [[75001, 200, 2000], ...stufen], 'arbeit');
     gk('rechtsmittel', ARTEN, [[50001, 200, 2000], ...stufen], 'arbeit');
     expect(rechne('GE', 50000, 'erstinstanz', 'ordentlich', 'arbeit').parteientschaedigung.vermerk).toContain('Gerichtskosten 2000–8000, Parteientschädigung 7000');
+    expect(postenText(rechne('GE', 1000001, 'erstinstanz', 'ordentlich', 'arbeit').gerichtskosten)).toMatch(/^CHF 10.000$/); // ein Betrag, keine Spanne
+  });
+  it('Arbeit ohne Streitwert: die Hälfte von Art. 18 (Art. 68 RTFMC), höchstens 10 000 (Art. 19 Abs. 3 lit. c LaCC)', () => {
+    for (const i of INSTANZEN) gk(i, ARTEN, [['nv', 100, 10000]], 'arbeit');
+    expect(rechne('GE', 'nv', 'erstinstanz', 'ordentlich', 'arbeit').gerichtskosten.quelle.hinweis).toContain('also 100–25 000');
   });
 });
 
@@ -197,6 +248,21 @@ describe('JU: Décret (RSJU 176.511, Punktwert 1,05), Ordonnance (RSJU 188.61)',
     pe('erstinstanz', ORD, [[2000001, 0, 76000], [3000000, 0, 114000]]);
     expect(rechne('JU', 2000000, 'erstinstanz', 'ordentlich').parteientschaedigung.vermerk).toBeUndefined();
   });
+  it('Schlichtung in Arbeitssachen: auch über 30 000 kostenlos (Art. 39 Abs. 3 RSJU 182.34), Ausnahme im Vermerk', () => {
+    expect(kostenlos(schlichtung('JU', 30000).gerichtskosten)[1]).toContain('Art. 113 Abs. 2 lit. d ZPO'); // Bundesrecht geht vor
+    for (const sw of [30001, 500000, 'nv'] as const) {
+      const r = schlichtung('JU', sw);
+      expect(kostenlos(r.gerichtskosten), `${sw}`).toEqual([true, expect.stringContaining('Art. 39 Abs. 3')]);
+      expect(r.hinweise).toContain(r.gerichtskosten.vermerk);
+      expect(r.gerichtskosten.vermerk!.includes('Ausnahmsweise ist über 30 000')).toBe(sw !== 'nv');
+      expect(berechneKostenvorschuss(r.gerichtskosten, 'schlichtung', 'erstinstanz', 'ordentlich').spanne).toEqual({ vonChf: 0, bisChf: 0 });
+    }
+    expect(paar(schlichtung('JU', 50000, 'allgemein').gerichtskosten)).toEqual([210, 1050]);
+    const zug = berechneInstanzenzug('JU', 50000, 'arbeit', 'ordentlich', { schlichtung: true, erstinstanz: true, rechtsmittel: false, bundesgericht: false });
+    expect(zug.schlichtung).toEqual({ status: 'kostenlos', text: expect.stringContaining('Art. 39 Abs. 3') });
+    expect(zug.gesamtGk).toEqual({ vonChf: 1575, bisChf: 10500 });
+    expect(zug.hinweise.join(' ')).toContain('Gebühr von 210–1050 möglich');
+  });
   it('Mietgericht (Art. 19 Abs. 2) und Arbeitsgericht (Abs. 3); summarisch auch dort Art. 21', () => {
     gk('erstinstanz', ORD, [['nv', 126, 2310], [3000, 168, 462], [3001, 231, 2310], [10001, 1155, 4620], [20001, 2310, 11550]], 'miete_pacht');
     gk('erstinstanz', ORD, [['nv', 126, 2310], [30001, 1575, 10500], [50001, 2100, 15750], [100001, 2625, 26250], [500001, 5250, 42000], [1000001, 7875, 78750]], 'arbeit');
@@ -212,6 +278,7 @@ describe('Regeltyp «huelle»: zwei Ansätze, tiefste Unter- bis höchste Obergr
     const fest = (chf: number): TarifRegel => ({ typ: 'staffel_sockel_prozent', baender: [{ bisChf: Infinity, sockelChf: chf, abChf: 0, prozent: 0 }] });
     const huelle = (a: TarifRegel, b: TarifRegel) => { const e = auswertenTarif({ typ: 'huelle', teile: [a, b] }, 1000); return e.deterministisch ? null : [e.vonChf, e.bisChf]; };
     expect(huelle(fest(700), fest(300))).toEqual([300, 700]);
+    expect(auswertenTarif({ typ: 'huelle', teile: [fest(700), fest(700)] }, 1000)).toMatchObject({ deterministisch: true, betragChf: 700 });
     expect(huelle(fest(700), { typ: 'rahmen', vonChf: 100, bisChf: 400 })).toEqual([100, 700]);
     expect(huelle(fest(700), { typ: 'formel_extern', hinweis: 'x' })).toEqual([undefined, undefined]);
   });
@@ -228,7 +295,8 @@ describe('Querschnitt FR, TI, VD, NE, GE, JU', () => {
       const r = rechne(k, sw, i, vf, m);
       const wo = `${k} ${m} ${i} ${vf} ${sw}`;
       const text = JSON.stringify([r.gerichtskosten.quelle.hinweis, r.parteientschaedigung.quelle.hinweis, r.gerichtskosten.vermerk, r.parteientschaedigung.vermerk, r.hinweise.slice(3)]);
-      expect(text, wo).not.toMatch(/n\.-verm|QS-GP|Re-Verifikation|korrigiert|Verfallskandidat|cpv\.|\bal\. |émolument|dépens|Modifikator|Faktor|undefined|NaN|Infinity|§|(?<![\d.])\d+\.\d{4,}| {2}/i);
+      // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Tessiner Geschäftsnummern (12.2016.90) sind keine ungerundeten Beträge.
+      expect(text, wo).not.toMatch(/n\.-verm|QS-GP|Re-Verifikation|korrigiert|Verfallskandidat|cpv\.|\bal\. |émolument|dépens|Modifikator|Faktor|undefined|NaN|Infinity|§|(?<![\d.])\d+\.\d{4,}(?!\d*\.\d)| {2}/i);
       const { warnungen } = prozesskostenBericht(r);
       for (const [titel, p] of [['Gerichtskosten', r.gerichtskosten], ['Parteientschädigung', r.parteientschaedigung]] as const) {
         if (p.kostenlos) continue;

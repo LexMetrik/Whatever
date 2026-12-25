@@ -11,7 +11,7 @@
 //  · VD  TFJC BLV 270.11.5, Fassung 1.1.2025: Art. 4, 6, 15–31, 53–76; TDC BLV 270.11.6, Fassung 1.5.2019:
 //        Art. 3–9, 16, 20; Zuständigkeit LOJV BLV 173.01: Art. 96b, 96d, 96g, 113; Mietgericht LJB BLV 173.655: Art. 12, 13
 //  · NE  LTFrais RSN 164.1, Fassung 1.4.2023: Art. 7, 8, 11–13, 16–20, 34, 56, 58–61
-//  · GE  RTFMC E 1 05.10, Fassung 1.7.2025: Art. 6, 13–18, 26, 28–40, 68–71, 84–90; LaCC E 1 05: Art. 19, 22, 26;
+//  · GE  RTFMC E 1 05.10, Fassung 1.7.2025: Art. 6, 13–18, 26, 28–40, 68–71, 84–90; LaCC E 1 05: Art. 19, 22, 25, 26;
 //        Zuständigkeit LOJ E 2 05: Art. 89; LTPH E 3 10: Art. 1
 //  · JU  Décret RSJU 176.511, Fassung 1.1.2024: Art. 5, 6, 19–22; Punktwert 1,05 RSJU 176.210.12; Ordonnance
 //        RSJU 188.61, Fassung 1.9.2015: Art. 7, 10–13a; Arbeitsgericht RSJU 182.34, Mietgericht RSJU 182.35
@@ -25,8 +25,8 @@ import { PARTEIENTSCHAEDIGUNG } from './parteientschaedigung';
 import { GERICHTSKOSTEN_NV, PARTEIENTSCHAEDIGUNG_NV } from './nicht-vermoegensrechtlich';
 import { zahlText } from './hinweistexte';
 import {
-  FR_GRENZBETRAG, FR_MIETE, GE_ERHOEHUNG, GE_FAMILIE, GE_INBEGRIFFEN, GE_KOSTENLOS, JU_ERHOEHUNG, JU_HONORAR_ZUSCHLAG, JU_PUNKTWERT,
-  NE_ERHOEHUNG, NE_MIETE, TI_ABWEICHUNG, TI_INBEGRIFFEN, VD_ERHOEHUNG, VD_FAMILIE, VD_HONORAR,
+  FR_GRENZBETRAG, FR_MIETE, GE_ERHOEHUNG, GE_FAMILIE, GE_MWST, GE_KOSTENLOS, JU_ERHOEHUNG, JU_HONORAR_ZUSCHLAG, JU_PUNKTWERT,
+  NE_ERHOEHUNG, NE_MIETE, TI_ABWEICHUNG, TI_MWST, VD_ERHOEHUNG, VD_FAMILIE, VD_HONORAR,
 } from './hinweistexte-romandie';
 import type { SockelProzentBand, TarifRegel } from '../../lib/tarif/staffel';
 import {
@@ -46,6 +46,10 @@ const honorar = (kanton: KantonCode, artikel: { v: string; nv: string }, regel: 
 });
 /** Derselbe Eintrag für alle drei Verfahrensarten. */
 const alle = (t: EigenerTarif) => jeVorinstanz(() => t);
+/** Unter 10 000 Streitwert gibt es keine Berufung (Art. 308 Abs. 2 ZPO). */
+const nurBeschwerde = (sw: number) => sw > 0 && sw < 10000;
+const NUR_BESCHWERDE_UNTER_10000 = 'Unter 10 000 Streitwert ist nur die Beschwerde ausgewiesen.';
+const MASSGEBEND_308 = 'Massgebend ist, was vor erster Instanz zuletzt verlangt war';
 const nurVermerk = (vermerkGerichtskosten: Vermerk): EigenerTarif => ({ vermerkGerichtskosten, vermerkAufKarte: true });
 
 // ─── Freiburg: JR (SGF 130.11), Tarif des Kantonsgerichts (SGF 130.16) ──────
@@ -124,7 +128,9 @@ const FR_TARIFE: EigeneTarife = {
 // ─── Tessin: LTG (RL 178.200), Regolamento (RL 178.310) ─────────────────────
 // Art. 13: Berufung = Tarif des Pretore «nella procedura originaria», also der Verfahrensart der Vorinstanz
 // (so das Appellationsgericht, 12.2026.59 vom 10.9.2026 und 12.2025.67 vom 16.9.2025: Art. 9 Abs. 3 und Art. 13).
-// Art. 14: Beschwerde. Honorar: Art. 11 Abs. 2 lit. a und b verweisen beide auf Abs. 1.
+// Art. 14: Beschwerde. Honorar nach summarischem Verfahren: Art. 11 Abs. 2 lit. a und b zusammen (so das
+// Appellationsgericht, 12.2016.90 vom 3.10.2017 und 12.2024.121 vom 27.12.2024). Auslagen (Art. 6) und MwSt. rechnet
+// es zum Tarifbetrag dazu (11.2022.168 vom 19.11.2024); Art. 14 Abs. 1 meint den zugesprochenen Gesamtbetrag.
 const TI_ART7: Rahmenregel = staffel(baender(GERICHTSKOSTEN.TI).slice(1)); // ohne Friedensrichter (Art. 6)
 const TI_MIETE_BIS_30000 = { grenzeChf: 30000, minChf: 100, maxChf: 200 }; // Art. 8 Abs. 2
 const TI_MIETE: Rahmenregel = staffel([TI_MIETE_BIS_30000, ...baender(GERICHTSKOSTEN.TI).filter((b) => b.grenzeChf > 30000)]);
@@ -142,16 +148,19 @@ const tiRechtsmittelGk = (vf: Verfahren, miete: boolean): TarifPaar => {
   const vermerk = beideVermerk('TI', 'Gerichtskosten', 'Art. 13 und 14 LTG', v, TI_BESCHWERDE);
   return gebuehr('TI', beide(`Art. 13 (i.V.m. ${norm}), Art. 14`), { v: huelle(v, alsStaffel(TI_BESCHWERDE)), nv: huelle(nv, TI_BESCHWERDE) }, (ohne) => beideRechtsmittel(ohne,
     `Tarif des Pretore für das Verfahren, in dem er entschieden hat (Art. 13 mit ${norm}), ${ohne ? rahmenText(nv) : `je nach Streitwert ${rahmenText(v)}`}`,
-    `${rahmenText(TI_BESCHWERDE)} (Art. 14)`, summ && !miete && TI_KLARE_FAELLE_TEXT, !miete && TI_MIETE_TEXT, TI_ABWEICHUNG, summ && SCHKG_RECHTSMITTEL),
-  (sw) => satz((typeof vermerk === 'function' && vermerk(sw)) ?? '', summ && !miete && sw > 0 && 'Berufung bei Rechtsschutz in klaren Fällen und vorsorglichen Massnahmen: 100–20 000 (Art. 13 mit Art. 9 Abs. 2 und Art. 10).'));
+    `${rahmenText(TI_BESCHWERDE)} (Art. 14)`, !ohne && NUR_BESCHWERDE_UNTER_10000, summ && !miete && TI_KLARE_FAELLE_TEXT, !miete && TI_MIETE_TEXT, TI_ABWEICHUNG, summ && SCHKG_RECHTSMITTEL),
+  (sw) => (nurBeschwerde(sw) ? `TI, Gerichtskosten im Rechtsmittelverfahren: Ausgewiesen ist die Beschwerde, ${rahmenText(TI_BESCHWERDE)} (Art. 14 LTG); unter 10 000 Streitwert steht die Berufung nicht offen (Art. 308 Abs. 2 ZPO). ${MASSGEBEND_308}.`
+    : satz((typeof vermerk === 'function' && vermerk(sw)) ?? '', summ && !miete && sw > 0 && 'Berufung bei Rechtsschutz in klaren Fällen und vorsorglichen Massnahmen: 100–20 000 (Art. 13 mit Art. 9 Abs. 2 und Art. 10).')));
 };
 const tiHonorar = (artikel: string, von: number, bis: number, hinweis: string): TarifPaar => ({
-  vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.TI, artikel, anteil(rahmenregel(PARTEIENTSCHAEDIGUNG.TI), von, bis), satz(hinweis, TI_INBEGRIFFEN)),
+  vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.TI, artikel, anteil(rahmenregel(PARTEIENTSCHAEDIGUNG.TI), von, bis), satz(hinweis, TI_MWST)),
   nichtVermoegensrechtlich: mitHinweis(PARTEIENTSCHAEDIGUNG_NV.TI, 'Das gilt für jede Verfahrensart und jede Instanz.'),
 });
 const tiRechtsmittel = (vf: Verfahren): EigenerTarif => ({
   gerichtskosten: tiRechtsmittelGk(vf, false),
-  parteientschaedigung: tiHonorar('Art. 11 Abs. 2 lit. a', 30, 60, 'In jedem Rechtsmittelverfahren 30–60 % des Betrags nach Streitwert (Art. 11 Abs. 1), auch nach einem summarischen Verfahren.'),
+  parteientschaedigung: vf === 'summarisch'
+    ? tiHonorar('Art. 11 Abs. 2 lit. a und b', 6, 42, 'Nach einem summarischen Verfahren kommen beide Kürzungen zusammen: 30–60 % für das Rechtsmittel von 20–70 % für das summarische Verfahren, also 6–42 % des Betrags nach Streitwert (Art. 11 Abs. 2 lit. a und b mit Abs. 1). So rechnet das Appellationsgericht (12.2016.90 vom 3.10.2017, 12.2024.121 vom 27.12.2024).')
+    : tiHonorar('Art. 11 Abs. 2 lit. a', 30, 60, 'Im Rechtsmittelverfahren 30–60 % des Betrags nach Streitwert (Art. 11 Abs. 1).'),
   vermerkAufKarte: true,
 });
 const tiMieteErste: EigenerTarif = {
@@ -168,7 +177,7 @@ const TI_TARIFE: EigeneTarife = {
       gerichtskosten: gebuehr('TI', { v: 'Art. 9 Abs. 1 (bis 5000 Art. 6)', nv: 'Art. 9 Abs. 2' }, { v: staffel([baender(GERICHTSKOSTEN.TI)[0], ...baenderVon(TI_HAELFTE)]), nv: TI_KLARE_FAELLE }, (nv) => satz(
         !nv && 'Die Hälfte des Tarifs für das ordentliche Verfahren (Art. 9 Abs. 1); bis 5000 Streitwert entscheidet der Friedensrichter: 50–300 (Art. 6).', TI_KLARE_FAELLE_TEXT, TI_MIETE_TEXT, TI_ABWEICHUNG, SCHKG_ERSTE),
       (sw) => (sw > 0 ? 'TI, Gerichtskosten im summarischen Verfahren: Bei Rechtsschutz in klaren Fällen und vorsorglichen Massnahmen gilt statt des ausgewiesenen Rahmens 100–20 000 (Art. 9 Abs. 2 und Art. 10 LTG).' : undefined)),
-      parteientschaedigung: tiHonorar('Art. 11 Abs. 2 lit. b', 20, 70, 'In «besonderen Verfahren» des Zivilrechts und in Betreibungssachen 20–70 % des Betrags nach Streitwert (Art. 11 Abs. 1). Dass das summarische Verfahren ein solches ist, ist eine Auslegung: Das Regolamento ist älter als die ZPO und zählt die Verfahren nicht auf.'),
+      parteientschaedigung: tiHonorar('Art. 11 Abs. 2 lit. b', 20, 70, 'In «besonderen Verfahren» des Zivilrechts und in Betreibungssachen 20–70 % des Betrags nach Streitwert (Art. 11 Abs. 1). Dass das summarische Verfahren ein solches ist, ist eine Auslegung: Das Regolamento ist älter als die ZPO und zählt die Verfahren nicht auf; das Appellationsgericht legt es ebenso aus (12.2016.90 vom 3.10.2017).'),
       vermerkAufKarte: true,
     },
   },
@@ -189,7 +198,8 @@ const TI_TARIFE: EigeneTarife = {
 // Feste Beträge. LOJV (BLV 173.01) Art. 113 Abs. 1bis, 96d, 96b, 96g: unter 10 000 Friedensrichter, bis 30 000
 // Präsident des Bezirksgerichts, bis 100 000 Bezirksgericht, darüber Vermögenskammer. Art. 4 Abs. 1 TFJC: auf
 // den nächsttieferen Franken gerundet. Berufung und Beschwerde sind je ein fester Betrag: Regeltyp `huelle`.
-const vdFest = (...b: SockelProzentBand[]): TarifRegel => ({ typ: 'staffel_sockel_prozent', ergebnisRundung: { schrittChf: 1, richtung: 'ab' }, baender: b });
+type SockelRegel = Extract<TarifRegel, { typ: 'staffel_sockel_prozent' }>;
+const vdFest = (...b: SockelProzentBand[]): SockelRegel => ({ typ: 'staffel_sockel_prozent', ergebnisRundung: { schrittChf: 1, richtung: 'ab' }, baender: b });
 const fest = (bisChf: number, chf: number): SockelProzentBand => ({ bisChf, sockelChf: chf, abChf: 0, prozent: 0 });
 const vdSummarisch: Rahmenregel = staffel([ // Art. 28
   { grenzeChf: 9999.99, minChf: 150, maxChf: 800 },
@@ -201,6 +211,11 @@ const VD_BESCHWERDE = vdFest(fest(2000, 100), fest(5000, 200), fest(10000, 400),
 // Arbeit bis 100 000: die Hälfte (Art. 67 Abs. 3, 76 Abs. 5)
 const VD_BERUFUNG_ARBEIT = vdFest({ bisChf: 30000, sockelChf: 300, abChf: 0, prozent: 0.5 }, { bisChf: 100000, sockelChf: 500, abChf: 0, prozent: 0.5 }, { bisChf: INF, sockelChf: 1000, abChf: 0, prozent: 1, maxChf: 50000 });
 const VD_BESCHWERDE_ARBEIT = vdFest(fest(2000, 50), fest(5000, 100), fest(10000, 200), { bisChf: 100000, sockelChf: 150, abChf: 0, prozent: 0.5 }, { bisChf: INF, sockelChf: 300, abChf: 0, prozent: 1, maxChf: 20000 });
+/** Berufung und Beschwerde zusammen; unter 10 000 nur die Beschwerde (Art. 308 Abs. 2 ZPO). */
+const vdBeide = (berufung: SockelRegel, beschwerde: SockelRegel): TarifRegel => ({ typ: 'huelle', teile: [
+  vdFest(...beschwerde.baender.filter((b) => b.bisChf <= 10000).map((b) => (b.bisChf === 10000 ? { ...b, bisChf: 9999.99 } : b)), ...berufung.baender),
+  beschwerde,
+] });
 const VD_PE_BERUFUNG: Rahmenregel = staffel([ // Art. 7; unter 10 000 kein Ansatz
   { grenzeChf: 30000, minChf: 600, maxChf: 4500 },
   { grenzeChf: 100000, minChf: 1500, maxChf: 7500 },
@@ -232,15 +247,17 @@ const vdRechtsmittelGk = (vf: Verfahren, arbeit: boolean): TarifPaar => {
   const summ = vf === 'summarisch';
   const [berufung, beschwerde] = arbeit ? [VD_BERUFUNG_ARBEIT, VD_BESCHWERDE_ARBEIT] : [VD_BERUFUNG, VD_BESCHWERDE];
   const vermerk = beideVermerk('VD', 'Gerichtskosten', 'Art. 62 und 69 TFJC', berufung, beschwerde);
-  return gebuehr('VD', { v: 'Art. 62 (Berufung), Art. 69 (Beschwerde)', nv: 'Art. 64' }, { v: { typ: 'huelle', teile: [berufung, beschwerde] }, nv: rahmen(800, 6000) }, (nv) => satz(nv
+  return gebuehr('VD', { v: 'Art. 62 (Berufung), Art. 69 (Beschwerde)', nv: 'Art. 64' }, { v: vdBeide(berufung, beschwerde), nv: rahmen(800, 6000) }, (nv) => satz(nv
     ? 'Ausgewiesen ist die Berufung (Art. 64); in besonders aufwendigen oder wirtschaftlich bedeutenden Fällen bis 30 000. Für Beschwerden gegen Endentscheide ohne Vermögenswert nennt der Tarif keinen Ansatz; für andere Beschwerden 100–20 000 (Art. 72).'
     : beideRechtsmittel(false,
       'bis 30 000 Streitwert 600 plus 1 % des Streitwerts, darüber 1000 plus 1 %, höchstens 50 000 (Art. 62 Abs. 1)',
       '100 bis 2000 Streitwert, 200 bis 5000, 400 bis 10 000, darüber 300 plus 1 % des Streitwerts, höchstens 20 000 (Art. 69 Abs. 1)',
-      'Massgebend ist, was noch strittig ist (Art. 62 Abs. 2 und Art. 70 Abs. 1).', arbeit && 'In Arbeitssachen bis 100 000 ist es die Hälfte, hier eingerechnet (Art. 67 Abs. 3 und Art. 76 Abs. 5).'),
+      'Massgebend ist, was noch strittig ist (Art. 62 Abs. 2 und Art. 70 Abs. 1).', NUR_BESCHWERDE_UNTER_10000,
+      'Bei der Ausweisung wegen Zahlungsrückstands zählt der verlangte Rückstand; liegt er unter 10 000, kostet auch die Berufung nur so viel wie die Beschwerde (Art. 62 Abs. 3 und Art. 70 Abs. 4).', arbeit && 'In Arbeitssachen bis 100 000 ist es die Hälfte, hier eingerechnet (Art. 67 Abs. 3 und Art. 76 Abs. 5).'),
   summ && 'Berufung gegen vorsorgliche Massnahmen: 800, in besonders aufwendigen Fällen bis 30 000; im Eheschutz 600, je nach Unterhalt 1200 oder bis 10 000 (Art. 65).',
   'Familienrecht: Berufung 600, je nach Unterhalt und Vermögen 1200 oder bis 20 000 (Art. 63); Beschwerde 300, 800 oder bis 20 000 (Art. 71).', VD_ERHOEHUNG, summ && SCHKG_RECHTSMITTEL),
-  (sw) => (sw > 0 ? satz((typeof vermerk === 'function' && vermerk(sw)) ?? '', summ && 'Berufung gegen vorsorgliche Massnahmen: 800 (Art. 65).') : undefined));
+  (sw) => (nurBeschwerde(sw) ? `VD, Gerichtskosten im Rechtsmittelverfahren: Ausgewiesen ist die Beschwerde (Art. 69 TFJC); unter 10 000 Streitwert steht die Berufung nicht offen (Art. 308 Abs. 2 ZPO). ${MASSGEBEND_308}: Waren es mindestens 10 000 und ist jetzt weniger strittig, kostet die Berufung bei diesem Betrag ${rahmenBei(berufung, sw)} (Art. 62 TFJC).`
+    : sw > 0 ? satz((typeof vermerk === 'function' && vermerk(sw)) ?? '', summ && 'Berufung gegen vorsorgliche Massnahmen: 800 (Art. 65).') : undefined));
 };
 const vdRechtsmittel = (vf: Verfahren): EigenerTarif => ({
   gerichtskosten: vdRechtsmittelGk(vf, false),
@@ -372,7 +389,7 @@ const geTeil = (teil: number): TarifRegel => ({ typ: 'staffel_sockel_prozent', b
 })) });
 const geAnteil = (von: number, bis: number): TarifRegel => ({ typ: 'huelle', teile: [geTeil(von), geTeil(bis)] });
 const geHonorar = (artikel: string, regel: TarifRegel, hinweis: string): TarifPaar => ({
-  vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.GE, artikel, regel, satz(hinweis, 'Das Gericht darf um 10 % nach oben oder unten abweichen (Art. 85 Abs. 1).', GE_INBEGRIFFEN)),
+  vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.GE, artikel, regel, satz(hinweis, 'Das Gericht darf um 10 % nach oben oder unten abweichen (Art. 85 Abs. 1).', GE_MWST)),
   nichtVermoegensrechtlich: mitHinweis(PARTEIENTSCHAEDIGUNG_NV.GE, 'Die Kürzung für summarische Verfahren und für die zweite Instanz bezieht sich nur auf den Tarif nach Streitwert (Art. 88 und 90).'),
 });
 const GE_PE = {
@@ -405,7 +422,7 @@ const geArbeit = (rechtsmittel: boolean, gkAllgemein: TarifRegel, peAllgemein: T
   return {
     gerichtskosten: {
       vermoegensrechtlich: tarif(GERICHTSKOSTEN.GE, norm, GE_ARBEIT, `Eigener Tarif vor ${gericht}, für jede Verfahrensart; bis ${zahlText(frei)} Streitwert keine Gerichtskosten (Art. 19 Abs. 3 lit. c LaCC, E 1 05). Über 1 000 000 fest 10 000. ${GE_ERHOEHUNG}`),
-      nichtVermoegensrechtlich: mitHinweis(GERICHTSKOSTEN_NV.GE, 'Für Arbeitssachen ohne Vermögenswert nennt der Tarif keinen eigenen Ansatz; ob und welche Kosten dort anfallen, ist offen.'),
+      nichtVermoegensrechtlich: tarif(GERICHTSKOSTEN_NV.GE, 'Art. 68 (i.V.m. Art. 18)', rahmen(100, 10000), `Ohne Streitwert gilt vor ${gericht} die Hälfte des allgemeinen Rahmens von 200–50 000 (Art. 68 mit Art. 18), also 100–25 000. Ausgewiesen sind höchstens 10 000, weil das Gesetz für die Arbeitsgerichtsbarkeit in der Regel 200–10 000 vorsieht (Art. 19 Abs. 3 lit. c LaCC, E 1 05). Es nennt diesen Rahmen nur für Sachen mit Streitwert; dass sein Höchstbetrag auch hier gilt, ist eine Auslegung. Für das summarische Verfahren nennt der Tarif in Arbeitssachen nichts Eigenes; ausgewiesen ist derselbe Rahmen. ${GE_ERHOEHUNG}`),
     },
     kostenlos: {
       gerichtskosten: (sw) => (sw > 0 && sw <= frei ? `Art. 19 Abs. 3 lit. c LaCC (E 1 05): Vor ${gericht} fallen bis ${zahlText(frei)} Streitwert keine Gerichtskosten an` : undefined),

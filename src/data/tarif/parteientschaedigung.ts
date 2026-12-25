@@ -9,7 +9,7 @@
 
 import type { KantonCode, KantonalerTarif } from './typen';
 import { PE_HINWEIS, VS_RECHTSBEISTAND, VS_SCHKG_HONORAR } from './hinweistexte';
-import { FR_HONORAR, GE_INBEGRIFFEN, JU_HONORAR_ZUSCHLAG, TI_INBEGRIFFEN, VD_HONORAR } from './hinweistexte-romandie';
+import { FR_HONORAR, GE_MWST, JU_HONORAR_ZUSCHLAG, TI_MWST, VD_HONORAR } from './hinweistexte-romandie';
 import type { SockelProzentBand } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
@@ -383,12 +383,12 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   TI: {
-    kanton: 'TI', erlassName: 'Regolamento sulla tariffa per i casi di patrocinio d’ufficio e di assistenza giudiziaria e per la fissazione delle ripetibili', erlassNr: 'RL 178.310', mwstInbegriffen: true,
+    kanton: 'TI', erlassName: 'Regolamento sulla tariffa per i casi di patrocinio d’ufficio e di assistenza giudiziaria e per la fissazione delle ripetibili', erlassNr: 'RL 178.310',
     artikel: 'Art. 11 Abs. 1', stand: '1.1.2015', kriterien: ['Bedeutung des Streits', 'Schwierigkeit', 'Umfang der Arbeit', 'aufgewendete Zeit', 'Verlauf des Mandats'],
     kriterienNorm: 'Art. 11 Abs. 5',
     verifiziert: 'doppelt',
     quelleUrl: 'https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/141',
-    hinweis: `Je Streitwertstufe ein Prozentsatz des ganzen Streitwerts, über 5 000 000 genau 2 %. ${TI_INBEGRIFFEN} Lässt sich der Streitwert nicht bestimmen, gilt Zeitaufwand zu 280 je Stunde (Art. 12). Bei einem offensichtlichen Missverhältnis zu Streitwert oder Arbeit darf das Gericht abweichen (Art. 13 Abs. 1).`,
+    hinweis: `Je Streitwertstufe ein Prozentsatz des ganzen Streitwerts, über 5 000 000 genau 2 %. ${TI_MWST} Lässt sich der Streitwert nicht bestimmen, gilt Zeitaufwand zu 280 je Stunde (Art. 12). Bei einem offensichtlichen Missverhältnis zu Streitwert oder Arbeit darf das Gericht abweichen (Art. 13 Abs. 1).`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 20000, minProzent: 15, maxProzent: 25 },
       { grenzeChf: 50000, minProzent: 10, maxProzent: 20 },
@@ -480,12 +480,12 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   GE: {
-    kanton: 'GE', erlassName: 'Règlement fixant le tarif des frais en matière civile (RTFMC)', erlassNr: 'rsGE E 1 05.10', mwstInbegriffen: true,
+    kanton: 'GE', erlassName: 'Règlement fixant le tarif des frais en matière civile (RTFMC)', erlassNr: 'rsGE E 1 05.10',
     artikel: 'Art. 85', stand: '1.7.2025', kriterien: ['Streitwert', 'Bedeutung der Sache', 'Schwierigkeiten', 'Umfang der Arbeit', 'aufgewendete Zeit'],
     kriterienNorm: 'Art. 84 RTFMC',
     verifiziert: 'recherche',
     quelleUrl: 'https://silgeneve.ch/legis/data/rsg_e1_05p10.htm',
-    hinweis: `Das Gericht darf um 10 % nach oben oder unten abweichen (Art. 85 Abs. 1). ${GE_INBEGRIFFEN} Lässt sich der Streitwert nicht beziffern, setzt es die Entschädigung frei fest (Art. 85 Abs. 2).`,
+    hinweis: `Das Gericht darf um 10 % nach oben oder unten abweichen (Art. 85 Abs. 1). ${GE_MWST} Lässt sich der Streitwert nicht beziffern, setzt es die Entschädigung frei fest (Art. 85 Abs. 2).`,
     regel: { typ: 'staffel_sockel_prozent', baender: GE_STAFFEL },
   },
   JU: {

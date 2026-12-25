@@ -7240,8 +7240,7 @@
     "quelleUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
     "stand": "1.7.2025",
     "verifiziert": "recherche",
-    "hinweis": "Das Gericht darf um 10 % nach oben oder unten abweichen (Art. 85 Abs. 1). Das Gericht setzt die Entschädigung samt MwSt. fest (Art. 26 Abs. 1 LaCC, E 1 05). Lässt sich der Streitwert nicht beziffern, setzt es die Entschädigung frei fest (Art. 85 Abs. 2).",
-    "mwstInbegriffen": true,
+    "hinweis": "Das Gericht darf um 10 % nach oben oder unten abweichen (Art. 85 Abs. 1). Auslagen (in der Regel 3 %, Art. 25 LaCC, E 1 05) und MwSt. kommen dazu; das Gericht spricht alles zusammen in einem gerundeten Betrag zu (Art. 26 Abs. 1 LaCC). Lässt sich der Streitwert nicht beziffern, setzt es die Entschädigung frei fest (Art. 85 Abs. 2).",
     "kriterien": [
      "Streitwert",
      "Bedeutung der Sache",
@@ -7255,7 +7254,7 @@
   "hinweise": [
    "Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).",
    "Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).",
-   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.",
+   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.",
    "Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif."
   ]
  },
@@ -7307,8 +7306,7 @@
     "quelleUrl": "https://silgeneve.ch/legis/data/rsg_e1_05p10.htm",
     "stand": "1.7.2025",
     "verifiziert": "recherche",
-    "hinweis": "Das Gericht darf um 10 % nach oben oder unten abweichen (Art. 85 Abs. 1). Das Gericht setzt die Entschädigung samt MwSt. fest (Art. 26 Abs. 1 LaCC, E 1 05). Lässt sich der Streitwert nicht beziffern, setzt es die Entschädigung frei fest (Art. 85 Abs. 2).",
-    "mwstInbegriffen": true,
+    "hinweis": "Das Gericht darf um 10 % nach oben oder unten abweichen (Art. 85 Abs. 1). Auslagen (in der Regel 3 %, Art. 25 LaCC, E 1 05) und MwSt. kommen dazu; das Gericht spricht alles zusammen in einem gerundeten Betrag zu (Art. 26 Abs. 1 LaCC). Lässt sich der Streitwert nicht beziffern, setzt es die Entschädigung frei fest (Art. 85 Abs. 2).",
     "kriterien": [
      "Streitwert",
      "Bedeutung der Sache",
@@ -7322,7 +7320,7 @@
   "hinweise": [
    "Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).",
    "Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).",
-   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.",
+   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.",
    "Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif."
   ]
  },
@@ -7370,8 +7368,7 @@
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/141",
     "stand": "1.1.2015",
     "verifiziert": "doppelt",
-    "hinweis": "Je Streitwertstufe ein Prozentsatz des ganzen Streitwerts, über 5 000 000 genau 2 %. Auslagen und MwSt. sind inbegriffen (Art. 14 Abs. 1). Lässt sich der Streitwert nicht bestimmen, gilt Zeitaufwand zu 280 je Stunde (Art. 12). Bei einem offensichtlichen Missverhältnis zu Streitwert oder Arbeit darf das Gericht abweichen (Art. 13 Abs. 1).",
-    "mwstInbegriffen": true,
+    "hinweis": "Je Streitwertstufe ein Prozentsatz des ganzen Streitwerts, über 5 000 000 genau 2 %. Auslagen (pauschal 4–10 % des Honorars, Art. 6 Abs. 1) und MwSt. kommen dazu; das Gericht spricht alles zusammen in einem Betrag zu (Art. 14 Abs. 1). Lässt sich der Streitwert nicht bestimmen, gilt Zeitaufwand zu 280 je Stunde (Art. 12). Bei einem offensichtlichen Missverhältnis zu Streitwert oder Arbeit darf das Gericht abweichen (Art. 13 Abs. 1).",
     "kriterien": [
      "Bedeutung des Streits",
      "Schwierigkeit",
@@ -7385,7 +7382,7 @@
   "hinweise": [
    "Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).",
    "Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).",
-   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.",
+   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.",
    "Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif."
   ]
  },
@@ -7433,8 +7430,7 @@
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/141",
     "stand": "1.1.2015",
     "verifiziert": "doppelt",
-    "hinweis": "Je Streitwertstufe ein Prozentsatz des ganzen Streitwerts, über 5 000 000 genau 2 %. Auslagen und MwSt. sind inbegriffen (Art. 14 Abs. 1). Lässt sich der Streitwert nicht bestimmen, gilt Zeitaufwand zu 280 je Stunde (Art. 12). Bei einem offensichtlichen Missverhältnis zu Streitwert oder Arbeit darf das Gericht abweichen (Art. 13 Abs. 1).",
-    "mwstInbegriffen": true,
+    "hinweis": "Je Streitwertstufe ein Prozentsatz des ganzen Streitwerts, über 5 000 000 genau 2 %. Auslagen (pauschal 4–10 % des Honorars, Art. 6 Abs. 1) und MwSt. kommen dazu; das Gericht spricht alles zusammen in einem Betrag zu (Art. 14 Abs. 1). Lässt sich der Streitwert nicht bestimmen, gilt Zeitaufwand zu 280 je Stunde (Art. 12). Bei einem offensichtlichen Missverhältnis zu Streitwert oder Arbeit darf das Gericht abweichen (Art. 13 Abs. 1).",
     "kriterien": [
      "Bedeutung des Streits",
      "Schwierigkeit",
@@ -7448,7 +7444,7 @@
   "hinweise": [
    "Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).",
    "Kostenvorschuss höchstens bis zur Hälfte der mutmasslichen Gerichtskosten (Art. 98 Abs. 1 ZPO; Ausnahmen in Abs. 2).",
-   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.",
+   "Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.",
    "Innerhalb des Rahmens setzt die Behörde nach Ermessen fest — massgebend sind Bedeutung der Sache, tatsächliche und rechtliche Schwierigkeit/Komplexität, Umfang der Sache und Zeitaufwand (teils wirtschaftliche Verhältnisse der Parteien); die genaue Bemessungsnorm steht beim jeweiligen Tarif."
   ]
  },

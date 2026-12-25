@@ -174,7 +174,7 @@ export type TarifRegel =
   /** Tiefste Unter- bis höchste Obergrenze zweier Teilregeln, in ganzen Franken (RV-22, Opt-in). Für Beträge, die
    *  je für sich gerechnet sind: zwei Ansätze kommen in Frage, und der Rechner weiss nicht, welcher gilt (VD Berufung
    *  oder Beschwerde), oder die Norm nennt zwei Anteile derselben Formel (GE Art. 88 RTFMC). Fehlt einem Teil eine
-   *  Grenze, fehlt sie auch hier (§8). */
+   *  Grenze, fehlt sie auch hier (§8). Nennen beide denselben festen Betrag, ist er das Ergebnis. */
   | { typ: 'huelle'; teile: [TarifRegel, TarifRegel] }
   /** Tarif hängt von extern bestimmten Faktoren ab (nicht berechenbar). */
   | { typ: 'formel_extern'; hinweis: string };
@@ -602,6 +602,8 @@ function werteAus(regel: TarifRegel, basisChf: number, fenster?: Fenster): Tarif
 
     case 'huelle': {
       const teile = regel.teile.map((t) => auswertenTarif(t, basisChf));
+      const [a, b] = teile;
+      if (a.deterministisch && b.deterministisch && a.betragChf === b.betragChf) return b;
       const seite = (wert: (e: Extract<TarifErgebnis, { deterministisch: false }>) => number | undefined, wahl: typeof Math.min) => {
         const x = teile.map((t) => (t.deterministisch ? t.betragChf : wert(t)));
         return x.some((v) => v === undefined) ? undefined : Math.round(wahl(...(x as number[])));

@@ -262,3 +262,30 @@ export const SCHLICHTUNG: Record<KantonCode, KantonalerTarif> = {
     regel: { typ: 'rahmen', vonChf: 210, bisChf: 1050 },
   },
 };
+
+/** Arbeitssachen (RV-22): eigener Ansatz oder Kostenfreiheit der Schlichtung, wo der Kanton sie regelt. Bis 30 000
+ *  geht Art. 113 Abs. 2 lit. d ZPO vor. `tarif` nur mit Vermögensinteresse. Am Wortlaut gelesen am 25.12.2026. */
+export interface SchlichtungArbeit {
+  tarif?: KantonalerTarif;
+  /** `norm` für Kurztexte, `grund` für die Karte; `vermerk`: Ausnahmen (ohne Vermögensinteresse: Streitwert 0). */
+  kostenlos?: { norm: string; grund: string; vermerk: (streitwertCHF: number) => string };
+}
+export const SCHLICHTUNG_ARBEIT: Partial<Record<KantonCode, SchlichtungArbeit>> = {
+  // Art. 17 Abs. 2 TFJC: Arbeitsvertrag und AVG, «entre 30'001 et 100'000 francs, l'émolument est réduit de moitié».
+  VD: { tarif: {
+    ...SCHLICHTUNG.VD, artikel: 'Art. 15 und 17 Abs. 2', verifiziert: 'recherche',
+    hinweis: 'Feste Gebühr. Bei Streitigkeiten aus Arbeitsvertrag und Arbeitsvermittlungsgesetz über 30 000 bis 100 000 die Hälfte von 900, hier eingerechnet (Art. 17 Abs. 2); darüber der volle Ansatz (Art. 15). Endet das Verfahren vor der Schlichtungsverhandlung, ist sie um einen Drittel tiefer (Art. 17 Abs. 1).',
+    regel: { typ: 'staffel_sockel_prozent', baender: [
+      { bisChf: 100000, sockelChf: 450, abChf: 0, prozent: 0 },
+      { bisChf: INF, sockelChf: 1200, abChf: 500000, prozent: 0.25, maxChf: 5000 },
+    ] },
+  } },
+  // Art. 39 Abs. 3 RSJU 182.34 (Fassung 1.1.2024, rsju.jura.ch): «La conciliation devant le président est exempte
+  // d'émoluments et de débours. Toutefois, dans les litiges dont la valeur litigieuse dépasse 30 000 francs, le
+  // président peut en percevoir […]»: lit. a besonders viel Arbeit, lit. b Verfahrensverstoss oder Mutwille.
+  JU: { kostenlos: {
+    norm: 'Art. 39 Abs. 3 des Gesetzes über das Arbeitsgericht, RSJU 182.34',
+    grund: 'Art. 39 Abs. 3 des Gesetzes über das Arbeitsgericht (RSJU 182.34): Die Schlichtung vor der Präsidentin oder dem Präsidenten des Arbeitsgerichts ist von Gebühren und Auslagen befreit',
+    vermerk: (sw) => `JU, Schlichtung in Arbeitssachen: ${sw > 30000 ? 'Ausnahmsweise ist über 30 000 Streitwert eine Gebühr von 210–1050 möglich, wenn die Sache besonders viel Arbeit verursacht oder eine Partei Verfahrensregeln verletzt oder mutwillig oder missbräuchlich handelt (Art. 39 Abs. 3 des Gesetzes über das Arbeitsgericht, RSJU 182.34). ' : ''}Für andere Sachen als Streitigkeiten aus Arbeitsvertrag, etwa die Arbeitsvermittlung, gilt der allgemeine Ansatz von 210–1050 (Art. 21 Abs. 1 lit. b des Dekrets, RSJU 176.511).`,
+  } },
+};

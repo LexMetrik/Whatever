@@ -11,7 +11,7 @@ export const FR_HONORAR = 'Bemessen nach Zeitaufwand zu 250 je Stunde (Art. 65).
 export const TI_ABWEICHUNG = 'Bei einem offensichtlichen Missverhältnis zwischen Wert, Natur und Schwierigkeit der Sache und dem Tarif darf das Gericht davon abweichen (Art. 2 Abs. 2).';
 export const TI_SCHEIDUNG = 'Scheidung: 250–20 000 (Art. 7 Abs. 2); sind auch vermögensrechtliche Ansprüche strittig, ausgenommen Unterhalt, gelten die Ansätze nach Streitwert (Art. 7 Abs. 3).';
 export const TI_EINZIGE_INSTANZ = 'Entscheidet das Appellationsgericht als einzige kantonale Instanz, gilt das Doppelte (Art. 12).';
-export const TI_INBEGRIFFEN = 'Auslagen und MwSt. sind inbegriffen (Art. 14 Abs. 1).';
+export const TI_MWST = 'Auslagen (pauschal 4–10 % des Honorars, Art. 6 Abs. 1) und MwSt. kommen dazu; das Gericht spricht alles zusammen in einem Betrag zu (Art. 14 Abs. 1).';
 
 export const VD_ERHOEHUNG = 'Verursacht ein Fall besonders viel Arbeit, kann die Gebühr bis auf das Dreifache des Höchstbetrags steigen; aus Billigkeit kann sie herabgesetzt werden (Art. 6).';
 export const VD_FAMILIE = 'Scheidung: 900 bei umfassender Einigung (Art. 53), sonst in der Regel 3000, je nach Unterhalt und Vermögen bis 35 000 (Art. 54). Selbstständige Klagen über Kinderbelange: 500–2500 (Art. 55).';
@@ -25,7 +25,7 @@ export const NE_FAMILIE = 'Scheidung: 2,5–4 % des Einkommens und 2,5–4 ‰ d
 export const GE_ERHOEHUNG = 'Unter besonderen Umständen kann die Gebühr bis auf das Doppelte des Höchstbetrags steigen (Art. 6). Bei mehreren Klägern oder Beklagten kommen 20 % dazu (Art. 13).';
 export const GE_KOSTENLOS = 'Keine Gerichtskosten fallen an vor dem Miet- und Pachtgericht und in Streitigkeiten über Konsumentenverträge (Art. 22 Abs. 1 und 5 LaCC, E 1 05).';
 export const GE_FAMILIE = 'Scheidung: 600 bei umfassender Einigung (Art. 29), sonst 1000–3000, je nach Unterhalt und Vermögen bis 40 000 (Art. 30). Selbstständige Klagen über Kinderbelange: 300–2000 (Art. 32).';
-export const GE_INBEGRIFFEN = 'Das Gericht setzt die Entschädigung samt MwSt. fest (Art. 26 Abs. 1 LaCC, E 1 05).';
+export const GE_MWST = 'Auslagen (in der Regel 3 %, Art. 25 LaCC, E 1 05) und MwSt. kommen dazu; das Gericht spricht alles zusammen in einem gerundeten Betrag zu (Art. 26 Abs. 1 LaCC).';
 
 export const JU_PUNKTWERT = 'Punkte des Dekrets mal Punktwert 1,05, hier eingerechnet (Beschluss vom 29. Oktober 2024, RSJU 176.210.12, seit 1.1.2025).';
 export const JU_ERHOEHUNG = 'In besonders aufwendigen Fällen kann die Gebühr um die Hälfte, ausnahmsweise auf das Doppelte steigen (Art. 5); endet das Verfahren ohne Urteil oder ist es kurz und einfach, kann sie bis auf die Hälfte sinken (Art. 6).';

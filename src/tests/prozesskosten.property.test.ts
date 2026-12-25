@@ -105,8 +105,9 @@ describe('prozesskosten — Schlichtung und Entscheidverfahren kollabieren nicht
       const frei = berechneProzesskosten({ kanton, streitwertCHF: 30_000, phase, materie: 'arbeit' });
       const teuer = berechneProzesskosten({ kanton, streitwertCHF: 30_000.01, phase, materie: 'arbeit' });
       expect(frei.gerichtskosten.kostenlos, `${kanton}/${phase}: bei genau CHF 30 000 nicht kostenlos`).toBe(true);
-      // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): vor dem Genfer Arbeitsgericht bis 75 000 (Art. 116 ZPO, Art. 19 Abs. 3 lit. c LaCC).
-      expect(teuer.gerichtskosten.kostenlos, `${kanton}/${phase}: über CHF 30 000 noch kostenlos`).toBe(kanton === 'GE' && phase === 'entscheid');
+      // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): vor dem Genfer Arbeitsgericht bis 75 000 (Art. 116 ZPO, Art. 19 Abs. 3 lit. c LaCC);
+      // JU erlässt die Schlichtung in Arbeitssachen auch darüber (Art. 39 Abs. 3 RSJU 182.34).
+      expect(teuer.gerichtskosten.kostenlos, `${kanton}/${phase}: über CHF 30 000 noch kostenlos`).toBe(kanton === (phase === 'entscheid' ? 'GE' : 'JU'));
     }));
   });
 });
