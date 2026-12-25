@@ -120,7 +120,7 @@ export function VerjaehrungSchnellForm() {
               {unsicher ? 'nicht geklärt' : ergebnis.verjaehrungISO ? `${datumOderStrich(ergebnis.verjaehrungISO)} · 24.00 Uhr` : 'noch offen'}
             </p>
             <p className="text-body-s text-ink-600">
-              {ergebnis.status !== 'ok' || unsicher
+              {ergebnis.status !== 'ok' || unsicher || ergebnis.verdiktOffen
                 ? ergebnis.ergebnis
                 : `Am Stichtag ${ergebnis.verjaehrtAmStichtag ? 'verjährt (Einrede, Art. 142 OR)' : 'nicht verjährt'}`
                   + (hatAbsolut && ergebnis.massgeblicheFrist ? ` · massgeblich: ${ergebnis.massgeblicheFrist === 'relativ' ? 'relative' : 'absolute'} Frist` : '')}

@@ -151,6 +151,19 @@ const BEKANNTE_LUECKEN: BekannteLuecke[] = [
     notiz: 'UR-9.2311 (rechtsbuch.ur.ch) nicht gesnapshottet (Stand 15.10.2026); Live-Link massgeblich.',
   },
 
+  // ── FR/130.16 (Tarif des Kantonsgerichts, bdlf.fr.ch = LexWork): seit RV-22 (25.12.2026) Quelle der Freiburger
+  // Gerichtskosten nach Streitwert. Nicht gesnapshottet (Kantone = Phase 2); Live-Link massgeblich.
+  {
+    snapshotId: 'kanton/FR/130.16/art_1',
+    grund: 'nicht-LexWork',
+    notiz: 'FR-130.16 (bdlf.fr.ch) nicht gesnapshottet (Stand 25.12.2026); Live-Link massgeblich.',
+  },
+  {
+    snapshotId: 'kanton/FR/130.16/art_2',
+    grund: 'nicht-LexWork',
+    notiz: 'FR-130.16 (bdlf.fr.ch) nicht gesnapshottet (Stand 25.12.2026); Live-Link massgeblich.',
+  },
+
   // ── Anhang-/Tarif-Ziffern (N.N.N) in LexWork-Erlassen: NICHT als Snapshot ──
   // parsePassus löst seit 17.6.2026 «Anhang Ziff. N.N.N» / «Nr. 60.xx» auf einen
   // gepunkteten Token auf. In diesen LexWork-Erlassen steht der Tarif-Anhang aber

@@ -1,6 +1,7 @@
 // RV-180: Die Eckdaten nennen den Tag, ab dem die Frist wirklich gerechnet ist: Fälligkeit, Kenntnis
 // oder Verhalten, den Neubeginn nach einer Unterbrechung oder das Ende eines Stillstands (§8).
 // Dazu Altfälle (Art. 49 SchlT ZGB): Lautet das Ergebnis «Unsicher», behauptet keine Kachel ein Verdikt.
+// Die Schnellform rechnet mit dem heutigen Tag als Stichtag; das umstrittene Ende (3.1.2023) liegt immer davor.
 import { afterEach, expect, it, vi } from 'vitest';
 import { prerenderToNodeStream } from 'react-dom/static';
 import { MemoryRouter } from 'react-router-dom';
@@ -10,6 +11,9 @@ import { VerjaehrungForm } from '../components/forms/VerjaehrungForm';
 import { VJ_LINK_SPEC, type VjLink } from '../components/forms/verjaehrungTexte';
 import { permalinkKodieren } from '../lib/permalink';
 import type { Unterbrechung } from '../lib/verjaehrung';
+
+const export_ = vi.hoisted(() => ({ ics: [] as { titel: string; endISO?: string }[] }));
+vi.mock('../components/ErgebnisExport', () => ({ ErgebnisExport: (p: { ics: { titel: string; endISO?: string }[] }) => { export_.ics = p.ics; return null; } }));
 
 async function seite(eingabe: Partial<VjLink>) {
   const search = permalinkKodieren(VJ_LINK_SPEC, {
@@ -23,7 +27,7 @@ async function seite(eingabe: Partial<VjLink>) {
   for await (const teil of prelude) html += String(teil);
   const doc = parseHTML(`<body>${html}</body>`).document;
   const kacheln = [...doc.querySelectorAll('.lc-tile')].map((k) => (k.textContent ?? '').replace(/\s+/g, ' ')).join('|');
-  return { kacheln, warnhinweis: doc.querySelector('[data-bekannter-fehler]')?.textContent ?? '' };
+  return { kacheln, ics: export_.ics[0], text: doc.body.textContent ?? '', warnhinweis: doc.querySelector('[data-bekannter-fehler]')?.textContent ?? '' };
 }
 const kacheln = async (unterbrechungen: Unterbrechung[], eingabe: Partial<VjLink> = {}) => (await seite({ unterbrechungen, ...eingabe })).kacheln;
 afterEach(() => { vi.unstubAllGlobals(); });
@@ -87,23 +91,42 @@ it.each(KLASSEN)('Eckdaten: %s', async (_klasse, eingabe, soll, nicht) => {
   expect(warnhinweis).toBe('');
 });
 
-// Vertraglicher Personenschaden vor 2020 (RV-182)
-const alt = { regime: 'vertrag_person', beginnRelativ: '2015-03-02', beginnAbsolut: '2015-03-02', stichtag: '2026-12-25' };
-const klage: Unterbrechung[] = [{ typ: 'klage_schlichtung', datum: '2016-02-01', prozessEnde: '2019-06-03' }];
-it.each<[string, Partial<VjLink>, boolean]>([
-  ['mit Klage', { ...alt, unterbrechungen: klage }, true],
-  ['ohne Klage', alt, false],
-  ['Stichtag vor allen Enden', { ...alt, stichtag: '2017-01-01' }, false],
-  ['mit Einredeverzicht', { ...alt, unterbrechungen: klage, verzichtAn: true, verzichtDatum: '2022-01-10', verzichtJahre: '8' }, true],
-])('Ergebnis «Unsicher»: keine Kachel behauptet ein Verdikt (%s)', async (_fall, eingabe, hinweis) => {
-  const { kacheln: text, warnhinweis } = await seite(eingabe);
+// Übergangsrecht (RV-182, DEKLARIERTE FACHÄNDERUNG 25.12.2026, §6.3): «Unsicher» bleibt nur bei strafbarer Handlung.
+it.each<[string, Partial<VjLink>]>([
+  ['ohne Weiteres', {}],
+  ['absolute Frist endet zuerst', { beginnRelativ: '2018-02-01', beginnAbsolut: '2008-06-02', unterbrechungen: [] }],
+  ['mit Einredeverzicht', { verzichtAn: true, verzichtDatum: '2019-01-10', verzichtJahre: '8' }],
+])('Ergebnis «Unsicher»: weder Kachel noch Kalender behauptet ein Verdikt (%s)', async (_fall, eingabe) => {
+  const { kacheln: text, warnhinweis, ics } = await seite({ beginnRelativ: '2018-06-01', beginnAbsolut: '2018-05-01', strafbar: true, stichtag: '2026-12-25', ...eingabe });
   expect(text).toContain('Verjährungseintrittnicht geklärt, siehe Ergebnis');
   expect(text).toMatch(/Am Stichtag \([\d.]+\)nicht geklärt, siehe Ergebnis/);
   expect(text).not.toMatch(/verjährt|massgeblich|24\.00/);
-  expect(warnhinweis.includes('(RV-182)')).toBe(hinweis);
+  expect(ics.titel).toBe('Verjährungseintritt (unsicher, Übergangsrecht) – Unerlaubte Handlung');
+  expect(warnhinweis).toBe('');
 });
 
-it('Schnellform der Startseite: bei «Unsicher» weder Datum noch Verdikt als Tatsache', async () => {
+const alt = { regime: 'vertrag_person', beginnRelativ: '2015-03-02', beginnAbsolut: '2015-03-02', stichtag: '2026-12-25' };
+it('vertraglicher Personenschaden vor 2020: Frist ab Inkrafttreten, Verdikt als nicht geklärt bezeichnet, kein Warnhinweis', async () => {
+  const { kacheln: text, warnhinweis, ics } = await seite({ ...alt, unterbrechungen: [{ typ: 'betreibungsakt', datum: '2019-02-01' }] });
+  expect(text).toContain('03.01.2023ab Inkrafttreten des neuen Rechts (01.01.2020)');
+  expect(text).toContain('01.02.2039ab Neubeginn durch Unterbrechung (01.02.2019)');
+  expect(text).toContain('verjährt – nicht geklärt, siehe Ergebnis');
+  expect(ics).toMatchObject({ endISO: '2023-01-03', titel: 'Verjährungseintritt – Vertraglicher Personenschaden' });
+  expect(warnhinweis).toBe('');
+});
+it('längere bisherige Frist bleibt: neue Fristen «gilt hier nicht» mit Abs. 2, keine Kachel «massgeblich»', async () => {
+  const { kacheln: text } = await seite({ ...alt, beginnAbsolut: '2011-02-01', beginnRelativ: '2012-03-01' });
+  expect(text.match(/–gilt hier nicht \(Art\. 49 Abs\. 2 SchlT ZGB\)/g)).toHaveLength(2);
+  expect(text).toContain('01.02.2021 · 24.00 Uhr');
+  expect(text).not.toContain('massgeblich');
+});
+it('nach bisherigem Recht verjährt trotz Urkunde: keine Kachel «Neue Frist – 10 Jahre»', async () => {
+  const { kacheln: text } = await seite({ beginnAbsolut: '2009-01-05', beginnRelativ: '2009-02-01', unterbrechungen: [{ typ: 'urkunde_urteil', datum: '2009-03-02' }] });
+  expect(text).toContain('04.03.2019 · 24.00 Uhr');
+  expect(text).not.toContain('Neue Frist');
+});
+
+it('Schnellform der Startseite: ein umstrittenes Verdikt steht samt den anderen Daten da', async () => {
   vi.resetModules();
   vi.doMock('../lib/verjaehrung', async (original) => {
     const m = await original<typeof import('../lib/verjaehrung')>();
@@ -116,7 +139,8 @@ it('Schnellform der Startseite: bei «Unsicher» weder Datum noch Verdikt als Ta
   let html = '';
   for await (const teil of prelude) html += String(teil);
   const text = parseHTML(`<body>${html}</body>`).document.querySelector('.lc-notice')?.textContent ?? '';
-  expect(text).toMatch(/^Verjährungseintrittnicht geklärtUnsicher/);
-  expect(text).not.toMatch(/24\.00|Am Stichtag|massgeblich:/);
+  expect(text).toMatch(/^Verjährungseintritt03\.01\.2023 · 24\.00 UhrVerjährt nach der hier gerechneten Lesart, aber nicht geklärt/);
+  expect(text).toContain('03.03.2025 oder am 02.03.2035');
+  expect(text).not.toMatch(/Am Stichtag|massgeblich:/);
   vi.doUnmock('../lib/verjaehrung');
 });

@@ -38,11 +38,14 @@ const istVerheiratet = (a: TestamentAntworten) =>
   a.zivilstand === 'verheiratet' || a.zivilstand === 'eingetragene_partnerschaft';
 
 // Pflichtteils-Panel über die bestehende Erbteilungs-Engine (Art. 471 ZGB)
-function pflichtteileBerechnen(a: TestamentAntworten) {
+function pflichtteileBerechnen(a: TestamentAntworten, elternStamm = false) {
   const verheiratet = istVerheiratet(a);
   try {
     return berechneErbteilung({
-      todesdatum: a.datumErrichtung || '2026-01-01', // Rechtsstand-Weiche; Revision gilt seit 1.1.2023
+      // Wer hier ein Testament entwirft, lebt: Der Todesfall liegt nach dem 1.1.2023,
+      // auch bei älterem Errichtungsdatum (Art. 15 SchlT ZGB).
+      todesdatum: '2023-01-01',
+      vater: elternStamm ? { lebt: true } : undefined,
       zivilstand: verheiratet ? (a.zivilstand as 'verheiratet' | 'eingetragene_partnerschaft') : 'ledig',
       scheidungHaengig: verheiratet ? a.scheidungHaengig : undefined,
       scheidung472Erfuellt: verheiratet && a.scheidungHaengig
@@ -56,6 +59,7 @@ function pflichtteileBerechnen(a: TestamentAntworten) {
 type TestamentZ = {
   ergebnis: ReturnType<typeof testamentZusammenstellen>;
   pflichtteile: ReturnType<typeof pflichtteileBerechnen>;
+  mitElternStamm: ReturnType<typeof pflichtteileBerechnen>;
 };
 
 function EingabeSchritt({ ctx: { a, set }, schritt }: { ctx: SeiteCtx<TestamentAntworten, TestamentZ>; schritt: number }) {
@@ -251,11 +255,15 @@ function fehlerEingabe(a: TestamentAntworten, i: number): string[] {
 }
 
 // Pflichtteils-Panel (Live, aus der Erbteilungs-Engine) – vorlagenspezifisch
-function PflichtteilePanel({ a, pflichtteile }: { a: TestamentAntworten; pflichtteile: TestamentZ['pflichtteile'] }) {
+function PflichtteilePanel({ a, z: { pflichtteile, mitElternStamm } }: { a: TestamentAntworten; z: TestamentZ }) {
   const verheiratet = istVerheiratet(a);
+  const ehegatteMitEltern = mitElternStamm?.erben.find((e) => e.gruppe === 'ehegatte');
   return pflichtteile && (a.hatNachkommen || verheiratet) ? (
     <section className="lc-card p-4 space-y-2">
       <GruppenTitel><NormText text={`Pflichtteile (Art. 471 ZGB) – zur Kontrolle`} /></GruppenTitel>
+      {verheiratet && !a.hatNachkommen && (
+        <p className="text-body-s text-ink-700">Wenn weder Eltern noch deren Nachkommen leben:</p>
+      )}
       <ul className="text-body-s text-ink-700 space-y-0.5">
         {pflichtteile.erben.filter((e) => !istNull(e.pflichtteil)).map((e) => (
           <li key={e.bezeichnung} className="flex justify-between gap-3">
@@ -268,6 +276,11 @@ function PflichtteilePanel({ a, pflichtteile }: { a: TestamentAntworten; pflicht
           <span className="num">{fmtB(pflichtteile.verfuegbareQuote)} ({Math.round(zahl(pflichtteile.verfuegbareQuote) * 1000) / 10} %)</span>
         </li>
       </ul>
+      {verheiratet && !a.hatNachkommen && ehegatteMitEltern && mitElternStamm && (
+        <p className="text-body-s text-ink-700">
+          <NormText text={`Leben Eltern, Geschwister oder deren Nachkommen, beträgt der gesetzliche Erbteil des Ehegatten/Partners ${fmtB(ehegatteMitEltern.erbteil)} (Art. 462 Ziff. 2 ZGB): Pflichtteil ${fmtB(ehegatteMitEltern.pflichtteil)}, frei verfügbar ${fmtB(mitElternStamm.verfuegbareQuote)}.`} />
+        </p>
+      )}
       <p className="text-xs text-ink-500">
         Quoten unter dem Pflichtteil sind nicht nichtig, aber herabsetzbar (Art. 522 ff. ZGB).{' '}
         <Link to="/rechner/erbteilung" className="text-brass-700 lc-link hover:text-brass-600">Details im Pflichtteils-Rechner →</Link>
@@ -290,7 +303,7 @@ const CONFIG: VorlagenSeitenConfig<TestamentAntworten, TestamentZ> = {
   // Ist-Zustand vor dem Umzug (§6): kein Profil-Prefill.
   profilPrefill: false,
   // Zusammenstellung (rein, deterministisch) + Gates
-  zusammenstellen: (a) => ({ ergebnis: testamentZusammenstellen(a), pflichtteile: pflichtteileBerechnen(a) }),
+  zusammenstellen: (a) => ({ ergebnis: testamentZusammenstellen(a), pflichtteile: pflichtteileBerechnen(a), mitElternStamm: pflichtteileBerechnen(a, true) }),
   // Die Testament-Engine führt keine `hinweise` (Gate-Form ohne Feld).
   pruefeGates: (a) => ({ ...pruefeGates(a), hinweise: [] }),
   schritte: SCHRITTE,
@@ -334,7 +347,7 @@ const CONFIG: VorlagenSeitenConfig<TestamentAntworten, TestamentZ> = {
       (Art. 499 ff. ZGB) bzw. anwaltliche Beratung beiziehen.
     </p>
   ),
-  vorschauExtra: ({ a, z }) => <PflichtteilePanel a={a} pflichtteile={z.pflichtteile} />,
+  vorschauExtra: ({ a, z }) => <PflichtteilePanel a={a} z={z} />,
   // Form-Gate §8: eigenhändige Form (Art. 505 ZGB) — nie DOCX, auch wenn der
   // Katalog es je anböte (Ist-Zustand: die Seite führte keinen DOCX-Knopf).
   docxSperre: () => true,

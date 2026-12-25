@@ -40,13 +40,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     STAFFEL,
     { fb: 'RV-82', text: '«Weitere Geschäftsarten» FR, VD, VS, JU, NE nicht abgebildet.' },
   ],
-  prozesskosten: [
-    STAFFEL,
-    { fb: 'RV-21', text: 'Gerichtskosten SG, AR und AI: Im vereinfachten Verfahren und im Rechtsmittelverfahren, in AR auch im summarischen Verfahren, ist die Erhöhung der Obergrenze über CHF 50’000 Streitwert nicht eingerechnet.' },
-    { fb: 'RV-22', text: 'Vereinfachtes und summarisches Verfahren sowie Rechtsmittel: Nur BE, LU, UR, SZ, OW, AR, AI, SG und GR sind auf eigene kantonale Tarife nachgeprüft, in VS nur das Rechtsmittelverfahren. In den übrigen Kantonen wird, wo der Rechner abweicht, ein Faktor auf den ordentlichen Tarif gerechnet; ob das stimmt, ist noch nicht nachgeprüft. Für die Handelsgerichte BE und SG zeigt der Rechner den ordentlichen Tarif statt des eigenen.' },
-    { fb: 'RV-131', text: 'VS, erste Instanz: Ohne Streitwert zeigt der Rechner im summarischen Verfahren eine Gerichtsgebühr von CHF 280–9600 statt CHF 90–4800 (Art. 18 LTar). Ohne Streitwert schlägt er auf Wunsch die MwSt. auf die Parteientschädigung, obwohl sie darin schon enthalten ist (Art. 27 Abs. 5 LTar). In Betreibungs- und Konkurssachen fehlt der eigene Rahmen der Parteientschädigung von CHF 250–3300 (Art. 33 LTar).' },
-    { fb: 'RV-134', text: 'VS, Berufung im summarischen Verfahren: Geht es um Geld und endet das Verfahren nicht mit einem Endurteil, gilt für die Parteientschädigung CHF 440–4400 (Art. 32 Abs. 2, 34 und 35 Abs. 1 LTar). Der Rechner rechnet stattdessen nach dem Streitwert; der gezeigte Berufungsrahmen ist deshalb falsch: bei 2000 Streitwert CHF 220–560 (zu tief), bei 20 000 CHF 1160–1600 (zu eng), bei 1 Mio CHF 13 240–16 480 (zu hoch).' },
-  ],
   streitwert: [
     { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
   ],
@@ -57,9 +50,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-33', text: 'Bestimmung der Schlichtungsbehörde doppelt vorhanden, die beiden Fassungen weichen voneinander ab.' },
     { fb: 'RV-79', text: 'Zwischenentscheide: Rechtsmittel als «zulässig» ausgewiesen, obwohl Art. 92/93 BGG es einschränken.' },
   ],
-  'schkg-fristen': [
-    { fb: 'RV-63', text: 'Monats- und Jahresfristen: die Kachel «Fristbeginn» zeigt bei Ferienzustellung den letzten Ferientag statt des Fristbeginns.' },
-  ],
   mietrecht: [
     { fb: 'RV-06', text: 'Werte aus einem verlassenen Eingabe-Zweig gelangen ins Ergebnis (Kündigungstermine, Art. 266e OR).' },
     { fb: 'RV-33', text: 'Familienwohnung wird auch bei Geschäftsräumen angeboten (Art. 266m/n OR).' },
@@ -69,18 +59,9 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-33', text: 'Fristen nach Art. 336b OR nur bei Kündigung durch die Arbeitgeberseite berechnet.' },
     { fb: 'RV-44', text: 'Sperrfrist: angezeigtes Hemmungsfenster weicht am Monatsende vom gerechneten ab (Beispiel: Anzeige 30.08.–30.09., gerechnet ab 31.08.).' },
   ],
-  erbteilung: [
-    { fb: 'RV-08', text: 'Stammesteilung über mehrere Generationen fehlt; Hinweis zu Art. 457 Abs. 3 ZGB nur bedingt.' },
-    { fb: 'RV-29', text: 'Weitere offene Befunde der Erbteilung aus der Rechtslogik-Prüfung.' },
-    { fb: 'RV-38', text: 'Überschuldeter Nachlass: negative Erb- und Pflichtteile ohne Warnung und ohne Hinweis auf die Ausschlagung (Art. 566 ZGB).' },
-  ],
   // Nur bei betroffenen Eingaben gezeigt (LohnfortzahlungForm und KombinierteAnsicht, `rv184`).
   lohnfortzahlung: [
     { fb: 'RV-184', text: 'KTG-Checkliste geleert oder unvollständig: Der Rechenweg meldet trotzdem «Kriterien erfüllt», obwohl Angaben fehlen (Art. 324a Abs. 4 OR).' },
-  ],
-  // Der Rechner zeigt den Eintrag nur bei betroffenen Eingaben (VerjaehrungForm, `rv182`).
-  verjaehrung: [
-    { fb: 'RV-182', text: 'Fristbeginn vor dem 1.1.2020 mit Unterbrechung oder Stillstand: Das Ende nach bisherigem Recht ist ohne Unterbrechung und Stillstand gerechnet und kann deshalb zu früh sein; das Ende mit ihnen fehlt (Art. 49 SchlT ZGB).' },
   ],
 };
 

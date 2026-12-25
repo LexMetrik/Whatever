@@ -143,6 +143,7 @@ export function berechneFrist(input: ZpoInput): ZpoErgebnis {
   // Schritt 2: Fristende provisorisch berechnen
   let diesAQuo: Date;
   let endeProvisorisch: Date;
+  let endeNachBge138: Date | null = null;
 
   if (input.einheit === 'tage') {
     const r = fristendeTage(massgeblich, input.laenge, st);
@@ -158,7 +159,7 @@ export function berechneFrist(input: ZpoInput): ZpoErgebnis {
     });
   } else {
     const r = fristendeKalender(massgeblich, input.einheit, input.laenge, st, input.modus === 'mindermeinung');
-    diesAQuo = r.diesAQuo;
+    diesAQuo = r.fristbeginn;
     endeProvisorisch = r.ende;
     const verlaengerungTage = r.verlaengerungTage;
     const einheitLabel = input.einheit === 'wochen' ? 'Wochen' : input.einheit === 'monate' ? 'Monate' : 'Jahre';
@@ -166,12 +167,23 @@ export function berechneFrist(input: ZpoInput): ZpoErgebnis {
       beschreibung: `Schritt 2 – ${einheitLabel}frist (gleichbezeichneter Tag, Art. 142 Abs. 2)`,
       zwischenergebnis:
         `dies a quo: ${fmt(diesAQuo)}` +
-        (imStillstand(massgeblich, stillstandGilt) ? ' (Ereignis im Stillstand → letzter Tag der Stillstandsperiode, Art. 146 Abs. 1).' : ' (Ereignistag selbst; Art. 142 Abs. 1 findet keine Anwendung).') +
+        (imStillstand(massgeblich, stillstandGilt)
+          ? ` (Ereignis im Stillstand → erster Tag nach dessen Ende, Art. 146 Abs. 1; gezählt wird ab dem letzten Stillstandstag ${fmt(r.diesAQuo)}).`
+          : input.modus === 'mindermeinung' ? '.' : ' (Ereignistag selbst; Art. 142 Abs. 1 findet keine Anwendung).') +
         (input.modus === 'mindermeinung' ? ' [Mindermeinung: Beginn am Folgetag.]' : '') +
         ` Naives Ende: ${fmt(endeProvisorisch)}.` +
         (verlaengerungTage > 0 ? ` Stillstandsverlängerung: +${verlaengerungTage} Tage (Art. 145 Abs. 1).` : ''),
-      normen: verlaengerungTage > 0 ? [N_142_2, N_145_1, N_146_1] : [N_142_2],
+      normen: verlaengerungTage > 0 ? [N_142_2, N_145_1, N_146_1]
+        : imStillstand(massgeblich, stillstandGilt) ? [N_142_2, N_146_1] : [N_142_2],
     });
+    // RV-63-Nachzug: BGE 138 III 610 E. 2.8 zählt bei Zustellung im Stillstand ab dem
+    // Fristbeginn (16.8. → 16.9.), die Engine ab dem letzten Stillstandstag (BK Art. 146
+    // N 6b: 15.8. → 15.9.). Hauptwert bleibt das frühere Datum, das spätere wird genannt.
+    if (input.modus !== 'mindermeinung' && imStillstand(massgeblich, stillstandGilt)) {
+      endeNachBge138 = normalisiereEnde(
+        fristendeKalender(r.fristbeginn, input.einheit, input.laenge, st, false).ende, input.kanton, st, KONTEXT_ZPO,
+      ).tag;
+    }
   }
 
   // Schritt 3: Endnormalisierung (Art. 142 Abs. 3 + Art. 145 kumulativ)
@@ -266,6 +278,13 @@ export function berechneFrist(input: ZpoInput): ZpoErgebnis {
       zwischenergebnis: `Im gewählten Verfahren gilt der Fristenstillstand nicht (Hinweis des Gerichts nach Art. 145 Abs. 3 ZPO vorausgesetzt).`,
       normen: [N_145_2, N_145_3],
     });
+  }
+
+  if (endeNachBge138 && +endeNachBge138 !== +diesAdQuem) {
+    warnungen.push(
+      `Ereignis während des Stillstands: Der Fristenlauf beginnt am ${fmt(diesAQuo)} (Art. 146 Abs. 1 ZPO). Ausgewiesen ist das frühere, sichere Fristende ${fmt(diesAdQuem)} ` +
+        `(gezählt ab dem letzten Stillstandstag). Zählt man wie BGE 138 III 610 E. 2.8 ab dem Tag des Fristbeginns, endet die Frist am ${fmt(endeNachBge138)}.`,
+    );
   }
 
   // [UNGEKLÄRT] Jahresfristen vs. Gerichtsferien
