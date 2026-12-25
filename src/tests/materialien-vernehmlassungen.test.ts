@@ -77,6 +77,20 @@ describe('baueVernehmlassungen — Kern-Logik', () => {
     expect(JSON.stringify(out2)).toBe(JSON.stringify(out));
   });
 
+  it('2026/79: berichtigt den belegten Fedlex-Schreibfehler im Fristbeginn und legt ihn offen', () => {
+    const CONS_79 = 'https://fedlex.data.admin.ch/eli/dl/proj/2026/79/cons_1';
+    const mk = (cons: string, start: string) => baueVernehmlassungen(
+      [bind({ sr: '220', cons, status: `${S}2`, titelDe: 'T', start, ende: '2027-03-25' })], META, '2026-12-25')[0];
+    const berichtigt = mk(CONS_79, '2027-12-11');
+    expect(berichtigt.vernehmlassung).toMatchObject({ fristStart: '2026-12-11', fristEnde: '2027-03-25' });
+    expect(berichtigt.hinweis).toContain('11.12.2027');
+    // Jeder andere Fedlex-Wert desselben Verfahrens gilt unverändert, ohne Vermerk.
+    expect(mk(CONS_79, '2026-12-14').vernehmlassung?.fristStart).toBe('2026-12-14');
+    expect(mk(CONS_79, '2026-12-14').hinweis).not.toContain('Fristbeginn');
+    // Ein unbelegter Fall wird nicht berichtigt: er bleibt stehen, check:materialien meldet ihn rot.
+    expect(mk(CONS_A, '2027-12-11').vernehmlassung?.fristStart).toBe('2027-12-11');
+  });
+
   it('sha ändert bei Status-/Frist-Wechsel (Currency-Drift-Token), nicht bei stand', () => {
     // Geprüft wird der EINE Identitäts-sha des Generators (`shaEintrag`,
     // material-manifest.ts) — kein Duplikat mehr im Generator-Modul (§5, Fund

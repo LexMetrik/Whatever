@@ -69,6 +69,13 @@ import { useLayoutEffect, useRef } from 'react';
 // zurück (`mitAusgleich`), durch die JEDE solche Handlung läuft: Gliederung
 // ein/aus, Blatt auf/zu, und der Schienen-Griff, der beides zugleich tut (dann
 // EINE Messung, nicht zwei).
+//
+// ═══ 25.12.2026 · SOLANGE DER KOPF NICHT KLEBT, GIBT ES NICHTS AUSZUGLEICHEN ══
+//
+// Offen ist die Textspalte @1440 schmaler als zu; Titel oder Statuszeile brechen
+// dann bei manchen Erlassen eine Zeile mehr um. Am Seitenanfang kappte der
+// Browser die Korrektur beim Zuklappen (Scroll −35 bei 0), die beim Aufklappen
+// (+35) nicht: Kopf und Seite sprangen nach oben (`e2e/leser-klapp-sonde`).
 
 export interface StickAusgleich {
   /** An die Leser-WURZEL hängen. Der klebende Block wird darunter gesucht, damit
@@ -86,6 +93,13 @@ export interface StickAusgleich {
    *  Schienen-Griff): React fasst sie zu einem Commit zusammen, der Ausgleich
    *  läuft danach genau einmal. */
   mitAusgleich: (handlung: () => void) => void;
+}
+
+/** Klebt der Kopf-Block an seinem `top`, oder steht er noch im Fluss? */
+function klebt(kopf: Element, scroller: HTMLElement | null): boolean {
+  const oben = kopf.getBoundingClientRect().top - (scroller?.getBoundingClientRect().top ?? 0);
+  // Unter 1 px ist es Rundung.
+  return oben - parseFloat(getComputedStyle(kopf).top) < 1;
 }
 
 /**
@@ -158,7 +172,8 @@ export function useStickAusgleich(
     wurzelRef,
     mitAusgleich: (handlung: () => void) => {
       tokenRef.current = bezugsToken;
-      vorherRef.current = abstand();
+      const kopf = wurzelRef.current?.querySelector('[data-v3-kopf]');
+      vorherRef.current = kopf && klebt(kopf, scroller) ? abstand() : null;
       handlung();
     },
   };

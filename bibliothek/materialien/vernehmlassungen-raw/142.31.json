@@ -166,7 +166,7 @@
     },
     "status": {
       "type": "uri",
-      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/4"
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/5"
     },
     "titelDe": {
       "type": "literal",
@@ -240,6 +240,35 @@
     },
     "cons": {
       "type": "uri",
+      "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/111/cons_1"
+    },
+    "status": {
+      "type": "uri",
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/1"
+    },
+    "titelDe": {
+      "type": "literal",
+      "xml:lang": "de",
+      "value": "Teilrevision des Raumplanungsgesetzes (RPG; Verfahrensbeschleunigung im Wohnungsbau)"
+    },
+    "titelFr": {
+      "type": "literal",
+      "xml:lang": "fr",
+      "value": "Révision partielle de la loi fédérale sur l’aménagement du territoire (LAT; Accélération des procédures dans le domaine de la construction de logements)"
+    },
+    "titelIt": {
+      "type": "literal",
+      "xml:lang": "it",
+      "value": "Revisione parziale della legge sulla pianificazione del territorio (LPT; Accelerazione delle procedure nella costruzione di alloggi)"
+    }
+  },
+  {
+    "sr": {
+      "type": "literal",
+      "value": "142.31"
+    },
+    "cons": {
+      "type": "uri",
       "value": "https://fedlex.data.admin.ch/eli/dl/proj/2024/86/cons_1"
     },
     "status": {
@@ -269,6 +298,45 @@
     },
     "cons": {
       "type": "uri",
+      "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/91/cons_1"
+    },
+    "status": {
+      "type": "uri",
+      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/2"
+    },
+    "titelDe": {
+      "type": "literal",
+      "xml:lang": "de",
+      "value": "Asylstrategie 2027: Bundesgesetz über die Stärkung der Sicherheit und der Integration sowie über die Beschleunigung der Verfahren im Asyl- und Ausländerbereich und Änderung der Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit"
+    },
+    "titelFr": {
+      "type": "literal",
+      "xml:lang": "fr",
+      "value": "Stratégie Asile 2027: loi fédérale sur le renforcement de la sécurité et de l’intégration et sur l’accélération des procédures dans le domaine de l’asile et des étrangers et modification de l’ordonnance relative à l’admission, au séjour et à l’exercice d’une activité lucrative"
+    },
+    "titelIt": {
+      "type": "literal",
+      "xml:lang": "it",
+      "value": "Strategia Asilo 2027: legge federale sul rafforzamento della sicurezza e dell’integrazione nonché sull’accelerazione delle procedure nel settore dell’asilo e degli stranieri e modifica dell’ordinanza sull’ammissione, il soggiorno e l’attività lucrativa"
+    },
+    "start": {
+      "type": "literal",
+      "datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "value": "2026-12-04"
+    },
+    "ende": {
+      "type": "literal",
+      "datatype": "http://www.w3.org/2001/XMLSchema#date",
+      "value": "2027-03-18"
+    }
+  },
+  {
+    "sr": {
+      "type": "literal",
+      "value": "142.31"
+    },
+    "cons": {
+      "type": "uri",
       "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/62/cons_1"
     },
     "status": {
@@ -289,35 +357,6 @@
       "type": "literal",
       "xml:lang": "it",
       "value": "Recepimento e trasposizione del regolamento (UE) 2026/xxx che istituisce un sistema comune per il rimpatrio dei cittadini di paesi terzi il cui soggiorno nell’Unione è irregolare e che abroga la direttiva 2008/115/CE del Parlamento europeo e del Consiglio, la direttiva 2001/40/CE del Consiglio e la decisione 2004/191/CE del Consiglio (Sviluppo dell’acquis di Schengen)"
-    }
-  },
-  {
-    "sr": {
-      "type": "literal",
-      "value": "142.31"
-    },
-    "cons": {
-      "type": "uri",
-      "value": "https://fedlex.data.admin.ch/eli/dl/proj/2026/91/cons_1"
-    },
-    "status": {
-      "type": "uri",
-      "value": "https://fedlex.data.admin.ch/vocabulary/consultation-status/1"
-    },
-    "titelDe": {
-      "type": "literal",
-      "xml:lang": "de",
-      "value": "Änderung des Asylgesetzes und des Ausländer- und Integrationsgesetzes sowie der Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit (Asylstrategie 2027)"
-    },
-    "titelFr": {
-      "type": "literal",
-      "xml:lang": "fr",
-      "value": "Modification de la loi sur l'asile et de la loi sur les étrangers et l'intégration ainsi que de l’ordonnance relative à l’admission, au séjour et à l’exercice d’une activité lucrative (Stratégie en matière d'asile 2027)"
-    },
-    "titelIt": {
-      "type": "literal",
-      "xml:lang": "it",
-      "value": "Modifica della legge sull’asilo e della legge sugli stranieri e sull’integrazione nonché dell’ ordinanza sull’ammissione, il soggiorno e l’attività lucrativa (Strategia in materia di asilo 2027)"
     }
   },
   {
