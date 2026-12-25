@@ -298,8 +298,8 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const vermerkPe = vermerkText(eigen?.parteientschaedigung?.vermerk ?? eigen?.vermerkParteientschaedigung, swVermerk);
   if (vermerkGk) gerichtskosten = { ...gerichtskosten, vermerk: vermerkGk };
   if (vermerkPe) parteientschaedigung = { ...parteientschaedigung, vermerk: vermerkPe };
-  // VS: der Vermerk nennt den Betrag zum eingegebenen Streitwert, darum auch auf der Karte.
-  if (e.kanton === 'VS' && vermerkPe) hinweise.push(vermerkPe);
+  // VS: der Vermerk nennt die Beträge zum eingegebenen Streitwert, darum auch auf der Karte.
+  if (e.kanton === 'VS') hinweise.push(...[vermerkGk, vermerkPe].filter((v) => v !== undefined));
   // Das ordentliche Verfahren erster Instanz ist der Basistarif selbst: kein eigener Satz.
   // Stehen Gebühr und Honorar in zwei Erlassen, trägt jeder Teil seine Nummer.
   const zweiErlasse = !!eigenGk && !!eigenPe && !gkFrei.kostenlos && eigenGk.erlassNr !== eigenPe.erlassNr;
@@ -417,7 +417,7 @@ export function berechneKostenrisiko(gk: PostenErgebnis, pe: PostenErgebnis, obs
     'Nachzahlungspflicht, sobald die Partei dazu in der Lage ist; der Anspruch des Kantons verjährt 10 Jahre nach Verfahrensabschluss (Art. 123 ZPO).',
   );
   // VS: Rahmen über 1 Mio und im Rechtsmittelverfahren weiter als der Ansatz im Einzelfall (Art. 32, 35 LTar).
-  if (pe.vermerk && pe.quelle.erlassNr === PARTEIENTSCHAEDIGUNG.VS.erlassNr) hinweise.push(pe.vermerk);
+  if (pe.quelle.erlassNr === PARTEIENTSCHAEDIGUNG.VS.erlassNr) hinweise.push(...[gk.vermerk, pe.vermerk].filter((v) => v !== undefined));
   if (!gkS || !peS) {
     return { obsiegensquote: q, berechenbar: false, unentgeltlich, hinweise: [...hinweise, 'Für diese Konstellation (z. B. Schlichtungspauschale oder aufwandbasierter Anwaltstarif) ist das Kostenrisiko nicht beziffert.'] };
   }

@@ -683,6 +683,12 @@ const VS_PE_BERUFUNG = { v: vsBerufungPe(rahmenregel(PARTEIENTSCHAEDIGUNG.VS)), 
 const VS_KUERZUNG = 'das Kantonsgericht kann die Gebühr um bis zu 60 % kürzen (Art. 19)';
 const VS_STREITWERT = 'Massgebend ist der im Rechtsmittelverfahren noch streitige Betrag (so das Kantonsgericht im Urteil C1 22 116 vom 31.7.2024).';
 const VS_GUETERRECHT = (norm: string) => `Wird in einer Scheidung oder Trennung auch über das Güterrecht gestritten, kommt ein Ansatz nach Streitwert dazu (${norm}).`;
+/** Rahmen der Stufe, in die der Streitwert fällt. */
+const vsRahmenBei = (r: Rahmenregel, sw: number) => {
+  const b = r.typ === 'staffel_rahmen' && r.baender.find((x) => sw <= x.grenzeChf);
+  return b ? rahmenText(rahmen(b.minChf as number, b.maxChf as number)) : '';
+};
+const vsBeide = (berufung: Rahmenregel, beschwerde: Rahmenregel, sw: number) => `Bei diesem Streitwert: Berufung ${vsRahmenBei(berufung, sw)}, Beschwerde ${rahmenText(beschwerde)}.`;
 const vsGkRechtsmittel = (vf: Verfahren): TarifPaar => {
   const v = vsGebuehr(rahmenregel(GERICHTSKOSTEN.VS));
   const nv = vsGebuehr(vf === 'summarisch' ? VS_GK_SUMMARISCH : rahmenregel(GERICHTSKOSTEN_NV.VS));
@@ -697,7 +703,7 @@ const vsGkRechtsmittel = (vf: Verfahren): TarifPaar => {
     nichtVermoegensrechtlich: tarif(GERICHTSKOSTEN_NV.VS, vf === 'summarisch' ? 'Art. 19 (i.V.m. Art. 18)' : 'Art. 19 (i.V.m. Art. 17 und 18)', huelle(nv, VS_GK_BESCHWERDE), vf === 'summarisch'
       ? satz(`Gleicher Rahmen für Berufung und Beschwerde: 90–4800 (Art. 18), doch ${VS_KUERZUNG}.`, VS_VERDOPPELUNG, schluss)
       : beideRechtsmittel(true, `${rahmenText(nv)}; vor erster Instanz gilt ${rahmenText(rahmenregel(GERICHTSKOSTEN_NV.VS))} (Art. 17), doch ${VS_KUERZUNG}`, beschwerde, VS_GUETERRECHT('Art. 17 Abs. 3'), VS_VERDOPPELUNG)),
-    vermerk: (sw) => (vf === 'summarisch' && sw === 0 ? undefined : huelleVermerk('VS', 'Gerichtskosten', 'Art. 16–19 LTar')),
+    vermerk: (sw) => (vf === 'summarisch' && sw === 0 ? undefined : satz(huelleVermerk('VS', 'Gerichtskosten', 'Art. 16–19 LTar'), sw > 0 && vsBeide(v, VS_GK_BESCHWERDE, sw))),
   };
 };
 const VS_PE_SONDERFAELLE = `Bei einem offensichtlichen Missverhältnis zum Streitwert oder zur tatsächlichen Arbeit darf das Gericht das Honorar tiefer ansetzen (Art. 29 Abs. 2), bei aussergewöhnlicher Arbeit höher (Art. 29 Abs. 1). ${VS_RECHTSBEISTAND}`;
@@ -705,10 +711,6 @@ const VS_PE_KUERZUNG = 'Das Gesetz spricht von einem «Reduktions-Koeffizienten 
 const VS_PE_BESCHWERDE_TEXT = `550–8800 nach der französischen oder ${rahmenText(VS_PE_BESCHWERDE)} nach der deutschen Fassung, unabhängig vom Streitwert (Art. 35 Abs. 2 lit. a); ausgewiesen ist der weitere Rahmen`;
 /** Art. 32 Abs. 1: über 1 Million «3.3 Prozent ohne 140'000 Franken zu überschreiten». `anteilProzent`: 40 für die Berufung. */
 const vsSatz = (sw: number, anteilProzent = 100) => zahlText(Math.round((Math.min(sw * 0.033, 140000) * anteilProzent) / 100));
-const vsRahmenBei = (r: Rahmenregel, sw: number) => {
-  const b = r.typ === 'staffel_rahmen' && r.baender.find((x) => sw <= x.grenzeChf);
-  return b ? rahmenText(rahmen(b.minChf as number, b.maxChf as number)) : '';
-};
 const vsPeRechtsmittel: TarifPaar = {
   vermoegensrechtlich: tarif(PARTEIENTSCHAEDIGUNG.VS, 'Art. 35 (i.V.m. Art. 32)', huelle(VS_PE_BERUFUNG.v, alsStaffel(VS_PE_BESCHWERDE)), beideRechtsmittel(false,
     '40 % der Ansätze vor erster Instanz (Art. 35 Abs. 1 lit. a mit Art. 32)', VS_PE_BESCHWERDE_TEXT, VS_PE_KUERZUNG,
@@ -718,10 +720,10 @@ const vsPeRechtsmittel: TarifPaar = {
     `${rahmenText(VS_PE_BERUFUNG.nv)}, also 40 % des Ansatzes vor erster Instanz (Art. 35 Abs. 1 lit. a mit Art. 34)`, VS_PE_BESCHWERDE_TEXT, VS_PE_KUERZUNG,
     VS_GUETERRECHT('Art. 34 Abs. 3'), 'Die MwSt. ist inbegriffen (Art. 27 Abs. 5).', VS_PE_SONDERFAELLE)), mwstInbegriffen: true },
   vermerk: (sw) => satz(huelleVermerk('VS', 'Parteientschädigung', 'Art. 35 LTar'),
-    sw > 0 && `Bei diesem Streitwert: Berufung ${vsRahmenBei(VS_PE_BERUFUNG.v, sw)}, Beschwerde ${rahmenText(VS_PE_BESCHWERDE)}.`,
+    sw > 0 && vsBeide(VS_PE_BERUFUNG.v, VS_PE_BESCHWERDE, sw),
     sw > 1000000 && `Der Rahmen der Berufung geht auf die Praxis des Kantonsgerichts zurück; vom gesetzlichen Satz (3,3 %, höchstens 140 000) wären 40 % hier ${vsSatz(sw, 40)}.`),
 };
-const vsHonorarVermerk = (sw: number) => (sw > 1000000 ? `VS, Parteientschädigung über 1 000 000 Streitwert: Das Gesetz nennt 3,3 % des Streitwerts, höchstens 140 000 (Art. 32 Abs. 1 LTar); das sind hier ${vsSatz(sw)}. Ausgewiesen ist der weitere Rahmen des Kantonsgerichts, 33 000–140 000.` : undefined);
+const vsHonorarVermerk = (sw: number) => (sw > 1000000 ? `VS, Parteientschädigung über 1 000 000 Streitwert: Das Gesetz nennt 3,3 % des Streitwerts, höchstens 140 000 (Art. 32 Abs. 1 LTar); das sind hier ${vsSatz(sw)}. Ausgewiesen ist der Rahmen, von dem das Kantonsgericht ausgeht: 33 000–140 000.` : undefined);
 const vsRechtsmittel = (vf: Verfahren): EigenerTarif => ({ gerichtskosten: vsGkRechtsmittel(vf), parteientschaedigung: vsPeRechtsmittel });
 const VS_TARIFE: EigeneTarife = {
   // Erste Instanz: Basistarif (gerichtskosten.ts, parteientschaedigung.ts), hier nur der Vermerk.
