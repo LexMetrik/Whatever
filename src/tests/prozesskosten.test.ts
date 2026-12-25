@@ -392,6 +392,8 @@ describe('RV-28: Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a, 2
       expect(s.ausschluss).toContain('Art. 99 Abs. 3 lit. a ZPO');
       expect(prozesskostenBericht(e, { sicherheit: s }).rechenweg.at(-1)!.zwischenergebnis).toBe(s.ausschluss);
     });
+  // Beide Entscheide betrafen Abs.-1-Mietforderungen: der Hinweis darf nicht als Verweigerung lesbar sein.
+  const UNSICHER = /Bis CHF 30 000 ist das nicht gesichert.*gewöhnlichen Mietforderungen, in denen die Sicherheit möglich blieb.*BE\.2017\.42.*MJ220072.*ein Entscheid zu .* ist nicht bekannt\.$/;
   // Art. 243 Abs. 2 gilt «ohne Rücksicht auf den Streitwert»; Abgrenzung wie KGer SG BE.2017.42, MGer ZH MJ220072.
   it.each([['gleichstellung', 'a'], ['gewaltschutz', 'b'], ['mitwirkung', 'e'], ['zusatzversicherung_kvg', 'f']] as const)(
     '%s bis 30 000: ausgeschlossen (Abs. 2 lit. %s), Lesart mit Entscheiden offengelegt', (m, lit) => {
@@ -400,23 +402,26 @@ describe('RV-28: Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a, 2
         expect(s.moeglich).toBe(false);
         expect(s.spanne).toBeNull();
         expect(s.ausschluss).toContain(`Art. 243 Abs. 2 lit. ${lit} ZPO`);
-        expect(s.ausschluss).toMatch(/nicht eindeutig.*BE\.2017\.42.*MJ220072.*Bundesgerichts dazu ist nicht bekannt/);
+        expect(s.ausschluss).toMatch(/unabhängig vom Streitwert im vereinfachten Verfahren.*nur möglich, wenn/);
+        expect(s.ausschluss).toMatch(UNSICHER);
         expect(prozesskostenBericht(e, { sicherheit: s }).rechenweg.at(-1)!.zwischenergebnis).toBe(s.ausschluss);
       }
-      expect(kaution(m, 30_001).s.ausschluss).not.toContain('nicht eindeutig');
+      expect(kaution(m, 30_001).s.ausschluss).not.toContain('nicht gesichert');
     });
-  const VIER_FAELLE = /Hinterlegung.*missbräuchlichen Miet- und Pachtzinsen.*Kündigungsschutz.*Erstreckung.*Art\. 243 Abs\. 2 lit\. c ZPO/;
+  const VIER_FAELLE = /Hinterlegung.*missbräuchlichen Miet- und Pachtzinsen.*Kündigungsschutz.*Erstreckung des Miet- oder Pachtverhältnisses.*Art\. 243 Abs\. 2 lit\. c ZPO/;
   it('Miete bis 30 000: möglich, Vorbehalt der vier Fälle von lit. c auf Karte und im Bericht', () => {
     const { e, s } = kaution('miete_pacht', 30_000);
     expect(s.moeglich).toBe(true);
     expect(s.vorbehalt).toMatch(VIER_FAELLE);
-    expect(s.vorbehalt).toContain('Keine Sicherheit ist zu leisten');
+    expect(s.vorbehalt).toMatch(/^Bei gewöhnlichen Forderungen.*kann Sicherheit verlangt werden.*Keine Sicherheit ist zu leisten/);
+    expect(s.vorbehalt).toMatch(UNSICHER);
     expect(s.hinweise).toContain(s.vorbehalt);
     expect(prozesskostenBericht(e, { sicherheit: s }).rechenweg.at(-1)!.zwischenergebnis).toContain(s.vorbehalt!);
   });
   it('Miete über 30 000: Ausschluss nennt die vier Fälle; andere Forderungen ordentlich, dort möglich', () => {
     const { s } = kaution('miete_pacht', 50_000);
     expect(s.ausschluss).toMatch(VIER_FAELLE);
+    expect(s.ausschluss).not.toContain('nicht gesichert');
     expect(s.ausschluss).toMatch(/Andere Forderungen.*ordentlichen Verfahren.*kann Sicherheit verlangt werden/);
   });
   it('allgemeine Forderung bis 30 000 (Abs. 1): möglich ohne Vorbehalt', () => {

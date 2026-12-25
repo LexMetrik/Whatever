@@ -587,10 +587,10 @@ const VEREINFACHT_OHNE_STREITWERTGRENZE: Partial<Record<Materie, string>> = {
   gleichstellung: 'a', gewaltschutz: 'b', mitwirkung: 'e', zusatzversicherung_kvg: 'f',
 };
 /** Die vier Fälle von Art. 243 Abs. 2 lit. c ZPO. */
-const MIETE_ABS2 = 'die Hinterlegung von Miet- und Pachtzinsen, den Schutz vor missbräuchlichen Miet- und Pachtzinsen, den Kündigungsschutz oder die Erstreckung';
-/** Abgrenzung bis CHF 30 000 (beide Entscheide am 25.12.2026 gelesen): beide betrafen Abs.-1-Forderungen
- *  aus Miete; ein Entscheid zu einem Abs.-2-Fall liegt nicht vor. Darum als Lesart ausgewiesen (§8). */
-const ABGRENZUNG_BIS_GRENZE = 'Bis CHF 30 000 ist der Wortlaut nicht eindeutig; zwei kantonale Entscheide in Mietsachen grenzen so ab (Kantonsgericht St. Gallen BE.2017.42 vom 9.4.2018, Mietgericht Zürich MJ220072 vom 9.2.2023), ein Urteil des Bundesgerichts dazu ist nicht bekannt.';
+const MIETE_ABS2 = 'die Hinterlegung von Miet- und Pachtzinsen, den Schutz vor missbräuchlichen Miet- und Pachtzinsen, den Kündigungsschutz oder die Erstreckung des Miet- oder Pachtverhältnisses';
+/** Unsicherheit bis CHF 30 000 (§8), je mit dem Fall, zu dem ein Entscheid fehlt. Beide Entscheide
+ *  (9.4.2018 und 9.2.2023, gelesen am 25.12.2026) betrafen Abs.-1-Forderungen aus Miete. */
+const nichtGesichert = (fall: string): string => `Bis CHF 30 000 ist das nicht gesichert: Zwei kantonale Gerichte haben so abgegrenzt, aber in gewöhnlichen Mietforderungen, in denen die Sicherheit möglich blieb (Kantonsgericht St. Gallen BE.2017.42, Mietgericht Zürich MJ220072); ein Entscheid zu ${fall} ist nicht bekannt.`;
 
 /** `pe` muss aus `berechneProzesskosten` mit derselben Verfahrensart stammen (trägt
  *  `vereinfachtUeberGrenze`). Handels- und Bundesgericht: `verfahren` ist 'ordentlich' (Art. 243 Abs. 3 ZPO). */
@@ -607,13 +607,13 @@ export function berechneSicherheitsleistung(
         : (verfahren === 'vereinfacht' && nichtVermoegensrechtlich)
           ? 'Keine Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a ZPO); Ausnahme nur für vermögensrechtliche Streitigkeiten nach Art. 243 Abs. 1 ZPO.'
           : (verfahren === 'vereinfacht' && abs2Lit)
-            ? `Keine Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a ZPO); ausgenommen sind nur Streitigkeiten, die allein wegen des Streitwerts vereinfacht geführt werden (Art. 243 Abs. 1 ZPO), hier gilt Art. 243 Abs. 2 lit. ${abs2Lit} ZPO.${pe.vereinfachtUeberGrenze ? '' : ` ${ABGRENZUNG_BIS_GRENZE}`}`
+            ? `Keine Sicherheit für die Parteientschädigung: Diese Streitigkeit läuft unabhängig vom Streitwert im vereinfachten Verfahren (Art. 243 Abs. 2 lit. ${abs2Lit} ZPO). Dort ist eine Sicherheit nur möglich, wenn das Verfahren wegen des Streitwerts bis CHF 30 000 vereinfacht ist (Art. 99 Abs. 3 lit. a, Art. 243 Abs. 1 ZPO).${pe.vereinfachtUeberGrenze ? '' : ` ${nichtGesichert('einer Streitigkeit wie dieser')}`}`
             : (verfahren === 'vereinfacht' && materie === 'miete_pacht' && pe.vereinfachtUeberGrenze)
-              ? `Keine Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a ZPO); über CHF 30 000 gilt es nur, wenn der Streit ${MIETE_ABS2} betrifft (Art. 243 Abs. 2 lit. c ZPO). Andere Forderungen aus Miete und Pacht laufen über CHF 30 000 im ordentlichen Verfahren; dort kann Sicherheit verlangt werden.`
+              ? `Keine Sicherheit für die Parteientschädigung: Über CHF 30 000 läuft eine Streitigkeit aus Miete oder Pacht nur dann im vereinfachten Verfahren, wenn sie ${MIETE_ABS2} betrifft (Art. 243 Abs. 2 lit. c ZPO). In diesen Fällen ist keine Sicherheit zu leisten (Art. 99 Abs. 3 lit. a ZPO). Andere Forderungen aus Miete und Pacht laufen über CHF 30 000 im ordentlichen Verfahren; dort kann Sicherheit verlangt werden.`
               : undefined;
   const moeglich = ausschluss === undefined;
   const vorbehalt = !moeglich || verfahren !== 'vereinfacht' ? undefined
-    : materie === 'miete_pacht' ? `Keine Sicherheit ist zu leisten, wenn der Streit ${MIETE_ABS2} betrifft (Art. 99 Abs. 3 lit. a, Art. 243 Abs. 2 lit. c ZPO). ${ABGRENZUNG_BIS_GRENZE}`
+    : materie === 'miete_pacht' ? `Bei gewöhnlichen Forderungen aus Miete und Pacht, z. B. ausstehendem Mietzins, kann Sicherheit verlangt werden (Art. 99 Abs. 3 lit. a, Art. 243 Abs. 1 ZPO). Keine Sicherheit ist zu leisten, wenn der Streit ${MIETE_ABS2} betrifft (Art. 243 Abs. 2 lit. c ZPO). ${nichtGesichert('einem dieser Fälle')}`
     : pe.vereinfachtUeberGrenze ? 'Über CHF 30 000 gilt in dieser Sache das ordentliche statt des vereinfachten Verfahrens (Art. 243 ZPO); auch dort kann Sicherheit verlangt werden.'
     : undefined;
   const hinweise = moeglich ? [

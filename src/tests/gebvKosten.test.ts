@@ -76,6 +76,7 @@ describe('berechneBetreibungskosten: Posten-Summen + §2-Schnitt', () => {
     expect(e.bandbreite).toBeUndefined();
     expect(e.totalPunktwerteCHF).toBe(0);
     expect(e.ergebnis).toContain('keine Gebühr erhoben (Art. 48 Abs. 3 GebV SchKG)');
+    for (const t of [e.ergebnis, e.rechenweg[0].zwischenergebnis]) expect(t).toContain('Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO');
   });
   it('Art. 48 Abs. 3 geht Abs. 2 vor: Exequatur für einen Anspruch nach Art. 114 ZPO ohne Gebühr', () => {
     const e = berechneBetreibungskosten({ forderungCHF: 8_000, entscheidSummarsache: { streitwertCHF: 8_000, anspruchArt114: true, exequatur: true } });
