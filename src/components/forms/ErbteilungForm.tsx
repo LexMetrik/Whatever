@@ -37,6 +37,13 @@ const GUETERSTAENDE: { code: Gueterstand; label: string }[] = [
   { code: 'guetertrennung', label: 'Gütertrennung' },
   { code: 'guetergemeinschaft', label: 'Gütergemeinschaft' },
 ];
+// Eingetragene Partnerschaft: Von Gesetzes wegen behält jede Person ihr Vermögen (Art. 18, 25 PartG).
+const PARTNERSCHAFT_VERMOEGEN: typeof GUETERSTAENDE = [
+  { code: 'guetertrennung', label: 'eigenes Vermögen (gesetzliche Regel)' },
+  { code: 'errungenschaftsbeteiligung', label: 'Teilung wie Errungenschaftsbeteiligung (nur mit Vermögensvertrag)' },
+];
+const gesetzlicherGueterstand = (z: Zivilstand): Gueterstand =>
+  z === 'eingetragene_partnerschaft' ? 'guetertrennung' : 'errungenschaftsbeteiligung';
 
 type ElternStatus = 'lebt' | 'vorverstorben_mit' | 'vorverstorben_ohne' | 'keine_angabe';
 
@@ -91,7 +98,8 @@ const paarLeer = (p: PaarStand) => [p.vater, p.mutter].every((e) => e === 'keine
 
 const MAX_PERSONEN = 30;
 const MAX_STUFEN = 5;
-const anzahlOk = (n: unknown): boolean => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= MAX_PERSONEN;
+const istAnzahl = (n: unknown): boolean => Number.isInteger(n) && (n as number) >= 0;
+const anzahlOk = (n: unknown): boolean => istAnzahl(n) && (n as number) <= MAX_PERSONEN;
 const stammOk = (s: Stamm): boolean => anzahlOk(s.lebend) && (s.vorverstorben ?? []).every(stammOk);
 
 const stammText = (s: Stamm): string =>
@@ -102,10 +110,10 @@ const paarText = (p: PaarStand, t: PaarTexte): Record<string, string> => ({
   ...Object.fromEntries(linienFelder(p, t).flatMap(({ feld, label }) => (p.kinder[feld] ? [[label, stammText(p.kinder[feld])]] : []))),
 });
 
-// Permalink-Wächter: Tiefe und Breite begrenzt, damit ein Link nichts aufbläht.
+// Permalink-Wächter: Tiefe und Breite begrenzt; zu hohe Kopfzahlen meldet das Formular.
 const istStamm = (v: unknown, tiefe = 0): v is Stamm => {
   const s = v as Stamm | null;
-  return !!s && typeof s === 'object' && anzahlOk(s.lebend)
+  return !!s && typeof s === 'object' && istAnzahl(s.lebend)
     && (s.vorverstorben === undefined || (tiefe < MAX_STUFEN && istStammListe(s.vorverstorben, tiefe + 1)));
 };
 const istStammListe = (v: unknown, tiefe = 0): v is Stamm[] =>
@@ -241,7 +249,11 @@ export function ErbteilungForm() {
   const [grosselternM, setGrosselternM] = useState<PaarStand>(ausLink.grosselternM ?? PAAR_LEER);
   const [dritteParentel, setDritteParentel] = useState(ausLink.dritteParentel ?? false);
   const [gueterrechtAn, setGueterrechtAn] = useState(ausLink.gueterrechtAn ?? false);
-  const [gueterstand, setGueterstand] = useState<Gueterstand>((ausLink.gueterstand as Gueterstand | undefined) ?? 'errungenschaftsbeteiligung');
+  const [gueterstand, setGueterstand] = useState<Gueterstand>(() => {
+    const z = (ausLink.zivilstand as Zivilstand | undefined) ?? 'verheiratet';
+    // Ohne geöffnete Vorstufe ist der Güterstand im Link nur die Vorgabe, keine Wahl.
+    return ausLink.gueterrechtAn && ausLink.gueterstand ? (ausLink.gueterstand as Gueterstand) : gesetzlicherGueterstand(z);
+  });
   const [betraege, setBetraege] = useState<{ eigengut: string; vorschlagE: string; vorschlagU: string; gesamtgut: string; vermoegen: string; direkt: string }>(() => ({
     eigengut: '', vorschlagE: '', vorschlagU: '', gesamtgut: '', vermoegen: '', direkt: '',
     ...(ausLink.betraege ?? {}),
@@ -345,7 +357,12 @@ export function ErbteilungForm() {
           <DatumsFeld value={todesdatum} onChange={(v) => setTodesdatum(v)} className={inputCls} />
         </Field>
         <Field label="Zivilstand des Erblassers" hint="Eingetragene Partner sind Ehegatten gleichgestellt (Art. 462 ZGB)">
-          <select value={zivilstand} onChange={(e) => setZivilstand(e.target.value as Zivilstand)} className={inputCls}>
+          <select value={zivilstand} onChange={(e) => {
+            const z = e.target.value as Zivilstand;
+            setZivilstand(z);
+            // Der Güterstand hängt am Zivilstand (Art. 181 ZGB, Art. 18 PartG).
+            if (gesetzlicherGueterstand(z) !== gesetzlicherGueterstand(zivilstand)) setGueterstand(gesetzlicherGueterstand(z));
+          }} className={inputCls}>
             {ZIVILSTAENDE.map((z) => <option key={z.code} value={z.code}>{z.label}</option>)}
           </select>
         </Field>
@@ -420,7 +437,7 @@ export function ErbteilungForm() {
           <div className="p-4 space-y-4">
             <Field label="Güterstand">
               <select value={gueterstand} onChange={(e) => setGueterstand(e.target.value as Gueterstand)} className={inputCls}>
-                {GUETERSTAENDE.map((s) => <option key={s.code} value={s.code}>{s.label}</option>)}
+                {(zivilstand === 'eingetragene_partnerschaft' ? PARTNERSCHAFT_VERMOEGEN : GUETERSTAENDE).map((s) => <option key={s.code} value={s.code}>{s.label}</option>)}
               </select>
             </Field>
             {gueterstand === 'errungenschaftsbeteiligung' && (

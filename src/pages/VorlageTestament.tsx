@@ -261,6 +261,9 @@ function PflichtteilePanel({ a, z: { pflichtteile, mitElternStamm } }: { a: Test
   return pflichtteile && (a.hatNachkommen || verheiratet) ? (
     <section className="lc-card p-4 space-y-2">
       <GruppenTitel><NormText text={`Pflichtteile (Art. 471 ZGB) – zur Kontrolle`} /></GruppenTitel>
+      {verheiratet && !a.hatNachkommen && (
+        <p className="text-body-s text-ink-700">Wenn weder Eltern noch deren Nachkommen leben:</p>
+      )}
       <ul className="text-body-s text-ink-700 space-y-0.5">
         {pflichtteile.erben.filter((e) => !istNull(e.pflichtteil)).map((e) => (
           <li key={e.bezeichnung} className="flex justify-between gap-3">

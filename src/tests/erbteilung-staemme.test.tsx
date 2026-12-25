@@ -101,6 +101,13 @@ describe('RV-08 · Art. 459 ZGB: grosselterlicher Stamm', () => {
     });
   });
 
+  it('alle vier Grosseltern ohne Nachkommen: Gemeinwesen (Art. 460, 466), auch wenn «3. Parentel vorhanden» gesetzt ist', () => {
+    const ohne = { lebt: false, stammNachkommen: false };
+    const leer = { vater: ohne, mutter: ohne };
+    expect(erbteile({ dritteParentelVorhanden: true, grosselternVaeterlich: leer, grosselternMuetterlich: leer })).toEqual({ 'Gemeinwesen (Kanton/Gemeinde)': '1' });
+    expect(erbteile({ dritteParentelVorhanden: true, grosselternVaeterlich: leer })).toEqual({ 'Stamm der Grosseltern (3. Parentel, zusammen)': '1' });
+  });
+
   it('Ehegatte verdrängt die 3. Parentel (Art. 462 Ziff. 3)', () => {
     expect(erbteile({ zivilstand: 'verheiratet', grosselternVaeterlich: { vater: LEBT } })).toEqual({ 'Ehegatte/Partner': '1' });
   });
@@ -116,6 +123,14 @@ describe('RV-38 · überschuldeter Nachlass', () => {
     const text = r.warnungen.join('\n');
     for (const norm of ['Art. 560 Abs. 2', 'Art. 566 Abs. 1, 567', 'Art. 566 Abs. 2', 'Art. 571', 'Art. 580']) expect(text).toContain(norm);
     expect(r.normverweise.map((n) => n.artikel)).toContain('Art. 566 ZGB');
+  });
+
+  it('Gemeinwesen: beschränkte Haftung nach Art. 592 statt Ausschlagung', () => {
+    const r = rechne({ nachlassDirekt: -5_000 });
+    const text = [r.ergebnis, ...r.warnungen.slice(0, 1)].join('\n');
+    expect(text).toContain('Art. 592 ZGB');
+    expect(r.normverweise.map((n) => n.artikel)).not.toContain('Art. 566 ZGB');
+    expect(r.warnungen.join() + r.ergebnis).not.toMatch(/haftet persönlich|drei Monaten/);
   });
 
   it.each([0, 100])('Nachlass CHF %d: kein Überschuldungs-Hinweis', (nachlassDirekt) => {
@@ -141,6 +156,21 @@ describe('RV-29 · Todesdatum und Voraussetzungen', () => {
     expect(() => rechne({ kinderLebend: 1, gueterstand: 'errungenschaftsbeteiligung', vorschlagErblasser: 100 })).toThrow(/setzt eine Ehe/);
   });
 
+  it('eingetragene Partnerschaft: Teilung des Vorschlags nur mit Vermögensvertrag (Art. 18, 25 PartG)', () => {
+    const ep = { zivilstand: 'eingetragene_partnerschaft', kinderLebend: 1 } as const;
+    expect(rechne({ ...ep, gueterstand: 'errungenschaftsbeteiligung', vorschlagErblasser: 100 }).annahmen.join()).toContain('Art. 25 PartG');
+    const eigen = rechne({ ...ep, gueterstand: 'guetertrennung', vermoegenErblasser: 100 });
+    expect(eigen.nachlassChf).toBe(100);
+    expect(eigen.rechenweg.flatMap((s) => s.normen.map((n) => n.artikel))).toContain('Art. 18 PartG');
+    expect(() => rechne({ ...ep, gueterstand: 'guetergemeinschaft', gesamtgut: 100 })).toThrow(/Art\. 25 PartG/);
+  });
+
+  it('Art. 472 mit Stämmen: Pflichtteile wie unverheiratet (Kind 1/4, Enkel je 1/8), Ehegatte 0', () => {
+    const r = rechne({ zivilstand: 'verheiratet', kinderLebend: 1, kinderVorverstorben: [{ lebend: 2 }], scheidungHaengig: true, scheidung472Erfuellt: true });
+    expect(r.erben.map((e) => fmtB(e.erbteil))).toEqual(['1/2', '1/4', '1/8']);
+    expect(r.erben.map((e) => fmtB(e.pflichtteil))).toEqual(['0', '1/4', '1/8']);
+  });
+
   it('fehlende Angaben zu den Eltern werden als Annahme genannt', () => {
     expect(rechne({ zivilstand: 'verheiratet', vater: LEBT }).annahmen.join()).toMatch(/Keine Angabe zu: Mutter\./);
     expect(rechne({ kinderLebend: 1 }).annahmen.join()).not.toContain('Keine Angabe zu');
@@ -158,5 +188,13 @@ describe('Formular · Link', () => {
   it('liest alte Links (`enkel`) und neue verschachtelte Stämme', () => {
     expect(seite(st([{ enkel: 2 }]))).toContain('Nachkommen des vorverstorbenen Kindes 2 (je)');
     expect(seite(st([{ lebend: 1, vorverstorben: [{ lebend: 3 }] }]))).toContain('Nachkommen des vorverstorbenen Enkelkindes 2.2 (je)');
+    expect(seite(st([{ enkel: 31 }]))).toMatch(/aria-invalid="true"[^>]*value="31"/); // bleibt sichtbar statt still zu verschwinden
+  });
+
+  it('ausgeblendete Linien gelangen nicht ins Ergebnis: Halbgeschwister der lebenden Mutter', () => {
+    const ge = encodeURIComponent(JSON.stringify({ voll: { lebend: 1 }, halbMutter: { lebend: 2 } }));
+    const html = seite(`?td=2025-06-01&zs=ledig&kl=0&va=vorverstorben_mit&mu=lebt&ge=${ge}`);
+    expect(html).toContain('Vollgeschwister (je)');
+    expect(html).not.toContain('Halbgeschwister mütterlicherseits');
   });
 });

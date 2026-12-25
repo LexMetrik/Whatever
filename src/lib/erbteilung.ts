@@ -48,6 +48,11 @@ const N_SCHLT: Normverweis = { artikel: 'Art. 15 SchlT ZGB', bemerkung: 'Überga
 const N_560: Normverweis = { artikel: 'Art. 560 ZGB', bemerkung: 'Schulden des Erblassers werden persönliche Schulden der Erben' };
 const N_566: Normverweis = { artikel: 'Art. 566 ZGB', bemerkung: 'Ausschlagung; Vermutung bei Zahlungsunfähigkeit' };
 const N_567: Normverweis = { artikel: 'Art. 567 ZGB', bemerkung: 'Frist zur Ausschlagung: drei Monate' };
+const N_592: Normverweis = { artikel: 'Art. 592 ZGB', bemerkung: 'Haftung des Gemeinwesens nur mit den erworbenen Vermögenswerten' };
+// Eingetragene Partnerschaft: kein gemeinsamer Güterstand von Gesetzes wegen
+// (gelesen 25.12.2026, Fedlex SR 211.231, Fassung 1.1.2025).
+const N_PARTG_18: Normverweis = { artikel: 'Art. 18 PartG', bemerkung: 'Jede Partnerin und jeder Partner verfügt über das eigene Vermögen' };
+const N_PARTG_25: Normverweis = { artikel: 'Art. 25 PartG', bemerkung: 'Vermögensvertrag, öffentlich beurkundet; Teilung nach Art. 196–219 ZGB vereinbar' };
 const N_580: Normverweis = { artikel: 'Art. 580 ZGB', bemerkung: 'Öffentliches Inventar: Begehren binnen Monatsfrist' };
 
 const HALB = br(1, 2);
@@ -230,7 +235,9 @@ function verteileQuoten(input: ErbteilungInput, mitEhegatte: boolean): { positio
     if (gm && paarErbt(gm)) positionen.push(...verteilePaar(gm, jeSeite, 'dritte_parentel', GROSSELTERN_M));
     return { positionen, parentel: 3 };
   }
-  if (input.dritteParentelVorhanden) {
+  // Sind alle vier Grosseltern erfasst, geht die Einzelangabe der Sammelangabe vor (Art. 460, 466).
+  const alleErfasst = !!(gv?.vater && gv.mutter && gm?.vater && gm.mutter);
+  if (input.dritteParentelVorhanden && !alleErfasst) {
     positionen.push({ bezeichnung: 'Stamm der Grosseltern (3. Parentel, zusammen)', gruppe: 'dritte_parentel', erbteil: EINS, pflichtteil: NULL_BRUCH, sammel: true });
     return { positionen, parentel: 3 };
   }
@@ -276,6 +283,7 @@ function gueterrecht(input: ErbteilungInput): { nachlass?: number; schritt?: Rec
     };
   }
   if (!input.gueterstand) return {};
+  const partnerschaft = input.zivilstand === 'eingetragene_partnerschaft';
 
   if (input.gueterstand === 'errungenschaftsbeteiligung') {
     if (input.eigengutErblasser == null && input.vorschlagErblasser == null && input.vorschlagUeberlebender == null) return {};
@@ -309,7 +317,10 @@ function gueterrecht(input: ErbteilungInput): { nachlass?: number; schritt?: Rec
           (rueckschlagU
             ? ' Der Rückschlag des Überlebenden wird nicht berücksichtigt (Art. 210 Abs. 2 ZGB): keine Beteiligungsforderung, der Nachlass übernimmt ihn nicht.'
             : ''),
-        normen: rueckschlagE ? [N_215, N_210_2, N_209_2] : [N_215, N_210_2],
+        normen: [
+          ...(partnerschaft ? [N_PARTG_25] : []),
+          ...(rueckschlagE ? [N_215, N_210_2, N_209_2] : [N_215, N_210_2]),
+        ],
       },
     };
   }
@@ -318,9 +329,9 @@ function gueterrecht(input: ErbteilungInput): { nachlass?: number; schritt?: Rec
     return {
       nachlass: input.vermoegenErblasser,
       schritt: {
-        beschreibung: 'Schritt 1 – Güterrecht (Gütertrennung)',
+        beschreibung: partnerschaft ? 'Schritt 1 – Vermögen (eingetragene Partnerschaft)' : 'Schritt 1 – Güterrecht (Gütertrennung)',
         zwischenergebnis: `Keine Vorschlagsteilung: das gesamte Vermögen des Erblassers (CHF ${fmtCHF(input.vermoegenErblasser)}) fällt in den Nachlass.`,
-        normen: [N_247],
+        normen: [partnerschaft ? N_PARTG_18 : N_247],
       },
     };
   }
@@ -361,6 +372,9 @@ export function berechneErbteilung(input: ErbteilungInput): ErbteilungErgebnis {
   if (input.zivilstand === 'ledig' && input.gueterstand) {
     throw new Error('Die güterrechtliche Herleitung setzt eine Ehe beim Tod voraus; sonst den Nachlass direkt angeben.');
   }
+  if (input.zivilstand === 'eingetragene_partnerschaft' && input.gueterstand === 'guetergemeinschaft') {
+    throw new Error('Gütergemeinschaft ist für eingetragene Partnerschaften nicht abgebildet (Art. 25 PartG); bitte den Nachlass direkt angeben.');
+  }
 
   const rechenweg: Rechenschritt[] = [];
   const annahmen: string[] = [];
@@ -390,8 +404,8 @@ export function berechneErbteilung(input: ErbteilungInput): ErbteilungErgebnis {
   // Schritt 2/3 – Parentel und gesetzliche Erbquoten
   const { positionen, parentel } = verteileQuoten(input, hatEhe);
   const parentelText =
-    parentel === 1 ? '1. Parentel (Nachkommen, Art. 457 ZGB); Ehegatte/Partner erhält daneben 1/2 (Art. 462 Ziff. 1).'
-    : parentel === 2 ? '2. Parentel (elterlicher Stamm, Art. 458 ZGB); Ehegatte/Partner erhält daneben 3/4 (Art. 462 Ziff. 2).'
+    parentel === 1 ? `1. Parentel (Nachkommen, Art. 457 ZGB)${hatEhe ? '; Ehegatte/Partner erhält daneben 1/2 (Art. 462 Ziff. 1)' : ''}.`
+    : parentel === 2 ? `2. Parentel (elterlicher Stamm, Art. 458 ZGB)${hatEhe ? '; Ehegatte/Partner erhält daneben 3/4 (Art. 462 Ziff. 2)' : ''}.`
     : parentel === 3 ? '3. Parentel (Stamm der Grosseltern, Art. 459 ZGB).'
     : hatEhe ? 'Weder 1. noch 2. Parentel vorhanden → Ehegatte/Partner ist Alleinerbe (Art. 462 Ziff. 3); die 3. Parentel wird verdrängt.'
     : 'Keine erbberechtigten Verwandten (bis 3. Parentel) → Erbschaft fällt an das Gemeinwesen (Art. 466 ZGB).';
@@ -490,7 +504,7 @@ export function berechneErbteilung(input: ErbteilungInput): ErbteilungErgebnis {
   annahmen.push(
     `Rechtsstand: ${rechtsstand === 'neu' ? 'neues Recht (Tod ab 1.1.2023)' : 'altes Recht (Tod bis 31.12.2022)'} – massgebend ist das Todesdatum (Art. 15/16 SchlT ZGB).`,
     'Eingetragene Partner sind Ehegatten erbrechtlich gleichgestellt (Art. 462 ZGB).',
-    'Gleich nahe Verwandte erben zu gleichen Teilen; Eintritt nach Stämmen, subsidiär Anwachsung.',
+    'Geteilt wird nach Seiten und Stämmen: An die Stelle Vorverstorbener treten ihre Nachkommen, jeder Stamm zu gleichen Teilen; fehlen sie, fällt der Anteil an die übrigen (Art. 457–459 ZGB).',
   );
   annahmen.push(
     'Massgebend ist, wer den Tod des Erblassers erlebt hat: Wer vorher oder gleichzeitig gestorben ist, ist als vorverstorben zu erfassen, wer später gestorben ist, als lebend (Art. 32 Abs. 2, 542 ZGB).',
@@ -499,6 +513,9 @@ export function berechneErbteilung(input: ErbteilungInput): ErbteilungErgebnis {
   const luecken = ohneAngabe(input, parentel, sammel);
   if (luecken.length) {
     annahmen.push(`Keine Angabe zu: ${luecken.join(', ')}. Gerechnet ist, als gäbe es dort weder die lebende Person noch Nachkommen; sonst ändern sich die Quoten.`);
+  }
+  if (input.zivilstand === 'eingetragene_partnerschaft' && input.gueterstand === 'errungenschaftsbeteiligung') {
+    annahmen.push('Hälftige Teilung des Vorschlags: Bei eingetragener Partnerschaft gilt sie nur, wenn ein öffentlich beurkundeter Vermögensvertrag die Teilung nach den Art. 196–219 ZGB vorsieht (Art. 25 PartG); sonst behält jede Person ihr eigenes Vermögen (Art. 18 PartG).');
   }
   if (g.nachlass == null) {
     annahmen.push('Ohne Vermögensangaben werden nur Quoten (Bruchteile des Nachlasses) berechnet.');
@@ -536,7 +553,12 @@ export function berechneErbteilung(input: ErbteilungInput): ErbteilungErgebnis {
 
   // RV-38: Überschuldung. Kein Anteil unter 0; die Schulden bleiben sichtbar.
   const ueberschuldet = g.nachlass != null && g.nachlass < 0;
-  if (ueberschuldet) {
+  const gemeinwesen = positionen[0].gruppe === 'gemeinwesen';
+  if (ueberschuldet && gemeinwesen) {
+    warnungen.unshift(
+      `Der Nachlass ist nach den erfassten Beträgen überschuldet (CHF ${fmtCHF(g.nachlass!)}). Fällt er an das Gemeinwesen, wird von Amtes wegen ein Rechnungsruf vorgenommen; das Gemeinwesen haftet für die Schulden nur im Umfang der Vermögenswerte, die es aus der Erbschaft erworben hat (Art. 592 ZGB).`,
+    );
+  } else if (ueberschuldet) {
     warnungen.unshift(
       `Der Nachlass ist nach den erfassten Beträgen überschuldet (CHF ${fmtCHF(g.nachlass!)}): Die Erb- und Pflichtteile betragen CHF 0. Wer die Erbschaft annimmt, haftet persönlich für die Schulden des Erblassers (Art. 560 Abs. 2 ZGB), mehrere Erben solidarisch (Art. 603 Abs. 1 ZGB).`,
       'Ausschlagung: Die Erben können die Erbschaft innert drei Monaten ausschlagen, gesetzliche Erben in der Regel ab Kenntnis vom Tod (Art. 566 Abs. 1, 567 ZGB). Vermutet wird die Ausschlagung nur, wenn die Zahlungsunfähigkeit des Erblassers im Zeitpunkt des Todes amtlich festgestellt oder offenkundig ist (Art. 566 Abs. 2 ZGB). Sonst gilt Schweigen als vorbehaltlose Annahme, und wer sich vorher in die Erbschaft einmischt, kann nicht mehr ausschlagen (Art. 571 ZGB).',
@@ -551,7 +573,7 @@ export function berechneErbteilung(input: ErbteilungInput): ErbteilungErgebnis {
     ...(parentel === 0 && !hatEhe ? [N_466] : []),
     N470, N471,
     ...(art472 ? [N_472] : []),
-    ...(ueberschuldet ? [N_560, N_566, N_567, N_580] : []),
+    ...(ueberschuldet ? (gemeinwesen ? [N_592] : [N_560, N_566, N_567, N_580]) : []),
     N_SCHLT,
   ];
 
@@ -573,7 +595,7 @@ export function berechneErbteilung(input: ErbteilungInput): ErbteilungErgebnis {
   }));
 
   return {
-    ergebnis: `${ueberschuldet ? 'Der Nachlass ist überschuldet: Ausschlagung innert drei Monaten prüfen (Art. 566 f. ZGB). ' : ''}Verfügbare Quote: ${fmtB(verfuegbareQuote)}${g.nachlass != null ? ` (CHF ${fmtCHF(chf(verfuegbareQuote)!)})` : ''}. ${titelzeile}.`,
+    ergebnis: `${ueberschuldet ? (gemeinwesen ? 'Der Nachlass ist überschuldet. ' : 'Der Nachlass ist überschuldet: Ausschlagung innert drei Monaten prüfen (Art. 566 f. ZGB). ') : ''}Verfügbare Quote: ${fmtB(verfuegbareQuote)}${g.nachlass != null ? ` (CHF ${fmtCHF(chf(verfuegbareQuote)!)})` : ''}. ${titelzeile}.`,
     status: 'ok',
     rechenweg,
     annahmen,
