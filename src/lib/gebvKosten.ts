@@ -24,7 +24,13 @@ export type GebvEingabe = {
   verwertung?: { betragCHF: number; keinErwerber?: boolean };
   einzahlung?: { summeCHF: number };
   /** Gerichtlicher Entscheid in Summarsache (z. B. Rechtsöffnung) – Bandbreite. */
-  entscheidSummarsache?: { streitwertCHF: number };
+  entscheidSummarsache?: {
+    streitwertCHF: number;
+    /** Sicherung/Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO (Art. 48 Abs. 3): keine Gebühr. */
+    anspruchArt114?: boolean;
+    /** Vollstreckbarkeit eines ausländischen Entscheids, Art. 271 Abs. 3 SchKG (Art. 48 Abs. 2): höchstens 1 000. */
+    exequatur?: boolean;
+  };
 };
 
 export type GebvErgebnis = Berechnungsergebnis & {
@@ -75,6 +81,9 @@ export function rahmenEntscheidSummarsache(streitwertCHF: number): { vonCHF: num
   return { vonCHF: 500, bisCHF: 4_000 };
 }
 
+/** Art. 48 Abs. 2 – Exequatur-Entscheid: nur eine Obergrenze, kein Streitwertband. */
+const EXEQUATUR_HOECHSTGEBUEHR_CHF = 1_000;
+
 export function berechneBetreibungskosten(input: GebvEingabe): GebvErgebnis {
   pruefe(input.forderungCHF, 'Forderung');
   const rechenweg: Rechenschritt[] = [];
@@ -82,6 +91,7 @@ export function berechneBetreibungskosten(input: GebvEingabe): GebvErgebnis {
   const normverweise: Normverweis[] = [N('Art. 68 SchKG', 'Vorschuss Gläubiger; Schuldner trägt'), N('Art. 6 GebV SchKG', 'Bemessung ohne nicht bezifferte Zinsen')];
   let total = 0;
   let bandbreite: GebvErgebnis['bandbreite'];
+  let entscheidText = '';
 
   if (input.zahlungsbefehl) {
     const zb = gebuehrZahlungsbefehl(input.forderungCHF);
@@ -160,12 +170,37 @@ export function berechneBetreibungskosten(input: GebvEingabe): GebvErgebnis {
   }
 
   if (input.entscheidSummarsache) {
-    bandbreite = rahmenEntscheidSummarsache(input.entscheidSummarsache.streitwertCHF);
-    rechenweg.push({
-      beschreibung: 'Gerichtlicher Entscheid in betreibungsrechtlicher Summarsache (Art. 48)',
-      zwischenergebnis: `Streitwert ${chfBedingt(input.entscheidSummarsache.streitwertCHF)} → RAHMENGEBÜHR ${chfBedingt(bandbreite.vonCHF)}–${chfBedingt(bandbreite.bisCHF)}; die konkrete Höhe setzt das Gericht im Ermessen fest (z. B. Rechtsöffnung).`,
-      normen: [N('Art. 48 Abs. 1 GebV SchKG', 'Rahmen – kein Punktwert')],
-    });
+    const es = input.entscheidSummarsache;
+    const rahmen = rahmenEntscheidSummarsache(es.streitwertCHF); // prüft auch die Eingabe
+    const beschreibung = 'Gerichtlicher Entscheid in betreibungsrechtlicher Summarsache (Art. 48)';
+    if (es.anspruchArt114) { // Abs. 3 («Keine Entscheidgebühr wird erhoben») geht auch der Obergrenze von Abs. 2 vor
+      entscheidText = ' Für den Entscheid über die Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO wird keine Gebühr erhoben (Art. 48 Abs. 3 GebV SchKG).';
+      rechenweg.push({
+        beschreibung,
+        zwischenergebnis: 'Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO → keine Entscheidgebühr.',
+        normen: [N('Art. 48 Abs. 3 GebV SchKG'), N('Art. 114 ZPO')],
+      });
+    } else if (es.exequatur) {
+      bandbreite = { vonCHF: 0, bisCHF: EXEQUATUR_HOECHSTGEBUEHR_CHF };
+      entscheidText = ` Zusätzlich Entscheidgebühr von höchstens ${chfBedingt(EXEQUATUR_HOECHSTGEBUEHR_CHF)} (Art. 48 Abs. 2 GebV SchKG).`;
+      rechenweg.push({
+        beschreibung,
+        zwischenergebnis: `Entscheid über die Vollstreckbarkeit eines ausländischen Entscheids (Art. 271 Abs. 3 SchKG) → höchstens ${chfBedingt(EXEQUATUR_HOECHSTGEBUEHR_CHF)}, unabhängig vom Streitwert.`,
+        normen: [N('Art. 48 Abs. 2 GebV SchKG', 'Obergrenze – kein Punktwert')],
+      });
+    } else {
+      bandbreite = rahmen;
+      entscheidText = ` Zusätzlich Entscheidgebühr im Rahmen ${chfBedingt(rahmen.vonCHF)}–${chfBedingt(rahmen.bisCHF)} (Art. 48 GebV SchKG).`;
+      warnungen.push(
+        'Keine Entscheidgebühr wird erhoben, wenn es um die Sicherung oder Vollstreckung eines Anspruchs aus einer Streitigkeit nach Art. 114 ZPO geht, z. B. Lohn bis zu einem Streitwert von CHF 30 000 (Art. 48 Abs. 3 GebV SchKG).',
+        'Für den Entscheid über die Vollstreckbarkeit eines ausländischen Entscheids nach Art. 271 Abs. 3 SchKG beträgt die Gebühr höchstens CHF 1 000 (Art. 48 Abs. 2 GebV SchKG).',
+      );
+      rechenweg.push({
+        beschreibung,
+        zwischenergebnis: `Streitwert ${chfBedingt(es.streitwertCHF)} → RAHMENGEBÜHR ${chfBedingt(bandbreite.vonCHF)}–${chfBedingt(bandbreite.bisCHF)}; die konkrete Höhe setzt das Gericht im Ermessen fest (z. B. Rechtsöffnung).`,
+        normen: [N('Art. 48 Abs. 1 GebV SchKG', 'Rahmen – kein Punktwert')],
+      });
+    }
   }
 
   if (rechenweg.length === 0) throw new Error('Mindestens einen Verfahrensschritt wählen.');
@@ -178,7 +213,7 @@ export function berechneBetreibungskosten(input: GebvEingabe): GebvErgebnis {
   return {
     ergebnis:
       (total > 0 ? `Amtliche Gebühren (Punktwerte): ${chfBedingt(total)}.` : 'Keine Punktwert-Gebühren gewählt.') +
-      (bandbreite ? ` Zusätzlich Entscheidgebühr im Rahmen ${chfBedingt(bandbreite.vonCHF)}–${chfBedingt(bandbreite.bisCHF)} (Art. 48 GebV SchKG).` : '') +
+      entscheidText +
       ' Der Schuldner trägt die Betreibungskosten; der Gläubiger schiesst sie vor und erhebt sie von den Zahlungen vorab (Art. 68 SchKG).',
     status: 'ok',
     rechenweg,
