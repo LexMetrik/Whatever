@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 113 | 24 | 0 | 137 |
+| 5 Rechner und Vorlagen | 114 | 24 | 0 | 138 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **256** | **112** | **37** | **405** |
+| **gesamt** | **257** | **112** | **37** | **406** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (137 Zeilen)
+## 5 · Rechner und Vorlagen (138 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -358,8 +358,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-166 | R | ZPO-Stillstand bei Wochen-, Monats- und Jahresfristen: höchstens 50 Stillstandsperioden, darüber still abgeschnitten (kleinste betroffene Frist im Raster: 166 Monate); wirkte im ZPO-, SchKG- (Modus ZPO-Stillstand) und Tagerechner. Dazu Tagesfristen über 4000 Kalendertage in allen Fristenrechnern: Fehlermeldung statt Datum | fristenEngine.ts:133; 15.1.2026 + 15 Jahre, ZH: 07.12.2043 statt 23.02.2044 | erledigt RECHTSLOGIK (PR folgt) | – | Sweep zu RV-165, 25.12.2026 |
 | RV-167 | R | ZPO-Erstreckung: Zählung brach nach 4000 Kalendertagen still ab (mit Stillstand ab 3308 Tagen, Beispiel ZH); leere, negative oder gebrochene Erstreckung gab ein Datum statt einer Meldung | zpoFristen.ts:209; 15.1.2026 + 10 Tage, Erstreckung 520 Wochen: 08.01.2037 statt 08.02.2038 | erledigt RECHTSLOGIK (PR folgt) | – | Sweep zu RV-165, 25.12.2026 |
 | RV-168 | R | Warnsatz zum unsicheren Feiertag (GL 2.1.) bei Erstreckungen: fehlte über 400 Tagen und wenn der 2.1. die Zustellung oder die Grundfrist verschob; nannte bei langen Erstreckungen einen 2.1. ohne Einfluss; Datum war richtig | zpoFeiertage.ts:580; GL, summarisch, 15.1.2026 + 10 Tage, Erstreckung 1069 Tage: 03.01.2029 ohne Warnung | erledigt RECHTSLOGIK (PR folgt) | – | Sweep zu RV-165, 25.12.2026 |
-| RV-169 | R | Verjährung: Fällt der letzte Tag auf Sa/So/Feiertag und beginnt ein Stillstand erst danach, aber spätestens am nächsten Werktag, ist nicht entschieden, ob er noch wirkt (Art. 78, 132, 134 OR; für Art. 46 BGG ja: BGer 4A_193/2018 E. 1; Entscheid zu Art. 134 OR nicht gefunden). Gerechnet wird das frühere Ende; Ergebnis und Hinweis nennen in genau diesen Fällen beide Daten | verjaehrung.ts berechneVerjaehrung; Beginn 15.6.2014, Stillstand 17.6.2024–31.12.2024: Ende 17.06.2024, andere Lesart 03.01.2025 | erledigt RECHTSLOGIK (PR folgt), Rechtsfrage offengelegt | – | Sweep zu RV-165, 25.12.2026 |
+| RV-169 | R | Verjährung: Fällt der letzte Tag auf Sa/So/Feiertag und beginnt ein Stillstand erst danach, aber spätestens am nächsten Werktag, ist nicht entschieden, ob er noch wirkt (Art. 78, 132, 134 OR; für Art. 46 BGG ja: BGer 4A_193/2018 E. 1; für die Verjährung kein Entscheid gefunden). Gerechnet wird das frühere Ende; Ergebnis und Hinweis nennen in genau diesen Fällen beide Daten | verjaehrung.ts berechneVerjaehrung; Beginn 15.6.2014, Stillstand 17.6.2024–31.12.2024: Ende 17.06.2024, andere Lesart 03.01.2025 | erledigt RECHTSLOGIK (PR folgt), Rechtsfrage offengelegt | – | Sweep zu RV-165, 25.12.2026 |
 | RV-173 | N | BGG-Frist kurz vor dem Stillstand (RL-15/A16): Warnung sagt «Ob das Bundesgericht so rechnet, ist amtlich nicht belegt»; belegt ist es (Sa 24.3.2018 → Mo 26.3. = erster Ferientag → 9.4.2018), Satz und Entscheid vom 23.9.2026 prüfen | bggVwvgFristen.ts bggStillstandsnaeheWarnung; BGer 4A_193/2018 E. 1, 4A_195/2016 E. 1.1, 4A_196/2016 E. 1.1 | ja | – | Klärung RV-169, 25.12.2026 |
+| RV-180 | R | Verjährung nach Unterbrechung: spätere Anerkennung oder Betreibung an der ursprünglichen absoluten Frist gekappt (Unterbrechung erfasst auch sie: BGE 112 II 231 E. 3e/aa, BGE 123 III 213 E. 6a), nach Urteil/Urkunde wieder kurze Frist statt 10 Jahre (Art. 137 OR); Handlung vor Kenntnis, Fälligkeit oder Verfahrensabschluss verlegte den Beginn vor: «verjährt» zu früh. Urteil/Urkunde vor Fälligkeit bei 5-Jahres-Frist: 10 statt 5 Jahre, zu spät (BGer 5C.171/2000 E. 6a) | verjaehrung.ts; Delikt 1.6.2020/1.1.2020, Klage 10.1.2022, Urteil 1.3.2023, Betreibung 6.1.2031: 03.01.2030 statt 07.01.2041 | erledigt RECHTSLOGIK (PR folgt) | – | Gegenprüfung #1483, 25.12.2026 |
+| RV-181 | R | Verjährung: steht die Frist schon am ersten Tag still, beginnt sie erst nach dem Stillstand (Art. 134 Abs. 1 und 2 OR); über einen 29.2. war das Ende einen Tag zu spät oder zu früh | verjaehrung.ts; 10 Jahre ab 10.1.2024, Stillstand 1.1.–31.3.2024: 03.04.2034 statt 31.03.2034 | erledigt RECHTSLOGIK (PR folgt) | – | Eigenschaftstest zu RV-180, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)

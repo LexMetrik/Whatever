@@ -83,6 +83,7 @@ const FAELLE: Fall[] = [
   // Stillstand rund um den Fristbeginn (RV-181)
   ['Stillstand von vor Fristbeginn bis 1.2.2024: 10 J. ab 1.2.2024', { ...ordentlich, stillstaende: [{ von: '2024-01-01', bis: '2024-02-01' }] }, '2034-02-01'],
   ['Stillstand bis 31.3.2024 mit 29.2.2024: 10 J. ab 31.3.2024, nicht 1.4.2034', { ...ordentlich, stillstaende: [{ von: '2024-01-01', bis: '2024-03-31' }] }, '2034-03-31'],
+  ['ebenso, wenn er am ersten Tag nach dem Fristbeginn einsetzt', { ...ordentlich, stillstaende: [{ von: '2024-01-11', bis: '2024-03-31' }] }, '2034-03-31'],
   ['Stillstand vor Fristbeginn zählt nicht, der spätere (10 Tage) schon', { ...ordentlich, stillstaende: [{ von: '2023-01-01', bis: '2023-01-05' }, { von: '2025-03-01', bis: '2025-03-10' }] }, '2034-01-20'],
 ];
 
