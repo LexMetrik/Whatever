@@ -63,15 +63,16 @@ describe('WARNHINWEIS · Datendatei', () => {
   // DEKLARIERTE ÄNDERUNG (RV-22 Teil b, 24.12.2026, §6.3): SZ, SG, AI, AR, GR und BE haben eigene Tarife; offen bleiben die übrigen Kantone.
   // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): VS Rechtsmittel nach Art. 19 und 35 LTar nachgeprüft.
   // DEKLARIERTE ÄNDERUNG (RV-21, RV-111, RV-131, RV-134, 25.12.2026, §6.3): SG/AI/AR, Handelsgericht BE/SG und VS erste Instanz sind behoben.
-  it('RV-22: nennt die nachgeprüften Kantone und dass die übrigen ungeprüft sind', () => {
+  // DEKLARIERTE ÄNDERUNG (RV-22, 25.12.2026, §6.3): zehn Deutschschweizer Kantone rechnen eigene Tarife; offen bleiben sechs.
+  it('RV-22: nennt nur die sechs Kantone ohne eigenen Tarif', () => {
     const { text } = BEKANNTE_FEHLER.prozesskosten.find((e) => e.fb === 'RV-22')!;
-    expect(text).toContain('Nur BE, LU, UR, SZ, OW, AR, AI, SG, GR und VS sind auf eigene kantonale Tarife nachgeprüft.');
-    expect(text).toContain('In den übrigen Kantonen wird, wo der Rechner abweicht, ein Faktor auf den ordentlichen Tarif gerechnet; ob das stimmt, ist noch nicht nachgeprüft.');
-    expect(text).not.toContain('Handelsgericht');
+    expect(text).toContain('FR, TI, VD, NE, GE und JU, vereinfachtes und summarisches Verfahren sowie Rechtsmittel');
+    expect(text).toContain('Die übrigen Kantone sind auf eigene Tarife nachgeprüft.');
   });
 
-  it('Prozesskosten: nur noch RV-18 und RV-22 offen', () => {
-    expect(BEKANNTE_FEHLER.prozesskosten.map((e) => e.fb)).toEqual(['RV-18', 'RV-22']);
+  // DEKLARIERTE ÄNDERUNG (RV-18, 25.12.2026, §6.3): Höchstbetrag plus Prozentsatz (SO, BL) ist gerechnet; RV-18 bleibt nur beim Notariat (RV-96, RV-97).
+  it('Prozesskosten: nur noch RV-22 offen', () => {
+    expect(BEKANNTE_FEHLER.prozesskosten.map((e) => e.fb)).toEqual(['RV-22']);
   });
 
   it('jede Karten-id ist auf einer Seite verdrahtet (BekannteFehlerRahmen)', () => {
