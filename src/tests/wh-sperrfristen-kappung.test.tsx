@@ -191,6 +191,11 @@ describe('Sperrfristen: Wechsel des Dienstjahrs während der Krankheit (BGE 133 
     expect(r.sperrtage![0]).toMatchObject({ kontingent: 90, beansprucht: 90, verbleibend: 0 });
   });
 
+  it('Art. 336c Abs. 1 lit. b OR: endet die Krankheit am Vortag des Jahrestags, bleibt es bei 30 Tagen', () => {
+    const r = kuendigung('2025-06-01', '2026-04-10', krank(['2026-05-20', '2026-05-31']));
+    expect(r.sperrtage![0]).toMatchObject({ kontingent: 30, beansprucht: 11, bisISO: '2026-05-31' });
+  });
+
   // Dieselbe Eingabe: Die ersten 31 Sperrtage (1.4.–1.5.) lagen vor der Frist 1.–30.6. Zählt nur der Stillstand,
   // bleiben 90 Tage ab 1.6. (bis 29.8.): 30.6. + 90 = 28.9. → 30.9.2026.
   it('Art. 336c Abs. 1 lit. b OR: die zweite Lesart der Anrechnung steht mit Gegenergebnis offen da', () => {
@@ -199,6 +204,9 @@ describe('Sperrfristen: Wechsel des Dienstjahrs während der Krankheit (BGE 133 
     expect(r.beendigungISO).toBe('2026-08-31');
     expect(frage).toContain('endet am 31.08.2026');
     expect(frage).toContain('Zählen nur diese, ist die Kündigung gültig und das Arbeitsverhältnis endet am 30.09.2026.');
+    // Taggenau bei freiem Datum: Frist 16.5.–15.6., + 60 Tage = 14.8., + 90 Tage = 13.9.2026.
+    const frei = kuendigung('2025-06-01', '2026-05-15', krank(['2026-04-01', '2026-12-31']), { kuendigungsterminMonatsende: false });
+    expect(frei.offeneRechtsfragen!.find((t) => t.startsWith('Anrechnung'))).toMatch(/endet am 14\.08\.2026.*endet am 13\.09\.2026/);
     // Lag die erste Sperrfrist ganz in der Kündigungsfrist, sind beide Lesarten gleich.
     const ohne = kuendigung('2024-10-02', '2025-07-29', krank(['2025-08-31', '2025-12-15']));
     expect((ohne.offeneRechtsfragen ?? []).some((t) => t.startsWith('Anrechnung'))).toBe(false);
