@@ -33,10 +33,8 @@ export function rechneLohnfortzahlung(f: LohnfortzahlungInput) {
   const sichtbar: LohnfortzahlungInput = f.ktgGleichwertigVorhanden ? f : { ...f, ktgKriterien: undefined };
   const fehler = validiere(f);
   let ergebnis: ReturnType<typeof berechneLohnfortzahlung> | null = null;
-  // «Alle Risiken abgedeckt» steht ohne Eingabe angehakt da; gerechnet wird, was dasteht.
-  const ktgKriterien = sichtbar.ktgKriterien && { alleRisikenAbgedeckt: true, ...sichtbar.ktgKriterien };
   if (fehler.length === 0) {
-    try { ergebnis = berechneLohnfortzahlung({ ...sichtbar, ktgKriterien }); } catch { fehler.push(`Lohnfortzahlung: ${NICHT_BERECHENBAR}`); }
+    try { ergebnis = berechneLohnfortzahlung(sichtbar); } catch { fehler.push(`Lohnfortzahlung: ${NICHT_BERECHENBAR}`); }
   }
   return { sichtbar, fehler, ergebnis };
 }
@@ -83,7 +81,7 @@ function ktgAngaben({ ktgGleichwertigVorhanden, ktgKriterien: k }: Lohnfortzahlu
     k.karenzTage != null ? `Karenzfrist ${k.karenzTage} Tage` : '',
     k.praemienAnteilArbeitgeberProzent != null ? `Prämienanteil Arbeitgeber ${k.praemienAnteilArbeitgeberProzent} %` : '',
     k.schriftlichVereinbart != null ? `schriftlich vereinbart: ${k.schriftlichVereinbart ? 'ja' : 'nein'}` : '',
-    k.alleRisikenAbgedeckt === false ? 'nicht alle Risiken abgedeckt' : '',
+    k.alleRisikenAbgedeckt != null ? `alle Risiken abgedeckt: ${k.alleRisikenAbgedeckt ? 'ja' : 'nein'}` : '',
   ].filter(Boolean);
   return [`KTG gleichwertig (Checkliste: ${teile.join(', ') || 'ohne Angaben'})`];
 }

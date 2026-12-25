@@ -245,9 +245,16 @@ export function LohnfortzahlungForm() {
           </Field>
           {/* B5-Fix 6.6.2026: Kriterium war in der Engine vorhanden (lohnfortzahlung.ts),
               aber im UI nie erreichbar — die Checkliste war unvollständig (§8). */}
-          <Checkbox checked={form.ktgKriterien?.alleRisikenAbgedeckt ?? true}
-            onChange={(v) => setKtg('alleRisikenAbgedeckt', v)}
-            label="Alle relevanten Risiken abgedeckt (Krankheit UND Unfall bzw. UVG-Deckung)" />
+          {/* RV-258: dreiwertig wie «schriftlich» — eine nie gemachte Angabe zählt nicht als «ja». */}
+          <Field label="Alle relevanten Risiken abgedeckt?" hint="Krankheit UND Unfall bzw. UVG-Deckung">
+            <select className={inputCls}
+              value={form.ktgKriterien?.alleRisikenAbgedeckt == null ? '' : form.ktgKriterien.alleRisikenAbgedeckt ? 'ja' : 'nein'}
+              onChange={(e) => setKtg('alleRisikenAbgedeckt', e.target.value === '' ? undefined : e.target.value === 'ja')}>
+              <option value="">nicht angegeben</option>
+              <option value="ja">ja</option>
+              <option value="nein">nein</option>
+            </select>
+          </Field>
         </div>
       )}
 

@@ -27,7 +27,7 @@ export type KagAntworten = KdgBasisAntworten & {
   vertragsbeginn: string;                // ISO
   zugangKuendigung: string;              // ISO (erwarteter Zugang — Stichtag)
   probezeit: KagProbezeit;
-  probezeitMonate: number;               // 1–3 (nur bei 'vereinbart')
+  probezeitMonate: number;               // 0–3 (nur bei 'vereinbart'; 0 = wegbedungen)
   fristQuelle: 'gesetzlich' | 'abweichend';
   abweichendeFristMonate: number;        // ≥ 1 bzw. GAV-Sonderfall
   abweichendeFristFormGueltig: boolean;
@@ -66,11 +66,9 @@ export const KAG_DEFAULTS: KagAntworten = {
   begruendungAufnehmen: false, begruendungText: '',
 };
 
-/** Vereinbarte Probezeit: zwingende Grenzen nach Art. 335b Abs. 2 OR (1–3 Monate).
- *  Single Source (§3/§5, D-5): sowohl die Engine-Klemmung als auch die Formular-
- *  Validierung/Eingabegrenzen in der Page beziehen sich hierauf, statt 1/3 + Norm
- *  ein zweites Mal in der Darstellungsschicht zu kodieren. */
-export const KAG_PROBEZEIT = { MIN_MONATE: 1, MAX_MONATE: 3, NORM: 'Art. 335b OR' } as const;
+/** Eingabegrenzen der vereinbarten Probezeit (Art. 335b Abs. 2 OR): 0 = wegbedungen, höchstens 3 Monate
+ *  (§3/§5, D-5). Geprüft wird mit `zahlenFehler`, auf 3 begrenzt die Engine. */
+export const KAG_PROBEZEIT = { MIN_MONATE: 0, MAX_MONATE: 3 } as const;
 
 // ── Engine-Adapter (M9): reine Feld-Umbenennung, keine Rechenregel ──────────
 
@@ -81,7 +79,9 @@ function kagEngineInput(a: KagAntworten) {
     vertragsbeginn: a.vertragsbeginn,
     zugangKuendigung: a.zugangKuendigung,
     kuendigendePartei: 'arbeitgeber' as const,
-    probezeitMonate: a.probezeit === 'keine' ? 0 : a.probezeit === 'gesetzlich' ? 1 : Math.min(Math.max(a.probezeitMonate, KAG_PROBEZEIT.MIN_MONATE), KAG_PROBEZEIT.MAX_MONATE),
+    // Wie eingegeben, gleich wie im Rechner (RV-259): 0 = wegbedungen (Art. 335b Abs. 2 OR), über drei
+    // Monaten rechnet die Engine mit drei und warnt. Vorher hier auf 1–3 begrenzt: 0 galt still als 1 Monat.
+    probezeitMonate: a.probezeit === 'keine' ? 0 : a.probezeit === 'gesetzlich' ? 1 : a.probezeitMonate,
     abweichendeFristMonate: a.fristQuelle === 'abweichend' ? a.abweichendeFristMonate : undefined,
     abweichendeFristFormGueltig: a.fristQuelle === 'abweichend' ? a.abweichendeFristFormGueltig : undefined,
     abweichendeFristQuelleGAV: a.fristQuelle === 'abweichend' ? a.abweichendeFristQuelleGAV : undefined,
@@ -93,7 +93,7 @@ function kagEngineInput(a: KagAntworten) {
   };
 }
 
-/** Unzulässige Zahlen, geprüft vor der Klemmung der Probezeit (RV-183); ein ausgeblendetes Feld zählt nicht. */
+/** Unzulässige Zahlen (RV-183); ein ausgeblendetes Feld zählt nicht. */
 export const kagZahlenFehler = (a: KagAntworten) => zahlenFehler({
   kuendigendePartei: 'arbeitgeber',
   probezeitMonate: a.probezeit === 'vereinbart' ? a.probezeitMonate : 0,

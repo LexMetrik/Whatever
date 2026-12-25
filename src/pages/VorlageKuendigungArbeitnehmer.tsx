@@ -1,9 +1,10 @@
 import { NormText } from '../components/NormText';
 import {
-  KAN_DEFAULTS, kanZusammenstellen, pruefeKanGates, type KanAntworten, type KanProbezeit,
+  KAN_DEFAULTS, KAN_NICHT_BERECHENBAR, kanZahlenFehler, kanZusammenstellen, pruefeKanGates, type KanAntworten, type KanProbezeit,
 } from '../lib/vorlagen/kuendigungArbeitnehmer';
 import { KDG_ZUGANGS_HINWEIS } from '../lib/vorlagen/kuendigungGemeinsam';
 import type { PdfBanner } from '../lib/vorlagen/banner';
+import { probezeitHinweis } from '../components/forms/kuendigungEingaben';
 import { DatumsFeld } from '../components/DatumsFeld';
 import { Datum } from '../components/ui/Datum';
 import { Checkbox, Field, GruppenTitel, inputCls, NormLink } from '../components/vorlagen/ui';
@@ -37,6 +38,7 @@ type KanZusammenstellung = ReturnType<typeof kanZusammenstellen>;
 
 function eingabeInhalt({ a, set, z }: SeiteCtx<KanAntworten, KanZusammenstellung>, schritt: number) {
   const engine = z.engine;
+  const zahlen = kanZahlenFehler(a);
   switch (SCHRITTE[schritt].id) {
     case 'parteien': return (
       <div className="space-y-4">
@@ -68,8 +70,8 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KanAntworten, KanZusammenstellung
           </select>
         </Field>
         {a.probezeit === 'vereinbart' && (
-          <Field label="Vereinbarte Probezeit (Monate)">
-            <input type="number" min={1} max={3} className={inputCls + ' num sm:max-w-[9rem]'} value={a.probezeitMonate}
+          <Field label="Vereinbarte Probezeit (Monate)" hint={probezeitHinweis(a.probezeitMonate)} fehlt={zahlen.probezeit}>
+            <input type="number" min={0} max={3} className={inputCls + ' num sm:max-w-[9rem]'} value={a.probezeitMonate}
               onChange={(e) => set('probezeitMonate', Number(e.target.value))} />
           </Field>
         )}
@@ -81,8 +83,8 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KanAntworten, KanZusammenstellung
         </Field>
         {a.fristQuelle === 'abweichend' && (
           <div className="space-y-3">
-            <Field label="Abweichende Frist (Monate)">
-              <input type="number" min={1} className={inputCls + ' num sm:max-w-[9rem]'} value={a.abweichendeFristMonate}
+            <Field label="Abweichende Frist (Monate)" fehlt={zahlen.frist}>
+              <input type="number" min={1} step={0.5} className={inputCls + ' num sm:max-w-[9rem]'} value={a.abweichendeFristMonate}
                 onChange={(e) => set('abweichendeFristMonate', Number(e.target.value))} />
             </Field>
             <Checkbox
@@ -104,6 +106,7 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KanAntworten, KanZusammenstellung
           checked={a.kuendigungsterminMonatsende}
           onChange={(v) => set('kuendigungsterminMonatsende', v)}
           label={<><span>Kündigungstermin ist das Monatsende <span className="text-ink-500"><NormText text={`(gesetzlicher Regelfall, Art. 335c Abs. 1 OR)`} /></span></span></>} />
+        {z.nichtBerechenbar && <p role="alert" className="lc-notice text-body-s">{KAN_NICHT_BERECHENBAR}</p>}
         {engine?.beendigungsdatum && (
           <div className="lc-tile">
             <GruppenTitel>Beendigung des Arbeitsverhältnisses</GruppenTitel>
@@ -156,7 +159,7 @@ function fehlerEingabe(a: KanAntworten, schritt: number): string[] {
   }
   if (schritt === 1) {
     if (!istIsoDatum(a.vertragsbeginn)) f.push('Vertragsbeginn angeben (für Dienstjahr und Probezeit).');
-    if (a.probezeit === 'vereinbart' && (a.probezeitMonate < 1 || a.probezeitMonate > 3)) f.push('Vereinbarte Probezeit: 1–3 Monate (Art. 335b OR).');
+    f.push(...Object.values(kanZahlenFehler(a)));
     if (a.fristQuelle === 'abweichend' && a.abweichendeFristMonate < 1) f.push('Abweichende Frist: mindestens 1 Monat (Art. 335c Abs. 2 OR).');
   }
   if (schritt === 2) {
@@ -171,7 +174,7 @@ const CONFIG: VorlagenSeitenConfig<KanAntworten, KanZusammenstellung> = {
   defaults: KAN_DEFAULTS,
   speicherKey: SPEICHER_KEY,
   zusammenstellen: kanZusammenstellen,
-  pruefeGates: (a, z) => pruefeKanGates(a, z.engine),
+  pruefeGates: (a, z) => pruefeKanGates(a, z.engine, z.nichtBerechenbar),
   schritte: SCHRITTE,
   overlineFallback: 'Arbeit',
   titel: 'Kündigung durch Arbeitnehmer:in',
@@ -182,6 +185,7 @@ const CONFIG: VorlagenSeitenConfig<KanAntworten, KanZusammenstellung> = {
   // Ist-Zustand vor dem Umzug: die Blocker sperren hier nur den Export, nicht
   // die Fehlerbox des letzten Schritts (§6).
   blockerImLetztenSchritt: false,
+  blockerKasten: true,
   ortDatumLabel: 'Ort und Datum der Erklärung',
   ortPlaceholder: 'z. B. Basel',
   ortFehler: 'Ort angeben.',

@@ -215,11 +215,13 @@ describe('Kündigung: Angaben aus der Adresse stehen sichtbar da (achte Gegenpr�
   });
 
   // DEKLARIERTE ÄNDERUNG (RV-184, 25.12.2026, §6.3): Der Fehler ist behoben; geprüft wird die Aussage statt des Warnhinweises.
+  // DEKLARIERTE ÄNDERUNG (RV-258, 25.12.2026, §6.3): «Alle Risiken abgedeckt» zählt ohne Eingabe nicht mehr als «ja»; vollständig sind erst sechs Angaben.
   for (const hash of ['#lohnfortzahlung', '#kombiniert']) {
     it(`RV-184, ${hash}: «Kriterien erfüllt» nur bei vollständiger KTG-Checkliste, kein Warnhinweis mehr`, async () => {
-      const voll = { taggeldProzent: 80, leistungsdauerTage: 720, karenzTage: 2, praemienAnteilArbeitgeberProzent: 50, schriftlichVereinbart: true };
+      const fuenf = { taggeldProzent: 80, leistungsdauerTage: 720, karenzTage: 2, praemienAnteilArbeitgeberProzent: 50, schriftlichVereinbart: true };
+      const voll = { ...fuenf, alleRisikenAbgedeckt: true };
       const saetze = ['Kriterien erfüllt', 'Angaben unvollständig', 'Gleichwertigkeit fraglich'];
-      for (const [kk, satz] of [[{}, saetze[1]], [{ taggeldProzent: 80 }, saetze[1]], [{ taggeldProzent: 50 }, saetze[2]], [voll, saetze[0]], [null, null]] as const) {
+      for (const [kk, satz] of [[{}, saetze[1]], [{ taggeldProzent: 80 }, saetze[1]], [{ taggeldProzent: 50 }, saetze[2]], [fuenf, saetze[1]], [voll, saetze[0]], [null, null]] as const) {
         const d = await auf(`${LF.replace('kt=0', 'kt=1')}${kk ? `&kk=${encodeURIComponent(JSON.stringify(kk))}` : ''}`, hash);
         expect(text(d)).toContain('KTG-Regime');
         expect(saetze.filter((s) => text(d).includes(s)), JSON.stringify(kk)).toEqual(satz ? [satz] : []);
