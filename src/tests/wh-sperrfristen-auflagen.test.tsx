@@ -98,6 +98,26 @@ describe('Rückfall und neues Dienstjahr (Art. 336c Abs. 1 lit. b OR, BGE 133 II
     expect(frage(fuenftes, RUECKFALL_DJ)).toBeUndefined();
   });
 
+  it('5. auf 6. Dienstjahr während des Rückfalls: die restlichen 90 Tage leben am Jahrestag auf', () => {
+    // 1.6.–30.8.2024: 90 Tage bezogen. Frist 1.1.–28.2.2025, ab 1.1.2025 (6. DJ) 90 Tage: 28.2. + 90 = 29.5. → 31.5.2025.
+    const r = kuendigung('2020-01-01', '2024-12-15', krank(['2024-06-01', '2024-08-30'], ['2024-12-01', '2025-12-31', 0]));
+    expect(r).toMatchObject({ gehemmtTage: 90, beendigungISO: '2025-05-31' });
+  });
+
+  it('endet der Rückfall am Jahrestag selbst, steht die Frist einen Tag still', () => {
+    // Frist 1.–31.1.2025, Stillstand 1.1.: 1.2. → 28.2.2025.
+    const r = kuendigung('2024-01-01', '2024-12-15', krank(['2024-10-01', '2024-11-15'], ['2024-12-01', '2025-01-01', 0]));
+    expect(r).toMatchObject({ gehemmtTage: 1, beendigungISO: '2025-02-28' });
+  });
+
+  it('standen alle früheren Sperrtage in der Kündigungsfrist, sind beide Lesarten der Anrechnung gleich', () => {
+    // Beginn 20.12.2023, Frist 1.–30.11.2024 (freies Datum). Krank 1.–21.11. (21 Tage Stillstand), Rückfall ab 1.12.: 10 Tage,
+    // ab 20.12. noch 60: zusammen 91, 30.11. + 91 = 1.3.2025.
+    const r = kuendigung('2023-12-20', '2024-10-31', krank(['2024-11-01', '2024-11-21'], ['2024-12-01', '2025-04-30', 0]), { kuendigungsterminMonatsende: false });
+    expect(r).toMatchObject({ gehemmtTage: 91, beendigungISO: '2025-03-01' });
+    expect(frage(r, 'Anrechnung beim Dienstjahreswechsel')).toBeUndefined();
+  });
+
   it('Am Jahrestag schon aufgelebte Tage sind bezogen: kein Mehr gegenüber durchgehender Krankheit', () => {
     // Eintritt 1.2.2024, krank 1.11.2024–10.4.2025: 30 Tage bis 1.12., ab 1.2.2025 weitere 60 bis 1.4. = 90. Der Rückfall hat nichts mehr offen.
     const r = kuendigung('2024-02-01', '2025-06-10', krank(['2024-11-01', '2025-04-10'], ['2025-06-01', '2025-08-31', 0]));
@@ -133,6 +153,13 @@ describe('Sehr lange Krankheit ab der Probezeit (Art. 335b Abs. 3 OR, RV-176)', 
     expect(dokumentAlsText(kagZusammenstellen(brief()).ergebnis)).toContain('ordentlich per 17.03.2025');
     // Auch das letzte Datum, das ein Datumsfeld annimmt.
     expect(kuendigung('2025-01-01', '2025-03-10', krank(['2025-01-10', '9998-12-31'])).beendigungISO).toBe('2025-03-17');
+  });
+
+  it('Art. 110 Abs. 3 BV: auch ein 1. August Jahre nach dem Eintritt zählt nicht als Arbeitstag', () => {
+    // Krank bis Do 20.7.2028; 16 Arbeitstage ab Fr 21.7.: 21., 24.–28., 31.7. = 7, ohne Di 1.8.: 2.–4., 7.–11.8. = 8, 14.8. = 16.
+    const r = kuendigung('2025-01-01', '2025-03-10', krank(['2025-01-10', '2028-07-20']));
+    expect(weg(r)).toContain('Verlängerte Probezeit bis 14.08.2028');
+    expect(weg(r)).toContain('der 1. August (Art. 110 Abs. 3 BV)');
   });
 
   it('die Vorlage zeigt bei nicht rechenbaren Angaben eine Meldung ohne Datum, statt abzustürzen', async () => {
