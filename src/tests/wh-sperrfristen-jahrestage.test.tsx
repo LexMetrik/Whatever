@@ -123,7 +123,9 @@ describe('Fünfter Jahrestag: 180 Tage, gleich in welchem Dienstjahr die Krankhe
     // Nur Stillstand: 2 Monate auf 30.6., Frist 1.5.–30.6., Stillstand 1.–29.5. = 29 Tage: 29.7. → 31.7.2025.
     const r = kuendigung(VB, '2025-04-15', krank(['2024-02-28', '2025-12-31']));
     expect(frage(r, 'Kündigung während der am Jahrestag')).toMatch(/nichtig und frühestens am 30\.05\.2025.*endet am 31\.07\.2025\.$/);
-    expect(r.offeneRechtsfragen).toHaveLength(1);
+    // Nur Stillstand angerechnet: Vor dem Zugang stand keine Frist still, also 180 Tage ab 1.3.2025 bis 27.8.
+    expect(frage(r, ANRECHNUNG)).toMatch(/nichtig und frühestens am 30\.05\.2025.*nichtig und frühestens am 28\.08\.2025 zu wiederholen\.$/);
+    expect(r.offeneRechtsfragen).toHaveLength(2);
   });
 
   it('Eintritt am 29. Februar: am Jahrestag selbst gilt schon die längere Sperrfrist, beim ersten Eintritt und beim Rückfall', () => {
@@ -173,6 +175,54 @@ describe('Anrechnung am Jahrestag: Gegenergebnis auch bei Ersteintritt und Rück
     // Eintritt 1.3.2020, krank ab 1.9.2023, Zugang 15.2.2025: 90 Tage → 31.7. Nur Stillstand (keiner vor dem 1.3.): 180 Tage
     // ab 1.3. bis 27.8.: 30.4. + 180 = 27.10. → 31.10.2025.
     expect(frage(kuendigung('2020-03-01', '2025-02-15', krank(['2023-09-01', '2025-12-31'])), ANRECHNUNG)).toMatch(/endet am 31\.07\.2025.*endet am 31\.10\.2025\.$/);
+  });
+});
+
+describe('Anrechnung: Rückfall am oder nach dem Jahrestag, Zugang in der längeren Sperrfrist (BGE 133 III 517 E. 3.3)', () => {
+  /** Eintritt, Zugang, Krankheiten, Ergebnis, Gegenergebnis im Hinweis ('–' = kein Hinweis). */
+  const FAELLE: [string, string, Krank[], string, string, 'frei'?][] = [
+    // Eintritt 22.6.2019, Zugang 31.5.2020, Frist Juni; 30 Tage bis 10.5. bezogen, keiner davon in der Frist. Gerechnet noch
+    // 60 Tage: 30.6. + 60 = 29.8. → 31.8. Hinweis: 90 Tage, bis 12.9. ab 22.6. 83, ab 23.6. 82, ab 25.6. 80: 18.–21.9. → 30.9.
+    ['2019-06-22', '2020-05-31', [['2020-04-10', '2020-06-20'], ['2020-06-21', '2020-09-12', 0]], 'Ende 2020-08-31', 'endet am 30.09.2020'],
+    ['2019-06-22', '2020-05-31', [['2020-04-10', '2020-06-21'], ['2020-06-22', '2020-09-12', 0]], 'Ende 2020-08-31', 'endet am 30.09.2020'],
+    ['2019-06-22', '2020-05-31', [['2020-04-10', '2020-06-22'], ['2020-06-23', '2020-09-12', 0]], 'Ende 2020-08-31', 'endet am 30.09.2020'],
+    ['2019-06-22', '2020-05-31', [['2020-04-10', '2020-06-21'], ['2020-06-23', '2020-09-12', 0]], 'Ende 2020-08-31', 'endet am 30.09.2020'],
+    ['2019-06-22', '2020-05-31', [['2020-04-10', '2020-06-15'], ['2020-06-25', '2020-09-12', 0]], 'Ende 2020-08-31', 'endet am 30.09.2020'],
+    // Fünfter Jahrestag 10.4.2024, Frist 1.4.–31.5.; 90 Tage bis 21.2. bezogen. Gerechnet 90: 29.8. → 31.8. Hinweis: 180 Tage,
+    // bis 23.8. ab 10.4. 136, ab 11.4. 135: 31.5. + 136 = 14.10. → 31.10.
+    ['2019-04-10', '2024-03-07', [['2023-11-23', '2024-08-23']], 'Ende 2024-08-31', 'endet am 31.10.2024'],
+    ['2019-04-10', '2024-03-07', [['2023-11-23', '2024-04-08'], ['2024-04-09', '2024-08-23', 0]], 'Ende 2024-08-31', 'endet am 31.10.2024'],
+    ['2019-04-10', '2024-03-07', [['2023-11-23', '2024-04-09'], ['2024-04-10', '2024-08-23', 0]], 'Ende 2024-08-31', 'endet am 31.10.2024'],
+    ['2019-04-10', '2024-03-07', [['2023-11-23', '2024-04-09'], ['2024-04-11', '2024-08-23', 0]], 'Ende 2024-08-31', 'endet am 31.10.2024'],
+    // Jahrestag 30.10.2024, Frist 1.9.–31.10., Rückfall ab dem letzten Tag der Frist: 90 → 29.1. → 31.1.; 180 → 29.4. → 30.4.
+    ['2019-10-30', '2024-08-23', [['2020-11-19', '2021-05-28'], ['2024-10-31', '2025-05-13', 0]], 'Ende 2025-01-31', 'endet am 30.04.2025'],
+    // Durchlaufend: Eintritt 2.6.2019, Zugang 1.5.2020, Frist Juni. Krank ab 3.5.: 90 Tage bis 1.8., davon ab 1.6. 62:
+    // 30.6. + 62 = 31.8. Bis 1.6. sind 29 Tage bezogen, die Sperrfrist läuft durch: nichts neu zu zählen, auch geteilt nicht.
+    ['2019-06-02', '2020-05-01', [['2020-05-03', '2020-12-31']], 'Ende 2020-08-31', '–'],
+    ['2019-06-02', '2020-05-01', [['2020-05-03', '2020-06-01'], ['2020-06-02', '2020-12-31', 0]], 'Ende 2020-08-31', '–'],
+    ['2019-06-02', '2020-05-01', [['2020-05-03', '2020-06-02'], ['2020-06-03', '2020-12-31', 0]], 'Ende 2020-08-31', '–'],
+    // Krank ab 2.5.: Die 30 Tage enden genau am Vortag des Jahrestags. Bis 31.7., ab 1.6. 61 Tage: 30.8. → 31.8.
+    ['2019-06-02', '2020-05-01', [['2020-05-02', '2020-06-01'], ['2020-06-02', '2020-12-31', 0]], 'Ende 2020-08-31', '–'],
+    // Ein Tag Lücke (1.6.): 28 Tage bezogen, noch 62 ab 2.6.: 31.8. Hinweis: 90 ab 2.6.: 30.6. + 90 = 28.9. → 30.9.
+    ['2019-06-02', '2020-05-01', [['2020-05-03', '2020-05-31'], ['2020-06-02', '2020-12-31', 0]], 'Ende 2020-08-31', 'endet am 30.09.2020'],
+    // Zugang in der längeren Sperrfrist. 180 Tage ab 1.3.2025 bis 27.8.; Zugang 30.5., am letzten Tag, am Tag danach.
+    ['2020-03-01', '2025-05-30', [['2024-02-28', '2025-12-31']], 'Ende 2025-07-31', 'nichtig und frühestens am 28.08.2025'],
+    ['2020-03-01', '2025-08-27', [['2024-02-28', '2025-12-31']], 'Ende 2025-10-31', 'nichtig und frühestens am 28.08.2025'],
+    ['2020-03-01', '2025-08-28', [['2024-02-28', '2025-12-31']], 'Ende 2025-10-31', '–'],
+    // 90 Tage ab 22.6.2020 bis 19.9.
+    ['2019-06-22', '2020-08-21', [['2020-04-10', '2020-12-31']], 'Ende 2020-10-31', 'nichtig und frühestens am 20.09.2020'],
+    // Rückfall ab 25.6.: gerechnet 60 Tage bis 23.8., Hinweis 90 bis 22.9.
+    ['2019-06-22', '2020-08-10', [['2020-04-10', '2020-06-15'], ['2020-06-25', '2020-12-31', 0]], 'nichtig, neu 2020-08-24', 'nichtig und frühestens am 23.09.2020'],
+    // Zugang 10.11.2020 in der ersten Krankheit (bis 1.12.); eine andere (1.–31.12.) reicht bis zum Jahrestag 1.1.2021. Ab dann
+    // 60 Tage bis 1.3. Hinweis: Die Kündigung ist nichtig, es lief keine Frist, die stillstand: 90 Tage bis 31.3.
+    ['2020-01-01', '2020-11-10', [['2020-11-01', '2021-06-30'], ['2020-12-01', '2020-12-31']], 'nichtig, neu 2021-03-02', 'nichtig und frühestens am 01.04.2021', 'frei'],
+  ];
+  it.each(FAELLE)('Beginn %s, Zugang %s, krank %j → %s, Hinweis %s', (vb, zugang, zeiten, soll, gegen, frei) => {
+    const r = kuendigung(vb, zugang, krank(...zeiten), { kuendigungsterminMonatsende: !frei });
+    expect(kurz(r)).toBe(soll);
+    const hinweis = frage(r, ANRECHNUNG);
+    if (gegen === '–') expect(hinweis).toBeUndefined();
+    else expect(hinweis?.split('Zählen nur diese, ')[1]).toContain(gegen);
   });
 });
 
