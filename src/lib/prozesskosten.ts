@@ -127,9 +127,6 @@ export interface PostenErgebnis {
   /** Tarif-Ergebnis (Betrag oder Rahmen), wenn nicht kostenlos. */
   ergebnis?: TarifErgebnis;
   quelle: TarifQuelle;
-  /** true = Parteientschädigung im vereinfachten Verfahren bei Streitwert über CHF 30 000
-   *  (Art. 243 ZPO); trägt den Ausschluss der Sicherheit (Art. 99 Abs. 3 lit. a ZPO). */
-  vereinfachtUeberGrenze?: true;
   /** Kurztext zum Rahmen für Übersichten ohne Tarifhinweis (Kantonsvergleich, Instanzenzug). */
   vermerk?: string;
 }
@@ -193,6 +190,65 @@ function gerichtskostenKostenlos(phase: Verfahrensphase, materie: Materie, strei
 /** Streitwertgrenze des vereinfachten Verfahrens (Art. 243 Abs. 1 ZPO). */
 const VEREINFACHT_GRENZE_CHF = 30_000;
 
+/** Materien, die ganz unter Art. 243 Abs. 2 ZPO fallen, mit dem Buchstaben. Nur teilweise erfasst
+ *  und darum nicht hier: Miete/Pacht (lit. c) und Datenschutz (lit. d, nur Auskunftsrecht). */
+const VEREINFACHT_OHNE_STREITWERTGRENZE: Partial<Record<Materie, string>> = {
+  gleichstellung: 'a', gewaltschutz: 'b', mitwirkung: 'e', zusatzversicherung_kvg: 'f',
+};
+/** Die vier Fälle von Art. 243 Abs. 2 lit. c ZPO. */
+const MIETE_ABS2 = 'die Hinterlegung von Miet- und Pachtzinsen, den Schutz vor missbräuchlichen Miet- und Pachtzinsen, den Kündigungsschutz oder die Erstreckung des Miet- oder Pachtverhältnisses';
+
+/** Selbstständige Klagen über Kinderbelange: vereinfacht, unabhängig vom Streitwert; darum keine Sicherheit
+ *  (Art. 99 Abs. 3 lit. a ZPO). Die Materie «allgemein» umfasst sie, der Rechner kennt sie nicht einzeln. */
+const KINDERBELANGE = 'Ausnahme: Selbstständige Klagen über Kinderunterhalt und weitere Kinderbelange laufen im vereinfachten Verfahren (Art. 295 ZPO)';
+
+/** `pruefen`: Bedingung, unter der statt der Vorgabe «vereinfacht» gilt (Miete/Pacht, Datenschutz); der letzte Satz von `grund` nennt sie. */
+export interface VerfahrensartVorgabe { verfahren: Verfahrensart; grund: string; pruefen?: string }
+
+/** Verfahrensart, die Art. 243 ZPO (Fassung 1.7.2026) aus Streitwert und Materie ergibt; nur
+ *  kantonale Instanzen. Das summarische Verfahren hängt an der Art des Begehrens (Art. 248 ZPO)
+ *  und ist darum nie Vorgabe. Miete/Pacht und Datenschutz ausserhalb von Abs. 1: ob ein Fall von
+ *  Abs. 2 vorliegt, weiss der Rechner nicht; Vorgabe «ordentlich», der Grund nennt die Fälle (§8). */
+export function verfahrensartVorgabe(
+  e: Pick<ProzesskostenEingabe, 'streitwertCHF' | 'materie' | 'instanz' | 'nichtVermoegensrechtlich'>,
+): VerfahrensartVorgabe {
+  pruefeStreitwert(e.streitwertCHF);
+  if (e.instanz === 'handelsgericht') return { verfahren: 'ordentlich', grund: 'Vor dem Handelsgericht gilt das vereinfachte Verfahren nicht (Art. 243 Abs. 3 ZPO).' };
+  const lit = VEREINFACHT_OHNE_STREITWERTGRENZE[e.materie];
+  if (lit) return { verfahren: 'vereinfacht', grund: `Diese Streitigkeit läuft unabhängig vom Streitwert im vereinfachten Verfahren (Art. 243 Abs. 2 lit. ${lit} ZPO).` };
+  const vorinstanz = e.instanz === 'rechtsmittel' && !e.nichtVermoegensrechtlich ? ' Für die Verfahrensart massgebend ist der Streitwert vor der Vorinstanz.' : '';
+  if (!e.nichtVermoegensrechtlich && e.streitwertCHF <= VEREINFACHT_GRENZE_CHF) {
+    const einzigeInstanz = e.materie === 'allgemein' ? ' Ausnahme: Vor der einzigen kantonalen Instanz nach Art. 5 ZPO (z. B. geistiges Eigentum, Kartell- oder Firmenrecht) gilt das ordentliche Verfahren (Art. 243 Abs. 3 ZPO).' : '';
+    return { verfahren: 'vereinfacht', grund: `Bis CHF 30 000 Streitwert gilt in vermögensrechtlichen Streitigkeiten das vereinfachte Verfahren (Art. 243 Abs. 1 ZPO).${einzigeInstanz}${vorinstanz}` };
+  }
+  const ausnahme = e.materie === 'miete_pacht' ? ` Betrifft der Streit ${MIETE_ABS2}, gilt unabhängig vom Streitwert das vereinfachte Verfahren (Art. 243 Abs. 2 lit. c ZPO).`
+    : e.materie === 'datenschutz' ? ' Geht es um die Durchsetzung des Auskunftsrechts nach Art. 25 DSG, gilt unabhängig vom Streitwert das vereinfachte Verfahren (Art. 243 Abs. 2 lit. d ZPO).'
+    : e.materie === 'allgemein' ? ` ${KINDERBELANGE}.` : '';
+  return { verfahren: 'ordentlich', grund: `${e.nichtVermoegensrechtlich
+    ? 'In nicht vermögensrechtlichen Streitigkeiten gilt das ordentliche Verfahren, soweit das Gesetz nichts anderes bestimmt (Art. 219, 243 ZPO).'
+    : 'Über CHF 30 000 Streitwert gilt das ordentliche Verfahren (Art. 219, 243 Abs. 1 ZPO).'}${vorinstanz}${ausnahme}`,
+    ...(e.materie === 'miete_pacht' || e.materie === 'datenschutz' ? { pruefen: e.materie === 'miete_pacht'
+      ? `der Streit ${MIETE_ABS2} betrifft (Art. 243 Abs. 2 lit. c ZPO)`
+      : 'es um die Durchsetzung des Auskunftsrechts nach Art. 25 DSG geht (Art. 243 Abs. 2 lit. d ZPO)' } : {}) };
+}
+
+/** Warnt die Wahl? Nicht, wer dem Rat aus `pruefen` folgt und «vereinfacht» wählt. */
+export const verfahrensartWarnt = (vorgabe: VerfahrensartVorgabe, gewaehlt: Verfahrensart): boolean =>
+  gewaehlt !== vorgabe.verfahren && !(vorgabe.pruefen && gewaehlt === 'vereinfacht');
+
+/** Satz zur gewählten Verfahrensart, für Formular und Bericht derselbe (§5). `nurInstanzenzug`: Phase
+ *  «Schlichtung», dort gibt es kein Feld; die Verfahrensart wirkt nur auf den Instanzenzug. */
+export function verfahrensartHinweis(vorgabe: VerfahrensartVorgabe, gewaehlt: Verfahrensart, nurInstanzenzug = false): string {
+  if (gewaehlt === vorgabe.verfahren) return nurInstanzenzug
+    ? `Verfahrensart des Instanzenzugs, Vorgabe nach Streitwert und Materie: ${vorgabe.grund} Gilt ein anderes Verfahren, bitte die Verfahrensphase «Entscheidverfahren» wählen; dort lässt sich die Verfahrensart ändern.`
+    : `Vorgabe nach Streitwert und Materie: ${vorgabe.grund}${vorgabe.pruefen ? ' Dann bitte «Vereinfachtes Verfahren» wählen.' : ''} Summarische Sachen (Art. 248 ZPO, z. B. Rechtsöffnung) bitte selbst wählen.`;
+  const beginn = nurInstanzenzug ? 'Für den Instanzenzug gewählt' : 'Gewählt';
+  if (!verfahrensartWarnt(vorgabe, gewaehlt)) return `${beginn} ist das vereinfachte Verfahren. Es gilt hier nur, wenn ${vorgabe.pruefen}; sonst gilt das ordentliche Verfahren.`;
+  const label = (v: Verfahrensart) => VERFAHRENSARTEN.find((x) => x.wert === v)!.label;
+  const summarisch = gewaehlt === 'summarisch' ? ' Das summarische Verfahren gilt nur in den Fällen von Art. 248 ZPO (z. B. Rechtsöffnung, Rechtsschutz in klaren Fällen).' : '';
+  return `${beginn} ist «${label(gewaehlt)}», die Vorgabe wäre «${label(vorgabe.verfahren)}»: ${vorgabe.grund}${summarisch}`;
+}
+
 const pruefeStreitwert = (chf: number): void => {
   if (!Number.isFinite(chf) || chf < 0) throw new RangeError(`Streitwert muss eine Zahl ≥ 0 sein (erhalten: ${chf}).`);
 };
@@ -206,6 +262,11 @@ function vollerVorschuss(phase: Verfahrensphase, instanz: Instanz | undefined, v
   if (verfahren === 'summarisch') return { name: 'summarisches Verfahren', lit: 'c' };
   return null;
 }
+
+/** Vorrang des Bundestarifs in betreibungsrechtlichen Summarsachen (Art. 96 Abs. 1 Satz 2 ZPO,
+ *  Art. 16 Abs. 1 SchKG); derselbe Satz in der Hinweisliste und im Querverweis des Formulars (§5). */
+export const bundestarifHinweis = (instanz: Instanz | undefined): string =>
+  `In betreibungsrechtlichen Summarsachen (z. B. Rechtsöffnung, Art. 251 ZPO) gilt für die Gerichtsgebühr nicht der kantonale Tarif, sondern ${instanz === 'rechtsmittel' ? 'Art. 61 GebV SchKG (höchstens das Anderthalbfache der für die Vorinstanz zulässigen Gebühr)' : 'Art. 48 GebV SchKG'} (Art. 96 Abs. 1 ZPO, Art. 16 Abs. 1 SchKG).`;
 
 /** Vorschuss-Satz der Hinweisliste, je Verfahren (Art. 98 ZPO). */
 function vorschussHinweis(kostenlos: boolean, phase: Verfahrensphase, instanz: Instanz | undefined, verfahren: Verfahrensart, kanton: KantonCode): string {
@@ -286,10 +347,6 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     ? { kostenlos: true, kostenlosGrund: 'Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung', quelle: quelle(peTarif) }
     : { kostenlos: false, ergebnis: auswertenTarif(peTarif.regel, e.streitwertCHF), quelle: quelle(peTarif) };
 
-  if (e.phase === 'entscheid' && verfahren === 'vereinfacht' && !nv && e.streitwertCHF > VEREINFACHT_GRENZE_CHF) {
-    parteientschaedigung = { ...parteientschaedigung, vereinfachtUeberGrenze: true };
-  }
-
   // Was im Rahmen schon steckt, darf der Standardsatz nicht verneinen (§8).
   const gkErhoeht = !gkFrei.kostenlos && e.phase === 'entscheid' && e.instanz !== 'rechtsmittel' && gkTarif.regel.typ === 'rahmen'
     && gkTarif.regel.streitwertFaktor !== undefined && e.streitwertCHF > 50000;
@@ -300,10 +357,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
     vorschussHinweis(gkFrei.kostenlos, e.phase, e.instanz, verfahren, e.kanton),
     `Beträge sind die Grund-/Entscheidgebühr bzw. das Grundhonorar; gerichtliche Erhöhungen/Ermässigungen${eingerechnet}, Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.`,
   ];
-  // Art. 96 Abs. 1 Satz 2 ZPO: der Bundestarif (Art. 16 Abs. 1 SchKG) geht dem kantonalen vor.
-  if (e.phase === 'entscheid' && verfahren === 'summarisch' && !gkFrei.kostenlos) {
-    hinweise.push(`In betreibungsrechtlichen Summarsachen (z. B. Rechtsöffnung, Art. 251 ZPO) gilt für die Gerichtsgebühr nicht der kantonale Tarif, sondern ${e.instanz === 'rechtsmittel' ? 'Art. 61 GebV SchKG (höchstens das Anderthalbfache der für die Vorinstanz zulässigen Gebühr)' : 'Art. 48 GebV SchKG'} (Art. 96 Abs. 1 ZPO, Art. 16 Abs. 1 SchKG).`);
-  }
+  if (e.phase === 'entscheid' && verfahren === 'summarisch' && !gkFrei.kostenlos) hinweise.push(bundestarifHinweis(e.instanz));
   if (e.phase === 'schlichtung') {
     hinweise.push('Im Schlichtungsverfahren gilt der kantonale Schlichtungstarif (Pauschale, Art. 95 II lit. a ZPO) — ein eigener, vom Entscheidgebühr-Tarif getrennter Ansatz. Fällt die Schlichtungsbehörde einen Entscheid oder unterbreitet sie einen Urteilsvorschlag (Art. 210/212 ZPO), kann er sich erhöhen (siehe Tarif-Hinweis).');
   }
@@ -567,6 +621,7 @@ export function berechneMwstParteientschaedigung(
 // Fällen von Art. 99 Abs. 3 (vereinfachtes Verfahren ausser Art. 243 I,
 // Scheidung, summarisch ausser Art. 257, DSG). Wortlaut Fedlex 1.7.2026
 // verifiziert (25.12.2026); Recherche: prozesskosten-sonderkonstellationen.md §3.17–3.19.
+// Vor Bundesgericht gilt allein Art. 62 Abs. 2 BGG (Fassung 1.4.2026): eigene Gründe, kein Ausschluss.
 
 export interface Sicherheitsleistung {
   /** false = im aktuellen Verfahren von Gesetzes wegen ausgeschlossen (Art. 99 III). */
@@ -575,28 +630,36 @@ export interface Sicherheitsleistung {
   spanne: Spanne | null;
   /** Ausschlussgrund (Art. 99 Abs. 3 ZPO), wenn moeglich = false. */
   ausschluss?: string;
-  /** Vorbehalt zum vereinfachten Verfahren, derselbe Satz auf Karte und im Bericht (§5). */
+  /** Wer sie verlangen kann und aus welchem Grund (Kurzform im Bericht). */
+  voraussetzung: string;
+  /** Vorbehalt zur Verfahrensart (Art. 243 ZPO), derselbe Satz auf Karte und im Bericht (§5). */
   vorbehalt?: string;
   norm: string;
   hinweise: string[];
 }
 
-/** Materien, die ganz unter Art. 243 Abs. 2 ZPO fallen, mit dem Buchstaben. Miete/Pacht nur
- *  teilweise (lit. c, unten). Datenschutz: immer ausgeschlossen (Art. 99 Abs. 3 lit. d). */
-const VEREINFACHT_OHNE_STREITWERTGRENZE: Partial<Record<Materie, string>> = {
-  gleichstellung: 'a', gewaltschutz: 'b', mitwirkung: 'e', zusatzversicherung_kvg: 'f',
-};
-/** Die vier Fälle von Art. 243 Abs. 2 lit. c ZPO. */
-const MIETE_ABS2 = 'die Hinterlegung von Miet- und Pachtzinsen, den Schutz vor missbräuchlichen Miet- und Pachtzinsen, den Kündigungsschutz oder die Erstreckung des Miet- oder Pachtverhältnisses';
 /** Unsicherheit bis CHF 30 000 (§8), je mit dem Fall, zu dem ein Entscheid fehlt. Beide Entscheide
  *  (9.4.2018 und 9.2.2023, gelesen am 25.12.2026) betrafen Abs.-1-Forderungen aus Miete. */
 const nichtGesichert = (fall: string): string => `Bis CHF 30 000 ist das nicht abschliessend geklärt: Zwei kantonale Gerichte haben so abgegrenzt, aber in gewöhnlichen Mietforderungen, in denen die Sicherheit möglich blieb (Kantonsgericht St. Gallen BE.2017.42, Mietgericht Zürich MJ220072); ein Entscheid zu ${fall} ist nicht bekannt.`;
 
-/** `pe` muss aus `berechneProzesskosten` mit derselben Verfahrensart stammen (trägt
- *  `vereinfachtUeberGrenze`). Handels- und Bundesgericht: `verfahren` ist 'ordentlich' (Art. 243 Abs. 3 ZPO). */
-export function berechneSicherheitsleistung(
-  pe: PostenErgebnis, phase: Verfahrensphase, verfahren: Verfahrensart, materie: Materie, nichtVermoegensrechtlich: boolean,
-): Sicherheitsleistung {
+/** `pe` und `e` gehören zusammen: `pe` ist die Parteientschädigung aus `berechneProzesskosten(e)`. */
+export function berechneSicherheitsleistung(pe: PostenErgebnis, e: ProzesskostenEingabe): Sicherheitsleistung {
+  pruefeStreitwert(e.streitwertCHF);
+  if (e.instanz === 'bundesgericht') {
+    return {
+      moeglich: true, spanne: postenSpanne(pe), norm: 'Art. 62 Abs. 2 BGG',
+      voraussetzung: 'auf Begehren der Gegenpartei, Gründe nach Art. 62 Abs. 2 BGG',
+      hinweise: [
+        'Auf Begehren der Gegenpartei kann das Bundesgericht die Partei, die es anruft, zur Sicherstellung einer allfälligen Parteientschädigung verpflichten, wenn diese in der Schweiz keinen festen Wohnsitz hat oder nachweislich zahlungsunfähig ist (Art. 62 Abs. 2 BGG).',
+        'Höhe der Sicherheit = mutmassliche Parteientschädigung der Gegenpartei (Tarif des Bundesgerichts).',
+        'Wird die Sicherheit auch innert der Nachfrist nicht geleistet, tritt das Bundesgericht auf die Eingabe nicht ein (Art. 62 Abs. 3 BGG).',
+      ],
+    };
+  }
+  const { phase, materie } = e;
+  const verfahren = e.instanz === 'handelsgericht' ? 'ordentlich' : e.verfahren ?? 'ordentlich';
+  const nichtVermoegensrechtlich = e.nichtVermoegensrechtlich === true;
+  const ueberGrenze = !nichtVermoegensrechtlich && e.streitwertCHF > VEREINFACHT_GRENZE_CHF;
   const abs2Lit = VEREINFACHT_OHNE_STREITWERTGRENZE[materie];
   const ausschluss = phase === 'schlichtung'
     ? 'Im Schlichtungsverfahren wird keine Parteientschädigung gesprochen (Art. 113 Abs. 1 ZPO) — keine Sicherheitsleistung.'
@@ -607,14 +670,27 @@ export function berechneSicherheitsleistung(
         : (verfahren === 'vereinfacht' && nichtVermoegensrechtlich)
           ? 'Keine Sicherheit im vereinfachten Verfahren (Art. 99 Abs. 3 lit. a ZPO); Ausnahme nur für vermögensrechtliche Streitigkeiten nach Art. 243 Abs. 1 ZPO.'
           : (verfahren === 'vereinfacht' && abs2Lit)
-            ? `Keine Sicherheit für die Parteientschädigung: Diese Streitigkeit läuft unabhängig vom Streitwert im vereinfachten Verfahren (Art. 243 Abs. 2 lit. ${abs2Lit} ZPO). Dort ist eine Sicherheit nur möglich, wenn das Verfahren wegen des Streitwerts bis CHF 30 000 vereinfacht ist (Art. 99 Abs. 3 lit. a ZPO mit Art. 243 Abs. 1 ZPO).${pe.vereinfachtUeberGrenze ? '' : ` ${nichtGesichert('einer Streitigkeit wie dieser')}`}`
-            : (verfahren === 'vereinfacht' && materie === 'miete_pacht' && pe.vereinfachtUeberGrenze)
+            ? `Keine Sicherheit für die Parteientschädigung: Diese Streitigkeit läuft unabhängig vom Streitwert im vereinfachten Verfahren (Art. 243 Abs. 2 lit. ${abs2Lit} ZPO). Dort ist eine Sicherheit nur möglich, wenn das Verfahren wegen des Streitwerts bis CHF 30 000 vereinfacht ist (Art. 99 Abs. 3 lit. a ZPO mit Art. 243 Abs. 1 ZPO).${ueberGrenze ? '' : ` ${nichtGesichert('einer Streitigkeit wie dieser')}`}`
+            : (verfahren === 'vereinfacht' && materie === 'miete_pacht' && ueberGrenze)
               ? `Keine Sicherheit für die Parteientschädigung: Über CHF 30 000 läuft eine Streitigkeit aus Miete oder Pacht nur dann im vereinfachten Verfahren, wenn sie ${MIETE_ABS2} betrifft (Art. 243 Abs. 2 lit. c ZPO). In diesen Fällen ist keine Sicherheit zu leisten (Art. 99 Abs. 3 lit. a ZPO). Andere Forderungen aus Miete und Pacht laufen über CHF 30 000 im ordentlichen Verfahren; dort kann Sicherheit verlangt werden.`
               : undefined;
   const moeglich = ausschluss === undefined;
-  const vorbehalt = !moeglich || verfahren !== 'vereinfacht' ? undefined
+  // Bis CHF 30 000 ist die Abgrenzung zu Abs. 2 unsicher; ohne Vermögenswert greift die Ausnahme (Abs. 1) nie.
+  const unsicher = (fall: string) => (nichtVermoegensrechtlich || ueberGrenze ? '' : ` ${nichtGesichert(fall)}`);
+  const kinderbelange = `${KINDERBELANGE}; dort ist keine Sicherheit zu leisten (Art. 99 Abs. 3 lit. a ZPO).`;
+  // Cour de justice GE, ACJC/1075/2023 vom 24.8.2023 (gelesen am 25.12.2026): Unterhalt nach Art. 295 fällt nicht unter
+  // Art. 243 Abs. 1; ein Entscheid zu einem Fall bis CHF 30 000 ist nicht bekannt, darum «dürfte».
+  const kinderbelangeBisGrenze = 'Bei selbstständigen Klagen über Kinderunterhalt und weitere Kinderbelange (Art. 295 ZPO) dürfte auch bis CHF 30 000 keine Sicherheit zu leisten sein (Art. 99 Abs. 3 lit. a ZPO); abschliessend geklärt ist das nicht.';
+  const vorbehalt = !moeglich || e.instanz === 'handelsgericht' ? undefined
+    : verfahren === 'ordentlich' ? (
+      abs2Lit ? `Diese Streitigkeit läuft unabhängig vom Streitwert im vereinfachten Verfahren (Art. 243 Abs. 2 lit. ${abs2Lit} ZPO); dort ist keine Sicherheit zu leisten (Art. 99 Abs. 3 lit. a ZPO).${unsicher('einer Streitigkeit wie dieser')}`
+      : materie === 'miete_pacht' ? `Keine Sicherheit ist zu leisten, wenn der Streit ${MIETE_ABS2} betrifft: Dann gilt unabhängig vom Streitwert das vereinfachte Verfahren (Art. 99 Abs. 3 lit. a, Art. 243 Abs. 2 lit. c ZPO).${unsicher('einem dieser Fälle')}`
+      : materie === 'allgemein' ? (ueberGrenze || nichtVermoegensrechtlich ? kinderbelange : kinderbelangeBisGrenze)
+      : undefined)
     : materie === 'miete_pacht' ? `Bei gewöhnlichen Forderungen aus Miete und Pacht, z. B. ausstehendem Mietzins, kann Sicherheit verlangt werden (Art. 99 Abs. 3 lit. a, Art. 243 Abs. 1 ZPO). Keine Sicherheit ist zu leisten, wenn der Streit ${MIETE_ABS2} betrifft (Art. 243 Abs. 2 lit. c ZPO). ${nichtGesichert('einem dieser Fälle')}`
-    : pe.vereinfachtUeberGrenze ? 'Über CHF 30 000 gilt in dieser Sache das ordentliche statt des vereinfachten Verfahrens (Art. 243 ZPO); auch dort kann Sicherheit verlangt werden.'
+    : ueberGrenze && materie === 'allgemein' ? `Über CHF 30 000 kann Sicherheit verlangt werden: Es gilt in der Regel das ordentliche statt des vereinfachten Verfahrens (Art. 219, 243 Abs. 1 ZPO). ${kinderbelange}`
+    : ueberGrenze ? 'Über CHF 30 000 gilt in dieser Sache das ordentliche statt des vereinfachten Verfahrens (Art. 243 ZPO); auch dort kann Sicherheit verlangt werden.'
+    : materie === 'allgemein' ? kinderbelangeBisGrenze
     : undefined;
   const hinweise = moeglich ? [
     'Auf Antrag der beklagten Partei (Art. 99 Abs. 1 ZPO), wenn die klagende Partei: keinen Wohnsitz/Sitz in der Schweiz hat (lit. a); zahlungsunfähig erscheint — Konkurs, Nachlassverfahren, Verlustscheine (lit. b); Prozesskosten aus früheren Verfahren schuldet (lit. c); oder die Parteientschädigung aus anderen Gründen erheblich gefährdet ist (lit. d).',
@@ -623,7 +699,7 @@ export function berechneSicherheitsleistung(
     'Nicht im Scheidungsverfahren (Art. 99 Abs. 3 lit. b ZPO).',
     ...(vorbehalt ? [vorbehalt] : []),
   ] : [ausschluss];
-  return { moeglich, spanne: moeglich ? postenSpanne(pe) : null, ausschluss, vorbehalt, norm: 'Art. 99 ZPO', hinweise };
+  return { moeglich, spanne: moeglich ? postenSpanne(pe) : null, ausschluss, vorbehalt, norm: 'Art. 99 ZPO', voraussetzung: 'auf Antrag der beklagten Partei, Kautionsgründe Art. 99 Abs. 1 lit. a–d', hinweise };
 }
 
 /** Nicht bezifferbare weitere Kostenposten (Art. 95 II lit. c–e / III lit. a ZPO)
@@ -670,6 +746,8 @@ export interface Instanzenzug {
   gesamt: Spanne | null;
   /** true = mindestens eine gewählte Stufe ist nicht beziffert (Summe = Untergrenze). */
   unbeziffert: boolean;
+  /** Satz zur Verfahrensart, mit der die kantonalen Gerichte gerechnet sind (Karte und Bericht, §5). */
+  verfahrensart: string;
   hinweise: string[];
 }
 
@@ -720,7 +798,8 @@ export function berechneInstanzenzug(
   hinweise.push(...rahmenVermerke(stufen.map((s) => s.ergebnis)));
   if (unbeziffert) hinweise.push('Mindestens eine Stufe ist nicht beziffert (Schlichtungspauschale oder aufwandbasierter Tarif) — die Summe ist insoweit eine Untergrenze.');
 
-  return { stufen, gesamtGk, gesamtPe, gesamt, unbeziffert, hinweise };
+  const verfahrensart = `Verfahrensart der kantonalen Gerichte in dieser Rechnung: ${VERFAHRENSARTEN.find((v) => v.wert === verfahren)!.label}.`;
+  return { stufen, gesamtGk, gesamtPe, gesamt, unbeziffert, verfahrensart, hinweise };
 }
 
 // ─── PDF-Rechenbericht (I8 — mandatstauglicher Output) ──────────────────────
@@ -740,6 +819,8 @@ export interface BerichtZusatz {
   kostenrisiko?: Kostenrisiko | null;
   instanzenzug?: Instanzenzug | null;
   sicherheit?: Sicherheitsleistung | null;
+  /** Satz aus `verfahrensartHinweis`. */
+  verfahrensart?: string;
 }
 
 /** Baut den Berechnungsergebnis-Bericht für den PDF-Export. `e` ist das
@@ -791,7 +872,7 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
     const z = zusatz.instanzenzug;
     rechenweg.push({
       beschreibung: `Gesamtkostenrisiko über den Instanzenzug (${z.stufen.map((s) => s.label).join(' → ')})`,
-      zwischenergebnis: `Gerichtskosten ${spanneAlsText(z.gesamtGk)} + Parteientschädigung ${spanneAlsText(z.gesamtPe)} = ${spanneAlsText(z.gesamt)}${z.unbeziffert ? ' (Untergrenze — nicht bezifferte Stufen)' : ''}`,
+      zwischenergebnis: `Gerichtskosten ${spanneAlsText(z.gesamtGk)} + Parteientschädigung ${spanneAlsText(z.gesamtPe)} = ${spanneAlsText(z.gesamt)}${z.unbeziffert ? ' (Untergrenze — nicht bezifferte Stufen)' : ''}. ${z.verfahrensart}`,
       normen: [norm('Art. 106 ZPO')],
     });
   }
@@ -799,8 +880,8 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
     const si = zusatz.sicherheit;
     rechenweg.push({
       beschreibung: 'Sicherheit für die Parteientschädigung (Kaution)',
-      zwischenergebnis: si.moeglich ? `mutmasslich ${spanneAlsText(si.spanne)} (auf Antrag der beklagten Partei, Kautionsgründe Art. 99 Abs. 1 lit. a–d)${si.vorbehalt ? `. ${si.vorbehalt}` : ''}` : (si.ausschluss ?? 'im aktuellen Verfahren ausgeschlossen'),
-      normen: [norm('Art. 99 ZPO')],
+      zwischenergebnis: si.moeglich ? `mutmasslich ${spanneAlsText(si.spanne)} (${si.voraussetzung})${si.vorbehalt ? `. ${si.vorbehalt}` : ''}` : (si.ausschluss ?? 'im aktuellen Verfahren ausgeschlossen'),
+      normen: [norm(si.norm)],
     });
   }
 
@@ -810,7 +891,7 @@ export function prozesskostenBericht(e: ProzesskostenErgebnis, zusatz: BerichtZu
   const tarifhinweise = ([['Gerichtskosten', e.gerichtskosten], ['Parteientschädigung', e.parteientschaedigung]] as const)
     .filter(([, p]) => !p.kostenlos && EIGENE_TARIFE[e.kanton] && [GERICHTSKOSTEN, PARTEIENTSCHAEDIGUNG].some((t) => t[e.kanton].erlassNr === p.quelle.erlassNr) && p.quelle.hinweis)
     .map(([titel, p]) => `Tarif ${titel}: ${p.quelle.hinweis}`);
-  const warnungen = [...tarifhinweise, ...e.hinweise];
+  const warnungen = [...(zusatz.verfahrensart ? [zusatz.verfahrensart] : []), ...tarifhinweise, ...e.hinweise];
   // Derselbe Vermerk (VS) steht in Karte, Kostenrisiko und Instanzenzug: im Bericht nur einmal.
   for (const h of [...(zusatz.kostenrisiko?.hinweise ?? []), ...(zusatz.instanzenzug?.hinweise ?? [])]) if (!warnungen.includes(h)) warnungen.push(h);
   warnungen.push(...WEITERE_KOSTENPOSTEN);

@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 106 | 23 | 0 | 129 |
+| 5 Rechner und Vorlagen | 107 | 23 | 0 | 130 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
-| 7 Sicherheit und Betrieb | 1 | 0 | 36 | 37 |
-| **gesamt** | **249** | **111** | **36** | **396** |
+| 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
+| **gesamt** | **250** | **111** | **37** | **398** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (129 Zeilen)
+## 5 · Rechner und Vorlagen (130 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -249,7 +249,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-23 | R | VS-Parteientschädigung über 1 Mio bis 8200 zu hoch, 41200 falsch; Ort (Posten): parteientschaedigung.ts:401 | VS LTar Art. 32 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-23-rl-32-vs-parteientschaedigung |
 | RV-24 | R | MWST auf Notariatsgebühren: erledigt RECHTSLOGIK (Teil 1 #1388; Teil 2 erledigt 15.10.2026 RL-33 Teil 2, #1399: Hinweis je Kanton in beiden Formularen sichtbar, Hinweistexte nach `MWST_BEHANDLUNG`); Rest-Vermerk W-16 BS/VD/JU (Tarif schweigt, Betrag nach Bundesrecht) wartet auf David, offengelegt im Hinweis | ZH AG-Gründung 500 +40.50 | ja | wartet-auf: David (BS/VD/JU) | 2026-09-23-rl-33-mwst-notariate |
 | RV-26 | R | Art. 51 Abs. 4 BGG Streitwert wiederkehrende Leistungen falsch/unverdrahtet (W-17 offen); Ort (Posten): streitwert.ts:96, bgerRechtsweg.ts:85, BgerRechtswegForm.tsx:90 | Unterhalt 1000/Mt = 240000 | ja | ja (wartet auf David; FAHRPLAN-RECHTSLOGIK §4 führt W-17 als entschieden 24.9. — Widerspruch klären) | 2026-09-23-rl-35-art-51-abs-4-bgg-kapitalisierung |
-| RV-28 | R | ZPO-Kosten Bund: Verfahrensart fix «ordentlich», Streitwertfehler; Ort (Posten): prozesskosten.ts:205-206, streitwert.ts:62, gebvKosten.ts:68-76 | Miete 50000 vereinfacht | ja (offen UI-01, Formular: Verfahrensart aus Streitwert und Materie ableiten, bei Abweichung warnen, heute zeigt «ordentlich» bei Gleichstellung, Gewaltschutz, Mitwirkung, Zusatzversicherung und Miete (Art. 243 Abs. 2 lit. c) die Kaution ohne Vorbehalt als möglich; Ausschlusstext steht doppelt (:452-455); Felder für Art. 48 Abs. 2/3 GebV SchKG; ProzesskostenForm.tsx: Fusszeile «bis ½» (:34) und Satz zu Art. 48 (:296) an die Hinweise angleichen; danach Warnhinweis entfernen; erledigt RECHTSLOGIK (PR folgt): Rechenlogik Art. 98, 99, 243, 308 ZPO, Art. 48 GebV SchKG, Eingabefehler bei negativem Betrag) | – | 2026-09-23-rl-37-zpo-kosten-bund-verfahrensart |
 | RV-29 | R | Erbteilung Rest (B3-07, B3-08, B3-09). Verzugszins (Art. 105 Abs. 1 OR, S3-a, B3-03, B3-04) und Teuerung (B3-06, AV-03, B3-05) erledigt RECHTSLOGIK (PR folgt); Ort (Posten): erbteilung.ts | Todesdatum ungeprüft; Urenkel | ja | – | 2026-09-23-rl-38-erbteilung-verzugszins-teuerung-rest |
 | RV-30 | R | Familienrecht-Vorlagen: volljährige Kinder im Sorge-Antrag, PartG-Frist 2 statt 1 Jahr; Ort (Posten): vorlagen/scheidungsklage.ts:208, scheidungsbegehren.ts:204, eheschutzgesuch.ts:244-251 | Kind geb. 2007 | ja | – | 2026-09-23-rl-40-familienrecht |
 | RV-31 | R | Vorlagen Gesellschaft/Prozess: Kapitalerhöhung dahingefallener Beschluss, Klagefrist mit BS-Feiertagen; Ort (Posten): vorlagen/kapitalerhoehung.ts:101, gruendungsunterlagen.ts:219, gruendungGmbhDokumente.ts:317-319 … | klageVereinfacht.ts:335 | ja | – | 2026-09-23-rl-41-vorlagen-gesellschaft-prozess |
@@ -352,7 +351,9 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-135 | N | Zuständigkeits-Rechner, Kosten VS ohne Streitwert: interner Vermerk «spätere Teilrevisionen nicht abgeglichen» sichtbar (Klasse RV-109) | zustaendigkeitKosten.ts:372 | ja | – | Gegenprüfung #1470, 25.12.2026 |
 | RV-136 | N | Golden ohne Betragsfall für VS über 1 Mio, VS Rechtsmittel sowie SG, AR und AI über 50 000; nur Unit-Tests decken diese Beträge | golden/lexmetrik-golden.json | ja | – | Gegenprüfung #1470, 25.12.2026 |
 | RV-140 | R | Verzugszins und Inkasso-Strecke: Teilzahlung oder Satzänderung mit leerem oder unmöglichem Datum gab CHF 0.00 mit Status ok; jetzt Meldung am Feld, kein Betrag | 10'000 zu 5 %, Mahnung 10.3.2025, Stichtag 10.9.2025: 0.00 statt 252.05 (bis und mit Stichtag) | erledigt RECHTSLOGIK (PR folgt) | – | Gegenprüfung #1474, 25.12.2026 |
-| RV-149 | R | Kaution vor Bundesgericht: Rechner wendet Art. 99 ZPO an (Gründe, Ausschluss Datenschutz); es gilt Art. 62 Abs. 2 BGG (SR 173.110, Fassung 1.4.2026): kein fester Wohnsitz in der Schweiz oder nachweislich zahlungsunfähig | prozesskosten.ts, `berechneSicherheitsleistung` (kennt die Instanz nicht; Aufruf im Formular); ProzesskostenForm.tsx:123: Schlichtung bleibt bei Wechsel auf Bundesgericht gewählt | ja | – | Bau RV-28, 25.12.2026 |
+| RV-170 | R | Instanzenzug zählt die Schlichtung immer mit, auch wo sie entfällt (Art. 198 ZPO, 1.7.2026: lit. a summarisch, abis Gewaltschutz, bbis Kinderbelange, c Scheidung, f einzige Instanz nach Art. 7): Summe zu hoch; offengelegt in Warnzeile RV-170 | prozesskosten.ts, `berechneInstanzenzug`; ProzesskostenForm.tsx:172; ZH 50 000 Gewaltschutz oder summarisch: Schlichtung Ist 420–615, Soll keine | ja | – | Gegenprüfung RV-28 Formular, 25.12.2026 |
+| RV-171 | R | Vor Bundesgericht nennen PDF, Kostenrisiko und UR-Hinweise die ZPO statt des BGG, teils mit anderem Inhalt: Verteilung Art. 106–109 ZPO statt Art. 66, 68 BGG; Nachzahlung mit Verjährung nach 10 Jahren (Art. 123 ZPO), Art. 64 Abs. 4 BGG nennt keine Frist; Vorschuss Art. 98 ZPO statt Art. 62 BGG; Beträge nicht betroffen | prozesskosten.ts, `berechneKostenrisiko`, `prozesskostenBericht`, `verfahrensausgang`; ZH 50 000 Bundesgericht, Kostenrisiko mit UR | ja | – | Bau RV-28 Formular, 25.12.2026 |
+| RV-172 | R | Sicherheit für die Parteientschädigung: Karte nennt die Befreiung durch Staatsverträge nicht (Vorbehalt Art. 2 ZPO; z. B. Haager Übereinkommen über den Zivilprozess); Verträge nicht geprüft | prozesskosten.ts, `berechneSicherheitsleistung`; Kläger mit Wohnsitz in Vertragsstaat | ja | – | Gegenprüfung RV-28 Formular, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (83 Zeilen)
@@ -443,7 +444,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | O-82 | N | ZGB Alt-Wortlaut (`disp_u2_*`) hängt im Gliederungsbaum teils unter falschem Elternknoten (sek-1645/1646 unter «Zweiter Abschnitt» des geltenden Rechts, sek-1664 als Kind von sek-273), gesehen in der Baum-Ausgabe (Bau #1412) | src/pages/gesetz-leser/gliederungsModell.ts | ja (16.10. LESER-NAV, nicht im UI geprüft) | – | – |
 | O-83 | N | Tieflink /#merkliste: `ScrollZuHash` (App.tsx) versucht nur ~30 Frames (0,5 s); die Startseite lädt lazy ⇒ bei kaltem Chunk sitzt der Fokus auf der Merkliste, sie steht aber nicht im Bild (Fokus mit `preventScroll`); erneuter Klick «Alle N» auf /#merkliste bewirkt nichts; Verlauf-Flyout «Alle N auf der Startseite» (VerlaufUebersicht.tsx:145) springt weiter nur nach / (Gegenprüfung und Bau #1412) | src/App.tsx; MerklisteFlaeche.tsx; VerlaufUebersicht.tsx | ja (16.10. LESER-NAV, Code-Lesen) | – | – |
 
-## 7 · Sicherheit und Betrieb (37 Zeilen)
+## 7 · Sicherheit und Betrieb (38 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -482,6 +483,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | S-37 | S | Re-Pin-Lücken: kein Test gegen Rückkehr des Abrufdatum-Resets je Eintrag; LEXMETRIK_FEDLEX_CACHE_DIR wirkt nicht (normtext-snapshot.ts:183/1197, struktur-run.ts:119); currency.json «geprüft am» auch für Überholte; grüner Bot-PR mit «Gegenpruefung: ausstehend» landet nie (Routine aus); verifikationslink-Freigabe nur aus Fixture | scripts/normtext/, fedlex-Bot | ja (zu prüfen) | – | Session 24.12.2026 |
 | S-38 | S | Tarif-Tore blind: verfahrensart-tarife.ts fehlt in inventar-kanton.ts (check:tarif-drift); check:ui-normzitate liest src/data/tarif nicht; AR-Satz «vorsorgliche Massnahmen» ungetestet (prozesskosten.test.ts:1155) | scripts/normtext/inventar-kanton.ts | ja | – | Session 24.12.2026 |
 | S-39 | S | e2e/leser-klapp-sonde.e2e.ts:128 in der Nacht rot (Lauf 42595516926, 9.11.); Soll: Wurzel klären | e2e/ | erledigt E0-BROWSER-NACHT (PR folgt): `useStickAusgleich` scrollte am Seitenanfang | – | Session 24.12.2026 |
+| S-45 | S | Prozess-Lücken 25.12.: `gegenpruefung-register.md` wächst am Dateiende, darum landen quittierte PRs nur einzeln (Soll: Zeile an sortierter Stelle oder Datei je PR); `pr-schutz.ts` überspringt still, wenn `gh` scheitert; Merge-Queue-Stillstand ohne Alarm; Fedlex-Skripte nehmen das lokale Rechnerdatum (Zeitzonenrand); `waechter.yml`-PATCH nie gegen GitHub gelaufen; korpus-werkstatt verlangt `n/a`-Trailer (methodology/normtext.md:176, SKILL.md:287, tools/verifikation.md:169) | scripts/gegenpruefung/, scripts/ci/pr-schutz.ts, .claude/skills/korpus-werkstatt/ | ja | – | Session 25.12.2026 |
 | N10-02 | S | Nachtrag 10.10.: Merge-Treiber regen für daten-manifest.json behält die EIGENE Seite → nach main-Nachzug eines Daten-PR alter Manifest-Stand (60511 statt 60527 Artikel), check:datenhaltung rot; Hand-Regeneration datenhaltung:manifest + Nach-Verdikt. Wurzel-Fix: Treiber lässt Generator laufen oder Manifest fällt aus dem Hash (gleiche Wurzel wie 2026-09-30-serielle-landung-daten-manifest-json-…) | #1231/#1232/#1233/#1295/#1303 (4.10.) | ja (laut Posten; Zahlen 4.10., vor Bau neu messen) | – | 2026-10-04-merge-treiber-regen-fuer-daten-manifest-json-behaelt-die-eig |
 | N10-03 | S | Nachtrag 10.10.: fünf Werkzeug-/Tor-Defekte aus dem EINGANG 5.–7.10.: (1) tor-schutz.py Quote-Split (Diff 5260e0118), gate-stopp.py, tor-paritaet (GP #1323), Streich-Runde; (2) Rückbau nach Umstieg (flaechenZeile, trendZeile, Rotation, ci.yml:70); (3) **Vorrang:** check-merge-schutz.ts:43 git diff mit Rename-Erkennung — Risiko-Datei auf Nicht-Risiko-Pfad verschoben fällt aus dem Tor, Fix --no-renames wie kern.ts; (4) Daten-Cache-Bruch nach Deploy: Inhalts-Hash je public-Datei statt Deploy-SHA (#1349 verworfen); (5) check:fachaenderung liest PR-Titel aus dem Ereignis, Re-run nach Titelkorrektur bleibt rot → live per API holen | scripts/check-merge-schutz.ts:43; scripts/check-fachaenderung.ts; vercel.json; src/lib/ladeJson.ts | ja (laut Posten, Stand 8.10.) | ja: Posten 8.10. «PLAN_BUCHUNG_TOKEN steht noch in den GitHub-Secrets … Löschen ist Davids Handgriff» | 2026-10-08-werkzeug-defekte-eingang |
 
