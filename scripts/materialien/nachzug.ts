@@ -37,6 +37,8 @@
 //      Schlüssel-Kollision («Arbiter-Fehler» des Netz-Tors), Widerspruch, rote Tore ⇒ Lauf rot und
 //      Rot-Zettel. Trifft ein Programmfehler nur einzelne ESTV-MWST-Publikationen, bleiben sie offen und
 //      der Lauf wird rot, die übrigen landen; je Lauf wird nur dieser Rest neu versucht.
+//      Fünf Programmfehler in Folge: der Abruf setzt einmal weiter hinten an, dann ist Schluss; die
+//      Stelle rückt je Woche vor (crawleEstvMwst), sodass jede gesunde an die Reihe kommt.
 //   8. ESTV-MWST-VOLLABRUF nur bei NEUER Drift (Grenze David 6.10.2026). Er braucht über zwei Stunden
 //      (Lauf 43880908675, 16.11.2026: Schritt-Timeout nach 34 von 48 Publikationen, alles verworfen).
 //      MWST_LADEN_BIS_MINUTE lässt ihn in EINEM Lauf fertig werden (ein PR). Was wegen Zeit oder
