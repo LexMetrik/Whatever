@@ -6,7 +6,8 @@ export type Mietobjekt =
   | 'wohnung'             // Art. 266c: 3 Monate
   | 'geschaeftsraum'      // Art. 266d: 6 Monate
   | 'unbewegliche_sache'  // Art. 266b: 3 Monate (inkl. Fahrnisbauten)
-  | 'moebliertes_zimmer'  // Art. 266e: 2 Wochen (auch Einstellplätze)
+  | 'moebliertes_zimmer'  // Art. 266e: 2 Wochen; Wohnraum (Formular, Art. 257d, 273)
+  | 'einstellplatz'       // Art. 266e: 2 Wochen; gesondert vermietet, kein Wohn-/Geschäftsraum
   | 'bewegliche_sache';   // Art. 266f: 3 Tage
 
 export type Kuendigungsart =
@@ -42,7 +43,7 @@ export type MietInput = {
 
   // Form-/Nichtigkeitsprüfung (Wohn-/Geschäftsräume, Art. 266l–266o)
   amtlichesFormular?: boolean;       // Vermieterkündigung
-  familienwohnung?: boolean;         // wirkt nur bei Objekt «wohnung» (Art. 266m/266n/273a)
+  familienwohnung?: boolean;         // Sache dient als Wohnung der Familie; wirkt nur bei Wohn-/Geschäftsräumen (Art. 266m/266n/273a)
   separateZustellung?: boolean;      // Art. 266n (Vermieter)
   zustimmungEhegatte?: boolean;      // Art. 266m (Mieterkündigung)
 
@@ -52,7 +53,7 @@ export type MietInput = {
 export type MietErgebnis = Berechnungsergebnis & {
   endtermin?: string;            // dd.MM.yyyy – wirksames Vertragsende
   endterminISO?: string;
-  spaetesterZugang?: string;     // letzter rechtzeitiger Zustelltag für diesen Termin (Art. 78 OR)
+  spaetesterZugang?: string;     // letzter rechtzeitiger Zustelltag für diesen Termin
   verfehlterTermin?: string;     // Termin unmittelbar vor dem Ersatztermin (Art. 266a Abs. 2)
   zahlungsfristEnde?: string;    // Art. 257d Stufe 1
   anfechtungBis?: string;        // Art. 273 Abs. 1 (30 Tage ab Empfang)

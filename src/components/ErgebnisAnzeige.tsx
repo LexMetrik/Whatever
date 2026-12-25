@@ -19,6 +19,7 @@ const STATUS_CONFIG: Record<BerechnungsStatus, { label: string; cls: string; ver
                    hint: 'Die Berechnung ergibt keinen Gültigkeits-Vorbehalt – Hinweise und Annahmen unten beachten.' },
   nichtig:       { label: 'NICHTIG',       cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
   kein_anspruch: { label: 'Kein Anspruch', cls: 'lc-badge lc-badge-warn',   verdikt: 'text-warn-700' },
+  unwirksam:     { label: 'UNWIRKSAM',     cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
   unzulaessig:   { label: 'Unzulässig',    cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
   ktg_regime:    { label: 'KTG-Regime',    cls: 'lc-chip',                  verdikt: 'text-ink-900' },
 };

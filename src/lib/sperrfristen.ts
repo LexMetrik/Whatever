@@ -37,6 +37,7 @@ import { letzerTagDesMonats,
   sperrfristEnde,
 } from './datumsUtils';
 import { berechneKuendigungsfrist, subFristMonate } from './kuendigungsfrist';
+import { rechne336d } from './sperrfristen336d';
 import { rechtsprechung } from '../data/verifikation';
 
 // ─── Feste Normverweise (Art. 336c OR) ────────────────────────────────────
@@ -76,12 +77,28 @@ type SperrfristIntervall = {
   folgeKandidat?: { von: Date; bis: Date; zusatzTage: number; neueMaxTage: number; jahrestag: Date; dj: number };
 };
 
+/** Gegenprobe zu zwei nicht einheitlich beantworteten Fragen bei Krankheit/Unfall
+ *  (Art. 336c Abs. 1 lit. b OR). Leer = gerechnete Lesart des Hauptergebnisses. */
+type Lesart = {
+  /** Der erste Tag der Verhinderung zählt mit (BGE 133 III 517 E. 3.3/3.4). */
+  ersterTagZaehlt?: boolean;
+  /** Die 30/90/180 Tage laufen erst ab Ablauf der Probezeit. */
+  abProbezeitende?: boolean;
+};
+
 function berechneSperrfristIntervall(
   ereignis: Sperrereignis,
   vertragsbeginn: Date,
+  lesart: Lesart,
+  probezeitEnde: Date | undefined,
 ): SperrfristIntervall {
-  const von = parseISO(ereignis.von);
   const bis = parseISO(ereignis.bis);
+  const vonEingabe = parseISO(ereignis.von);
+  const von = lesart.abProbezeitende && ereignis.typ === 'krankheit_unfall' && probezeitEnde
+    && !isAfter(vonEingabe, probezeitEnde) && isAfter(bis, probezeitEnde)
+    ? addDays(probezeitEnde, 1) : vonEingabe;
+  const kontingentEnde = (beginn: Date, tage: number) =>
+    sperrfristEnde(beginn, lesart.ersterTagZaehlt ? tage - 1 : tage);
 
   switch (ereignis.typ) {
     case 'krankheit_unfall': {
@@ -91,7 +108,7 @@ function berechneSperrfristIntervall(
 
       // §1.2: Anfangstag zählt nicht (Art. 77 OR) → sperrfristEnde = von + Tage (kein −1),
       // gekappt durch tatsächliches Ende der Verhinderung ("bis").
-      const kurzeEndeMax = sperrfristEnde(von, kurzeMaxTage);
+      const kurzeEndeMax = kontingentEnde(von, kurzeMaxTage);
       const kurzeEnde = isBefore(bis, kurzeEndeMax) ? bis : kurzeEndeMax;
 
       // §1.5 / C5: Dienstjahreswechsel 1→2 (30→90) oder 5→6 (90→180) während laufender Sperrfrist.
@@ -107,7 +124,7 @@ function berechneSperrfristIntervall(
           (isBefore(jahrestag, kurzeEnde) || isEqual(jahrestag, kurzeEnde));
         if (laeuftNoch) {
           const neueMaxTage = dj === 1 ? 90 : 180;
-          const neuEndeMax = sperrfristEnde(von, neueMaxTage); // ab erstem AUF-Tag, Art. 77 OR
+          const neuEndeMax = kontingentEnde(von, neueMaxTage); // ab erstem AUF-Tag, Art. 77 OR
           const neuEnde = isBefore(bis, neuEndeMax) ? bis : neuEndeMax;
           return {
             von,
@@ -131,7 +148,7 @@ function berechneSperrfristIntervall(
         if (isAfter(bis, jahrestag) || isEqual(bis, jahrestag)) {
           const neueMaxTage = dj === 1 ? 90 : 180;
           const zusatzTage = neueMaxTage - kurzeMaxTage;
-          const folgeEndeMax = sperrfristEnde(jahrestag, zusatzTage);
+          const folgeEndeMax = kontingentEnde(jahrestag, zusatzTage);
           const folgeEnde = isBefore(bis, folgeEndeMax) ? bis : folgeEndeMax;
           return {
             von,
@@ -294,6 +311,17 @@ function berechneSperrfristIntervall(
       };
     }
 
+    case 'dienst_vorgesetzter': {
+      // Art. 336d OR schützt vor der Kündigung durch den Arbeitnehmer (sperrfristen336d.ts).
+      return {
+        von,
+        bis: von,
+        keinSchutz: true,
+        beschreibung: 'Dienst eines Vorgesetzten oder des Arbeitgebers: nur bei Kündigung durch den Arbeitnehmer von Bedeutung (Art. 336d OR). Bei Kündigung durch den Arbeitgeber löst er keine Sperrfrist aus.',
+        normen: [N_336d],
+      };
+    }
+
     case 'hilfsaktion': {
       return {
         von,
@@ -351,6 +379,130 @@ function unionIntervalle(ivs: Iv[]): Iv[] {
 // ─── Hauptberechnung ──────────────────────────────────────────────────────
 
 export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErgebnis {
+  const ergebnis = rechneSperrfristen(input, {});
+  if (input.kuendigendePartei !== 'arbeitgeber'
+    || !(input.sperrereignisse ?? []).some((e) => e.typ === 'krankheit_unfall')) return ergebnis;
+
+  // §8: Wo eine offene Zählfrage das Ergebnis kippt, steht das Gegenergebnis dabei.
+  const datum = (d?: string) => (d ? formatDatum(parseISO(d)) : '');
+  const gegenprobe = (lesart: Lesart): string | null => {
+    const alt = rechneSperrfristen(input, lesart);
+    if (alt.status === ergebnis.status && alt.beendigungISO === ergebnis.beendigungISO
+      && alt.fruehesteNeueKuendigungISO === ergebnis.fruehesteNeueKuendigungISO) return null;
+    return alt.status === 'nichtig'
+      ? `ist die Kündigung nichtig und frühestens am ${datum(alt.fruehesteNeueKuendigungISO)} zu wiederholen`
+      : `ist die Kündigung gültig und das Arbeitsverhältnis endet am ${datum(alt.beendigungISO)}`;
+  };
+  const mitErstemTag = gegenprobe({ ersterTagZaehlt: true });
+  if (mitErstemTag) {
+    ergebnis.warnungen.push(
+      'Zählung der Sperrfrist bei Krankheit/Unfall: Gerechnet ist ohne den ersten Tag der Verhinderung (Art. 77 OR). Die Gerichte zählen uneinheitlich; ' +
+      `BGE 133 III 517 E. 3.3 und 3.4 rechnet ab dem ersten Tag der Verhinderung und zählt ihn mit. Zählt er mit, ${mitErstemTag}.`,
+    );
+  }
+  const abProbezeitende = gegenprobe({ abProbezeitende: true });
+  if (abProbezeitende) {
+    ergebnis.warnungen.push(
+      'Verhinderung schon in der Probezeit: Die Tage der Sperrfrist (Art. 336c Abs. 1 lit. b OR) sind ab dem ersten Tag der Verhinderung gezählt. ' +
+      `Ob sie erst ab Ablauf der Probezeit zählen, ist, soweit ersichtlich, nicht entschieden. Zählen sie erst ab dann, ${abProbezeitende}.`,
+    );
+  }
+  return ergebnis;
+}
+
+// ─── Kündigung durch den Arbeitnehmer (Art. 336d OR) ──────────────────────
+
+function kuendigungArbeitnehmer(input: SperrfristenInput): SperrfristenErgebnis {
+  const kb = berechneKuendigungsfrist(input);
+  const ereignisse = input.sperrereignisse ?? [];
+  const mitVertretung = ereignisse.some((e) => e.typ === 'dienst_vorgesetzter');
+  const eigene = ereignisse.some((e) => e.typ !== 'dienst_vorgesetzter');
+  const rechenweg: Berechnungsergebnis['rechenweg'] = [{
+    beschreibung: 'Sperrfristen-Prüfung (Art. 336d OR)',
+    zwischenergebnis:
+      'Art. 336c OR gilt nur für Arbeitgeberkündigungen. Der Arbeitnehmer darf nach Ablauf der Probezeit nicht kündigen, solange ein Vorgesetzter, ' +
+      'dessen Funktionen er auszuüben vermag, oder der Arbeitgeber selbst wegen obligatorischen Militär-, Schutz- oder Zivildienstes verhindert ist und ' +
+      'er dessen Tätigkeit übernehmen muss (Art. 336d Abs. 1 OR). ' +
+      (kb.istProbezeit && mitVertretung ? 'Der Zugang liegt in der Probezeit: Die Sperrfrist gilt noch nicht.'
+        : mitVertretung ? 'Ein solcher Dienst ist erfasst.' : 'Ein solcher Dienst ist nicht erfasst: keine Sperrfrist, kein Unterbruch.') +
+      (eigene ? ' Eigene Krankheit, Unfall oder Dienstpflicht lösen bei der Kündigung durch den Arbeitnehmer keine Sperrfrist aus; sie können aber die Probezeit verlängern (Art. 335b Abs. 3 OR).' : ''),
+    normen: [N_336c_1, N_336d],
+  }, ...kb.ergebnis.rechenweg];
+  // RL-16: Warnungen der Kündigungsfrist (z. B. Art. 335b Abs. 2, 335c Abs. 2
+  // OR) erreichen das Formular nur über dieses Ergebnis — vorher verloren.
+  const annahmen = [...kb.ergebnis.annahmen];
+  const warnungen = [...kb.ergebnis.warnungen];
+  const basis = {
+    rechenweg, annahmen, warnungen,
+    normverweise: [N_336c_1, N_336d, ...kb.ergebnis.normverweise],
+    zugangISO: input.zugangKuendigung,
+  };
+  if (kb.istProbezeit || !mitVertretung) {
+    return {
+      ...basis, status: 'ok',
+      beendigungISO: kb.beendigungsdatum ? iso(kb.beendigungsdatum) : undefined,
+      ergebnis: kb.ergebnis.ergebnis + (kb.istProbezeit
+        ? ' (Keine Sperrfrist in der Probezeit.)'
+        : ' (Keine Sperrfrist: kein Dienst eines Vorgesetzten oder des Arbeitgebers nach Art. 336d OR erfasst.)'),
+    };
+  }
+
+  const zugang = formatDatum(parseISO(input.zugangKuendigung));
+  const endeOhne = kb.beendigungsdatum!;
+  const r = rechne336d(input, kb, false);
+  annahmen.push('Der Arbeitnehmer kann die Funktionen des Vorgesetzten oder Arbeitgebers ausüben und muss dessen Tätigkeit während des Dienstes übernehmen (Art. 336d Abs. 1 OR); sonst gilt keine Sperrfrist.');
+  const zeiten = r.zeiten.map((z) => `${formatDatum(z.von)} – ${formatDatum(z.bis)}`).join(', ');
+  rechenweg.push({
+    beschreibung: r.nichtig
+      ? 'Kündigung während der Sperrfrist (Art. 336d Abs. 2, 336c Abs. 2 OR)'
+      : 'Unterbruch der Kündigungsfrist (Art. 336d Abs. 2, 336c Abs. 2 und 3 OR)',
+    zwischenergebnis: r.nichtig
+      ? `Dienst: ${zeiten}. Der Zugang (${zugang}) fällt in diese Zeit: Die Kündigung ist NICHTIG und frühestens am ${formatDatum(r.neuAb!)} zu wiederholen.`
+      : `Dienst: ${zeiten}. Kündigungsfrist ${formatDatum(r.fristBeginn)} – ${formatDatum(endeOhne)}: ${r.hemmTage} Hemmungstage (samt Verlängerung). ` +
+        (r.hemmTage > 0
+          ? `Die Frist steht so lange still und endet am ${formatDatum(addDays(endeOhne, r.hemmTage))}` +
+            (input.kuendigungsterminMonatsende ? `, verlängert auf das Monatsende: ${formatDatum(r.ende)}.` : '.')
+          : 'Kein Unterbruch.'),
+    normen: [N_336d, N_336c_2, N_336c_3],
+  });
+
+  const alt = rechne336d(input, kb, true);
+  if (alt.nichtig !== r.nichtig || iso(alt.ende) !== iso(r.ende) || alt.neuAb?.getTime() !== r.neuAb?.getTime()) {
+    warnungen.push(
+      'Dienst von mehr als elf Tagen: Gerechnet ist nur die Zeit der Verhinderung selbst (Wortlaut von Art. 336d Abs. 1 OR). Ob auch die vier Wochen vorher und nachher ' +
+      '(Art. 336c Abs. 1 lit. a OR) gesperrt sind, ist, soweit ersichtlich, nicht entschieden. Sind sie es, ' +
+      (alt.nichtig
+        ? `ist die Kündigung nichtig und frühestens am ${formatDatum(alt.neuAb!)} zu wiederholen.`
+        : `endet das Arbeitsverhältnis am ${formatDatum(alt.ende)}.`),
+    );
+  }
+
+  const anzeige = {
+    sperrIntervalle: r.zeiten.map((z) => ({ von: iso(z.von), bis: iso(z.bis), typ: 'dienst_vorgesetzter' })),
+    sperrtage: r.zeiten.map((z) => ({
+      ereignis: z.ereignis, typ: 'dienst_vorgesetzter', vonISO: iso(z.von), bisISO: iso(z.bis),
+      beansprucht: differenceInDays(z.bis, z.von) + 1,
+    })),
+  };
+  if (r.nichtig) {
+    return {
+      ...basis, ...anzeige, status: 'nichtig',
+      sperrfristEndeISO: iso(addDays(r.neuAb!, -1)),
+      fruehesteNeueKuendigungISO: iso(r.neuAb!),
+      ergebnis:
+        `Kündigung NICHTIG – kein Beendigungsdatum. Der Zugang (${zugang}) fällt in den Dienst eines Vorgesetzten oder des Arbeitgebers, dessen Tätigkeit der Arbeitnehmer übernehmen muss (Art. 336d OR). ` +
+        `Sie ist frühestens am ${formatDatum(r.neuAb!)} mit ordentlicher Frist zu wiederholen.`,
+    };
+  }
+  return {
+    ...basis, ...anzeige, status: 'ok', beendigungISO: iso(r.ende), gehemmtTage: r.hemmTage,
+    ergebnis: r.hemmTage > 0
+      ? `Kündigung gültig. Kündigungsfrist gehemmt um ${r.hemmTage} Tage (Art. 336d OR). Beendigungsdatum nach Hemmung und Erstreckung: ${formatDatum(r.ende)}.`
+      : kb.ergebnis.ergebnis + ' (Keine Hemmung; der Dienst nach Art. 336d OR liegt ausserhalb der Kündigungsfrist.)',
+  };
+}
+
+function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): SperrfristenErgebnis {
   const { kuendigendePartei, sperrereignisse = [] } = input;
 
   const rechenweg: Berechnungsergebnis['rechenweg'] = [];
@@ -359,37 +511,7 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
 
   // ─── C7: Arbeitnehmerkündigung ────────────────────────────────────────
 
-  if (kuendigendePartei === 'arbeitnehmer') {
-    rechenweg.push({
-      beschreibung: 'Sperrfristen-Prüfung (Art. 336c OR)',
-      // S3f-3 / QS-GP (24.9.2026): nicht mehr kategorisch — Art. 336d OR
-      // (Fedlex SR 220, Kons. 20260101) kennt ein Kündigungsverbot für den
-      // Arbeitnehmer; der Tatbestand ist im Sperrereignis-Modell nicht abbildbar
-      // und wird darum offengelegt statt still ausgeschlossen.
-      zwischenergebnis:
-        'Art. 336c OR gilt nur für Arbeitgeberkündigungen; bei Arbeitnehmerkündigung rechnet der Rechner keine Sperrfristen und keine Hemmung. ' +
-        'Nicht geprüft wird der Sonderfall von Art. 336d OR: Der Arbeitnehmer darf nicht kündigen, solange ein Vorgesetzter, dessen Funktionen er ' +
-        'auszuüben vermag, oder der Arbeitgeber selbst wegen Militär-, Schutz- oder Zivildienst (Art. 336c Abs. 1 lit. a OR) verhindert ist und er ' +
-        'dessen Tätigkeit übernehmen muss; Art. 336c Abs. 2 und 3 OR gelten dann entsprechend.',
-      normen: [N_336c_1, N_336d],
-    });
-    const kb = berechneKuendigungsfrist(input);
-    rechenweg.push(...kb.ergebnis.rechenweg);
-    annahmen.push(...kb.ergebnis.annahmen);
-    // RL-16: Warnungen der Kündigungsfrist (z. B. Art. 335b Abs. 2, 335c Abs. 2
-    // OR) erreichen das Formular nur über dieses Ergebnis — vorher verloren.
-    warnungen.push(...kb.ergebnis.warnungen);
-    return {
-      ergebnis: kb.ergebnis.ergebnis + ' (Art. 336c OR nicht anwendbar; Sonderfall Art. 336d OR nicht geprüft.)',
-      status: 'ok',
-      rechenweg,
-      annahmen,
-      warnungen,
-      normverweise: [N_336c_1, ...kb.ergebnis.normverweise],
-      zugangISO: input.zugangKuendigung,
-      beendigungISO: kb.beendigungsdatum ? iso(kb.beendigungsdatum) : undefined,
-    };
-  }
+  if (kuendigendePartei === 'arbeitnehmer') return kuendigungArbeitnehmer(input);
 
   // ─── Kündigungsfrist-Ergebnis holen ──────────────────────────────────
 
@@ -454,6 +576,14 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
   const konten = new Map<number, { rest: number; kontingent: number; dj: number }>();
   const wurzelVon = new Map<number, number>(); // Ereignis-Index → Index des Ursprungsereignisses
   let mitRueckfall = false;
+  // RV-68: Art. 336c Abs. 1 OR gilt erst «nach Ablauf der Probezeit» — der
+  // Rechenweg darf für Tage davor keinen Schutz behaupten (Zahlen unverändert).
+  const pzEnde = kb.probezeitEndeDatum;
+  const probezeitSatz = (von: Date) => (pzEnde && !isAfter(von, pzEnde)
+    ? ` Bis zum Ende der Probezeit (${formatDatum(pzEnde)}) besteht kein Kündigungsschutz (Art. 336c Abs. 1 OR).`
+    : '');
+  // Lesart «ab Probezeitende»: Verhinderungen ganz in der Probezeit verbrauchen nichts.
+  const verbrauchtNichts = (bis: string) => !!lesart.abProbezeitende && !!pzEnde && !isAfter(parseISO(bis), pzEnde);
   sperrereignisse.forEach((e, i) => {
     // Nur Krankheit/Unfall kennt einen Rückfall; ein nach Typwechsel stehen
     // gebliebener Bezug (Formular behält das Feld) darf z. B. eine Schwangerschaft
@@ -474,7 +604,7 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
         const bisEingabe = parseISO(e.bis);
         const bis = isBefore(bisEingabe, bisMax) ? bisEingabe : bisMax;
         const tage = restVorher > 0 && !isBefore(bis, von) ? differenceInDays(bis, von) + 1 : 0;
-        konto.rest = restVorher - tage;
+        konto.rest = restVorher - (verbrauchtNichts(e.bis) ? 0 : tage);
         const djRueckfall = berechneDienstjahr(vb, von);
         const kopf =
           `Rückfall derselben Ursache wie Ereignis ${wurzel + 1}: kein neues Kontingent (BGE 120 II 124 E. 3d/e — nur voneinander ` +
@@ -500,7 +630,8 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
             (tage > 0
               ? `Im Rückfall zählt jeder Tag der Verhinderung (der Anfangstag ist nur beim Ersteintritt ausgenommen, Art. 77 OR): ` +
                 `Sperrfrist ${formatDatum(von)} – ${formatDatum(bis)} (${tage} Tage), danach verbleibend ${konto.rest} Tage.`
-              : `Das Kontingent ist aufgebraucht — dieser Rückfall löst keinen Kündigungsschutz aus.`),
+              : `Das Kontingent ist aufgebraucht — dieser Rückfall löst keinen Kündigungsschutz aus.`) +
+            probezeitSatz(von),
           normen: [N_336c_1, N_77],
         });
         warnungen.push(
@@ -528,7 +659,7 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
         `als eigenständige Ursache gerechnet (eigene Sperrfrist). Bitte die Angabe prüfen.`,
       );
     }
-    const iv = berechneSperrfristIntervall(e, vb);
+    const iv = berechneSperrfristIntervall(e, vb, lesart, pzEnde);
     if (iv.keinSchutz) {
       // Tatbestand greift nicht (Randfall-Fix 6.6.2026): kein Intervall, kein
       // Zähler-Eintrag mit negativen Tagen — nur der erklärende Schritt.
@@ -546,7 +677,7 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
     // Zähler: Krankheit nach Art.-77-Zählung (Anfangstag zählt nicht, daher
     // ohne +1 – deckungsgleich mit dem Kontingent); übrige Typen Kalendertage.
     const beansprucht = e.typ === 'krankheit_unfall'
-      ? differenceInDays(iv.bis, iv.von)
+      ? (verbrauchtNichts(e.bis) ? 0 : differenceInDays(iv.bis, iv.von) + (lesart.ersterTagZaehlt ? 1 : 0))
       : differenceInDays(iv.bis, iv.von) + 1;
     sperrtage.push({
       ereignis: i + 1, typ: e.typ, vonISO: iso(iv.von), bisISO: iso(iv.bis),
@@ -559,14 +690,9 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
       wurzelVon.set(i, i);
       konten.set(i, { rest: Math.max(0, iv.kontingent - beansprucht), kontingent: iv.kontingent, dj: berechneDienstjahr(vb, iv.von) });
     }
-    // RV-68: Art. 336c Abs. 1 OR gilt erst «nach Ablauf der Probezeit» — der
-    // Rechenweg darf für Tage davor keinen Schutz behaupten (Zahlen unverändert).
-    const pzEnde = kb.probezeitEndeDatum;
     rechenweg.push({
       beschreibung: `Sperrereignis ${i + 1} – ${e.typ} (Art. 336c Abs. 1 OR)`,
-      zwischenergebnis: iv.beschreibung + (pzEnde && !isAfter(iv.von, pzEnde)
-        ? ` Bis zum Ende der Probezeit (${formatDatum(pzEnde)}) besteht kein Kündigungsschutz (Art. 336c Abs. 1 OR).`
-        : ''),
+      zwischenergebnis: iv.beschreibung + probezeitSatz(iv.von),
       normen: iv.normen,
     });
   });

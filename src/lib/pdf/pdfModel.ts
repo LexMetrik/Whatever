@@ -76,6 +76,7 @@ const STATUS_LABEL: Record<BerechnungsStatus, string> = {
   // inhaltstragend (NICHTIG etc.) und unverändert.
   ok: 'Berechnung vollständig',
   nichtig: 'NICHTIG',
+  unwirksam: 'UNWIRKSAM',
   kein_anspruch: 'KEIN ANSPRUCH',
   unzulaessig: 'UNZULÄSSIG',
   ktg_regime: 'KTG-REGIME',

@@ -11,6 +11,7 @@ const TYP_LABEL: Record<string, string> = {
   militaer_zivil: 'Militär/Zivil', hilfsaktion: 'Hilfsaktion', betreuungsurlaub: 'Betreuungsurlaub',
   mutterschaftsurlaub_verlaengert: 'Verläng. Mutterschaftsurlaub',
   zusatzurlaub_tod_elternteil: 'Zusatzurlaub (Tod Elternteil)', urlaub_tod_mutter: 'Urlaub (Tod Mutter)',
+  dienst_vorgesetzter: 'Dienst des Vorgesetzten',
 };
 
 const fmt = (iso?: string) => (iso ? iso.split('-').reverse().join('.') : '–');

@@ -1,8 +1,8 @@
 // Dossier: bibliothek/recherche/mietrecht-ausbau.md
-import { parseISO, addDays, addMonths, lastDayOfMonth, isLastDayOfMonth, isBefore, isAfter } from 'date-fns';
+import { parseISO, addDays, addMonths, lastDayOfMonth, isBefore, isAfter } from 'date-fns';
 import type { Normverweis, Rechenschritt } from '../types/legal';
 import { formatDatum, formatISO } from './datumsUtils';
-import type { MietInput, MietErgebnis, Mietobjekt, TerminQuelle } from '../types/mietrecht';
+import type { Kuendigungsart, MietInput, MietErgebnis, Mietobjekt, MietPartei, TerminQuelle } from '../types/mietrecht';
 import { ORTSUEBLICHE_TERMINE } from '../data/mietTermine';
 import { hinweisBedingteFeiertage, naechsterWerktag } from '../data/zpoFeiertage';
 import { rechtsprechung } from '../data/verifikation';
@@ -30,14 +30,15 @@ const N_266e: Normverweis = { artikel: 'Art. 266e OR', bemerkung: 'Möblierte Zi
 const N_266f: Normverweis = { artikel: 'Art. 266f OR', bemerkung: 'Bewegliche Sachen: 3 Tage auf beliebigen Zeitpunkt' };
 const N_266g: Normverweis = { artikel: 'Art. 266g OR', bemerkung: 'Wichtige Gründe: gesetzliche Frist auf beliebigen Zeitpunkt' };
 const N_266i: Normverweis = { artikel: 'Art. 266i OR', bemerkung: 'Tod des Mieters: Erben mit gesetzlicher Frist auf nächsten gesetzlichen Termin' };
-const N_266k: Normverweis = { artikel: 'Art. 266k OR', bemerkung: 'Konsumgütermiete: 30 Tage auf Ende einer dreimonatigen Mietdauer' };
+const N_266k: Normverweis = { artikel: 'Art. 266k OR', bemerkung: 'Bewegliche Sache zum privaten Gebrauch, gewerblich vermietet: Mieter mit 30 Tagen auf Ende einer dreimonatigen Mietdauer' };
 const N_266l: Normverweis = { artikel: 'Art. 266l OR', bemerkung: 'Schriftform; Vermieter: amtlich genehmigtes Formular' };
 const N_266m: Normverweis = { artikel: 'Art. 266m OR', bemerkung: 'Familienwohnung: Kündigung des Mieters nur mit Zustimmung des Ehegatten' };
 const N_266n: Normverweis = { artikel: 'Art. 266n OR', bemerkung: 'Familienwohnung: separate Zustellung an beide Ehegatten' };
 const N_266o: Normverweis = { artikel: 'Art. 266o OR', bemerkung: 'Nichtigkeit bei Formverstoss' };
-const N_257d: Normverweis = { artikel: 'Art. 257d OR', bemerkung: 'Zahlungsverzug: Frist ≥ 30 Tage, dann Kündigung ≥ 30 Tage auf Monatsende' };
+const N_257d: Normverweis = { artikel: 'Art. 257d OR', bemerkung: 'Zahlungsverzug: Zahlungsfrist mindestens 10 Tage, bei Wohn- und Geschäftsräumen 30; Kündigung erst nach ihrem Ablauf' };
 const N_257f: Normverweis = { artikel: 'Art. 257f OR', bemerkung: 'Pflichtverletzung: ≥ 30 Tage auf Monatsende (Abs. 3); fristlos bei vorsätzlich schwerer Schädigung (Abs. 4)' };
 const N_261: Normverweis = { artikel: 'Art. 261 OR', bemerkung: 'Eigentümerwechsel: dringender Eigenbedarf, gesetzliche Frist auf nächsten gesetzlichen Termin' };
+const N_253a: Normverweis = { artikel: 'Art. 253a OR', bemerkung: 'Geltung der Bestimmungen über Wohn- und Geschäftsräume' };
 const N_273: Normverweis = { artikel: 'Art. 273 OR', bemerkung: 'Anfechtung/Erstreckung: 30 Tage ab Empfang (Schlichtungsbehörde)' };
 const N_273a: Normverweis = { artikel: 'Art. 273a OR', bemerkung: 'Wohnung der Familie: auch der Ehegatte kann anfechten und die Erstreckung verlangen' };
 const N_272a: Normverweis = { artikel: 'Art. 272a OR', bemerkung: 'Erstreckung ausgeschlossen (u.a. Art. 257d/257f/266h)' };
@@ -54,17 +55,37 @@ const FRIST: Record<Mietobjekt, { monate?: number; tage?: number; norm: Normverw
   geschaeftsraum: { monate: 6, norm: N_266d },
   unbewegliche_sache: { monate: 3, norm: N_266b },
   moebliertes_zimmer: { tage: 14, norm: N_266e },
+  einstellplatz: { tage: 14, norm: N_266e },
   bewegliche_sache: { tage: 3, norm: N_266f },
 };
 
 // Gesetzliche Auffangregel: Ende einer X-monatigen Mietdauer ab Mietbeginn.
 const AUFFANG_MONATE: Record<Mietobjekt, number> = {
-  wohnung: 3, geschaeftsraum: 3, unbewegliche_sache: 6, moebliertes_zimmer: 1, bewegliche_sache: 0,
+  wohnung: 3, geschaeftsraum: 3, unbewegliche_sache: 6, moebliertes_zimmer: 1, einstellplatz: 1, bewegliche_sache: 0,
 };
 
 const OBJEKT_LABEL: Record<Mietobjekt, string> = {
   wohnung: 'Wohnräume', geschaeftsraum: 'Geschäftsräume', unbewegliche_sache: 'Unbewegliche Sache/Fahrnisbaute',
-  moebliertes_zimmer: 'Möbliertes Zimmer / Einstellplatz', bewegliche_sache: 'Bewegliche Sache',
+  moebliertes_zimmer: 'Möbliertes Zimmer', einstellplatz: 'Einstellplatz / ähnliche Einrichtung (gesondert vermietet)',
+  bewegliche_sache: 'Bewegliche Sache',
+};
+
+/** Wohn- und Geschäftsräume im Sinn von Art. 253a, 257d, 257f, 266l–266o, 271 ff. OR.
+ *  Das möblierte Zimmer ist Wohnraum: Art. 266e OR verkürzt nur Frist und Termin,
+ *  keine der Schutznormen nimmt es aus. Die Botschaft vom 27.3.1985 (FF 1985 I 1402)
+ *  zählt möblierte und unmöblierte Zimmer zu den Wohnräumen; so entschieden in GE
+ *  (Mietkammer der Cour de justice, 9.11.2015, E. 2.1.2/2.2). Der gesondert
+ *  vermietete Einstellplatz ist kein Raum zum Wohnen oder Arbeiten. */
+export function istWohnOderGeschaeftsraum(objekt: Mietobjekt): boolean {
+  return objekt === 'wohnung' || objekt === 'geschaeftsraum' || objekt === 'moebliertes_zimmer';
+}
+
+/** Kündigungsarten, die das Gesetz nur EINER Partei gibt: Vermieter (Art. 257d
+ *  Abs. 2, 257f Abs. 3 OR), neuer Eigentümer (Art. 261 Abs. 2 OR), Erben des
+ *  Mieters (Art. 266i OR), Mieter (Art. 266k OR). */
+export const KUENDIGENDE_PARTEI: Partial<Record<Kuendigungsart, MietPartei>> = {
+  zahlungsverzug: 'vermieter', pflichtverletzung: 'vermieter', eigenbedarf: 'vermieter',
+  tod_mieter: 'mieter', konsumgueter: 'mieter',
 };
 
 // Art. 78 OR: fällt der LETZTE Tag einer Frist auf Sa/So/Feiertag, gilt der
@@ -91,19 +112,37 @@ function werktagOderNaechster(d: Date, kanton: MietInput['kanton']): { tag: Date
 // Konzept §E: Termin 31.12., 3 Monate → Zugang spätestens 30.9.). Gerechnet
 // wird deshalb vom Folgetag des Termins zurück (Termin 30.6., 3 Monate →
 // 31.3., NICHT 30.3. – addMonths allein klemmt am kürzeren Monat).
+// Massgebend bleibt Art. 77 Abs. 1 Ziff. 3 OR vorwärts: Rechtzeitig ist jeder
+// Zugang, ab dem die Monatsfrist spätestens am Termin endet. Bei Terminen am
+// 29./30. klemmt die Rückrechnung an einem kurzen Monat einen Tag zu früh
+// (Termin 29.5.: Zugang 28.2. + 3 Monate = 28.5., also rechtzeitig).
 function spaetesterZugangFuer(T: Date, frist: { monate?: number; tage?: number }): Date {
-  return frist.monate != null
-    ? addDays(addMonths(addDays(T, 1), -frist.monate), -1)
-    : addDays(T, -(frist.tage ?? 0));
+  if (frist.monate == null) return addDays(T, -(frist.tage ?? 0));
+  let tag = addDays(addMonths(addDays(T, 1), -frist.monate), -1);
+  while (leq(addMonths(addDays(tag, 1), frist.monate), T)) tag = addDays(tag, 1);
+  return tag;
 }
 
-// Ende der k-ten Mietdauer-Periode ab Mietbeginn. Bei Mietbeginn am
-// Monatsletzten endet die Periode am Monatsende (31.1. + 3 Monate → 30.4.,
-// nicht 29.4. – addMonths-Klemmung würde sonst um 1–3 Tage driften).
+// Ende der k-ten Mietdauer-Periode ab Mietbeginn: Tag vor dem gleichbezeichneten
+// Tag (BGE 131 III 566 E. 3.3: Beginn 1.11. → 31.1., 30.4., 31.7., 31.10.).
+// Bei Mietbeginn am 31. endet die Periode am Monatsende (31.1. + 3 Monate →
+// 30.4.). Bis 25.12.2026 galt das auch für den 28.2. und den 30.4.: Aus dem
+// 28.2. wurde so ein «Monat» bis 31.3. (32 Tage) statt bis 27.3.
 function periodenEnde(beginn: Date, monate: number): Date {
-  return isLastDayOfMonth(beginn)
+  return beginn.getDate() === 31
     ? lastDayOfMonth(addMonths(beginn, monate))
     : addDays(addMonths(beginn, monate), -1);
+}
+
+// Offenlegung (§8): Für Mietbeginne ab dem 29. und am Monatsletzten gibt es,
+// soweit ersichtlich, keine Rechtsprechung (Suche 25.12.2026).
+function mietdauerAnnahme(beginn: Date): string | null {
+  if (beginn.getDate() < 29 && +beginn !== +lastDayOfMonth(beginn)) return null;
+  return `Mietbeginn ${fmt(beginn)} am Monatsende: Das Gesetz regelt nicht ausdrücklich, an welchem Tag eine Mietdauer dann endet; gerichtlich geklärt ist es, soweit ersichtlich, nicht. ` +
+    (beginn.getDate() === 31
+      ? 'Gerechnet ist bis zum letzten Tag des Monats; '
+      : 'Gerechnet ist bis zum Tag vor dem gleichbezeichneten Tag (Art. 77 Abs. 1 Ziff. 3 OR sinngemäss); ') +
+    'das Mietende kann um einzelne Tage abweichen. Ein vertraglich vereinbarter Termin geht vor (Art. 266a Abs. 1 OR).';
 }
 
 // Kandidaten-Termine gemäss Quelle (aufsteigend, ab dem Zugangsmonat).
@@ -145,19 +184,24 @@ function kandidaten(input: MietInput, quelle: TerminQuelle, zugang: Date): Date[
   return out;
 }
 
+const UNGEPRUEFT = ' Vorausgesetzt ist, dass die Zahlungsfrist beim Aussprechen der Kündigung abgelaufen war (Art. 257d OR); ohne Zugang der Zahlungsaufforderung ist das nicht geprüft.';
+
 // ─── Hauptfunktion ────────────────────────────────────────────────────────
 
-export function berechneMietkuendigung(input: MietInput): MietErgebnis {
+export function berechneMietkuendigung(eingabe: MietInput): MietErgebnis {
+  // Kündigt nach Gesetz nur eine Partei, gilt sie — auch bei anderer Eingabe.
+  const input: MietInput = { ...eingabe, partei: KUENDIGENDE_PARTEI[eingabe.kuendigungsart] ?? eingabe.partei };
   const rechenweg: Rechenschritt[] = [];
   const annahmen: string[] = [];
   const warnungen: string[] = [];
 
   const zugang = parseISO(input.zugang);
-  const istRaum = input.objekt === 'wohnung' || input.objekt === 'geschaeftsraum';
+  const istRaum = istWohnOderGeschaeftsraum(input.objekt);
 
-  // Art. 266m Abs. 1 / 266n / 273a Abs. 1 OR schützen nur die «Wohnung der
-  // Familie» — bei Geschäftsräumen bleibt die Angabe unbeachtlich (RV-33).
-  const istFamilienwohnung = input.objekt === 'wohnung' && input.familienwohnung === true;
+  // Art. 266m Abs. 1 / 273a Abs. 1 OR: «Dient die gemietete Sache als Wohnung der
+  // Familie». Massgebend ist der Gebrauch, nicht die Objektart: Geschäftsräume, in
+  // denen die Familie auch wohnt, sind geschützt (BGE 137 III 208 E. 2.3).
+  const istFamilienwohnung = istRaum && input.familienwohnung === true;
 
   // ── Form / Nichtigkeit (Wohn-/Geschäftsräume, Art. 266l–266o) ──
   if (istRaum && ['ordentlich', 'zahlungsverzug', 'pflichtverletzung', 'wichtige_gruende', 'eigenbedarf'].includes(input.kuendigungsart)) {
@@ -218,9 +262,6 @@ export function berechneMietkuendigung(input: MietInput): MietErgebnis {
   }
 
   if (input.kuendigungsart === 'zahlungsverzug' || input.kuendigungsart === 'pflichtverletzung') {
-    if (!istRaum) {
-      warnungen.push('Bei anderen Objekten als Wohn-/Geschäftsräumen ist die Kündigung nach Art. 257d Abs. 2 / 257f OR fristlos möglich – dieser Rechner berechnet hier kein Datum.');
-    }
     let zahlungsfristEnde: Date | undefined;
     let zahlungsfristRoh: Date | undefined;
     if (input.kuendigungsart === 'zahlungsverzug' && input.zahlungsaufforderungZugang) {
@@ -241,10 +282,58 @@ export function berechneMietkuendigung(input: MietInput): MietErgebnis {
         normen: [N_257d, N_77, N_78],
         rechtsprechung: [rechtsprechung('BGE_119_II_147')],
       });
+      annahmen.push(
+        `Gerechnet ist die gesetzliche Mindestfrist von ${zfTage} Tagen; hat der Vermieter eine längere Zahlungsfrist gesetzt, gilt diese.`,
+        'Der Mieter hat innert der Zahlungsfrist nicht bezahlt, und der Vermieter hat die Kündigung erst nach ihrem Ablauf ausgesprochen, nicht nur zugestellt.',
+      );
+      if (input.objekt === 'moebliertes_zimmer') {
+        annahmen.push('Möbliertes Zimmer: Als Wohnraum gilt die Zahlungsfrist von 30 Tagen (Art. 257d Abs. 1 OR). Ob wegen der kurzen Kündigungsfrist von Art. 266e OR zehn Tage genügen, hat ein kantonales Gericht offengelassen; höchstrichterlich geklärt ist es, soweit ersichtlich, nicht.');
+      }
+    }
+    const norm = input.kuendigungsart === 'zahlungsverzug' ? N_257d : N_257f;
+    warnungen.push('Die Erstreckung des Mietverhältnisses ist bei Kündigung nach Art. 257d/257f OR ausgeschlossen (Art. 272a OR).');
+
+    // Art. 257d Abs. 2 OR: gekündigt werden kann erst, wenn der Mieter «innert der
+    // gesetzten Frist» nicht bezahlt hat. BGE 119 II 147 E. 3: Ablauf abwarten;
+    // BGE 121 III 156 E. 1c/aa (Änderung von BGE 119 II 147 E. 4): fehlt eine
+    // Voraussetzung, ist die Kündigung unwirksam, nicht bloss anfechtbar.
+    if (zahlungsfristEnde && leq(zugang, zahlungsfristEnde)) {
+      const ab = fmt(addDays(zahlungsfristEnde, 1));
+      rechenweg.push({
+        beschreibung: 'Stufe 2 – Kündigung vor Ablauf der Zahlungsfrist (Art. 257d Abs. 2 OR)',
+        zwischenergebnis:
+          `Zugang der Kündigung ${fmt(zugang)}, Zahlungsfrist bis ${fmt(zahlungsfristEnde)}: Der Vermieter muss den Ablauf der Zahlungsfrist abwarten, bevor er kündigt. ` +
+          'Die verfrühte Kündigung ist unwirksam und gilt auch nicht für einen späteren Termin. Der Mieter kann das ohne Anfechtung innert 30 Tagen geltend machen. ' +
+          `Hat er bis zum Ablauf der Frist nicht bezahlt, kann der Vermieter ab dem ${ab} neu kündigen.`,
+        normen: [N_257d],
+        rechtsprechung: [rechtsprechung('BGE_119_II_147'), rechtsprechung('BGE_121_III_156')],
+      });
+      warnungen.push('Hat der Mieter den Rückstand auch später nicht bezahlt, kann es rechtsmissbräuchlich sein, sich auf die verfrühte Kündigung zu berufen (Art. 2 ZGB; BGer 4A_333/2022 E. 4.3).');
+      return {
+        ...abschluss(input, zugang, undefined, undefined, zahlungsfristEnde, rechenweg, annahmen, warnungen, [norm, N_272a, N_77], true, undefined, zahlungsfristRoh),
+        status: 'unwirksam',
+        ergebnis:
+          `Die Kündigung ist UNWIRKSAM: Sie ging am ${fmt(zugang)} zu, vor Ablauf der Zahlungsfrist am ${fmt(zahlungsfristEnde)} (Art. 257d OR). ` +
+          `Das Mietverhältnis dauert fort; eine neue Kündigung ist ab dem ${ab} möglich, wenn der Mieter bis dahin nicht bezahlt hat.`,
+      };
+    }
+    const fristUngeprueft = input.kuendigungsart === 'zahlungsverzug' && !zahlungsfristEnde;
+    if (fristUngeprueft) {
+      warnungen.push(`Ohne den Zugang der Zahlungsaufforderung ist nicht geprüft, ob die Zahlungsfrist von mindestens ${istRaum ? 30 : 10} Tagen abgelaufen war. Eine vorher ausgesprochene Kündigung ist unwirksam (Art. 257d OR; BGE 119 II 147 E. 3, BGE 121 III 156 E. 1c).`);
+    }
+
+    // Andere Sachen: «fristlos» (Art. 257d Abs. 2, 257f Abs. 3 OR) — Ende mit dem Zugang.
+    if (!istRaum) {
+      rechenweg.push({
+        beschreibung: `Fristlose Kündigung (${input.kuendigungsart === 'zahlungsverzug' ? 'Art. 257d Abs. 2' : 'Art. 257f Abs. 3'} OR)`,
+        zwischenergebnis: `Kein Wohn- oder Geschäftsraum: Der Vermieter kann fristlos kündigen. Das Mietverhältnis endet mit dem Zugang am ${fmt(zugang)}.`,
+        normen: [norm],
+      });
+      const r = abschluss(input, zugang, zugang, undefined, zahlungsfristEnde, rechenweg, annahmen, warnungen, [norm, N_77], true, undefined, zahlungsfristRoh);
+      return fristUngeprueft ? { ...r, ergebnis: r.ergebnis + UNGEPRUEFT } : r;
     }
     const basis = addDays(zugang, 30);
     const ende = lastDayOfMonth(basis); // stets ≥ basis → «30 Tage auf Ende eines Monats» gewahrt
-    const norm = input.kuendigungsart === 'zahlungsverzug' ? N_257d : N_257f;
     rechenweg.push({
       beschreibung: input.kuendigungsart === 'zahlungsverzug'
         ? 'Stufe 2 – Kündigung (Art. 257d Abs. 2 OR)'
@@ -255,11 +344,14 @@ export function berechneMietkuendigung(input: MietInput): MietErgebnis {
         (input.kuendigungsart === 'pflichtverletzung' ? ' Bei vorsätzlicher schwerer Schädigung ist die fristlose Kündigung möglich (Abs. 4).' : ''),
       normen: [norm, N_77],
     });
-    warnungen.push('Die Erstreckung des Mietverhältnisses ist bei Kündigung nach Art. 257d/257f OR ausgeschlossen (Art. 272a OR).');
-    return abschluss(input, zugang, istRaum ? ende : undefined, undefined, zahlungsfristEnde, rechenweg, annahmen, warnungen, [norm, N_272a, N_77], true, undefined, zahlungsfristRoh);
+    const r = abschluss(input, zugang, ende, undefined, zahlungsfristEnde, rechenweg, annahmen, warnungen, [norm, N_272a, N_77], true, undefined, zahlungsfristRoh);
+    return fristUngeprueft ? { ...r, ergebnis: r.ergebnis + UNGEPRUEFT } : r;
   }
 
   if (input.kuendigungsart === 'konsumgueter') {
+    if (input.objekt !== 'bewegliche_sache') {
+      throw new Error('Art. 266k OR gilt nur für bewegliche Sachen, die dem privaten Gebrauch des Mieters dienen und gewerblich vermietet werden, nicht für Wohnungen und andere unbewegliche Sachen.');
+    }
     if (!input.mietbeginn) throw new Error('Art. 266k OR: Bitte den Mietbeginn angeben (Ende einer dreimonatigen Mietdauer).');
     const beginn = parseISO(input.mietbeginn);
     const fruehestens = addDays(zugang, 30);
@@ -275,6 +367,9 @@ export function berechneMietkuendigung(input: MietInput): MietErgebnis {
         `der Vermieter hat keinen Entschädigungsanspruch. Zugang ${fmt(zugang)} + 30 Tage = ${fmt(fruehestens)} → Ende am ${fmt(ende!)}.`,
       normen: [N_266k, N_77],
     });
+    annahmen.push('Die Sache dient dem privaten Gebrauch des Mieters und wird vom Vermieter im Rahmen seiner gewerblichen Tätigkeit vermietet (Art. 266k OR); sonst gilt Art. 266f OR (drei Tage).');
+    const dauer = mietdauerAnnahme(beginn);
+    if (dauer) annahmen.push(dauer);
     return abschluss(input, zugang, ende!, undefined, undefined, rechenweg, annahmen, warnungen, [N_266k, N_77], true);
   }
 
@@ -321,7 +416,7 @@ export function berechneMietkuendigung(input: MietInput): MietErgebnis {
   let quelle: TerminQuelle = sonderGesetzlich
     ? (ORTSUEBLICHE_TERMINE[input.kanton].typ === 'unbekannt' || ORTSUEBLICHE_TERMINE[input.kanton].typ === 'keine' ? 'gesetzlich' : 'ortsueblich')
     : input.terminQuelle ?? 'ortsueblich';
-  if (input.objekt === 'moebliertes_zimmer' && quelle === 'ortsueblich') quelle = 'gesetzlich'; // Art. 266e: Ende einer einmonatigen Mietdauer
+  if (frist.norm === N_266e && quelle === 'ortsueblich') quelle = 'gesetzlich'; // Art. 266e: Ende einer einmonatigen Mietdauer
 
   let liste: Date[];
   try {
@@ -341,6 +436,14 @@ export function berechneMietkuendigung(input: MietInput): MietErgebnis {
     } else {
       throw e;
     }
+  }
+
+  if (quelle === 'gesetzlich' && input.mietbeginn) {
+    const dauer = mietdauerAnnahme(parseISO(input.mietbeginn));
+    if (dauer) annahmen.push(dauer);
+  }
+  if (!sonderGesetzlich && input.vereinbarteFristMonate == null && !['wohnung', 'geschaeftsraum'].includes(input.objekt)) {
+    annahmen.push('Gerechnet mit der gesetzlichen Frist; eine vereinbarte längere Frist oder ein anderer vereinbarter Termin geht vor (Art. 266a Abs. 1 OR).');
   }
 
   const quelleText =
@@ -404,13 +507,13 @@ function abschluss(
   verfehlter?: Date,
   zahlungsfristRoh?: Date,
 ): MietErgebnis {
-  const istRaum = input.objekt === 'wohnung' || input.objekt === 'geschaeftsraum';
+  const istRaum = istWohnOderGeschaeftsraum(input.objekt);
   let anfechtungBis: Date | undefined;
   let anfechtungRoh: Date | undefined;
   let erstreckungBis: Date | undefined;
 
   if (istRaum && input.partei === 'vermieter') {
-    const familienwohnung = input.objekt === 'wohnung' && input.familienwohnung === true;
+    const familienwohnung = input.familienwohnung === true;
     anfechtungRoh = addDays(zugang, 30);
     const grenze = werktagOderNaechster(anfechtungRoh, input.kanton).tag;
     anfechtungBis = grenze;
@@ -436,6 +539,18 @@ function abschluss(
     `Kündigende Partei: ${input.partei === 'vermieter' ? 'Vermieter' : 'Mieter'}; Kanton ${input.kanton} (Feiertage für Art. 78 OR).`,
     'Zugang nach absoluter Empfangstheorie; A-Post-Plus-Zustellung ist auch samstags möglich.',
   );
+  // Einordnung, die vom Sachverhalt abhängt (§8).
+  if (input.objekt === 'wohnung' || input.objekt === 'moebliertes_zimmer') {
+    annahmen.push(
+      (input.objekt === 'moebliertes_zimmer' ? 'Das möblierte Zimmer dient zum Wohnen und gilt als Wohnraum. ' : '') +
+      'Keine Ferienwohnung, die für höchstens drei Monate gemietet ist: Für sie gelten die Bestimmungen über Wohn- und Geschäftsräume nicht (Art. 253a Abs. 2 OR).',
+    );
+    normverweise.push(N_253a);
+  }
+  if (input.objekt === 'einstellplatz') {
+    annahmen.push('Der Platz ist gesondert vermietet. Überlässt ihn der Vermieter zusammen mit Wohn- oder Geschäftsräumen, gelten deren Bestimmungen, auch bei getrennten Verträgen (Art. 253a Abs. 1 OR; BGE 125 III 231 E. 2).');
+    normverweise.push(N_253a);
+  }
   warnungen.push(
     'Ortsübliche Termine sind eine TATFRAGE und variieren teils nach Gemeinde – verbindliche Auskunft erteilt die Schlichtungsbehörde bzw. die Gemeinde.',
     'Bei Wohn-/Geschäftsräumen: Schriftform; Vermieterkündigung nur mit amtlich genehmigtem Formular; Familienwohnung mit Sonderschutz (Art. 266l–266n OR) – Verstoss macht die Kündigung nichtig (Art. 266o OR).',

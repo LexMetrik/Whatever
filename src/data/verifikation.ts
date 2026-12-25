@@ -287,8 +287,33 @@ export const VERIFIKATION: Record<string, VerifikationsEintrag> = {
   },
   BGE_119_II_147: {
     aktenzeichen: 'BGE 119 II 147',
-    aussage: 'Die Zahlungsfrist nach Art. 257d OR beginnt nach der relativen Empfangstheorie.',
+    aussage: 'Die Zahlungsfrist nach Art. 257d OR beginnt nach der relativen Empfangstheorie; der Vermieter muss ihren Ablauf abwarten, bevor er kündigt.',
     verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, Regest Ziff. 1–2, E. 2 und E. 3',
+  },
+  BGE_121_III_156: {
+    aktenzeichen: 'BGE 121 III 156',
+    aussage: 'Eine Kündigung, deren gesetzliche oder vertragliche Voraussetzungen fehlen, ist unwirksam; das muss der Mieter nicht innert 30 Tagen anfechten.',
+    verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, Regest und E. 1c/aa',
+  },
+  BGer_4A_333_2022: {
+    aktenzeichen: 'BGer 4A_333/2022',
+    aussage: 'Wer den Mietzinsausstand auch später nicht bezahlt, beruft sich in der Regel rechtsmissbräuchlich auf eine verfrühte Zahlungsverzugskündigung.',
+    verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, E. 4.3, Urteil vom 9.11.2022',
+  },
+  BGE_125_III_231: {
+    aktenzeichen: 'BGE 125 III 231',
+    aussage: 'Ein zusammen mit der Wohnung vermieteter Autoabstellplatz untersteht den Bestimmungen über Wohnräume (Art. 253a Abs. 1 OR).',
+    verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, Regest und E. 2',
+  },
+  BGE_131_III_566: {
+    aktenzeichen: 'BGE 131 III 566',
+    aussage: 'Ohne Ortsgebrauch rechnet sich die dreimonatige Mietdauer ab Beginn des Mietverhältnisses (1. November → 31. Januar, 30. April, 31. Juli, 31. Oktober).',
+    verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, E. 3.3',
   },
   // RESERVE (Audit 5.6.2026): noch unreferenziert.
   BGE_107_II_189: {

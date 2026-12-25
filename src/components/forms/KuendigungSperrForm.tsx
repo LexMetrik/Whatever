@@ -221,7 +221,7 @@ export function KuendigungSperrForm({ onBeendigung }: {
       <SperrereignisseEditor
         wert={form.sperrereignisse ?? []}
         onChange={(liste) => set('sperrereignisse', liste)}
-        hinweis={form.kuendigendePartei === 'arbeitnehmer' ? 'nur bei Arbeitgeberkündigung relevant' : undefined}
+        partei={form.kuendigendePartei}
       />
 
       <FehlerBox fehler={fehler} />

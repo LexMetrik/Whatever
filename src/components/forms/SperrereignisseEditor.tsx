@@ -3,7 +3,7 @@ import { NormText } from '../NormText';
 import { DatumsFeld } from '../DatumsFeld';
 import { Field, inputCls, ListenEditor } from '../vorlagen/ui';
 import { usePaneKlasse } from '../layout/PaneKontext';
-import { SPERREREIGNIS_TYPEN, MIT_NIEDERKUNFT, sperrereignisEntfernen, sperrereignisTypSetzen } from './sperrereignisseShared';
+import { HINWEIS_ARBEITNEHMER, MIT_NIEDERKUNFT, sperrereignisTypen, sperrereignisEntfernen, sperrereignisTypSetzen } from './sperrereignisseShared';
 
 // ─── Geteilter Sperrereignis-Listen-Editor (Art. 336c OR) ───────────────────
 //
@@ -17,11 +17,11 @@ import { SPERREREIGNIS_TYPEN, MIT_NIEDERKUNFT, sperrereignisEntfernen, sperrerei
 // Typen-Katalog + Entfernen-Helfer: sperrereignisseShared.ts (react-refresh-
 // Regel: Komponenten-Dateien exportieren nur Komponenten — Logik-Check 6.6.2026).
 
-export function SperrereignisseEditor({ wert, onChange, hinweis }: {
+export function SperrereignisseEditor({ wert, onChange, partei = 'arbeitgeber' }: {
   wert: Sperrereignis[];
   onChange: (liste: Sperrereignis[]) => void;
-  /** Optionaler Zusatz neben dem Titel (z. B. «nur bei Arbeitgeberkündigung relevant»). */
-  hinweis?: string;
+  /** Kündigende Partei: bestimmt die wählbaren Ereignisse und den Hinweis. */
+  partei?: 'arbeitgeber' | 'arbeitnehmer';
 }) {
   const pk = usePaneKlasse();
   const update = (i: number, patch: Partial<Sperrereignis>) => {
@@ -33,9 +33,11 @@ export function SperrereignisseEditor({ wert, onChange, hinweis }: {
   return (
     <div className="space-y-3">
       <h4 className="lc-overline">
-        Sperrereignisse (Art. 336c OR)
-        {hinweis && <span className="ml-2 text-xs font-normal text-ink-500">({hinweis})</span>}
+        Sperrereignisse {partei === 'arbeitnehmer' ? '(Art. 336d OR)' : '(Art. 336c OR)'}
       </h4>
+      {partei === 'arbeitnehmer' && (
+        <p className="text-xs text-ink-600"><NormText text={HINWEIS_ARBEITNEHMER} /></p>
+      )}
 
       {/* R2-F/F1-9: der handgebaute Repeater (eigene Knopf-Optik `px-3 py-1.5
           bg-surface hover:bg-brass-100`, Hinzufügen ÜBER der Liste, «Entfernen»
@@ -55,7 +57,7 @@ export function SperrereignisseEditor({ wert, onChange, hinweis }: {
           <div className={pk('grid grid-cols-1 sm:grid-cols-3 gap-3', 'grid grid-cols-1 @xl/pane:grid-cols-3 gap-3')}>
             <Field label="Typ">
               <select value={e.typ} onChange={(ev) => onChange(sperrereignisTypSetzen(wert, i, ev.target.value as SperrereignisTyp))} className={inputCls}>
-                {SPERREREIGNIS_TYPEN.map((t) => <option key={t.code} value={t.code}>{t.label}</option>)}
+                {sperrereignisTypen(partei, e.typ).map((t) => <option key={t.code} value={t.code}>{t.label}</option>)}
               </select>
             </Field>
             {/* B5-Fix 10.6.2026 (SHK-Abgleich), aus KombinierteAnsicht übernommen:
@@ -92,7 +94,10 @@ export function SperrereignisseEditor({ wert, onChange, hinweis }: {
           {e.typ === 'urlaub_tod_mutter' && (
             <p className="text-xs text-brass-700"><NormText text={`Urlaub des anderen Elternteils nach Tod der Mutter: 14 Wochen ab dem Tag nach dem Tod, an aufeinanderfolgenden Tagen (Art. 336c Abs. 1 lit. cquinquies i.V.m. Art. 329gbis OR).`} /></p>
           )}
-          {e.typ === 'militaer_zivil' && (
+          {e.typ === 'dienst_vorgesetzter' && (
+            <p className="text-xs text-brass-700"><NormText text={`Obligatorischer Militär-, Schutz- oder Zivildienst eines Vorgesetzten, dessen Funktionen die kündigende Person ausüben kann, oder des Arbeitgebers selbst. Nur erfassen, wenn sie dessen Tätigkeit während des Dienstes übernehmen muss (Art. 336d Abs. 1 OR).`} /></p>
+          )}
+          {e.typ === 'militaer_zivil' && partei === 'arbeitgeber' && (
             <p className="text-xs text-brass-700">Bei Dauer &gt; 11 Tage wird die Sperrfrist automatisch je 4 Wochen davor und danach erweitert (Art. 336c Abs. 1 lit. a OR).</p>
           )}
           {/* RL-13 PR 2 (UI-05/W-04): Bezug nur auf FRÜHERE Krankheit/Unfall-

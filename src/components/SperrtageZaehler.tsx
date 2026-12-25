@@ -19,6 +19,7 @@ const TYP_LABEL: Record<string, string> = {
   mutterschaftsurlaub_verlaengert: 'Verlängerter Mutterschaftsurlaub (lit. cbis)',
   zusatzurlaub_tod_elternteil: 'Zusatzurlaub nach Tod des anderen Elternteils (lit. cter)',
   urlaub_tod_mutter: 'Urlaub nach Tod der Mutter (lit. cquinquies)',
+  dienst_vorgesetzter: 'Dienst des Vorgesetzten oder Arbeitgebers (Art. 336d OR)',
 };
 
 
