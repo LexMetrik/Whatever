@@ -28,6 +28,7 @@
 // IDs (§2.6, aus der amtlichen Nummern-/Dateinamen-Systematik, NIE aus dem DAM-Token):
 //   KS regulär:  ESTV-KS-DBG-50A / ESTV-KS-VSTG-30 / ESTV-KS-STG-12  (primäre Steuerart =
 //                erster Suffix-Buchstabe; deckungsgleich mit den kuratierten Registerkeys)
+//   Fassung neben einer anderen: ESTV-KS-DBG-37A-V2026 (Regeln: vergibIds)
 //   KS-Beilagen: ESTV-KS-DBG-45-ANHANG1-1 / …-FAQ / …-SCHEMA / …-FRAGEBOGEN
 //   W-Serie:     ESTV-KS-W95-002 (alte Weisungen, Dateiname `dbst-ks-wNN-NNN[-JJJJ]`)
 //   Mitteilung:  ESTV-MITTEILUNG-020-DVS-CHECKLISTE · Merkblatt-Beilage: ESTV-MB-S-02-122-1B
@@ -82,9 +83,11 @@ export const ESTV_KS_SEITEN: readonly EstvKsSeiteDef[] = [
  *  Zustands-Manifest; die kuratierten ESTV-RS-/ESTV-MWST-Einträge sind nicht Teil dieser Quelle. */
 export const ESTV_KS_ID_PREFIXE = ['ESTV-KS-', 'ESTV-MITTEILUNG-', 'ESTV-MB-'] as const;
 
-/** Kuratiert-bekannte KS (§2.6 «bestehender Key gewinnt» → skip; M5-Migrations-Posten). */
-export const ESTV_KURIERT_BEKANNT: ReadonlySet<string> = new Set([
-  'ESTV-KS-DBG-5A', 'ESTV-KS-DBG-6A', 'ESTV-KS-DBG-32A', 'ESTV-KS-DBG-37',
+/** Kuratiert-bekannte KS (§2.6 «bestehender Key gewinnt» → skip; M5-Migrations-Posten) →
+ *  Datei-Jahr der kuratierten Fassung (`stand` in register.ts). Übersprungen wird NUR diese Fassung;
+ *  jede andere (live 25.12.2026: KS 5a vom 22.12.2026, KS 37 vom 22.7.2013) ist ein eigenes Dokument. */
+export const ESTV_KURIERT_BEKANNT: ReadonlyMap<string, string> = new Map([
+  ['ESTV-KS-DBG-5A', '2022'], ['ESTV-KS-DBG-6A', '2024'], ['ESTV-KS-DBG-32A', '2025'], ['ESTV-KS-DBG-37', '2020'],
 ]);
 
 // ── Roh-Item einer Indexseite ─────────────────────────────────────────────────
@@ -180,6 +183,12 @@ export function parseDateiname(dateiname: string): DateinamenBefund {
 export function versionsJahrAusTitel(titel: string): string | null {
   const m = /\bVersion vom\s+\d{1,2}\.\s*(?:[A-Za-zÄÖÜäöü]+|\d{1,2}\.?)\s*(\d{4})/.exec(titel);
   return m ? m[1] : null;
+}
+
+/** Jahr der Datei-Systematik (`dbst-ks-2018-1-037a-d` → 2018, `1-037A-D-2026` → 2026); sonst null. */
+export function dateiJahr(dateiname: string): string | null {
+  const stem = dateiname.replace(/\.pdf$/i, '').replace(/-(de|fr|it)$/i, '');
+  return (/^dbst-ks-(\d{4})-/i.exec(stem) ?? /^1-\d+.*-(\d{4})$/.exec(stem))?.[1] ?? null;
 }
 
 /** Dokument-ID aus dem Befund (§2.6, pfadsicher GROSS). */
@@ -337,6 +346,18 @@ export function driftToken(titel: string, datumLabel: string, url: string): stri
   return createHash('sha256').update(`${titel} ${datumLabel} ${url}`, 'utf8').digest('hex').slice(0, 16);
 }
 
+/** Dateiname aus der URL (dekodiert). */
+export function dateinameAusUrl(url: string): string {
+  return decodeURIComponent(url.split('/').pop() ?? '');
+}
+
+/** id → Dateiname aller je geführten ESTV-KS-Dokumente (letzter Zustand, auch entlistete) für vergibIds. */
+export function bekannteDateinamen(letzterZustand: ReadonlyMap<string, { quelle_url: string }>): Map<string, string> {
+  return new Map([...letzterZustand]
+    .filter(([id]) => ESTV_KS_ID_PREFIXE.some((p) => id.startsWith(p)))
+    .map(([id, z]) => [id, dateinameAusUrl(z.quelle_url)]));
+}
+
 // ── HTML-Parsing einer Indexseite ─────────────────────────────────────────────
 
 /** Zerlegt einen download-item-Anker (inneres HTML) in Titel/Beschreibung/Datumslabel. */
@@ -369,7 +390,7 @@ export function parseIndexSeite(html: string): RohEstvItem[] {
     if (!/\.pdf$/i.test(href.split('?')[0])) continue;
     const inhalt = parseAnkerInhalt(m[2]);
     if (!inhalt) continue;
-    out.push({ href, ...inhalt, dateiname: decodeURIComponent(href.split('/').pop() ?? '') });
+    out.push({ href, ...inhalt, dateiname: dateinameAusUrl(href) });
   }
   return out;
 }
@@ -386,6 +407,62 @@ const ERLASS_ABK: Record<'DBG' | 'VSTG' | 'STG', string[]> = {
   STG: ['StG'],
 };
 
+type UrlEintrag = { roh: RohEstvItem; seiten: EstvKsSeiteDef[] };
+
+/** Vergebener Key; `version` = Datei-Jahr, wenn die Fassung neben einer anderen einen eigenen Key trägt. */
+export interface IdVergabe { id: string; version: string | null }
+
+function basisId(roh: RohEstvItem, seiten: EstvKsSeiteDef[]): string {
+  return dokIdVon(parseDateiname(roh.dateiname), seiten[0].tag, versionsJahrAusTitel(roh.titel));
+}
+
+/**
+ * Vergibt je URL genau einen Key. Die ESTV listet Fassungen desselben KS nebeneinander, ohne dass der
+ * Titel sie unterscheidet (live seit 6.11.2026: KS 37A von 2018 und 2026, Lauf 42633394555). Regeln:
+ *  1. Ein im Zustands-Manifest vergebener Versions-Key (`-V<Datei-Jahr>`) bleibt, auch wenn die
+ *     Schwester-Fassung später entlistet wird.
+ *  2. Kuratierte Keys gehören nur ihrer Fassung (ESTV_KURIERT_BEKANNT); andere → `-V<Datei-Jahr>`.
+ *  3. Mehrere Fassungen mit gleichem Basis-Key: den Basis-Key behält die Datei, die ihn laut Manifest
+ *     (`bekannt`: id → Dateiname) trägt, sonst die älteste; die übrigen → `-V<Datei-Jahr>`.
+ *  4. Bleibt eine Kollision, wirft die Vergabe mit beiden Quellen (§8: nie still verwerfen).
+ */
+export function vergibIds(eintraege: UrlEintrag[], bekannt: ReadonlyMap<string, string>): Map<string, IdVergabe> {
+  const out = new Map<string, IdVergabe>();
+  const traeger = new Map<string, RohEstvItem>();
+  const setze = (roh: RohEstvItem, id: string, version: string | null): void => {
+    const vor = traeger.get(id);
+    if (vor) throw new Error(`adapter-estv-ks: Key-Kollision '${id}' — ${vor.href} («${vor.titel}») und ${roh.href} («${roh.titel}») — ID-Systematik schärfen (§2.6).`);
+    traeger.set(id, roh);
+    out.set(roh.href, { id, version });
+  };
+  const offen = new Map<string, UrlEintrag[]>();
+  for (const e of eintraege) {
+    const { roh, seiten } = e;
+    const basis = basisId(roh, seiten);
+    const jahr = dateiJahr(roh.dateiname);
+    const versId = jahr ? dokIdVon(parseDateiname(roh.dateiname), seiten[0].tag, jahr) : basis;
+    const kuratiertesJahr = ESTV_KURIERT_BEKANNT.get(basis);
+    if (versId !== basis && (bekannt.has(versId) || (kuratiertesJahr !== undefined && kuratiertesJahr !== jahr))) {
+      setze(roh, versId, jahr);
+    } else {
+      offen.set(basis, [...(offen.get(basis) ?? []), e]);
+    }
+  }
+  for (const [basis, gruppe] of offen) {
+    const jahr = (e: UrlEintrag): string => dateiJahr(e.roh.dateiname) ?? '';
+    const sortiert = [...gruppe].sort((a, b) => jahr(a).localeCompare(jahr(b)) || (a.roh.href < b.roh.href ? -1 : 1));
+    const inhaber = sortiert.find((e) => e.roh.dateiname === bekannt.get(basis)) ?? sortiert[0];
+    setze(inhaber.roh, basis, null);
+    for (const e of sortiert) {
+      if (e === inhaber) continue;
+      const j = dateiJahr(e.roh.dateiname);
+      const eigen = j !== null && j !== dateiJahr(inhaber.roh.dateiname); // gleiches Jahr trennt nicht → Regel 4
+      setze(e.roh, eigen ? dokIdVon(parseDateiname(e.roh.dateiname), e.seiten[0].tag, j) : basis, j);
+    }
+  }
+  return out;
+}
+
 /**
  * Baut aus einem dedupliziertem Roh-Item + seinen Listungs-Seiten Dokument + Kanten.
  * Kaskade: Dateinamen-Suffix (amtlich) → Beschreibung (amtlich) → Seiten-Kontext (maschinell).
@@ -395,9 +472,10 @@ export function baueDokUndKanten(
   roh: RohEstvItem,
   seiten: EstvKsSeiteDef[],
   abgerufen: string,
+  vergabe?: IdVergabe,
 ): { dok: SoftLawDok; kanten: NormRefKante[] } {
   const b = parseDateiname(roh.dateiname);
-  const id = dokIdVon(b, seiten[0].tag, versionsJahrAusTitel(roh.titel));
+  const id = vergabe?.id ?? basisId(roh, seiten);
 
   // Kaskade der Erlass-Zuordnung (ehrlich je Stufe, §0/A3).
   let erlasse: ('DBG' | 'VSTG' | 'STG')[];
@@ -445,7 +523,9 @@ export function baueDokUndKanten(
     behoerde: 'ESTV',
     doktyp,
     titel,
-    nummer: nummerAnzeige(b, roh.titel),
+    nummer: vergabe?.version
+      ? `${nummerAnzeige(b, roh.titel)} · Version ${titelDatum ?? beschreibungDatum ? stand.split('-').reverse().join('.') : vergabe.version}`
+      : nummerAnzeige(b, roh.titel),
     // W2-TRENNUNG (29.8.2026): ESTV = Eidgenössische STEUERverwaltung —
     // Kreis-/Rundschreiben zur direkten Bundessteuer und zur Verrechnungs-
     // steuer sind ausnahmslos Steuerdokumente, nie Sozialversicherung.
@@ -505,13 +585,14 @@ export function baueDokUndKanten(
 /**
  * Verarbeitet die (bereits geladenen) drei Indexseiten: Count-Gates (vor Dedupe) + Struktur-Probe,
  * URL-Dedupe (Quer-Listung = ein Dokument, Seiten-Union), kuratiert-bekannte übersprungen,
- * Key-Eindeutigkeit erzwungen. Wirft bei ROT (§8: kein stiller Teil-Snapshot).
+ * Key-Eindeutigkeit erzwungen (vergibIds). Wirft bei ROT (§8: kein stiller Teil-Snapshot).
  */
 export function verarbeiteIndexSeiten(
   seitenHtml: { def: EstvKsSeiteDef; html: string }[],
   abgerufen: string,
+  bekannt: ReadonlyMap<string, string> = new Map(),
 ): { dokumente: SoftLawDok[]; kanten: NormRefKante[] } {
-  const proUrl = new Map<string, { roh: RohEstvItem; seiten: EstvKsSeiteDef[] }>();
+  const proUrl = new Map<string, UrlEintrag>();
   for (const { def, html } of seitenHtml) {
     const items = parseIndexSeite(html);
     if (items.length < def.min) {
@@ -528,14 +609,11 @@ export function verarbeiteIndexSeiten(
   }
   const dokumente: SoftLawDok[] = [];
   const kanten: NormRefKante[] = [];
-  const gesehen = new Set<string>();
+  const ids = vergibIds([...proUrl.values()], bekannt);
   for (const { roh, seiten } of proUrl.values()) {
-    const { dok, kanten: ks } = baueDokUndKanten(roh, seiten, abgerufen);
-    if (ESTV_KURIERT_BEKANNT.has(dok.id)) continue; // bestehender Key gewinnt (§2.6) → skip
-    if (gesehen.has(dok.id)) {
-      throw new Error(`adapter-estv-ks: Key-Kollision '${dok.id}' (${roh.dateiname}) — ID-Systematik schärfen (§2.6).`);
-    }
-    gesehen.add(dok.id);
+    const vergabe = ids.get(roh.href)!;
+    if (ESTV_KURIERT_BEKANNT.has(vergabe.id)) continue; // bestehender Key gewinnt (§2.6) → skip
+    const { dok, kanten: ks } = baueDokUndKanten(roh, seiten, abgerufen, vergabe);
     dokumente.push(dok);
     kanten.push(...ks);
   }
@@ -557,6 +635,8 @@ export async function ladeIndex(url: string, fetchImpl?: typeof fetch): Promise<
 
 export interface CrawlOptionen {
   abgerufen: string; // ISO (kein Date.now, §2)
+  /** Bisherige Key-Träger aus dem Zustands-Manifest (id → Dateiname), s. vergibIds. */
+  bekannt: ReadonlyMap<string, string>;
   fetchImpl?: typeof fetch;
   warte?: (ms: number) => Promise<void>;
   substrat?: (tag: string, html: string) => void;
@@ -580,7 +660,7 @@ export async function crawleEstvKs(opt: CrawlOptionen): Promise<AdapterErgebnis>
     opt.substrat?.(def.tag, mainSubstrat(html));
     seitenHtml.push({ def, html });
   }
-  const { dokumente, kanten } = verarbeiteIndexSeiten(seitenHtml, opt.abgerufen);
+  const { dokumente, kanten } = verarbeiteIndexSeiten(seitenHtml, opt.abgerufen, opt.bekannt);
   const idx = [...dokumente].map((d) => `${d.id}=${d.drift_token}`).sort().join('\n');
   const indexSha = createHash('sha256').update(idx, 'utf8').digest('hex').slice(0, 16);
   return { dokumente, kanten, indexSha, abgerufen: opt.abgerufen };

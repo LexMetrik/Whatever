@@ -1,38 +1,46 @@
 {
-  "erzeugt": "2026-09-18",
+  "erzeugt": "2026-12-25",
   "erlass": "STG",
   "dokumente": {
     "ESTV-KS-DBG-13": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/sv4dAKIGCeZU/dbst-ks-2018-1-013-dvs-de.pdf",
-      "stand": "2023-10-10"
+      "stand": "2018-01-01"
     },
     "ESTV-KS-DBG-15": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/2H5NhZhB6Evl/dbst-ks-2007-1-015-dvs-de.pdf",
-      "stand": "2023-10-10"
+      "stand": "2017-10-03"
     },
     "ESTV-KS-DBG-29A": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/SOnpAx0M-Hi9/dbst-ks-2015-1-029a-dvs-de.pdf",
-      "stand": "2023-10-10"
+      "stand": "2015-09-09"
     },
     "ESTV-KS-DBG-29B": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/vBaDsqlxg7Fo/dbst-ks-2019-1-029b-dvs-de.pdf",
-      "stand": "2023-10-10"
+      "stand": "2019-12-23"
     },
     "ESTV-KS-DBG-29C": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/h36nmhxQYuz5/dbst-ks-2022-1-029c-dvs-de.pdf",
-      "stand": "2023-10-10"
+      "stand": "2022-12-23"
     },
     "ESTV-KS-DBG-39": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/0YOjeYfghXE9/dbst-ks-2013-1-039-dvs-de.pdf",
-      "stand": "2023-10-10"
+      "stand": "2013-12-23"
     },
     "ESTV-KS-DBG-5": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/m8L5i9gMslCi/dbst-ks-2004-1-005-dvs-de.pdf",
-      "stand": "2023-10-10"
+      "stand": "2004-06-01"
+    },
+    "ESTV-KS-DBG-51": {
+      "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/TkF4qP5iBxtX/1-051-DVS-2026-de.pdf",
+      "stand": "2026-11-05"
+    },
+    "ESTV-KS-DBG-5A-V2026": {
+      "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/wojHNykY8Rwh/1-005a-DVS-2026-de.pdf",
+      "stand": "2026-12-22"
     },
     "ESTV-KS-STG-12": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/fAxNm-AJNOVW/dbst-ks-2011-1-012-s-de.pdf",
-      "stand": "2023-10-10"
+      "stand": "2011-03-10"
     },
     "ESTV-KS-STG-12-SCHEMA": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/FcdvqculJq4-/dbst-ks-2011-1-012-s-schema-de.pdf",
@@ -40,11 +48,11 @@
     },
     "ESTV-KS-STG-33": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/6NqlNIOIq3YO/dbst-ks-2011-1-033-s-de.pdf",
-      "stand": "2023-10-10"
+      "stand": "2011-02-04"
     },
     "ESTV-KS-VSTG-24": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/C12aSfKWCw2X/dbst-ks-2017-1-024-vs-de.pdf",
-      "stand": "2023-10-10"
+      "stand": "2017-11-20"
     },
     "ESTV-KS-VSTG-24-ANHANG1A": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/oGVLRlI92exT/dbst-ks-2017-1-024-vs-anhang1a-de.pdf",
@@ -76,7 +84,7 @@
     },
     "ESTV-KS-VSTG-46": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/sYgmbFUTZPvn/dbst-ks-2019-1-046-vs-de.pdf",
-      "stand": "2023-10-10"
+      "stand": "2019-07-24"
     },
     "ESTV-MITTEILUNG-020-DVS-CHECKLISTE": {
       "urlBasis": "https://www.estv.admin.ch/dam/de/sd-web/2hqENQZfloRj/estv-mitteilung-020-dvs-checkliste-de.pdf",
@@ -88,56 +96,70 @@
       "dok": "ESTV-KS-DBG-13",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-10-10",
+      "stand": "2018-01-01",
       "fundstellen": []
     },
     {
       "dok": "ESTV-KS-DBG-15",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-10-10",
+      "stand": "2017-10-03",
       "fundstellen": []
     },
     {
       "dok": "ESTV-KS-DBG-29A",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-10-10",
+      "stand": "2015-09-09",
       "fundstellen": []
     },
     {
       "dok": "ESTV-KS-DBG-29B",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-10-10",
+      "stand": "2019-12-23",
       "fundstellen": []
     },
     {
       "dok": "ESTV-KS-DBG-29C",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-10-10",
+      "stand": "2022-12-23",
       "fundstellen": []
     },
     {
       "dok": "ESTV-KS-DBG-39",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-10-10",
+      "stand": "2013-12-23",
       "fundstellen": []
     },
     {
       "dok": "ESTV-KS-DBG-5",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-10-10",
+      "stand": "2004-06-01",
+      "fundstellen": []
+    },
+    {
+      "dok": "ESTV-KS-DBG-51",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-11-05",
+      "fundstellen": []
+    },
+    {
+      "dok": "ESTV-KS-DBG-5A-V2026",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-12-22",
       "fundstellen": []
     },
     {
       "dok": "ESTV-KS-STG-12",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-10-10",
+      "stand": "2011-03-10",
       "fundstellen": []
     },
     {
@@ -151,14 +173,14 @@
       "dok": "ESTV-KS-STG-33",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-10-10",
+      "stand": "2011-02-04",
       "fundstellen": []
     },
     {
       "dok": "ESTV-KS-VSTG-24",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-10-10",
+      "stand": "2017-11-20",
       "fundstellen": []
     },
     {
@@ -214,7 +236,7 @@
       "dok": "ESTV-KS-VSTG-46",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-10-10",
+      "stand": "2019-07-24",
       "fundstellen": []
     },
     {

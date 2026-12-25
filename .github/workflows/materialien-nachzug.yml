@@ -90,8 +90,9 @@ jobs:
           TORE: ${{ steps.tore.outputs.rc }}
         run: bash scripts/materialien/nachzug-stufen.sh pr
 
-      - name: Lauf rot färben (Widerspruch, Tore rot, zweiter Netzfehler in Folge)
+      - name: Lauf rot färben (Widerspruch, Tore rot, Quelle zweimal nicht nachgeladen)
         if: steps.lauf.outputs.widerspruch != '' || (steps.lauf.outputs.status != 'keine' && steps.tore.outputs.rc != '0') || steps.lauf.outputs.zettel == 'kommentieren'
+        id: rot
         env:
           WIDERSPRUCH: ${{ steps.lauf.outputs.widerspruch }}
           TORE: ${{ steps.tore.outputs.rc }}
@@ -99,7 +100,7 @@ jobs:
         run: bash scripts/materialien/nachzug-stufen.sh rot
 
       - name: Bei Rot — Pause-Zettel anlegen oder kommentieren
-        if: (failure() || cancelled()) && !inputs.trockenlauf
+        if: (failure() || cancelled()) && !inputs.trockenlauf && steps.rot.outputs.pause != 'nein'
         env:
           GH_TOKEN: ${{ github.token }}
           LAUF: ${{ steps.lauf.outcome }}

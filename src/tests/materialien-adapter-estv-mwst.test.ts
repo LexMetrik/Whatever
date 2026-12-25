@@ -4,6 +4,7 @@ import {
   menuUrl, tocUrl, kurzUrl, urlBasis,
   parseMenu, parseTocBaum, tocDriftToken,
   parseZifferSeite, fundstelleVonLabel, baueDokUndKanten, istFehlerSeite,
+  crawleEstvMwst, istNetzfehler, type MwstPortion,
   type MenuEintrag, type ZifferMitBefund,
 } from '../../scripts/materialien/adapter-estv-mwst';
 
@@ -277,5 +278,75 @@ describe('baueDokUndKanten', () => {
     expect(bi.dok.id).toBe('ESTV-MWST-BRANCHEN-INFO-08');
     expect(bi.dok.doktyp).toBe('mwst-branchen-info');
     expect(bi.dok.rang).toBeGreaterThan(dok.rang);
+  });
+});
+
+// MONITOR 25.12.2026 (Lauf 43880908675): der Vollabruf braucht über zwei Stunden und wurde vom
+// Schritt-Timeout ganz verworfen. Hier gegen einen Ersatz-Server: 22 MI + 27 MBI, je zwei Ziffern.
+describe('crawleEstvMwst — Portionen', () => {
+  const FUELL = `<!--${'x'.repeat(5000)}-->`;
+  const nr = (i: number) => String(i).padStart(2, '0');
+  const pid = (code: string, i: number) => String((code === 'MI' ? 1000 : 2000) + i);
+  function server(o: { tot?: string[]; kaputt?: string } = {}) {
+    const abrufe: string[] = [];
+    const seite = (html: string, status = 200) => new Response(html + FUELL, { status, headers: { 'content-type': 'text/html' } });
+    const fetchImpl = (async (u: string | URL | Request) => {
+      const url = String(u);
+      abrufe.push(url);
+      const kurz = /public\/(MI|MBI)\/(\d+)$/.exec(url);
+      if (kurz) return new Response(null, { status: 302, headers: { location: `/x?publicationId=${pid(kurz[1], Number(kurz[2]))}` } });
+      const tag = /pages\/(\w+)\//.exec(url)![1];
+      if (url.endsWith('label=true')) {
+        const n = tag === 'taxInfos' ? 22 : 27;
+        return seite(Array.from({ length: n }, (_, i) =>
+          `<a href="/mwst-webpublikationen/public/pages/${tag}/tableOfContent.xhtml?publicationId=${pid(tag === 'taxInfos' ? 'MI' : 'MBI', i + 1)}">${nr(i + 1)} T</a>`).join(''));
+      }
+      const p = /publicationId=(\d+)/.exec(url)![1];
+      if (url.includes('tableOfContent')) return seite([1, 2].map((c) => `<a href="cipherDisplay.xhtml?publicationId=${p}&amp;componentId=${p}${c}">${c} Z</a>`).join(''));
+      if (o.tot?.includes(p)) return seite('', 503);
+      return seite(o.kaputt === p ? 'ohne Datum' : 'Publiziert am: 01.02.2026');
+    }) as typeof fetch;
+    return { abrufe, fetchImpl };
+  }
+  // netz-retry wartet zwischen den Versuchen echt; 4 Versuche ⇒ 3,5 s je toter Seite.
+  const crawle = (s: ReturnType<typeof server>, portion?: MwstPortion) =>
+    crawleEstvMwst({ abgerufen: '2026-12-25', fetchImpl: s.fetchImpl, delayMs: 0, warte: async () => {} }, portion);
+
+  it('ohne Portion: alle 48 (MI/09 kuratiert), nichts offen', async () => {
+    const e = await crawle(server());
+    expect(e.dokumente).toHaveLength(48);
+    expect(e.offen).toEqual([]);
+    expect(e.nichtGeladen).toEqual([]);
+  });
+  it('Zeitbudget: Drift zuerst, nur ganze Publikationen, Rest steht in offen (Ausgabe in Menü-Reihenfolge)', async () => {
+    const s = server();
+    const e = await crawle(s, { zuerst: ['ESTV-MWST-BRANCHEN-INFO-24'], zeitUm: () => s.abrufe.length >= 2 + 4 + 4 + 2 });
+    expect(e.dokumente.map((d) => d.id)).toEqual(['ESTV-MWST-INFO-01', 'ESTV-MWST-BRANCHEN-INFO-24']);
+    expect(e.offen).toHaveLength(46);
+    expect(e.offen).toContain('ESTV-MWST-INFO-02'); // angefangen, nicht fertig ⇒ verworfen und offen
+    expect(e.nichtGeladen).toEqual(e.offen);
+  });
+  it('Fortsetzung: nur Drift + Rest; Übrige gelten als live, aber nicht als offen', async () => {
+    const e = await crawle(server(), { zuerst: ['ESTV-MWST-INFO-05'], rest: ['ESTV-MWST-INFO-02', 'ESTV-MWST-INFO-99'] });
+    expect(e.dokumente.map((d) => d.id)).toEqual(['ESTV-MWST-INFO-02', 'ESTV-MWST-INFO-05']);
+    expect(e.offen).toEqual([]);
+    expect(e.nichtGeladen).toHaveLength(46);
+  });
+  it('Netzfehler an einer Publikation: gemeldet und offen, die übrigen werden geladen', async () => {
+    const gemeldet: string[] = [];
+    const e = await crawle(server({ tot: ['1002'] }), { netzfehler: (id, g) => gemeldet.push(`${id}: ${g}`) });
+    expect(e.dokumente).toHaveLength(47);
+    expect(e.offen).toEqual(['ESTV-MWST-INFO-02']);
+    expect(gemeldet).toHaveLength(1);
+    expect(gemeldet[0]).toMatch(/^ESTV-MWST-INFO-02: .*HTTP 503/);
+  }, 20_000);
+  it('Struktur-Bruch bricht weiterhin ganz ab (§8)', async () => {
+    await expect(crawle(server({ kaputt: '1003' }))).rejects.toThrow(/ESTV-MWST-INFO-03 — keine Ziffer trägt/);
+  });
+  it('istNetzfehler: Timeout, erschöpfte Versuche, 5xx/429 — nicht 404, Soft-404, Struktur', () => {
+    const f = (m: string) => new Error(m);
+    expect(istNetzfehler(new DOMException('x', 'TimeoutError'))).toBe(true);
+    for (const m of ['fetchMitWiederholung: 4 Versuche erschöpft für https://a — x', 'adapter-estv-mwst: u HTTP 503.', 'adapter-estv-mwst: u HTTP 429.']) expect(istNetzfehler(f(m))).toBe(true);
+    for (const m of ['adapter-estv-mwst: u HTTP 404.', 'adapter-estv-mwst: u kein text/html (Content-Type «») — Soft-404-Verdacht.', 'adapter-estv-mwst: ToC-Baum leer']) expect(istNetzfehler(f(m))).toBe(false);
   });
 });

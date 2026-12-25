@@ -444,82 +444,139 @@ export interface CrawlOptionen {
   log?: (zeile: string) => void;
 }
 
+/** Portionierung des Vollabrufs (ohne Angaben: alles in einem Lauf, wie bisher). */
+export interface MwstPortion {
+  /** IDs, die zuerst geladen werden (erkannte Drift). */
+  zuerst?: readonly string[];
+  /** Rest eines begonnenen Vollabrufs (lauf-Zeile `offen`): nur zuerst + dieser Rest wird geladen. */
+  rest?: readonly string[];
+  /** true ⇒ Zeitbudget verbraucht, keine weiteren Abrufe. */
+  zeitUm?: () => boolean;
+  /** Netzfehler an einer Publikation (übersprungen, bleibt offen). */
+  netzfehler?: (id: string, grund: string) => void;
+}
+
+/** Netz-/Serverfehler (erschöpfte Versuche, Timeout beim Lesen, 429/5xx) — im Unterschied zum
+ *  Struktur-Bruch, der den Snapshot weiterhin ganz abbricht (§8). */
+export function istNetzfehler(e: unknown): boolean {
+  const err = e as Error;
+  return err?.name === 'TimeoutError' || err?.name === 'AbortError'
+    || /^fetchMitWiederholung: \d+ Versuche erschöpft|HTTP (?:429|5\d\d)\b|^terminated$/.test(err?.message ?? '');
+}
+
+/** Nach so vielen Publikationen mit Netzfehler gilt der Server als gestört: Rest bleibt offen. */
+const MAX_NETZFEHLER = 3;
+
+class ZeitUm extends Error {}
+
 /**
- * Voll-Crawl beider Bereiche (höflich, STRIKT sequentiell = Concurrency 1, Delay zwischen allen
- * Requests). Je Publikation: Kurz-URL-302-Check + ToC (Drift-Arbiter + Substrat) + ALLE Ziffern.
+ * Crawl beider Bereiche (höflich, Delay zwischen allen Requests, Concurrency ≤ 2 nur je Ziffern-Baum).
+ * Je Publikation: Kurz-URL-302-Check + ToC (Drift-Arbiter + Substrat) + ALLE Ziffern.
  * Count-Gates je Menü; wirft bei ROT (§8: kein stiller Teil-Snapshot). Ergebnisvertrag §3.
+ *
+ * PORTIONEN (MONITOR 25.12.2026, Lauf 43880908675): der Server rendert eine Ziffern-Seite je nach
+ * Publikation in 2–8 s; ~3100 Seiten brauchen so über zwei Stunden und sprengten den Schritt (110 min,
+ * 34 von 48 Publikationen geladen, alles verworfen). Jede Publikation ist für sich vollständig, darum
+ * darf ein Lauf bei Zeitbudget oder Netzfehler nach ganzen Publikationen aufhören; was fehlt, steht
+ * in `offen` (nie halbe Publikationen, nie still).
  */
-export async function crawleEstvMwst(opt: CrawlOptionen): Promise<AdapterErgebnis> {
+export async function crawleEstvMwst(opt: CrawlOptionen, portion: MwstPortion = {}): Promise<AdapterErgebnis> {
   const warte = opt.warte ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const delay = opt.delayMs ?? 300;
   const log = opt.log ?? (() => {});
-  let erste = true;
-  const pause = async (): Promise<void> => {
-    if (!erste) await warte(delay);
-    erste = false;
+  let requests = 0;
+  const hole = async <T>(f: () => Promise<T>): Promise<T> => {
+    if (portion.zeitUm?.()) throw new ZeitUm();
+    if (requests > 0) await warte(delay);
+    requests++;
+    return f();
   };
 
-  const dokumente: SoftLawDok[] = [];
-  const kanten: NormRefKante[] = [];
-  let requests = 0;
-
+  // 1) Inventar beider Bereiche.
+  const alle: { id: string; bereich: MwstBereichDef; eintrag: MenuEintrag }[] = [];
   for (const bereich of ESTV_MWST_BEREICHE) {
-    await pause();
-    const menuHtml = await ladeSeite(menuUrl(bereich), opt.fetchImpl);
-    requests++;
+    const menuHtml = await hole(() => ladeSeite(menuUrl(bereich), opt.fetchImpl));
     const eintraege = parseMenu(menuHtml, bereich);
     if (eintraege.length < bereich.min) {
       throw new Error(`adapter-estv-mwst: ${bereich.tag} nur ${eintraege.length} nummerierte Publikationen (< ${bereich.min}) — Quell-Bruch/Redesign? Snapshot NICHT schreiben.`);
     }
     log(`estv-mwst ${bereich.tag}: ${eintraege.length} Publikationen.`);
-
     for (const eintrag of eintraege) {
       if (istKuriertBekannt(bereich.art, eintrag.nummer)) {
         log(`  ${bereich.kurzCode}/${eintrag.nummer} kuratiert-bekannt → übersprungen (§2.6).`);
         continue;
       }
+      alle.push({ id: mwstDokId(bereich.art, eintrag.nummer), bereich, eintrag });
+    }
+  }
+
+  // 2) Reihenfolge: erkannte Drift zuerst, dann Menü-Reihenfolge.
+  const zuerst = new Set(portion.zuerst ?? []);
+  const rest = portion.rest?.length ? new Set(portion.rest) : null;
+  const plan = [
+    ...alle.filter((p) => zuerst.has(p.id)),
+    ...alle.filter((p) => !zuerst.has(p.id) && (rest === null || rest.has(p.id))),
+  ];
+
+  // 3) Publikation für Publikation.
+  const geladen = new Map<string, { dok: SoftLawDok; kanten: NormRefKante[] }>();
+  let netzfehler = 0;
+  for (const { id, bereich, eintrag } of plan) {
+    if (netzfehler >= MAX_NETZFEHLER) break;
+    try {
       // Kurz-URL-302 (Zweitsignal): Inventar-publicationId muss dem 302-Ziel entsprechen.
-      await pause();
-      await pruefeKurzUrl(kurzUrl(bereich, eintrag.nummer), eintrag.publicationId, opt.fetchImpl);
-      requests++;
+      await hole(() => pruefeKurzUrl(kurzUrl(bereich, eintrag.nummer), eintrag.publicationId, opt.fetchImpl));
       // ToC (Drift-Arbiter + Ziffern-Baum + Substrat §2.2).
-      await pause();
-      const tocHtml = await ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl);
-      requests++;
+      const tocHtml = await hole(() => ladeSeite(tocUrl(bereich, eintrag.publicationId), opt.fetchImpl));
       const baum = parseTocBaum(tocHtml);
-      opt.substrat?.(`${bereich.tag}:${eintrag.nummer}`, tocHtml);
       // Alle Ziffern (Fedlex-Anker + Publiziert-am) — Concurrency 2 (Fahrplan §8: 1–2 + Delay;
       // jeder Worker wartet delayMs zwischen SEINEN Requests). Ergebnis-Reihenfolge = Baum-
       // Reihenfolge (Index-Zuordnung), damit der Output deterministisch bleibt.
       const ziffern: ZifferMitBefund[] = new Array<ZifferMitBefund>(baum.knoten.length);
       let next = 0;
+      let abbruch = false; // scheitert ein Worker, hört der andere auf (keine Abrufe für Verworfenes)
       const worker = async (): Promise<void> => {
-        for (;;) {
+        while (!abbruch && next < baum.knoten.length) {
           const i = next++;
-          if (i >= baum.knoten.length) return;
           const knoten = baum.knoten[i];
-          await warte(delay);
-          const zifferHtml = await ladeSeite(
-            `${urlBasis(bereich, eintrag.publicationId)}&componentId=${knoten.componentId}`,
-            opt.fetchImpl,
-          );
-          requests++;
-          ziffern[i] = { knoten, befund: parseZifferSeite(zifferHtml) };
+          try {
+            const zifferHtml = await hole(() => ladeSeite(
+              `${urlBasis(bereich, eintrag.publicationId)}&componentId=${knoten.componentId}`,
+              opt.fetchImpl,
+            ));
+            ziffern[i] = { knoten, befund: parseZifferSeite(zifferHtml) };
+          } catch (e) {
+            abbruch = true;
+            throw e;
+          }
         }
       };
-      await Promise.all([worker(), worker()]);
-      erste = false; // Delays liefen in den Workern
+      const enden = await Promise.allSettled([worker(), worker()]);
+      const fehler = enden.filter((x): x is PromiseRejectedResult => x.status === 'rejected').map((x) => x.reason as unknown);
+      // Ein Struktur-Bruch geht vor: er darf nicht hinter einem Netzfehler verschwinden.
+      if (fehler.length) throw fehler.find((e) => !(e instanceof ZeitUm) && !istNetzfehler(e)) ?? fehler[0];
       const { dok, kanten: ks, disambiguiert } = baueDokUndKanten(eintrag, bereich, baum.volltitel, tocHtml, ziffern, opt.abgerufen);
-      dokumente.push(dok);
-      kanten.push(...ks);
+      opt.substrat?.(`${bereich.tag}:${eintrag.nummer}`, tocHtml);
+      geladen.set(id, { dok, kanten: ks });
       log(`  ${dok.id}: ${baum.knoten.length} Ziffern · ${ks.length} Kanten · Stand ${dok.stand} · drift ${dok.drift_token}${disambiguiert > 0 ? ` · ${disambiguiert} Fundstelle(n) disambiguiert (§2.1)` : ''}.`);
+    } catch (e) {
+      if (e instanceof ZeitUm) break;
+      if (!istNetzfehler(e)) throw e;
+      netzfehler++;
+      portion.netzfehler?.(id, (e as Error).message);
     }
   }
 
-  log(`estv-mwst gesamt: ${dokumente.length} Dokumente · ${kanten.length} Kanten · ${requests} Requests.`);
+  // Ausgabe immer in Menü-Reihenfolge, unabhängig von der Lade-Reihenfolge.
+  const fertig = alle.flatMap((p) => geladen.get(p.id) ?? []);
+  const dokumente = fertig.map((x) => x.dok);
+  const kanten = fertig.flatMap((x) => x.kanten);
+  const offen = alle.filter((p) => plan.includes(p) && !geladen.has(p.id)).map((p) => p.id);
+  const nichtGeladen = alle.filter((p) => !geladen.has(p.id)).map((p) => p.id);
+  log(`estv-mwst gesamt: ${dokumente.length} Dokumente · ${kanten.length} Kanten · ${requests} Requests${offen.length ? ` · ${offen.length} offen: ${offen.join(', ')}` : ''}.`);
   const idx = [...dokumente].map((d) => `${d.id}=${d.drift_token}`).sort().join('\n');
   const indexSha = createHash('sha256').update(idx, 'utf8').digest('hex').slice(0, 16);
-  return { dokumente, kanten, indexSha, abgerufen: opt.abgerufen };
+  return { dokumente, kanten, indexSha, abgerufen: opt.abgerufen, nichtGeladen, offen };
 }
 
 // ── Leichtes Inventar (Netz-Arbiter, §3 Q1: 1 GET/Publikation, KEINE Ziffer-Crawls) ───────────

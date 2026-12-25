@@ -16,7 +16,7 @@ import { spawnSync } from 'node:child_process';
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ZUSTAND_PFAD } from './soft-law-zustand.ts';
-import { ERLAUBTE_PFADE, Werkzeugfehler, nachzug, parseQuellenFilter, prText, vorpruefung, netzZettelAktion, echtesErgebnis, type Werkzeuge } from './nachzug.ts';
+import { ERLAUBTE_PFADE, Werkzeugfehler, nachzug, parseQuellenFilter, prText, vorpruefung, netzZettelAktion, stoerung, echtesErgebnis, type Werkzeuge } from './nachzug.ts';
 
 function arg(name: string): string | undefined {
   return process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -45,6 +45,7 @@ const werkzeuge: Werkzeuge = {
   gitStatus: () => git(['status', '--porcelain=v1', '-uall']),
   zustandHead: () => git(['show', `HEAD:${ZUSTAND_PFAD}`]),
   zustandArbeitsbaum: () => readFileSync(ZUSTAND_PFAD, 'utf8'),
+  minutenSeitStart: () => performance.now() / 60_000,
   verwerfe() {
     git(['checkout', 'HEAD', '--', ...ERLAUBTE_PFADE]);
     git(['clean', '-fdq', '--', ...ERLAUBTE_PFADE]);
@@ -91,18 +92,19 @@ try {
   const zettel = netzZettelAktion(e, zettelNr !== '');
   ausgabe('zettel', zettel);
   ausgabe('netzzettel', zettelNr);
-  ausgabe('netzfehler', e.netzfehler ?? '');
+  ausgabe('netzfehler', stoerung(e) ?? '');
   ausgabe('ergebnis', echtesErgebnis(e) ? 'echt' : '');
   ausgabe('pausezettel', (process.env.PAUSE_ZETTEL ?? '').trim());
   if (zettel === 'kommentieren') {
-    console.log(`::error::Netzfehler beim Nachladen im zweiten Lauf in Folge (Netz-Zettel #${zettelNr} offen) — Lauf ROT, Takt pausiert bis zu einem grünen Lauf per workflow_dispatch.`);
+    console.log(`::error::Quelle im zweiten Lauf in Folge nicht nachgeladen (Netz-Zettel #${zettelNr} offen) — Lauf ROT; der Takt läuft für die übrigen Quellen weiter.`);
   }
   if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
       `### Materialien-Nachzug ${datum}\n\nStatus **${e.status}** · Quellen: ${e.quellen.join(', ') || '—'} · ` +
         `Hinweise: ${e.hinweise.length} · Widerspruch: ${e.widerspruch.join(', ') || '—'}` +
-        (e.netzfehler ? ` · Netzfehler beim Nachladen (verworfen, nächster Lauf erneut): ${e.netzfehler}` : '') + '\n' +
+        (stoerung(e) ? ` · Nicht nachgeladen (nächster Lauf erneut): ${stoerung(e)}` : '') +
+        (e.offen.length ? ` · ESTV-MWST offen: ${e.offen.join(', ')}` : '') + '\n' +
         (e.hinweise.length ? '\n' + e.hinweise.map((h) => `- ${h.text}`).join('\n') + '\n' : ''),
     );
   }

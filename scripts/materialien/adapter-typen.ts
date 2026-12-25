@@ -49,6 +49,11 @@ export interface AdapterErgebnis {
   kanten: NormRefKante[];
   indexSha: string;
   abgerufen: string;
+  /** Live gelistet, in diesem Lauf aber nicht nachgeladen (nur ESTV-MWST, Portionen): der Orchestrator
+   *  lässt ihren committeten Stand stehen — weder überschrieben noch entlistet. */
+  nichtGeladen?: string[];
+  /** Teilmenge davon, die der nächste Lauf nachholen muss (Zeitbudget oder Netzfehler). */
+  offen?: string[];
 }
 
 // ─── Rechtsgebiet je Absender — EINE Quelle (§5) ──────────────────────────────

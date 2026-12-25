@@ -9,6 +9,10 @@
 // Aufruf: npm run materialien:snapshot -- --datum=YYYY-MM-DD --quelle=seco
 // Danach: npm run materialien -- --datum=YYYY-MM-DD  (deterministische Projektion, separater Schritt).
 //
+// ESTV-MWST in Portionen (adapter-estv-mwst.ts, crawleEstvMwst): --budget-minuten=N (ohne: unbegrenzt),
+// --zuerst=ID,… (erkannte Drift). Was offen bleibt, steht in der lauf-Zeile (`offen`) und wird vom
+// nächsten Lauf geholt; der committete Stand dieser Dokumente bleibt unverändert.
+//
 // Weiche C (§2.3): der Voll-Rebuild speist sich aus (Zustands-Manifest + Snapshot), nie aus der
 // Live-Quelle allein — die Quelle löscht Entlistetes. Die DB ist lokal (gitignored); der
 // committete Beleg ist das JSONL.
@@ -21,13 +25,13 @@ import { DatabaseSync } from 'node:sqlite';
 import { frischesSchema } from '../datenhaltung/schema.ts';
 import { baueKorpusInfo, seedSoftLawDb, SOFT_LAW_DB } from './soft-law-projektion.ts';
 import {
-  ladeZustand, serialisiereLauf, serialisiereDok, ZUSTAND_PFAD,
+  ladeZustand, offenerRest, serialisiereLauf, serialisiereDok, ZUSTAND_PFAD,
   type DokZeile, type SoftLawQuelle,
 } from './soft-law-zustand.ts';
 import { crawleSeco, SECO_QUELLEN } from './adapter-seco.ts';
 import { crawleEdoeb, EDOEB_ID_PREFIX } from './adapter-edoeb.ts';
-import { crawleEstvKs, ESTV_KS_ID_PREFIXE } from './adapter-estv-ks.ts';
-import { crawleEstvMwst } from './adapter-estv-mwst.ts';
+import { crawleEstvKs, bekannteDateinamen, ESTV_KS_ID_PREFIXE } from './adapter-estv-ks.ts';
+import { crawleEstvMwst, type MwstPortion } from './adapter-estv-mwst.ts';
 import { ESTV_MWST_ID_PREFIX } from './estv-mwst-ids.ts';
 import type { SoftLawDok, NormRefKante, AdapterErgebnis } from './adapter-typen.ts';
 
@@ -63,13 +67,26 @@ function gehoertZurQuelle(id: string): boolean {
   return SECO_PREFIXE.some((p) => id.startsWith(p));
 }
 
+/** Portion des ESTV-MWST-Abrufs aus CLI und letzter lauf-Zeile. */
+function mwstPortion(): MwstPortion {
+  const minuten = arg('budget-minuten');
+  if (minuten !== undefined && !(Number(minuten) > 0)) throw new Error(`--budget-minuten=${minuten} ungültig.`);
+  const ende = minuten === undefined ? Infinity : performance.now() + Number(minuten) * 60_000;
+  return {
+    zuerst: arg('zuerst')?.split(',').filter(Boolean),
+    rest: offenerRest(ladeZustand().laeufe, 'estv-mwst'),
+    zeitUm: () => performance.now() >= ende,
+    netzfehler: (id, grund) => console.error(`soft-law-snapshot NETZ: ${id}: ${grund}`),
+  };
+}
+
 /** Fährt den Adapter der gewählten Quelle (Count-/Vollständigkeits-Gate werfen bei ROT → §8). */
 async function crawle(substrate: { tag: string; html: string }[]): Promise<AdapterErgebnis> {
   if (quelle === 'edoeb') {
     return crawleEdoeb({ abgerufen: datum, substrat: (tag, html) => substrate.push({ tag, html }) });
   }
   if (quelle === 'estv-ks') {
-    return crawleEstvKs({ abgerufen: datum, substrat: (tag, html) => substrate.push({ tag, html }) });
+    return crawleEstvKs({ abgerufen: datum, bekannt: bekannteDateinamen(ladeZustand().letzterZustand), substrat: (tag, html) => substrate.push({ tag, html }) });
   }
   if (quelle === 'estv-mwst') {
     // robots-Freigabe David 4.7.2026 (§8): Concurrency 1, Delay, identifizierender UA — im Adapter fest.
@@ -77,7 +94,7 @@ async function crawle(substrate: { tag: string; html: string }[]): Promise<Adapt
       abgerufen: datum,
       substrat: (tag, html) => substrate.push({ tag, html }),
       log: (z) => console.log(z),
-    });
+    }, mwstPortion());
   }
   const korpus = baueKorpusInfo();
   const korpusFuer = (erlassKey: string): Iterable<string> => {
@@ -120,11 +137,12 @@ async function main(): Promise<void> {
   console.log(`  Adapter: ${ergebnis.dokumente.length} Dokumente · ${ergebnis.kanten.length} Kanten · indexSha ${ergebnis.indexSha}.`);
 
   // 3) Lokale DB frisch aufbauen (wegwerfbar; frisches Schema je Lauf, §2.2).
-  baueDb(ergebnis.dokumente, ergebnis.kanten, substrate, datum);
+  const stehen = new Set(ergebnis.nichtGeladen ?? []);
+  baueDb(ergebnis.dokumente, ergebnis.kanten, substrate, datum, stehen);
 
   // 4) Zustands-Manifest fortschreiben (append-only).
-  const neueZeilen = berechneZustandsAenderungen(ergebnis.dokumente, datum);
-  const laufKopf = serialisiereLauf({ typ: 'lauf', quelle, abgerufen: datum, indexSha: ergebnis.indexSha });
+  const neueZeilen = berechneZustandsAenderungen(ergebnis.dokumente, datum, stehen);
+  const laufKopf = serialisiereLauf({ typ: 'lauf', quelle, abgerufen: datum, indexSha: ergebnis.indexSha, offen: ergebnis.offen });
   mkdirSync(dirname(ZUSTAND_PFAD), { recursive: true });
   const zeilen = [laufKopf, ...neueZeilen.map(serialisiereDok)];
   const bloc = zeilen.join('\n') + '\n';
@@ -144,7 +162,7 @@ async function main(): Promise<void> {
 }
 
 // ── DB-Aufbau (lokal) ───────────────────────────────────────────────────────────
-function baueDb(dokumente: SoftLawDok[], kanten: NormRefKante[], substrate: { tag: string; html: string }[], abgerufen: string): void {
+function baueDb(dokumente: SoftLawDok[], kanten: NormRefKante[], substrate: { tag: string; html: string }[], abgerufen: string, stehen: ReadonlySet<string>): void {
   mkdirSync(dirname(SOFT_LAW_DB), { recursive: true });
   if (existsSync(SOFT_LAW_DB)) unlinkSync(SOFT_LAW_DB);
   const db = new DatabaseSync(SOFT_LAW_DB);
@@ -160,10 +178,11 @@ function baueDb(dokumente: SoftLawDok[], kanten: NormRefKante[], substrate: { ta
     // Scope über BEIDE Tabellen unabhängig (Härtung 4.7.2026): der Seed speist norm_referenzen aus
     // den committeten Shards — eine Kante ohne soft_law-Zeile (inkonsistenter Zwischenstand) würde
     // sonst überleben und beim frischen Insert die UNIQUE-Constraint reissen.
+    const ersetzen = (id: string): boolean => gehoertZurQuelle(id) && !stehen.has(id);
     const dokIds = (dbi.prepare('SELECT id FROM soft_law').all() as unknown as { id: string }[])
-      .map((r) => r.id).filter(gehoertZurQuelle);
+      .map((r) => r.id).filter(ersetzen);
     const kantenIds = (dbi.prepare('SELECT DISTINCT quelldok_id AS id FROM norm_referenzen').all() as unknown as { id: string }[])
-      .map((r) => r.id).filter(gehoertZurQuelle);
+      .map((r) => r.id).filter(ersetzen);
     const delDok = dbi.prepare('DELETE FROM soft_law WHERE id = ?');
     const delKante = dbi.prepare('DELETE FROM norm_referenzen WHERE quelldok_id = ?');
     for (const id of new Set([...dokIds, ...kantenIds])) { delDok.run(id); delKante.run(id); }
@@ -195,7 +214,7 @@ function baueDb(dokumente: SoftLawDok[], kanten: NormRefKante[], substrate: { ta
 }
 
 // ── Zustandsänderungen berechnen (append-only, §2.5) ───────────────────────────
-function berechneZustandsAenderungen(dokumente: SoftLawDok[], datum: string): DokZeile[] {
+function berechneZustandsAenderungen(dokumente: SoftLawDok[], datum: string, stehen: ReadonlySet<string>): DokZeile[] {
   const zustand = ladeZustand();
   const heutigeIds = new Set(dokumente.map((d) => d.id));
   const out: DokZeile[] = [];
@@ -230,7 +249,7 @@ function berechneZustandsAenderungen(dokumente: SoftLawDok[], datum: string): Do
   // crawleSeco wirft sonst; wir kämen hier gar nicht an.
   for (const [id, z] of zustand.letzterZustand) {
     if (z.status !== 'gelistet' || !gehoertZurQuelle(id)) continue;
-    if (!heutigeIds.has(id)) {
+    if (!heutigeIds.has(id) && !stehen.has(id)) {
       out.push({ ...z, status: 'entlistet', entlistet_am: datum });
     }
   }

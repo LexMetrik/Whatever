@@ -16,11 +16,11 @@
 #   Vorprüfung (vor jedem Netz-Abruf, Gegenprüfung 6.10.2026 B1/B2; vorpruefung() in nachzug.ts):
 #   offener Nachzug-PR oder (schedule) offener Pause-Zettel alarm:materialien-nachzug ⇒
 #   ::notice::, status=keine — kein Wiederholungs-Vollcrawl; workflow_dispatch übersteuert den
-#   Pause-Zettel. Jeder rote Lauf legt den Pause-Zettel an; nur ein grüner Lauf mit echtem
+#   Pause-Zettel. Jeder rote Lauf legt den Pause-Zettel an (ausser: nur Netz-Zettel-Rot); nur ein grüner Lauf mit echtem
 #   Ergebnis (nachgeladen/keine Drift) schliesst ihn — nach Reparatur per workflow_dispatch. Ein
 #   geschlossener, nicht gemergter Nachzug-PR gibt frei (Schliessen = Entscheid). trockenlauf
 #   fasst keine Zettel an.
-#   status=keine     → nichts zu tun / nur Datumsstempel / Netzfehler beim Nachladen, kein PR
+#   status=keine     → nichts zu tun / nur Datumsstempel / keine Quelle erreichbar, kein PR
 #                      (Netzfehler: Zettel alarm:materialien-nachzug-netz; zweiter in Folge ⇒ rot).
 #   status=anfuegung → nur neue Dokumente: normaler PR.
 #   status=pruefen   → Dokument geändert, entlistet oder wieder gelistet: PR als ENTWURF.
@@ -31,6 +31,7 @@
 # ESTV-MWST (robots.txt `Disallow: /`): Vollabruf (~3100 Abrufe, Concurrency ≤ 2, 300 ms Delay,
 # identifizierender UA — adapter-estv-mwst.ts) NUR bei erkannter Änderung. Entscheid David
 # 6.10.2026 (Chat): «Ja, mit einschliessen»; Grenze: kein zusätzlicher periodischer Vollcrawl.
+# Der Vollabruf läuft in Portionen (Zeitbudget, nachzug.ts Kopf Ziff. 8).
 # Der Step-Timeout der Stufe «Nachzug» (110) liegt unter dem Job-Timeout (120): eine
 # Zeitüberschreitung des Vollcrawls färbt die Stufe rot, failure() greift sicher und der
 # Pause-Zettel entsteht (bei Job-Timeout ist das Laufen der cancelled()-Stufe nicht belegt; GP 6.10.).
@@ -80,14 +81,14 @@ case "${1:-}" in
     case "$AKTION" in
       schliessen)
         trap 'echo "::warning::Netz-Zettel-Schliessen gescheitert (Z. $LINENO), Lauf unberührt"; exit 0' ERR
-        gh issue close "$NR" --reason completed --comment "🟢 Materialien-Nachzug am $(date +%F) wieder ohne Netzfehler. Lauf: ${RUN_URL}"
+        gh issue close "$NR" --reason completed --comment "🟢 Materialien-Nachzug am $(date +%F) wieder ohne Störung. Lauf: ${RUN_URL}"
         ;;
       kommentieren)
-        gh issue comment "$NR" --body "Erneut Netzfehler beim Nachladen am $(date +%F) — Lauf ROT (Zwei-Läufe-Grenze); der Takt pausiert bis zu einem grünen Lauf per workflow_dispatch. ${NETZFEHLER}. Lauf: ${RUN_URL}"
+        gh issue comment "$NR" --body "Erneut nicht nachgeladen am $(date +%F) — Lauf ROT (Zwei-Läufe-Grenze); die übrigen Quellen laufen im Takt weiter. ${NETZFEHLER}. Lauf: ${RUN_URL}"
         ;;
       anlegen)
         gh label create alarm:materialien-nachzug-netz --color FBCA04 --description "Materialien-Nachzug: Netzfehler beim Nachladen (materialien-nachzug.yml)" >/dev/null 2>&1 || true
-        gh issue create --label alarm:materialien-nachzug-netz --title "🟠 Materialien-Nachzug: Netzfehler beim Nachladen ($(date +%F))" --body "Snapshot nach erkannter Drift an einem erschöpften Abruf abgebrochen, Änderungen verworfen: ${NETZFEHLER}. Bleibt das im nächsten Lauf so, wird er ROT. Lauf: ${RUN_URL}"
+        gh issue create --label alarm:materialien-nachzug-netz --title "🟠 Materialien-Nachzug: Quelle nicht nachgeladen ($(date +%F))" --body "Quelle nicht lesbar oder Abruf erschöpft; ihr Stand bleibt unverändert, die übrigen Quellen liefen weiter: ${NETZFEHLER}. Bleibt das im nächsten Lauf so, wird er ROT. Lauf: ${RUN_URL}"
         ;;
       *) echo "::error::Unbekannte Zettel-Aktion «${AKTION}»"; exit 1 ;;
     esac
@@ -169,11 +170,13 @@ case "${1:-}" in
     ;;
 
   rot)
-    if [ "$ZETTEL" = kommentieren ]; then echo "::error::Zweiter Netzfehler beim Nachladen in Folge (Netz-Zettel offen) — Zwei-Läufe-Grenze."; fi
+    if [ "$ZETTEL" = kommentieren ]; then echo "::error::Quelle zum zweiten Mal in Folge nicht nachgeladen (Netz-Zettel offen) — Zwei-Läufe-Grenze."; fi
     if [ -n "$WIDERSPRUCH" ]; then
       echo "::error::Widerspruch ${WIDERSPRUCH}: check:materialien-netz meldet Drift, der Snapshot schrieb keine Zustandsänderung — Detektor oder Snapshot defekt."
     fi
     if [ "${TORE:-0}" != 0 ]; then echo "::error::Tore auf dem nachgeführten Materialien-Stand rot — siehe Stufe «Tore»."; fi
+    # Nur eine gestörte Quelle: rot, aber keine Pause (nachzug.ts Kopf Ziff. 7).
+    if [ -z "$WIDERSPRUCH" ] && [ "${TORE:-0}" = 0 ]; then echo "pause=nein" >> "$GITHUB_OUTPUT"; fi
     exit 1
     ;;
 
@@ -184,7 +187,7 @@ case "${1:-}" in
     [ "$LAUF" = failure ] && grund="${grund} Werkzeugfehler des Bots (Stufe «Nachzug»);"
     [ -n "$WIDERSPRUCH" ] && grund="${grund} Widerspruch Detektor ↔ Snapshot (${WIDERSPRUCH});"
     [ -n "$TORE" ] && [ "$TORE" != 0 ] && grund="${grund} Tore rot auf dem nachgeführten Stand;"
-    [ "$ZETTEL" = kommentieren ] && grund="${grund} zweiter Netzfehler beim Nachladen in Folge;"
+    [ "$ZETTEL" = kommentieren ] && grund="${grund} Quelle zweimal in Folge nicht nachgeladen;"
     [ -z "$grund" ] && grund=" Lauf rot oder abgebrochen in einer anderen Stufe (PR, Zettel, Zeitüberschreitung);"
     text="Lauf ROT am $(date +%F):${grund} Nach Reparatur: workflow_dispatch; ein grüner Lauf schliesst den Zettel. Lauf: ${RUN_URL}"
     nr=$(gh api "$PAUSE_ABFRAGE" -q "$ERSTE_NR")

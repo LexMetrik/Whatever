@@ -7,7 +7,7 @@
 // deterministische Wiederaufbau-Anker (Zustands-Manifest + Snapshot ⇒ DB, nie Live-Quelle allein).
 //
 // Format (JSONL trägt keine Kommentare — es lebt hier): zwei Zeilentypen.
-//   Kopfzeile je Snapshot-Lauf:  {"typ":"lauf","quelle":…,"abgerufen":ISO,"indexSha":…}
+//   Kopfzeile je Snapshot-Lauf:  {"typ":"lauf","quelle":…,"abgerufen":ISO,"indexSha":…[,"offen":[id…]]}
 //   Dokumentzeile je Zustandsänderung: {"typ":"dok","id":…,"status":…,"entlistet_am":…,
 //     "drift_token":…,"quell_ids":…,"sha":…,"stand":ISO,"stand_quelle":…,"quelle_url":…,"abgerufen":ISO}
 // Harte Validierung: unbekannter typ / fehlendes Pflichtfeld / entlistet ohne entlistet_am ⇒ Error.
@@ -26,6 +26,8 @@ export interface LaufZeile {
   quelle: SoftLawQuelle;
   abgerufen: string;
   indexSha: string;
+  /** ESTV-MWST in Portionen: Dokumente, die der begonnene Vollabruf noch nicht erreicht hat. */
+  offen?: string[];
 }
 
 export interface DokZeile {
@@ -100,7 +102,8 @@ function parseZeile(roh: unknown, nr: number): ZustandZeile {
     if (!QUELLEN.has(o.quelle as SoftLawQuelle)) throw new Error(`soft-law-zustand Z.${nr}: unbekannte quelle ${JSON.stringify(o.quelle)}.`);
     if (!istString(o.abgerufen)) throw new Error(`soft-law-zustand Z.${nr}: lauf ohne abgerufen.`);
     if (!istString(o.indexSha)) throw new Error(`soft-law-zustand Z.${nr}: lauf ohne indexSha.`);
-    return { typ: 'lauf', quelle: o.quelle as SoftLawQuelle, abgerufen: o.abgerufen, indexSha: o.indexSha };
+    if (o.offen !== undefined && !istStringArray(o.offen)) throw new Error(`soft-law-zustand Z.${nr}: lauf offen kein string[].`);
+    return { typ: 'lauf', quelle: o.quelle as SoftLawQuelle, abgerufen: o.abgerufen, indexSha: o.indexSha, ...(o.offen ? { offen: o.offen } : {}) };
   }
   if (o.typ === 'dok') {
     if (!istString(o.id)) throw new Error(`soft-law-zustand Z.${nr}: dok ohne id.`);
@@ -161,10 +164,15 @@ function parseZeile(roh: unknown, nr: number): ZustandZeile {
   throw new Error(`soft-law-zustand Z.${nr}: unbekannter typ ${JSON.stringify(o.typ)}.`);
 }
 
+/** Rest eines begonnenen Vollabrufs: `offen` der letzten lauf-Zeile dieser Quelle. */
+export function offenerRest(laeufe: readonly { quelle?: string; offen?: string[] }[], quelle: SoftLawQuelle): string[] {
+  return laeufe.filter((l) => l.quelle === quelle).at(-1)?.offen ?? [];
+}
+
 // ── Kanonische Serialisierung (feste Feld-Reihenfolge ⇒ Byte-Determinismus, append-only) ──
-/** Kopfzeile eines Snapshot-Laufs. */
+/** Kopfzeile eines Snapshot-Laufs (`offen` nur, wenn etwas offen blieb). */
 export function serialisiereLauf(l: LaufZeile): string {
-  return JSON.stringify({ typ: 'lauf', quelle: l.quelle, abgerufen: l.abgerufen, indexSha: l.indexSha });
+  return JSON.stringify({ typ: 'lauf', quelle: l.quelle, abgerufen: l.abgerufen, indexSha: l.indexSha, ...(l.offen?.length ? { offen: l.offen } : {}) });
 }
 /** Dokumentzeile (Zustandsänderung). Feste Reihenfolge = JSONL-Byte-Stabilität. */
 export function serialisiereDok(d: DokZeile): string {

@@ -11,7 +11,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileS
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import {
-  ERLAUBTE_PFADE, NACHZUG_ZWEIG_PRAEFIX, NETZ_ZETTEL_LABEL, PAUSE_ZETTEL_LABEL, Werkzeugfehler, echtesErgebnis, netzZettelAktion,
+  ERLAUBTE_PFADE, NACHZUG_ZWEIG_PRAEFIX, NETZ_ZETTEL_LABEL, PAUSE_ZETTEL_LABEL, Werkzeugfehler, echtesErgebnis, netzZettelAktion, stoerung,
   type NachzugErgebnis, fremdePfade, klassifiziereZustand, nachzug, netzfehlerAus,
   parseQuellenFilter, prText, vorpruefung, werteNetzAus, type Lauf, type Werkzeuge,
 } from '../../scripts/materialien/nachzug';
@@ -75,14 +75,16 @@ describe('werteNetzAus — Drift nur per Positiv-Liste', () => {
     expect(netzSrc).toContain("neues Dokument '${id}' live, fehlt im Manifest");
     expect(netzSrc).toContain("Dokument '${id}' im Manifest, aber live nicht mehr");
     expect(netzSrc).toContain("drift_token '${id}' abweichend");
-    expect(netzSrc).toContain('`${a.quelle}: Arbiter-Fehler');
+    expect(netzSrc).toContain('`${a.quelle}: Arbiter-Fehler —');
+    for (const p of ['SECO', 'EDÖB', 'ESTV-KS']) expect(netzSrc).toContain(`\`${p}: Live-Crawl ROT — `);
+    expect(netzSrc).toContain('`ESTV-MWST: Live-Inventar ROT — ');
     for (const p of ['SECO', 'EDÖB', 'ESTV-KS', 'ESTV-MWST']) expect(netzSrc).toContain(`\`${p}: `);
     expect(probeSrc).toMatch(/Stand-Probe \$\{probe\.dok\} Publiziert-am \$\{live\} ≠ committeter Stand/);
   });
 });
 
 // ── Rauschschutz ─────────────────────────────────────────────────────────────────────────────
-const lauf = (q: string) => JSON.stringify({ typ: 'lauf', quelle: q, abgerufen: '2026-10-12', indexSha: 'x' });
+const lauf = (q: string, offen?: string[]) => JSON.stringify({ typ: 'lauf', quelle: q, abgerufen: '2026-10-12', indexSha: 'x', offen });
 const dok = (id: string, status = 'gelistet') => JSON.stringify({ typ: 'dok', id, status });
 const lauf_ = lauf;
 const ALT = [lauf('seco'), dok('SECO-A'), dok('SECO-B'), dok('SECO-C'), dok('SECO-C', 'entlistet')].join('\n') + '\n';
@@ -157,6 +159,8 @@ describe('netzfehlerAus — nur der erschöpfte Abruf ist ein Netzfehler (K1)', 
   it('Vertrag: soft-law-snapshot.ts und netz-retry.ts schreiben diese Formen wörtlich', () => {
     expect(readFileSync(join(ROOT, 'scripts/materialien/soft-law-snapshot.ts'), 'utf8'))
       .toContain('console.error(`soft-law-snapshot ROT: ${(e as Error).message}`)');
+    expect(readFileSync(join(ROOT, 'scripts/materialien/soft-law-snapshot.ts'), 'utf8'))
+      .toContain('console.error(`soft-law-snapshot NETZ: ${id}: ${grund}`)');
     expect(readFileSync(join(ROOT, 'scripts/normtext/netz-retry.ts'), 'utf8'))
       .toContain('throw new Error(`fetchMitWiederholung: ${versuche} Versuche erschöpft für ${url} — ${grund}`)');
   });
@@ -195,6 +199,9 @@ function attrappe(o: {
   statusNach?: string;
   angehaengt?: string;
   sauberVorher?: boolean;
+  /** Zustands-Manifest in HEAD (Default ALT). */
+  head?: string;
+  minuten?: number;
 }): Attrappe {
   let gefahren = false;
   const a: Attrappe = {
@@ -213,8 +220,9 @@ function attrappe(o: {
       if (!gefahren) return o.sauberVorher === false ? ' M src/x.ts\n' : '';
       return a.verworfen ? '' : (o.statusNach ?? ' M bibliothek/register/soft-law-zustand.jsonl\n');
     },
-    zustandHead: () => ALT,
-    zustandArbeitsbaum: () => ALT + (o.angehaengt ?? ''),
+    zustandHead: () => o.head ?? ALT,
+    zustandArbeitsbaum: () => (o.head ?? ALT) + (o.angehaengt ?? ''),
+    minutenSeitStart: () => o.minuten ?? 12,
     verwerfe() { a.verworfen++; },
     log() {},
     warnung(s) { a.warnungen.push(s); },
@@ -229,6 +237,8 @@ const DRIFT2 = {
     'EDÖB: Live-Crawl ROT — fetch failed',
   ),
 };
+const NUR_MWST = { status: 1, ausgabe: netz("ESTV-MWST: drift_token 'ESTV-MWST-INFO-04' abweichend (Manifest a ≠ live b) — Snapshot neu ziehen.") };
+const DRIFT_OHNE_STOERUNG = { status: 1, ausgabe: netz(...DRIFT2.ausgabe.split('\n').filter((z) => /^ROT/.test(z) && !/EDÖB/.test(z)).map((z) => z.slice(rot('').length))) };
 const ANGEHAENGT2 = [lauf('seco'), dok('SECO-NEU'), lauf('estv-mwst'), dok('ESTV-MWST-INFO-04')].join('\n') + '\n';
 
 describe('nachzug — Reihenfolge und Fehlerpfade', () => {
@@ -245,7 +255,7 @@ describe('nachzug — Reihenfolge und Fehlerpfade', () => {
       'check:materialien-netz',
       'materialien:snapshot --datum=2026-10-12 --quelle=seco',
       'materialien --datum=2026-10-12',
-      'materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst',
+      'materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst --budget-minuten=78 --zuerst=ESTV-MWST-INFO-04',
       'materialien --datum=2026-10-12',
       'materialien:kaskade --datum=2026-10-12 --ohne-revisionen',
     ]);
@@ -292,20 +302,67 @@ describe('nachzug — Reihenfolge und Fehlerpfade', () => {
     expect(() => nachzug('heute', null, attrappe({}))).toThrow(/--datum/);
   });
 
-  it('K1: Netzfehler im Snapshot NACH erkannter Drift ⇒ verworfen, status keine, Warnung, keine Kaskade, kein Rot', () => {
-    const erschoepft = 'soft-law-snapshot ROT: fetchMitWiederholung: 4 Versuche erschöpft für https://www.gate.estv.admin.ch/x — The operation was aborted due to timeout\n';
+  const NETZ_ROT = 'soft-law-snapshot ROT: fetchMitWiederholung: 4 Versuche erschöpft für https://www.gate.estv.admin.ch/x — The operation was aborted due to timeout\n';
+  it('K1: Netzfehler im Snapshot ⇒ Warnung und netzfehler, die übrigen Quellen werden trotzdem nachgezogen', () => {
     const w = attrappe({
       netz: DRIFT2,
-      exit: { 'materialien:snapshot --quelle=estv-mwst': 1 },
-      stderr: { 'materialien:snapshot --quelle=estv-mwst': `Warnung irgendwas\n${erschoepft}` },
+      exit: { 'materialien:snapshot --quelle=seco': 1 },
+      stderr: { 'materialien:snapshot --quelle=seco': `Warnung irgendwas\n${NETZ_ROT}` },
+      angehaengt: [lauf('estv-mwst'), dok('ESTV-MWST-INFO-04')].join('\n') + '\n',
     });
     const e = nachzug('2026-10-12', null, w);
-    expect(e.status).toBe('keine');
-    expect(e.netzfehler).toMatch(/^estv-mwst: fetchMitWiederholung: 4 Versuche erschöpft/);
+    expect(e.status).toBe('anfuegung');
+    expect(e.quellen).toEqual(['estv-mwst']);
+    expect(e.netzfehler).toMatch(/^seco: fetchMitWiederholung: 4 Versuche erschöpft/);
+    expect(w.verworfen).toBe(0);
+    expect(e.widerspruch).toEqual([]); // seco wurde nicht geladen — kein Widerspruch
+    expect(w.aufrufe.at(-1)).toBe('materialien:kaskade --datum=2026-10-12 --ohne-revisionen');
+    expect(w.warnungen.join()).toContain('Netzfehler beim Nachladen (seco) — nächster Lauf versucht erneut');
+    expect(prText(e, '2026-10-12')).toContain('**Nicht nachgeladen (Netzfehler, nächster Lauf erneut):** seco: ');
+  });
+  it('K1: scheitern alle Quellen am Netz ⇒ verworfen, status keine, keine Kaskade', () => {
+    const w = attrappe({ netz: DRIFT2, exit: { 'materialien:snapshot': 1 }, stderr: { 'materialien:snapshot': NETZ_ROT } });
+    const e = nachzug('2026-10-12', null, w);
+    expect(e).toMatchObject({ status: 'keine', quellen: [], widerspruch: [] });
     expect(w.verworfen).toBe(1);
-    expect(e.widerspruch).toEqual([]);
-    expect(w.aufrufe.at(-1)).toBe('materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst'); // keine Kaskade danach
-    expect(w.warnungen.at(-1)).toContain('Netzfehler beim Nachladen (estv-mwst) — nächster Lauf versucht erneut');
+    expect(w.aufrufe.some((x) => x.startsWith('materialien:kaskade'))).toBe(false);
+  });
+
+  describe('ESTV-MWST in Portionen (Lauf 43880908675)', () => {
+    const MWST = { status: 1, ausgabe: netz("ESTV-MWST: drift_token 'ESTV-MWST-BRANCHEN-INFO-24' abweichend (Manifest a ≠ live b) — Snapshot neu ziehen.") };
+    const HEAD_OFFEN = ALT + lauf('estv-mwst', ['ESTV-MWST-INFO-07', 'ESTV-MWST-INFO-08']) + '\n';
+    it('Rest bleibt offen: Warnung und PR-Text nennen ihn, kein Widerspruch', () => {
+      const w = attrappe({ netz: MWST, angehaengt: [lauf('estv-mwst', ['ESTV-MWST-INFO-07']), dok('ESTV-MWST-BRANCHEN-INFO-24')].join('\n') + '\n' });
+      const e = nachzug('2026-10-12', null, w);
+      expect(w.aufrufe).toContain('materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst --budget-minuten=78 --zuerst=ESTV-MWST-BRANCHEN-INFO-24');
+      expect(e).toMatchObject({ status: 'anfuegung', offen: ['ESTV-MWST-INFO-07'], widerspruch: [], netzfehler: null });
+      expect(w.warnungen.at(-1)).toContain('1 Publikation(en) noch nicht nachgeladen');
+      expect(prText(e, '2026-10-12')).toMatch(/ESTV-MWST noch offen.*ESTV-MWST-INFO-07/);
+    });
+    it('begonnener Vollabruf wird ohne neue Drift fortgesetzt; der kürzere Rest landet auch ohne Dokument-Änderung', () => {
+      const w = attrappe({ head: HEAD_OFFEN, angehaengt: lauf('estv-mwst', ['ESTV-MWST-INFO-08']) + '\n' });
+      const e = nachzug('2026-10-12', null, w);
+      expect(w.aufrufe[1]).toBe('materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst --budget-minuten=78');
+      expect(e).toMatchObject({ status: 'anfuegung', offen: ['ESTV-MWST-INFO-08'], widerspruch: [] });
+    });
+    it('Fortsetzung ohne Fortschritt ⇒ verworfen; Quelle blind ⇒ kein Abruf', () => {
+      const w = attrappe({ head: HEAD_OFFEN, angehaengt: lauf('estv-mwst', ['ESTV-MWST-INFO-07', 'ESTV-MWST-INFO-08']) + '\n' });
+      expect(nachzug('2026-10-12', null, w).status).toBe('keine');
+      expect(w.verworfen).toBe(1);
+      const blind = attrappe({ head: HEAD_OFFEN, netz: { status: 1, ausgabe: netz('ESTV-MWST: Live-Inventar ROT — Timeout') } });
+      expect(nachzug('2026-10-12', null, blind).offen).toHaveLength(2);
+      expect(blind.aufrufe).toEqual(['check:materialien-netz']);
+    });
+    it('einzelne Publikation am Netz gescheitert (Snapshot Exit 0) ⇒ netzfehler, driftende bleibt offen statt Widerspruch', () => {
+      const w = attrappe({
+        netz: MWST, angehaengt: [lauf('estv-mwst', ['ESTV-MWST-BRANCHEN-INFO-24']), dok('ESTV-MWST-INFO-02')].join('\n') + '\n',
+        stderr: { 'materialien:snapshot --quelle=estv-mwst': 'soft-law-snapshot NETZ: ESTV-MWST-BRANCHEN-INFO-24: adapter-estv-mwst: https://a HTTP 503.\n' },
+      });
+      const e = nachzug('2026-10-12', null, w);
+      expect(e.netzfehler).toBe('estv-mwst: ESTV-MWST-BRANCHEN-INFO-24: adapter-estv-mwst: https://a HTTP 503.');
+      expect(e.widerspruch).toEqual([]);
+      expect(e.status).toBe('anfuegung');
+    });
   });
 
   it('K1-Grenze: Count-Gate/Struktur-Bruch bei erreichbarer Quelle bleibt Werkzeugfehler (rot)', () => {
@@ -321,13 +378,13 @@ describe('nachzug — Reihenfolge und Fehlerpfade', () => {
   describe('netzZettelAktion — Zwei-Läufe-Grenze (Muster Normen-Monitor)', () => {
     const NF = { 'materialien:snapshot --quelle=estv-mwst': 1 };
     const NF_ERR = { 'materialien:snapshot --quelle=estv-mwst': 'soft-law-snapshot ROT: fetchMitWiederholung: 4 Versuche erschöpft für https://a — fetch failed\n' };
-    const netzfehler = () => nachzug('2026-10-12', null, attrappe({ netz: DRIFT2, exit: NF, stderr: NF_ERR }));
+    const netzfehler = () => nachzug('2026-10-12', null, attrappe({ netz: NUR_MWST, exit: NF, stderr: NF_ERR }));
     it('Netzfehler: erster Lauf ⇒ anlegen (grün), Zettel schon offen ⇒ kommentieren (rot)', () => {
       expect(netzZettelAktion(netzfehler(), false)).toBe('anlegen');
       expect(netzZettelAktion(netzfehler(), true)).toBe('kommentieren');
     });
     it('erfolgreicher Nachzug oder keine Drift schliesst einen offenen Zettel; ohne Zettel nichts', () => {
-      const erfolg = nachzug('2026-10-12', null, attrappe({ netz: DRIFT2, angehaengt: ANGEHAENGT2 }));
+      const erfolg = nachzug('2026-10-12', null, attrappe({ netz: DRIFT_OHNE_STOERUNG, angehaengt: ANGEHAENGT2 }));
       const keineDrift = nachzug('2026-10-12', null, attrappe({}));
       expect(netzZettelAktion(erfolg, true)).toBe('schliessen');
       expect(netzZettelAktion(keineDrift, true)).toBe('schliessen');
@@ -341,8 +398,18 @@ describe('nachzug — Reihenfolge und Fehlerpfade', () => {
       expect(echtesErgebnis(nachzug('2026-10-12', null, attrappe({ netz: { status: 1, ausgabe: netz('ESTV-MWST: Live-Inventar ROT — Timeout') } })))).toBe(false);
       expect(echtesErgebnis(nachzug('2026-10-12', ['edoeb'], attrappe({ netz: DRIFT2 })))).toBe(false);
     });
-    it('nur Hinweise des Netz-Tors oder Vorprüfungs-Abbruch ⇒ Zettel unberührt', () => {
-      const hinweise = nachzug('2026-10-12', null, attrappe({ netz: { status: 1, ausgabe: netz('ESTV-MWST: Live-Inventar ROT — Timeout') } }));
+    it('blinde Quelle (Live-Crawl/-Inventar ROT, Arbiter-Fehler) wie Netzfehler — ESTV-KS-Kollision lief am 9.11.2026 grün durch', () => {
+      for (const t of ["ESTV-KS: Live-Crawl ROT — adapter-estv-ks: Key-Kollision 'ESTV-KS-DBG-37A'", 'ESTV-MWST: Live-Inventar ROT — Timeout', 'seco: Arbiter-Fehler — x']) {
+        const e = nachzug('2026-10-12', null, attrappe({ netz: { status: 1, ausgabe: netz(t) } }));
+        expect(stoerung(e)).toBe(t);
+        expect(netzZettelAktion(e, false)).toBe('anlegen');
+        expect(netzZettelAktion(e, true)).toBe('kommentieren');
+      }
+      // auch neben erfolgreich nachgezogenen Quellen
+      expect(netzZettelAktion(nachzug('2026-10-12', null, attrappe({ netz: DRIFT2, angehaengt: ANGEHAENGT2 })), false)).toBe('anlegen');
+    });
+    it('übrige Hinweise des Netz-Tors oder Vorprüfungs-Abbruch ⇒ Zettel unberührt', () => {
+      const hinweise = nachzug('2026-10-12', null, attrappe({ netz: { status: 1, ausgabe: netz('ESTV-MWST: Stand-Probe ESTV-MWST-INFO-04 tot (HTTP 500) — Snapshot neu ziehen.') } }));
       expect(netzZettelAktion(hinweise, true)).toBe('');
       expect(netzZettelAktion(null, true)).toBe('');
     });
@@ -375,7 +442,9 @@ describe('CLI nachzug-run.ts — Werkzeugfehler ⇒ Exit ≠ 0', () => {
     chmodSync(join(dir, 'npm'), 0o755);
     const repo = join(dir, 'repo');
     mkdirSync(repo);
-    spawnSync('git', ['init', '-q'], { cwd: repo });
+    mkdirSync(join(repo, 'bibliothek/register'), { recursive: true });
+    writeFileSync(join(repo, 'bibliothek/register/soft-law-zustand.jsonl'), '');
+    for (const a of [['init', '-q'], ['add', '-A'], ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 't']]) spawnSync('git', a, { cwd: repo });
     const r = spawnSync(join(ROOT, 'node_modules/.bin/vite-node'), [join(ROOT, 'scripts/materialien/nachzug-run.ts'), '--', '--datum=2026-10-12'], {
       cwd: repo, encoding: 'utf8',
       env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, GITHUB_OUTPUT: join(dir, 'out'), GITHUB_STEP_SUMMARY: '', ...env },
@@ -582,7 +651,7 @@ case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=ala
       expect(a.aufrufe[1]).toBe(`gh issue create --label ${NETZ_ZETTEL_LABEL} --title`);
       const k = zettel('kommentieren').aufrufe;
       expect(k).toHaveLength(1);
-      expect(k[0]).toMatch(/^gh issue comment 17 --body Erneut Netzfehler beim Nachladen am \d{4}-\d{2}-\d{2} — Lauf ROT \(Zwei-Läufe-Grenze\).* estv-mwst: x\. Lauf: https:\/\/x\/1$/);
+      expect(k[0]).toMatch(/^gh issue comment 17 --body Erneut nicht nachgeladen am \d{4}-\d{2}-\d{2} — Lauf ROT \(Zwei-Läufe-Grenze\).* estv-mwst: x\. Lauf: https:\/\/x\/1$/);
       expect(zettel('schliessen').aufrufe[0]).toBe('gh issue close 17 --reason completed');
     });
     it('FAIL-SAFE: Anlegen/Kommentieren scheitert ⇒ rot; Schliessen scheitert ⇒ Warnung; unbekannte Aktion ⇒ rot', () => {
@@ -641,7 +710,13 @@ case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=ala
         };
         if (ghIf(ifVon('Netz-Zettel pflegen'), k)) z.netz = zettel === 'anlegen' ? 'N' : zettel === 'schliessen' ? '' : z.netz;
         if (ghIf(ifVon('Tore auf dem nachgeführten Stand'), k)) k.out.tore = { rc: o.tore ?? '0' };
-        if (ghIf(ifVon('Lauf rot färben'), k)) k.job = 'failure';
+        if (ghIf(ifVon('Lauf rot färben'), k)) {
+          k.job = 'failure';
+          const datei = join(mkdtempSync(join(tmpdir(), 'mat-rot-')), 'out');
+          writeFileSync(datei, '');
+          fahreSchritt(yml, 'Lauf rot färben', { PATH: process.env.PATH ?? '', GITHUB_OUTPUT: datei, WIDERSPRUCH: k.out.lauf.widerspruch, TORE: k.out.tore?.rc ?? '', ZETTEL: zettel });
+          k.out.rot = Object.fromEntries(readFileSync(datei, 'utf8').trim().split('\n').filter(Boolean).map((l) => l.split('=')));
+        }
       }
       if (ghIf(ifVon('Bei Rot — Pause-Zettel'), k)) z.pause = z.pause || 'P';
       if (ghIf(ifVon('Grün mit echtem Ergebnis — Pause-Zettel schliessen'), k)) z.pause = '';
@@ -649,7 +724,7 @@ case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=ala
     }
     const keineDrift = () => nachzug('2026-10-12', null, attrappe({}));
     const netzfehler = () => nachzug('2026-10-12', null, attrappe({
-      netz: DRIFT2, exit: { 'materialien:snapshot --quelle=estv-mwst': 1 },
+      netz: NUR_MWST, exit: { 'materialien:snapshot --quelle=estv-mwst': 1 },
       stderr: { 'materialien:snapshot --quelle=estv-mwst': 'soft-law-snapshot ROT: fetchMitWiederholung: 4 Versuche erschöpft für https://a — fetch failed\n' },
     }));
 
@@ -665,20 +740,27 @@ case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=ala
       expect(lauf(z, 'schedule', { e: keineDrift() })).toEqual({ uebersprungen: false, rot: false });
     });
 
-    it('Netz 1 grün + Netz-Zettel → Netz 2 rot + Pause-Zettel → schedule übersprungen', () => {
+    it('Netz 1 grün + Netz-Zettel → Netz 2 rot, aber KEINE Pause → der Takt läuft weiter, bis der Zettel schliesst', () => {
       const z: Zustand = { pause: '', netz: '' };
       expect(lauf(z, 'schedule', { e: netzfehler() })).toEqual({ uebersprungen: false, rot: false });
       expect(z).toEqual({ pause: '', netz: 'N' });
-      expect(lauf(z, 'schedule', { e: netzfehler() })).toEqual({ uebersprungen: false, rot: true });
-      expect(z).toEqual({ pause: 'P', netz: 'N' });
-      expect(lauf(z, 'schedule', {}).uebersprungen).toBe(true);
-      expect(lauf(z, 'workflow_dispatch', { e: keineDrift() }).rot).toBe(false);
-      expect(z).toEqual({ pause: '', netz: '' }); // grüner Lauf mit echtem Ergebnis schliesst beide
+      for (let i = 0; i < 2; i++) expect(lauf(z, 'schedule', { e: netzfehler() })).toEqual({ uebersprungen: false, rot: true });
+      expect(z).toEqual({ pause: '', netz: 'N' });
+      expect(lauf(z, 'schedule', { e: keineDrift() }).rot).toBe(false);
+      expect(z).toEqual({ pause: '', netz: '' });
+    });
+    it('Netz-Rot zusammen mit Widerspruch oder roten Toren pausiert', () => {
+      for (const tore of ['0', '1']) {
+        const z: Zustand = { pause: '', netz: 'N' };
+        const e = { ...netzfehler(), status: 'pruefen' as const, widerspruch: tore === '0' ? ['seco' as const] : [] };
+        expect(lauf(z, 'schedule', { e, tore }).rot).toBe(true);
+        expect(z.pause).toBe('P');
+      }
     });
 
     it('Widerspruch und Tore rot legen den Pause-Zettel an; dispatch-Netzfehler (grün) schliesst ihn nicht', () => {
       const z: Zustand = { pause: '', netz: '' };
-      const widerspruch = nachzug('2026-10-12', null, attrappe({ netz: DRIFT2, angehaengt: [lauf_('seco'), lauf_('estv-mwst')].join('\n') + '\n' }));
+      const widerspruch = nachzug('2026-10-12', null, attrappe({ netz: DRIFT_OHNE_STOERUNG, angehaengt: [lauf_('seco'), lauf_('estv-mwst')].join('\n') + '\n' }));
       expect(lauf(z, 'schedule', { e: widerspruch }).rot).toBe(true);
       expect(z.pause).toBe('P');
       const pruefen = nachzug('2026-10-12', null, attrappe({ netz: DRIFT2, angehaengt: ANGEHAENGT2 }));
@@ -703,7 +785,7 @@ case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=ala
 
   it('Stufe «Lauf rot färben» endet für jeden der drei Gründe mit Exit 1 und ::error:: (GP Delta 3, T1)', () => {
     const faelle: Array<[Record<string, string>, RegExp]> = [
-      [{ ZETTEL: 'kommentieren', WIDERSPRUCH: '', TORE: '0' }, /::error::Zweiter Netzfehler/],
+      [{ ZETTEL: 'kommentieren', WIDERSPRUCH: '', TORE: '0' }, /::error::Quelle zum zweiten Mal/],
       [{ ZETTEL: '', WIDERSPRUCH: 'seco', TORE: '0' }, /::error::Widerspruch seco/],
       [{ ZETTEL: '', WIDERSPRUCH: '', TORE: '1' }, /::error::Tore auf dem nachgeführten Materialien-Stand rot/],
     ];
@@ -732,7 +814,7 @@ case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=ala
       const b = zweig(stufe(yml, ROT));
       expect(b).toContain('Nach Reparatur: workflow_dispatch; ein grüner Lauf schliesst den Zettel.');
       const k = fahre(ROT, { ZETTEL: 'kommentieren' }, 0, '41');
-      expect(k.aufrufe[1]).toMatch(/^gh issue comment 41 --body Lauf ROT am \d{4}-\d{2}-\d{2}: zweiter Netzfehler beim Nachladen in Folge; Nach Reparatur/);
+      expect(k.aufrufe[1]).toMatch(/^gh issue comment 41 --body Lauf ROT am \d{4}-\d{2}-\d{2}: Quelle zweimal in Folge nicht nachgeladen; Nach Reparatur/);
     });
     it('FAIL-SAFE: Pflege scheitert ⇒ rot; Schliessen scheitert ⇒ Warnung', () => {
       expect(fahre(ROT, { LAUF: 'failure' }, 1).status).toBe(1);
