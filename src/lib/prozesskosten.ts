@@ -125,6 +125,8 @@ export interface PostenErgebnis {
   kostenlos: boolean;
   /** Norm + Materie, wenn kostenlos (Art. 113/114 ZPO). */
   kostenlosGrund?: string;
+  /** true = das kantonale Recht schliesst die Parteientschädigung aus; der eigene Anwalt bleibt geschuldet, sein Betrag ist offen. */
+  eigenerAnwaltOffen?: true;
   /** true = Schlichtungspauschale (Art. 95 II lit. a ZPO): eigener, meist
    *  reduzierter Tarif (nicht die Entscheidgebühr) — hier nicht beziffert. */
   schlichtungspauschale?: boolean;
@@ -376,7 +378,7 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const bsMiete = e.phase === 'entscheid' && e.kanton === 'BS' && e.materie === 'miete_pacht' && e.instanz !== 'handelsgericht' && verfahren !== 'summarisch';
   let parteientschaedigung: PostenErgebnis = e.phase === 'schlichtung'
     ? { kostenlos: true, kostenlosGrund: 'Art. 113 Abs. 1 ZPO: im Schlichtungsverfahren keine Parteientschädigung', quelle: quelle(peTarif) }
-    : glArbeit || bsMiete ? { kostenlos: true, kostenlosGrund: glArbeit ? GL_ARBEIT : BS_MIETE, quelle: quelle(peTarif) }
+    : glArbeit || bsMiete ? { kostenlos: true, eigenerAnwaltOffen: true, kostenlosGrund: glArbeit ? GL_ARBEIT : BS_MIETE, quelle: quelle(peTarif) }
     : { kostenlos: false, ergebnis: auswertenTarif(peTarif.regel, e.streitwertCHF), quelle: quelle(peTarif) };
 
   // Was im Rahmen schon steckt, darf der Standardsatz nicht verneinen (§8).
@@ -519,9 +521,10 @@ const postenSpanne = (p: PostenErgebnis): Spanne | null => {
   return null; // formel_extern / nur einseitig offene Spanne → nicht rechenbar
 };
 
-const skaliere = (s: Spanne, f: number): Spanne =>
-  f >= 0 ? { vonChf: Math.round(s.vonChf * f), bisChf: Math.round(s.bisChf * f) }
-         : { vonChf: Math.round(s.bisChf * f), bisChf: Math.round(s.vonChf * f) };
+const skaliere = (s: Spanne, f: number): Spanne => {
+  const [von, bis] = f >= 0 ? [s.vonChf, s.bisChf] : [s.bisChf, s.vonChf];
+  return { vonChf: Math.round(von * f) + 0, bisChf: Math.round(bis * f) + 0 }; // «+ 0»: aus −0 wird 0
+};
 
 /** Kostenrisiko aus Gerichtskosten- und Parteientschädigungs-Posten bei
  *  gegebener Obsiegensquote (0..1). gk/pe stammen aus berechneProzesskosten.
@@ -554,10 +557,14 @@ export function berechneKostenrisiko(gk: PostenErgebnis, pe: PostenErgebnis, obs
     'Nachzahlungspflicht, sobald die Partei dazu in der Lage ist; der Anspruch des Kantons verjährt 10 Jahre nach Verfahrensabschluss (Art. 123 ZPO).',
   ]));
   // VS: Rahmen über 1 Mio und im Rechtsmittelverfahren weiter als der Ansatz im Einzelfall (Art. 32, 35 LTar).
-  // TG: Rahmen weiter als der Anteil am interpolierten Grundhonorar (§ 5 Abs. 2 AnwT); GL: Art. 20 Abs. 3 EG ZPO.
-  if ([PARTEIENTSCHAEDIGUNG.VS, PARTEIENTSCHAEDIGUNG.TG, PARTEIENTSCHAEDIGUNG.GL].some((t) => t.erlassNr === pe.quelle.erlassNr)) hinweise.push(...[gk.vermerk, pe.vermerk].filter((v) => v !== undefined));
+  // TG: Rahmen weiter als der Anteil am interpolierten Grundhonorar (§ 5 Abs. 2 AnwT); GL, BS: keine Parteientschädigung.
+  if (pe.eigenerAnwaltOffen || [PARTEIENTSCHAEDIGUNG.VS, PARTEIENTSCHAEDIGUNG.TG].some((t) => t.erlassNr === pe.quelle.erlassNr)) hinweise.push(...[gk.vermerk, pe.vermerk].filter((v) => v !== undefined));
   if (!gkS || !peS) {
     return { obsiegensquote: q, berechenbar: false, unentgeltlich, hinweise: [...hinweise, 'Für diese Konstellation (z. B. Schlichtungspauschale oder aufwandbasierter Anwaltstarif) ist das Kostenrisiko nicht beziffert.'] };
+  }
+  // Ohne Parteientschädigung trägt jede Seite ihren Anwalt selbst: eine Netto-Belastung ohne ihn wäre zu tief.
+  if (pe.eigenerAnwaltOffen && !unentgeltlich) {
+    return { obsiegensquote: q, berechenbar: false, unentgeltlich, hinweise: [...hinweise, `Nicht beziffert, weil die eigenen Anwaltskosten offen sind: Sie tragen sie unabhängig vom Ausgang selbst. Dazu kommt Ihr Anteil an den Gerichtskosten: ${spanneAlsText(skaliere(gkS, 1 - q))}.`] };
   }
   // Bei UR trägt die Partei die eigenen Gerichtskosten nicht (Art. 118 I lit. b)
   // und der eigene Rechtsbeistand wird vom Kanton entschädigt; es bleibt das

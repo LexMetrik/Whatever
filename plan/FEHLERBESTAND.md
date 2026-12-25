@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 108 | 25 | 0 | 133 |
+| 5 Rechner und Vorlagen | 107 | 25 | 0 | 132 |
 | 6 Oberfläche | 7 | 76 | 0 | 83 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **251** | **113** | **37** | **401** |
+| **gesamt** | **250** | **113** | **37** | **400** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -221,7 +221,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (133 Zeilen)
+## 5 · Rechner und Vorlagen (132 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -336,7 +336,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-122 | R | ZH Fristende 2.1.2026: Code 05.01., blinder Prüfer 02.01. (BJ-Feiertagsliste lit. b); Soll: amtlich klären | ZH-Ruhetage | zu prüfen | – | Session 24.12.2026 |
 | RV-123 | N | Fristen-Texte: Bucheggberg nennt § 10bis/RTG auch vor 1.3.2015 bzw. 1.9.2014 und «Wohnsitz oder Sitz» bei OR; zweite Vorlage löscht den Hinweis; Link r=s&fp= wechselt ohne Hinweis nach OR | zpoFeiertage.ts, RechnerTagerechner.tsx | ja (zu prüfen) | – | Session 24.12.2026 |
 | RV-124 | R | Staffel: Grenze «höchstens %» wird gerundet (ZG 1 503: 331 statt 330.66); NE-Rechenweg bei Rappenbruchteilen weicht vom Ergebnis ab; Soll: nicht vor dem Deckel runden | src/lib/tarif/staffel.ts | ja | – | Session 24.12.2026 |
-| RV-125 | R | SO Gerichtskosten über 1 Mio zu tief (2 Mio: 50 000 statt bis 70 000, GT § 145 Abs. 2); neue GT-Fassung 1.1.2027 | gerichtskosten.ts SO | zu prüfen | – | Recherche 24.12.2026 |
 | RV-126 | R | Verfahrensart-Tarife übriger Kantone: TI Miete bis 30 000 (LTG Art. 8 cpv. 2: 100–200 statt 500–4 000); NE summarisch Art. 13 (Deckel 12 000; 1 Mio: 16 750); Teil von RV-22 | verfahrensart-/gerichtskosten.ts | zu prüfen | – | Session 24.12.2026 |
 | RV-127 | R | BGer-Klagetarif (RL-30 Teil S3-f) steht weder im Diff #1459 noch hier; Soll: Bedarf klären | RL-30 | zu prüfen | – | GP 24.12.2026 |
 | RV-128 | N | Prozesskosten: Zuschläge ungenannt (BE Art. 9 PKV, SG Art. 8 Abs. 2 GKV, GR Art. 2 Abs. 3 VGZ); Handelsgericht-Satz auch in der Schlichtung; PDF trägt Tarifhinweise nur für neun Kantone; BE-Honorar über 2 Mio (Untergrenze 0) rückt im Kantonsvergleich nach vorn | prozesskosten.ts, ProzesskostenForm.tsx | ja | – | Session 24.12.2026 |
