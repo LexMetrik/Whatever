@@ -428,7 +428,7 @@
   "/rechner/bgg-fristen": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Weiterzug ans Bundesgericht (BGG)\",\"fileBase\":\"BGer-Rechtsweg\",\"domain\":\"bger-rechtsweg\",\"sha\":\"2d58cdd85ddf61f1\"}",
+      "PDF {\"title\":\"Weiterzug ans Bundesgericht (BGG)\",\"fileBase\":\"BGer-Rechtsweg\",\"domain\":\"bger-rechtsweg\",\"sha\":\"14a211113ad61762\"}",
       "Teilen {\"query\":\"?w=zivil&g=schuldrecht&o=endentscheid&v=1&vm=0&eh=0&ei=0&kr=0&sg=0&mw=0&hk=0&wb=0&k=ZH\"}"
     ],
     "zeilen": [
@@ -544,7 +544,7 @@
   "/rechner/bgg-fristen?w=zivil&g=schuldrecht&o=endentscheid&v=1&s=50000&e=2026-02-10&k=BS": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Weiterzug ans Bundesgericht (BGG)\",\"fileBase\":\"BGer-Rechtsweg\",\"domain\":\"bger-rechtsweg\",\"sha\":\"2559570f2bfb9db1\"}",
+      "PDF {\"title\":\"Weiterzug ans Bundesgericht (BGG)\",\"fileBase\":\"BGer-Rechtsweg\",\"domain\":\"bger-rechtsweg\",\"sha\":\"5f25cd34058e402e\"}",
       "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Beschwerde in Zivilsachen: zulässig · Frist 30 Tage mit Stillstand · letzter Tag 12.03.2026 · I. zivilrechtliche Abteilung\",\"dateiName\":\"BGer-Frist.ics\",\"endISO\":\"2026-03-12\",\"query\":\"?w=zivil&g=schuldrecht&o=endentscheid&v=1&s=50000&vm=0&eh=0&ei=0&kr=0&sg=0&mw=0&hk=0&wb=0&e=2026-02-10&k=BS\",\"titel\":\"Beschwerdefrist Bundesgericht (BGG)\"}",
       "Teilen {\"query\":\"?w=zivil&g=schuldrecht&o=endentscheid&v=1&s=50000&vm=0&eh=0&ei=0&kr=0&sg=0&mw=0&hk=0&wb=0&e=2026-02-10&k=BS\"}"
     ],
@@ -571,7 +571,7 @@
   "/rechner/streitwert?b=%5B%7B%22typ%22%3A%22einmalig%22%2C%22betrag%22%3A%2212000%22%7D%5D": {
     "folge": [
       "Aktenzeichen",
-      "PDF {\"title\":\"Streitwert (Art. 91–94a ZPO)\",\"fileBase\":\"Streitwert\",\"domain\":\"streitwert\",\"sha\":\"e1c05ac6735a2803\"}",
+      "PDF {\"title\":\"Streitwert (Art. 91–94a ZPO)\",\"fileBase\":\"Streitwert\",\"domain\":\"streitwert\",\"sha\":\"82fb00a646763b78\"}",
       "Teilen {\"query\":\"?b=%5B%7B%22typ%22%3A%22einmalig%22%2C%22betrag%22%3A%2212000%22%2C%22jahresbetrag%22%3A%22%22%2C%22dauer%22%3A%22unbestimmt%22%2C%22jahre%22%3A%22%22%2C%22barwert%22%3A%22%22%7D%5D&x=0&wx=0&tk=0\"}"
     ],
     "zeilen": [
@@ -807,7 +807,7 @@
     "folge": [
       "Aktenzeichen",
       "PDF {\"title\":\"Zuständigkeit (ZPO)\",\"fileBase\":\"Zustaendigkeit\",\"domain\":\"zustaendigkeit\",\"sha\":\"f6c9ae266047198d\"}",
-      "Teilen {\"query\":\"?ss=geldforderung&vr=1&sw=50000&mu=sonstige&gl=0&kv=0&kg=1&gt=0&bh=0&kh=0&ba=0&wf=0&av=0&du=allgemein&pu=verletzung&iu=ip_kartell_firma&bk=0&al=0&gv=0&g=Basel&pl=4051&k=BS&in=einleitung&ro=endentscheid&rv=ordentlich_vereinfacht&ri=erstinstanz&rf=0&sch=5\"}"
+      "Teilen {\"query\":\"?ss=geldforderung&vr=1&sw=50000&mu=sonstige&gl=0&kv=0&kg=1&gt=0&bh=0&kh=0&ba=0&wf=0&av=0&du=allgemein&pu=verletzung&iu=ip_kartell_firma&bk=0&al=0&gv=0&g=Basel&pl=4051&k=BS&in=einleitung&ro=endentscheid&rz=offen&rv=ordentlich_vereinfacht&ri=erstinstanz&rf=0&sch=5\"}"
     ],
     "zeilen": [
       "PDF in «flex flex-wrap items-center gap-3»",
@@ -835,7 +835,7 @@
     "folge": [
       "Aktenzeichen",
       "PDF {\"title\":\"Rechtsmittel-Fahrplan (ZPO/BGG)\",\"fileBase\":\"Rechtsmittel\",\"domain\":\"zustaendigkeit\",\"sha\":\"f0e5fddd75261bba\"}",
-      "Teilen {\"query\":\"?ss=geldforderung&vr=1&sw=50000&mu=sonstige&gl=0&kv=0&kg=1&gt=0&bh=0&kh=0&ba=0&wf=0&av=0&du=allgemein&pu=verletzung&iu=ip_kartell_firma&bk=0&al=0&gv=0&k=BS&in=rechtsmittel&ro=endentscheid&rv=ordentlich_vereinfacht&ri=erstinstanz&rf=0&sch=4\"}"
+      "Teilen {\"query\":\"?ss=geldforderung&vr=1&sw=50000&mu=sonstige&gl=0&kv=0&kg=1&gt=0&bh=0&kh=0&ba=0&wf=0&av=0&du=allgemein&pu=verletzung&iu=ip_kartell_firma&bk=0&al=0&gv=0&k=BS&in=rechtsmittel&ro=endentscheid&rz=offen&rv=ordentlich_vereinfacht&ri=erstinstanz&rf=0&sch=4\"}"
     ],
     "zeilen": [
       "PDF in «flex flex-wrap items-center gap-3»",

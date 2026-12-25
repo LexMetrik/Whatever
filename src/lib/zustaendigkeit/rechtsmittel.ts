@@ -5,10 +5,10 @@
 // fachneutrale Grundlage aus `./gemeinsam` (CLAUDE.md §4).
 
 import type { Berechnungsergebnis, Normverweis, Rechenschritt } from '../../types/legal';
-import { bgerAbteilungZivil, BGER_SCHWELLEN, type BgerZivilgebiet } from '../bgerRechtsweg';
+import { bgerAbteilungZivil, BGER_SCHWELLEN, type BgerArt93, type BgerObjekt, type BgerZivilgebiet } from '../bgerRechtsweg';
 import {
   ZPO_SCHWELLEN, ungueltig,
-  type Streitsache, type ZustaendigkeitInput,
+  type RmObjekt, type RmZwischen, type Streitsache, type ZustaendigkeitInput,
 } from './gemeinsam';
 
 // ─── Rechtsmittel: obere Instanzen (Ausbau, Anordnung David 5.6.2026) ────────
@@ -48,8 +48,9 @@ export interface RechtsmittelErgebnis {
   kantonalText: string;
   /** Konkret aufgelöste kantonale Frist — null, wenn das kantonale Rechtsmittel entfällt. */
   kantonalFrist: RechtsmittelFrist | null;
-  /** Beschwerde in Zivilsachen ans Bundesgericht. */
-  bger: 'zulaessig' | 'schwelle_verfehlt' | 'offen';
+  /** Beschwerde in Zivilsachen ans Bundesgericht. 'voraussetzung' = nur unter den
+   *  Voraussetzungen von Art. 92/93 BGG · 'unzulaessig_jetzt' = Art. 93 Abs. 3. */
+  bger: 'zulaessig' | 'voraussetzung' | 'unzulaessig_jetzt' | 'schwelle_verfehlt' | 'offen';
   bgerText: string;
   /** BGer-Frist (Art. 100 Abs. 1 BGG) inkl. Stillstands-Auflösung (Art. 46). */
   bgerFrist: RechtsmittelFrist;
@@ -81,6 +82,24 @@ export function bgerGebietFuerStreitsache(s: Streitsache): BgerZivilgebiet {
   return STREITSACHE_GEBIET[s];
 }
 
+/** Wirksame Einordnung: 'zustaendigkeit'/'ausstand' setzen einen Zwischenentscheid
+ *  voraus, 'endentscheid' ist bei prozessleitenden Verfügungen ausgeschlossen. */
+function einordnung(objekt: RmObjekt, wahl: RmZwischen | undefined): RmZwischen {
+  if (objekt === 'endentscheid') return 'endentscheid';
+  const w = wahl ?? 'offen';
+  if ((w === 'zustaendigkeit' || w === 'ausstand') && objekt !== 'zwischenentscheid') return 'offen';
+  if (w === 'endentscheid' && objekt === 'prozessleitende_verfuegung') return 'offen';
+  return w;
+}
+
+/** Anfechtungsobjekt für den BGer-Rechner (Prefill-Brücke; eine Zuordnung, §5). */
+export function bgerObjektFuer(objekt: RmObjekt, wahl?: RmZwischen): { objekt: BgerObjekt; art93?: BgerArt93 } {
+  const e = einordnung(objekt, wahl);
+  if (e === 'endentscheid') return { objekt: 'endentscheid' };
+  if (e === 'zustaendigkeit' || e === 'ausstand') return { objekt: 'zwischen_zustaendigkeit_ausstand' };
+  return { objekt: 'zwischen_anderer', art93: e };
+}
+
 export function bestimmeRechtsmittel(input: ZustaendigkeitInput): RechtsmittelErgebnis {
   // Gleiche Eingabe-Validierung wie bestimmeZustaendigkeit (Stufe-2-Check
   // 6.6.2026: jetzt wirklich symmetrisch — auch fehlender Streitwert wirft).
@@ -104,6 +123,7 @@ export function bestimmeRechtsmittel(input: ZustaendigkeitInput): RechtsmittelEr
     ? 'summarisch'
     : (input.rmVerfahren ?? 'ordentlich_vereinfacht');
   const vorinstanz = input.rmVorinstanz ?? 'erstinstanz';
+  const zwischen = einordnung(objekt, input.rmZwischen);
   // Härtung 10.6.2026 (Latenz-Befund 6 Bug-Check 6.6., deklarierte fachliche
   // Änderung): Art. 314 Abs. 2 ZPO setzt eine familienrechtliche Streitigkeit
   // nach Art. 271/276/302/305 ZPO voraus (Wortlaut am Cache verifiziert).
@@ -158,6 +178,11 @@ export function bestimmeRechtsmittel(input: ZustaendigkeitInput): RechtsmittelEr
     kantonalText = 'Prozessleitende Verfügungen sind NICHT berufungsfähig. BESCHWERDE nur in den vom Gesetz bestimmten Fällen oder wenn ein nicht leicht wiedergutzumachender Nachteil droht (Art. 319 lit. b ZPO) — sonst zusammen mit dem Endentscheid anfechten.';
     weichen.push('Offene Rechtsfrage (Art. 319 lit. b ZPO): Liegt ein gesetzlich bestimmter Fall vor ODER droht ein nicht leicht wiedergutzumachender Nachteil? Nur dann ist die Beschwerde jetzt zulässig.');
     normverweise.push({ artikel: 'Art. 319 ZPO' });
+  } else if (zwischen === 'ausstand') {
+    // Art. 50 Abs. 2 ZPO geht Art. 308 Abs. 1 lit. a vor: Beschwerde, nie Berufung.
+    kantonal = 'beschwerde';
+    kantonalText = 'Entscheid über ein AUSSTANDSBEGEHREN: anfechtbar mit BESCHWERDE (Art. 50 Abs. 2 und Art. 319 lit. b Ziff. 1 ZPO), unabhängig vom Streitwert – keine Berufung.';
+    normverweise.push({ artikel: 'Art. 50 ZPO' }, { artikel: 'Art. 319 ZPO' });
   } else if (!input.vermoegensrechtlich) {
     kantonal = 'berufung';
     kantonalText = `Nicht vermögensrechtliche Streitigkeit → BERUFUNG an die obere kantonale Instanz (Art. 308 Abs. 1 ZPO; die 10 000er-Grenze von Abs. 2 gilt nur für vermögensrechtliche Fälle)${objekt === 'vorsorgliche_massnahme' ? ' — Entscheide über vorsorgliche Massnahmen sind nach Art. 308 Abs. 1 lit. b berufungsfähig' : objekt === 'zwischenentscheid' ? ' — Zwischenentscheide sind nach Art. 308 Abs. 1 lit. a berufungsfähig' : ''}.`;
@@ -184,6 +209,9 @@ export function bestimmeRechtsmittel(input: ZustaendigkeitInput): RechtsmittelEr
     if (objekt === 'prozessleitende_verfuegung') {
       tage = 10;
       text = 'Beschwerdefrist 10 Tage (Art. 321 Abs. 2 ZPO: prozessleitende Verfügungen), sofern das Gesetz nichts anderes bestimmt — ab Zustellung.';
+    } else if (zwischen === 'ausstand') {
+      tage = 10;
+      text = 'Beschwerdefrist 10 Tage (Art. 321 Abs. 2 ZPO: andere erstinstanzliche Entscheide) — ab Zustellung.';
     } else if (verfahren === 'summarisch' && familienSummarsache && kantonal !== 'beschwerde') {
       // K-1-Fix Bug-Check 6.6.2026: Art. 314 Abs. 2 ZPO steht im BERUFUNGS-
       // Abschnitt («…beträgt die Frist zur Einreichung der Berufung…», Wortlaut
@@ -209,12 +237,18 @@ export function bestimmeRechtsmittel(input: ZustaendigkeitInput): RechtsmittelEr
     // Art. 145 Abs. 1/Abs. 2 lit. b ZPO (Wortlaut-verifiziert): Stillstand gilt
     // NICHT im summarischen Verfahren — auch nicht im Familien-Fall des Art. 314
     // Abs. 2 (dieser ändert nur die Fristlänge, nicht Art. 145).
-    const stillstand = verfahren !== 'summarisch';
+    // Ausstand im ordentlichen/vereinfachten Verfahren: Ob der Ausschluss des
+    // Stillstands (Abs. 2 lit. b) gilt, sagt das Gesetz nicht — gerechnet wird
+    // die für die anfechtende Partei vorsichtigere Lesart, offengelegt (§8).
+    const ausstandOffen = zwischen === 'ausstand' && verfahren !== 'summarisch';
+    const stillstand = verfahren !== 'summarisch' && !ausstandOffen;
     kantonalFrist = {
       tage, text, stillstand,
       stillstandText: stillstand
         ? 'Gerichtsferien-Stillstand gilt (Art. 145 Abs. 1 ZPO: Ostern ± 7 Tage · 15.7.–15.8. · 18.12.–2.1.).'
-        : 'KEIN Gerichtsferien-Stillstand: summarisches Verfahren (Art. 145 Abs. 2 lit. b ZPO).',
+        : ausstandOffen
+          ? 'Ohne Gerichtsferien-Stillstand gerechnet (vorsichtige Lesart): Ob Art. 145 Abs. 2 lit. b ZPO auch den Ausstandsentscheid im ordentlichen oder vereinfachten Verfahren erfasst, regelt das Gesetz nicht ausdrücklich.'
+          : 'KEIN Gerichtsferien-Stillstand: summarisches Verfahren (Art. 145 Abs. 2 lit. b ZPO).',
     };
     normverweise.push({ artikel: 'Art. 145 ZPO' });
   }
@@ -222,6 +256,7 @@ export function bestimmeRechtsmittel(input: ZustaendigkeitInput): RechtsmittelEr
   // ── Bundesgericht: Zulässigkeit (Art. 74 BGG) ─────────────────────────────
   let bger: RechtsmittelErgebnis['bger'];
   let bgerText: string;
+  const bgerNurBedingt = zwischen === 'offen' || zwischen === 'keine';
   const bgerSchwelle = mietArbeit ? BGER_SCHWELLEN.MIETE_ARBEIT : BGER_SCHWELLEN.UEBRIGE;
   // Ultra-Review MITTEL (7.6.2026): Auch die Direktklage ans obere Gericht
   // (Art. 8 ZPO) ist eine bundesgesetzlich vorgesehene einzige kantonale
@@ -235,11 +270,11 @@ export function bestimmeRechtsmittel(input: ZustaendigkeitInput): RechtsmittelEr
       : vorinstanz === 'handelsgericht'
         ? 'das Handelsgericht als einzige kantonale Instanz entschieden hat'
         : 'das obere Gericht auf Direktklage hin als einzige kantonale Instanz entschieden hat (Art. 8 Abs. 2 ZPO)';
-    bgerText = `Beschwerde in Zivilsachen ans Bundesgericht streitwertUNABHÄNGIG zulässig, weil ${grund} (Art. 74 Abs. 2 lit. b BGG).`;
+    bgerText = `${bgerNurBedingt ? 'Die Streitwertgrenze gilt nicht' : 'Beschwerde in Zivilsachen ans Bundesgericht streitwertUNABHÄNGIG zulässig'}, weil ${grund} (Art. 74 Abs. 2 lit. b BGG).`;
     normverweise.push({ artikel: 'Art. 74 Abs. 2 BGG' });
   } else if (!input.vermoegensrechtlich) {
     bger = 'zulaessig';
-    bgerText = 'Nicht vermögensrechtliche Angelegenheit: Die Streitwertgrenze von Art. 74 Abs. 1 BGG gilt nicht — Beschwerde in Zivilsachen grundsätzlich zulässig.';
+    bgerText = `Nicht vermögensrechtliche Angelegenheit: Die Streitwertgrenze von Art. 74 Abs. 1 BGG gilt nicht${bgerNurBedingt ? '' : ' — Beschwerde in Zivilsachen grundsätzlich zulässig'}.`;
     normverweise.push({ artikel: 'Art. 74 BGG' });
   } else if (sw === null) {
     bger = 'offen';
@@ -260,7 +295,7 @@ export function bestimmeRechtsmittel(input: ZustaendigkeitInput): RechtsmittelEr
       : objekt === 'vorsorgliche_massnahme'
         ? 'Massgeblich sind bei einem Endentscheid die vor der Vorinstanz streitig gebliebenen Begehren (Art. 51 Abs. 1 lit. a BGG), bei einem Vor- oder Zwischenentscheid die Begehren vor der Instanz, wo die Hauptsache hängig ist (lit. c) — Einordnung des Massnahmeentscheids im Einzelfall prüfen.'
         : 'Massgeblich sind die vor der Vorinstanz streitig gebliebenen Begehren (Art. 51 Abs. 1 lit. a BGG).';
-    bgerText = `Streitwert CHF ${sw.toLocaleString('de-CH')} ≥ ${bgerSchwelle.toLocaleString('de-CH')} (${mietArbeit ? 'arbeits-/mietrechtlicher Fall' : 'übrige Fälle'}) → Beschwerde in Zivilsachen ans Bundesgericht zulässig (Art. 74 Abs. 1 BGG). ${streitwertBasis51}`;
+    bgerText = `Streitwert CHF ${sw.toLocaleString('de-CH')} ≥ ${bgerSchwelle.toLocaleString('de-CH')} (${mietArbeit ? 'arbeits-/mietrechtlicher Fall' : 'übrige Fälle'}) → ${bgerNurBedingt ? 'Streitwertgrenze erreicht' : 'Beschwerde in Zivilsachen ans Bundesgericht zulässig'} (Art. 74 Abs. 1 BGG). ${streitwertBasis51}`;
     normverweise.push({ artikel: 'Art. 74 Abs. 1 BGG' });
   } else {
     bger = 'schwelle_verfehlt';
@@ -277,21 +312,44 @@ export function bestimmeRechtsmittel(input: ZustaendigkeitInput): RechtsmittelEr
     weichen.push(`Eingabe prüfen: Die Direktklage beim oberen Gericht setzt einen Streitwert von mindestens CHF ${ZPO_SCHWELLEN.DIREKTKLAGE_MIN.toLocaleString('de-CH')} voraus (Art. 8 Abs. 1 ZPO) — angegeben sind CHF ${sw.toLocaleString('de-CH')}. Lag der Streitwert vor der Vorinstanz tatsächlich darunter, war Art. 8 nicht der richtige Weg.`);
   }
 
-  // Zwischenentscheid-Weiche ans BGer (Art. 92/93 BGG — Wortlaut-verifiziert):
+  // ── Kein Endentscheid: Art. 92/93 BGG (RV-79) ─────────────────────────────
   // Zuständigkeit/Ausstand sofort UND zwingend (Art. 92); andere nur bei nicht
-  // wieder gutzumachendem Nachteil oder sofortigem Endentscheid (Art. 93).
-  if (objekt === 'zwischenentscheid' && bger !== 'schwelle_verfehlt') {
-    weichen.push('Weiterzug eines ZWISCHENENTSCHEIDS ans Bundesgericht: Betrifft er Zuständigkeit oder Ausstand, ist die Beschwerde SOFORT zu erheben (Art. 92 BGG — spätere Anfechtung ausgeschlossen). Andere Zwischenentscheide nur, wenn ein nicht wieder gutzumachender Nachteil droht oder die Gutheissung sofort einen Endentscheid herbeiführt (Art. 93 Abs. 1 BGG) — sonst erst mit dem Endentscheid.');
-    normverweise.push({ artikel: 'Art. 93 BGG' });
-  }
-  // M-1-Fix Bug-Check 6.6.2026: Auch die prozessleitende Verfügung ist vor
-  // Bundesgericht kein Endentscheid, sondern ein «anderer Vor- und Zwischen-
-  // entscheid» (Art. 93 BGG) — vorher behauptete die Engine die BGer-
-  // Zulässigkeit unbedingt, während der Zwischenentscheid-Pfad den Vorbehalt
-  // bereits trug (§8).
-  if (objekt === 'prozessleitende_verfuegung' && bger !== 'schwelle_verfehlt') {
-    weichen.push('Weiterzug einer PROZESSLEITENDEN VERFÜGUNG ans Bundesgericht: Sie ist kein Endentscheid, sondern ein «anderer Zwischenentscheid» — die Beschwerde ist nur zulässig, wenn ein nicht wieder gutzumachender Nachteil droht oder die Gutheissung sofort einen Endentscheid herbeiführt (Art. 93 Abs. 1 BGG); sonst erst zusammen mit dem Endentscheid anfechten.');
-    normverweise.push({ artikel: 'Art. 93 BGG' });
+  // wieder gutzumachendem Nachteil oder sofortigem Endentscheid mit bedeutender
+  // Ersparnis (Art. 93 Abs. 1) — sonst erst mit dem Endentscheid (Abs. 3). Gilt
+  // auch für die Verfassungsbeschwerde (Art. 117). Unterschritten bleibt
+  // unterschritten: der Status 'schwelle_verfehlt' wird nicht überschrieben.
+  if (objekt !== 'endentscheid') {
+    const bezeichnung = objekt === 'zwischenentscheid' ? 'eines ZWISCHENENTSCHEIDS'
+      : objekt === 'prozessleitende_verfuegung' ? 'einer PROZESSLEITENDEN VERFÜGUNG' : 'eines MASSNAHMEENTSCHEIDS';
+    const abs1 = 'ein nicht wieder gutzumachender Nachteil droht (lit. a) oder die Gutheissung sofort einen Endentscheid herbeiführt und damit einen bedeutenden Aufwand für ein weitläufiges Beweisverfahren erspart (lit. b; Art. 93 Abs. 1 BGG)';
+    if (zwischen === 'keine') {
+      bger = 'unzulaessig_jetzt';
+      bgerText = 'Jetzt KEINE Beschwerde ans Bundesgericht: Nach der Angabe liegt keine der Voraussetzungen von Art. 93 Abs. 1 BGG vor. Anfechtbar ist der Entscheid mit der Beschwerde gegen den Endentscheid, soweit er sich auf dessen Inhalt auswirkt (Art. 93 Abs. 3 BGG); dasselbe gilt für die Verfassungsbeschwerde (Art. 117 BGG).';
+      normverweise.push({ artikel: 'Art. 93 BGG' });
+    } else if (zwischen === 'offen') {
+      if (bger === 'zulaessig') bger = 'voraussetzung';
+      bgerText += objekt === 'zwischenentscheid'
+        ? ' Angefochten ist aber kein Endentscheid: Die Beschwerde ist nur unter den Voraussetzungen von Art. 92 oder 93 BGG zulässig.'
+        : objekt === 'vorsorgliche_massnahme'
+          ? ' Ergeht der Massnahmeentscheid während eines hängigen Hauptverfahrens, ist die Beschwerde nur unter den Voraussetzungen von Art. 93 BGG zulässig.'
+          : ' Angefochten ist aber kein Endentscheid: Die Beschwerde ist nur unter den Voraussetzungen von Art. 93 BGG zulässig.';
+      if (bger !== 'schwelle_verfehlt') weichen.push(`Weiterzug ${bezeichnung} ans Bundesgericht: ${objekt === 'zwischenentscheid'
+        ? 'Betrifft er Zuständigkeit oder Ausstand, ist die Beschwerde SOFORT zu erheben (Art. 92 BGG — spätere Anfechtung ausgeschlossen). Andere Zwischenentscheide sind nur anfechtbar, wenn '
+        : objekt === 'vorsorgliche_massnahme'
+          ? 'Schliesst der Entscheid ein selbständiges Massnahmeverfahren ab, ist er ein Endentscheid (Art. 90 BGG). Sonst ist er ein «anderer Zwischenentscheid» und nur anfechtbar, wenn '
+          : 'Sie ist kein Endentscheid, sondern ein «anderer Zwischenentscheid» — die Beschwerde ist nur zulässig, wenn '}${abs1} — sonst erst mit dem Endentscheid (Art. 93 Abs. 3 BGG).`);
+      normverweise.push({ artikel: 'Art. 93 BGG' });
+      if (objekt === 'zwischenentscheid') normverweise.push({ artikel: 'Art. 92 BGG' });
+    } else if (zwischen === 'zustaendigkeit' || zwischen === 'ausstand') {
+      bgerText += ' Entscheide über Zuständigkeit und Ausstand sind sofort anfechtbar (Art. 92 Abs. 1 BGG).';
+      weichen.push('Verwirkungsgefahr: Zwischenentscheide über Zuständigkeit und Ausstand können SPÄTER NICHT MEHR angefochten werden (Art. 92 Abs. 2 BGG) – die Beschwerde ans Bundesgericht ist jetzt zu erheben.');
+      normverweise.push({ artikel: 'Art. 92 BGG' });
+    } else if (zwischen === 'nachteil' || zwischen === 'ersparnis') {
+      weichen.push(`Voraussetzung von Art. 93 Abs. 1 lit. ${zwischen === 'nachteil' ? 'a' : 'b'} BGG als erfüllt angegeben, hier nicht geprüft. Verneint sie das Bundesgericht, bleibt der Entscheid mit der Beschwerde gegen den Endentscheid anfechtbar, soweit er sich auf dessen Inhalt auswirkt (Art. 93 Abs. 3 BGG).`);
+      normverweise.push({ artikel: 'Art. 93 BGG' });
+    } else {
+      normverweise.push({ artikel: 'Art. 90 BGG' });
+    }
   }
 
   // ── BGer-Frist (Art. 100 Abs. 1 BGG) + Stillstand (Art. 46) ───────────────
@@ -336,6 +394,8 @@ export function rechtsmittelBericht(r: RechtsmittelErgebnis): Berechnungsergebni
     : 'Kein kantonales Rechtsmittel (einzige kantonale Instanz)';
   const fristKurz = r.kantonalFrist && r.kantonalFrist.tage !== null ? ` – ${r.kantonalFrist.tage} Tage` : '';
   const bgerKurz = r.bger === 'zulaessig' ? `Beschwerde in Zivilsachen zulässig (${r.bgerFrist.tage} Tage)`
+    : r.bger === 'voraussetzung' ? 'BGer: nur unter den Voraussetzungen von Art. 92/93 BGG'
+    : r.bger === 'unzulaessig_jetzt' ? 'BGer: erst mit dem Endentscheid (Art. 93 Abs. 3 BGG)'
     : r.bger === 'schwelle_verfehlt' ? 'BGer: Streitwertgrenze nicht erreicht'
     : 'BGer: vom Streitwert abhängig';
   const rechenweg: Rechenschritt[] = [
@@ -346,7 +406,7 @@ export function rechtsmittelBericht(r: RechtsmittelErgebnis): Berechnungsergebni
       normen: [],
     }] : []),
     { beschreibung: 'Weiterzug ans Bundesgericht', zwischenergebnis: `${r.bgerText} Zuständig wäre die ${r.bgerAbteilung}.`, normen: [] },
-    { beschreibung: 'Frist (Bundesgericht)', zwischenergebnis: `${r.bgerFrist.tage} Tage. ${r.bgerFrist.text} ${r.bgerFrist.stillstandText}`, normen: [] },
+    ...(r.bger === 'unzulaessig_jetzt' ? [] : [{ beschreibung: 'Frist (Bundesgericht)', zwischenergebnis: `${r.bgerFrist.tage} Tage. ${r.bgerFrist.text} ${r.bgerFrist.stillstandText}`, normen: [] }]),
   ];
   return {
     ergebnis: `${kantonalLabel}${fristKurz} · ${bgerKurz}`,

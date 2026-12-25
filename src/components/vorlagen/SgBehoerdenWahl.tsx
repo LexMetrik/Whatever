@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { Field, inputCls } from './ui';
 import type { Kanton } from '../../types/legal';
 import { schlichtungAufloesung } from '../../data/schlichtungsstellen';
-import { hauptTreffer, plzAufloesen, type PlzTreffer } from '../../data/plz/plzAufloesung';
+import type { PlzTreffer } from '../../data/plz/plzAufloesung';
 import { PlzGemeindeWahl } from '../ui/PlzGemeindeWahl';
 import { AdresseBundSuche } from '../ui/AdresseBundSuche';
-import { amtFuer, AMT_KANTONE, mieteAmtFuer, MIETE_AMT_KANTONE, vdAmtFuer } from '../../data/schlichtung/amtAufloesung';
-import { tiKandidaten, tiMieteKandidaten } from '../../data/schlichtung/tiAmt';
-import { zuerichAemterFuerPlz, zuerichAmtFuerStrasse, zuerichKreisAemter, type ZhKreisAmt } from '../../data/schlichtung/zhAmt';
+import {
+  loeseSchlichtungsAmt, schlichtungsAmtAufloesbar, type SchlichtungsKandidat, type ZhStrassenInfo,
+} from '../../lib/zustaendigkeit/schlichtungsAmt';
 import { vdSchlichtungsStufe } from '../../lib/vdSchlichtung';
 
 // ─── Schlichtungsgesuch: Behörden-Auflösung für alle Kantone ────────────────
@@ -69,11 +69,11 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
   const [wahlSchluessel, setWahlSchluessel] = useState<{ kanton: Kanton; typ: string; stufe: string; idx: number }>({ kanton, typ, stufe: '', idx: -1 });
   // anteilProzent: nur bei PLZ-eingegrenzten Stadt-Zürich-Treffern gesetzt
   // (Kreis-Automatik 12.6.2026); TI-Ortsteil-Kandidaten führen keinen.
-  const [zhKreise, setZhKreise] = useState<(ZhKreisAmt & { anteilProzent?: number })[] | null>(null);
+  const [zhKreise, setZhKreise] = useState<SchlichtungsKandidat[] | null>(null);
   // Strassen-Auflösung Stadt Zürich (Adress-Ausbau Stufe 1, 12.6.2026)
   const [zhStrasse, setZhStrasse] = useState('');
   const [zhNummer, setZhNummer] = useState('');
-  const [zhStrassenInfo, setZhStrassenInfo] = useState<'strasse' | 'nummer_noetig' | 'unbekannt' | null>(null);
+  const [zhStrassenInfo, setZhStrassenInfo] = useState<ZhStrassenInfo>(null);
   // Bug-Check 12.6.2026 (MITTEL, Lupen 1+5): die Kreis-/Ortsteil-Wahl trägt
   // den ERZEUGENDEN Schlüssel ihrer Kandidaten-Liste — sonst reiste eine
   // alte Wahl still in die semantisch neue Liste (8044 Wahl «6 + 10» →
@@ -111,90 +111,25 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
   const recherche = schlichtungAufloesung(kanton, typ,
     { vermoegensrechtlich: streitwertCHF !== null, streitwertCHF, arbeitsrechtlich, gleicheGemeinde: soGleicheGemeinde });
   const modus = recherche?.aufloesung.modus ?? null;
+  const aufloesbar = schlichtungsAmtAufloesbar(kanton, typ);
 
-  // PLZ → Gemeinde (amtliches Register); Amt → Adresse (7 Kantone)
+  // Konkrete Stelle: eine Kaskade mit dem Zuständigkeitsrechner (RV-33).
   useEffect(() => {
     let aktiv = true;
-    const lade = async (): Promise<{ amt: string[] | null; amtUrl?: string; kreise: ZhKreisAmt[] | null; wahl: PlzTreffer[] | null; zhInfo?: 'strasse' | 'nummer_noetig' | 'unbekannt' | null }> => {
-      let g = gemeinde.trim();
-      let wahl: PlzTreffer[] | null = null;
-      if (/^\d{4}$/.test(plz)) {
-        const treffer = await plzAufloesen(plz);
-        const imKanton = treffer?.filter((t) => t.kanton === kanton) ?? [];
-        wahl = imKanton.length > 0 ? imKanton : null;
-        if (g === '') {
-          if (imKanton.length === 1) g = imKanton[0].gemeinde;
-          else {
-            // Randgebiets-PLZ (z. B. 5000: Aarau 99.7 % / Suhr 0.3 %):
-            // amtliche Hauptgemeinde übernehmen (Befund David 10.6.2026) —
-            // echte Mehrdeutigkeit lösen die Kacheln darunter.
-            const haupt = hauptTreffer(imKanton);
-            if (haupt) g = haupt.gemeinde;
-          }
-        }
-      }
-      // Miete-Register (Vollerhebung 11.6.2026): paritätische Stelle der
-      // Gemeinde (Art. 200 Abs. 1 ZPO) — eigener Lookup-Pfad.
-      if (typ === 'paritaetisch_miete' && MIETE_AMT_KANTONE.includes(kanton) && g !== '') {
-        // TI (12.6.2026): Lugano/Bellinzona/Val Mara liegen in mehreren
-        // Uffici di conciliazione — Ortsteil-Wahl (Dossier §51).
-        if (kanton === 'TI') {
-          const kandidaten = await tiMieteKandidaten(g);
-          if (kandidaten) return { amt: null, amtUrl: undefined, kreise: kandidaten, wahl };
-        }
-        const m = await mieteAmtFuer(kanton, g);
-        return { amt: m ? [m.name, m.strasse, m.plzOrt].filter(Boolean) : null, amtUrl: m?.url, kreise: null, wahl };
-      }
-      if (typ !== 'ordentlich' || !AMT_KANTONE.includes(kanton) || g === '') return { amt: null, kreise: null, wahl };
-      if (kanton === 'ZH' && g.toLowerCase() === 'zürich') {
-        // Strassen-Index (Stufe 1, 12.6.2026): Strasse (+ Nr.) hat Vorrang —
-        // exakte amtliche Einzeladresse, offline (zhStrassen.json).
-        let zhInfo: 'nummer_noetig' | 'unbekannt' | null = null;
-        if (zhStrasse.trim() !== '') {
-          const erg = await zuerichAmtFuerStrasse(zhStrasse, zhNummer);
-          if (erg?.typ === 'amt') {
-            const t = erg.amt;
-            return { amt: [t.name, t.strasse, t.plzOrt].filter(Boolean), amtUrl: t.url, kreise: null, wahl, zhInfo: 'strasse' as const };
-          }
-          zhInfo = erg ? 'nummer_noetig' : 'unbekannt';
-        }
-        // Kreis-Automatik (12.6.2026): amts-eindeutige PLZ direkt auflösen,
-        // mehrdeutige auf die in Frage kommenden Kreis-Ämter eingrenzen
-        // (grösster Adressenanteil zuerst → kreisIdx 0 ist vorausgewählt).
-        // Ohne/unbekannte PLZ (Postfach) wie bisher die volle Sechser-Wahl.
-        if (/^\d{4}$/.test(plz)) {
-          const treffer = await zuerichAemterFuerPlz(plz);
-          if (treffer && treffer.length === 1) {
-            const t = treffer[0];
-            return { amt: [t.name, t.strasse, t.plzOrt].filter(Boolean), amtUrl: t.url, kreise: null, wahl, zhInfo };
-          }
-          if (treffer) return { amt: null, amtUrl: undefined, kreise: treffer, wahl, zhInfo };
-        }
-        return { amt: null, amtUrl: undefined, kreise: await zuerichKreisAemter(), wahl, zhInfo };
-      }
-      // TI (11.6.2026): Mehr-Circoli-Gemeinden → Ortsteil-Wahl (wie ZH-Kreise).
-      if (kanton === 'TI') {
-        const kandidaten = await tiKandidaten(g);
-        if (kandidaten) return { amt: null, amtUrl: undefined, kreise: kandidaten, wahl };
-      }
-      // VD: stufengerechte Instanz (Art. 41 CDPJ-VD; Arbeit: Art. 2 LJT-VD)
-      // — ohne bezifferten Streitwert keine Auto-Zuordnung (die JdP wäre ab
-      // CHF 10'000 falsch). SO: AGP nur bei verschiedenen Gemeinden (§ 10 GO).
-      const a = kanton === 'VD'
-        ? (vdStufe ? await vdAmtFuer(g, vdStufe.stufe, arbeitsrechtlich) : null)
-        : kanton === 'SO'
-          ? (soGleicheGemeinde === false ? await amtFuer('SO', g) : null)
-          : await amtFuer(kanton, g);
-      // filter(Boolean): einzelne Ämter führen amtlich keine Strasse (TI:
-      // Breno/Onsernone) — keine Leerzeile in Adressat/Dokument (Bug-Check
-      // 11.6.2026 B2).
-      return { amt: a ? [a.name, a.strasse, a.plzOrt].filter(Boolean) : null, amtUrl: a?.url, kreise: null, wahl };
-    };
-    lade()
-      .then((r) => { if (aktiv) { setAmtZeilenRoh(r.amt ? { schluessel: `${kanton}|${typ}|${vdStufeKey}`, zeilen: r.amt } : null); setAmtUrl(r.amtUrl); setZhKreise(r.kreise); setPlzWahl(r.wahl ? { plz, treffer: r.wahl } : null); setZhStrassenInfo(r.zhInfo ?? null); } })
+    loeseSchlichtungsAmt({ kanton, typ, plz, gemeinde, zhStrasse, zhNummer, streitwertCHF, arbeitsrechtlich, soGleicheGemeinde })
+      .then((e) => {
+        if (!aktiv) return;
+        // filter(Boolean): einzelne Ämter führen amtlich keine Strasse (TI:
+        // Breno/Onsernone) — keine Leerzeile in Adressat/Dokument.
+        setAmtZeilenRoh(e.amt ? { schluessel: `${kanton}|${typ}|${vdStufeKey}`, zeilen: [e.amt.name, e.amt.strasse, e.amt.plzOrt].filter(Boolean) } : null);
+        setAmtUrl(e.amt?.url);
+        setZhKreise(e.kandidaten);
+        setPlzWahl(e.plzImKanton ? { plz, treffer: e.plzImKanton } : null);
+        setZhStrassenInfo(e.zhInfo);
+      })
       .catch(() => { if (aktiv) { setAmtZeilenRoh(null); setAmtUrl(undefined); setZhKreise(null); setPlzWahl(null); setZhStrassenInfo(null); } });
     return () => { aktiv = false; };
-  }, [kanton, typ, plz, gemeinde, zhStrasse, zhNummer, vdStufe, arbeitsrechtlich, soGleicheGemeinde, vdStufeKey]);
+  }, [kanton, typ, plz, gemeinde, zhStrasse, zhNummer, streitwertCHF, arbeitsrechtlich, soGleicheGemeinde, vdStufeKey]);
 
   // Aufgelöste Zeilen ans Schema melden.
   // Bug-Check 10.6.2026 (MITTEL, fachlich): Beim GlG-Fallback (keine eigene
@@ -228,7 +163,7 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
       } else {
         onAufgeloest(s
           ? { zeilen: [s.name, s.strasse, s.plzOrt], url: s.url ?? recherche.kantonsUrl }
-          : ((typ === 'ordentlich' || (typ === 'paritaetisch_miete' && MIETE_AMT_KANTONE.includes(kanton))) && amtZeilenTyp
+          : (amtZeilenTyp
             ? { zeilen: amtZeilenTyp, url: amtUrl ?? recherche.kantonsUrl } : null));
       }
     } else if (typ === 'ordentlich' && zhKreise && zhKreise.length > 0) {
@@ -238,13 +173,9 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
       const k = zhKreise[kreisIdx < zhKreise.length ? kreisIdx : 0];
       onAufgeloest({ zeilen: [k.name, k.strasse, k.plzOrt].filter(Boolean), url: k.url ?? a.url });
     } else {
-      // Bug-Check 10.6.2026 (NIEDRIG): amtZeilen sind ordentliche Ämter —
-      // bei paritätischem Typ nie als Adressat melden (transienter Zustand
-      // nach Typwechsel).
-      // Miete-Register (11.6.2026): amtZeilen sind hier die paritätische
-      // Miet-Stelle des Registers — ebenfalls als Adressat melden.
-      const amtMeldbar = typ === 'ordentlich' || (typ === 'paritaetisch_miete' && MIETE_AMT_KANTONE.includes(kanton));
-      onAufgeloest(amtMeldbar && amtZeilenTyp ? { zeilen: amtZeilenTyp, url: amtUrl ?? a.url } : null);
+      // amtZeilenTyp trägt den erzeugenden Schlüssel (Kanton|Typ|Stufe) — kein
+      // Rest des alten Typs.
+      onAufgeloest(amtZeilenTyp ? { zeilen: amtZeilenTyp, url: amtUrl ?? a.url } : null);
     }
     // vdStufeKey in den Deps (Bug-Check 11.6.2026 HOCH): beim Stufenwechsel
     // JdP↔TA blieben modus ('liste') und wahlIdx identisch — der Effect
@@ -274,7 +205,7 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
       )}
       {!glgOhneStelle && a.modus === 'liste' && (
         <>
-          {((typ === 'ordentlich' && AMT_KANTONE.includes(kanton)) || (typ === 'paritaetisch_miete' && MIETE_AMT_KANTONE.includes(kanton))) && (
+          {aufloesbar && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label={typ === 'paritaetisch_miete' ? 'PLZ (Mietobjekt)' : 'PLZ (beklagte Partei / Sache)'} hint="amtliches Ortschaftenverzeichnis — löst die Stelle automatisch auf">
                 <input className={inputCls + ' num w-28'} inputMode="numeric" maxLength={4} value={plz}
@@ -285,13 +216,13 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
               </Field>
             </div>
           )}
-          {(typ === 'ordentlich' || (typ === 'paritaetisch_miete' && MIETE_AMT_KANTONE.includes(kanton))) && plzWahl && plzWahl.plz === plz && (
+          {(typ === 'ordentlich' || aufloesbar) && plzWahl && plzWahl.plz === plz && (
             <PlzGemeindeWahl plz={plz} treffer={plzWahl.treffer} gemeinde={gemeinde} kanton={kanton} kantonFest={kanton}
               onWahl={({ gemeinde: g }) => setGemeinde(g)} />
           )}
           {/* Adress-Ausbau Stufe 3 (12.6.2026): Bundes-API nur auf Klick,
               Hinweis permanent; Offline-Wege bleiben die Alternative. */}
-          {(typ === 'ordentlich' || (typ === 'paritaetisch_miete' && MIETE_AMT_KANTONE.includes(kanton))) && (
+          {(typ === 'ordentlich' || aufloesbar) && (
             <AdresseBundSuche kantonErwartet={kanton}
               beschriftung={typ === 'paritaetisch_miete' ? 'Oder Adresse des Mietobjekts (Bundes-Suche)' : 'Oder Adresse der beklagten Partei (Bundes-Suche)'}
               onUebernehmen={({ gemeinde: g, plz: p }) => { setPlz(p); setGemeinde(g); setZhStrasse(''); setZhNummer(''); }} />
@@ -332,7 +263,7 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
               </div>
             </div>
           )}
-          {(!paritaetisch || (typ === 'paritaetisch_miete' && MIETE_AMT_KANTONE.includes(kanton))) && (
+          {(!paritaetisch || aufloesbar) && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label={typ === 'paritaetisch_miete' ? 'PLZ (Mietobjekt)' : 'PLZ (beklagte Partei / Sache)'} hint="amtliches Ortschaftenverzeichnis">
               <input className={inputCls + ' num w-28'} inputMode="numeric" maxLength={4} value={plz}
@@ -343,13 +274,13 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
             </Field>
           </div>
           )}
-          {(typ === 'ordentlich' || (typ === 'paritaetisch_miete' && MIETE_AMT_KANTONE.includes(kanton))) && plzWahl && plzWahl.plz === plz && (
+          {(typ === 'ordentlich' || aufloesbar) && plzWahl && plzWahl.plz === plz && (
             <PlzGemeindeWahl plz={plz} treffer={plzWahl.treffer} gemeinde={gemeinde} kanton={kanton} kantonFest={kanton}
               onWahl={({ gemeinde: g }) => setGemeinde(g)} />
           )}
           {/* Adress-Ausbau Stufe 3 (12.6.2026): Bundes-API nur auf Klick,
               Hinweis permanent; Offline-Wege bleiben die Alternative. */}
-          {(typ === 'ordentlich' || (typ === 'paritaetisch_miete' && MIETE_AMT_KANTONE.includes(kanton))) && (
+          {(typ === 'ordentlich' || aufloesbar) && (
             <AdresseBundSuche kantonErwartet={kanton}
               beschriftung={typ === 'paritaetisch_miete' ? 'Oder Adresse des Mietobjekts (Bundes-Suche)' : 'Oder Adresse der beklagten Partei (Bundes-Suche)'}
               onUebernehmen={({ gemeinde: g, plz: p }) => { setPlz(p); setGemeinde(g); setZhStrasse(''); setZhNummer(''); }} />
@@ -394,9 +325,9 @@ export function SgBehoerdenWahl({ kanton, typ = 'ordentlich', onAufgeloest, star
             <p className="text-body-s text-ink-600">
               {a.beschreibung}.{' '}
               <a href={a.url} target="_blank" rel="noreferrer" className="text-brass-700 underline">Amtliches Verzeichnis öffnen ↗</a>
-              {typ === 'paritaetisch_miete' && MIETE_AMT_KANTONE.includes(kanton)
+              {typ === 'paritaetisch_miete' && aufloesbar
                 ? ' — oder oben PLZ/Gemeinde des Mietobjekts eingeben für die automatische Zuordnung.'
-                : !paritaetisch && AMT_KANTONE.includes(kanton) && !(kanton === 'VD' && !vdStufe) && !(kanton === 'SO' && soGleicheGemeinde !== false)
+                : !paritaetisch && aufloesbar && !(kanton === 'VD' && !vdStufe) && !(kanton === 'SO' && soGleicheGemeinde !== false)
                 ? ' — oder oben PLZ/Gemeinde eingeben für die automatische Zuordnung.'
                 : kanton === 'VD' && !vdStufe && typ === 'ordentlich'
                   ? ' — sobald ein bezifferter Streitwert vorliegt, ordnet die Vorlage die Instanz automatisch zu; sonst Adresse dort entnehmen und unten von Hand erfassen.'

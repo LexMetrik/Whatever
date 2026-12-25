@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  berechneBgerRechtsweg, bgerAbteilungZivil, bgerKapitalwert20x, BGER_SCHWELLEN,
+  berechneBgerRechtsweg, bgerAbteilungZivil, BGER_SCHWELLEN,
   type BgerInput, type BgerZivilgebiet,
 } from '../lib/bgerRechtsweg';
 
@@ -160,10 +160,9 @@ describe('BGer-Rechtsweg — Objekt, Kognition, Eheschutz', () => {
     expect(r.warnungen.some((w) => w.includes('Art. 83 BGG') && w.includes('NICHT abgebildet'))).toBe(true);
   });
 
-  it('Streitwert-Annahme nennt Art. 51–53 (Nebenrechte, 20×, Widerklage); Kapitalwert-Helfer rechnet 20×', () => {
+  it('Streitwert-Annahme nennt Art. 51–53 (Nebenrechte, 20×, Widerklage)', () => {
     const r = berechneBgerRechtsweg(zivil());
     expect(r.annahmen.some((a) => a.includes('20-fachen') && a.includes('Art. 53 Abs. 1'))).toBe(true);
-    expect(bgerKapitalwert20x(12_000)).toBe(240_000);
   });
 
   it('ungültiger Streitwert wirft (Symmetrie zu bestimmeRechtsmittel)', () => {

@@ -125,14 +125,13 @@ describe('WARNHINWEIS · Anzeige', () => {
     expect(block([])).not.toContain('data-bekannter-fehler');
   });
 
-  it('verschachtelte Rahmen vereinigen sich ohne Doppel (Streitwert + eingebetteter BGG-Fristenrechner)', () => {
-    // RV-49/52/53/103 (Tagerechner) sind behoben; am Tagerechner steht kein Eintrag mehr. RV-26 steht an beiden Werkzeugen.
-    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): RV-28 behoben; die Vereinigung prüft RV-33/79 (Zuständigkeit) mit.
-    const bgg = block(['streitwert', 'bgg-fristen', 'zustaendigkeit']);
-    expect(bgg.split('(RV-26)').length - 1).toBe(1);
-    expect(bgg).toContain('(RV-33)');
-    const ids = bekannteFehlerFuer(['streitwert', 'bgg-fristen', 'zustaendigkeit']).map((f) => f.fb);
-    expect(ids).toEqual(['RV-26', 'RV-33', 'RV-79']);
+  it('verschachtelte Rahmen vereinigen sich ohne Doppel (alle Werkzeuge mit Eintrag zugleich)', () => {
+    // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): RV-26/33/79 sind behoben; die Vereinigung wird darum aus der Liste
+    // selbst geprüft statt an drei festen Werkzeugen.
+    const alle = Object.keys(BEKANNTE_FEHLER);
+    const ids = bekannteFehlerFuer(alle).map((f) => f.fb + f.text);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const w of ['streitwert', 'bgg-fristen', 'zustaendigkeit']) expect(bekannteFehlerFuer([w]), w).toEqual([]);
   });
 });
 

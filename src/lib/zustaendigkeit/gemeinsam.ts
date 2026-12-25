@@ -123,6 +123,7 @@ export interface ZustaendigkeitInput {
   // Rechtsmittel-Umbau 6.6.2026 (Auftrag David; Grundlage bgg-beschwerde-engine.md
   // + ZPO-Wortlaute am Cache — alle optional, Default erhält das bisherige Verhalten):
   rmObjekt?: RmObjekt;                   // Default 'endentscheid'
+  rmZwischen?: RmZwischen;               // Default 'offen' (Art. 90/92/93 BGG)
   rmVerfahren?: RmVerfahren;             // Default 'ordentlich_vereinfacht'
   rmVorinstanz?: RmVorinstanz;           // Default 'erstinstanz'
   /** Art. 314 Abs. 2 ZPO (Rev. 1.1.2025): familienrechtliche Summarsachen nach
@@ -134,6 +135,11 @@ export interface ZustaendigkeitInput {
 
 /** Anfechtungsobjekt (Art. 308 Abs. 1 / Art. 319 ZPO, Wortlaut-verifiziert). */
 export type RmObjekt = 'endentscheid' | 'zwischenentscheid' | 'vorsorgliche_massnahme' | 'prozessleitende_verfuegung';
+/** Einordnung vor Bundesgericht, wenn kein Endentscheid angefochten ist (Art. 90,
+ *  92, 93 BGG). Nicht regelbasiert entscheidbar — wird abgefragt (§2/§8).
+ *  'zustaendigkeit'/'ausstand' gibt es nur beim Zwischenentscheid. */
+export type RmZwischen =
+  | 'offen' | 'endentscheid' | 'zustaendigkeit' | 'ausstand' | 'nachteil' | 'ersparnis' | 'keine';
 /** Verfahrensart der VORINSTANZ — steuert Fristlänge und Stillstand. */
 export type RmVerfahren = 'ordentlich_vereinfacht' | 'summarisch';
 /** Vorinstanz-Typ — Handelsgericht/Direktklage gehen direkt ans BGer (Art. 75 Abs. 2 lit. b/c BGG). */

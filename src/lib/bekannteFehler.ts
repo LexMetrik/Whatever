@@ -48,16 +48,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-134', text: 'VS, Berufung im summarischen Verfahren: Geht es um Geld und endet das Verfahren nicht mit einem Endurteil, gilt für die Parteientschädigung CHF 440–4400 (Art. 32 Abs. 2, 34 und 35 Abs. 1 LTar). Der Rechner rechnet stattdessen nach dem Streitwert; der gezeigte Berufungsrahmen ist deshalb falsch: bei 2000 Streitwert CHF 220–560 (zu tief), bei 20 000 CHF 1160–1600 (zu eng), bei 1 Mio CHF 13 240–16 480 (zu hoch).' },
     { fb: 'RV-170', text: 'Gesamtkosten über den Instanzenzug: Der Rechner zählt die Schlichtung immer mit. Sie entfällt aber von Gesetzes wegen unter anderem im summarischen Verfahren, bei Klagen wegen Gewalt, Drohungen oder Nachstellungen, bei Kinderbelangen und in der Scheidung (Art. 198 ZPO). Der Gesamtbetrag ist dann um die Kosten der Schlichtung zu hoch (Beispiel ZH, Gewaltschutz, Streitwert CHF 50’000: CHF 420–615).' },
   ],
-  streitwert: [
-    { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
-  ],
-  'bgg-fristen': [
-    { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
-  ],
-  zustaendigkeit: [
-    { fb: 'RV-33', text: 'Bestimmung der Schlichtungsbehörde doppelt vorhanden, die beiden Fassungen weichen voneinander ab.' },
-    { fb: 'RV-79', text: 'Zwischenentscheide: Rechtsmittel als «zulässig» ausgewiesen, obwohl Art. 92/93 BGG es einschränken.' },
-  ],
   'schkg-fristen': [
     { fb: 'RV-63', text: 'Monats- und Jahresfristen: die Kachel «Fristbeginn» zeigt bei Ferienzustellung den letzten Ferientag statt des Fristbeginns.' },
   ],

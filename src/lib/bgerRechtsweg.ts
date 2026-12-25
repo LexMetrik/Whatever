@@ -55,6 +55,25 @@ export type BgerObjekt =
   | 'zwischen_zustaendigkeit_ausstand'
   | 'zwischen_anderer';
 
+/** Angabe zu Art. 93 Abs. 1 BGG beim anderen Vor-/Zwischenentscheid. Ob die
+ *  Voraussetzung vorliegt, ist nicht regelbasiert entscheidbar (§2): die Engine
+ *  fragt sie ab; ohne Angabe ('offen') lautet das Verdikt nie «zulässig». */
+export type BgerArt93 =
+  | 'offen'
+  | 'nachteil'      // lit. a: nicht wieder gutzumachender Nachteil
+  | 'ersparnis'     // lit. b: sofortiger Endentscheid UND bedeutender Aufwand erspart
+  | 'keine';        // weder noch → erst mit dem Endentscheid (Abs. 3)
+
+/** Wiederkehrende Nutzung/Leistung (Art. 51 Abs. 4 BGG). */
+export type BgerWiederkehrend = {
+  betragCHF: number | null;
+  periode: 'monat' | 'jahr';
+  /** 'unbestimmt' = ungewisse oder unbeschränkte Dauer (× 20) · 'bestimmt' =
+   *  Kapitalwert über `jahre` · 'leibrente' = Barwert, wird NICHT berechnet. */
+  dauer: 'unbestimmt' | 'bestimmt' | 'leibrente';
+  jahre?: number | null;
+};
+
 /** Sonderfälle des Verwaltungswegs mit eigener Frist/Stillstand-Folge. */
 export type BgerVerwaltungSonderfall =
   | 'keiner'
@@ -71,6 +90,7 @@ export type BgerVerwaltungSonderfall =
 export type BgerInput = {
   weg: BgerWeg;
   objekt?: BgerObjekt;                   // default 'endentscheid'
+  art93?: BgerArt93;                     // nur bei 'zwischen_anderer'; default 'offen'
   /** Verfahren betreffend aufschiebende Wirkung / vorsorgliche Massnahmen
    *  (Art. 46 Abs. 2 lit. a, Art. 98 BGG). */
   vorsorglicheMassnahme?: boolean;
@@ -83,6 +103,9 @@ export type BgerInput = {
   zivilGebiet?: BgerZivilgebiet;
   vermoegensrechtlich?: boolean;         // default true
   streitwertCHF?: number | null;         // vor der Vorinstanz streitig gebliebene Begehren (Art. 51 Abs. 1 lit. a)
+  /** Begehren auf eine wiederkehrende Leistung (Art. 51 Abs. 4); `streitwertCHF`
+   *  enthält dann nur die daneben gestellten einmaligen Begehren (Art. 52). */
+  wiederkehrend?: BgerWiederkehrend | null;
   markenwiderspruch?: boolean;           // Hard-Stop Art. 73
   schiedsgericht?: boolean;              // Art. 77 (streitwertunabhängig, Sonderregime)
   einzigeKantonaleInstanz?: boolean;     // Art. 74 Abs. 2 lit. b / Art. 75 Abs. 2 (Art. 5/6/8 ZPO)
@@ -97,7 +120,8 @@ export type BgerInput = {
   kanton?: Kanton;                       // Art. 45 Abs. 2 BGG: Recht des Wohnsitz-/Sitzkantons
 };
 
-type BgerZulaessigkeit = 'zulaessig' | 'zulaessig_ausnahme' | 'offen' | 'schwelle_verfehlt' | 'unzulaessig';
+/** 'voraussetzung' = nur unter den Voraussetzungen von Art. 93 BGG (nicht geklärt). */
+type BgerZulaessigkeit = 'zulaessig' | 'zulaessig_ausnahme' | 'voraussetzung' | 'offen' | 'schwelle_verfehlt' | 'unzulaessig';
 
 type BgerFristende = {
   endeISO: string;
@@ -122,11 +146,36 @@ export const BGER_SCHWELLEN = {
   UEBRIGE: 30_000,       // lit. b
 } as const;
 
-/** Kapitalwert wiederkehrender Nutzungen/Leistungen bei ungewisser oder
- *  unbeschränkter Dauer: ZWANZIGFACHE Jahresleistung (Art. 51 Abs. 4 BGG) —
- *  reine Multiplikation; Leibrenten (Barwert) werden NICHT gerechnet. */
-export function bgerKapitalwert20x(jahresleistungCHF: number): number {
-  return jahresleistungCHF * 20;
+/** Kapitalwert wiederkehrender Nutzungen/Leistungen (Art. 51 Abs. 4 BGG):
+ *  «Als Wert wiederkehrender Nutzungen oder Leistungen gilt der Kapitalwert. Bei
+ *  ungewisser oder unbeschränkter Dauer gilt als Kapitalwert der zwanzigfache
+ *  Betrag der einjährigen Nutzung oder Leistung, bei Leibrenten jedoch der
+ *  Barwert.» (Fassung 1.4.2026). `wertCHF` null = nicht berechnet: Barwert der
+ *  Leibrente (keine Schätzung, §2) oder fehlende Angabe. */
+function kapitalwertArt51(w: BgerWiederkehrend): { wertCHF: number | null; text: string } {
+  const pruefe = (n: number | null | undefined, was: string, ok: (x: number) => boolean) => {
+    if (n != null && !(Number.isFinite(n) && ok(n))) throw new Error(was);
+  };
+  if (w.dauer === 'leibrente') {
+    return {
+      wertCHF: null,
+      text: 'Leibrente: Als Kapitalwert gilt der BARWERT (Art. 51 Abs. 4 BGG). Er hängt von Alter und Sterbetafel ab und ist hier NICHT berechnet; liegt er vor, als bestimmten Betrag eingeben.',
+    };
+  }
+  pruefe(w.betragCHF, 'Wiederkehrende Leistung: Zahl ≥ 0 erforderlich.', (x) => x >= 0);
+  if (w.betragCHF == null) return { wertCHF: null, text: 'Wiederkehrende Leistung ohne Betrag: Der Kapitalwert (Art. 51 Abs. 4 BGG) ist nicht berechnet.' };
+  const jahr = w.periode === 'monat' ? w.betragCHF * 12 : w.betragCHF;
+  const jahrText = w.periode === 'monat'
+    ? `CHF ${chfOhnePraefix(w.betragCHF)} pro Monat × 12 = CHF ${chfOhnePraefix(jahr)} pro Jahr`
+    : `CHF ${chfOhnePraefix(jahr)} pro Jahr`;
+  if (w.dauer === 'bestimmt') {
+    pruefe(w.jahre, 'Dauer in Jahren: Zahl > 0 erforderlich.', (x) => x > 0);
+    if (w.jahre == null) return { wertCHF: null, text: 'Bestimmte Dauer ohne Jahresangabe: Der Kapitalwert (Art. 51 Abs. 4 BGG) ist nicht berechnet.' };
+    const wertCHF = jahr * w.jahre;
+    return { wertCHF, text: `Bestimmte Dauer: ${jahrText} × ${w.jahre} Jahre = CHF ${chfOhnePraefix(wertCHF)} (Kapitalwert, Art. 51 Abs. 4 BGG; Summe ohne Abzinsung).` };
+  }
+  const wertCHF = jahr * 20;
+  return { wertCHF, text: `Ungewisse oder unbeschränkte Dauer: ${jahrText} × 20 = CHF ${chfOhnePraefix(wertCHF)} (Art. 51 Abs. 4 BGG).` };
 }
 
 // ── BGG-Stillstand (Art. 46 Abs. 1 — eigenes Regime, geteilte Perioden-Daten) ─
@@ -181,6 +230,14 @@ export function berechneBgerRechtsweg(input: BgerInput): BgerErgebnis {
     && input.streitwertCHF != null && (!Number.isFinite(input.streitwertCHF) || input.streitwertCHF < 0)) {
     throw new Error('Streitwert muss eine Zahl ≥ 0 sein.');
   }
+
+  // Art. 93 BGG: gilt für alle Beschwerdewege ausser Schiedsentscheiden (Art. 77 Abs. 2).
+  const istArt93 = objekt === 'zwischen_anderer' && !(input.weg === 'zivil' && input.schiedsgericht);
+  const art93 = input.art93 ?? 'offen';
+  // Art. 93 Abs. 2: internationale Rechtshilfe in Strafsachen — die Angabe zu
+  // Abs. 1 genügt dort nicht (nur Auslieferungshaft/Beschlagnahme).
+  const art93Abs2 = istArt93 && input.weg === 'verwaltung' && input.verwaltungSonderfall === 'rechtshilfe_amtshilfe';
+  const art93Offen = istArt93 && (art93 === 'offen' || art93Abs2);
 
   // ── Stufe A · Beschwerdetyp + Hard-Stops ──────────────────────────────────
   let beschwerdeTyp: string;
@@ -277,8 +334,27 @@ export function berechneBgerRechtsweg(input: BgerInput): BgerErgebnis {
         zwischenergebnis: 'Anderer selbständig eröffneter Vor-/Zwischenentscheid: Beschwerde nur zulässig, wenn er einen nicht wieder gutzumachenden Nachteil bewirken kann ODER die Gutheissung sofort einen Endentscheid herbeiführen UND damit einen bedeutenden Aufwand an Zeit oder Kosten für ein weitläufiges Beweisverfahren ersparen würde (Art. 93 Abs. 1 lit. a/b BGG) – sonst Anfechtung erst mit dem Endentscheid (Abs. 3).',
         normen: [N('Art. 93 BGG')],
       });
-      warnungen.push('Offene Rechtsfrage (Art. 93 Abs. 1 BGG): Droht ein nicht wieder gutzumachender Nachteil, oder führt die Gutheissung sofort einen Endentscheid herbei UND erspart damit einen bedeutenden Aufwand für ein weitläufiges Beweisverfahren? Nur dann ist der Zwischenentscheid jetzt anfechtbar.');
       normverweise.push(N('Art. 93 BGG'));
+      if (art93 === 'keine') {
+        return {
+          ergebnis: `${beschwerdeTyp}: jetzt UNZULÄSSIG – keine der Voraussetzungen von Art. 93 Abs. 1 BGG liegt nach der Angabe vor. Der Zwischenentscheid ist erst mit der Beschwerde gegen den Endentscheid anfechtbar, soweit er sich auf dessen Inhalt auswirkt (Art. 93 Abs. 3 BGG).`,
+          status: 'unzulaessig', rechenweg, annahmen,
+          warnungen: ['Ob ein nicht wieder gutzumachender Nachteil droht oder ein sofortiger Endentscheid einen bedeutenden Aufwand erspart, ist eine Rechtsfrage; bei Zweifel die Voraussetzung als «noch nicht geklärt» wählen und die laufende Beschwerdefrist beachten.'],
+          normverweise, beschwerdeTyp, zulaessigkeit: 'unzulaessig', abteilung,
+          fristTage: null, fristNorm: 'Art. 93 Abs. 3 BGG', stillstand: false, fristende: null,
+        };
+      }
+      if (art93 === 'offen') {
+        warnungen.push('Offene Rechtsfrage (Art. 93 Abs. 1 BGG): Droht ein nicht wieder gutzumachender Nachteil, oder führt die Gutheissung sofort einen Endentscheid herbei UND erspart damit einen bedeutenden Aufwand für ein weitläufiges Beweisverfahren? Nur dann ist der Zwischenentscheid jetzt anfechtbar.');
+      } else {
+        warnungen.push(`Voraussetzung von Art. 93 Abs. 1 lit. ${art93 === 'nachteil' ? 'a' : 'b'} BGG als erfüllt angegeben, hier nicht geprüft. Verneint sie das Bundesgericht, bleibt der Zwischenentscheid mit der Beschwerde gegen den Endentscheid anfechtbar, soweit er sich auf dessen Inhalt auswirkt (Art. 93 Abs. 3 BGG).`);
+      }
+      if (art93Abs2) {
+        warnungen.push('Internationale Rechtshilfe in STRAFSACHEN: Vor- und Zwischenentscheide sind NICHT anfechtbar; vorbehalten sind Entscheide über die Auslieferungshaft sowie über die Beschlagnahme von Vermögenswerten und Wertgegenständen, sofern die Voraussetzungen von Art. 93 Abs. 1 BGG erfüllt sind (Art. 93 Abs. 2 BGG).');
+      }
+      if (input.weg === 'verwaltung') {
+        warnungen.push('Auf dem Gebiet des ASYLS sind Vor- und Zwischenentscheide nicht anfechtbar (Art. 93 Abs. 2 BGG).');
+      }
     } else {
       rechenweg.push({
         beschreibung: 'Anfechtungsobjekt',
@@ -291,12 +367,43 @@ export function berechneBgerRechtsweg(input: BgerInput): BgerErgebnis {
     }
   }
 
+  if (input.vorsorglicheMassnahme && !input.eheschutz && objekt === 'endentscheid' && !input.schiedsgericht) {
+    warnungen.push('Vorsorgliche Massnahme als Endentscheid gewählt: Das trifft nur zu, wenn der Entscheid das Verfahren abschliesst (Art. 90 BGG). Ergeht er während eines hängigen Hauptverfahrens, ist er ein Zwischenentscheid und nur unter den Voraussetzungen von Art. 93 Abs. 1 BGG anfechtbar – dann das Anfechtungsobjekt umstellen.');
+  }
+
   // ── Stufe C · Zulässigkeit (Zivil: Art. 74 BGG) ───────────────────────────
   if (input.weg === 'zivil' && !input.schiedsgericht) {
     let zulText: string;
     const mietArbeit = gebiet === 'arbeit' || gebiet === 'miete';
     const schwelle = mietArbeit ? BGER_SCHWELLEN.MIETE_ARBEIT : BGER_SCHWELLEN.UEBRIGE;
-    const sw = vermoegensrechtlich ? (input.streitwertCHF ?? null) : null;
+    let sw = vermoegensrechtlich ? (input.streitwertCHF ?? null) : null;
+    if (vermoegensrechtlich && input.wiederkehrend) {
+      const einmalig = sw ?? 0;
+      let text: string;
+      if (gebiet === 'rechtsoeffnung') {
+        // W-17 (entschieden 24.9.2026): Gegenstand ist der betriebene Betrag.
+        text = 'Rechtsöffnung: keine Kapitalisierung – Gegenstand ist der in Betreibung gesetzte Betrag, nicht die wiederkehrende Leistung.';
+      } else {
+        const k = kapitalwertArt51(input.wiederkehrend);
+        text = k.text;
+        if (k.wertCHF !== null) {
+          sw = k.wertCHF + einmalig;
+          if (einmalig > 0) text += ` Dazu einmalige Begehren von CHF ${chfOhnePraefix(einmalig)}, zusammen CHF ${chfOhnePraefix(sw)} (Art. 52 BGG).`;
+          if (input.wiederkehrend.dauer === 'bestimmt' && sw >= schwelle && einmalig < schwelle) {
+            warnungen.push(`Der Kapitalwert ist als Summe ohne Abzinsung gerechnet; das Gesetz nennt für die bestimmte Dauer keine Formel (Art. 51 Abs. 4 BGG). Abgezinst ist er tiefer. Kann er so unter CHF ${chfOhnePraefix(schwelle)} fallen, neben der Beschwerde in Zivilsachen in der gleichen Rechtsschrift auch Verfassungsbeschwerde erheben (Art. 119 Abs. 1 BGG).`);
+          }
+        } else if (einmalig >= schwelle) {
+          text += ` Schon die einmaligen Begehren von CHF ${chfOhnePraefix(einmalig)} erreichen die Streitwertgrenze; gerechnet wird mit diesem Mindestwert (Art. 52 BGG).`;
+        } else {
+          sw = null;
+        }
+        if (mietArbeit) {
+          annahmen.push('Der Kapitalwert gilt für Begehren auf die wiederkehrende Leistung selbst (z. B. Mietzins, Lohn). Ist die Kündigung oder der Bestand des Vertrags streitig, ist der Streitwert hier nicht berechnet.');
+        }
+      }
+      rechenweg.push({ beschreibung: 'Streitwert (wiederkehrende Leistung)', zwischenergebnis: text, normen: [N('Art. 51 Abs. 4 BGG')] });
+      normverweise.push(N('Art. 51 BGG'));
+    }
 
     if (!vermoegensrechtlich) {
       zulaessigkeit = 'zulaessig';
@@ -320,7 +427,7 @@ export function berechneBgerRechtsweg(input: BgerInput): BgerErgebnis {
       normverweise.push(N('Art. 74 Abs. 1 BGG'), N('Art. 51 BGG'));
     } else if (sw >= schwelle) {
       zulaessigkeit = 'zulaessig';
-      zulText = `Streitwert CHF ${chfOhnePraefix(sw)} ≥ CHF ${chfOhnePraefix(schwelle)} (${mietArbeit ? 'arbeits-/mietrechtlicher Fall, Art. 74 Abs. 1 lit. a' : 'Art. 74 Abs. 1 lit. b'} BGG) → Beschwerde in Zivilsachen zulässig.`;
+      zulText = `Streitwert CHF ${chfOhnePraefix(sw)} ≥ CHF ${chfOhnePraefix(schwelle)} (${mietArbeit ? 'arbeits-/mietrechtlicher Fall, Art. 74 Abs. 1 lit. a' : 'Art. 74 Abs. 1 lit. b'} BGG) → ${art93Offen ? 'Streitwertgrenze erreicht' : 'Beschwerde in Zivilsachen zulässig'}.`;
       normverweise.push(N('Art. 74 Abs. 1 BGG'));
     } else {
       zulaessigkeit = 'schwelle_verfehlt';
@@ -330,13 +437,14 @@ export function berechneBgerRechtsweg(input: BgerInput): BgerErgebnis {
     rechenweg.push({ beschreibung: 'Zulässigkeit (Streitwert)', zwischenergebnis: zulText, normen: [N('Art. 74 BGG')] });
 
     if (vermoegensrechtlich) {
-      annahmen.push(`Streitwert-Berechnung (Art. 51–53 BGG): ${sw51Satz(objekt)} Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen ungewisser Dauer mit dem 20-fachen Jahresbetrag (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.`);
+      annahmen.push(`Streitwert-Berechnung (Art. 51–53 BGG): ${sw51Satz(objekt)} Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen zählen mit dem Kapitalwert, bei ungewisser oder unbeschränkter Dauer mit dem 20-fachen Jahresbetrag, bei Leibrenten mit dem Barwert (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.`);
     }
 
     if (zulaessigkeit === 'schwelle_verfehlt') {
       rechenweg.push({
         beschreibung: 'Auffangweg: subsidiäre Verfassungsbeschwerde',
-        zwischenergebnis: 'Ist die ordentliche Beschwerde unzulässig, bleibt die SUBSIDIÄRE VERFASSUNGSBESCHWERDE gegen letztinstanzliche kantonale Entscheide (Art. 113 BGG): nur Rügen der Verletzung verfassungsmässiger Rechte (Art. 116), gleiche Frist (Art. 117 i. V. m. Art. 100), KEINE aufschiebende Wirkung von Gesetzes wegen (Art. 117 verweist nur auf Art. 103 Abs. 1 und 3). Bei Unsicherheit beide Rechtsmittel in der GLEICHEN Rechtsschrift einreichen (Art. 119 Abs. 1).',
+        zwischenergebnis: 'Ist die ordentliche Beschwerde unzulässig, bleibt die SUBSIDIÄRE VERFASSUNGSBESCHWERDE gegen letztinstanzliche kantonale Entscheide (Art. 113 BGG): nur Rügen der Verletzung verfassungsmässiger Rechte (Art. 116), gleiche Frist (Art. 117 i. V. m. Art. 100), KEINE aufschiebende Wirkung von Gesetzes wegen (Art. 117 verweist nur auf Art. 103 Abs. 1 und 3). Bei Unsicherheit beide Rechtsmittel in der GLEICHEN Rechtsschrift einreichen (Art. 119 Abs. 1).'
+          + (objekt === 'zwischen_zustaendigkeit_ausstand' || istArt93 ? ' Für Vor- und Zwischenentscheide gelten Art. 92 und 93 BGG auch hier (Art. 117 BGG).' : ''),
         normen: [N('Art. 113 BGG'), N('Art. 116 BGG'), N('Art. 117 BGG'), N('Art. 119 BGG')],
       });
       normverweise.push(N('Art. 116 BGG'), N('Art. 119 BGG'));
@@ -355,6 +463,8 @@ export function berechneBgerRechtsweg(input: BgerInput): BgerErgebnis {
     // (straf/verwaltung + schiedsgericht) «streitwertunabhängig zulässig».
     zulaessigkeit = 'zulaessig_ausnahme';
   }
+
+  if (art93Offen && (zulaessigkeit === 'zulaessig' || zulaessigkeit === 'zulaessig_ausnahme')) zulaessigkeit = 'voraussetzung';
 
   // ── Stufe D · Frist (Art. 100) + Stillstand (Art. 46) ─────────────────────
   let fristTage: number | null = 30;
@@ -481,16 +591,22 @@ export function berechneBgerRechtsweg(input: BgerInput): BgerErgebnis {
 
   // ── Verdikt ───────────────────────────────────────────────────────────────
   const fristKurz = fristTage === null ? 'jederzeit (Art. 100 Abs. 7 BGG)' : `${fristTage} Tage${stillstand ? ' mit Stillstand' : ' OHNE Stillstand'}`;
-  const zulKurz = zulaessigkeit === 'zulaessig' ? 'zulässig'
+  const zusatz = art93Offen ? ' – zudem nur unter den Voraussetzungen von Art. 93 BGG'
+    : istArt93 ? ` (Voraussetzung von Art. 93 Abs. 1 lit. ${art93 === 'nachteil' ? 'a' : 'b'} BGG angegeben, nicht geprüft)`
+    : objekt === 'zwischen_zustaendigkeit_ausstand' && !input.schiedsgericht ? ' – jetzt anzufechten, später ausgeschlossen (Art. 92 BGG)'
+    : '';
+  const zulBasis = zulaessigkeit === 'zulaessig' ? 'zulässig'
     : zulaessigkeit === 'zulaessig_ausnahme' ? 'streitwertunabhängig zulässig'
+    : zulaessigkeit === 'voraussetzung' ? 'nur unter den Voraussetzungen von Art. 93 BGG zulässig'
     : zulaessigkeit === 'offen' ? 'Zulässigkeit streitwertabhängig'
     : zulaessigkeit === 'schwelle_verfehlt' ? 'Streitwertgrenze NICHT erreicht – Ausnahmen/Verfassungsbeschwerde prüfen'
     : 'unzulässig';
+  const zulKurz = zulaessigkeit === 'voraussetzung' ? zulBasis : zulBasis + zusatz;
   const ergebnis = `${beschwerdeTyp}: ${zulKurz} · Frist ${fristKurz}${fristende ? ` · letzter Tag ${fristende.endeText}` : ''}${abteilung && (input.weg === 'zivil' || input.weg === 'schkg_aufsicht') ? ` · ${abteilung.split(' (')[0]}` : ''}`;
 
   return {
     ergebnis,
-    // Der einzige unzulaessig-Pfad (Art. 73) hat oben bereits zurückgegeben.
+    // Die unzulaessig-Pfade (Art. 73, Art. 93 Abs. 3) haben oben bereits zurückgegeben.
     status: 'ok',
     rechenweg, annahmen, warnungen,
     normverweise,

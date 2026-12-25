@@ -49,6 +49,8 @@ export type StreitwertInput = {
 export type StreitwertErgebnis = Berechnungsergebnis & {
   /** Massgeblicher Streitwert für Verfahrensart/Rechtsmittel — null = Ermessen. */
   streitwertVerfahrenCHF: number | null;
+  /** Wert der Hauptklage allein (ohne Widerklage) — null = Ermessen. */
+  hauptklageCHF: number | null;
   /** Bemessungsgrundlage der Prozesskosten (Art. 94 Abs. 2/3) — null = Ermessen. */
   kostenBasisCHF: number | null;
 };
@@ -213,6 +215,7 @@ export function berechneStreitwert(input: StreitwertInput): StreitwertErgebnis {
     warnungen,
     normverweise: [N91, N92, N93, N94],
     streitwertVerfahrenCHF: verfahren,
+    hauptklageCHF: haupt,
     kostenBasisCHF: kosten,
   };
 }
@@ -243,7 +246,8 @@ export type Grenzwert = {
   regime: 'zpo-verfahrensart' | 'zpo-berufung' | 'bgg-beschwerde-zivil';
   titel: string;
   schwelleCHF: number;
-  /** true = Schwelle im günstigen Sinn erreicht; null = nicht bezifferbar (Ermessen). */
+  /** true = Schwelle im günstigen Sinn erreicht; null = nicht bezifferbar (Ermessen)
+   *  oder von einer Bedingung abhängig (Art. 53 Abs. 2 BGG). */
   erfuellt: boolean | null;
   aussage: string;
   norm: Normverweis;
@@ -255,10 +259,17 @@ export type Grenzwert = {
  * Grenzwert-Abgleich für den Verfahrens-Streitwert. `gebiet` betrifft NUR die
  * BGG-Schwelle (Art. 74 I lit. a/b); die ZPO-Verfahrensgrenze (Art. 243 I) ist
  * gebietsunabhängig 30 000. `null` (Ermessen) ⇒ keine Schwellen-Aussage.
+ *
+ * `klagen` (nur bei Widerklage): Vor Bundesgericht wird die Widerklage NICHT mit
+ * der Hauptklage zusammengerechnet (Art. 53 Abs. 1 BGG) und es gilt auch nicht das
+ * höhere der beiden Begehren (so Art. 94 Abs. 1 ZPO): die Schwelle ist je Klage zu
+ * prüfen; schliessen sich die Ansprüche aus, gilt sie auch für die kleinere Klage
+ * als erreicht, wenn sich die Beschwerde auf beide bezieht (Abs. 2).
  */
 export function streitwertGrenzwerte(
   streitwertVerfahrenCHF: number | null,
   gebiet: StreitwertGebiet,
+  klagen?: { hauptklageCHF: number | null; widerklageCHF: number; schliesstAus: boolean },
 ): Grenzwert[] {
   const ermessen = streitwertVerfahrenCHF === null;
   const sw = streitwertVerfahrenCHF;
@@ -284,25 +295,39 @@ export function streitwertGrenzwerte(
 
   const bggSchwelle = gebiet === 'miete_arbeit' ? BGG_STREITWERT_MIETE_ARBEIT_CHF : BGG_STREITWERT_UEBRIGE_CHF;
   const bggLit = gebiet === 'miete_arbeit' ? 'lit. a' : 'lit. b';
-  const bggErfuellt = ermessen ? null : sw! >= bggSchwelle;
-  const bgg: Grenzwert = {
-    regime: 'bgg-beschwerde-zivil',
-    titel: 'Beschwerde in Zivilsachen (BGG)',
-    schwelleCHF: bggSchwelle,
-    erfuellt: bggErfuellt,
-    aussage: ermessen
-      ? 'Streitwert nicht bezifferbar – die Streitwertgrenze fürs Bundesgericht im Einzelfall bestimmen.'
-      : bggErfuellt
-        ? `Streitwert ${chfPraefix(sw!)} ≥ ${chfPraefix(bggSchwelle)} → Streitwertgrenze erreicht (Art. 74 Abs. 1 ${bggLit} BGG).`
-        : `Streitwert ${chfPraefix(sw!)} unter ${chfPraefix(bggSchwelle)} → Streitwertgrenze NICHT erreicht (Art. 74 Abs. 1 ${bggLit} BGG).`,
-    norm: N('Art. 74 BGG', 'Streitwertgrenze Beschwerde in Zivilsachen'),
-    selbstPruefen: [
-      'Der fürs Bundesgericht massgebliche Streitwert bestimmt sich EIGENSTÄNDIG nach Art. 51–53 BGG und kann vom ZPO-Streitwert abweichen.',
-      ...(bggErfuellt === false
-        ? ['Trotz Unterschreitens ist die Beschwerde zulässig bei einer Rechtsfrage von grundsätzlicher Bedeutung (Art. 74 Abs. 2 lit. a BGG) u. a.; sonst bleibt die subsidiäre Verfassungsbeschwerde (Art. 113 ff. BGG).']
-        : []),
-    ],
+  /** Eine BGG-Prüfung je Klage; `andere` = Wert der Gegenklage bei Ausschluss. */
+  const bggFuer = (titel: string, wert: number | null, andere: number | null): Grenzwert => {
+    const allein = wert === null ? null : wert >= bggSchwelle;
+    const ueberGegenklage = allein === false && andere !== null && andere >= bggSchwelle;
+    const bggErfuellt = ueberGegenklage ? null : allein;
+    return {
+      regime: 'bgg-beschwerde-zivil',
+      titel,
+      schwelleCHF: bggSchwelle,
+      erfuellt: bggErfuellt,
+      aussage: wert === null
+        ? 'Streitwert nicht bezifferbar – die Streitwertgrenze fürs Bundesgericht im Einzelfall bestimmen.'
+        : allein
+          ? `Streitwert ${chfPraefix(wert)} ≥ ${chfPraefix(bggSchwelle)} → Streitwertgrenze erreicht (Art. 74 Abs. 1 ${bggLit} BGG).`
+          : ueberGegenklage
+            ? `Streitwert ${chfPraefix(wert)} unter ${chfPraefix(bggSchwelle)} (Art. 74 Abs. 1 ${bggLit} BGG). Weil sich die Ansprüche ausschliessen und die andere Klage die Grenze erreicht, gilt sie auch hier als erreicht, WENN sich die Beschwerde auf beide Klagen bezieht (Art. 53 Abs. 2 BGG).`
+            : `Streitwert ${chfPraefix(wert)} unter ${chfPraefix(bggSchwelle)} → Streitwertgrenze NICHT erreicht (Art. 74 Abs. 1 ${bggLit} BGG).`,
+      norm: N('Art. 74 BGG', 'Streitwertgrenze Beschwerde in Zivilsachen'),
+      selbstPruefen: [
+        'Der fürs Bundesgericht massgebliche Streitwert bestimmt sich EIGENSTÄNDIG nach Art. 51–53 BGG und kann vom ZPO-Streitwert abweichen.',
+        ...(klagen ? ['Hauptklage und Widerklage werden vor Bundesgericht nicht zusammengerechnet (Art. 53 Abs. 1 BGG); die Grenze ist je Klage geprüft.'] : []),
+        ...(bggErfuellt === false
+          ? ['Trotz Unterschreitens ist die Beschwerde zulässig bei einer Rechtsfrage von grundsätzlicher Bedeutung (Art. 74 Abs. 2 lit. a BGG) u. a.; sonst bleibt die subsidiäre Verfassungsbeschwerde (Art. 113 ff. BGG).']
+          : []),
+      ],
+    };
   };
+  const bgg: Grenzwert[] = klagen
+    ? [
+        bggFuer('Beschwerde in Zivilsachen (BGG) – Hauptklage', klagen.hauptklageCHF, klagen.schliesstAus ? klagen.widerklageCHF : null),
+        bggFuer('Beschwerde in Zivilsachen (BGG) – Widerklage', klagen.widerklageCHF, klagen.schliesstAus ? klagen.hauptklageCHF : null),
+      ]
+    : [bggFuer('Beschwerde in Zivilsachen (BGG)', sw, null)];
 
   const berufungErfuellt = ermessen ? null : sw! >= ZPO_BERUFUNG_GRENZE_CHF;
   const berufung: Grenzwert = {
@@ -322,5 +347,5 @@ export function streitwertGrenzwerte(
     ],
   };
 
-  return [zpo, bgg, berufung];
+  return [zpo, ...bgg, berufung];
 }
