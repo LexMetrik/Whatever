@@ -47,9 +47,6 @@ export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]
     { fb: 'RV-131', text: 'VS, erste Instanz: Ohne Streitwert zeigt der Rechner im summarischen Verfahren eine Gerichtsgebühr von CHF 280–9600 statt CHF 90–4800 (Art. 18 LTar). Ohne Streitwert schlägt er auf Wunsch die MwSt. auf die Parteientschädigung, obwohl sie darin schon enthalten ist (Art. 27 Abs. 5 LTar). In Betreibungs- und Konkurssachen fehlt der eigene Rahmen der Parteientschädigung von CHF 250–3300 (Art. 33 LTar).' },
     { fb: 'RV-134', text: 'VS, Berufung im summarischen Verfahren: Geht es um Geld und endet das Verfahren nicht mit einem Endurteil, gilt für die Parteientschädigung CHF 440–4400 (Art. 32 Abs. 2, 34 und 35 Abs. 1 LTar). Der Rechner rechnet stattdessen nach dem Streitwert; der gezeigte Berufungsrahmen ist deshalb falsch: bei 2000 Streitwert CHF 220–560 (zu tief), bei 20 000 CHF 1160–1600 (zu eng), bei 1 Mio CHF 13 240–16 480 (zu hoch).' },
   ],
-  'schkg-fristen': [
-    { fb: 'RV-63', text: 'Monats- und Jahresfristen: die Kachel «Fristbeginn» zeigt bei Ferienzustellung den letzten Ferientag statt des Fristbeginns.' },
-  ],
   mietrecht: [
     { fb: 'RV-06', text: 'Werte aus einem verlassenen Eingabe-Zweig gelangen ins Ergebnis (Kündigungstermine, Art. 266e OR).' },
     { fb: 'RV-33', text: 'Familienwohnung wird auch bei Geschäftsräumen angeboten (Art. 266m/n OR).' },
