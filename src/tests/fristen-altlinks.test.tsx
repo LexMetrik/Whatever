@@ -1,10 +1,10 @@
 // @vitest-environment node
 // ─── RECHTSLOGIK · Fristenrechner: Links aus der Zeit vor der Entkoppelung (#1465) ergeben dasselbe wie damals ─────
 //
-// Fixture src/tests/fixtures/fristen-altlinks.json, auf dem Stand von `origin/main` ca05a5b28 (25.12.2026) erzeugt: Dort
+// Fixture src/tests/fixtures/fristen-altlinks.json, auf dem Stand von `origin/main` bda934518 (25.12.2026), nach #1489 neu erzeugt: Dort
 // bedient der Erzeuger das Formular, nimmt den geteilten Link, öffnet ihn und hält das Ergebnis fest. BGG und fp= gab es nur
 // in der Adresse nach der Suche, ohne Datum; dort hängt der Erzeuger Datum und Kanton an. Neu erzeugen nur auf einem Stand von vor #1465:
-//   git worktree add --detach <ordner> ca05a5b28; diese Datei und fristenSeite.helfer.ts dorthin kopieren;
+//   git worktree add --detach <ordner> bda934518; diese Datei und fristenSeite.helfer.ts dorthin kopieren;
 //   FRISTEN_ALTLINKS_SCHREIBEN=1 npx vitest run src/tests/fristen-altlinks.test.tsx
 import { describe, expect, it, vi } from 'vitest';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
