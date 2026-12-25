@@ -151,4 +151,34 @@ test.describe('Fristenrechner: Übernahme der Werte von oben', () => {
     await page.getByLabel('Frist-Vorlage').selectOption('schied_bger')
     await expect(satz).toHaveCount(0)
   })
+
+  // RV-156: Formular und «Ereignis-Fristen» stehen beide in der Adresse, jedes mit seinen eigenen Angaben.
+  test('zwei Werkzeuge auf einer Seite: Nach dem Neuladen behält jedes Datum und Kanton', async ({ page, context }) => {
+    await page.goto('/rechner/zpo-fristen')
+    const teile = (p: Page) => {
+      const block = p.getByRole('region', { name: 'Ereignis-Fristen' })
+      return {
+        kanton: p.getByLabel('Gerichtsort (Kanton)'), datum: p.locator('input[placeholder="TT.MM.JJJJ"]').first(),
+        blockKanton: block.getByLabel('Kanton'), blockDatum: block.locator('input[placeholder="TT.MM.JJJJ"]'),
+      }
+    }
+    const t = teile(page)
+    await t.kanton.selectOption('GE')
+    await t.datum.fill('07.03.2026')
+    await t.blockKanton.selectOption('SO')
+    await t.blockDatum.fill('10.04.2026')
+    await expect(page).toHaveURL(/\?e=2026-03-07&.*&k=GE&.*&ef\.k=SO&ef\.zu=2026-04-10/)
+    const neu = await context.newPage()
+    await neu.goto(page.url())
+    await page.reload()
+    for (const p of [page, neu]) {
+      const n = teile(p)
+      await expect(n.kanton).toHaveValue('GE')
+      await expect(n.datum).toHaveValue('07.03.2026')
+      await expect(n.blockKanton).toHaveValue('SO')
+      await expect(n.blockDatum).toHaveValue('10.04.2026')
+    }
+    await t.datum.fill('17.03.2026') // 30 Tage: 1.5. ist in SO Feiertag, in GE nicht
+    await expect(page.locator('#lc-ergebnis-zpo')).toContainText('01.05.2026')
+  })
 })
