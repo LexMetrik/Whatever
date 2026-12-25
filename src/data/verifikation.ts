@@ -124,8 +124,16 @@ export const VERIFIKATION: Record<string, VerifikationsEintrag> = {
   },
   BGer_4A_58_2019: {
     aktenzeichen: 'BGer 4A_58/2019',
-    aussage: 'Tritt Verzug ohne Mahnung ein (bestimmter Verfalltag, Art. 102 Abs. 2 OR), läuft der Zins umgehend.',
+    aussage: 'Der Verzugszins läuft ab dem Tag nach dem Eintreffen der Mahnung oder nach der Zustellung der Klage.',
     verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, E. 4.1, Urteil vom 13.1.2020',
+  },
+  BGE_145_III_345: {
+    aktenzeichen: 'BGE 145 III 345',
+    aussage:
+      'Familienrechtliche Unterhaltsbeiträge sind Renten nach Art. 105 Abs. 1 OR; der Verzugszins läuft vom Tag an, an dem das Betreibungsbegehren gestellt (Postaufgabe) wird, nicht ab Zustellung des Zahlungsbefehls.',
+    verifiziert: false,
+    quelleGeprueft: 'Session 25.12.2026, E. 4.4.4 und E. 4.4.5',
   },
   // Referenziert in verzugszins.ts (Validierungs-Warnung; Hygiene-Bereinigung
   // 10.6.2026 nach Präjudizien-Abgleich — Kommentar «RESERVE» war überholt).

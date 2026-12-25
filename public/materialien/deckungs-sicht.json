@@ -4,8 +4,8 @@
     "deckung": "2026-09-14",
     "entstehung": "2026-12-24",
     "synopse": "2026-12-24",
-    "curia": "2026-10-01",
-    "provenienz": "2026-11-01",
+    "curia": "2026-12-25",
+    "provenienz": "2026-12-25",
     "normtext": "2026-12-24"
   },
   "ebenen": {
@@ -18,29 +18,29 @@
     "curia": {
       "haben": 388,
       "gesamt": null,
-      "stand": "2026-10-01",
+      "stand": "2026-12-25",
       "quelle": "Parlamentsdienste der Bundesversammlung, Bern (Curia Vista)"
     },
     "verfahrenBund": {
       "haben": 409,
       "gesamt": null,
-      "stand": "2026-11-01",
+      "stand": "2026-12-25",
       "quelle": "Parlamentsdienste der Bundesversammlung, Bern (Curia Vista)"
     },
     "verfahrenBs": {
-      "haben": 115,
-      "gesamt": 118,
-      "stand": "2026-11-01",
+      "haben": 117,
+      "gesamt": 120,
+      "stand": "2026-12-25",
       "quelle": "Grosser Rat des Kantons Basel-Stadt (grosserrat.bs.ch)"
     },
     "bsKanten": {
       "amtlich": 8,
-      "maschinell": 115
+      "maschinell": 118
     },
     "zh": {
       "haben": 0,
       "gesamt": null,
-      "stand": "2026-11-01",
+      "stand": "2026-12-25",
       "quelle": "Kantonsrat Zürich — noch nicht erschlossen"
     }
   },
