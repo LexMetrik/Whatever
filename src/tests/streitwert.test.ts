@@ -86,6 +86,21 @@ describe('Streitwert: Validierung + Determinismus (§2)', () => {
     expect(() => berechneStreitwert({ begehren: [einmalig(1)], widerklage: { betragCHF: NaN } })).toThrow();
   });
 
+  // RV-28 (B1-06): ein negativer Betrag ist ein Eingabefehler, kein Fall von Art. 91 Abs. 2 ZPO.
+  it.each([
+    ['Betrag', einmalig(-1)],
+    ['Betrag NaN', einmalig(NaN)],
+    ['Jahresbetrag', { typ: 'wiederkehrend' as const, jahresbetragCHF: -1, dauer: 'unbestimmt' as const }],
+    ['Dauer 0', { typ: 'wiederkehrend' as const, jahresbetragCHF: 1, dauer: 'bestimmt' as const, jahre: 0 }],
+    ['Dauer', { typ: 'wiederkehrend' as const, jahresbetragCHF: 1, dauer: 'bestimmt' as const, jahre: -2 }],
+    ['Barwert', { typ: 'wiederkehrend' as const, dauer: 'leibrente' as const, barwertCHF: -1 }],
+  ])('ungültige Eingabe wirft: %s', (_n, b) => {
+    expect(() => berechneStreitwert({ begehren: [b] })).toThrow(/erforderlich/);
+  });
+  it('Betrag 0 bleibt gültig', () => {
+    expect(berechneStreitwert({ begehren: [einmalig(0)] }).streitwertVerfahrenCHF).toBe(0);
+  });
+
   it('gleiche Eingabe → identisches Ergebnis', () => {
     const input: StreitwertInput = {
       begehren: [einmalig(30_000), { typ: 'wiederkehrend', jahresbetragCHF: 6_000, dauer: 'unbestimmt' }],
