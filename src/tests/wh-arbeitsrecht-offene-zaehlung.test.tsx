@@ -53,6 +53,13 @@ describe('RV-241: Rückfall nach einer Krankheit ganz in der Probezeit', () => {
       krank('2020-06-08', '2022-04-21'), krank('2022-05-21', '2022-05-30', 0), krank('2022-06-10', '2022-12-31', 0)] });
     expect(zwei.fruehesteNeueKuendigungISO).toBe('2022-08-30');
   });
+  it('schliesst der Eintrag lückenlos an die Probezeit an, gilt dasselbe wie für die Krankheit am Stück', () => {
+    // Eintritt 4.3.2021, Probezeit bis 4.4.; nur montags Arbeit, darum keine Verlängerung. 30 Tage ab 5.4. bis 4.5.
+    const am = (...sperrereignisse: Sperrereignis[]) => berechneSperrfristen({
+      ...basis, vertragsbeginn: '2021-03-04', zugangKuendigung: '2021-04-18', arbeitstageWoche: [1], sperrereignisse }).fruehesteNeueKuendigungISO;
+    expect(am(krank('2021-04-01', '2021-04-04'), krank('2021-04-05', '2021-05-17', 0))).toBe('2021-05-05');
+    expect(am(krank('2021-04-01', '2021-05-17'))).toBe('2021-05-05');
+  });
 });
 
 describe('RV-243: Eintritt am 29.2., Zugang am 28.2.', () => {
