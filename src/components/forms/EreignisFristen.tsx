@@ -311,7 +311,8 @@ function EreignisFristen({ ereignisse, vorgabe }: {
             <Field label={ereignis === 'agkuendigung' ? 'Ende der Kündigungsfrist' : 'Ereignisdatum'}
               hint={ereignis === 'zahlungsbefehl' ? 'Löst Fristen für Rechtsvorschlag (Art. 74 SchKG) und Fortsetzungsbegehren (Art. 88 SchKG) aus'
                 : ereignis === 'klagebewilligung' ? 'Eröffnung/Zustellung der Klagebewilligung'
-                : ereignis === 'agkuendigung' ? (!eigenesDatum ? 'Beendigung des Arbeitsverhältnisses — im Sperrfristen-Rechner berechnen'
+                : ereignis === 'agkuendigung' ? (vorgabe?.angaben === '' && !eigenesDatum ? 'Folgt dem Reiter «B+C – Kündigung», sobald dort der Zugang der Kündigung eingegeben ist'
+                  : !eigenesDatum ? 'Beendigung des Arbeitsverhältnisses — im Sperrfristen-Rechner berechnen'
                   : vorgabe.ende && zustellung !== vorgabe.ende
                     ? `Eigenes Datum; nach dem Reiter «B+C – Kündigung» endet das Arbeitsverhältnis am ${vorgabe.ende.split('-').reverse().join('.')}`
                     : 'Eigenes Datum')

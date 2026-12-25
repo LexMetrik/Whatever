@@ -505,6 +505,7 @@ describe('Kündigung: Ein Reiterwechsel verliert und verändert keine Angabe', (
     for (const r of ['Kombiniert', 'A –', 'B+C'] as const) { await gehe(d, r); await warte(); expect(wert(datum(d, 'block')), r).toBe(''); }
     d = await oeffne('kuendigung', window.location.search, window.location.hash); await warte();
     expect([wert(datum(d, 'formular')), wert(datum(d, 'formular', 1)), wert(datum(d, 'block'))]).toEqual(['01.03.2024', '15.04.2025', '']);
+    expect(blockText(d)).toContain('sobald dort der Zugang der Kündigung eingegeben ist');
     await setze(datum(d, 'formular', 1), '15.04.2025');
     expect(blockFolgt(d, 'eingegeben')).toBe('30.06.2025');
     d = await oeffne('kuendigung', '?vb=2024-03-01&z=unsinn&kp=arbeitgeber'); await warte();
