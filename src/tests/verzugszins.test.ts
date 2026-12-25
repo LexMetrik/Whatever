@@ -389,8 +389,48 @@ describe('Letzter Zinstag: Stichtag und Zahlungstag zählen mit (Art. 102, 104 O
       methode: '30E360', verzugsbeginn: '2025-01-30', stichtag: '2025-04-30',
       ereignisse: daten.map((datum) => ({ typ: 'satzaenderung' as const, datum, satz: 5 })),
     })).tageTotal;
-    expect(lauf([])).toBe(90);
-    expect(lauf(['2025-03-01', '2025-03-31'])).toBe(90);
+    expect(lauf([])).toBe(91); // 31.1. (als 30.) bis 1.5., dem Tag nach dem letzten Zinstag
+    expect(lauf(['2025-03-01', '2025-03-31'])).toBe(91);
+  });
+});
+
+describe('30E/360 nach ISDA 2006 Ziff. 4.16(g): erster Zinstag bis Tag nach dem letzten Zinstag (Art. 104 OR)', () => {
+  // `von` ist hier der erste Zinstag; eingegeben wird der Verfalltag davor.
+  const lauf = (von: string, bis: string, ereignisse: VerzugszinsInput['ereignisse'] = []) => berechneVerzugszins(base({
+    methode: '30E360', beginnTyp: 'verfalltag', stichtag: bis, ereignisse,
+    verzugsbeginn: new Date(Date.parse(von) - 86_400_000).toISOString().slice(0, 10),
+  }));
+  it.each([
+    ['2025-03-01', '2025-03-31', 30, 41.67],
+    ['2025-02-01', '2025-02-28', 30, 41.67],
+    ['2028-02-01', '2028-02-29', 30, 41.67],
+    ['2025-01-15', '2025-02-14', 30, 41.67],
+    ['2025-01-31', '2025-03-01', 32, 44.44], // 31.1. (als 30.) bis 2.3.
+    ['2025-01-01', '2025-12-31', 360, 500],
+    ['2028-01-01', '2028-12-31', 360, 500],
+    ['2025-12-16', '2026-01-15', 30, 41.67],
+    // Folgen der Definition: der 30. vor einem 31. zählt keinen Tag, der letzte Februartag drei bzw. zwei.
+    ['2025-01-01', '2025-01-30', 29, 40.28],
+    ['2025-02-01', '2025-02-27', 27, 37.5],
+    ['2025-02-28', '2025-02-28', 3, 4.17],
+    ['2028-02-29', '2028-02-29', 2, 2.78],
+  ])('%s bis und mit %s: %i Tage, CHF %d', (von, bis, tage, zins) => {
+    const r = lauf(von, bis);
+    expect([r.tageTotal, r.zinsTotal]).toEqual([tage, zins]);
+  });
+
+  it.each(['2025-01-30', '2025-01-31', '2025-02-01', '2025-02-28', '2025-04-30'])('Teilzahlung am %s: die Perioden ergeben zusammen den ganzen Zeitraum', (datum) => {
+    const r = lauf('2025-01-01', '2025-12-31', [{ typ: 'teilzahlung', datum, betrag: 4000 }]);
+    expect(r.segmente).toHaveLength(2);
+    expect(r.tageTotal).toBe(360);
+  });
+
+  it('die Annahme nennt Quelle, Zählweise und die nicht gerechnete Februar-Variante', () => {
+    const a = lauf('2025-03-01', '2025-03-31').annahmen.join(' ');
+    expect(a).toContain('ISDA 2006, Ziff. 4.16(g)');
+    expect(a).toContain('jeder volle Kalendermonat 30');
+    expect(a).toContain('vom ersten Zinstag bis zum Tag nach dem letzten Zinstag');
+    expect(a).toContain('30E/360 (ISDA)');
   });
 });
 

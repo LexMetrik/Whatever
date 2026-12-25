@@ -68,8 +68,8 @@ export function indexWert(basis: string, monat: string): number | undefined {
  * Generisch/Unterhalt: kaufmännisch auf den Rundungsschritt.
  * Indexmiete: ABgerundet. Die Erhöhung darf die Zunahme des LIK nicht übersteigen
  * (Art. 17 Abs. 1 VMWG, nach dem Wortlaut nur Wohnungen); eine Senkung (Abs. 2) soll
- * ganz weitergegeben werden. Steigt der Index nicht oder nur um weniger als einen
- * Rundungsschritt, bleibt der bisherige Mietzins stehen (`unveraendert`).
+ * ganz weitergegeben werden. Steigt der Index nicht oder ist die Erhöhung in Franken
+ * kleiner als ein Rundungsschritt, bleibt der bisherige Mietzins stehen (`unveraendert`).
  */
 function neuerBetrag(betrag: number, indexAlt: number, indexNeu: number, rundung: TeuerungRundung, miete: boolean) {
   const altRp = Math.round(betrag * 100);
@@ -97,7 +97,7 @@ function mietAnnahmen(indexAlt: number, indexNeu: number, gerundet: boolean, unv
     ];
   }
   return [
-    ...(unveraendert ? ['Der Landesindex ist gestiegen, aber um weniger als einen Rundungsschritt; der bisherige Mietzins bleibt stehen.']
+    ...(unveraendert ? ['Der Landesindex ist gestiegen, die Erhöhung in Franken ist aber kleiner als ein Rundungsschritt; der bisherige Mietzins bleibt stehen.']
       : gerundet ? ['Der neue Mietzins ist abgerundet, damit die Erhöhung die Zunahme des Landesindexes nicht übersteigt.'] : []),
     'Die Grenze «höchstens die Zunahme des Landesindexes» gilt nach dem Wortlaut für Wohnungen (Art. 17 Abs. 1 VMWG). Für Geschäftsräume nennt die Verordnung sie nicht; dort sind die Indexklausel des Vertrags und Art. 269b OR massgebend. Der Rechner fragt nicht nach der Art der Räume und rechnet beide gleich.',
   ];

@@ -108,6 +108,12 @@ export function formatCHF(x: number): string {
 
 const fmt = formatDatum;
 
+// 30E/360 («Eurobond Basis»), ISDA 2006 Definitions Ziff. 4.16(g):
+// 360 × (Y2 − Y1) + 30 × (M2 − M1) + (D2 − D1); D1 = erster Tag der Periode, D2 = Tag NACH
+// ihrem letzten Tag, je 31 → 30. Aneinandergrenzende Perioden teilen sich den Grenztag und
+// addieren sich darum lückenlos. Das Februarende bleibt, wie es ist; auf den 30. setzt es
+// nur die Variante «30E/360 (ISDA)», Ziff. 4.16(h).
+// https://www.isda.org/a/smMDE/Blackline-2000-v-2006-ISDA-Definitions.pdf (25.12.2026)
 function tage30E360(von: Date, bis: Date): number {
   const d1 = Math.min(von.getDate(), 30);
   const d2 = Math.min(bis.getDate(), 30);
@@ -122,10 +128,11 @@ const METHODE_LABEL: Record<VerzugszinsMethode, string> = {
   '30E360': '30E/360 (kaufmännisch)',
 };
 
+// `von` = letzter bereits verzinster Tag (Vortag der Periode), `bis` = ihr letzter Zinstag.
 function segmentTageBasis(methode: VerzugszinsMethode, von: Date, bis: Date): { tage: number; basis: number } {
   switch (methode) {
     case 'act360': return { tage: differenceInCalendarDays(bis, von), basis: 360 };
-    case '30E360': return { tage: tage30E360(von, bis), basis: 360 };
+    case '30E360': return { tage: tage30E360(addDays(von, 1), addDays(bis, 1)), basis: 360 };
     case 'act365':
     default:       return { tage: differenceInCalendarDays(bis, von), basis: 365 };
   }
@@ -438,7 +445,10 @@ export function berechneVerzugszins(input: VerzugszinsInput): VerzugszinsErgebni
   annahmen.push(
     `Erster Zinstag: ${fmt(ersterZinstag)}. Letzter Zinstag: der Stichtag bzw. der Tag der Zahlung; er zählt mit. Das Gesetz regelt die Zählung des letzten Tages nicht ausdrücklich.`,
     ...((input.ereignisse ?? []).length > 0 ? ['Am Tag einer Teilzahlung läuft der Zins noch auf dem bisherigen Kapital, ab dem Folgetag auf dem Restkapital. Ein neuer Zinssatz gilt ab dem angegebenen Tag.'] : []),
-    ...(methode === '30E360' ? ['30E/360: Jeder Monat zählt 30 Tage, der 31. gilt als 30. Die im Februar fehlenden ein bis zwei Tage kommen beim Übergang in den März dazu.'] : []),
+    ...(methode === '30E360' ? [
+      '30E/360 (ISDA 2006, Ziff. 4.16(g)): Das Jahr zählt 360 Tage, jeder volle Kalendermonat 30. Gerechnet wird vom ersten Zinstag bis zum Tag nach dem letzten Zinstag; fällt einer dieser beiden Tage auf den 31., gilt er als 30.',
+      'Bei angebrochenen Monaten kann die Zahl deshalb von den Kalendertagen abweichen: In Monaten mit 31 Tagen kommt am 30. kein Tag dazu, am letzten Februartag sind es drei (im Schaltjahr zwei). Die Variante «30E/360 (ISDA)», die das Februarende auf den 30. setzt, rechnet der Rechner nicht.',
+    ] : []),
     'Geschuldeter Kapitalbetrag als Zinsbasis; aufgelaufene Zinsen werden separat geführt und nicht verzinst.',
   );
 

@@ -57,7 +57,7 @@ export const VZ_LINK_SPEC: PermalinkSpec<VzLink> = {
   verzugsbeginn: { p: 'vb', typ: 'str', gueltig: istISO },
   beginnTyp: { p: 'bt', typ: 'str', gueltig: einerVon('mahnung', 'verfalltag', 'klage', 'anhebung') },
   stichtag: { p: 's', typ: 'str', gueltig: istISO },
-  zinssatzProzent: { p: 'z', typ: 'num', gueltig: (n) => n >= 0 && n <= 100 },
+  zinssatzProzent: { p: 'z', typ: 'num', gueltig: (n) => n >= 0 },
   satzGrund: { p: 'sg', typ: 'str', gueltig: einerVon('gesetzlich', 'vertraglich', 'kaufmaennisch') },
   methode: { p: 'm', typ: 'str', gueltig: einerVon('act365', 'act360', '30E360') },
   rows: {

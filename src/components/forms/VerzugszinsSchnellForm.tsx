@@ -110,7 +110,7 @@ export function VerzugszinsSchnellForm() {
 
       <SchnellFormFuss normverweise={ergebnis?.normverweise ?? []} hinweise={ergebnis?.warnungen.length ?? 0}
         annahmen={`Tageszählung «${teileWahl(METHODE_DEFAULT.label).name}», keine Teilzahlungen oder Satzänderungen (Art. 85 OR), keine Zins- oder Rentenforderung (Art. 105 OR)`}
-        rechnerZiel={rechnerZiel} rechnerName="Verzugszinsrechner" />
+        rechnerZiel={ergebnis?.status === 'ok' ? rechnerZiel : undefined} rechnerName="Verzugszinsrechner" />
     </div>
   );
 }

@@ -143,8 +143,13 @@ describe('Indexmiete: Begründung je Fall (Art. 17 Abs. 1 und 2 VMWG, Fassung 1.
     const f = fall(200.5, '2023-04', '2023-07', '1');
     expect(f.betrag).toBe(200.5);
     expect(f.schritt).toContain('bisheriger Mietzins bleibt');
-    expect(f.annahmen).toContain('um weniger als einen Rundungsschritt');
+    expect(f.annahmen).toContain('die Erhöhung in Franken ist aber kleiner als ein Rundungsschritt');
     expect(`${f.annahmen} ${f.schritt}`).not.toContain('abgerundet');
+  });
+  it('kleiner als der Rundungsschritt ist die Erhöhung in Franken, nicht der Indexanstieg', () => {
+    const f = fall(107.1, '1996-05', '1997-05', '1'); // 103.2 → 103.8: 107.72, also CHF 0.62 mehr
+    expect(f.betrag).toBe(107.1);
+    expect(f.annahmen).toContain('Der Landesindex ist gestiegen, die Erhöhung in Franken ist aber kleiner als ein Rundungsschritt; der bisherige Mietzins bleibt stehen.');
   });
   it('gleicher Index: der Mietzins bleibt unverändert', () => {
     expect(fall(1234.57, '2024-12', '2025-12').annahmen).toContain('steht in beiden Monaten gleich');

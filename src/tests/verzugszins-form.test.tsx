@@ -80,6 +80,32 @@ describe('Verzugszins-Formular: Satzfeld, Häkchen, Link', () => {
     expect(strahl).toContain('366 Tage');
   });
 
+  it('Zeitstrahl 30E/360: Volltilgung am Stichtag lässt keinen Rest «getilgt» (März: 31 Kalendertage, 30 Zinstage)', async () => {
+    const link = permalinkKodieren(VZ_LINK_SPEC, {
+      ...DEFAULTS, methode: '30E360', verzugsbeginn: '2025-02-28', stichtag: '2025-03-31',
+      rows: [{ typ: 'teilzahlung', datum: '2025-03-31', wert: 20000 }],
+    } as VzLink);
+    const s = await oeffne((await import('../components/forms/VerzugszinsForm')).VerzugszinsForm, link);
+    const strahl = s.ziel.querySelector('[data-ansicht="verzugszins-zeitstrahl"]')!.textContent;
+    expect(strahl).toContain('30 Tage');
+    expect(strahl).not.toContain('getilgt');
+  });
+
+  it('Schnellform: ohne Ergebnis kein Link in den vollen Rechner, er rechnete sonst mit Vorgabewerten', async () => {
+    const s = await oeffne((await import('../components/forms/VerzugszinsSchnellForm')).VerzugszinsSchnellForm);
+    const link = () => s.ziel.querySelector('a[href^="/rechner/verzugszins"]');
+    expect(link()).not.toBeNull();
+    await s.rufe(s.feld('Zinssatz (%)').querySelector('input')!, 'onChange', { value: '' });
+    expect(s.ziel.textContent).toContain('Kein Ergebnis');
+    expect(s.ziel.textContent).toContain('Optionen im Verzugszinsrechner');
+    expect(link()).toBeNull();
+  });
+
+  it('der Link trägt jeden Satz, mit dem gerechnet wurde, auch über 100 %', () => {
+    const link = permalinkKodieren(VZ_LINK_SPEC, { ...DEFAULTS, zinssatzProzent: 120 } as VzLink);
+    expect(permalinkLesen(VZ_LINK_SPEC, link).zinssatzProzent).toBe(120);
+  });
+
   it('der geteilte Link trägt den Beginn «anhebung» (U03)', () => {
     const link = permalinkKodieren(VZ_LINK_SPEC, { ...DEFAULTS, beginnTyp: 'anhebung', zinsforderung: true } as VzLink);
     expect(permalinkLesen(VZ_LINK_SPEC, link)).toMatchObject({ beginnTyp: 'anhebung', zinsforderung: true });
