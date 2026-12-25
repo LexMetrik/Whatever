@@ -1,5 +1,6 @@
 import type { Kanton } from '../types/legal';
 import type { SchlichtungsbehoerdeTyp } from '../lib/zustaendigkeit';
+import { ZIVILGERICHTE_ERSTINSTANZ, type GerichtsAdresse } from './zivilgerichteErstinstanz';
 import { vdArbeitsStufe, vdSchlichtungsStufe, VD_GLG_OHNE_GELD_TEXT, VD_KASKADE_TEXT } from '../lib/vdSchlichtung';
 
 // ─── Schlichtungsstellen aller Kantone (Recherche-Schicht) ──────────────────
@@ -109,6 +110,14 @@ const NE_TRIBUNAUX: SchlichtungsAdresse[] = [
 export const VD_PRUDHOMMES: SchlichtungsAdresse[] = VD_TRIBUNAUX.map((t) =>
   A(`Tribunal de prud’hommes (${t.name})`, t.strasse, t.plzOrt, t.zustaendigFuer, undefined, t.url));
 
+// ── Gerichte als Schlichtungsbehörde: Anschriften aus der Gerichts-Schicht (§5) ──
+const gerichteAls = (kanton: 'AG' | 'BL' | 'FR', name: (g: GerichtsAdresse) => string, url: string): SchlichtungsAdresse[] => {
+  const e = ZIVILGERICHTE_ERSTINSTANZ[kanton].erstinstanz;
+  return e.modus === 'liste' ? e.gerichte.map((g) => A(name(g), g.strasse, g.plzOrt, g.zustaendigFuer, g.hinweis, url)) : [];
+};
+export const FR_BEZIRKSGERICHTE = gerichteAls('FR', (g) => g.name,
+  'https://www.fr.ch/etat-et-droit/justice/pouvoir-judiciaire-tribunaux-darrondissement');
+
 export const SCHLICHTUNGSSTELLEN: Record<Kanton, KantonSchlichtung> = {
   ZH: {
     stand: '5.6.2026', quelle: 'vfzh.ch-Ämterverzeichnis · gerichte-zh.ch · BWO 13.2.2026',
@@ -212,8 +221,10 @@ export const SCHLICHTUNGSSTELLEN: Record<Kanton, KantonSchlichtung> = {
     miete: { modus: 'zentral', stelle: A('Schlichtungsbehörde Miet- und Pachtrecht', 'Baarerstrasse 131', '6300 Zug', 'ganzer Kanton', 'PLZ amtlich 6300 (Postfach-Zeile 6301)', 'https://zg.ch/de/recht-justiz/zivilverfahren/schlichtung/mietschlichtungsverfahren') },
   },
   FR: {
-    stand: '11.6.2026', quelle: 'Miete-Register 11.6.2026 · fr.ch (Friedensgerichte/Mietkommissionen)',
-    ordentlich: { modus: 'verzeichnis', beschreibung: 'sieben Friedensgerichte (justices de paix) als Schlichtungsbehörde — je Bezirk', url: 'https://www.fr.ch/de/staat-und-recht/justiz/gerichtsbehoerden-friedensgerichte' },
+    stand: '25.12.2026', quelle: 'LJ FR (SGF 130.1, Fassung 1.1.2024) Art. 60 f. · Adressen: Gerichts-Dossier 5.6.2026 · Miete-Register 11.6.2026 (fr.ch)',
+    // Korrektur 25.12.2026: Das Friedensgericht ist NICHT Schlichtungsbehörde, sondern «eine Präsidentin
+    // oder ein Präsident des in der Hauptsache zuständigen Gerichts» (Art. 60 Abs. 1 LJ, SGF 130.1).
+    ordentlich: { modus: 'liste', hinweis: 'Präsidentin oder Präsident des in der Hauptsache zuständigen Gerichts, hier des Bezirksgerichts (Art. 60 Abs. 1 i. V. m. Art. 50/51 LJ FR)', stellen: FR_BEZIRKSGERICHTE },
     miete: { modus: 'verzeichnis', beschreibung: 'DREI Schlichtungskommissionen Miete/Pacht (Saane · Sense+See · Süd-Bezirke — Korrektur 11.6.2026, nicht je Bezirk); PLZ/Gemeinde eingeben für die konkrete Stelle', url: 'https://www.fr.ch/de/staat-und-recht/justiz/gerichtsbehoerden-friedensgerichte' },
   },
   SO: {
@@ -465,8 +476,11 @@ export interface SchlichtungsKontext {
   vermoegensrechtlich: boolean;
   streitwertCHF: number | null;
   /** Arbeitsrechtliche Streitigkeit (inkl. AVG) — in VD eigene Kaskade
-   *  über das Tribunal de prud'hommes (Art. 2 LJT-VD). */
+   *  über das Tribunal de prud'hommes (Art. 2 LJT-VD), weitere Kantone:
+   *  besondereSchlichtung. */
   arbeitsrechtlich?: boolean;
+  /** Erbrechtliche Streitigkeit — in BL eigene Stelle; undefined = nicht bekannt. */
+  erbrechtlich?: boolean;
   /** SO-Weiche (§ 5 Abs. 1 GO SO): wohnen/sitzen BEIDE Parteien in
    *  derselben Gemeinde? true → Friedensrichter dieser Gemeinde ·
    *  false → Amtsgerichtspräsidium (§ 10 GO) · undefined → unbeantwortet
@@ -533,14 +547,111 @@ function vdGlg(kontext: SchlichtungsKontext | undefined): SchlichtungsAufloesung
     { modus: 'liste', stellen: VD_PRUDHOMMES });
 }
 
+// ── Besondere Schlichtungsbehörden für Arbeits- und Erbsachen (RV-33, 25.12.2026) ──
+// Je Kanton am konsolidierten Erlass gelesen (Abruf 25.12.2026). Alle hier NICHT
+// genannten Kantone schlichten Arbeitssachen vor der ordentlichen Behörde; SZ:
+// § 69 Abs. 1 JG nicht am Wortlaut gelesen (sz.ch nicht abrufbar). VD: vdOrdentlich.
+const AG_ARBEIT = gerichteAls('AG', (g) => `Präsidium des Arbeitsgerichts (${g.name})`,
+  'https://www.ag.ch/de/ueber-uns/gerichte-kanton-aargau/organisation/schlichtungsbehoerden/praesidien-der-arbeitsgerichte');
+const FR_ARBEIT = gerichteAls('FR', (g) => `Arbeitsgericht / Tribunal des prud’hommes (${g.name})`,
+  'https://www.fr.ch/etat-et-droit/justice/pouvoir-judiciaire-tribunal-des-prudhommes');
+const BL_KREISGERICHTE = gerichteAls('BL', (g) => `Präsidium ${g.name}`,
+  'https://www.baselland.ch/politik-und-behorden/gerichte/bv-gerichte/zivilkreisgerichte')
+  .map((s) => ({ ...s, zustaendigFuer: s.name.endsWith('Ost') ? 'Bezirke Liestal, Sissach, Waldenburg' : 'Bezirke Arlesheim, Laufen' }));
+const SG_ARBEIT_URL = 'https://www.sg.ch/recht/gerichte/organisation---standorte/schlichtungsstellen-und-vermittlungsaemter/schlichtungsstellen-fuer-arbeitsverhaeltnisse.html';
+const SG_ARBEIT: SchlichtungsAdresse[] = ([
+  ['St.Gallen', 'Rosenbergstrasse 60', '9001 St.Gallen'],
+  ['Rorschach', 'Postfach', '9402 Mörschwil'],
+  ['Rheintal', 'Im Kirlenhof 1', '9450 Altstätten'],
+  ['Werdenberg-Sarganserland', 'Grossfeldstrasse 79', '7320 Sargans'],
+  ['See-Gaster', 'Marktgasse 22', '8640 Rapperswil'],
+  ['Toggenburg', 'Sunnewies 11', '9631 Ulisbach'],
+  ['Wil', 'Zürcherstrasse 65', '9500 Wil'],
+] as const).map(([k, strasse, ort]) => A(`Schlichtungsstelle für Arbeitsverhältnisse ${k}`, strasse, ort, `Gerichtskreis ${k}`, undefined, SG_ARBEIT_URL));
+/** VS: Grenze des vereinfachten Verfahrens (Art. 243 Abs. 1 ZPO), auf die Art. 40 des Arbeitsgesetzes VS verweist. */
+const VS_ARBEIT_BIS = 30_000;
+/** TI: Giudice di pace bis und mit diesem Streitwert (Art. 31 Abs. 1 lit. a LOG TI). */
+export const TI_GIUDICE_DI_PACE_BIS = 5_000;
+
+type BesondereStelle = { aufloesung: SchlichtungsAufloesung; quelle: string };
+export function besondereSchlichtung(kanton: Kanton, kontext: SchlichtungsKontext | undefined): BesondereStelle | null {
+  if (!kontext) return null;
+  const sw = kontext.vermoegensrechtlich ? kontext.streitwertCHF : null;
+  const zentral = (stelle: SchlichtungsAdresse, quelle: string): BesondereStelle => ({ aufloesung: { modus: 'zentral', stelle }, quelle });
+  const liste = (stellen: SchlichtungsAdresse[], hinweis: string, quelle: string): BesondereStelle => ({ aufloesung: { modus: 'liste', stellen, hinweis }, quelle });
+
+  if (kanton === 'BL') {
+    const quelle = 'EG ZPO BL (SGS 221, Fassung 1.8.2025) § 2 Abs. 1 lit. e';
+    if (kontext.arbeitsrechtlich || kontext.erbrechtlich) {
+      return liste(BL_KREISGERICHTE, 'Bei familien-, erb- und arbeitsrechtlichen Streitigkeiten schlichtet das Zivilkreisgerichtspräsidium (§ 2 Abs. 1 lit. e EG ZPO BL)', quelle);
+    }
+    return kontext.erbrechtlich === undefined ? {
+      aufloesung: {
+        modus: 'verzeichnis',
+        beschreibung: 'Friedensrichteramt des Kreises; geht es um eine familien- oder erbrechtliche Streitigkeit, schlichtet dagegen das Zivilkreisgerichtspräsidium in Sissach oder Arlesheim (§ 2 Abs. 1 lit. e EG ZPO BL)',
+        url: 'https://www.baselland.ch/politik-und-behorden/gerichte',
+      }, quelle,
+    } : null;
+  }
+  if (kanton === 'TI') {
+    if (sw !== null && sw <= TI_GIUDICE_DI_PACE_BIS) return null;
+    return {
+      aufloesung: {
+        modus: 'verzeichnis',
+        beschreibung: sw !== null
+          ? 'Streitwert über CHF 5000: Schlichtungsbehörde ist der Segretario assessore der zuständigen Pretura, nicht der Giudice di pace (Art. 3 Abs. 1 LACPC i. V. m. Art. 31 Abs. 1 lit. a LOG TI)'
+          : 'In vermögensrechtlichen Streitigkeiten bis CHF 5000 der Giudice di pace des Circolo, in allen übrigen Fällen der Segretario assessore der Pretura (Art. 2 und 3 LACPC i. V. m. Art. 31 LOG TI)',
+        url: 'https://www4.ti.ch/poteri/giudiziario/giustizia-civile/preture',
+      },
+      quelle: 'LACPC TI (RL 270.100) Art. 2 f. · LOG TI (RL 177.100, Stand 21.8.2026) Art. 31',
+    };
+  }
+  if (!kontext.arbeitsrechtlich) return null;
+  switch (kanton) {
+    case 'AG':
+      return liste(AG_ARBEIT, 'In Arbeitssachen schlichtet das Präsidium des Arbeitsgerichts am Bezirksgericht (§ 4 Abs. 1 lit. b EG ZPO AG)', 'EG ZPO AG (SAR 221.200, Fassung 1.1.2022) § 4 Abs. 1 lit. b, § 8');
+    case 'FR':
+      return liste(FR_ARBEIT, 'In Arbeitssachen schlichtet das Präsidium des Arbeitsgerichts des Bezirks (Art. 60 Abs. 1 i. V. m. Art. 54 LJ FR)', 'LJ FR (SGF 130.1, Fassung 1.1.2024) Art. 54, 60');
+    case 'SG':
+      return liste(SG_ARBEIT, 'In Arbeitssachen schlichtet die Schlichtungsstelle für Arbeitsverhältnisse des Gerichtskreises (Art. 4 EG-ZPO SG)', 'EG-ZPO SG (sGS 961.2, Fassung 1.7.2018) Art. 4 · Adressen sg.ch (19.1.2026)');
+    case 'GE':
+      return zentral(A('Tribunal des prud’hommes — Autorité de conciliation', 'Boulevard Helvétique 27 (Post: Case postale 3688, 1211 Genève 3)', '1207 Genève', 'ganzer Kanton', undefined, 'https://justice.ge.ch/fr/contenu/tribunal-des-prudhommes'), 'LTPH GE (E 3 10, Fassung 1.1.2024) Art. 1 Abs. 1 lit. a, Art. 11 Abs. 1');
+    case 'JU':
+      return zentral(A('Conseil de prud’hommes (Präsidium als autorité de conciliation)', 'Chemin du Château 9, Case postale', '2900 Porrentruy 1', 'ganzer Kanton', undefined, 'https://www.jura.ch/fr/Autorites/JUST/Instances-judiciaires/Tribunal-de-premiere-instance/Conseil-de-prud-hommes/Conseil-de-prud-hommes.html'), 'Loi instituant le Conseil de prud’hommes JU (RSJU 182.34, Fassung 1.1.2024) Art. 2, 22');
+    case 'LU':
+      return zentral(A('Schlichtungsbehörde Arbeit', 'Zentralstrasse 28', '6002 Luzern', 'ganzer Kanton', undefined, 'https://gerichte.lu.ch/organisation/schlichtungsbehoerden/arbeit/kontakt'), 'JusG LU (SRL 260, Fassung 1.1.2026) § 46 Abs. 1 lit. b, § 49');
+    case 'ZG':
+      return zentral(A('Schlichtungsbehörde Arbeitsrecht, c/o Kantonsgerichtskanzlei', 'Aabachstrasse 3', '6300 Zug', 'ganzer Kanton', undefined, 'https://zg.ch/de/gerichte/zivil-und-strafrechtspflege/schlichtungsbehoerden/schlichtungsbehoerde-arbeitsrecht'), 'GOG ZG (BGS 161.1, Fassung 17.10.2025) § 38 f.');
+    case 'VS': {
+      const quelle = 'Arbeitsgesetz VS (SGS 822.1, Fassung 1.1.2025) Art. 34, 40 · EGZPO VS (SGS 270.1) Art. 3';
+      const url = 'https://www.vs.ch/web/spt/conflit-individuel';
+      if (sw === null) {
+        return {
+          aufloesung: { modus: 'verzeichnis', beschreibung: 'Bis zur Streitwertgrenze des vereinfachten Verfahrens (CHF 30 000) sowie bei Feststellungsklagen und Klagen zur Gültigerklärung von Konventionalstrafen die Schlichtungsbehörde für Arbeitsstreitigkeiten in Sitten, sonst der Gemeinderichter (Art. 34 und 40 Arbeitsgesetz VS)', url },
+          quelle,
+        };
+      }
+      return sw <= VS_ARBEIT_BIS
+        ? zentral(A('Schlichtungsbehörde für Arbeitsstreitigkeiten / Autorité de conciliation en matière de droit du travail', 'c/o Dienststelle für Arbeitnehmerschutz und Arbeitsverhältnisse, Rue des Cèdres 5', '1951 Sion', 'ganzer Kanton', undefined, url), quelle)
+        : null;
+    }
+    default:
+      return null;
+  }
+}
+
 /** Auflösung für Kanton + Behördentyp; GlG fällt mangels eigener Stelle auf
  *  die ordentliche Behörde zurück (mit Hinweis in der UI). Der optionale
  *  Streitwert-Kontext steuert die VD-Stufen-Weiche. */
 export function schlichtungAufloesung(kanton: Kanton, typ: SchlichtungsbehoerdeTyp, kontext?: SchlichtungsKontext): {
   aufloesung: SchlichtungsAufloesung; stand: string; quelle: string; glgFallback: boolean; kantonsUrl?: string;
+  /** Ausnahme, die auch neben einer aufgelösten Stelle sichtbar bleiben muss. */
+  vorbehalt?: string;
 } | null {
   const k = SCHLICHTUNGSSTELLEN[kanton];
   if (!k) return null;
+  const besondere = typ === 'ordentlich' ? besondereSchlichtung(kanton, kontext) : null;
+  if (besondere) return { aufloesung: besondere.aufloesung, stand: '25.12.2026', quelle: besondere.quelle, glgFallback: false, kantonsUrl: k.url };
   const ordentlich = kanton === 'VD' ? vdOrdentlich(kontext, k.ordentlich)
     : kanton === 'SO' ? soOrdentlich(kontext)
     : k.ordentlich;
@@ -556,5 +667,9 @@ export function schlichtungAufloesung(kanton: Kanton, typ: SchlichtungsbehoerdeT
     return { aufloesung: ordentlich, stand: k.stand, quelle: k.quelle, glgFallback: true, kantonsUrl: k.url };
   }
   if (typ === 'paritaetisch_miete') return { aufloesung: ordentlich, stand: k.stand, quelle: k.quelle, glgFallback: true, kantonsUrl: k.url };
-  return { aufloesung: ordentlich, stand: k.stand, quelle: k.quelle, glgFallback: false, kantonsUrl: k.url };
+  // Hier landet VS-Arbeit nur über der Grenze (sonst besondereSchlichtung).
+  const vorbehalt = kanton === 'VS' && kontext?.arbeitsrechtlich
+    ? 'Über CHF 30 000 schlichtet in Arbeitssachen der Gemeinderichter. Ausnahme: Für Feststellungsklagen und Klagen zur Gültigerklärung von Konventionalstrafen gilt keine Streitwertgrenze; zuständig bleibt die Schlichtungsbehörde für Arbeitsstreitigkeiten, c/o Dienststelle für Arbeitnehmerschutz und Arbeitsverhältnisse, Rue des Cèdres 5, 1951 Sion (Art. 34 und 40 Arbeitsgesetz VS).'
+    : undefined;
+  return { aufloesung: ordentlich, stand: k.stand, quelle: k.quelle, glgFallback: false, kantonsUrl: k.url, ...(vorbehalt ? { vorbehalt } : {}) };
 }

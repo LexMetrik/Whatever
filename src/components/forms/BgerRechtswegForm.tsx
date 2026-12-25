@@ -19,7 +19,7 @@ import type { PdfDocConfig } from '../../lib/pdf/pdfModel';
 import { getStandardKanton } from '../../lib/einstellungen';
 import {
   berechneBgerRechtsweg,
-  type BgerInput, type BgerWeg, type BgerZivilgebiet, type BgerObjekt, type BgerVerwaltungSonderfall,
+  type BgerArt93, type BgerInput, type BgerWeg, type BgerWiederkehrend, type BgerZivilgebiet, type BgerObjekt, type BgerVerwaltungSonderfall,
 } from '../../lib/bgerRechtsweg';
 
 // ─── BGer-Rechtsweg-Form (BGG) — FAHRPLAN-BGER-RECHTSWEG R-2 ────────────────
@@ -57,6 +57,21 @@ const OBJEKTE: { code: BgerObjekt; label: string }[] = [
   { code: 'zwischen_anderer', label: 'anderer Vor-/Zwischenentscheid (Art. 93)' },
 ];
 
+const ART93: { code: BgerArt93; label: string }[] = [
+  { code: 'offen', label: 'noch nicht geklärt' },
+  { code: 'nachteil', label: 'nicht wieder gutzumachender Nachteil droht (lit. a)' },
+  { code: 'ersparnis', label: 'Gutheissung führt sofort zum Endentscheid und erspart bedeutenden Aufwand (lit. b)' },
+  { code: 'keine', label: 'keine der beiden Voraussetzungen' },
+];
+
+type WdDauer = BgerWiederkehrend['dauer'];
+const WD_DAUER: { code: WdDauer | ''; label: string }[] = [
+  { code: '', label: 'bestimmter Betrag' },
+  { code: 'unbestimmt', label: 'wiederkehrende Leistung, Dauer ungewiss oder unbeschränkt' },
+  { code: 'bestimmt', label: 'wiederkehrende Leistung, bestimmte Dauer' },
+  { code: 'leibrente', label: 'Leibrente' },
+];
+
 const SONDERFAELLE: { code: BgerVerwaltungSonderfall; label: string }[] = [
   { code: 'keiner', label: 'kein Sonderfall (30 Tage)' },
   { code: 'rechtshilfe_amtshilfe', label: 'internat. Rechtshilfe Straf / Amtshilfe Steuern (10 Tage)' },
@@ -83,6 +98,11 @@ export function BgerRechtswegForm() {
   const [weg, setWeg] = useState<BgerWeg>((ausLink.weg as BgerWeg) ?? 'zivil');
   const [gebiet, setGebiet] = useState<BgerZivilgebiet>((ausLink.zivilGebiet as BgerZivilgebiet) ?? 'schuldrecht');
   const [objekt, setObjekt] = useState<BgerObjekt>((ausLink.objekt as BgerObjekt) ?? 'endentscheid');
+  const [art93, setArt93] = useState<BgerArt93>((ausLink.art93 as BgerArt93) ?? 'offen');
+  const [wdDauer, setWdDauer] = useState<WdDauer | ''>((ausLink.wdDauer as WdDauer) ?? '');
+  const [wdBetragRoh, setWdBetragRoh] = useState<string>(ausLink.wdBetrag != null ? String(ausLink.wdBetrag) : '');
+  const [wdPeriode, setWdPeriode] = useState<BgerWiederkehrend['periode']>((ausLink.wdPeriode as BgerWiederkehrend['periode']) ?? 'monat');
+  const [wdJahreRoh, setWdJahreRoh] = useState<string>(ausLink.wdJahre != null ? String(ausLink.wdJahre) : '');
   const [vermoegensrechtlich, setVermoegensrechtlich] = useState<boolean>((ausLink.vermoegensrechtlich as boolean) ?? true);
   const [streitwertRoh, setStreitwertRoh] = useState<string>(ausLink.streitwert != null ? String(ausLink.streitwert) : '');
   const [vorsorglich, setVorsorglich] = useState<boolean>((ausLink.vorsorglich as boolean) ?? false);
@@ -98,9 +118,16 @@ export function BgerRechtswegForm() {
   const [kanton, setKanton] = useState<Kanton>((ausLink.kanton as Kanton) ?? getStandardKanton());
   const [aktenzeichen, setAktenzeichen] = useState('');
 
+  // Wiederkehrende Leistung nur, wo das Formular sie anbietet (nicht bei Rechtsöffnung).
+  const wdAktiv = weg === 'zivil' && vermoegensrechtlich && !schiedsgericht && gebiet !== 'rechtsoeffnung' && wdDauer !== '';
+
   const input: BgerInput = useMemo(() => ({
     weg,
     objekt,
+    art93: objekt === 'zwischen_anderer' ? art93 : undefined,
+    wiederkehrend: wdAktiv
+      ? { betragCHF: zahl(wdBetragRoh), periode: wdPeriode, dauer: wdDauer, jahre: zahl(wdJahreRoh) || null }
+      : null,
     vorsorglicheMassnahme: vorsorglich,
     eheschutz: weg === 'zivil' && gebiet === 'familienrecht' ? eheschutz : false,
     zivilGebiet: gebiet,
@@ -115,7 +142,7 @@ export function BgerRechtswegForm() {
     verwaltungSonderfall: weg === 'verwaltung' ? sonderfall : 'keiner',
     eroeffnung: /^\d{4}-\d{2}-\d{2}$/.test(eroeffnung) ? eroeffnung : null,
     kanton,
-  }), [weg, gebiet, objekt, vermoegensrechtlich, streitwertRoh, vorsorglich, eheschutz, markenwiderspruch,
+  }), [weg, gebiet, objekt, art93, wdAktiv, wdDauer, wdBetragRoh, wdPeriode, wdJahreRoh, vermoegensrechtlich, streitwertRoh, vorsorglich, eheschutz, markenwiderspruch,
     einzigeInstanz, konkursrichter, schiedsgericht, hkue, wechsel, sonderfall, eroeffnung, kanton]);
 
   const ergebnis = useMemo(() => {
@@ -124,6 +151,8 @@ export function BgerRechtswegForm() {
 
   const query = () => permalinkKodieren(BGER_LINK_SPEC, {
     weg, zivilGebiet: weg === 'zivil' ? gebiet : undefined, objekt,
+    art93: objekt === 'zwischen_anderer' ? art93 : undefined,
+    ...(wdAktiv ? { wdDauer, wdPeriode, wdBetrag: zahl(wdBetragRoh) ?? undefined, wdJahre: zahl(wdJahreRoh) || undefined } : {}),
     vermoegensrechtlich, streitwert: zahl(streitwertRoh) ?? undefined,
     vorsorglich, eheschutz, einzigeInstanz, konkursrichter, schiedsgericht, hkue, markenwiderspruch,
     wechsel, sonderfall: weg === 'verwaltung' ? sonderfall : undefined,
@@ -139,7 +168,13 @@ export function BgerRechtswegForm() {
       'Rechtsweg': WEGE.find((w) => w.code === weg)?.label ?? weg,
       ...(weg === 'zivil' ? { 'Rechtsgebiet': GEBIETE.find((g) => g.code === gebiet)?.label ?? gebiet } : {}),
       'Anfechtungsobjekt': OBJEKTE.find((o) => o.code === objekt)?.label ?? objekt,
-      ...(weg === 'zivil' && vermoegensrechtlich ? { 'Streitwert': streitwertRoh ? `CHF ${streitwertRoh}` : 'nicht beziffert' } : {}),
+      ...(input.art93 ? { 'Voraussetzung (Art. 93 Abs. 1 BGG)': ART93.find((x) => x.code === art93)?.label ?? art93 } : {}),
+      ...(wdAktiv ? {
+        'Begehren': WD_DAUER.find((d) => d.code === wdDauer)?.label ?? wdDauer,
+        ...(wdDauer !== 'leibrente' ? { 'Leistung': wdBetragRoh ? `CHF ${wdBetragRoh} pro ${wdPeriode === 'monat' ? 'Monat' : 'Jahr'}` : 'nicht beziffert' } : {}),
+        ...(wdDauer === 'bestimmt' ? { 'Dauer': wdJahreRoh ? `${wdJahreRoh} Jahre` : 'nicht angegeben' } : {}),
+        ...(streitwertRoh ? { 'Daneben einmalige Begehren': `CHF ${streitwertRoh}` } : {}),
+      } : weg === 'zivil' && vermoegensrechtlich ? { 'Streitwert': streitwertRoh ? `CHF ${streitwertRoh}` : 'nicht beziffert' } : {}),
       ...(weg === 'zivil' && schiedsgericht ? { 'Schiedsentscheid (Art. 77 BGG)': 'ja' } : {}),
       ...(weg === 'zivil' && einzigeInstanz ? { 'Einzige kantonale Instanz': 'ja' } : {}),
       ...(weg === 'zivil' && konkursrichter ? { 'Konkurs-/Nachlassrichter': 'ja' } : {}),
@@ -187,13 +222,52 @@ export function BgerRechtswegForm() {
             </select>
           </Field>
         )}
+        {!(weg === 'zivil' && schiedsgericht) && objekt === 'zwischen_anderer' && (
+          <Field label="Voraussetzung nach Art. 93 Abs. 1 BGG" hint="Rechtsfrage — wird nicht geprüft, nur übernommen">
+            <select value={art93} onChange={(e) => setArt93(e.target.value as BgerArt93)} className={inputCls}>
+              {ART93.map((x) => <option key={x.code} value={x.code}>{x.label}</option>)}
+            </select>
+          </Field>
+        )}
       </div>
 
       {weg === 'zivil' && (
         <div className="space-y-3">
           <Checkbox checked={vermoegensrechtlich} onChange={setVermoegensrechtlich} label="vermögensrechtliche Angelegenheit (Streitwertgrenze Art. 74 Abs. 1 BGG)" />
+          {vermoegensrechtlich && !schiedsgericht && gebiet !== 'rechtsoeffnung' && (
+            <Field label="Begehren lautet auf" hint="wiederkehrende Leistungen zählen mit dem Kapitalwert (Art. 51 Abs. 4 BGG)">
+              <select value={wdDauer} onChange={(e) => {
+                const neu = e.target.value as WdDauer | '';
+                // Das Betragsfeld bedeutet beim Wechsel etwas anderes (Streitwert ↔ einmalige Begehren daneben).
+                if ((neu === '') !== (wdDauer === '')) setStreitwertRoh('');
+                setWdDauer(neu);
+              }} className={inputCls}>
+                {WD_DAUER.map((d) => <option key={d.code} value={d.code}>{d.label}</option>)}
+              </select>
+            </Field>
+          )}
+          {wdAktiv && wdDauer !== 'leibrente' && (
+            <div className={`grid grid-cols-1 ${pk('sm:grid-cols-2', '@lg/pane:grid-cols-2')} gap-4`}>
+              <Field label="Wiederkehrende Leistung (CHF)">
+                <BetragsFeld value={wdBetragRoh} onChange={setWdBetragRoh} className={inputCls}
+                  placeholder="z. B. 1'000" aria-label="Betrag der wiederkehrenden Leistung" />
+              </Field>
+              <Field label="Zahlbar">
+                <select value={wdPeriode} onChange={(e) => setWdPeriode(e.target.value as BgerWiederkehrend['periode'])} className={inputCls}>
+                  <option value="monat">pro Monat</option>
+                  <option value="jahr">pro Jahr</option>
+                </select>
+              </Field>
+              {wdDauer === 'bestimmt' && (
+                <Field label="Dauer (Jahre)">
+                  <input type="number" min={0} step="any" value={wdJahreRoh} onChange={(e) => setWdJahreRoh(e.target.value)}
+                    className={inputCls} aria-label="Dauer der wiederkehrenden Leistung in Jahren" />
+                </Field>
+              )}
+            </div>
+          )}
           {vermoegensrechtlich && !schiedsgericht && (
-            <Field label="Streitwert (CHF)" hint="vor der Vorinstanz streitig GEBLIEBENE Begehren (Art. 51 Abs. 1 lit. a BGG) — ohne Zinsen und Kosten">
+            <Field label={wdAktiv ? 'Daneben einmalige Begehren (CHF)' : 'Streitwert (CHF)'} hint="vor der Vorinstanz streitig GEBLIEBENE Begehren (Art. 51 Abs. 1 lit. a BGG) — ohne Zinsen und Kosten">
               <BetragsFeld value={streitwertRoh} onChange={setStreitwertRoh} className={inputCls}
                 placeholder="z. B. 25'000" aria-label="Streitwert vor Bundesgericht" />
             </Field>
@@ -242,8 +316,8 @@ export function BgerRechtswegForm() {
             {/* LM-034: «jederzeit» ist ein Wort, keine Frist-Zahl — Mono nur für
                 die Tages-Angabe (DESIGN-REGLEMENT §4b(e)). */}
             <EckdatenKachel label="Frist" akzent={!ergebnis.fristende}
-              wert={ergebnis.fristTage === null ? 'jederzeit' : `${ergebnis.fristTage} Tage`}
-              sub={ergebnis.fristTage === null ? 'Art. 100 Abs. 7 BGG' : ergebnis.stillstand ? 'mit Stillstand (Art. 46 BGG)' : 'OHNE Stillstand'}
+              wert={ergebnis.zulaessigkeit === 'unzulaessig' ? 'keine' : ergebnis.fristTage === null ? 'jederzeit' : `${ergebnis.fristTage} Tage`}
+              sub={ergebnis.fristTage === null ? ergebnis.fristNorm : ergebnis.stillstand ? 'mit Stillstand (Art. 46 BGG)' : 'OHNE Stillstand'}
               num={ergebnis.fristTage !== null} />
             {ergebnis.fristende
               ? <EckdatenKachel label="Letzter Tag" akzent wert={ergebnis.fristende.endeText} sub={ergebnis.fristende.verschoben ? 'verschoben (Art. 45 BGG)' : undefined} num />

@@ -9,7 +9,7 @@ import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { KANTONE } from '../../lib/kantone';
 import type { Kanton } from '../../types/legal';
 
-import { type MieteUnterfall, type Rechtsweg, type DeliktUnterfall, type PersoenlichkeitUnterfall, type IpUnterfall, type RmObjekt, type RmVerfahren, type RmVorinstanz } from '../../lib/zustaendigkeit';
+import { type MieteUnterfall, type Rechtsweg, type DeliktUnterfall, type PersoenlichkeitUnterfall, type IpUnterfall, type RmObjekt, type RmZwischen, type RmVerfahren, type RmVorinstanz } from '../../lib/zustaendigkeit';
 
 import { PlzGemeindeWahl } from '../ui/PlzGemeindeWahl';
 import { AdresseBundSuche } from '../ui/AdresseBundSuche';
@@ -28,7 +28,7 @@ import { ZustErgebnisEinleitung } from './ZustErgebnisEinleitung';
 // Reine Darstellung (§3): Bundesrecht in lib/zustaendigkeit.ts, Kantonsdaten
 // in data/zustaendigkeitKantone.ts.
 
-import { DISCLAIMER, RECHTSWEGE, STREITSACHEN, DELIKT_UNTERFAELLE, PERSOENLICHKEIT_UNTERFAELLE, MIETE_UNTERFAELLE, ORT_LABEL } from './zustaendigkeitFormDaten';
+import { DISCLAIMER, RECHTSWEGE, STREITSACHEN, DELIKT_UNTERFAELLE, PERSOENLICHKEIT_UNTERFAELLE, MIETE_UNTERFAELLE, ORT_LABEL, RM_ZWISCHEN } from './zustaendigkeitFormDaten';
 import { useZustaendigkeitForm } from './useZustaendigkeitForm';
 export function ZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl, minimal = false }: {
   onRechtswegChange?: (w: Rechtsweg) => void;
@@ -149,8 +149,16 @@ export function ZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl, minima
                 { code: 'prozessleitende_verfuegung' as RmObjekt, label: 'Prozessleitende Verfügung', sub: 'Nicht berufungsfähig — nur Art. 319 lit. b ZPO' },
               ]}
               value={f.rmObjekt}
-              onSelect={(code) => set('rmObjekt', code)}
+              onSelect={(code) => setF((alt) => ({ ...alt, rmObjekt: code, rmZwischen: 'offen' }))}
             />
+            {f.rmObjekt !== 'endentscheid' && (
+              <Field label={f.rmObjekt === 'zwischenentscheid' ? 'Worüber wurde entschieden, was gilt vor Bundesgericht?' : 'Was gilt vor Bundesgericht?'}
+                hint={`${f.rmObjekt === 'zwischenentscheid' ? 'Ausstand ändert auch das kantonale Rechtsmittel und seine Frist (Art. 50 Abs. 2 ZPO); übrige ' : ''}Rechtsfrage — wird nicht geprüft, nur übernommen; ohne Angabe zeigt der Fahrplan die Voraussetzungen`}>
+                <select className={inputCls} value={f.rmZwischen} onChange={(e) => set('rmZwischen', e.target.value as RmZwischen)}>
+                  {RM_ZWISCHEN.filter((x) => !x.nur || x.nur.includes(f.rmObjekt)).map((x) => <option key={x.code} value={x.code}>{x.label}</option>)}
+                </select>
+              </Field>
+            )}
             <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
               <Field label="Verfahrensart der Vorinstanz" hint="entscheidet über Fristlänge (30/10 Tage) und Gerichtsferien-Stillstand">
                 <select className={inputCls} value={f.rmVerfahren} onChange={(e) => set('rmVerfahren', e.target.value as RmVerfahren)}>

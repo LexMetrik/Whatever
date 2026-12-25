@@ -43,18 +43,18 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 
 | Bereich | R | N | S | Zeilen |
 |---|---:|---:|---:|---:|
-| 1 Bundestext und Bundesmaterialien | 88 | 1 | 0 | 89 |
+| 1 Bundestext und Bundesmaterialien | 88 | 2 | 0 | 90 |
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 91 | 25 | 0 | 116 |
+| 5 Rechner und Vorlagen | 90 | 25 | 0 | 115 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 38 | 39 |
-| **gesamt** | **235** | **114** | **38** | **387** |
+| **gesamt** | **234** | **115** | **38** | **387** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
-## 1 · Bundestext und Bundesmaterialien (89 Zeilen)
+## 1 · Bundestext und Bundesmaterialien (90 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -147,6 +147,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | B-87 | R | Synopse: Scheinunterschiede und -«entfallen» (SSV 116, «…»/Trennzeichen u. a. BetmKV/FDV 82, BankG 1b, ELV 16cbis Kennung, OR Übergangsbest.@1.1.2022 verschoben; die beiden letzten zeigt der Leser nicht); Anhang-Änderungen (NBV, ChemRRV) und 39 künftige Daten ohne Manifestation (VEV 15.1.2027) fehlen | Entstehungs-Shards | ja | – | GP E0 24.12.2026 |
 | B-88 | R | Bundestext (Vorbestand): ZEMIS-V Anh. 1 zwei Kopfzeilen fehlen; Formelvariablen AsylV 2 27a/31 klein; Absatzzahl doppelt (u. a. ZGB 124e, AIG 59, AsylG 91); Tabellenköpfe VTS Anh. 9/10, RDV Anh. 3, BPV Anh. 1; VRV 96 ohne Klammerverweis; Deep-Links KKV 126_z__2 ungeprüft | Snapshots Bund | ja (zu prüfen) | – | GP E0 24.12.2026 |
 | B-90 | R | Kuratierter Eintrag KS 5a (Umstrukturierungen) gegen die Fassung vom 22.12.2026 nachführen: er steht auf Fassung 1.2.2022 und ist seit 25.12.2026 so beschriftet, mit Link zur neueren; diese hat keinen Bezug zum FusG | src/lib/materialien/register.ts (ESTV-KS-DBG-5A) | ja | – | GP #1486 25.12.2026 |
+| B-91 | N | ESTV-KS-DBG-26 (2009) und -26-V2024 tragen beide «Nr. 26»: das Versionsjahr aus dem Titel ergibt keinen Nummern-Zusatz, nur der Titel unterscheidet die Fassungen | adapter-estv-ks.ts (vergibIds) | ja | – | GP #1486 25.12.2026 |
 
 ## 2 · Kantonstext (24 Zeilen)
 
@@ -222,7 +223,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (116 Zeilen)
+## 5 · Rechner und Vorlagen (115 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -245,11 +246,11 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-19 | R | Grundpfand-Pauschalsätze in 14 Kantonen falsch; Ort (Posten): notariat-grundbuch.ts:140-170, notariatGrundbuch.ts:96-108, grundbuch.ts:46 … | VD 100k 650 / 1 Mio 4175 | erledigt 15.10.2026 (RL-28 Teil 2/3, #1398; Teil 1 #1385): Romandie/TI (FR, GE, VS, VD, NE, TI, JU) als Beurkundung + Eintrag nach Norm, BE/ZG/SO/BL/AR/AI an der Norm geprüft (Regeln unverändert), Pfandsteuer GE 1,365 % und VS (Fixband 20, Aufrundung, Befreiung) als eigene Quelle und eigener Posten; Teil 1 gelandet: AG, BS, LU, OW, NW, GL, SH, SZ, TG, GR, ZH, SG; UR nur Eintragsteil (RL-26). Rest-Offenlegungen: TI Art. 6 LTN Lesart A kodiert, Lesart B (1 Mio −250) offen; JU ‰-Satz in Franken gelesen (Gegenlesart Punkte +50 bei 1 Mio), JU-Punktwert 2026 ohne Arrêté 1.05; AG-Minimum 200/300 wartet auf David; FR Art. 2 ch. 11 lit. e (30 Fr.) und NE Ziff. 45 (100 Fr.) nicht im Posten; VD/NE/TI Aktualität nach 2021/2015 nicht am amtlichen Portal prüfbar; ZG-Eintrag ohne Normminimum (Untergrenze 410 ist Annahme); Anzeige des Steuerpostens im Formular folgt mit RL-33 Teil 2 | – | 2026-09-23-rl-28-grundpfand-kombiposten |
 | RV-23 | R | VS-Parteientschädigung über 1 Mio bis 8200 zu hoch, 41200 falsch; Ort (Posten): parteientschaedigung.ts:401 | VS LTar Art. 32 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-23-rl-32-vs-parteientschaedigung |
 | RV-24 | R | MWST auf Notariatsgebühren: erledigt RECHTSLOGIK (Teil 1 #1388; Teil 2 erledigt 15.10.2026 RL-33 Teil 2, #1399: Hinweis je Kanton in beiden Formularen sichtbar, Hinweistexte nach `MWST_BEHANDLUNG`); Rest-Vermerk W-16 BS/VD/JU (Tarif schweigt, Betrag nach Bundesrecht) wartet auf David, offengelegt im Hinweis | ZH AG-Gründung 500 +40.50 | ja | wartet-auf: David (BS/VD/JU) | 2026-09-23-rl-33-mwst-notariate |
-| RV-26 | R | Art. 51 Abs. 4 BGG Streitwert wiederkehrende Leistungen falsch/unverdrahtet (W-17 offen); Ort (Posten): streitwert.ts:96, bgerRechtsweg.ts:85, BgerRechtswegForm.tsx:90 | Unterhalt 1000/Mt = 240000 | ja | ja (wartet auf David; FAHRPLAN-RECHTSLOGIK §4 führt W-17 als entschieden 24.9. — Widerspruch klären) | 2026-09-23-rl-35-art-51-abs-4-bgg-kapitalisierung |
 | RV-30 | R | Familienrecht-Vorlagen: volljährige Kinder im Sorge-Antrag, PartG-Frist 2 statt 1 Jahr; Ort (Posten): vorlagen/scheidungsklage.ts:208, scheidungsbegehren.ts:204, eheschutzgesuch.ts:244-251 | Kind geb. 2007 | ja | – | 2026-09-23-rl-40-familienrecht |
 | RV-31 | R | Vorlagen Gesellschaft/Prozess: Kapitalerhöhung dahingefallener Beschluss, Klagefrist mit BS-Feiertagen; Ort (Posten): vorlagen/kapitalerhoehung.ts:101, gruendungsunterlagen.ts:219, gruendungGmbhDokumente.ts:317-319 … | klageVereinfacht.ts:335 | ja | – | 2026-09-23-rl-41-vorlagen-gesellschaft-prozess |
 | RV-32 | R | Stammdaten-Adressen Gerichte/HReg falsch (Postfach-PLZ); Ort (Posten): zivilgerichteErstinstanz.ts:204, handelsregisteraemter.ts:27, obereInstanzen.ts:66 | Yverdon 1401 | ja | – | 2026-09-23-rl-44-stammdaten-adressen |
-| RV-33 | R | Logik in UI: Familienwohnung bei Geschäftsräumen angeboten, 336b-Fristen nur bei AG-Kündigung; Schlichtungsamt-Kaskade doppelt und abweichend; Ort (Posten): useZustaendigkeitForm.ts:125, SgBehoerdenWahl.tsx:82, MietrechtForm.tsx:105-110 … | Art. 266m/n OR; KuendigungSperrForm:89 | ja | – | 2026-09-23-rl-46-logik-aus-ui |
+| RV-33 | R | Logik in UI: Familienwohnung bei Geschäftsräumen angeboten, 336b-Fristen nur bei AG-Kündigung; Ort (Posten): MietrechtForm.tsx:105-110 … | Art. 266m/n OR; KuendigungSperrForm:89 | ja (Behebung in #1476) | – | 2026-09-23-rl-46-logik-aus-ui |
+| RV-230 | R | NE: Schlichtungsstellen heissen «Tribunal régional»; OJN (RSN 161.1, Stand 1.2.2026) nennt «Tribunal d'instance». Name und Standorte amtlich prüfen; Ort: schlichtungsstellen.ts `NE_TRIBUNAUX` | OJN Art. 12 | ja | – | – |
 | RV-34 | R | Datum/Zitier-Helfer: heuteIso UTC (1 Tag falsch), 2025-02-30 akzeptiert, falsche Abteilung in Urteils-URL; Ort (Posten): leserOptionen.ts:374, seiteHelfer.ts:10, EinfacheFristForm.tsx:32 | format.ts:167; 12T_1/2021 | ja | – | 2026-09-23-rl-47-datum-zitier-helfer |
 | RV-35 | R | Rappen-Rundung round2 (1.005 wird 1.00), früherer Entscheid: nur offenlegen; jetzt exakte Rechnung in Rappen | verzugszins.ts:69 | erledigt RECHTSLOGIK (PR folgt) | – | 2026-09-23-rl-57-round2-gleitkomma |
 | RV-36 | R | Vorlagen-Offenlegung Rest: BGE-Zitat ungeprüft, Berufungsinstanz/Art. 60 BGG im Rubrum; Ort (Posten): vorlagen/testament.ts:52-91, vorlagenText.ts:9, klageVereinfacht.ts:349, klageOrdentlich.ts:199 … | testament.ts, rubrum.ts:103 | ja | – | 2026-09-23-rl-58-vorlagen-offenlegung-rest |
@@ -289,7 +290,6 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-75 | R | VwVG-Regime ohne Stillstandsnähe-Warnung (David-Frage oder Recherche-Posten) | Art. 20 Abs. 3 / 22a VwVG | ja | ja (wartet auf David) | 2026-09-25-vwvg-regime-art-20-abs-3-22a-vwvg-stillstandsnaehe-warnung-f |
 | RV-76 | R | Werkvertrag: Disclaimer/PDF-Banner und «gilt als genehmigt» nennen Normen unvollständig | Art. 367 Abs. 1bis, 370 Abs. 4 OR | ja | – | 2026-09-25-werkvertrag-normzitate-unvollstaendig-disclaimer-pdf-banner |
 | RV-78 | R | Zuständigkeit: Adressen kantonaler Jugendstrafbehörden fehlen | JStPO | ja | – | 2026-09-25-zustaendigkeit-adressen-kantonaler-jugendstrafbehoerden-fehl |
-| RV-79 | R | Zuständigkeit Z1-04: Zwischenentscheide Status «zulässig» trotz Art. 92/93 BGG (Frage «offen?») | Z1-04 | ja | – | 2026-09-25-zustaendigkeit-z1-04-zwischenentscheide-status-zulaessig-tro |
 | RV-80 | R | S3d-a: verzugszins.ts:227-234 Zwischenrundung ±5 Rp (BEFUNDLISTE Z. 532, S3d) — verwandt RL-57 (round2), aber die Stelle ist dort nicht benannt | Verzugszins | erledigt RECHTSLOGIK (PR folgt) | – | kein Posten; Projektordner pruefung-rechtslogik-2026-09-23/BEFUNDLISTE · Nachtrag 10.10.: seit 5.10. Posten 2026-10-05-verzugszins-zwischenrundung-s3d-a |
 | RV-81 | R | S3f: Bundespatentgericht-Nischen (Art. 74 Abs. 2 lit. e, Art. 100 Abs. 2 lit. d / 40d PatG) im BGer-Rechtsweg-Rechner nicht unterschieden (bgerRechtsweg.ts:327, S3f Nr. 4) — Abdeckungslücke, keine Falschaussage | Patentsachen | ja (laut BEFUNDLISTE, kein Posten) | – | kein Posten; Projektordner pruefung-rechtslogik-2026-09-23/BEFUNDLISTE · Nachtrag 10.10.: seit 5.10. Posten 2026-10-05-bger-rechtsweg-bundespatentgericht-nischen-s3f |
 | RV-83 | R | Eckdaten-Kacheln der Rechner (z. B. /rechner/verjaehrung) haben teils keine Norm-Zeile mit Beleg (§3/§7). | src/pages/rechner/* (Ergebniskarten) | ja (laut Posten) | – | 2026-09-25-lm-032-normzeile-der-eckdaten-kacheln-fehlt-fachlich-verjaeh |

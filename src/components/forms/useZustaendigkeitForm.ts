@@ -4,7 +4,7 @@ import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
 import { ZUST_LINK_SPEC } from './zustaendigkeitLinkSpecs';
 
 import type { PdfDocConfig } from '../../lib/pdf/pdfModel';
-import { zustaendigkeitErgebnis, bestimmeRechtsmittel, type ZustaendigkeitInput, type Rechtsweg } from '../../lib/zustaendigkeit';
+import { zustaendigkeitErgebnis, bestimmeRechtsmittel, type ZustaendigkeitInput, type Rechtsweg, type SchlichtungsbehoerdeTyp } from '../../lib/zustaendigkeit';
 import { obereInstanzFuer } from '../../data/obereInstanzen';
 import { stelleFuer, kantonErfasst, kantonZustaendigkeit, gemeindeImKanton } from '../../data/zustaendigkeitKantone';
 import { schlichtungAufloesung } from '../../data/schlichtungsstellen';
@@ -13,9 +13,7 @@ import { kostenFuer } from '../../data/zustaendigkeitKosten';
 import { fahrplanSchritte } from '../../lib/zustaendigkeitFahrplan';
 import { hauptTreffer, plzAufloesen, type PlzTreffer } from '../../data/plz/plzAufloesung';
 
-import { zuerichAemterFuerPlz, zuerichAmtFuerStrasse, zuerichKreisAemter, type ZhKreisAmt } from '../../data/schlichtung/zhAmt';
-import { amtFuer, AMT_KANTONE, mieteAmtFuer, MIETE_AMT_KANTONE, vdAmtFuer, type SchlichtungsAmt } from '../../data/schlichtung/amtAufloesung';
-import { tiKandidaten, tiMieteKandidaten } from '../../data/schlichtung/tiAmt';
+import { gemeindeAusPlz, loeseSchlichtungsAmt, schlichtungsAmtAufloesbar, type SchlichtungsAmtErgebnis } from '../../lib/zustaendigkeit/schlichtungsAmt';
 import { vdSchlichtungsStufe } from '../../lib/vdSchlichtung';
 
 import { sgPrefillKodieren } from '../../lib/vorlagen/schlichtungsgesuchBs';
@@ -72,6 +70,7 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
       ipUnterfall: sache === 'ip_wettbewerb',
       bundKlagerecht: sache === 'ip_wettbewerb',
       rmObjekt: instanz === 'rechtsmittel',
+      rmZwischen: instanz === 'rechtsmittel',
       rmVerfahren: instanz === 'rechtsmittel',
       rmVorinstanz: instanz === 'rechtsmittel',
       rmFamilienSummarsache: instanz === 'rechtsmittel',
@@ -117,21 +116,21 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
         setPlzTreffer(treffer);
         if (!treffer || treffer.length === 0) return;
         const kantone = [...new Set(treffer.map((t) => t.kanton))];
-        const gemeinden = [...new Set(treffer.map((t) => t.gemeinde))];
         // PLZ-Audit-Fix 6.6.2026 (Beispiel 4052 Basel 97.7 % / Münchenstein
-        // 2.3 %): Bei Randgebiets-Überlappungen wird die amtliche HAUPT-
-        // Gemeinde (einziger Treffer ≥ 50 % Adressenanteil) vorausgefüllt;
-        // die Randgemeinde bleibt im Hinweis wählbar (keine Heuristik).
+        // 2.3 %): Bei Randgebiets-Überlappungen bestimmt die amtliche HAUPT-
+        // Gemeinde (≥ 50 % der Adressen) den Kanton, wenn noch keiner gewählt
+        // ist; die Gemeinde wird immer INNERHALB des Kantons gesucht (RV-33).
         const haupt = hauptTreffer(treffer);
-        setF((alt) => ({
-          ...alt,
-          ...(kantone.length === 1 && alt.kanton !== kantone[0]
-            ? { kanton: kantone[0] }
-            : haupt && alt.kanton === '' ? { kanton: haupt.kanton } : {}),
-          ...(gemeinden.length === 1 && alt.gemeinde.trim() === ''
-            ? { gemeinde: gemeinden[0] }
-            : haupt && alt.gemeinde.trim() === '' ? { gemeinde: haupt.gemeinde } : {}),
-        }));
+        setF((alt) => {
+          const kanton = kantone.length === 1 ? kantone[0]
+            : alt.kanton !== '' && kantone.includes(alt.kanton) ? alt.kanton : haupt?.kanton ?? '';
+          // Eine Gemeinde, die nicht zur neuen PLZ gehört, ist ein Rest der alten
+          // (z. B. 3011 Bern → 2502 Biel) und wird ersetzt oder geleert.
+          const ohneZusatz = (g: string) => g.trim().replace(/ \(?[A-Z]{2}\)?$/, '').toLowerCase();
+          const passt = treffer.some((t) => ohneZusatz(t.gemeinde) === ohneZusatz(alt.gemeinde));
+          const gemeinde = passt ? alt.gemeinde : kanton === '' ? '' : gemeindeAusPlz(treffer, kanton) ?? '';
+          return { ...alt, kanton, gemeinde };
+        });
       })
       .catch(() => { if (aktiv) setPlzTreffer(null); });
     return () => { aktiv = false; };
@@ -140,6 +139,7 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
   const istMiete = f.streitsache === 'miete_wohn_geschaeft';
   const istArbeit = f.streitsache === 'arbeit';
   const istGeld = f.streitsache === 'geldforderung';
+  const istErbrecht = f.streitsache === 'erbrecht';
   const istScheidung = f.streitsache === 'scheidung';
 
   // Scheidung: nicht vermögensrechtlich, kein Streitwert (UI blendet aus).
@@ -156,88 +156,6 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
   // in derselben Gemeinde? Reine Darstellungs-Frage der Kantonsschicht (§3).
   const [soGleicheGemeinde, setSoGleicheGemeinde] = useState<boolean | undefined>(undefined);
 
-  // ── Konkretes Schlichtungsamt über Gemeinde (PLZ→Gemeinde→Amt) ────────────
-  // Aufgelöste Kantone: AMT_KANTONE (ZH/AG/SG/TG; Ausbau folgt mit den
-  // weiteren Gemeinde-Zuordnungen). Stadt Zürich: sechs Kreis-Ämter.
-  // VD: stufengerechte Instanz (JdP/TA/Chambre) statt pauschalem Amt.
-  const [amt, setAmt] = useState<SchlichtungsAmt | null>(null);
-  // Miete-Register (Vollerhebung 11.6.2026): paritätische Miet-Stelle der
-  // Gemeinde — eigener Lookup, Anzeige nur im paritaetisch_miete-Zweig.
-  const [mieteAmt, setMieteAmt] = useState<SchlichtungsAmt | null>(null);
-  // TI-Miete (12.6.2026): Lugano/Bellinzona/Val Mara erstrecken sich über
-  // mehrere Uffici di conciliazione — Ortsteil-Kandidaten (Dossier §51).
-  const [mieteKandidaten, setMieteKandidaten] = useState<ZhKreisAmt[] | null>(null);
-  // anteilProzent: nur bei PLZ-eingegrenzten Stadt-Zürich-Treffern gesetzt
-  // (Kreis-Automatik 12.6.2026); TI-Ortsteil-Kandidaten führen keinen.
-  const [zhKreise, setZhKreise] = useState<(ZhKreisAmt & { anteilProzent?: number })[] | null>(null);
-  // Strassen-Auflösung Stadt Zürich (Adress-Ausbau Stufe 1, 12.6.2026):
-  // optionale Strasse + Nr. lösen den Kreis offline aus dem amtlichen
-  // Stadt-Index — Vorrang vor der PLZ-Automatik; Status für die Hinweise.
-  const [zhStrasse, setZhStrasse] = useState('');
-  const [zhNummer, setZhNummer] = useState('');
-  const [zhStrassenInfo, setZhStrassenInfo] = useState<'strasse' | 'nummer_noetig' | 'unbekannt' | null>(null);
-  useEffect(() => {
-    let aktiv = true;
-    const ladeMiete = async (): Promise<{ amt: SchlichtungsAmt | null; kandidaten: ZhKreisAmt[] | null }> => {
-      const kanton = f.kanton;
-      const gemeinde = f.gemeinde.trim();
-      if (kanton === '' || !MIETE_AMT_KANTONE.includes(kanton) || gemeinde === '') return { amt: null, kandidaten: null };
-      if (kanton === 'TI') {
-        const kandidaten = await tiMieteKandidaten(gemeinde);
-        if (kandidaten) return { amt: null, kandidaten };
-      }
-      return { amt: await mieteAmtFuer(kanton, gemeinde), kandidaten: null };
-    };
-    ladeMiete()
-      .then((m) => { if (aktiv) { setMieteAmt(m.amt); setMieteKandidaten(m.kandidaten); } })
-      .catch(() => { if (aktiv) { setMieteAmt(null); setMieteKandidaten(null); } });
-    const lade = async (): Promise<{ amt: SchlichtungsAmt | null; kreise: ZhKreisAmt[] | null; zhInfo?: 'strasse' | 'nummer_noetig' | 'unbekannt' | null }> => {
-      const kanton = f.kanton;
-      const gemeinde = f.gemeinde.trim();
-      if (kanton === '' || !AMT_KANTONE.includes(kanton) || gemeinde === '') return { amt: null, kreise: null };
-      if (kanton === 'ZH' && gemeinde.toLowerCase() === 'zürich') {
-        // Strassen-Index (Stufe 1, 12.6.2026): Strasse (+ Nr.) hat Vorrang —
-        // exakte amtliche Einzeladresse, offline. Kein Treffer/Nummer offen
-        // → weiter mit der PLZ-Automatik (Hinweis via zhInfo).
-        let zhInfo: 'nummer_noetig' | 'unbekannt' | null = null;
-        if (zhStrasse.trim() !== '') {
-          const erg = await zuerichAmtFuerStrasse(zhStrasse, zhNummer);
-          if (erg?.typ === 'amt') return { amt: erg.amt, kreise: null, zhInfo: 'strasse' };
-          zhInfo = erg ? 'nummer_noetig' : 'unbekannt';
-        }
-        // Kreis-Automatik (12.6.2026): amts-eindeutige PLZ direkt auflösen,
-        // mehrdeutige auf die in Frage kommenden Kreis-Ämter eingrenzen
-        // (amtliche Gebäudeadressen der Stadt Zürich; Stadt-PLZ sind NICHT
-        // kreisscharf — Verifikation 12.6.2026). Ohne/unbekannte PLZ
-        // (z. B. Postfach-PLZ) wie bisher die volle Sechser-Wahl.
-        if (/^\d{4}$/.test(f.plz)) {
-          const treffer = await zuerichAemterFuerPlz(f.plz);
-          if (treffer && treffer.length === 1) return { amt: treffer[0], kreise: null, zhInfo };
-          if (treffer) return { amt: null, kreise: treffer, zhInfo };
-        }
-        return { amt: null, kreise: await zuerichKreisAemter(), zhInfo };
-      }
-      // TI (11.6.2026): Lugano/Lema/Tresa liegen in mehreren Circoli —
-      // Ortsteil-Wahl über denselben Kreis-Mechanismus wie Stadt Zürich.
-      if (kanton === 'TI') {
-        const kandidaten = await tiKandidaten(gemeinde);
-        if (kandidaten) return { amt: null, kreise: kandidaten };
-      }
-      if (kanton === 'VD') {
-        if (!vdStufe) return { amt: null, kreise: null };
-        // Arbeit: prud'hommes-Kaskade (Art. 2 LJT-VD, Bug-Check 11.6.2026)
-        return { amt: await vdAmtFuer(gemeinde, vdStufe.stufe, istArbeit), kreise: null };
-      }
-      // SO: Amtsgerichtspräsidium nur, wenn die Parteien NICHT in derselben
-      // Gemeinde wohnen/sitzen (§ 10 GO; sonst Friedensrichter, § 5 Abs. 1).
-      if (kanton === 'SO' && soGleicheGemeinde !== false) return { amt: null, kreise: null };
-      return { amt: await amtFuer(kanton, gemeinde), kreise: null };
-    };
-    lade()
-      .then((r) => { if (aktiv) { setAmt(r.amt); setZhKreise(r.kreise); setZhStrassenInfo(r.zhInfo ?? null); } })
-      .catch(() => { if (aktiv) { setAmt(null); setZhKreise(null); setZhStrassenInfo(null); } });
-    return () => { aktiv = false; };
-  }, [f.kanton, f.gemeinde, f.plz, zhStrasse, zhNummer, vdStufe, istArbeit, soGleicheGemeinde]);
   const fehler: string[] = [];
   if (vermoegensrechtlich && streitwert === null) fehler.push('Streitwert angeben (oder «nicht vermögensrechtlich» wählen).');
   if (vermoegensrechtlich && streitwert !== null && (!Number.isFinite(streitwert) || streitwert < 0)) fehler.push('Streitwert muss eine Zahl ≥ 0 sein.');
@@ -264,6 +182,7 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
     gerichtsstandsvereinbarung: istScheidung ? undefined : f.gerichtsstandsvereinbarung,
     // Rechtsmittel-Weichen nur im Rechtsmittel-Modus mitgeben (§3: reine Durchreiche).
     rmObjekt: f.instanz === 'rechtsmittel' ? f.rmObjekt : undefined,
+    rmZwischen: f.instanz === 'rechtsmittel' ? f.rmZwischen : undefined,
     rmVerfahren: f.instanz === 'rechtsmittel' ? f.rmVerfahren : undefined,
     rmVorinstanz: f.instanz === 'rechtsmittel' ? f.rmVorinstanz : undefined,
     rmFamilienSummarsache: f.instanz === 'rechtsmittel' ? f.rmFamilienSummarsache : undefined,
@@ -274,6 +193,40 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
     try { return zustaendigkeitErgebnis(input); } catch { return null; }
   })();
   const r = ergebnis?.resultat ?? null;
+
+  // ── Konkretes Schlichtungsamt (PLZ→Gemeinde→Amt) ──────────────────────────
+  // Die Kaskade lebt in lib/zustaendigkeit/schlichtungsAmt.ts (eine Quelle mit
+  // der Vorlage Schlichtungsgesuch, RV-33); hier nur Aufruf und Anzeige-Zustand.
+  // Stadt Zürich: Strasse + Nr. (optional) gehen der PLZ vor.
+  const [zhStrasse, setZhStrasse] = useState('');
+  const [zhNummer, setZhNummer] = useState('');
+  const amtTyp = r?.schlichtung.obligatorisch ? r.schlichtung.behoerdeTyp : null;
+  const amtStreitwert = vermoegensrechtlich ? streitwert : null;
+  const [amtErgebnis, setAmtErgebnis] = useState<{ typ: SchlichtungsbehoerdeTyp; wert: SchlichtungsAmtErgebnis } | null>(null);
+  useEffect(() => {
+    let aktiv = true;
+    const lade = async () => (f.kanton === '' || amtTyp === null ? null : {
+      typ: amtTyp,
+      wert: await loeseSchlichtungsAmt({
+        kanton: f.kanton, typ: amtTyp, plz: f.plz, gemeinde: f.gemeinde, zhStrasse, zhNummer,
+        streitwertCHF: amtStreitwert, arbeitsrechtlich: istArbeit, erbrechtlich: istErbrecht, soGleicheGemeinde,
+      }),
+    });
+    lade()
+      .then((e) => { if (aktiv) setAmtErgebnis(e); })
+      .catch(() => { if (aktiv) setAmtErgebnis(null); });
+    return () => { aktiv = false; };
+  }, [f.kanton, f.gemeinde, f.plz, amtTyp, zhStrasse, zhNummer, amtStreitwert, istArbeit, istErbrecht, soGleicheGemeinde]);
+  // Nur zeigen, was zum aktuellen Behördentyp gehört (kein Rest des alten Typs).
+  const aufgeloest = amtErgebnis && amtErgebnis.typ === amtTyp ? amtErgebnis.wert : null;
+  const amtAufloesbar = f.kanton !== '' && amtTyp !== null
+    && schlichtungsAmtAufloesbar(f.kanton, amtTyp, { streitwertCHF: amtStreitwert, arbeitsrechtlich: istArbeit, erbrechtlich: istErbrecht });
+  const fuerMiete = amtTyp === 'paritaetisch_miete';
+  const amt = fuerMiete ? null : aufgeloest?.amt ?? null;
+  const zhKreise = fuerMiete ? null : aufgeloest?.kandidaten ?? null;
+  const mieteAmt = fuerMiete ? aufgeloest?.amt ?? null : null;
+  const mieteKandidaten = fuerMiete ? aufgeloest?.kandidaten ?? null : null;
+  const zhStrassenInfo = aufgeloest?.zhInfo ?? null;
 
   // Rechtsmittel-Auflösung (Ausbau «obere Instanzen», 5.6.2026): Bundesrecht
   // aus der Engine, konkrete obere Instanz aus der zweifach geprüften
@@ -289,7 +242,7 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
   // Kantone — abgenommene Stammdaten (behoerden.ts) haben Vorrang.
   const recherche = r && f.kanton && !stelle && f.instanz === 'einleitung' && r.schlichtung.obligatorisch
     ? schlichtungAufloesung(f.kanton, r.schlichtung.behoerdeTyp,
-      { vermoegensrechtlich, streitwertCHF: vermoegensrechtlich ? streitwert : null, arbeitsrechtlich: istArbeit, gleicheGemeinde: soGleicheGemeinde })
+      { vermoegensrechtlich, streitwertCHF: vermoegensrechtlich ? streitwert : null, arbeitsrechtlich: istArbeit, erbrechtlich: istErbrecht, gleicheGemeinde: soGleicheGemeinde })
     : null;
   const kantonOffen = f.kanton !== '' && !kantonErfasst(f.kanton) && !recherche;
   const kantonDaten = f.kanton ? kantonZustaendigkeit(f.kanton) : null;
@@ -401,5 +354,5 @@ export function useZustaendigkeitForm({ onRechtswegChange, rechtswegVorwahl }: {
   // Engine validiert ohnehin erneut).
   const weiterAus = aktuelleId === 'streitwert' && fehler.length > 0;
 
-  return { f, setF, rechtsweg, setRechtsweg, set, schritt, setSchritt, plzTreffer, istMiete, istArbeit, istGeld, istScheidung, vermoegensrechtlich, streitwert, vdStufe, soGleicheGemeinde, setSoGleicheGemeinde, amt, mieteAmt, mieteKandidaten, zhKreise, zhStrasse, setZhStrasse, zhNummer, setZhNummer, zhStrassenInfo, fehler, input, ergebnis, r, rechtsmittel, obereInstanz, stelle, recherche, kantonOffen, kantonDaten, gemeindeFremd, sgPrefill, fahrplan, kosten, hgWeicheAktiv, handelsgericht, eingabeText, aktenzeichen, setAktenzeichen, pdfConfig, zivil, schritte, maxIndex, aktiverSchritt, zeige, weiterAus };
+  return { f, setF, rechtsweg, setRechtsweg, set, schritt, setSchritt, plzTreffer, istMiete, istArbeit, istGeld, istScheidung, vermoegensrechtlich, streitwert, vdStufe, soGleicheGemeinde, setSoGleicheGemeinde, amtAufloesbar, amt, mieteAmt, mieteKandidaten, zhKreise, zhStrasse, setZhStrasse, zhNummer, setZhNummer, zhStrassenInfo, fehler, input, ergebnis, r, rechtsmittel, obereInstanz, stelle, recherche, kantonOffen, kantonDaten, gemeindeFremd, sgPrefill, fahrplan, kosten, hgWeicheAktiv, handelsgericht, eingabeText, aktenzeichen, setAktenzeichen, pdfConfig, zivil, schritte, maxIndex, aktiverSchritt, zeige, weiterAus };
 }

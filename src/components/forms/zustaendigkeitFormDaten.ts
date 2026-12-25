@@ -1,4 +1,4 @@
-import type { Rechtsweg, Streitsache, DeliktUnterfall, PersoenlichkeitUnterfall, MieteUnterfall } from '../../lib/zustaendigkeit';
+import type { Rechtsweg, Streitsache, DeliktUnterfall, PersoenlichkeitUnterfall, MieteUnterfall, RmObjekt, RmZwischen } from '../../lib/zustaendigkeit';
 import type { ZustFormState } from './zustaendigkeitLinkSpecs';
 
 // §6-Datei-Schlankheit (19.6.2026): module-level Konstanten/Optionslisten +
@@ -91,7 +91,20 @@ export const DEFAULTS: State = {
   kanton: '',
   instanz: 'einleitung',
   rmObjekt: 'endentscheid',
+  rmZwischen: 'offen',
   rmVerfahren: 'ordentlich_vereinfacht',
   rmVorinstanz: 'erstinstanz',
   rmFamilienSummarsache: false,
 };
+
+/** Antworten auf «Was gilt vor Bundesgericht?» (Art. 90/92/93 BGG); `nur`
+ *  beschränkt eine Antwort auf die Anfechtungsobjekte, bei denen es sie gibt. */
+export const RM_ZWISCHEN: { code: RmZwischen; label: string; nur?: RmObjekt[] }[] = [
+  { code: 'offen', label: 'noch nicht geklärt' },
+  { code: 'zustaendigkeit', label: 'Entscheid über die Zuständigkeit (Art. 92 BGG)', nur: ['zwischenentscheid'] },
+  { code: 'ausstand', label: 'Entscheid über ein Ausstandsbegehren (Art. 92 BGG)', nur: ['zwischenentscheid'] },
+  { code: 'endentscheid', label: 'der letzte kantonale Entscheid schliesst das Verfahren ab (Art. 90 BGG)', nur: ['zwischenentscheid', 'vorsorgliche_massnahme'] },
+  { code: 'nachteil', label: 'nicht wieder gutzumachender Nachteil droht (Art. 93 Abs. 1 lit. a BGG)' },
+  { code: 'ersparnis', label: 'Gutheissung führt sofort zum Endentscheid und erspart bedeutenden Aufwand (lit. b)' },
+  { code: 'keine', label: 'nichts davon' },
+];

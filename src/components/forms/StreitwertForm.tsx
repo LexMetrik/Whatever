@@ -113,6 +113,8 @@ export function StreitwertForm() {
     }
   }, [begehren, ausschliessend, widerklageRoh, wkSchliesstAus, teilklage]);
 
+  const widerklage = zahl(widerklageRoh);
+
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
     title: 'Streitwert (Art. 91–94a ZPO)',
@@ -279,8 +281,10 @@ export function StreitwertForm() {
                   value={gebiet} onSelect={setGebiet} />
               </div>
             </div>
-            {streitwertGrenzwerte(ergebnis.streitwertVerfahrenCHF, gebiet).map((g) => (
-              <div key={g.regime} className="lc-tile space-y-1">
+            {streitwertGrenzwerte(ergebnis.streitwertVerfahrenCHF, gebiet, widerklage !== undefined
+              ? { hauptklageCHF: ergebnis.hauptklageCHF, widerklageCHF: widerklage, schliesstAus: wkSchliesstAus }
+              : undefined).map((g) => (
+              <div key={g.titel} className="lc-tile space-y-1">
                 <p className="text-body-s font-medium text-ink-900">{g.titel}</p>
                 <p className="text-body-s text-ink-700 leading-relaxed">{g.aussage}</p>
                 {g.selbstPruefen.length > 0 && (

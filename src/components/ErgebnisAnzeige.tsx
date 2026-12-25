@@ -20,6 +20,8 @@ const STATUS_CONFIG: Record<BerechnungsStatus, { label: string; cls: string; ver
   nichtig:       { label: 'NICHTIG',       cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
   kein_anspruch: { label: 'Kein Anspruch', cls: 'lc-badge lc-badge-warn',   verdikt: 'text-warn-700' },
   unzulaessig:   { label: 'Unzulässig',    cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
+  bedingt:       { label: 'Bedingt',       cls: 'lc-badge lc-badge-warn',   verdikt: 'text-ink-900',
+                   hint: 'Das Ergebnis hängt von einer Voraussetzung ab, die hier nicht geklärt ist – siehe Hinweise.' },
   ktg_regime:    { label: 'KTG-Regime',    cls: 'lc-chip',                  verdikt: 'text-ink-900' },
 };
 

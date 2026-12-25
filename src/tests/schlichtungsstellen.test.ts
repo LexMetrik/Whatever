@@ -18,7 +18,8 @@ describe('Schlichtungsstellen — Vollständigkeit & Integrität', () => {
       // Recherche-Stand 5.6.2026 festgenagelt. TI seit 12.6.2026 (Miete-
       // Località-Vollerhebung, Dossier §51).
       expect(e.stand, k).toBe(k === 'TI' ? '12.6.2026'
-        : ['VD', 'SO', 'NE', 'VS', 'FR', 'GR', 'SZ', 'AG', 'SG', 'TG'].includes(k) ? '11.6.2026' : '5.6.2026');
+        : k === 'FR' ? '25.12.2026' // deklariert: Bezirksgericht statt Friedensgericht (Art. 60 LJ FR)
+        : ['VD', 'SO', 'NE', 'VS', 'GR', 'SZ', 'AG', 'SG', 'TG'].includes(k) ? '11.6.2026' : '5.6.2026');
       expect(['zentral', 'liste', 'verzeichnis']).toContain(e.ordentlich.modus);
     }
   });
