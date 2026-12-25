@@ -10,6 +10,10 @@
 import type { KantonCode, KantonalerTarif } from './typen';
 import { GK_HINWEIS, VS_VERDOPPELUNG } from './hinweistexte';
 import { AG_ERHOEHUNG, BL_ERHOEHUNG, BS_ERHOEHUNG, NW_ERHOEHUNG, TG_ERHOEHUNG, ZG_ERHOEHUNG } from './hinweistexte-deutschschweiz';
+import {
+  FR_ERHOEHUNG, FR_GRENZBETRAG, FR_MIETE, GE_ERHOEHUNG, GE_FAMILIE, GE_KOSTENLOS, JU_ERHOEHUNG, JU_PUNKTWERT, NE_ERHOEHUNG, NE_FAMILIE, NE_MIETE,
+  TI_ABWEICHUNG, TI_EINZIGE_INSTANZ, TI_SCHEIDUNG, VD_ARBEIT, VD_ERHOEHUNG, VD_FAMILIE,
+} from './hinweistexte-romandie';
 import type { StreitwertFaktor } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
@@ -193,14 +197,28 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
       { grenzeChf: INF, minChf: 60000, maxProzent: 1.2 },
     ] },
   },
+  // Am Wortlaut gelesen 25.12.2026 (RV-22): Art. 21 JR überlässt die Stufen dem Kantonsgericht; dessen Tarif steht
+  // als SGF 130.16 in der Gesetzessammlung. Vorher ein Rahmen 100–500 000 für jeden Streitwert (Art. 20 JR).
   FR: {
-    kanton: 'FR', erlassName: 'Règlement sur la justice (RJ)', erlassNr: 'RSF 130.11',
-    artikel: 'Art. 20/21', stand: '1.12.2025', kriterien: ['Streitwert', 'Komplexität des Verfahrens', 'wirtschaftliche Lage der kostenpflichtigen Partei'],
-    kriterienNorm: 'Art. 11 Abs. 2 RJ',
-    verifiziert: 'doppelt',
-    quelleUrl: 'https://bdlf.fr.ch/app/fr/texts_of_law/130.11',
-    hinweis: 'Einheitlicher Rahmen unabhängig vom Streitwert; bei Schwierigkeit/sehr hohem Streitwert auf das Doppelte (max CHF 1 Mio).',
-    regel: { typ: 'rahmen', vonChf: 100, bisChf: 500000 },
+    kanton: 'FR', erlassName: 'Tarif des Kantonsgerichts der Gerichtsgebühren für vermögensrechtliche Streitigkeiten', erlassNr: 'SGF 130.16',
+    artikel: 'Art. 2', stand: '1.2.2016', kriterien: ['Streitwert', 'Komplexität des Verfahrens', 'wirtschaftliche Lage der kostenpflichtigen Partei'],
+    kriterienNorm: 'Art. 11 Abs. 2 Justizreglement, SGF 130.11',
+    verifiziert: 'recherche',
+    quelleUrl: 'https://bdlf.fr.ch/app/de/texts_of_law/130.16',
+    hinweis: `Gilt vor dem Zivilgericht und vor dessen Präsidentin oder Präsident (Art. 20, 21 und 23 des Justizreglements, SGF 130.11). ${FR_GRENZBETRAG} ${FR_ERHOEHUNG} ${FR_MIETE}`,
+    regel: { typ: 'staffel_rahmen', baender: [ // Art. 2 Abs. 1 lit. a–k
+      { grenzeChf: 1000, minChf: 100, maxChf: 500 },
+      { grenzeChf: 5000, minChf: 100, maxChf: 1000 },
+      { grenzeChf: 10000, minChf: 500, maxChf: 2500 },
+      { grenzeChf: 30000, minChf: 1000, maxChf: 5000 },
+      { grenzeChf: 100000, minChf: 2500, maxChf: 20000 },
+      { grenzeChf: 200000, minChf: 5000, maxChf: 30000 },
+      { grenzeChf: 500000, minChf: 10000, maxChf: 40000 },
+      { grenzeChf: 1000000, minChf: 20000, maxChf: 50000 },
+      { grenzeChf: 5000000, minChf: 30000, maxChf: 250000 },
+      { grenzeChf: 10000000, minChf: 50000, maxChf: 400000 },
+      { grenzeChf: INF, minChf: 100000, maxChf: 500000 },
+    ] },
   },
   SO: {
     kanton: 'SO', erlassName: 'Gebührentarif (GT)', erlassNr: 'BGS 615.11',
@@ -337,12 +355,13 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
   },
   TI: {
     kanton: 'TI', erlassName: 'Legge sulla tariffa giudiziaria (LTG)', erlassNr: 'RL 178.200',
-    artikel: 'Art. 7', stand: '10.2.2015', kriterien: ['Streitwert', 'Natur der Sache', 'Komplexität'],
+    artikel: 'Art. 7 (bis 5000 Art. 6)', stand: '10.2.2015', kriterien: ['Streitwert', 'Natur der Sache', 'Komplexität'],
     kriterienNorm: 'Art. 2 LTG',
     verifiziert: 'doppelt',
     quelleUrl: 'https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/137',
-    hinweis: 'Rahmen je Band; >10 Mio: CHF 75 000 bis 1 % des Streitwerts.',
+    hinweis: `Bis 5000 Streitwert entscheidet der Friedensrichter (Art. 31 Abs. 1 LOG, RL 177.100): 50–300 (Art. 6). Über Dienstbarkeiten und gesetzliche Pfandrechte entscheidet auch dort der Pretore; dann gilt 500–4000. Über 10 000 000 Streitwert: 75 000 bis 1 % des Streitwerts. ${TI_SCHEIDUNG} ${TI_EINZIGE_INSTANZ} ${TI_ABWEICHUNG}`,
     regel: { typ: 'staffel_rahmen', baender: [
+      { grenzeChf: 5000, minChf: 50, maxChf: 300 }, // Art. 6: Friedensrichter (Art. 31, 37 LOG)
       { grenzeChf: 30000, minChf: 500, maxChf: 4000 },
       { grenzeChf: 50000, minChf: 2500, maxChf: 5000 },
       { grenzeChf: 100000, minChf: 3000, maxChf: 8000 },
@@ -360,11 +379,11 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     // Stand-/Link-Korrektur (QS-GP 2.7.2026): lexfind tolv/105539 zeigt die «version
     // passée» 1.9.2019; geltend ist die BLV-Konsolidierung «en vigueur dès le
     // 01.01.2025». Art.-18-Werte sind in dieser Fassung UNVERÄNDERT (kein Rechenfehler).
-    artikel: 'Art. 18 (i.V.m. Art. 17)', stand: '1.1.2025', kriterien: ['Streitwert', 'Natur der Sache', 'Umfang', 'Schwierigkeit'],
+    artikel: 'Art. 18', stand: '1.1.2025', kriterien: ['Streitwert', 'Natur der Sache', 'Umfang', 'Schwierigkeit'],
     kriterienNorm: 'Art. 4 TFJC',
     verifiziert: 'doppelt',
     quelleUrl: 'https://prestations.vd.ch/pub/blv-publication/actes/consolide/270.11.5',
-    hinweis: 'Feste Beträge je Streitwert-Stufe; über CHF 500 000: CHF 15 500 + 1,5 % des Überschusses (max CHF 300 000).',
+    hinweis: `Feste Beträge je Streitwertstufe; über 500 000: 15 500 plus 1,5 % des Betrags über 500 000, höchstens 300 000. Ist kein begründetes Urteil nötig, wird die Gebühr herabgesetzt (Art. 22). ${VD_ARBEIT} ${VD_FAMILIE} ${VD_ERHOEHUNG}`,
     regel: { typ: 'staffel_sockel_prozent', baender: [
       { bisChf: 30000, sockelChf: 3750, abChf: 0, prozent: 0 },
       { bisChf: 100000, sockelChf: 7000, abChf: 30000, prozent: 0 },
@@ -398,7 +417,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 6 LTFrais (i.V.m. Art. 12)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://rsn.ne.ch/DATA/program/books/RSN2024/20245/htm/164.1.htm',
-    hinweis: 'Gemischt: fix bis 10 000; 10–30k = 13 % des Streitwerts; 30–100k = 4000 + 3 % über 30 000; 100k–1 Mio = 6500 + 3 % über 100 000; >1 Mio = 4 % (max CHF 300 000). Auf den nächsttieferen Zehner abgerundet (Art. 12 al. 1).',
+    hinweis: `Bis 10 000 feste Beträge; bis 30 000: 13 % des Streitwerts; bis 100 000: 4000 plus 3 % des Betrags über 30 000; bis 1 000 000: 6500 plus 3 % des Betrags über 100 000; darüber 4 %, höchstens 300 000. Auf den nächsttieferen Zehner abgerundet (Art. 12 Abs. 1). ${NE_MIETE} ${NE_FAMILIE} ${NE_ERHOEHUNG}`,
     // RV-21: Art. 12 al. 1 Schlusssatz «L'émolument est arrondi à la dizaine inférieure».
     regel: { typ: 'staffel_sockel_prozent', ergebnisRundung: { schrittChf: 10, richtung: 'ab' }, baender: [
       { bisChf: 2000, sockelChf: 500, abChf: 0, prozent: 0 },
@@ -417,7 +436,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 5 RTFMC',
     verifiziert: 'doppelt',
     quelleUrl: 'https://silgeneve.ch/legis/data/rsg_e1_05p10.htm',
-    hinweis: 'Rahmen je Band.',
+    hinweis: `${GE_KOSTENLOS} ${GE_FAMILIE} ${GE_ERHOEHUNG}`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 10000, minChf: 200, maxChf: 2000 },
       { grenzeChf: 30000, minChf: 1000, maxChf: 3000 },
@@ -433,7 +452,7 @@ export const GERICHTSKOSTEN: Record<KantonCode, KantonalerTarif> = {
     kriterienNorm: 'Art. 4 Abs. 2 Décret (RSJU 176.511)',
     verifiziert: 'doppelt',
     quelleUrl: 'https://rsju.jura.ch/fr/viewdocument.html?idn=20021&id=34172&download=1',
-    hinweis: 'Rahmen je Band.',
+    hinweis: `${JU_PUNKTWERT} Entscheidet die Zivilkammer des Kantonsgerichts als einzige Instanz, gelten 150 % (Art. 19 Abs. 4). ${JU_ERHOEHUNG}`,
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 3000, minChf: 168, maxChf: 1050 },
       { grenzeChf: 10000, minChf: 630, maxChf: 5250 },

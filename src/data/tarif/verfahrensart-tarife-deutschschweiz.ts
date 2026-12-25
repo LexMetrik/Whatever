@@ -36,29 +36,29 @@ import {
 
 const INF = Infinity;
 type Staffel = Extract<Rahmenregel, { typ: 'staffel_rahmen' }>;
-const baender = (t: KantonalerTarif): Staffel['baender'] => (rahmenregel(t) as Staffel).baender;
+export const baender = (t: KantonalerTarif): Staffel['baender'] => (rahmenregel(t) as Staffel).baender;
 const basisHinweis = (kanton: KantonCode, nv: boolean): string => (nv ? GERICHTSKOSTEN_NV : GERICHTSKOSTEN)[kanton].hinweis ?? '';
 
 /** Basistarif unverändert, nur der Hinweis ergänzt (mit und ohne Vermögensinteresse). */
-const nurHinweis = (v: string, nv: string): BasisPaar => ({ vermoegensrechtlich: { hinweis: v }, nichtVermoegensrechtlich: { hinweis: nv } });
+export const nurHinweis = (v: string, nv: string): BasisPaar => ({ vermoegensrechtlich: { hinweis: v }, nichtVermoegensrechtlich: { hinweis: nv } });
 /** Anteil am Honorar des Basistarifs (Faktor in modifikatoren.ts), gleich mit und ohne Vermögensinteresse. */
 const anteilHonorar = (hinweis: string, anteilNorm: string, anteilVon?: string): BasisPaar => ({ vermoegensrechtlich: { hinweis, anteilNorm, anteilVon }, nichtVermoegensrechtlich: { hinweis, anteilNorm, anteilVon } });
 /** Gerichtsgebühr nach eigener Norm; Erlass und Kriterien aus dem Basistarif. */
-const gebuehr = (kanton: KantonCode, artikel: { v: string; nv: string }, regel: { v: TarifRegel; nv: TarifRegel }, hinweis: (nv: boolean) => string, vermerk?: Vermerk): TarifPaar => ({
+export const gebuehr = (kanton: KantonCode, artikel: { v: string; nv: string }, regel: { v: TarifRegel; nv: TarifRegel }, hinweis: (nv: boolean) => string, vermerk?: Vermerk): TarifPaar => ({
   vermoegensrechtlich: tarif(GERICHTSKOSTEN[kanton], artikel.v, regel.v, hinweis(false)),
   nichtVermoegensrechtlich: tarif(GERICHTSKOSTEN_NV[kanton], artikel.nv, regel.nv, hinweis(true)),
   ...(vermerk ? { vermerk } : {}),
 });
-const beide = <T>(x: T): { v: T; nv: T } => ({ v: x, nv: x });
-const jeVorinstanz = (f: (vf: Verfahren) => EigenerTarif): EigeneTarife['rechtsmittel'] =>
+export const beide = <T>(x: T): { v: T; nv: T } => ({ v: x, nv: x });
+export const jeVorinstanz = (f: (vf: Verfahren) => EigenerTarif): EigeneTarife['rechtsmittel'] =>
   ({ ordentlich: f('ordentlich'), vereinfacht: f('vereinfacht'), summarisch: f('summarisch') });
-/** Rahmen zum Streitwert als Text. */
-const rahmenBei = (r: Rahmenregel, sw: number): string => {
+/** Betrag oder Rahmen zum Streitwert als Text. */
+export const rahmenBei = (r: TarifRegel, sw: number): string => {
   const e = auswertenTarif(r, sw);
-  return e.deterministisch ? '' : `${zahlText(e.vonChf!)}–${zahlText(e.bisChf!)}`;
+  return e.deterministisch ? zahlText(e.betragChf) : `${zahlText(e.vonChf!)}–${zahlText(e.bisChf!)}`;
 };
 /** Vermerk, wo für Berufung und Beschwerde verschiedene Ansätze gelten: mit den Beträgen zum Streitwert. */
-const beideVermerk = (kanton: KantonCode, posten: string, norm: string, berufung: Rahmenregel, beschwerde: Rahmenregel): Vermerk =>
+export const beideVermerk = (kanton: KantonCode, posten: string, norm: string, berufung: TarifRegel, beschwerde: TarifRegel): Vermerk =>
   (sw) => satz(huelleVermerk(kanton, posten, norm), sw > 0 && `Bei diesem Streitwert: Berufung ${rahmenBei(berufung, sw)}, Beschwerde ${rahmenBei(beschwerde, sw)}.`);
 
 // ─── Zürich: GebV OG (LS 211.11), AnwGebV (LS 215.3) ────────────────────────

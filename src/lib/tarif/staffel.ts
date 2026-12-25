@@ -171,6 +171,11 @@ export type TarifRegel =
    *  Ober- bzw. Untergrenze (z. B. `formel_extern`): keine Scheinzahl für die
    *  betroffene Seite (§8). Deckel je Teil: in der Teilregel selbst. */
   | ({ typ: 'summe'; teile: { etikett: string; regel: TarifRegel }[]; minChf?: number; maxChf?: number } & Pick<RundungsOptionen, 'ergebnisRundung'>)
+  /** Tiefste Unter- bis höchste Obergrenze zweier Teilregeln, in ganzen Franken (RV-22, Opt-in). Für Beträge, die
+   *  je für sich gerechnet sind: zwei Ansätze kommen in Frage, und der Rechner weiss nicht, welcher gilt (VD Berufung
+   *  oder Beschwerde), oder die Norm nennt zwei Anteile derselben Formel (GE Art. 88 RTFMC). Fehlt einem Teil eine
+   *  Grenze, fehlt sie auch hier (§8). */
+  | { typ: 'huelle'; teile: [TarifRegel, TarifRegel] }
   /** Tarif hängt von extern bestimmten Faktoren ab (nicht berechenbar). */
   | { typ: 'formel_extern'; hinweis: string };
 
@@ -594,6 +599,15 @@ function werteAus(regel: TarifRegel, basisChf: number, fenster?: Fenster): Tarif
 
     case 'summe':
       return ausSumme(regel, basisChf, fenster);
+
+    case 'huelle': {
+      const teile = regel.teile.map((t) => auswertenTarif(t, basisChf));
+      const seite = (wert: (e: Extract<TarifErgebnis, { deterministisch: false }>) => number | undefined, wahl: typeof Math.min) => {
+        const x = teile.map((t) => (t.deterministisch ? t.betragChf : wert(t)));
+        return x.some((v) => v === undefined) ? undefined : Math.round(wahl(...(x as number[])));
+      };
+      return { deterministisch: false, vonChf: seite((t) => t.vonChf, Math.min), bisChf: seite((t) => t.bisChf, Math.max), hinweis: 'Gebührenrahmen aus zwei Ansätzen; Festsetzung im Ermessen der Behörde.' };
+    }
 
     case 'formel_extern':
       return { deterministisch: false, hinweis: regel.hinweis };

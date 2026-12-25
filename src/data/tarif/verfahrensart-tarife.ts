@@ -66,6 +66,8 @@ export interface EigenerTarif {
   /** Vermerke zu Posten, die beim Basistarif bleiben. */
   vermerkGerichtskosten?: Vermerk;
   vermerkParteientschaedigung?: Vermerk;
+  /** Der Kanton verzichtet auf Gerichtskosten (Art. 116 ZPO) oder spricht keine Parteientschädigung: Norm und Grund. */
+  kostenlos?: { gerichtskosten?: Vermerk; parteientschaedigung?: string };
   /** Vermerke auch in der Hinweisliste der Karte: Sie nennen Beträge, die neben dem ausgewiesenen Rahmen gelten können. */
   vermerkAufKarte?: true;
 }
@@ -74,6 +76,8 @@ export interface EigeneTarife {
   erstinstanz: JeVerfahren;
   /** Schlüssel = Verfahrensart der VORINSTANZ (die Normen verweisen auf deren Rahmen). */
   rechtsmittel: JeVerfahren;
+  /** Eigene Ansätze in Arbeits- und Mietsachen. Ein Posten, der hier fehlt, kommt aus den Einträgen oben. */
+  jeMaterie?: Partial<Record<'arbeit' | 'miete_pacht', { erstinstanz: JeVerfahren; rechtsmittel: JeVerfahren }>>;
   /** Handelsgericht (Art. 6 ZPO); fehlt er, gilt dort der ordentliche Tarif erster Instanz. */
   handelsgericht?: EigenerTarif;
 }
