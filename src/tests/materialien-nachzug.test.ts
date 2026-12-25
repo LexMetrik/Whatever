@@ -338,6 +338,10 @@ describe('nachzug — Reihenfolge und Fehlerpfade', () => {
       expect(w.aufrufe[1]).toBe('materialien:snapshot --datum=2026-10-12 --quelle=estv-mwst --budget-minuten=228');
       expect(e).toMatchObject({ status: 'anfuegung', offen: ['ESTV-MWST-INFO-08'], widerspruch: [] });
     });
+    it('gleich langer, aber anderer Rest landet (sonst lüde der nächste Lauf das Geladene erneut)', () => {
+      const e = nachzug('2026-10-12', null, attrappe({ head: HEAD_OFFEN, angehaengt: lauf('estv-mwst', ['ESTV-MWST-INFO-08', 'ESTV-MWST-INFO-11']) + '\n' }));
+      expect(e).toMatchObject({ status: 'anfuegung', offen: ['ESTV-MWST-INFO-08', 'ESTV-MWST-INFO-11'] });
+    });
     it('Fortsetzung ohne Fortschritt ⇒ verworfen; Quelle blind ⇒ kein Abruf', () => {
       const w = attrappe({ head: HEAD_OFFEN, angehaengt: lauf('estv-mwst', ['ESTV-MWST-INFO-07', 'ESTV-MWST-INFO-08']) + '\n' });
       const e = nachzug('2026-10-12', null, w);
@@ -751,7 +755,8 @@ case "$*" in *'labels=alarm:materialien-nachzug-netz&'*) echo 17 ;; *'labels=ala
       return /\b(success|failure|cancelled)\(\)/.test(ausdruck) ? wert : job === 'success' && wert;
     };
     const ROT = 'Bei Rot — Rot-Zettel', GRUEN = 'Grün mit echtem Ergebnis';
-    it('Rot-Zettel entsteht bei jedem roten Lauf', () => {
+    it('Rot-Zettel entsteht bei jedem roten oder abgebrochenen Lauf', () => {
+      expect(schritt(yml, ROT)).toContain('if: (failure() || cancelled()) && !inputs.trockenlauf\n');
       expect(laeuft(ROT, { job: 'failure' })).toBe(true);
       expect(laeuft(ROT, { job: 'success' })).toBe(false);
       expect(laeuft(ROT, { job: 'failure', trockenlauf: true })).toBe(false);

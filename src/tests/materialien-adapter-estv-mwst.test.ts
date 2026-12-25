@@ -397,6 +397,14 @@ describe('crawleEstvMwst — Portionen', () => {
     expect(alle.offen).toHaveLength(48);
     expect(s.abrufe).toHaveLength(2 + 5 * 4);
   });
+  it('Programmfehler geht einer gleichzeitigen Störung derselben Publikation vor', async () => {
+    const s = server();
+    const f = (u: string) => (/publicationId=1002&componentId=10021$/.test(u) ? Promise.resolve(new Response('', { status: 404 }))
+      : /publicationId=1002&componentId=10022$/.test(u) ? Promise.resolve({ ok: true, headers: null }) : s.fetchImpl(u));
+    const defekt: string[] = [], gestoert: string[] = [];
+    await crawle({ ...s, fetchImpl: f as unknown as typeof fetch }, { defekt: (id) => defekt.push(id), gestoert: (id) => gestoert.push(id) });
+    expect([defekt, gestoert]).toEqual([['ESTV-MWST-INFO-02'], []]);
+  });
   it('istStoerung: Netz, HTTP-Status und Umbau ja; Schlüssel-Kollision und Programmfehler nein', () => {
     expect(istStoerung(new DOMException('x', 'TimeoutError'))).toBe(true);
     for (const m of [
@@ -421,6 +429,10 @@ describe('crawleEstvMwst — Portionen', () => {
     expect(bereich).toHaveLength(21);
     const alle = new Set([...ALLE_MI, ...Array.from({ length: 27 }, (_, i) => `ESTV-MWST-BRANCHEN-INFO-${String(i + 1).padStart(2, '0')}`)]);
     await expect(inventar({ tocTot: alle }, [])).rejects.toThrow(/HTTP 503/);
+    // Verstreute Störungen zählen nicht zusammen: keine Menü-Probe, jede mit vier Versuchen.
+    const verstreut = server({ tocTot: new Set(['02', '04', '06', '08', '11', '13', '15'].map((n) => `ESTV-MWST-INFO-${n}`)) });
+    await inventarEstvMwst({ abgerufen: '2026-12-25', fetchImpl: verstreut.fetchImpl, delayMs: 0, warte: async () => {} }, () => {});
+    expect(verstreut.abrufe).toHaveLength(2 + 41 + 7 * 4);
     const s = server(), g2: string[] = [];
     await expect(inventarEstvMwst({ abgerufen: '2026-12-25', fetchImpl: faelltAus(s, 3).fetchImpl, delayMs: 0, warte: async () => {} }, (id) => g2.push(id))).rejects.toThrow(/HTTP 503/);
     expect(g2).toHaveLength(4);
