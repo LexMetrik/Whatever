@@ -37,6 +37,8 @@ export const BE_ERHOEHUNG = 'In besonders umfangreichen und zeitraubenden Gesch�
 /** SZ § 3 Abs. 3 GebO und § 16 GebT: gelten für jeden Rahmen des Erlasses. */
 export const SZ_GEBUEHR_ZUSCHLAG = 'Erfordert eine Amtshandlung so grossen Aufwand, dass der Höchstansatz dazu in einem offensichtlichen Missverhältnis steht, darf er ausnahmsweise um bis zu 50 % überschritten werden (§ 3 Abs. 3).';
 export const SZ_HONORAR_ZUSCHLAG = 'Beansprucht das Verfahren aussergewöhnlich viel Arbeit oder muss die Anwältin oder der Anwalt an besonders zeitraubenden Beweiserhebungen oder vor einer Instanz an mehreren Verhandlungen teilnehmen, dürfen die Höchstansätze um bis zu 100 % überschritten werden (§ 16 Abs. 1); bei einem offenbaren Missverhältnis dürfen die Mindestansätze unterschritten werden (§ 16 Abs. 2).';
+/** SZ § 2 Abs. 2 GebT (SRSZ 280.411, Blatt 1.1.2015, gelesen am 25.12.2026): gilt für jedes Honorar des Erlasses (RV-112). */
+export const SZ_HONORAR_MWST = 'Wird die Vergütung pauschal zugesprochen, gilt die Mehrwertsteuer als darin enthalten. Bemisst das Gericht das Honorar dagegen nach dem zeitlichen Aufwand, ist sie zusätzlich geschuldet (§ 2 Abs. 2).';
 const SZ_GERICHT = `Rahmen ohne Streitwertstufen, bemessen nach Bedeutung der Sache und Zeitaufwand, höchstens 180 je Stunde (§ 3 Abs. 2). 100–100 000 gilt vor dem Bezirksgericht (§ 33 Ziff. 6). Entscheidet der Einzelrichter, gilt 100–50 000 (§ 33 Ziff. 4); er ist zuständig für Familien- und Partnerschaftssachen, für Miet-, Arbeits- und Konsumentensachen sowie für vereinfachte und summarische Verfahren (§ 31 Abs. 2 JG, SRSZ 231.110). ${SZ_GEBUEHR_ZUSCHLAG}`;
 
 /** VS Art. 13 Abs. 3 LTar: gilt für jeden Rahmen der Gerichtsgebühr. */
@@ -69,8 +71,8 @@ const GR_HONORAR = 'Das Gericht setzt die Parteientschädigung nach Ermessen fes
 /** Honorar erster Instanz: v = nach Streitwert, nv = ohne Vermögensinteresse. */
 export const PE_HINWEIS = {
   SZ: {
-    v: `Unter 2000 Streitwert in der Regel nach Zeitaufwand, 180–220 je Stunde, höchstens 1500 (§ 8 Abs. 1); über 1 000 000 sind es 1–3,5 % des Streitwerts. Unabhängig vom Streitwert: ${SZ_EHE} ${SZ_HONORAR_ZUSCHLAG}`,
-    nv: `${SZ_EHE} Für die übrigen Streitigkeiten ohne bestimmten Streitwert nennt der Tarif keinen Ansatz; dort wird die Vergütung frei bestimmt (§ 9 Abs. 2). ${SZ_HONORAR_ZUSCHLAG}`,
+    v: `Unter 2000 Streitwert in der Regel nach Zeitaufwand, 180–220 je Stunde, höchstens 1500 (§ 8 Abs. 1); über 1 000 000 sind es 1–3,5 % des Streitwerts. Unabhängig vom Streitwert: ${SZ_EHE} ${SZ_HONORAR_MWST} ${SZ_HONORAR_ZUSCHLAG}`,
+    nv: `${SZ_EHE} Für die übrigen Streitigkeiten ohne bestimmten Streitwert nennt der Tarif keinen Ansatz; dort wird die Vergütung frei bestimmt (§ 9 Abs. 2). ${SZ_HONORAR_MWST} ${SZ_HONORAR_ZUSCHLAG}`,
   },
   SG: {
     v: `Mittleres Honorar aus einem festen Betrag und einem Prozentsatz des ganzen Streitwerts; je nach Umständen bis zu 50 % tiefer oder höher (Art. 17). Vor Handelsgericht und vor Kantonsgericht als erster Instanz 20 % mehr (Art. 15). ${SG_FAMILIE}`,

@@ -190,10 +190,11 @@ const round2 = (x: number) => Math.round(x * 100) / 100;
 // Geteilte Formatter-Heimat (lib/format, H-9) statt Lokal-Duplikat — byte-gleich.
 const chf = chfGanz;
 
-/** Rechenweg mit Ergebnisrundung (RV-21, NE): bis zu vier Dezimalen, sonst stünde
- *  379.98 als 380 da und die Abrundung wäre nicht nachrechenbar. */
+/** Rechenweg mit Ergebnisrundung (RV-21, NE): bis zu acht Dezimalen, sonst stünde
+ *  379.98 als 380 da und die Abrundung wäre nicht nachrechenbar. Vier genügen nicht:
+ *  13 % von 22 999.9999 sind 2989.999987 und stünden als 2990 da (RV-124). */
 const chfGenau = (n: number): string =>
-  `CHF ${n.toLocaleString('de-CH', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 4 })}`;
+  `CHF ${n.toLocaleString('de-CH', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 8 })}`;
 
 const pruefeBasis = (basisChf: number): void => {
   if (!Number.isFinite(basisChf) || basisChf < 0) {
@@ -254,6 +255,10 @@ const runde = (x: number, r: Rundung, vorRappen: boolean): number => {
   else n = Math.round(q);
   return round2(n * r.schrittChf);
 };
+
+/** Grösster ganzer Franken, der eine Prozentgrenze nicht übersteigt (RV-124): «höchstens 22 %» von 1503
+ *  sind 330.66, also 330. Die Toleranz fängt nur Gleitkomma-Reste auf (539.9999999999999 bleibt 540). */
+const ganzeFrankenBis = (x: number): number => Math.floor(x + Math.max(VIELFACHES_TOL, x * 4 * Number.EPSILON));
 
 const rundungWort = (r: Rundung): string =>
   r.richtung === 'auf' ? 'aufgerundet' : r.richtung === 'ab' ? 'abgerundet' : 'gerundet';
@@ -526,17 +531,20 @@ function werteAus(regel: TarifRegel, basisChf: number, fenster?: Fenster): Tarif
       }
       // Grenze fest (minChf/maxChf) ODER prozentual (minProzent/maxProzent ×
       // Streitwert, optional mit Sockel/Deckel). `null`/undefined = keine Grenze.
-      const seite = (fest: number | null | undefined, pct: number | undefined): number | undefined => {
+      // Eine prozentuale Obergrenze wird abgerundet, sonst überstiege sie «höchstens %» (RV-124).
+      const seite = (fest: number | null | undefined, pct: number | undefined, ganz: (x: number) => number): number | undefined => {
         if (fest != null) return fest;
         if (pct == null) return undefined;
-        let v = Math.round((basisChf * pct) / 100);
+        let v = ganz((basisChf * pct) / 100);
         if (b.mindestChf != null) v = Math.max(v, b.mindestChf);
         if (b.hoechstChf != null) v = Math.min(v, b.hoechstChf);
         return v;
       };
-      let von = seite(b.minChf, b.minProzent);
-      let bis = seite(b.maxChf, b.maxProzent);
-      if (bis !== undefined && b.maxZuschlagProzent !== undefined) bis += Math.round((basisChf * b.maxZuschlagProzent) / 100);
+      let von = seite(b.minChf, b.minProzent, Math.round);
+      let bis = seite(b.maxChf, b.maxProzent, ganzeFrankenBis);
+      // Gleicher Satz für beide Grenzen (TI über 5 Mio): Die gerundete Untergrenze darf nicht über der Obergrenze liegen.
+      if (b.minProzent != null && b.maxProzent != null && von !== undefined && bis !== undefined) von = Math.min(von, bis);
+      if (bis !== undefined && b.maxZuschlagProzent !== undefined) bis += ganzeFrankenBis((basisChf * b.maxZuschlagProzent) / 100);
       // RL-27 (Opt-in): Streitwertfaktor auf die Grenzen des gewählten Bands.
       let faktorSatz: string | undefined;
       if (regel.streitwertFaktor) {
