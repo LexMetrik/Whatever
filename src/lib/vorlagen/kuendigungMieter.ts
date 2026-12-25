@@ -1,7 +1,7 @@
 // Dossier: bibliothek/recherche/kuendigungs-masken.md
 import type { VorlageSchema, Antworten } from './engine';
 import { assemble } from './engine';
-import { berechneMietkuendigung } from '../mietrecht';
+import { berechneMietkuendigung, istWohnOderGeschaeftsraum } from '../mietrecht';
 import type { MietErgebnis, Mietobjekt, TerminQuelle } from '../../types/mietrecht';
 import type { Kanton } from '../../types/legal';
 import {
@@ -60,9 +60,18 @@ export const KM_DEFAULTS: KmAntworten = {
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
+/** Art. 266e OR: Zimmer und Einstellplatz enden nur auf einen Mietmonat → Mietbeginn nötig. */
+export const kmBrauchtMietbeginn = (a: KmAntworten) =>
+  a.terminQuelle === 'gesetzlich' || a.objekt === 'moebliertes_zimmer' || a.objekt === 'einstellplatz';
+
+/** Art. 266m OR fragt nach dem Gebrauch als Wohnung der Familie. In Geschäftsräumen
+ *  ist das möglich (BGE 137 III 208 E. 2.3), bei Einstellplätzen, Land oder beweglichen
+ *  Sachen nicht: Ein dort stehen gebliebenes Häkchen wirkt weder im Brief noch als Sperre. */
+export const kmFamilienwohnung = (a: KmAntworten) => a.familienwohnung && istWohnOderGeschaeftsraum(a.objekt);
+
 export function kmEngine(a: KmAntworten): MietErgebnis | null {
   if (!ISO.test(a.zugang) || a.kanton === '') return null;
-  if ((a.terminQuelle === 'gesetzlich' || a.objekt === 'moebliertes_zimmer') && !ISO.test(a.mietbeginn)) return null;
+  if (kmBrauchtMietbeginn(a) && !ISO.test(a.mietbeginn)) return null;
   if (a.terminQuelle === 'vertraglich_monate' && a.vertragsTermineMonate.length === 0) return null;
   try {
     return berechneMietkuendigung({
@@ -76,8 +85,8 @@ export function kmEngine(a: KmAntworten): MietErgebnis | null {
       dezemberAusgeschlossen: a.dezemberAusgeschlossen || undefined,
       mietbeginn: ISO.test(a.mietbeginn) ? a.mietbeginn : undefined,
       vereinbarteFristMonate: a.vereinbarteFristMonate ?? undefined,
-      familienwohnung: a.familienwohnung,
-      zustimmungEhegatte: a.familienwohnung ? a.zustimmungEhegatte : undefined,
+      familienwohnung: kmFamilienwohnung(a),
+      zustimmungEhegatte: kmFamilienwohnung(a) ? a.zustimmungEhegatte : undefined,
     });
   } catch {
     return null;
@@ -108,7 +117,7 @@ export function pruefeKmGates(a: KmAntworten, engine: MietErgebnis | null): KmGa
       + `nächstmöglichen Termin (${engine.endtermin}, Art. 266a Abs. 2 OR).`,
     );
   }
-  if (['wohnung', 'geschaeftsraum'].includes(a.objekt)) {
+  if (istWohnOderGeschaeftsraum(a.objekt)) {
     hinweise.push('Schriftform (Art. 266l Abs. 1 OR): den Brief eigenhändig unterschreiben — bei mehreren Mieter:innen unterschreiben ALLE.');
   }
   if (a.ausserterminlich) {
@@ -187,6 +196,7 @@ export function kmZusammenstellen(a: KmAntworten) {
   const mitmieter = a.mitmieter.map((m) => m.trim()).filter(Boolean);
   const antworten: Antworten = {
     ...a,
+    familienwohnung: kmFamilienwohnung(a),
     ...kdgBasisAbgeleitet(a),
     endterminFmt: !nichtig && engine?.endtermin ? engine.endtermin : '',
     mitmieterSatz: mitmieter.length > 0 ? ` Diese Kündigung erfolgt gemeinsam mit ${mitmieter.join(', ')}.` : '',

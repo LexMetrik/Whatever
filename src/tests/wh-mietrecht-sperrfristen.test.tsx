@@ -1,5 +1,5 @@
 // RECHTSLOGIK/warnhinweis-mietrecht-sperrfristen (25.12.2026): RV-06, RV-33, RV-40,
-// RV-41, RV-44, RV-68. Soll-Werte von Hand gerechnet, Rechenweg je Test.
+// RV-41, RV-44, RV-68; Nachzug RV-141 bis RV-148. Soll-Werte von Hand gerechnet, Rechenweg je Test.
 // Normen: OR (SR 220), Fassung 1.10.2026, AKN von Fedlex, abgerufen 25.12.2026,
 // https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -11,11 +11,14 @@ import { addDays, differenceInCalendarDays, endOfMonth, startOfMonth } from 'dat
 import { parseHTML } from 'linkedom';
 import { LocaleProvider } from '../components/locale';
 import { KuendigungSperrForm } from '../components/forms/KuendigungSperrForm';
+import { KombinierteAnsicht } from '../components/forms/KombinierteAnsicht';
 import { MietrechtForm } from '../components/forms/MietrechtForm';
 import { berechneAgKuendigungsSpiegel } from '../lib/fristenspiegel/agKuendigung';
 import { formatDatum, formatISO } from '../lib/datumsUtils';
 import { berechneMietkuendigung } from '../lib/mietrecht';
 import { berechneSperrfristen } from '../lib/sperrfristen';
+import { KM_DEFAULTS, kmZusammenstellen, pruefeKmGates, type KmAntworten } from '../lib/vorlagen/kuendigungMieter';
+import { dokumentAlsText } from '../lib/vorlagen/vorlagenText';
 import type { SperrfristenInput } from '../types/legal';
 import type { MietInput } from '../types/mietrecht';
 
@@ -63,24 +66,30 @@ describe('Mietrecht-Formular: verlassene Felder wirken nicht weiter (RV-06)', ()
   });
 });
 
-describe('Mietrecht: Schutz der Wohnung der Familie nur bei Wohnräumen (RV-33)', () => {
-  it('Art. 266n OR: Geschäftsraum ohne separate Zustellung ist nicht nichtig, Wohnung schon', () => {
-    const e = { partei: 'vermieter', amtlichesFormular: true, familienwohnung: true, separateZustellung: false } as const;
-    expect(berechneMietkuendigung(miete({ ...e, objekt: 'geschaeftsraum' })).status).toBe('ok');
-    expect(berechneMietkuendigung(miete({ ...e, objekt: 'wohnung' })).status).toBe('nichtig');
+describe('Mietrecht: Schutz der Wohnung der Familie (RV-33)', () => {
+  // Art. 266m/266n OR: «Dient die gemietete Sache als Wohnung der Familie». BGE 137 III 208
+  // E. 2.3: auch Geschäftsräume, in denen die Familie wohnt; Einstellplatz und Land nie.
+  it.each([['wohnung', 'nichtig'], ['geschaeftsraum', 'nichtig'], ['moebliertes_zimmer', 'nichtig'],
+    ['einstellplatz', 'ok'], ['unbewegliche_sache', 'ok']] as const)(
+    'Art. 266m/266n OR: %s als Familienwohnung angegeben, ohne Zustellung bzw. Zustimmung → %s', (objekt, status) => {
+      const e = { objekt, familienwohnung: true, mietbeginn: '2024-01-01', terminQuelle: 'gesetzlich' } as const;
+      expect(berechneMietkuendigung(miete({ ...e, partei: 'vermieter', amtlichesFormular: true, separateZustellung: false })).status).toBe(status);
+      expect(berechneMietkuendigung(miete({ ...e, partei: 'mieter', zustimmungEhegatte: false })).status).toBe(status);
+    });
+
+  it('Art. 266m OR: ein Geschäftsraum ohne Angabe zur Familie braucht keine Zustimmung', () => {
+    expect(berechneMietkuendigung(miete({ objekt: 'geschaeftsraum', zustimmungEhegatte: false })).status).toBe('ok');
   });
 
-  it('Art. 266m OR: Geschäftsraum ohne Zustimmung des Ehegatten ist nicht nichtig, Wohnung schon', () => {
-    const e = { familienwohnung: true, zustimmungEhegatte: false } as const;
-    expect(berechneMietkuendigung(miete({ ...e, objekt: 'geschaeftsraum' })).status).toBe('ok');
-    expect(berechneMietkuendigung(miete({ ...e, objekt: 'wohnung' })).status).toBe('nichtig');
-  });
-
-  it('Art. 266m/266n OR: das Formular fragt die Familienwohnung nur bei Wohnräumen ab', () => {
+  it('Art. 266m/266n OR: das Formular fragt bei Geschäftsräumen nach der Familie in den Räumen, bei Land gar nicht', () => {
     const q = '?a=ordentlich&q=jedes_monatsende&od=0&z=2025-01-10&k=AG&pa=mieter&fw=1&zu=0&o=';
-    expect(mietSeite(q + 'geschaeftsraum')).not.toContain('Familienwohnung (Sonderschutz');
-    expect(mietSeite(q + 'geschaeftsraum')).toContain('Das Mietverhältnis endet am 31.07.2025.');
+    expect(mietSeite(q + 'geschaeftsraum')).toContain('Die Familie wohnt auch in den Geschäftsräumen');
+    expect(mietSeite(q + 'geschaeftsraum')).toContain('Ausdrückliche Zustimmung des Ehegatten/Partners');
     expect(mietSeite(q + 'wohnung')).toContain('Familienwohnung (Sonderschutz');
+    const land = mietSeite(q + 'unbewegliche_sache');
+    expect(land).not.toContain('Sonderschutz');
+    expect(land).not.toContain('Ausdrückliche Zustimmung');
+    expect(land).toContain('Das Mietverhältnis endet am 30.04.2025.');
   });
 
   it('Art. 273a OR: bei Familienwohnung und Vermieterkündigung nennt der Rechenweg das Recht des Ehegatten (RV-41)', () => {
@@ -88,8 +97,151 @@ describe('Mietrecht: Schutz der Wohnung der Familie nur bei Wohnräumen (RV-33)'
     const mit = berechneMietkuendigung(miete({ ...e, familienwohnung: true }));
     expect(weg(mit)).toContain('Art. 273a OR');
     expect(mit.normverweise.map((n) => n.artikel)).toContain('Art. 273a OR');
+    expect(mit.rechenweg.at(-1)!.normen.map((n) => n.artikel)).toContain('Art. 273a OR');
     expect(weg(berechneMietkuendigung(miete(e)))).not.toContain('Art. 273a OR');
-    expect(weg(berechneMietkuendigung(miete({ ...e, objekt: 'geschaeftsraum', familienwohnung: true })))).not.toContain('Art. 273a OR');
+  });
+
+  // Vorlage Mieterkündigung: das Häkchen aus dem Wohnungs-Zweig darf bei anderen Sachen nicht wirken.
+  it('Art. 266m OR, Vorlage: bewegliche Sache ohne Zustimmungssatz und ohne Sperre, Geschäftsraum mit Familie gesperrt', () => {
+    const a = (over: Partial<KmAntworten>): KmAntworten => ({
+      ...KM_DEFAULTS, absenderName: 'A', adressatName: 'B', kanton: 'ZH', zugang: '2025-05-20',
+      familienwohnung: true, ehegatteName: 'Beat Muster', ...over,
+    });
+    const text = (x: KmAntworten) => dokumentAlsText(kmZusammenstellen(x).ergebnis);
+    expect(text(a({ objekt: 'bewegliche_sache', zustimmungEhegatte: true }))).not.toContain('Wohnung der Familie');
+    expect(text(a({ objekt: 'wohnung', zustimmungEhegatte: true }))).toContain('Wohnung der Familie');
+    const blocker = (x: KmAntworten) => pruefeKmGates(x, kmZusammenstellen(x).engine).blocker.length;
+    expect(blocker(a({ objekt: 'bewegliche_sache' }))).toBe(0);
+    expect(blocker(a({ objekt: 'geschaeftsraum' }))).toBe(1);
+    expect(blocker(a({ objekt: 'geschaeftsraum', familienwohnung: false }))).toBe(0);
+  });
+});
+
+describe('Mietrecht: Zahlungsverzug (Art. 257d OR, RV-141)', () => {
+  const verzug = (zz: string, z: string, over: Partial<MietInput> = {}) => berechneMietkuendigung(miete({
+    kuendigungsart: 'zahlungsverzug', partei: 'vermieter', amtlichesFormular: true, kanton: 'ZH',
+    zahlungsaufforderungZugang: zz, zugang: z, ...over,
+  }));
+
+  // 1.6. + 30 Tage = Di 1.7.2025. Bis und mit diesem Tag kann der Mieter zahlen (BGE 119 II 147 E. 3).
+  it.each(['2025-06-10', '2025-07-01'])('Art. 257d Abs. 2 OR: Zugang %s vor Ablauf der Zahlungsfrist → unwirksam, kein Enddatum', (z) => {
+    const r = verzug('2025-06-01', z);
+    expect(r.status).toBe('unwirksam');
+    expect(r.endterminISO).toBeUndefined();
+    expect(r.zahlungsfristEnde).toBe('01.07.2025');
+    expect(r.ergebnis).toContain('eine neue Kündigung ist ab dem 02.07.2025 möglich');
+    expect(weg(r)).toContain('ohne Anfechtung innert 30 Tagen');
+  });
+
+  // Tag nach Ablauf: 2.7. + 30 Tage = 1.8. → Ende August.
+  it('Art. 257d Abs. 2 OR: Zugang am Tag nach Ablauf → 30 Tage auf Monatsende, 31.08.2025', () => {
+    expect(verzug('2025-06-01', '2025-07-02')).toMatchObject({ status: 'ok', endtermin: '31.08.2025' });
+  });
+
+  // 2.5. + 30 = So 1.6.2025 → Mo 2.6. (Art. 78 OR); der Montag gehört noch zur Frist.
+  it('Art. 78 OR: endet die Zahlungsfrist am Sonntag, ist auch die Kündigung vom Montag verfrüht', () => {
+    expect(verzug('2025-05-02', '2025-06-02').status).toBe('unwirksam');
+    expect(verzug('2025-05-02', '2025-06-03').endtermin).toBe('31.07.2025');
+  });
+
+  it('Art. 257d OR: bewegliche Sache: 10 Tage Zahlungsfrist, danach fristlos (Ende mit dem Zugang)', () => {
+    const sache = { objekt: 'bewegliche_sache' } as const;
+    expect(verzug('2025-03-01', '2025-03-11', sache).status).toBe('unwirksam');
+    expect(verzug('2025-03-01', '2025-03-12', sache).endtermin).toBe('12.03.2025');
+  });
+
+  it('Art. 257d OR: ohne Zugang der Zahlungsaufforderung sagt das Ergebnis, dass der Ablauf nicht geprüft ist', () => {
+    const r = berechneMietkuendigung(miete({ kuendigungsart: 'zahlungsverzug', partei: 'vermieter', zugang: '2025-07-02' }));
+    expect(r.ergebnis).toContain('ohne Zugang der Zahlungsaufforderung ist das nicht geprüft');
+    expect(verzug('2025-06-01', '2025-07-02').ergebnis).not.toContain('nicht geprüft');
+  });
+
+  it('Art. 257d OR: das Formular zeigt «UNWIRKSAM» statt eines Mietendes und rechnet immer für den Vermieter', () => {
+    const t = mietSeite('?a=zahlungsverzug&o=wohnung&zz=2025-06-01&z=2025-06-10&k=ZH&pa=mieter');
+    expect(t).toContain('UNWIRKSAM (Art. 257d OR)');
+    expect(t).not.toContain('Mietverhältnis endet am');
+    expect(t).toContain('Amtlich genehmigtes Kündigungsformular');
+  });
+});
+
+describe('Mietrecht: möbliertes Zimmer ist Wohnraum, Einstellplatz nicht (RV-142)', () => {
+  const kuendigung = (over: Partial<MietInput>) => berechneMietkuendigung(miete({
+    partei: 'vermieter', amtlichesFormular: true, kanton: 'ZH', mietbeginn: '2024-01-01', ...over,
+  }));
+
+  // Zugang 2.7.2025: + 30 Tage = 1.8. (Bundesfeiertag, Freitag) → Mo 4.8.2025.
+  it('Art. 257d, 273 OR: Zimmer mit 30 Tagen Zahlungsfrist, Monatsende und Anfechtungsfrist', () => {
+    const r = kuendigung({ objekt: 'moebliertes_zimmer', kuendigungsart: 'zahlungsverzug', zahlungsaufforderungZugang: '2025-06-01', zugang: '2025-07-02' });
+    expect(r).toMatchObject({ zahlungsfristEnde: '01.07.2025', endtermin: '31.08.2025', anfechtungBis: '04.08.2025' });
+    expect(r.annahmen.join(' ')).toContain('Art. 253a Abs. 2 OR');
+  });
+
+  it('Art. 257d OR: Einstellplatz mit 10 Tagen Zahlungsfrist, fristlos, ohne Anfechtungsfrist', () => {
+    const r = kuendigung({ objekt: 'einstellplatz', kuendigungsart: 'zahlungsverzug', zahlungsaufforderungZugang: '2025-06-01', zugang: '2025-07-02' });
+    expect(r).toMatchObject({ zahlungsfristEnde: '11.06.2025', endtermin: '02.07.2025' });
+    expect(r.anfechtungBis).toBeUndefined();
+    expect(r.annahmen.join(' ')).toContain('Art. 253a Abs. 1 OR');
+  });
+
+  it('Art. 266l Abs. 2, 266o OR: Zimmer ohne amtliches Formular nichtig, Einstellplatz nicht', () => {
+    expect(kuendigung({ objekt: 'moebliertes_zimmer', amtlichesFormular: false }).status).toBe('nichtig');
+    expect(kuendigung({ objekt: 'einstellplatz', amtlichesFormular: false }).status).toBe('ok');
+  });
+
+  // Zugang 10.1.2025 + 14 Tage = 24.1. → Ende des Mietmonats 31.1.2025, auch beim Einstellplatz.
+  it('Art. 266e OR: Frist und Termin bleiben für beide zwei Wochen auf Ende eines Mietmonats', () => {
+    expect(kuendigung({ objekt: 'moebliertes_zimmer' }).endtermin).toBe('31.01.2025');
+    expect(kuendigung({ objekt: 'einstellplatz' }).endtermin).toBe('31.01.2025');
+  });
+
+  it.each(['tod_mieter', 'eigenbedarf'])('Art. 266e OR: %s beim Zimmer fragt den Mietbeginn auch im Kanton mit Ortsgebrauch ab', (a) => {
+    const q = `?a=${a}&o=moebliertes_zimmer&z=2025-01-10&k=AG`;
+    expect(mietSeite(q)).toContain('Mietbeginn Für die gesetzliche Auffangregel');
+    expect(mietSeite(q + '&mb=2024-11-15')).toContain('Das Mietverhältnis endet am 14.02.2025.');
+  });
+});
+
+describe('Mietrecht: Konsumgütermiete nur für bewegliche Sachen (RV-143)', () => {
+  it('Art. 266k OR: die Engine rechnet nicht für Wohnungen und andere unbewegliche Sachen', () => {
+    for (const objekt of ['wohnung', 'geschaeftsraum', 'unbewegliche_sache', 'moebliertes_zimmer', 'einstellplatz'] as const) {
+      expect(() => berechneMietkuendigung(miete({ kuendigungsart: 'konsumgueter', objekt, mietbeginn: '2024-01-01' })), objekt).toThrow('Art. 266k OR');
+    }
+  });
+
+  // 10.1. + 3 Monate → 9.4.2025; Zugang 1.2. + 30 Tage = 3.3. ist rechtzeitig.
+  it('Art. 266k OR: das Formular bietet dafür nur die bewegliche Sache und nur den Mieter an', () => {
+    const t = mietSeite('?a=konsumgueter&o=wohnung&pa=vermieter&z=2025-02-01&mb=2025-01-10&k=ZH');
+    expect(t).toContain('Das Mietverhältnis endet am 09.04.2025.');
+    expect(t).not.toContain('Wohnräume (3 Monate');
+    expect(t).toMatch(/Kündigende Partei\s+Mieter\s+Zugang der Kündigung/);
+  });
+});
+
+describe('Mietrecht: Mietdauer und Monatsfrist am Monatsende (RV-144, RV-145)', () => {
+  const ende = (objekt: MietInput['objekt'], mietbeginn: string, zugang: string) =>
+    berechneMietkuendigung(miete({ objekt, mietbeginn, zugang, terminQuelle: 'gesetzlich' }));
+
+  // BGE 131 III 566 E. 3.3: Beginn 1.11. → 31.1., 30.4., 31.7., 31.10. (Tag vor dem gleichen Tag).
+  it.each([
+    ['1976-11-01', '2001-09-05', 'wohnung', '31.01.2002'],
+    ['2025-02-28', '2025-03-01', 'moebliertes_zimmer', '27.03.2025'], // vorher 31.03.
+    ['2025-04-30', '2025-05-01', 'moebliertes_zimmer', '29.05.2025'], // vorher 31.05.
+    ['2025-01-31', '2025-01-31', 'moebliertes_zimmer', '28.02.2025'],
+  ] as const)('Art. 266c/266e OR: Mietbeginn %s, Zugang %s (%s) → %s', (mb, z, objekt, soll) => {
+    expect(ende(objekt, mb, z).endtermin).toBe(soll);
+  });
+
+  it('Art. 266e OR: bei Mietbeginn am Monatsende steht die Annahme im Ergebnis, sonst nicht', () => {
+    const hat = (mb: string) => ende('moebliertes_zimmer', mb, '2025-05-01').annahmen.some((a) => a.includes('am Monatsende'));
+    expect(['2025-02-28', '2025-04-30', '2025-01-31', '2025-01-29'].map(hat)).toEqual([true, true, true, true]);
+    expect(['2025-02-27', '2025-04-15', '2025-01-01'].map(hat)).toEqual([false, false, false]);
+  });
+
+  // Mietbeginn 30.8.2024 → Termin 29.5.2025. 28.2. + 3 Monate = 28.5. (Art. 77 Abs. 1 Ziff. 3) → rechtzeitig;
+  // 1.3. + 3 Monate = 1.6. → zu spät. Vorher galt der 27.2. als letzter Tag.
+  it('Art. 77 Abs. 1 Ziff. 3 OR: Zugang 28.2.2025 wahrt drei Monate auf den 29.5.2025', () => {
+    expect(ende('wohnung', '2024-08-30', '2025-02-28')).toMatchObject({ endtermin: '29.05.2025', spaetesterZugang: '28.02.2025' });
+    expect(ende('wohnung', '2024-08-30', '2025-03-01').endtermin).toBe('29.08.2025');
   });
 });
 
@@ -151,6 +303,17 @@ describe('Sperrfristen: Beginn der zurückgerechneten Kündigungsfrist (RV-44)',
     expect(r.beendigungISO).toBe('1992-09-30');
   });
 
+  // Gleiche Frist 1.4.–30.6.1992, aber krank nur 27.–31.3.: alles vor Fristbeginn → Ende bleibt
+  // 30.6. Vorher begann das Fenster am 30.3., zwei Tage hemmten, Ende 31.7.1992.
+  it('BGE 119 II 449 E. 2b (Art. 336c Abs. 2 OR): Krankheit bis zum 31.3. berührt die Frist ab 1.4. nicht → 30.06.1992', () => {
+    const r = berechneSperrfristen(sperr({
+      vertragsbeginn: '1986-02-03', zugangKuendigung: '1992-03-26',
+      abweichendeFristMonate: 3, abweichendeFristFormGueltig: true,
+      sperrereignisse: [krank('1992-03-27', '1992-03-31')],
+    }));
+    expect(r.beendigungISO).toBe('1992-06-30');
+  });
+
   // Sachverhalt B: Frist 1.10.–31.12.2006, Schwangerschaft ab 10.11.2006, Geburt 2.8.2007 →
   // Sperrfrist bis 22.11.2007; 52 Tage fehlen → 13.1.2008 → 31.1.2008.
   it('BGE 134 III 354 (Art. 336c Abs. 2 und 3 OR): Frist 1.10.–31.12.2006, Ende 31.01.2008', () => {
@@ -201,6 +364,110 @@ describe('Sperrfristen: Krankheit in der Probezeit (RV-68)', () => {
     expect(weg(r)).toContain('Bis zum Ende der Probezeit (08.04.2025) besteht kein Kündigungsschutz (Art. 336c Abs. 1 OR).');
     const nachher = berechneSperrfristen(sperr({ sperrereignisse: [krank('2025-09-10', '2025-09-14')] }));
     expect(weg(nachher)).not.toContain('Bis zum Ende der Probezeit');
+  });
+
+  // Antritt 31.7. + 1 Monat → So 31.8.2025 (kein Arbeitstag, keine Verlängerung).
+  it('Art. 336c Abs. 1 OR: der Satz gilt auch für den letzten Tag der Probezeit und für einen Rückfall', () => {
+    const am = (von: string) => weg(berechneSperrfristen(sperr({
+      vertragsbeginn: '2025-07-31', zugangKuendigung: '2025-11-12', sperrereignisse: [krank(von, '2025-09-02')],
+    })));
+    expect(am('2025-08-31')).toContain('Bis zum Ende der Probezeit (31.08.2025)');
+    expect(am('2025-09-01')).not.toContain('Bis zum Ende der Probezeit');
+    const rueckfall = berechneSperrfristen(sperr({ sperrereignisse: [
+      krank('2025-03-10', '2025-03-10'), { ...krank('2025-03-12', '2025-03-12'), gleicheUrsacheWieEreignis: 0 },
+    ] }));
+    expect(rueckfall.rechenweg.filter((x) => x.zwischenergebnis.includes('Bis zum Ende der Probezeit'))).toHaveLength(2);
+  });
+
+  // Krank ab Sa 30.8. (arbeitsfrei): 30 Tage ohne ersten Tag → 29.9.; ab Probezeitende gezählt → 1.10.
+  it('Art. 336c Abs. 1 lit. b OR: Krankheit ab dem letzten Wochenende der Probezeit → Gegenergebnis im Hinweis (RV-147)', () => {
+    const r = berechneSperrfristen(sperr({
+      vertragsbeginn: '2025-07-31', zugangKuendigung: '2025-09-30', sperrereignisse: [krank('2025-08-30', '2025-12-31')],
+    }));
+    expect(r.beendigungISO).toBe('2025-10-31');
+    expect(r.warnungen.join(' ')).toContain('Zählen sie erst ab dann, ist die Kündigung nichtig und frühestens am 02.10.2025 zu wiederholen.');
+  });
+});
+
+describe('Sperrfristen: zählt der erste Tag der Krankheit mit? (RV-147)', () => {
+  // Frist 1.–31.8.2025, krank 1.–31.8.: ohne ersten Tag 31 Hemmungstage → 31.8. + 31 = 1.10. → 31.10.;
+  // mit erstem Tag 30 Tage (1.–30.8.) → 30.9.2025 (BGE 133 III 517: 24.4.–22.7.2004 = 90 Tage).
+  it('Art. 336c Abs. 1 lit. b OR: kippt die Zählung das Ende, steht das Gegenergebnis im Hinweis', () => {
+    const r = berechneSperrfristen(sperr({ zugangKuendigung: '2025-07-10', sperrereignisse: [krank('2025-08-01', '2025-08-31')] }));
+    expect(r.beendigungISO).toBe('2025-10-31');
+    expect(r.warnungen.join(' ')).toContain('Zählt er mit, ist die Kündigung gültig und das Arbeitsverhältnis endet am 30.09.2025.');
+    const kurz = berechneSperrfristen(sperr({ zugangKuendigung: '2025-07-10', sperrereignisse: [krank('2025-08-01', '2025-08-05')] }));
+    expect(kurz.warnungen.join(' ')).not.toContain('Zählt er mit');
+  });
+
+  // Krank ab 10.2.2025 im 1. Dienstjahr: Sperre bis 12.3. bzw. (erster Tag zählt) 11.3.
+  it('Art. 336c Abs. 2 OR: auch der früheste Tag der neuen Kündigung wird doppelt ausgewiesen', () => {
+    const r = berechneSperrfristen(sperr({ vertragsbeginn: '2024-06-01', zugangKuendigung: '2025-02-20', sperrereignisse: [krank('2025-02-10', '2025-05-31')] }));
+    expect(r.fruehesteNeueKuendigungISO).toBe('2025-03-13');
+    expect(r.warnungen.join(' ')).toContain('frühestens am 12.03.2025 zu wiederholen');
+  });
+});
+
+describe('Kündigung durch den Arbeitnehmer: Ereignisse sind nicht bedeutungslos (RV-146)', () => {
+  const an = (over: Partial<SperrfristenInput>) => berechneSperrfristen(sperr({ kuendigendePartei: 'arbeitnehmer', ...over }));
+  const dienst = (von: string, bis: string) => ({ typ: 'dienst_vorgesetzter' as const, von, bis });
+
+  // Probezeit bis 1.4.; krank Mo–Fr 10.–14.3. = 5 Arbeitstage → verlängert bis 8.4. Zugang 5.4. + 7 Tage.
+  it('Art. 335b Abs. 3 OR: Krankheit in der Probezeit verlängert sie auch hier → 12.04. statt 31.05.2025', () => {
+    expect(an({ zugangKuendigung: '2025-04-05' }).beendigungISO).toBe('2025-05-31');
+    expect(an({ zugangKuendigung: '2025-04-05', sperrereignisse: [krank('2025-03-10', '2025-03-14')] }).beendigungISO).toBe('2025-04-12');
+  });
+
+  it('Art. 336c OR: eigene Krankheit gibt bei eigener Kündigung keine Sperrfrist', () => {
+    const r = an({ sperrereignisse: [krank('2025-08-10', '2025-10-31')] });
+    expect(r).toMatchObject({ status: 'ok', beendigungISO: '2025-09-30' });
+  });
+
+  // 2. Dienstjahr, Zugang 10.6. → Frist 1.7.–31.8.2025. Dienst 7.–11.7. = 5 Tage → 5.9. → 30.9.
+  const dj2 = { vertragsbeginn: '2024-01-01', zugangKuendigung: '2025-06-10' };
+  it('Art. 336d Abs. 2 OR: Dienst des Vorgesetzten in der Kündigungsfrist unterbricht sie → 30.09.2025', () => {
+    const r = an({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-11')] });
+    expect(r).toMatchObject({ status: 'ok', gehemmtTage: 5, beendigungISO: '2025-09-30' });
+    expect(r.warnungen.join(' ')).not.toContain('vier Wochen');
+    expect(an(dj2).beendigungISO).toBe('2025-08-31');
+    expect(berechneSperrfristen(sperr({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-11')] })).beendigungISO).toBe('2025-08-31');
+  });
+
+  it('Art. 336d Abs. 2 OR: freies Datum ohne Verlängerung auf das Monatsende → 15.08.2025', () => {
+    // Zugang 10.6. + 2 Monate = 10.8.; 5 Tage Unterbruch → 15.8.
+    expect(an({ ...dj2, kuendigungsterminMonatsende: false, sperrereignisse: [dienst('2025-07-07', '2025-07-11')] }).beendigungISO).toBe('2025-08-15');
+  });
+
+  it('Art. 336d Abs. 1 und 2 OR: Kündigung während des Dienstes ist nichtig, in der Probezeit nicht', () => {
+    const r = an({ ...dj2, zugangKuendigung: '2025-07-10', sperrereignisse: [dienst('2025-07-07', '2025-07-11')] });
+    expect(r).toMatchObject({ status: 'nichtig', fruehesteNeueKuendigungISO: '2025-07-12' });
+    expect(r.beendigungISO).toBeUndefined();
+    expect(an({ zugangKuendigung: '2025-03-20', sperrereignisse: [dienst('2025-03-17', '2025-03-21')] })).toMatchObject({ status: 'ok', beendigungISO: '2025-03-27' });
+  });
+
+  // 7.–25.7. = 19 Tage (über elf): mit vier Wochen davor wäre der 10.6. gesperrt (ab 9.6., bis 22.8.).
+  it('Art. 336d Abs. 1 OR: bei mehr als elf Tagen steht die offene Frage der vier Wochen mit Gegenergebnis', () => {
+    const r = an({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-25')] });
+    expect(r).toMatchObject({ gehemmtTage: 19, beendigungISO: '2025-09-30' });
+    expect(r.warnungen.join(' ')).toContain('ist die Kündigung nichtig und frühestens am 23.08.2025 zu wiederholen');
+    // genau elf Tage: keine vier Wochen (Art. 336c Abs. 1 lit. a OR: «mehr als elf»)
+    expect(an({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-17')] }).warnungen.join(' ')).not.toContain('vier Wochen');
+    expect(an({ ...dj2, sperrereignisse: [dienst('2025-07-07', '2025-07-18')] }).warnungen.join(' ')).toContain('vier Wochen');
+  });
+
+  it('Art. 335b Abs. 3, 336d OR: beide Ansichten sagen, wie Ereignisse bei der eigenen Kündigung wirken', () => {
+    const se = [krank('2025-03-10', '2025-03-14')];
+    mitAdresse('?vb=2025-03-01&z=2025-04-05&kp=arbeitnehmer&se=' + encodeURIComponent(JSON.stringify(se)));
+    const form = text(renderToString(<LocaleProvider><MemoryRouter><KuendigungSperrForm /></MemoryRouter></LocaleProvider>));
+    const kombi = (kuendigendePartei: 'arbeitgeber' | 'arbeitnehmer') => text(renderToString(
+      <LocaleProvider><MemoryRouter><KombinierteAnsicht startwerte={{ kuendigendePartei, sperrereignisse: se }} /></MemoryRouter></LocaleProvider>));
+    for (const t of [form, kombi('arbeitnehmer')]) {
+      expect(t).not.toContain('nur bei Arbeitgeberkündigung relevant');
+      expect(t).toContain('können die Probezeit verlängern');
+      expect(t).toContain('Dienst des Vorgesetzten oder Arbeitgebers mit Vertretungspflicht');
+    }
+    expect(form).toContain('12.04.2025');
+    expect(kombi('arbeitgeber')).not.toContain('Vertretungspflicht');
   });
 });
 
