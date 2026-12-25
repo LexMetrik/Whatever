@@ -155,8 +155,8 @@ describe('parseKonsolidierungen — noLonger-Extraktion aus SPARQL-Bindings', ()
 // (live 7.10.2026: SR 172.220.111.323.2 → cc/2023/787, endApp 2025-12-31; SR 0.142.114.239 →
 // cc/2016/678, endApp 2021-10-06). Der Wächter sah nur dateNoLongerInForce und blieb grün.
 describe('bewerte — inForceStatus / dateEndApplicability (B1)', () => {
-  it('inForceStatus 3 ohne noLonger ⇒ AUFGEHOBEN (ROT), Grund im Klartext', () => {
-    const v = bewerte(pin(), ['2024-01-01'], null, HEUTE, { status: ['3'], endApp: null });
+  it('inForceStatus 3 + abgelaufenes endApp ohne noLonger ⇒ AUFGEHOBEN (ROT), Grund im Klartext', () => {
+    const v = bewerte(pin(), ['2024-01-01'], null, HEUTE, { status: ['3'], endApp: '2025-12-31' });
     expect(v.art).toBe('AUFGEHOBEN');
     expect(v.text).toContain('nicht mehr in Kraft');
     expect(v.text).toContain('enforcement-status/3');
@@ -173,10 +173,20 @@ describe('bewerte — inForceStatus / dateEndApplicability (B1)', () => {
     expect(v.art).toBe('OK');
   });
 
-  it('Status 0 «In Kraft» ⇒ kein Signal; Status 0 und 3 gemischt ⇒ Signal', () => {
+  it('Status 0 oder 0 und 3 ohne abgelaufenes Enddatum ⇒ kein Signal; 0 und 3 nach dem Endtag ⇒ AUFGEHOBEN', () => {
     expect(ausserKraftSignal({ status: ['0'], endApp: null }, HEUTE)).toBeNull();
     expect(ausserKraftSignal(undefined, HEUTE)).toBeNull();
-    expect(ausserKraftSignal({ status: ['0', '3'], endApp: null }, HEUTE)).toContain('enforcement-status/3');
+    expect(ausserKraftSignal({ status: ['0', '3'], endApp: '2026-12-31' }, HEUTE)).toBeNull();
+    expect(ausserKraftSignal({ status: ['0', '3'], endApp: '2025-12-31' }, HEUTE)?.art).toBe('AUFGEHOBEN');
+  });
+
+  it.each([
+    ['Status 3 ohne Enddatum', ['3'], null],
+    ['Status 0 trotz abgelaufenem Enddatum', ['0'], '2025-12-31'],
+  ])('Widerspruch (%s) ⇒ PRÜFEN, ohne Rat zum Entfernen', (_n, status, endApp) => {
+    const v = bewerte(pin(), ['2020-01-01'], null, HEUTE, { status, endApp });
+    expect(v.art).toBe('PRÜFEN');
+    expect(v.text).not.toMatch(/entfernen/);
   });
 
   it('AUSNAHME bmv: anerkannte Aufhebung bleibt «bewusst historisch» OK, auch mit Status 3 + endApp (Pfad vor dem B1-Zweig)', () => {
@@ -200,7 +210,7 @@ describe('bewerte — inForceStatus / dateEndApplicability (B1)', () => {
 
   // Ende-zu-Ende durch SPARQL-Text → parse → bewerte. Die pdf-embed-Pins (emrk …) liefert die Attrappe
   // nicht, sie melden FEHLER ⇒ Exit 1 ohnehin; darum zählt die ZEILE des Sonden-Pins, nicht der Exit.
-  const laufMitStatus = async (status: string, endApp: string | null): Promise<string[]> => {
+  const laufMitStatus = async (status: string, endApp: string | null, muster = / sonde:/): Promise<string[]> => {
     const SH = '  "sonde|cc/2023/787|20240101|0|art_1|172.220.111.323.2"';
     const stub = (async (_input: RequestInfo | URL, init?: RequestInit) => {
       const abstract = { value: 'https://fedlex.data.admin.ch/eli/cc/2023/787' };
@@ -224,13 +234,20 @@ describe('bewerte — inForceStatus / dateEndApplicability (B1)', () => {
     } finally {
       spy.mockRestore();
     }
-    return zeilen.filter((z) => z.includes(' sonde:'));
+    return zeilen.filter((z) => muster.test(z));
   };
 
   it('Lauf-Ende-zu-Ende: inForceStatus 3 + endApp, OHNE noLonger ⇒ Zeile AUFGEHOBEN für den Pin', async () => {
     const z = await laufMitStatus('3', '2025-12-31');
     expect(z).toHaveLength(1);
     expect(z[0]).toMatch(/^AUFGEHOBEN sonde: .*nicht mehr in Kraft.*enforcement-status\/3.*2025-12-31/);
+  });
+
+  it('Lauf: Status 3 ohne Enddatum ⇒ Zeile PRÜFEN und Summenzeile (zählt als ROT)', async () => {
+    const z = await laufMitStatus('3', null, / sonde:|zu PRÜFEN/);
+    expect(z).toHaveLength(2);
+    expect(z[0]).toMatch(/^PRÜFEN +sonde: /);
+    expect(z[1]).toMatch(/^1 Pin\(s\) zu PRÜFEN/);
   });
 
   it('Kontrolle: derselbe Lauf mit Status 0 ⇒ OK (Rot kommt nur vom Signal)', async () => {

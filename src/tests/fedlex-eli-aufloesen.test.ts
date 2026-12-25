@@ -9,10 +9,14 @@ import {
   gruppiereAbstracts,
   imAbstractFenster,
   deckt,
+  stufeEin,
+  leseArgumente,
   type AbstractKandidat,
   type Konsolidierung,
 } from '../../scripts/fedlex-eli-aufloesen';
+import { ausserKraftSignal, bewerte, parseKonsolidierungen } from '../../scripts/fedlex-versionen-pruefen';
 import fixtures from './fixtures/fedlex-eli-aufloesen.json';
+import widerspruch from './fixtures/fedlex-status-widerspruch.json';
 
 // B-07 (A1-FUNDAMENT): die ELI-Auflösung wählte den Abstract über `LIMIT 200` ohne
 // ORDER BY und `bindings[0]` — vom Endpoint-Zufall abhängig. Live reproduziert
@@ -28,7 +32,8 @@ type Fx = {
   kons: Record<string, Array<[string, string | null]>>;
   html: Array<{ abstract: string; date: string; file: string }>;
 };
-const FX = fixtures as unknown as Record<string, Fx>;
+// Zweite Aufzeichnung (25.12.2026): Mehrfach-Status, PatV-Ablösung, Widerspruch Status/Datum.
+const FX = { ...fixtures, ...widerspruch } as unknown as Record<string, Fx>;
 const ELI = 'https://fedlex.data.admin.ch/eli/';
 const v = (value: string) => ({ value });
 
@@ -208,10 +213,10 @@ describe('waehleAbstract — reine Auswahl', () => {
 
   // B1: jedes Signal einzeln — jede der drei Bedingungen muss für sich allein den einzigen Kandidaten kippen.
   describe('einziger Kandidat im Fenster wird auf Currency geprüft (B1)', () => {
-    it('nur inForceStatus 3 (Konsolidierung offen, kein endApp) → OFFEN', () => {
+    it('nur inForceStatus 3 (Konsolidierung offen, kein endApp) → OFFEN als Widerspruch', () => {
       const r = waehleAbstract([k('cc/a', '2018-01-01', null, '3')], HEUTE, laufend);
       expect(r.ok).toBe(false);
-      if (!r.ok) expect(r.grund).toMatch(/inForceStatus enforcement-status\/3 «Nicht mehr in Kraft»/);
+      if (!r.ok) expect(r.grund).toMatch(/widersprechen sich: inForceStatus enforcement-status\/3 «Nicht mehr in Kraft»/);
     });
     it.each(['1', '2', '4', '5'])('inForceStatus %s (≠ 0) → OFFEN', (st) => {
       expect(waehleAbstract([k('cc/a', '2018-01-01', null, st)], HEUTE, laufend).ok).toBe(false);
@@ -234,14 +239,113 @@ describe('waehleAbstract — reine Auswahl', () => {
       const neu = k('cc/neu', '2020-01-01', null, '0');
       expect(waehleAbstract([alt, neu], HEUTE, laufend)).toEqual({ ok: true, eli: 'cc/neu' });
     });
-    it('Mehrfach-Status (0 und 3 am selben Abstract) gilt NICHT als in Kraft', () => {
-      const [g] = gruppiereAbstracts([
-        { cc: v(ELI + 'cc/a'), von: v('2018-01-01'), status: v('https://fedlex.data.admin.ch/vocabulary/enforcement-status/0') },
-        { cc: v(ELI + 'cc/a'), von: v('2018-01-01'), status: v('https://fedlex.data.admin.ch/vocabulary/enforcement-status/3') },
-      ]);
+    it('Mehrfach-Status 0 und 3: die Daten entscheiden — gilt mit Hinweis, nach Enddatum nicht mehr', () => {
+      const status = (n: number) => ({ cc: v(ELI + 'cc/a'), von: v('2018-01-01'), endApp: v('2026-12-31'), status: v(`https://fedlex.data.admin.ch/vocabulary/enforcement-status/${n}`) });
+      const [g] = gruppiereAbstracts([status(3), status(0)]);
       expect(g.status).toBe('0,3');
-      expect(waehleAbstract([g], HEUTE, laufend).ok).toBe(false);
+      expect(waehleAbstract([g], HEUTE, laufend)).toMatchObject({ ok: true, eli: 'cc/a', hinweis: expect.stringContaining('widersprüchlich') });
+      expect(waehleAbstract([g], '2027-01-01', laufend)).toMatchObject({ ok: false, grund: expect.stringContaining('nicht mehr in Kraft') });
     });
+  });
+
+  // Kein stiller Fehler: neben einem geltenden Kandidaten steht einer, den Fedlex noch nicht nachgeführt hat.
+  describe('Vorgänger ohne Enddatum + ungeklärter Nachfolger → OFFEN, nie still der alte', () => {
+    const alt = k('cc/alt', '1990-01-01', null, '0');
+    it.each<[string, AbstractKandidat, Konsolidierung[]]>([
+      ['Nachfolger in Kraft, Status noch 4', k('cc/neu', '2026-10-01', null, '4'), [{ date: '2026-10-01', end: null }]],
+      ['Nachfolger in Kraft, noch keine Konsolidierung', k('cc/neu', '2026-10-01', null), []],
+    ])('%s', (_n, neu, konsNeu) => {
+      const kons = (eli: string) => (eli === 'cc/neu' ? konsNeu : laufend());
+      for (const l of [[alt, neu], [neu, alt]]) {
+        expect(waehleAbstract(l, HEUTE, kons)).toMatchObject({ ok: false, grund: expect.stringContaining('nicht eindeutig') });
+      }
+    });
+  });
+});
+
+const ABRUF = '2026-12-25';
+const MEHRFACH: Array<[string, string, string]> = [
+  // sr, eli, geltende Fassung am 25.12.2026 (inForceStatus je 0 UND 3)
+  ['0.946.293.671.2', 'cc/2020/1073', '2026-11-26'],
+  ['221.215.329.4', 'cc/2010/724', '2026-01-01'],
+  ['311.039.5', 'cc/2018/335', '2023-07-01'],
+  ['412.101.222.35', 'cc/2021/302', '2024-01-01'],
+  ['531.81', 'cc/2022/278', '2026-01-01'],
+  ['734.91', 'cc/2022/544', '2022-10-01'],
+  ['812.121.5', 'cc/2021/217', '2021-05-15'],
+  ['818.102', 'cc/2020/711', '2024-07-01'],
+  ['831.201.74', 'cc/2018/615', '2023-01-01'],
+  ['861', 'cc/2003/31', '2025-01-01'],
+  ['951.26', 'cc/2020/982', '2026-03-31'],
+  ['952.3', 'cc/2023/135', '2023-09-15'],
+];
+/** Wächter-Verdikt aus derselben Aufzeichnung: SPARQL-Zeilen → parse → bewerte. */
+function waechter(sr: string, eli: string, pinKons: string, heute: string) {
+  const zeilen = FX[sr].abstracts.filter((a) => a.cc === eli);
+  const b = parseKonsolidierungen(FX[sr].kons[eli].flatMap(([date]) => zeilen.map((a) => ({
+    abstract: v(ELI + eli),
+    date: v(date),
+    ...(a.bis ? { noLonger: v(a.bis) } : {}),
+    ...(a.status ? { status: v(`https://fedlex.data.admin.ch/vocabulary/enforcement-status/${a.status}`) } : {}),
+    ...(a.endApp ? { endApp: v(a.endApp) } : {}),
+  })))).get(eli)!;
+  return bewerte({ name: 'sonde', eli, kons: pinKons }, b.daten, b.noLonger, heute, b);
+}
+
+describe('Mehrfach-Status 0 und 3: alle 12 Erlasse gelten (Endpoint-Antworten vom 25.12.2026)', () => {
+  it.each(MEHRFACH)('SR %s → %s @ %s: Resolver löst auf, Wächter meldet keine Aufhebung', async (sr, eli, geltend) => {
+    const r = await loeseSr(sr, ABRUF, endpointAttrappe(sr).fetchImpl);
+    expect(r).toMatchObject({ ok: true, eli, geltend, hinweis: expect.stringContaining('widersprüchlich') });
+    const w = waechter(sr, eli, geltend, ABRUF);
+    expect(['OK', 'HINWEIS', 'AUFHEBUNG']).toContain(w.art);
+    expect(w.text).toContain('[inForceStatus 0,3 widersprüchlich');
+  });
+
+  it('nach Ablauf (SR 861, Ende 2026-12-31) melden beide «nicht mehr in Kraft»', async () => {
+    const r = await loeseSr('861', '2027-01-01', endpointAttrappe('861').fetchImpl);
+    expect(r).toMatchObject({ ok: false, grund: expect.stringContaining('nicht mehr in Kraft') });
+    expect(waechter('861', 'cc/2003/31', '2025-01-01', '2027-01-01').art).toBe('AUFGEHOBEN');
+  });
+});
+
+describe('reale Grenzfälle (Endpoint-Antworten vom 25.12.2026)', () => {
+  it('SR 232.141 (PatV): heute die alte; per 1.1.2027 (Nachfolger noch Status 4) OFFEN, nie still die alte', async () => {
+    const am = (tag: string) => loeseSr('232.141', tag, endpointAttrappe('232.141').fetchImpl);
+    expect(await am(ABRUF)).toMatchObject({ ok: true, eli: 'cc/1977/2027_2027_2027' });
+    expect(await am('2027-01-01')).toMatchObject({ ok: false, grund: expect.stringContaining('cc/2026/291') });
+  });
+
+  it('SR 0.424.21: Status 0, aber Ende 2025-02-28 → Resolver OFFEN, Wächter PRÜFEN ohne Rat zum Entfernen', async () => {
+    const r = await loeseSr('0.424.21', ABRUF, endpointAttrappe('0.424.21').fetchImpl);
+    expect(r).toMatchObject({ ok: false, grund: expect.stringContaining('widersprechen sich') });
+    const w = waechter('0.424.21', 'cc/2006/71', '2015-08-27', ABRUF);
+    expect(w.art).toBe('PRÜFEN');
+    expect(w.text).not.toMatch(/entfernen/);
+  });
+});
+
+it('Gleichlauf Resolver ↔ Wächter: gleiche Einstufung für jede Kombination aus Status und Enddatum', () => {
+  const lage = { gilt: undefined, 'ausser-kraft': 'AUFGEHOBEN', widerspruch: 'PRÜFEN' } as const;
+  for (const status of [[], ['0'], ['1'], ['2'], ['3'], ['4'], ['5'], ['0', '3']]) {
+    for (const endApp of [null, '2026-10-06', HEUTE, '2026-10-08']) {
+      const k: AbstractKandidat = { eli: 'x', von: '2000-01-01', bis: null, status: status.join(',') || null, endApp };
+      const s = stufeEin(k, [{ date: '2000-01-01', end: null }], HEUTE);
+      expect(ausserKraftSignal({ status, endApp }, HEUTE)?.art, `${status}/${endApp}`).toBe(lage[s.lage]);
+    }
+  }
+});
+
+describe('leseArgumente — Stichtag nie still in der Zukunft', () => {
+  it('Stichtag nach heute ohne --vorschau wird abgewiesen, mit --vorschau markiert', () => {
+    expect(() => leseArgumente(['--', '210', '--datum=2026-10-08'], HEUTE)).toThrow(/nach heute.*--vorschau/);
+    expect(leseArgumente(['210', '--datum=2026-10-08', '--vorschau'], HEUTE)).toEqual({ stichtag: '2026-10-08', vorschau: true, srs: ['210'] });
+  });
+  it('heute und früher brauchen kein Flag und gelten nie als Vorschau', () => {
+    expect(leseArgumente(['210'], HEUTE)).toEqual({ stichtag: HEUTE, vorschau: false, srs: ['210'] });
+    expect(leseArgumente(['210', `--datum=${HEUTE}`, '--vorschau'], HEUTE).vorschau).toBe(false);
+  });
+  it.each(['--datum=2026-02-31', '--datum=morgen', '--datum', '--register=GRUPPE'])('%s wird abgewiesen', (a) => {
+    expect(() => leseArgumente(['210', a], HEUTE)).toThrow();
   });
 });
 

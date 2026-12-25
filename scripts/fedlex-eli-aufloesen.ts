@@ -19,17 +19,15 @@
  *      einer jüngsten Konsolidierung ≤ heute, deren Anwendbarkeitsfenster `heute`
  *      enthält (dateEndApplicability fehlt oder ≥ heute).
  *      Bleibt auch dann nicht genau einer, ist die SR OFFEN.
- *      CURRENCY-PRÜFUNG AUCH BEIM EINZELNEN KANDIDATEN (Gegenprüfung Opus 7.10.2026,
- *      B1): Fedlex setzt bei ausser Kraft getretenen Erlassen oft KEIN
- *      dateNoLongerInForce, sondern `jolux:inForceStatus …/enforcement-status/3`
- *      («Nicht mehr in Kraft») plus `dateEndApplicability` auf dem Abstract
- *      (live 7.10.2026: SR 172.220.111.323.2 → cc/2023/787, SR 0.142.114.239 →
- *      cc/2016/678; 312 Landesrecht-SR haben diese Form). Ein Abstract gilt nur,
- *      wenn (a) inForceStatus fehlt oder 0 «In Kraft» ist (Vokabular
- *      enforcement-status: 0 In Kraft · 1 Nicht mehr in der SR publiziert ·
- *      2 Gegenstandslos · 3 Nicht mehr in Kraft · 4 Noch nicht in Kraft ·
- *      5 Sistiert), (b) dateEndApplicability fehlt oder ≥ heute und (c) die
- *      jüngste Konsolidierung ≤ heute `heute` deckt. Sonst OFFEN mit zutreffendem Grund.
+ *      JEDER Kandidat im Fenster wird eingestuft (`stufeEin`), auch der einzige: Fedlex setzt
+ *      bei ausser Kraft getretenen Erlassen oft kein dateNoLongerInForce, sondern nur
+ *      dateEndApplicability und inForceStatus 3 (SR 172.220.111.323.2 → cc/2023/787).
+ *      REGEL (gemessen 25.12.2026 über alle 13'423 Abstracts mit SR-Nummer): die DATEN
+ *      entscheiden (dateEndApplicability < Stichtag oder jüngste Konsolidierung abgelaufen ⇒
+ *      zu Ende). Der Status bestätigt nur; widerspricht er den Daten, ist die SR OFFEN.
+ *      Trägt ein Abstract 0 UND 3 (12 befristete, geltende Erlasse, z. B. SR 818.102), sagt der
+ *      Status nichts aus. Er hinkt nach: 29 per dateNoLongerInForce aufgehobene tragen noch 0.
+ *      Gewählt wird nur, wenn genau einer gilt und KEINER widersprüchlich ist.
  *   2. KONSOLIDIERUNG: grösste dateApplicability ≤ heute dieses einen Abstracts
  *      (künftige Fassungen werden NICHT gepinnt, §7). Liste ohne LIMIT, mit
  *      ORDER BY und COUNT-Zähltor (stille Teilergebnisse des Endpoints).
@@ -47,7 +45,8 @@
  *   npx vite-node scripts/fedlex-eli-aufloesen.ts -- --register       (alle nur-live-link-Bund-Erlasse des Registers)
  *   optional: --datum=YYYY-MM-DD  (Stichtag statt heute; inForceStatus kennt kein Datum und
  *   bleibt der Status am Abruftag — ein anderer Stichtag kann darum OFFEN ergeben)
- * Exit 1, wenn mindestens eine SR OFFEN bleibt.
+ *   Ein Stichtag nach heute verlangt zusätzlich --vorschau (Zeilen: «nicht pinnen vor …»).
+ * Exit 1, wenn mindestens eine SR OFFEN bleibt; Exit 2 bei unzulässigen Argumenten.
  */
 import { sparqlSelect, type FetchImpl, type SparqlBinding } from './fedlex-sparql';
 import { loeseHtmlManifeste } from './fedlex-manifest';
@@ -69,7 +68,7 @@ export type AbstractKandidat = {
   endApp?: string | null;
 };
 export type Aufloesung =
-  | { ok: true; sr: string; eli: string; geltend: string; n: number; anzahl: number; naechste: string | null }
+  | { ok: true; sr: string; eli: string; geltend: string; n: number; anzahl: number; naechste: string | null; hinweis?: string }
   | { ok: false; sr: string; grund: string };
 
 const isoTag = (v: string): string => v.slice(0, 10);
@@ -124,24 +123,33 @@ export function deckt(kons: Konsolidierung[], heute: string): boolean {
   return kons.some((c) => c.date === geltend && (c.end === null || c.end >= heute));
 }
 
+export type Einstufung = { lage: 'gilt' | 'ausser-kraft' | 'widerspruch'; grund: string };
+
 /**
- * Fenster-Stufe 3 (B1): ist der Abstract amtlich noch in Kraft? Liefert den Grund, warum NICHT
- * (oder null). inForceStatus ≠ 0 und ein abgelaufenes dateEndApplicability sind die Signale, die
- * Fedlex anstelle von dateNoLongerInForce setzt; dateEndApplicability gilt inklusive des
- * Endtags (end ≥ heute deckt, wie in `deckt`).
+ * Fenster-Stufe 3: gilt der Abstract am Stichtag? Die Daten entscheiden, der Status bestätigt nur
+ * (Regel im Dateikopf; Zwilling im Wächter: `ausserKraftSignal`, Gleichlauf im Test).
+ * dateEndApplicability gilt inklusive des Endtags (wie in `deckt`).
  */
-export function ausserKraftGrund(k: AbstractKandidat, kons: Konsolidierung[], heute: string): string | null {
-  const gruende: string[] = [];
-  if (k.status != null && k.status !== '0') {
-    const text = k.status
-      .split(',')
-      .map((c) => `${c} «${STATUS_TEXT[c] ?? '?'}»`)
-      .join(', ');
-    gruende.push(`inForceStatus enforcement-status/${text}`);
+export function stufeEin(k: AbstractKandidat, kons: Konsolidierung[], heute: string): Einstufung {
+  const codes = k.status ? k.status.split(',') : [];
+  const status = codes.length
+    ? [`inForceStatus enforcement-status/${codes.map((c) => `${c} «${STATUS_TEXT[c] ?? '?'}»`).join(', ')}`]
+    : [];
+  const ende: string[] = [];
+  if (k.endApp != null && k.endApp < heute) ende.push(`Anwendbarkeit endete am ${k.endApp} (dateEndApplicability)`);
+  const ohneFassung = waehleKonsolidierung(kons, heute).geltend === null;
+  if (!ohneFassung && !deckt(kons, heute)) ende.push(`keine Konsolidierung deckt ${heute}`);
+
+  if (ende.length) {
+    const belege = [...status, ...ende].join('; ');
+    if (k.status === '0') return { lage: 'widerspruch', grund: `Fedlex-Angaben widersprechen sich: ${belege}` };
+    return { lage: 'ausser-kraft', grund: `nicht mehr in Kraft: ${belege}` };
   }
-  if (k.endApp != null && k.endApp < heute) gruende.push(`Anwendbarkeit endete am ${k.endApp} (dateEndApplicability)`);
-  if (!deckt(kons, heute)) gruende.push(`keine Konsolidierung deckt ${heute}`);
-  return gruende.length ? `nicht mehr in Kraft: ${gruende.join('; ')}` : null;
+  if (codes.length && !codes.includes('0')) {
+    return { lage: 'widerspruch', grund: `Fedlex-Angaben widersprechen sich: ${status[0]}, aber kein abgelaufenes Enddatum per ${heute}` };
+  }
+  if (ohneFassung) return { lage: 'widerspruch', grund: `in Kraft seit ${k.von}, aber keine Konsolidierung ≤ ${heute}` };
+  return { lage: 'gilt', grund: codes.length > 1 ? `${status[0]}: widersprüchlich, massgeblich sind die Daten` : '' };
 }
 
 /**
@@ -154,7 +162,7 @@ export function waehleAbstract(
   kandidaten: AbstractKandidat[],
   heute: string,
   konsOf: (eli: string) => Konsolidierung[],
-): { ok: true; eli: string } | { ok: false; grund: string } {
+): { ok: true; eli: string; hinweis?: string } | { ok: false; grund: string } {
   if (!kandidaten.length) return { ok: false, grund: 'keine ConsolidationAbstract' };
   const liste = kandidaten
     .map((k) => `${k.eli} [${k.von ?? '?'} … ${k.bis ?? 'offen'}]`)
@@ -164,18 +172,15 @@ export function waehleAbstract(
   if (fenster.length === 0) {
     return { ok: false, grund: `kein ConsolidationAbstract im Currency-Fenster (in Kraft ≤ ${heute}, nicht ausser Kraft): ${liste}` };
   }
-  // B1: die Currency-Prüfung gilt für JEDEN Kandidaten im Fenster, auch für den einzigen.
-  const bewertet = fenster.map((k) => ({ k, grund: ausserKraftGrund(k, konsOf(k.eli), heute) }));
-  const geltend = bewertet.filter((b) => b.grund === null);
-  if (geltend.length === 1) return { ok: true, eli: geltend[0].k.eli };
-  if (geltend.length === 0) {
-    const gruende = bewertet.map((b) => `${b.k.eli}: ${b.grund}`).sort().join('; ');
+  const bewertet = fenster.map((k) => ({ eli: k.eli, ...stufeEin(k, konsOf(k.eli), heute) }));
+  const geltend = bewertet.filter((b) => b.lage === 'gilt');
+  const unklar = bewertet.some((b) => b.lage === 'widerspruch');
+  if (geltend.length === 1 && !unklar) return { ok: true, eli: geltend[0].eli, hinweis: geltend[0].grund || undefined };
+  const gruende = bewertet.map((b) => `${b.eli}: ${b.grund || 'gilt nach Status und Daten'}`).sort().join('; ');
+  if (geltend.length === 0 && !unklar) {
     return { ok: false, grund: `${gruende} — Erlass nicht geltend, nichts zu pinnen (${liste})` };
   }
-  return {
-    ok: false,
-    grund: `${fenster.length} Abstracts im Currency-Fenster, davon ${geltend.length} geltend (Status, Anwendbarkeitsende, Konsolidierung die ${heute} deckt) — Auswahl nicht eindeutig: ${liste}`,
-  };
+  return { ok: false, grund: `Auswahl nicht eindeutig, von Hand klären — ${gruende} (${liste})` };
 }
 
 /** Geltend = grösste dateApplicability ≤ heute; `naechste` = früheste künftige (Staleness-TTL). */
@@ -261,7 +266,7 @@ export async function loeseSr(sr: string, heute: string, fetchImpl: FetchImpl = 
   if (!manifest || manifest.n === null) {
     return { ok: false, sr, grund: `ELI ${wahl.eli} @ ${k.geltend}: keine kanonische html-Manifestation (isExemplifiedBy) — Pin von Hand klären` };
   }
-  return { ok: true, sr, eli: wahl.eli, geltend: k.geltend, n: manifest.n, anzahl: k.anzahl, naechste: k.naechste };
+  return { ok: true, sr, eli: wahl.eli, geltend: k.geltend, n: manifest.n, anzahl: k.anzahl, naechste: k.naechste, hinweis: wahl.hinweis };
 }
 
 /** Pin-Zeile im 6-Feld-Format von fedlex-cache.sh. */
@@ -273,20 +278,40 @@ function lokalesDatum(): string {
   return `${j.getFullYear()}-${String(j.getMonth() + 1).padStart(2, '0')}-${String(j.getDate()).padStart(2, '0')}`;
 }
 
+export type Argumente = { stichtag: string; vorschau: boolean; srs: string[] };
+
+/** Liest die Aufruf-Argumente; `heute` kommt von aussen (§2). Wirft bei allem Unzulässigen. */
+export function leseArgumente(argv: string[], heute: string): Argumente {
+  const args = argv.filter((a) => a !== '--');
+  const unbekannt = args.find((a) => a.startsWith('--') && !/^--(datum=.*|vorschau|register)$/.test(a));
+  if (unbekannt) throw new Error(`unbekannte Option ${unbekannt} (erlaubt: --datum=JJJJ-MM-TT, --vorschau, --register)`);
+  const stichtag = args.find((a) => a.startsWith('--datum='))?.slice('--datum='.length) ?? heute;
+  const t = new Date(`${stichtag}T00:00:00Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(stichtag) || Number.isNaN(t.getTime()) || t.toISOString().slice(0, 10) !== stichtag) {
+    throw new Error(`--datum=${stichtag} ist kein gültiges Datum (JJJJ-MM-TT)`);
+  }
+  const kuenftig = stichtag > heute;
+  if (kuenftig && !args.includes('--vorschau')) {
+    throw new Error(`Stichtag ${stichtag} liegt nach heute (${heute}): gepinnt wird nur Stand ≤ heute (§7). Nur zur Ansicht: zusätzlich --vorschau`);
+  }
+  return { stichtag, vorschau: kuenftig, srs: args.filter((a) => !a.startsWith('--')) };
+}
+
 export async function main(): Promise<void> {
-  const args = process.argv.slice(2).filter((a) => a !== '--');
-  const datumArg = args.find((a) => a.startsWith('--datum='));
-  const heute = datumArg ? datumArg.slice('--datum='.length) : lokalesDatum();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(heute)) {
-    console.error(`FEHLER: --datum=${heute} ist kein ISO-Datum (YYYY-MM-DD).`);
+  let arg: Argumente;
+  try {
+    arg = leseArgumente(process.argv.slice(2), lokalesDatum());
+  } catch (e) {
+    console.error(`FEHLER: ${(e as Error).message}`);
     process.exit(2);
   }
-  const rest = args.filter((a) => !a.startsWith('--datum='));
+  const heute = arg.stichtag;
+  const sperre = arg.vorschau ? `VORSCHAU: nicht pinnen vor ${heute}` : '';
 
   // SR-Liste: entweder direkt als Argumente, oder (--register) alle nur-live-link-Bund-Erlasse.
   let ziele: { sr: string; key: string }[];
-  if (rest.length && !rest[0].startsWith('--')) {
-    ziele = rest.map((sr) => ({ sr, key: sr }));
+  if (arg.srs.length) {
+    ziele = arg.srs.map((sr) => ({ sr, key: sr }));
   } else {
     const { ERLASS_REGISTER } = await import('../src/lib/normtext/register.ts');
     ziele = (ERLASS_REGISTER as ReadonlyArray<{ ebene: string; status: string; sr: string; key: string }>)
@@ -295,18 +320,22 @@ export async function main(): Promise<void> {
   }
 
   const ok: string[] = [];
+  let geloest = 0;
   const fehler: string[] = [];
   for (const z of ziele) {
     try {
       const r = await loeseSr(z.sr, heute);
-      if (r.ok) ok.push(pinZeile(z.key, r));
-      else fehler.push(`${z.key} (SR ${z.sr}): ${r.grund}`);
+      if (r.ok) {
+        if (r.hinweis) ok.push(`  # HINWEIS SR ${z.sr}: ${r.hinweis}`);
+        ok.push(pinZeile(z.key, r) + (sperre && ` # ${sperre}`));
+        geloest += 1;
+      } else fehler.push(`${z.key} (SR ${z.sr}): ${r.grund}`);
     } catch (e) {
       fehler.push(`${z.key} (SR ${z.sr}): ${e instanceof Error ? e.message : e}`);
     }
   }
 
-  console.log(`\n# ${ok.length}/${ziele.length} aufgelöst (Stand ${heute}). Zeilen für scripts/fedlex-cache.sh:\n`);
+  console.log(`\n# ${geloest}/${ziele.length} aufgelöst (Stand ${heute}). ${sperre || 'Zeilen für scripts/fedlex-cache.sh'}:\n`);
   console.log(ok.join('\n'));
   if (fehler.length) {
     console.log(`\n# ${fehler.length} OFFEN (manuell prüfen):`);

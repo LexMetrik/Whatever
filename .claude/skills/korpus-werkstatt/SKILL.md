@@ -289,7 +289,8 @@ Wortlaut von §14.4/§14.5 im Skill `bauschritt` (Definition of Done, Trailer).
 ## Fehlerfälle — Tor rot / Quelle fehlt (je eine Sofortmassnahme)
 
 1. **Cache/Stand-Tor rot** (`check:fedlex-versionen` Exit 1) →
-   `npm run fedlex:eli -- <SR> --datum=JJJJ-MM-TT` (6 Felder, Exit 1 = OFFEN),
+   `npm run fedlex:eli -- <SR>` (6 Felder, Exit 1 = OFFEN; künftiger Stichtag
+   nur mit `--vorschau`, nie pinnen),
    Stand/html-N in `scripts/fedlex-cache.sh` übernehmen,
    Cache neu laden — **nie aus dem Gedächtnis rekonstruieren**.
 2. **Quelle / OCL nicht erreichbar** → Lauf abbrechen statt halben Korpus

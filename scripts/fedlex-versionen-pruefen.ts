@@ -17,9 +17,12 @@
 //     publiziert», 2 «Gegenstandslos», 3 «Nicht mehr in Kraft», 4 «Noch nicht in
 //     Kraft», 5 «Sistiert» — amtliches Vokabular, abgerufen 7.10.2026) plus
 //     `jolux:dateEndApplicability` auf dem Abstract (live: SR 172.220.111.323.2 →
-//     cc/2023/787, SR 0.142.114.239 → cc/2016/678). Status ≠ 0 oder
-//     dateEndApplicability < heute ⇒ ROT wie die Ganz-Aufhebung (312 Landesrecht-SR
-//     haben diese Form). Die anerkannte Aufhebung (nächster Absatz) bleibt davon
+//     cc/2023/787, SR 0.142.114.239 → cc/2016/678). Regel (gemessen 25.12.2026 über alle
+//     13'423 Abstracts mit SR-Nummer): das DATUM entscheidet, der Status bestätigt nur.
+//     dateEndApplicability < heute ⇒ ROT wie die Ganz-Aufhebung; widersprechen sich Status
+//     und Datum ⇒ PRÜFEN (ROT, ohne Rat zum Entfernen). 0 UND 3 am selben Abstract (12
+//     befristete, geltende Erlasse, z. B. SR 818.102) ist kein Aufhebungs-Beleg, nur ein
+//     Vermerk. Die anerkannte Aufhebung (nächster Absatz) bleibt davon
 //     UNBERÜHRT: sie wird über dateNoLongerInForce verifiziert, bevor dieser
 //     Zweig erreicht wird (bmv: Verhalten unverändert, im Test festgehalten).
 //     AUSNAHME: ist die Aufhebung in src/lib/normtext/aufhebungen.ts ANERKANNT
@@ -34,7 +37,7 @@
 //
 // Exit 1 → mindestens ein Pin ist ÜBERHOLT (neuere geltende Konsolidierung
 //          existiert) ODER der Erlass ist ganz AUFGEHOBEN (ohne anerkannte
-//          Deklaration bzw. mit widersprüchlicher Deklaration): Caches neu
+//          Deklaration bzw. mit widersprüchlicher Deklaration) ODER zu PRÜFEN: Caches neu
 //          pinnen bzw. Snapshot entfernen/ersetzen oder aufhebungen.ts
 //          nachführen, Anker/Wortlaute neu verifizieren (§7), Quellen-Register
 //          nachführen.
@@ -220,19 +223,28 @@ export type Verdikt =
   | { art: 'HINWEIS'; text: string }
   | { art: 'AUFGEHOBEN'; text: string }
   | { art: 'AUFHEBUNG'; text: string }
+  | { art: 'PRÜFEN'; text: string }
   | { art: 'FEHLER'; text: string };
 
 /** Amtliche Abstract-Angaben ausser dateNoLongerInForce (B1): inForceStatus-Codes + dateEndApplicability. */
 export type AmtlichStatus = { status: string[]; endApp: string | null };
 
-/** Grund, warum der Abstract laut Status/Anwendbarkeitsende NICHT mehr gilt; null = kein solches Signal. */
-export function ausserKraftSignal(a: AmtlichStatus | undefined, heute: string): string | null {
+/**
+ * Signal aus Status und Anwendbarkeitsende; null = keines. Das Datum entscheidet, der Status
+ * bestätigt nur (Regel im Dateikopf; Zwilling im Resolver: `stufeEin`, Gleichlauf im Test).
+ */
+export function ausserKraftSignal(
+  a: AmtlichStatus | undefined,
+  heute: string,
+): { art: 'AUFGEHOBEN' | 'PRÜFEN'; grund: string } | null {
   if (!a) return null;
+  const abgelaufen = a.endApp !== null && a.endApp < heute;
+  const sagtNichtInKraft = a.status.length > 0 && !a.status.includes('0');
+  if (!abgelaufen && !sagtNichtInKraft) return null;
   const teile: string[] = [];
-  const nichtInKraft = a.status.filter((c) => c !== '0');
-  if (nichtInKraft.length) teile.push(`inForceStatus enforcement-status/${nichtInKraft.join(',')} (≠ 0 «In Kraft»)`);
-  if (a.endApp !== null && a.endApp < heute) teile.push(`Anwendbarkeit endete am ${a.endApp} (dateEndApplicability)`);
-  return teile.length ? teile.join('; ') : null;
+  if (a.status.length) teile.push(`inForceStatus enforcement-status/${a.status.join(',')}`);
+  teile.push(abgelaufen ? `Anwendbarkeit endete am ${a.endApp} (dateEndApplicability)` : 'kein abgelaufenes Enddatum');
+  return { art: abgelaufen && a.status.join(',') !== '0' ? 'AUFGEHOBEN' : 'PRÜFEN', grund: teile.join('; ') };
 }
 
 export function bewerte(
@@ -295,15 +307,23 @@ export function bewerte(
       text: `AUFGEHOBEN ${pin.name}: Erlass (${pin.eli}) aufgehoben per ${noLonger} — Snapshot nicht mehr geltend, Massnahme nötig (Erlass entfernen/ersetzen, Verweise prüfen)!`,
     };
   }
-  // B1: Ausser-Kraft OHNE dateNoLongerInForce (nur inForceStatus ≠ 0 / dateEndApplicability < heute).
-  // Steht NACH der anerkannten Aufhebung (bmv): deren Pfad ist oben bereits entschieden.
+  // B1: Ausser-Kraft OHNE dateNoLongerInForce. Steht NACH der anerkannten Aufhebung (bmv).
   const signal = ausserKraftSignal(amtlich, heute);
-  if (signal) {
+  if (signal?.art === 'AUFGEHOBEN') {
     return {
       art: 'AUFGEHOBEN',
-      text: `AUFGEHOBEN ${pin.name}: Erlass (${pin.eli}) nicht mehr in Kraft — ${signal} — Snapshot nicht mehr geltend, Massnahme nötig (Erlass entfernen/ersetzen, Verweise prüfen)!`,
+      text: `AUFGEHOBEN ${pin.name}: Erlass (${pin.eli}) nicht mehr in Kraft — ${signal.grund} — Snapshot nicht mehr geltend, Massnahme nötig (Erlass entfernen/ersetzen, Verweise prüfen)!`,
     };
   }
+  if (signal) {
+    return {
+      art: 'PRÜFEN',
+      text: `PRÜFEN     ${pin.name}: OFFEN, Fedlex-Angaben zu ${pin.eli} widersprechen sich — ${signal.grund} → Geltung von Hand an der Quelle klären, Pin bis dahin behalten!`,
+    };
+  }
+  const vermerk = amtlich && amtlich.status.length > 1
+    ? ` [inForceStatus ${amtlich.status.join(',')} widersprüchlich, massgeblich sind die Daten]`
+    : '';
   const geltend = daten.filter((d) => d <= heute);
   const kuenftig = daten.filter((d) => d > heute);
   const neuesteGeltende = geltend[geltend.length - 1] ?? '(keine)';
@@ -311,25 +331,25 @@ export function bewerte(
   if (neuesteGeltende > pin.kons) {
     return {
       art: 'ÜBERHOLT',
-      text: `ÜBERHOLT   ${pin.name}: gepinnt ${pin.kons}, geltend ist ${neuesteGeltende} → neu pinnen + §7-Verifikation!`,
+      text: `ÜBERHOLT   ${pin.name}: gepinnt ${pin.kons}, geltend ist ${neuesteGeltende} → neu pinnen + §7-Verifikation!${vermerk}`,
     };
   }
   // G-AUFH: künftige Ganz-Aufhebung ⇒ WARN-Vorwarnung mit Datum (blockiert nicht).
   if (noLonger && noLonger > heute) {
     return {
       art: 'AUFHEBUNG',
-      text: `AUFHEBUNG  ${pin.name}: gepinnt ${pin.kons} (aktuell) — Erlass wird AUFGEHOBEN per ${noLonger} → Ablösung/Entfernung einplanen!`,
+      text: `AUFHEBUNG  ${pin.name}: gepinnt ${pin.kons} (aktuell) — Erlass wird AUFGEHOBEN per ${noLonger} → Ablösung/Entfernung einplanen!${vermerk}`,
     };
   }
   if (kuenftig.length > 0) {
     return {
       art: 'HINWEIS',
-      text: `HINWEIS    ${pin.name}: gepinnt ${pin.kons} (aktuell) — künftige Fassung(en) angekündigt: ${kuenftig.join(', ')}`,
+      text: `HINWEIS    ${pin.name}: gepinnt ${pin.kons} (aktuell) — künftige Fassung(en) angekündigt: ${kuenftig.join(', ')}${vermerk}`,
     };
   }
   return {
     art: 'OK',
-    text: `OK         ${pin.name}: gepinnt ${pin.kons} = neueste Konsolidierung`,
+    text: `OK         ${pin.name}: gepinnt ${pin.kons} = neueste Konsolidierung${vermerk}`,
   };
 }
 
@@ -375,6 +395,7 @@ async function lauf(opt: LaufOptionen = {}): Promise<number> {
   let ueberholt = 0;
   let angekuendigt = 0;
   let aufgehoben = 0;
+  let zuPruefen = 0;
   let aufhebungAngekuendigt = 0;
   let ohneAussage = 0; // Netzfehler NACH der Datums-Prüfung (Kanonik-Teil)
 
@@ -385,6 +406,7 @@ async function lauf(opt: LaufOptionen = {}): Promise<number> {
     console.log(v.text);
     if (v.art === 'FEHLER' || v.art === 'ÜBERHOLT') ueberholt++;
     else if (v.art === 'AUFGEHOBEN') aufgehoben++;
+    else if (v.art === 'PRÜFEN') zuPruefen++;
     else if (v.art === 'AUFHEBUNG') aufhebungAngekuendigt++;
     else if (v.art === 'HINWEIS') angekuendigt++;
   }
@@ -442,9 +464,10 @@ async function lauf(opt: LaufOptionen = {}): Promise<number> {
   }
 
   console.log('');
-  const rot = ueberholt > 0 || unkanonisch > 0 || aufgehoben > 0;
+  const rot = ueberholt > 0 || unkanonisch > 0 || aufgehoben > 0 || zuPruefen > 0;
   if (rot) {
     if (aufgehoben > 0) console.log(`${aufgehoben} Pin(s) AUFGEHOBEN — der Erlass ist ganz ausser Kraft bzw. die Aufhebungs-Deklaration stimmt nicht mit der amtlichen Quelle überein: Snapshot entfernen/ersetzen oder aufhebungen.ts nachführen (§7/§8).`);
+    if (zuPruefen > 0) console.log(`${zuPruefen} Pin(s) zu PRÜFEN — Status und Daten von Fedlex widersprechen sich: Geltung von Hand klären (§7).`);
     if (ueberholt > 0) console.log(`${ueberholt} Pin(s) überholt oder unauffindbar — Caches/Quellen-Register nachführen, betroffene Anker und Wortlaute neu verifizieren (§7).`);
     if (unkanonisch > 0) console.log(`${unkanonisch} Pin(s) nicht-kanonisch (html-N ≠ isExemplifiedBy) — Alias-/Alt-Revisions-Wurzel: re-pinnen + Snapshots/Struktur regenerieren.`);
   }
