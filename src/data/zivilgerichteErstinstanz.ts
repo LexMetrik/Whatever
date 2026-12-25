@@ -19,7 +19,7 @@ import type { Kanton } from '../types/legal';
 // ist abgenommene Stammdate («verified true», Auftrag David) und hat Vorrang
 // (§5). Der BS-Eintrag hier dient nur der Vollständigkeit der Schicht.
 
-interface GerichtsAdresse {
+export interface GerichtsAdresse {
   name: string;
   strasse: string;
   plzOrt: string;

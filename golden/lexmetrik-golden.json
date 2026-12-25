@@ -4876,6 +4876,58 @@
    }
   ]
  },
+ "rm:zwischenentscheid:offen": {
+  "kantonal": "berufung",
+  "kantonalText": "Streitwert CHF 50'000 ≥ 10'000 → BERUFUNG an die obere kantonale Instanz (Art. 308 Abs. 2 ZPO). Massgeblich sind die zuletzt aufrechterhaltenen Rechtsbegehren.",
+  "kantonalFrist": {
+   "tage": 30,
+   "text": "Berufungsfrist 30 Tage ab Zustellung des begründeten Entscheids bzw. der nachträglichen Begründung (Art. 311 Abs. 1 ZPO).",
+   "stillstand": true,
+   "stillstandText": "Gerichtsferien-Stillstand gilt (Art. 145 Abs. 1 ZPO: Ostern ± 7 Tage · 15.7.–15.8. · 18.12.–2.1.)."
+  },
+  "bger": "voraussetzung",
+  "bgerText": "Streitwert CHF 50'000 ≥ 30'000 (übrige Fälle) → Streitwertgrenze erreicht (Art. 74 Abs. 1 BGG). Massgeblich sind die Begehren, die vor der Instanz streitig sind, wo die Hauptsache hängig ist (Art. 51 Abs. 1 lit. c BGG — Vor- und Zwischenentscheide). Angefochten ist aber kein Endentscheid: Die Beschwerde ist nur unter den Voraussetzungen von Art. 92 oder 93 BGG zulässig.",
+  "bgerFrist": {
+   "tage": 30,
+   "text": "Beschwerdefrist 30 Tage ab Eröffnung der vollständigen Ausfertigung (Art. 100 Abs. 1 BGG); gesetzliche Frist, nicht erstreckbar (Art. 47 Abs. 1 BGG).",
+   "stillstand": true,
+   "stillstandText": "Fristenstillstand gilt (Art. 46 Abs. 1 BGG: Ostern ± 7 Tage · 15.7.–15.8. · 18.12.–2.1.)."
+  },
+  "weichen": [
+   "Betrifft der Entscheid ein AUSSTANDSBEGEHREN, gilt schon kantonal anderes als oben: nur Beschwerde, Frist 10 Tage (Art. 50 Abs. 2 und Art. 321 Abs. 2 ZPO). Dann bei der Frage zum Inhalt des Entscheids «Ausstandsbegehren» wählen.",
+   "Weiterzug eines ZWISCHENENTSCHEIDS ans Bundesgericht: Betrifft er Zuständigkeit oder Ausstand, ist die Beschwerde SOFORT zu erheben (Art. 92 BGG — spätere Anfechtung ausgeschlossen). Andere Zwischenentscheide sind nur anfechtbar, wenn ein nicht wieder gutzumachender Nachteil droht (lit. a) oder die Gutheissung sofort einen Endentscheid herbeiführt und damit einen bedeutenden Aufwand für ein weitläufiges Beweisverfahren erspart (lit. b; Art. 93 Abs. 1 BGG) — sonst erst mit dem Endentscheid (Art. 93 Abs. 3 BGG)."
+  ],
+  "kognitionHinweis": null,
+  "bgerAbteilung": "I. zivilrechtliche Abteilung (Art. 33 BGerR)",
+  "fristHinweis": "Fristauslösend ist kantonal die Zustellung des begründeten Entscheids (Art. 311/321 ZPO), vor Bundesgericht die Eröffnung der vollständigen Ausfertigung (Art. 100 Abs. 1 BGG). Fristende an Sa/So/Feiertag → nächster Werktag (Art. 142 Abs. 3 ZPO / Art. 45 Abs. 1 BGG).",
+  "normverweise": [
+   {
+    "artikel": "Art. 308 Abs. 2 ZPO"
+   },
+   {
+    "artikel": "Art. 145 ZPO"
+   },
+   {
+    "artikel": "Art. 74 Abs. 1 BGG"
+   },
+   {
+    "artikel": "Art. 93 BGG"
+   },
+   {
+    "artikel": "Art. 92 BGG"
+   },
+   {
+    "artikel": "Art. 100 Abs. 1 BGG"
+   },
+   {
+    "artikel": "Art. 46 BGG"
+   },
+   {
+    "artikel": "Art. 33 BGerR",
+    "bemerkung": "Geschäftsverteilung Bundesgericht"
+   }
+  ]
+ },
  "bger:zivil:50k": {
   "ergebnis": "Beschwerde in Zivilsachen: zulässig · Frist 30 Tage mit Stillstand · I. zivilrechtliche Abteilung",
   "status": "ok",
@@ -4933,7 +4985,7 @@
    }
   ],
   "annahmen": [
-   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen ungewisser Dauer mit dem 20-fachen Jahresbetrag (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
+   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen zählen mit dem Kapitalwert, bei ungewisser oder unbeschränkter Dauer mit dem 20-fachen Jahresbetrag, bei Leibrenten mit dem Barwert (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
    "Vor Bundesgericht gilt das Novenverbot: Neue Tatsachen und Beweismittel nur, soweit erst der angefochtene Entscheid dazu Anlass gibt; neue Begehren sind unzulässig (Art. 99 BGG). Die Beschwerde hat in der Regel KEINE aufschiebende Wirkung (Art. 103 Abs. 1 BGG); von Gesetzes wegen besteht sie nur bei Gestaltungsurteilen in Zivilsachen, bei unbedingten Freiheitsstrafen und freiheitsentziehenden Massnahmen sowie in Verfahren der internationalen Rechtshilfe in Strafsachen und der internationalen Amtshilfe in Steuersachen (Abs. 2 lit. a–d).",
    "Formelles (Art. 42 BGG): Begehren, deren Begründung mit Angabe der Beweismittel (inwiefern der Entscheid Recht verletzt) und Unterschrift; wird die Zulässigkeit auf eine Rechtsfrage von grundsätzlicher Bedeutung gestützt, ist dies besonders zu begründen (Abs. 2)."
   ],
@@ -4966,7 +5018,7 @@
  },
  "bger:zivil:schwelle": {
   "ergebnis": "Beschwerde in Zivilsachen: Streitwertgrenze NICHT erreicht – Ausnahmen/Verfassungsbeschwerde prüfen · Frist 30 Tage mit Stillstand · I. zivilrechtliche Abteilung",
-  "status": "ok",
+  "status": "bedingt",
   "rechenweg": [
    {
     "beschreibung": "Beschwerdetyp",
@@ -5039,7 +5091,7 @@
    }
   ],
   "annahmen": [
-   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen ungewisser Dauer mit dem 20-fachen Jahresbetrag (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
+   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen zählen mit dem Kapitalwert, bei ungewisser oder unbeschränkter Dauer mit dem 20-fachen Jahresbetrag, bei Leibrenten mit dem Barwert (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
    "Vor Bundesgericht gilt das Novenverbot: Neue Tatsachen und Beweismittel nur, soweit erst der angefochtene Entscheid dazu Anlass gibt; neue Begehren sind unzulässig (Art. 99 BGG). Die Beschwerde hat in der Regel KEINE aufschiebende Wirkung (Art. 103 Abs. 1 BGG); von Gesetzes wegen besteht sie nur bei Gestaltungsurteilen in Zivilsachen, bei unbedingten Freiheitsstrafen und freiheitsentziehenden Massnahmen sowie in Verfahren der internationalen Rechtshilfe in Strafsachen und der internationalen Amtshilfe in Steuersachen (Abs. 2 lit. a–d).",
    "Formelles (Art. 42 BGG): Begehren, deren Begründung mit Angabe der Beweismittel (inwiefern der Entscheid Recht verletzt) und Unterschrift; wird die Zulässigkeit auf eine Rechtsfrage von grundsätzlicher Bedeutung gestützt, ist dies besonders zu begründen (Abs. 2)."
   ],
@@ -5151,7 +5203,7 @@
    }
   ],
   "annahmen": [
-   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen ungewisser Dauer mit dem 20-fachen Jahresbetrag (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
+   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen zählen mit dem Kapitalwert, bei ungewisser oder unbeschränkter Dauer mit dem 20-fachen Jahresbetrag, bei Leibrenten mit dem Barwert (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
    "Fristauslösend ist die Eröffnung der vollständigen Ausfertigung; bei eingeschriebener Zustellung gilt die Mitteilung spätestens am 7. Tag nach dem ersten erfolglosen Zustellungsversuch als erfolgt (Art. 44 Abs. 2 BGG).",
    "Vor Bundesgericht gilt das Novenverbot: Neue Tatsachen und Beweismittel nur, soweit erst der angefochtene Entscheid dazu Anlass gibt; neue Begehren sind unzulässig (Art. 99 BGG). Die Beschwerde hat in der Regel KEINE aufschiebende Wirkung (Art. 103 Abs. 1 BGG); von Gesetzes wegen besteht sie nur bei Gestaltungsurteilen in Zivilsachen, bei unbedingten Freiheitsstrafen und freiheitsentziehenden Massnahmen sowie in Verfahren der internationalen Rechtshilfe in Strafsachen und der internationalen Amtshilfe in Steuersachen (Abs. 2 lit. a–d).",
    "Formelles (Art. 42 BGG): Begehren, deren Begründung mit Angabe der Beweismittel (inwiefern der Entscheid Recht verletzt) und Unterschrift; wird die Zulässigkeit auf eine Rechtsfrage von grundsätzlicher Bedeutung gestützt, ist dies besonders zu begründen (Abs. 2)."
@@ -5611,8 +5663,8 @@
   "fristende": null
  },
  "bger:straf": {
-  "ergebnis": "Beschwerde in Strafsachen: zulässig · Frist 30 Tage mit Stillstand",
-  "status": "ok",
+  "ergebnis": "Beschwerde in Strafsachen: nur unter den Voraussetzungen von Art. 93 BGG zulässig · Frist 30 Tage mit Stillstand",
+  "status": "bedingt",
   "rechenweg": [
    {
     "beschreibung": "Beschwerdetyp",
@@ -5696,7 +5748,7 @@
    }
   ],
   "beschwerdeTyp": "Beschwerde in Strafsachen",
-  "zulaessigkeit": "zulaessig",
+  "zulaessigkeit": "voraussetzung",
   "abteilung": "Erste oder Zweite strafrechtliche Abteilung (Art. 35/35a BGerR; Zuteilung nach dem Schwergewicht der Entscheidung, Art. 36 BGerR)",
   "fristTage": 30,
   "fristNorm": "Art. 100 Abs. 1 BGG",
@@ -5780,6 +5832,106 @@
   "fristTage": 10,
   "fristNorm": "Art. 100 Abs. 2 lit. b BGG",
   "stillstand": false,
+  "fristende": null
+ },
+ "bger:kapitalwert:unterhalt": {
+  "ergebnis": "Beschwerde in Zivilsachen: zulässig · Frist 30 Tage mit Stillstand · II. zivilrechtliche Abteilung",
+  "status": "ok",
+  "rechenweg": [
+   {
+    "beschreibung": "Beschwerdetyp",
+    "zwischenergebnis": "Zivilsache → Beschwerde in Zivilsachen (Art. 72 Abs. 1 BGG); SchKG- und zivilrechtsnahe Registersachen sind eingeschlossen (Abs. 2).",
+    "normen": [
+     {
+      "artikel": "Art. 72 BGG"
+     }
+    ]
+   },
+   {
+    "beschreibung": "Abteilung (BGerR)",
+    "zwischenergebnis": "Zuständig ist die II. zivilrechtliche Abteilung (Art. 34 BGerR).",
+    "normen": [
+     {
+      "artikel": "Art. 34 BGerR"
+     }
+    ]
+   },
+   {
+    "beschreibung": "Anfechtungsobjekt",
+    "zwischenergebnis": "Endentscheid: Die Beschwerde ist zulässig gegen Entscheide, die das Verfahren abschliessen (Art. 90 BGG).",
+    "normen": [
+     {
+      "artikel": "Art. 90 BGG"
+     }
+    ]
+   },
+   {
+    "beschreibung": "Streitwert (wiederkehrende Leistung)",
+    "zwischenergebnis": "Ungewisse oder unbeschränkte Dauer: CHF 1'000 pro Monat × 12 = CHF 12'000 pro Jahr × 20 = CHF 240'000 (Art. 51 Abs. 4 BGG).",
+    "normen": [
+     {
+      "artikel": "Art. 51 Abs. 4 BGG"
+     }
+    ]
+   },
+   {
+    "beschreibung": "Zulässigkeit (Streitwert)",
+    "zwischenergebnis": "Streitwert CHF 240'000 ≥ CHF 30'000 (Art. 74 Abs. 1 lit. b BGG) → Beschwerde in Zivilsachen zulässig.",
+    "normen": [
+     {
+      "artikel": "Art. 74 BGG"
+     }
+    ]
+   },
+   {
+    "beschreibung": "Beschwerdefrist",
+    "zwischenergebnis": "Grundsatz: 30 Tage nach der Eröffnung der VOLLSTÄNDIGEN Ausfertigung (Art. 100 Abs. 1 BGG). Fristenstillstand gilt (Art. 46 Abs. 1 BGG: Ostern ± 7 Tage · 15.7.–15.8. · 18.12.–2.1.). Die gesetzliche Frist ist NICHT erstreckbar (Art. 47 Abs. 1 BGG); bei unverschuldeter Säumnis bleibt die Wiederherstellung (Gesuch innert 30 Tagen nach Wegfall des Hindernisses, Art. 50 BGG).",
+    "normen": [
+     {
+      "artikel": "Art. 100 Abs. 1 BGG"
+     },
+     {
+      "artikel": "Art. 46 BGG"
+     },
+     {
+      "artikel": "Art. 47 BGG"
+     }
+    ]
+   }
+  ],
+  "annahmen": [
+   "Streitwert-Berechnung (Art. 51–53 BGG): Massgeblich sind die vor der Vorinstanz streitig GEBLIEBENEN Begehren (Art. 51 Abs. 1 lit. a BGG). Zinsen, Gerichtskosten und Parteientschädigungen als Nebenrechte zählen NICHT (Abs. 3); wiederkehrende Leistungen zählen mit dem Kapitalwert, bei ungewisser oder unbeschränkter Dauer mit dem 20-fachen Jahresbetrag, bei Leibrenten mit dem Barwert (Abs. 4); Begehren derselben Partei oder von Streitgenossen werden zusammengerechnet, sofern sie sich nicht gegenseitig ausschliessen (Art. 52); die Widerklage wird NICHT mit der Hauptklage zusammengerechnet (Art. 53 Abs. 1; Gegenausnahme bei sich ausschliessenden Klagen, Abs. 2). Lautet ein Begehren nicht auf eine bestimmte Geldsumme, setzt das Bundesgericht den Streitwert nach Ermessen fest (Art. 51 Abs. 2) – das rechnet LexMetrik nicht.",
+   "Vor Bundesgericht gilt das Novenverbot: Neue Tatsachen und Beweismittel nur, soweit erst der angefochtene Entscheid dazu Anlass gibt; neue Begehren sind unzulässig (Art. 99 BGG). Die Beschwerde hat in der Regel KEINE aufschiebende Wirkung (Art. 103 Abs. 1 BGG); von Gesetzes wegen besteht sie nur bei Gestaltungsurteilen in Zivilsachen, bei unbedingten Freiheitsstrafen und freiheitsentziehenden Massnahmen sowie in Verfahren der internationalen Rechtshilfe in Strafsachen und der internationalen Amtshilfe in Steuersachen (Abs. 2 lit. a–d).",
+   "Formelles (Art. 42 BGG): Begehren, deren Begründung mit Angabe der Beweismittel (inwiefern der Entscheid Recht verletzt) und Unterschrift; wird die Zulässigkeit auf eine Rechtsfrage von grundsätzlicher Bedeutung gestützt, ist dies besonders zu begründen (Abs. 2)."
+  ],
+  "warnungen": [],
+  "normverweise": [
+   {
+    "artikel": "Art. 34 BGerR",
+    "bemerkung": "Geschäftsverteilung Bundesgericht"
+   },
+   {
+    "artikel": "Art. 90 BGG"
+   },
+   {
+    "artikel": "Art. 51 BGG"
+   },
+   {
+    "artikel": "Art. 74 Abs. 1 BGG"
+   },
+   {
+    "artikel": "Art. 100 Abs. 1 BGG"
+   },
+   {
+    "artikel": "Art. 46 BGG"
+   }
+  ],
+  "beschwerdeTyp": "Beschwerde in Zivilsachen",
+  "zulaessigkeit": "zulaessig",
+  "abteilung": "II. zivilrechtliche Abteilung (Art. 34 BGerR)",
+  "fristTage": 30,
+  "fristNorm": "Art. 100 Abs. 1 BGG",
+  "stillstand": true,
   "fristende": null
  },
  "schkg:einleiten:grundpfand": {
@@ -8304,13 +8456,15 @@
     "artikel": "Art. 6 i.V.m. Art. 5 cpv. 1 u. Art. 3 lit. i Legge sulla tariffa notarile (RL 952.300)",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/148",
     "stand": "1.7.2015",
-    "verifiziert": "recherche"
+    "verifiziert": "recherche",
+    "hinweis": "Höchsttarif nach Art. 6. Gerechnet sind der volle Satz von Art. 5 bis CHF 100’000 und der halbe Satz auf dem Mehrbetrag (Lesart A; bei CHF 1 Mio. CHF 2’187.50). Nach Lesart B wird ab CHF 100’000 die ganze Gebühr halbiert (bei CHF 1 Mio. CHF 1’937.50, also CHF 250 weniger). Welche Lesart gilt, ist offen."
    }
   },
   "herkunft": "sondertarif",
   "status": "ok",
   "hinweise": [
-   "Beurkundungsgebühr des Notariats nach kantonalem Tarif; HReg-/Grundbuchgebühren und Auslagen sind nicht enthalten. Zuzüglich MwSt 8,1 % (nach Bundesrecht, MWSTG Art. 25), soweit das Notariat mehrwertsteuerpflichtig ist (MWSTG Art. 10)."
+   "Beurkundungsgebühr des Notariats nach kantonalem Tarif; HReg-/Grundbuchgebühren und Auslagen sind nicht enthalten. Zuzüglich MwSt 8,1 % (nach Bundesrecht, MWSTG Art. 25), soweit das Notariat mehrwertsteuerpflichtig ist (MWSTG Art. 10).",
+   "Höchsttarif nach Art. 6. Gerechnet sind der volle Satz von Art. 5 bis CHF 100’000 und der halbe Satz auf dem Mehrbetrag (Lesart A; bei CHF 1 Mio. CHF 2’187.50). Nach Lesart B wird ab CHF 100’000 die ganze Gebühr halbiert (bei CHF 1 Mio. CHF 1’937.50, also CHF 250 weniger). Welche Lesart gilt, ist offen."
   ]
  },
  "gb:eigentum_kauf:500k:ZH": {
@@ -8387,16 +8541,16 @@
     "erlassNr": "RL 216.200",
     "artikel": "Art. 11 cpv. 1",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "1.1.2017",
+    "stand": "17.5.2024",
     "verifiziert": "recherche",
-    "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12)."
+    "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12). Ab 1.1.2027 gelten 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
    }
   },
   "herkunft": "eigentum_kauf",
   "status": "ok",
   "hinweise": [
    "Grundbuchgebühr (Eintragung) nach kantonalem Tarif; Notariats-/Beurkundungsgebühr, Handänderungssteuer, Auslagen und MwSt. sind nicht enthalten.",
-   "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12)."
+   "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12). Ab 1.1.2027 gelten 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
   ]
  },
  "gb:eigentum_kauf:1_5mio:ZH": {
@@ -8501,18 +8655,18 @@
    "quelle": {
     "erlassName": "Legge sulle tariffe per le operazioni nel Registro fondiario (LTORF)",
     "erlassNr": "216.200",
-    "artikel": "LTORF Art. 11/12 (Schwellensatz, Reduktion 1/8 bei Erbgang)",
+    "artikel": "LTORF Art. 11, Art. 12, Art. 18",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "1.1.2017",
+    "stand": "17.5.2024",
     "verifiziert": "recherche",
-    "hinweis": "Schwellensatz auf den GESAMTwert: bis 2 Mio 1,375‰, darüber 1,625‰ (= 11/13‰ × 1/8). Erbengemeinschaft Art. 13 abweichend."
+    "hinweis": "Übergang auf einen einzigen Erben und Erbteilung: ein Achtel von 11 ‰ bzw. 13 ‰ auf dem ganzen Wert, also 1,375 ‰ bis CHF 2 Mio. und 1,625 ‰ darüber. Übersteigt der amtliche Schätzungswert CHF 20’000 nicht, kostet die Eintragung CHF 30 (Art. 18). Der Übergang auf eine Erbengemeinschaft kostet dagegen 5 ‰ (Art. 13); das ist hier nicht gerechnet. Ab 1.1.2027 steigen die Sätze nach Art. 11 auf 12 ‰ und 15 ‰, das Achtel also auf 1,5 ‰ bis CHF 2 Mio. und 1,875 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
    }
   },
   "herkunft": "eintragsart",
   "status": "ok",
   "hinweise": [
    "Grundbuchgebühr (Eintragung) nach kantonalem Tarif; Notariats-/Beurkundungsgebühr, Handänderungssteuer, Auslagen und MwSt. sind nicht enthalten.",
-   "Schwellensatz auf den GESAMTwert: bis 2 Mio 1,375‰, darüber 1,625‰ (= 11/13‰ × 1/8). Erbengemeinschaft Art. 13 abweichend."
+   "Übergang auf einen einzigen Erben und Erbteilung: ein Achtel von 11 ‰ bzw. 13 ‰ auf dem ganzen Wert, also 1,375 ‰ bis CHF 2 Mio. und 1,625 ‰ darüber. Übersteigt der amtliche Schätzungswert CHF 20’000 nicht, kostet die Eintragung CHF 30 (Art. 18). Der Übergang auf eine Erbengemeinschaft kostet dagegen 5 ‰ (Art. 13); das ist hier nicht gerechnet. Ab 1.1.2027 steigen die Sätze nach Art. 11 auf 12 ‰ und 15 ‰, das Achtel also auf 1,5 ‰ bis CHF 2 Mio. und 1,875 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
   ]
  },
  "ng:kauf:800k:ZH": {
@@ -8656,9 +8810,9 @@
     "erlassNr": "RL 216.200",
     "artikel": "Art. 11 cpv. 1",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "1.1.2017",
+    "stand": "17.5.2024",
     "verifiziert": "recherche",
-    "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12)."
+    "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12). Ab 1.1.2027 gelten 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
    }
   },
   "gesamtGebuehren": {
@@ -8884,8 +9038,11 @@
   },
   "handaenderungssteuer": {
    "ergebnis": {
-    "deterministisch": false,
-    "hinweis": "ZH erhebt keine Handänderungssteuer (abgeschafft per 1.1.2005)."
+    "deterministisch": true,
+    "betragChf": 0,
+    "schritte": [
+     "Fixgebühr CHF 0"
+    ]
    },
    "quelle": {
     "erlassName": "Keine Handänderungssteuer",
@@ -8901,7 +9058,10 @@
    "vonChf": 7200,
    "bisChf": 7200
   },
-  "gesamtMitSteuer": null,
+  "gesamtMitSteuer": {
+   "vonChf": 7200,
+   "bisChf": 7200
+  },
   "hinweise": [
    "Erwerbs-Nebenkosten beim Grundstückkauf: Beurkundung (Notariat) + Grundbucheintrag; optional Grundpfand (Schuldbrief) und Handänderungssteuer.",
    "Beträge sind die kantonalen Gebühren nach Kaufpreis bzw. Pfandsumme; Auslagen (Porti, Auszüge) sind nicht enthalten.",

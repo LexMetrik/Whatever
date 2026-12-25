@@ -17,7 +17,7 @@ import {
 } from '../../lib/notariatGrundbuch';
 import { KANTONE, KANTON_NAMEN, type KantonCode } from '../../data/tarif/typen';
 import { getStandardKanton } from '../../lib/einstellungen';
-import { chfGanz as chf } from '../../lib/vorlagen/datum';
+import { chfBedingt as chf } from '../../lib/format';
 
 // ─── Notariats- & Grundbuchkosten beim Grundstückkauf ───────────────────────
 // Reine Darstellung (§3): gerechnet wird in lib/notariatGrundbuch.ts über die
@@ -50,15 +50,13 @@ function PostenKarte({ titel, posten, akzent }: { titel: string; posten: NgPoste
   const q = posten.quelle;
   const e = posten.ergebnis;
   // «Entfällt»-Fall: dieser Kanton kennt die Position gar nicht (z. B. keine
-  // Handänderungssteuer). Datenmarker: kein Erlass/Artikel + nicht beziffert.
-  // Dann KLAR «Entfällt» zeigen statt des irreführenden «nach Vereinbarung/
-  // Aufwand» (das suggeriert eine verhandelbare Gebühr).
-  const entfaellt = !e.deterministisch && q.erlassNr === '—' && q.artikel === '—';
+  // Handänderungssteuer). Datenmarker: kein Erlass/Artikel, Betrag CHF 0.
+  const entfaellt = q.erlassNr === '—' && q.artikel === '—';
   return (
     <div className={`lc-tile ${akzent ? 'lc-akzent-w' : ''}`}>
       <p className="text-xs text-ink-500 mb-1">{titel}</p>
       <p key={ngPostenText(posten)} className="lc-wert-puls text-body-l font-semibold text-ink-900 num">{entfaellt ? 'Entfällt' : ngPostenText(posten)}</p>
-      {!e.deterministisch && !entfaellt && <p className="mt-1 text-body-s text-ink-600">Rahmen/aufwandabhängig – konkrete Festsetzung im Einzelfall.</p>}
+      {!e.deterministisch && <p className="mt-1 text-body-s text-ink-600">Rahmen/aufwandabhängig – konkrete Festsetzung im Einzelfall.</p>}
       {!entfaellt && (
         <p className="mt-2 text-xs text-ink-500">
           {q.erlassName} ({q.erlassNr}), <KantonArtikelTrigger quelle={q} /> · Stand {q.stand}

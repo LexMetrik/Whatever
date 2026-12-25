@@ -163,7 +163,8 @@ export const FSP_LINK_SPEC: PermalinkSpec<FspFelder & Record<string, unknown>> =
 // Parameter): die Form liest/teilt, die Fahrpläne bauen vorbefüllte Links.
 
 export type BgerLink = {
-  weg: string; zivilGebiet?: string; objekt?: string;
+  weg: string; zivilGebiet?: string; objekt?: string; art93?: string;
+  wdBetrag?: number; wdPeriode?: string; wdDauer?: string; wdJahre?: number;
   vermoegensrechtlich?: boolean; streitwert?: number;
   vorsorglich?: boolean; eheschutz?: boolean; einzigeInstanz?: boolean;
   konkursrichter?: boolean; schiedsgericht?: boolean; markenwiderspruch?: boolean; hkue?: boolean;
@@ -174,6 +175,12 @@ export const BGER_LINK_SPEC: PermalinkSpec<BgerLink & Record<string, unknown>> =
   weg: { p: 'w', typ: 'str', gueltig: einerVon('zivil', 'schkg_aufsicht', 'straf', 'verwaltung') },
   zivilGebiet: { p: 'g', typ: 'str', gueltig: einerVon('schuldrecht', 'arbeit', 'miete', 'versicherungsvertrag', 'haftpflicht', 'uwg', 'immaterialgueter', 'rechtsoeffnung', 'schkg_uebrig', 'personenrecht', 'familienrecht', 'erbrecht', 'sachenrecht', 'baeuerliches_bodenrecht') },
   objekt: { p: 'o', typ: 'str', gueltig: einerVon('endentscheid', 'teilentscheid', 'zwischen_zustaendigkeit_ausstand', 'zwischen_anderer') },
+  art93: { p: 'z', typ: 'str', gueltig: einerVon('offen', 'nachteil', 'ersparnis', 'keine') },
+  // Wiederkehrende Leistung (Art. 51 Abs. 4 BGG): aktiv, sobald `wdDauer` gesetzt ist.
+  wdDauer: { p: 'wd', typ: 'str', gueltig: einerVon('unbestimmt', 'bestimmt', 'leibrente') },
+  wdBetrag: { p: 'wl', typ: 'num', gueltig: (n) => Number.isFinite(n) && n >= 0 },
+  wdPeriode: { p: 'wp', typ: 'str', gueltig: einerVon('monat', 'jahr') },
+  wdJahre: { p: 'wj', typ: 'num', gueltig: (n) => Number.isFinite(n) && n > 0 },
   vermoegensrechtlich: { p: 'v', typ: 'bool' },
   streitwert: { p: 's', typ: 'num', gueltig: (n) => Number.isFinite(n) && n >= 0 },
   vorsorglich: { p: 'vm', typ: 'bool' },

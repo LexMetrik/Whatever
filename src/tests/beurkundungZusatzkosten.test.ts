@@ -162,7 +162,8 @@ describe('Pfandrechtssteuer (Schuldbrief) — kantonale Sätze und Freigrenze', 
   });
 
   it('FR: keine Freigrenze — Satz greift ab dem ersten Franken', () => {
-    expect(pfand('FR', 3_000)?.von).toBe(23);    // 3000 × 0,75 % = 22,5 → 23
+    // DEKLARIERTE ÄNDERUNG (RV-98, 25.12.2026, §6.3): vorher 23 (Hauskonvention ganze Franken); LDMG Art. 23 kennt keine Rundung.
+    expect(pfand('FR', 3_000)?.von).toBe(22.5);  // 3000 × 0,75 %
   });
 });
 
@@ -178,6 +179,10 @@ describe('Pfandsteuer als eigene Quelle (RL-28 Teil 3) — Rechenfunktion', () =
   it('GE: 0,65 % × 2,1 = 1,365 % der Pfandsumme', async () => {
     expect(await b('GE', 1_000_000)).toBe(13_650);
     expect(await b('GE', 100_000)).toBe(1_365);
+    expect(await b('GE', 50_001)).toBe(682.64); // LDE Art. 8: 50’010 × 1,365 % = 682.6365
+    expect(await b('GE', 100)).toBe(4.2);  // LDE Art. 8: mindestens 2, dazu 110 % (LCACant Art. 4 lit. b)
+    expect(await b('GE', 307)).toBe(4.23); // 310 × 1,365 % = 4.2315
+    expect(await b('GE', 300)).toBe(4.2);  // 4.095 → Minimum
     expect((await fn())('GE', 1_000_000)?.satzProzentEffektiv).toBe(1.365);
     expect((await fn())('GE', 1_000_000)?.label).toBe('Pfandrechtssteuer (1.365 %)');
   });
@@ -187,10 +192,12 @@ describe('Pfandsteuer als eigene Quelle (RL-28 Teil 3) — Rechenfunktion', () =
     expect(await b('VS', 1_001)).toBe(20);
     expect(await b('VS', 15_000)).toBe(20);
     expect(await b('VS', 20_000)).toBe(20);
-    // 20’001 → Basis 20’100 → 0,2 % = 40.20; die Anzeige rundet wie bisher auf ganze Franken (FR 3000 → 23) → 40
-    expect(await b('VS', 20_001)).toBe(40);
+    // DEKLARIERTE ÄNDERUNG (RV-98, 25.12.2026, §6.3): auf Rappen, vorher 40 und 2’000.
+    expect(await b('VS', 20_001)).toBe(40.2); // Basis 20’100 × 0,2 %
     expect(await b('VS', 1_000_000)).toBe(2_000);
-    expect(await b('VS', 1_000_001)).toBe(2_000); // Basis 1’000’100 × 0,2 % = 2000.20 → ganze Franken 2000
+    expect(await b('VS', 1_000_001)).toBe(2_000.2); // Basis 1’000’100 × 0,2 %
+    expect((await fn())('VS', 15_000)?.label).toBe('Pfandrechtssteuer (Festbetrag)');
+    expect((await fn())('VS', 20_001)?.label).toBe('Pfandrechtssteuer (0.2 %)');
   });
 
   it('übrige Kantone unverändert: FR 0,75 %, JU 3,5 ‰ (min 30), VD 2 ‰ (Freigrenze 5’000, Basis auf 1’000 ab)', async () => {

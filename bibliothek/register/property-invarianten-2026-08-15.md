@@ -198,7 +198,7 @@ Datei: `src/tests/bgerRechtsweg.property.test.ts` · numRuns 1000.
 | BG-5 | Zivil: Verdikt entspricht exakt der gebietsabhängigen Schwelle (15 000 arbeits-/mietrechtlich, sonst 30 000); ohne bezifferten Streitwert bleibt es «offen» statt «zulässig». | Art. 74 Abs. 1 lit. a/b BGG; §8 | technisch bewiesen |
 | BG-6 | Schiedsbeschwerde und SchKG-Aufsicht sind streitwertunabhängig; Aufsichtsfrist 10 Tage, bei Wechselbetreibung 5 Tage und ohne Stillstand. | Art. 77 / 74 Abs. 2 lit. c / 100 Abs. 2 lit. a / 100 Abs. 3 lit. a / 46 Abs. 2 lit. b BGG | technisch bewiesen |
 | BG-7 | Die Abteilungs-Zuteilung ist total (jedes Zivilgebiet erhält genau eine der beiden Abteilungen mit passendem Norm-Anker); Rechtsöffnung geht in die I., übrige SchKG-Sachen in die II. | Art. 33 lit. i / Art. 34 lit. c BGerR | technisch bewiesen |
-| BG-8 | `bgerKapitalwert20x(x) = 20·x`, monoton, nie negativ. | Art. 51 Abs. 4 BGG | technisch bewiesen |
+| BG-8 | Kapitalwert ungewisser Dauer = 20 × Jahresbetrag. | Art. 51 Abs. 4 BGG | technisch bewiesen |
 
 ## `prozesskosten` — Art. 95–99/106–118 ZPO
 

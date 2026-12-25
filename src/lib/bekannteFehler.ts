@@ -30,27 +30,7 @@ export const BEKANNTER_FEHLER_SATZ =
   'Für dieses Werkzeug sind falsche Ergebnisse belegt, die noch nicht behoben sind. '
   + 'Ob die eigene Eingabe betroffen ist, lässt sich nicht sicher ausschliessen.';
 
-const STAFFEL: BekannterFehler = {
-  fb: 'RV-18',
-  text: 'Staffeltarife mit Höchstbetrag oder Rundung werden falsch gerechnet (Deckel und Rundung).',
-};
-
-export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {
-  'notariat-grundbuch': [
-    STAFFEL,
-    { fb: 'RV-82', text: '«Weitere Geschäftsarten» FR, VD, VS, JU, NE nicht abgebildet.' },
-  ],
-  streitwert: [
-    { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
-  ],
-  'bgg-fristen': [
-    { fb: 'RV-26', text: 'Streitwert wiederkehrender Leistungen nach Art. 51 Abs. 4 BGG falsch berechnet.' },
-  ],
-  zustaendigkeit: [
-    { fb: 'RV-33', text: 'Bestimmung der Schlichtungsbehörde doppelt vorhanden, die beiden Fassungen weichen voneinander ab.' },
-    { fb: 'RV-79', text: 'Zwischenentscheide: Rechtsmittel als «zulässig» ausgewiesen, obwohl Art. 92/93 BGG es einschränken.' },
-  ],
-};
+export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {};
 
 /** Vereinigung über die Werkzeuge eines Ergebnisses (verschachtelte Rahmen), ohne Doppel. */
 export function bekannteFehlerFuer(werkzeuge: readonly string[]): BekannterFehler[] {

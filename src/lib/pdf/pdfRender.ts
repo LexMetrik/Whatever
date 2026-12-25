@@ -41,6 +41,7 @@ const STATUS_FARBE: Record<BerechnungsStatus, [number, number, number]> = {
   gueltigkeit_offen: DEZENT,
   kein_anspruch: ROT,
   unzulaessig: ROT,
+  bedingt: WARN,
   ktg_regime: WARN,
 };
 

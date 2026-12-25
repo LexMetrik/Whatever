@@ -24,6 +24,8 @@ const STATUS_CONFIG: Record<BerechnungsStatus, { label: string; cls: string; ver
   gueltigkeit_offen: { label: 'Gültigkeit offen', cls: 'lc-badge lc-badge-soft', verdikt: 'text-ink-900',
                    hint: 'Ob die Kündigung gültig ist, hängt von Umständen ab, die hier nicht erfasst sind.' },
   unzulaessig:   { label: 'Unzulässig',    cls: 'lc-badge lc-badge-danger', verdikt: 'text-danger-700' },
+  bedingt:       { label: 'Bedingt',       cls: 'lc-badge lc-badge-warn',   verdikt: 'text-ink-900',
+                   hint: 'Das Ergebnis hängt von einer Voraussetzung ab, die hier nicht geklärt ist – siehe Hinweise.' },
   ktg_regime:    { label: 'KTG-Regime',    cls: 'lc-chip',                  verdikt: 'text-ink-900' },
 };
 
