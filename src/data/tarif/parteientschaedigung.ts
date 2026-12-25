@@ -8,7 +8,7 @@
 // Parteientschädigung gesprochen (Engine-Vorschalter). Abnahme David offen (§7).
 
 import type { KantonCode, KantonalerTarif } from './typen';
-import { PE_HINWEIS } from './hinweistexte';
+import { PE_HINWEIS, VS_RECHTSBEISTAND } from './hinweistexte';
 import type { SockelProzentBand } from '../../lib/tarif/staffel';
 
 const INF = Infinity;
@@ -418,11 +418,11 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     ] },
   },
   VS: {
-    kanton: 'VS', erlassName: 'Gebührentarif (LTar)', erlassNr: 'SR 173.8',
+    kanton: 'VS', erlassName: 'Gebührentarif (LTar)', erlassNr: 'RS 173.8',
     artikel: 'Art. 32 (i.V.m. Art. 27/28)', stand: '1.1.2025', kriterien: ['Natur und Bedeutung der Sache', 'Schwierigkeit', 'Umfang der Arbeit', 'sinnvoll aufgewendete Zeit', 'finanzielle Lage der Partei'],
     kriterienNorm: 'Art. 27 Abs. 1 LTar',
     verifiziert: 'doppelt', mwstInbegriffen: true,
-    hinweis: 'Rahmen je Band (amtliche Tabelle Art. 32 Abs. 1, alle 25 Streitwertstufen); >1 Mio: 3,3 % des Streitwerts, max CHF 140 000. Inkl. MwSt. Amtliche Verteidigung 70 %. Die beiden amtlichen Sprachfassungen der Version 3360 weichen in zwei Zellen voneinander ab: Streitwert 300’001–350’000 DE «bis 24’000» / FR «à 24’900», Streitwert 900’001–1’000’000 DE «von 33’100» / FR «de 33’300». Kodiert ist die französische Fassung, auf die die Quelle verweist.',
+    hinweis: `Rahmen je Streitwertstufe (Art. 32 Abs. 1), MwSt. inbegriffen. Über 1 000 000 nennt das Gesetz 3,3 % des Streitwerts, höchstens 140 000. Das Kantonsgericht geht dort von einem Rahmen von 33 000 bis 140 000 aus (Urteile C1 22 116 vom 31.7.2024 und C1 23 80 vom 23.10.2025); so rechnet auch dieser Rechner. Der Rahmen beginnt darum knapp tiefer als in der Stufe davor. Im Urteil C1 22 116 hielt das Kantonsgericht ein Honorar von 52 000 für angemessen, etwas mehr als 3,3 % des Streitwerts von rund 1,5 Millionen. Die deutsche und die französische Fassung weichen in zwei Stufen voneinander ab: Über 300 000 bis 350 000 endet der Rahmen bei 24 000 (deutsch) oder 24 900 (französisch), über 900 000 bis 1 000 000 beginnt er bei 33 100 (deutsch) oder 33 300 (französisch); ausgewiesen ist jeweils der weitere Rahmen. ${VS_RECHTSBEISTAND}`,
     quelleUrl: 'https://lex.vs.ch/app/fr/texts_of_law/173.8',
     regel: { typ: 'staffel_rahmen', baender: [
       { grenzeChf: 2000, minChf: 550, maxChf: 1400 },
@@ -441,8 +441,8 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
       { grenzeChf: 200000, minChf: 12800, maxChf: 17600 },
       { grenzeChf: 250000, minChf: 14400, maxChf: 19700 },
       { grenzeChf: 300000, minChf: 16100, maxChf: 21900 },
-      // DE/FR-Divergenz der amtlichen Fassung 3360: DE «bis 24'000», FR «à 24'900».
-      // Massgeblich hier die Fassung, auf die quelleUrl zeigt (/fr/) — Entscheid David offen.
+      // DE/FR-Divergenz der amtlichen Fassung 3360 (1.1.2025): DE «bis 24'000», FR «à 24'900».
+      // W-15 (24.9.2026): beide Werte als Spanne, also der weitere Rahmen.
       { grenzeChf: 350000, minChf: 17700, maxChf: 24900 },
       { grenzeChf: 400000, minChf: 19400, maxChf: 26200 },
       { grenzeChf: 450000, minChf: 21000, maxChf: 28300 },
@@ -451,11 +451,12 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
       { grenzeChf: 700000, minChf: 26700, maxChf: 33400 },
       { grenzeChf: 800000, minChf: 28900, maxChf: 36100 },
       { grenzeChf: 900000, minChf: 31100, maxChf: 38500 },
-      // DE/FR-Divergenz: DE «von 33'100», FR «de 33'300» — hier FR (quelleUrl /fr/).
-      { grenzeChf: 1000000, minChf: 33300, maxChf: 41200 },
-      // >1 Mio: 3,3 % des Streitwerts, max CHF 140 000; Untergrenze = Anschluss-
-      // Höchstbetrag des Vorbands (Monotonie, kein Wegfall der von-Grenze).
-      { grenzeChf: INF, minChf: 41200, maxProzent: 3.3, mindestChf: 41200, hoechstChf: 140000 },
+      // DE/FR-Divergenz: DE «von 33'100», FR «de 33'300»; W-15: der weitere Rahmen.
+      { grenzeChf: 1000000, minChf: 33100, maxChf: 41200 },
+      // Über 1 Mio (RV-23): «3.3 pour cent sans dépasser 140'000». Rahmen 33'000–140'000 nach Kantonsgericht
+      // C1 22 116 (31.7.2024) E. 7.1.3 und C1 23 80 (23.10.2025) E. 20.1.3, 20.2.3; Entscheid 25.12.2026
+      // (plan/ENTSCHEIDE.md). Die Untergrenze liegt 100 unter der Stufe davor: so steht es im Tarif.
+      { grenzeChf: INF, minChf: 33000, maxChf: 140000 },
     ] },
   },
   NE: {

@@ -148,10 +148,11 @@ function schlichtungText(regel: TarifRegel): string {
 /** Gericht 1. Instanz: Rahmen für den Streitwertbereich SW_VON–SW_BIS, je Streitwertstufe. */
 function gerichtText(regel: TarifRegel): string {
   if (regel.typ === 'rahmen') {
-    const w = wert(regel, SW_BIS);
-    // Kein Zusatz zur Streitwertabhängigkeit: in den Tarifdaten nicht maschinell erkennbar
-    // (AI/AR/SG erhöhen den Rahmen nach Streitwert, nur im Tarif-Hinweis beschrieben).
-    return spanne(w.von, w.bis);
+    const rahmenBei = (sw: number) => { const w = wert(regel, sw); return spanne(w.von, w.bis); };
+    if (!regel.streitwertFaktor) return rahmenBei(SW_BIS);
+    // SG/AI/AR erhöhen die Obergrenze nach Streitwert (RV-21): je Stufe ein Abschnitt, Rahmen am oberen Rand.
+    const grenzen = [SW_VON, ...regel.streitwertFaktor.stufen.map((s) => s.ueberChf).filter((x) => x > SW_VON && x < SW_BIS), SW_BIS];
+    return `Streitwert ${grenzen.slice(1).map((bis, i) => `${fmt(grenzen[i])}–${fmt(bis)}: ${rahmenBei(bis)}`).join(' · ')}`;
   }
   const kopf = `Streitwert ${fmt(SW_VON)}–${fmt(SW_BIS)}: `;
   if (regel.typ === 'staffel_rahmen') {

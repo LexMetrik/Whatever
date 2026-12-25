@@ -48,7 +48,7 @@ Fehlt eines, ist das Verdikt nicht `bestanden`. Den Buchstaben erfüllen
 (quittieren ohne echten Durchgang) verletzt den Geist — `gegenpruefung:ok`
 prüft die Belege nicht, darum bist du die Prüfung.
 
-**Praxis:** Erwartungen vor dem Ergebnis festhalten; Sabotage-Proben (Prüflogik
+**Praxis:** Sabotage-Proben (Prüflogik
 kaputt machen, Rot beobachten); den Bauer fragen, welcher Stelle er am
 wenigsten traut. Delta-Runde: denselben Prüfer fortsetzen, nie einen
 Bau-Agenten als Prüfer.
@@ -74,6 +74,8 @@ Bau-Agenten als Prüfer.
 - **Geprüfter Stand = benannter SHA:** Auftrag nennt den Ziel-SHA, Prüfer
   bestätigt ihn (`git rev-parse HEAD`) und nennt ihn im Verdikt; ohne SHA gilt
   das Verdikt als nicht erfolgt.
+- Tarif-Diff über mehrere Kantone: je Kantonsgruppe ein Prüfer, dazu einer für
+  Neutralität und Tests (#1467).
 - Stützt sich der Bau auf einen Entscheid Davids, zitiert der Auftrag Wortlaut
   und Quelle, nicht eine Paraphrase.
 
@@ -100,23 +102,21 @@ Feiertags-/Computus-Verschiebung, Regime-Wechsel (Regimes nie kollabiert).
   ```
   npm run gegenpruefung:ok -- --bereich --verdikt=bestanden \
     --engine="<Snapshot/Engine>" --quelle="fedlex <name> <YYYYMMDD>" \
-    --notiz="<was gegen welche Norm/Quelle geprüft>"
+    --notiz="<was gegen welche Norm/Quelle geprüft>" \
+    --modell="<Prüfmodell>" --linsen="<Linsen>" --befunde="<Befunde>"
   ```
 
-  Berechnet den Diff-Hash, schreibt `bibliothek/.gegenpruefung-pending`, hängt
-  die Register-Zeile an. Jeder weitere Edit kippt den Hash ⇒ neuer Durchgang.
-  Auflagen vorher einbauen; das Werkzeug kennt nur `bestanden`. `check:merge-schutz`
-  gleicht den Hash mit dem Diff ab (neu hinzugefügte Zeile mit Hash über
-  merge-base..KOPF, Verdikt bestanden/behoben; gestapelte Queue-Commits je
-  einzeln, höchstens 60 — darüber ROT, dann Gesamt-Quittung über den
-  Bereich): ROT «Quittung passt nicht zum Diff» ⇒ neu prüfen, erst auf dem
-  Stand quittieren, der landet.
-- **Trailer:** `Gegenpruefung: bestanden (Opus, <Linsen>) — <Befunde>`,
-  Befund-Teil ≥ 15 Zeichen (nie nur «keine», sondern «keine: <Beleg>»), bzw.
-  `Gegenpruefung: n/a — reine Prüflogik`. Einzeilig, im letzten Absatz, nur
-  Trailer-Zeilen dort — **im Quittungs-Commit UND im PR-Body**: der CI-Job
-  `merge-schutz` hat keinen `gh`-Zugang und liest nur die Commits (#1392 rot,
-  15.10.2026); der PR-Body zählt für Hook und Squash.
+  Jeder weitere Edit kippt den Hash ⇒ neuer Durchgang. Auflagen vorher
+  einbauen; das Werkzeug kennt nur `bestanden`. `check:merge-schutz` ROT
+  «Quittung passt nicht zum Diff» ⇒ neu prüfen, erst auf dem Stand quittieren,
+  der landet.
+- **Trailer:** das Werkzeug prüft die Form vor dem Schreiben und gibt die Zeile
+  aus; Befund nie nur «keine», sondern «keine: <Beleg>». Wortgleich in den
+  Quittungs-Commit UND den PR-Body (Block-Form: Skill `bauschritt` «Trailer»):
+  der CI-Job `merge-schutz` hat keinen `gh`-Zugang und liest nur die Commits
+  (#1392 rot, 15.10.2026); der PR-Body zählt für Hook und Squash.
+  `Gegenpruefung: n/a — reine Prüflogik` macht das Tor nie grün: Tor- und
+  Risikopfade (`kern.ts`) brauchen ein echtes Verdikt.
 
 Kein Aufweichen eines anderen Tors; alte Nachweise sind nicht recyclebar.
 

@@ -32,8 +32,8 @@
     "folge": [
       "Aktenzeichen",
       "PDF {\"title\":\"ZPO-Fristberechnung\",\"fileBase\":\"ZPO-Fristen\",\"domain\":\"zpo-fristen\",\"sha\":\"beff8bcf88e19cf2\"}",
-      "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Fristende (dies ad quem): 14.02.2025, 24.00 Uhr.\",\"dateiName\":\"ZPO-Frist.ics\",\"endISO\":\"2025-02-14\",\"query\":\"?e=2025-01-15&u=tage&l=30&v=ordentlich&k=ZH&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ea=0&el=10&eu=tage\",\"titel\":\"Fristende ZPO – 30 Tage\"}",
-      "Teilen {\"query\":\"?e=2025-01-15&u=tage&l=30&v=ordentlich&k=ZH&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ea=0&el=10&eu=tage\"}"
+      "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Fristende (dies ad quem): 14.02.2025, 24.00 Uhr.\",\"dateiName\":\"ZPO-Frist.ics\",\"endISO\":\"2025-02-14\",\"query\":\"?e=2025-01-15&u=tage&l=30&v=ordentlich&k=ZH&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ph=rechtsmittel\",\"titel\":\"Fristende ZPO – 30 Tage\"}",
+      "Teilen {\"query\":\"?e=2025-01-15&u=tage&l=30&v=ordentlich&k=ZH&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ph=rechtsmittel\"}"
     ],
     "zeilen": [
       "PDF in «flex flex-wrap items-center gap-3»",
@@ -481,8 +481,8 @@
     "folge": [
       "Aktenzeichen",
       "PDF {\"title\":\"ZPO-Fristberechnung\",\"fileBase\":\"ZPO-Fristen\",\"domain\":\"zpo-fristen\",\"sha\":\"2b01d628dd866f3d\"}",
-      "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Fristende (dies ad quem): 12.03.2026, 24.00 Uhr.\",\"dateiName\":\"ZPO-Frist.ics\",\"endISO\":\"2026-03-12\",\"query\":\"?e=2026-02-10&u=tage&l=30&v=ordentlich&k=BS&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ea=0&el=10&eu=tage\",\"titel\":\"Fristende ZPO – 30 Tage\"}",
-      "Teilen {\"query\":\"?e=2026-02-10&u=tage&l=30&v=ordentlich&k=BS&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ea=0&el=10&eu=tage\"}"
+      "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Fristende (dies ad quem): 12.03.2026, 24.00 Uhr.\",\"dateiName\":\"ZPO-Frist.ics\",\"endISO\":\"2026-03-12\",\"query\":\"?e=2026-02-10&u=tage&l=30&v=ordentlich&k=BS&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ph=rechtsmittel\",\"titel\":\"Fristende ZPO – 30 Tage\"}",
+      "Teilen {\"query\":\"?e=2026-02-10&u=tage&l=30&v=ordentlich&k=BS&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ph=rechtsmittel\"}"
     ],
     "zeilen": [
       "PDF in «flex flex-wrap items-center gap-3»",
@@ -511,8 +511,8 @@
     "folge": [
       "Aktenzeichen",
       "PDF {\"title\":\"ZPO-Fristberechnung\",\"fileBase\":\"ZPO-Fristen\",\"domain\":\"zpo-fristen\",\"sha\":\"2b01d628dd866f3d\"}",
-      "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Fristende (dies ad quem): 12.03.2026, 24.00 Uhr.\",\"dateiName\":\"ZPO-Frist.ics\",\"endISO\":\"2026-03-12\",\"query\":\"?e=2026-02-10&u=tage&l=30&v=ordentlich&k=BS&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ea=0&el=10&eu=tage\",\"titel\":\"Fristende ZPO – 30 Tage\"}",
-      "Teilen {\"query\":\"?e=2026-02-10&u=tage&l=30&v=ordentlich&k=BS&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ea=0&el=10&eu=tage\"}"
+      "ICS {\"aktenzeichen\":\"\",\"beschreibung\":\"Fristende (dies ad quem): 12.03.2026, 24.00 Uhr.\",\"dateiName\":\"ZPO-Frist.ics\",\"endISO\":\"2026-03-12\",\"query\":\"?e=2026-02-10&u=tage&l=30&v=ordentlich&k=BS&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ph=rechtsmittel\",\"titel\":\"Fristende ZPO – 30 Tage\"}",
+      "Teilen {\"query\":\"?e=2026-02-10&u=tage&l=30&v=ordentlich&k=BS&n=gesetzlich&z=empfangsbestaetigung&m=bundesgericht&ph=rechtsmittel\"}"
     ],
     "zeilen": [
       "PDF in «flex flex-wrap items-center gap-3»",
