@@ -43,14 +43,14 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 
 | Bereich | R | N | S | Zeilen |
 |---|---:|---:|---:|---:|
-| 1 Bundestext und Bundesmaterialien | 88 | 2 | 0 | 90 |
+| 1 Bundestext und Bundesmaterialien | 88 | 5 | 0 | 93 |
 | 2 Kantonstext | 16 | 8 | 0 | 24 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
 | 5 Rechner und Vorlagen | 88 | 26 | 0 | 114 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 38 | 39 |
-| **gesamt** | **232** | **116** | **38** | **386** |
+| **gesamt** | **232** | **119** | **38** | **389** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -148,6 +148,9 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | B-88 | R | Bundestext (Vorbestand): ZEMIS-V Anh. 1 zwei Kopfzeilen fehlen; Formelvariablen AsylV 2 27a/31 klein; Absatzzahl doppelt (u. a. ZGB 124e, AIG 59, AsylG 91); Tabellenköpfe VTS Anh. 9/10, RDV Anh. 3, BPV Anh. 1; VRV 96 ohne Klammerverweis; Deep-Links KKV 126_z__2 ungeprüft | Snapshots Bund | ja (zu prüfen) | – | GP E0 24.12.2026 |
 | B-90 | R | Kuratierter Eintrag KS 5a (Umstrukturierungen) gegen die Fassung vom 22.12.2026 nachführen: er steht auf Fassung 1.2.2022 und ist seit 25.12.2026 so beschriftet, mit Link zur neueren; diese hat keinen Bezug zum FusG | src/lib/materialien/register.ts (ESTV-KS-DBG-5A) | ja | – | GP #1486 25.12.2026 |
 | B-91 | N | ESTV-KS-DBG-26 (2009) und -26-V2024 tragen beide «Nr. 26»: das Versionsjahr aus dem Titel ergibt keinen Nummern-Zusatz, nur der Titel unterscheidet die Fassungen | adapter-estv-ks.ts (vergibIds) | ja | – | GP #1486 25.12.2026 |
+| B-92 | N | Zwei Dateien desselben gepflegten KS (5a, 6a, 32a, 37) mit dem gepflegten Jahr ergeben eine Schlüssel-Kollision: Nachzug rot, Kreisschreiben ruhen. Auf main wurden beide übersprungen. Soll: berichten statt rot | adapter-estv-ks.ts (vergibIds, Regel 4) | ja (nicht ausgelöst) | – | GP #1486 25.12.2026 |
+| B-93 | N | Lädt die ESTV eine gepflegte KS-Fassung unter neuem Dateinamen neu hoch, entsteht ein zweites Dokument; bei 5a mit gleichem Dokumentdatum färbt das Dubletten-Tor den ganzen Nachzug rot | adapter-estv-ks.ts, check-materialien.ts (§2.6) | ja (nicht ausgelöst) | – | GP #1486 25.12.2026 |
+| B-94 | N | Eine KS-Datei ohne Jahr im Namen wird nicht als Kreisschreiben erkannt und landet als eigenes Dokument ohne Nummer (Schlüssel ESTV-KS-DBST-…), auch neben dem gepflegten Eintrag; so auch auf main | adapter-estv-ks.ts | ja (nicht ausgelöst) | – | GP #1486 25.12.2026 |
 
 ## 2 · Kantonstext (24 Zeilen)
 
