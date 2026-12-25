@@ -34,7 +34,6 @@ import { letzerTagDesMonats,
   formatDatum,
   intervallSchnittTage,
   istInIntervall,
-  sperrfristEnde,
 } from './datumsUtils';
 import { berechneKuendigungsfrist, subFristMonate } from './kuendigungsfrist';
 import { rechne336d } from './sperrfristen336d';
@@ -73,16 +72,15 @@ type SperrfristIntervall = {
    *  aufgebraucht, die Arbeitsunfähigkeit dauert an. Läuft die (gehemmte)
    *  Kündigungsfrist über den Jahrestag, wird sie dort ERNEUT unterbrochen:
    *  längere Sperrfrist unter Anrechnung der bezogenen Tage. Der Kandidat wirkt
-   *  nur, wo er die laufende Frist tatsächlich schneidet (Hemmungspfad). */
-  folgeKandidat?: FolgeKandidat;
+   *  nur, wo er die laufende Frist tatsächlich schneidet (Hemmungspfad).
+   *  Höchstens zwei: am 1. und am 5. Jahrestag. */
+  folgeKandidaten?: FolgeKandidat[];
 };
 
 type FolgeKandidat = {
   von: Date; bis: Date; zusatzTage: number; neueMaxTage: number; jahrestag: Date; dj: number;
-  /** Bezogene Sperrtage derselben Ursache bis und mit `bis`. */
-  bezogen: number;
-  /** Frühere Sperrzeiten derselben Ursache und Ende der Verhinderung, für die Gegenprobe der Anrechnung. */
-  fruehere: Iv[]; endeVerhinderung: Date;
+  /** Bezogene Sperrtage derselben Ursache bis und mit `bis`; davon in diesem Ereignis. */
+  bezogen: number; bezogenImEreignis: number;
 };
 
 /** Gegenprobe zu nicht einheitlich beantworteten Fragen bei Krankheit/Unfall
@@ -112,6 +110,7 @@ function berechneSperrfristIntervall(
   vertragsbeginn: Date,
   lesart: Lesart,
   probezeitEnde: Date | undefined,
+  fristBeginn: Date,
 ): SperrfristIntervall {
   const bis = parseISO(ereignis.bis);
   const vonEingabe = parseISO(ereignis.von);
@@ -120,8 +119,6 @@ function berechneSperrfristIntervall(
   const abProbezeitende = !lesart.probezeitZaehlt && ereignis.typ === 'krankheit_unfall' && !!probezeitEnde
     && !isAfter(vonEingabe, probezeitEnde) && isAfter(bis, probezeitEnde);
   const von = abProbezeitende ? addDays(probezeitEnde!, 1) : vonEingabe;
-  const kontingentEnde = (beginn: Date, tage: number) =>
-    sperrfristEnde(beginn, abProbezeitende || lesart.ersterTagZaehlt ? tage - 1 : tage);
   const zaehlweise = abProbezeitende
     ? 'gezählt ab dem Tag nach Ablauf der Probezeit (Art. 336c Abs. 1 OR)' : 'Anfangstag zählt nicht (Art. 77 OR)';
 
@@ -129,88 +126,39 @@ function berechneSperrfristIntervall(
     case 'krankheit_unfall': {
       // Dienstjahr am Beginn der Verhinderung
       const dj = berechneDienstjahr(vertragsbeginn, von);
-      const kurzeMaxTage = dj <= 1 ? 30 : dj <= 5 ? 90 : 180;
+      const kurzeMaxTage = kontingentFuerDj(dj);
 
-      // §1.2: Anfangstag zählt nicht (Art. 77 OR) → sperrfristEnde = von + Tage (kein −1),
-      // gekappt durch tatsächliches Ende der Verhinderung ("bis").
-      const kurzeEndeMax = kontingentEnde(von, kurzeMaxTage);
-      const kurzeEnde = isBefore(bis, kurzeEndeMax) ? bis : kurzeEndeMax;
-
-      // §1.5 / C5: Dienstjahreswechsel 1→2 (30→90) oder 5→6 (90→180) während laufender Sperrfrist.
-      // BGE 133 III 517: längere Sperrfrist ab ERSTEM AUF-Tag berechnen; bereits verstrichene
-      // Tage werden dadurch automatisch angerechnet. Nur wenn die (kürzere) Sperrfrist beim
-      // Jahrestag NOCH LÄUFT.
-      if (dj === 1 || dj === 5) {
-        // addYears statt Date-Konstruktor: bei Vertragsbeginn 29.2. fällt der Jahrestag
-        // auf den 28.2. (wie differenceInYears in berechneDienstjahr) – kein Monatsüberlauf zum 1.3.
-        const jahrestag = addYears(vertragsbeginn, dj);
-        // Endet die kürzere Sperrfrist am Vortag des Jahrestags, ist offen, welcher der beiden
-        // Fälle von E. 3.3 gilt. Der erste verlangt, dass sie nicht «avant le début de la
-        // nouvelle année de service» endet; der zweite setzt voraus, dass die Kündigungsfrist
-        // dazwischen wieder läuft («recommence à courir») und «derechef suspendu» wird — ohne
-        // Lücke ist das nicht möglich. Gerechnet ist die durchgehende Sperrfrist (längerer
-        // Schutz, für den Kündigenden vorsichtiger); das Gegenergebnis steht beim Ergebnis
-        // (RV-161, RV-178).
-        const ohneLuecke = isEqual(jahrestag, addDays(kurzeEnde, 1));
-        const laeuftNoch =
-          !isBefore(jahrestag, von) && !isBefore(bis, jahrestag) &&
-          (!isAfter(jahrestag, kurzeEnde) || (ohneLuecke && !lesart.anschlussBeendet));
-        if (laeuftNoch) {
-          const neueMaxTage = dj === 1 ? 90 : 180;
-          const neuEndeMax = kontingentEnde(von, neueMaxTage); // ab erstem AUF-Tag, Art. 77 OR
-          const neuEnde = isBefore(bis, neuEndeMax) ? bis : neuEndeMax;
-          return {
-            von,
-            bis: neuEnde,
-            kontingent: neueMaxTage,
-            beschreibung:
-              `Krankheit/Unfall: Sperrfrist ${kurzeMaxTage} Tage (${dj}. DJ). Dienstjahreswechsel zum ${dj + 1}. DJ ` +
-              `am ${formatDatum(jahrestag)} ${ohneLuecke ? 'unmittelbar nach dem letzten Tag dieser Sperrfrist' : 'während laufender Sperrfrist'} → längere Sperrfrist ${neueMaxTage} Tage ` +
-              `${abProbezeitende ? 'ab Ablauf der Probezeit (Art. 336c Abs. 1 OR)' : 'ab erstem AUF-Tag (Art. 77 OR)'}, alte Tage angerechnet. Effektives Ende: ${formatDatum(neuEnde)}. ` +
-              `(BGE 133 III 517, zu verifizieren.)`,
-            normen: [N_336c_1, N_77],
-          };
-        }
-        // SHK-Abgleich-Fix 10.6.2026 (B2, deklarierte fachliche Änderung —
-        // normen/arbeitsrecht-shk-abgleich.md): zweite Konstellation von
-        // BGE 133 III 517 — Sperrfrist vor dem Jahrestag aufgebraucht, die
-        // Arbeitsunfähigkeit dauert am Jahrestag an. Kandidat für das
-        // Wiederaufleben ab Jahrestag: Zusatztage = Differenz der Kontingente
-        // (90−30 bzw. 180−90), gekappt auf das AUF-Ende. Der Jahrestag zählt als
-        // erster dieser Tage: Der Anfangstag ist nur beim Beginn der Verhinderung
-        // ausgenommen, sonst gäbe es 91 statt 90 Sperrtage (E. 3.3: Anrechnung,
-        // kein Mehr gegenüber der ununterbrochenen Sperrfrist; Fachänderung 25.12.2026,
-        // RV-161). Wirkung entscheidet sich erst am Hemmungsfenster.
-        if (isAfter(bis, jahrestag) || isEqual(bis, jahrestag)) {
-          const neueMaxTage = dj === 1 ? 90 : 180;
-          const zusatzTage = neueMaxTage - kurzeMaxTage;
-          const folgeEndeMax = addDays(jahrestag, zusatzTage - 1);
-          const folgeEnde = isBefore(bis, folgeEndeMax) ? bis : folgeEndeMax;
-          return {
-            von,
-            bis: kurzeEnde,
-            kontingent: kurzeMaxTage,
-            beschreibung:
-              `Krankheit/Unfall: Schutz max. ${kurzeMaxTage} Tage (${dj}. DJ), ${zaehlweise}. ` +
-              `Sperrfrist ${formatDatum(von)} – ${formatDatum(kurzeEnde)}.`,
-            normen: [N_336c_1, N_77],
-            folgeKandidat: {
-              von: jahrestag, bis: folgeEnde, zusatzTage, neueMaxTage, jahrestag, dj,
-              bezogen: kurzeMaxTage + differenceInDays(folgeEnde, jahrestag) + 1,
-              fruehere: [{ von, bis: kurzeEnde }], endeVerhinderung: bis,
-            },
-          };
-        }
+      // §1.2: Der Anfangstag ist geschützt, zählt aber nicht (Art. 77 OR): vor ihm ist ein Tag weniger
+      // als keiner bezogen. Die Sperrfrist endet so am Beginn + 30/90/180 Tage, spätestens am Ende der
+      // Verhinderung («bis»). Der Wechsel des Dienstjahrs folgt am 1. und am 5. Jahrestag derselben Regel
+      // wie beim Rückfall, gleich in welchem Dienstjahr die Verhinderung begann (krankheitSperrzeiten).
+      const [erste = { von, bis, kontingent: kurzeMaxTage, bezogenVorher: 0, bezogen: 0 } as KrankheitSperrzeit, ...spaetere] =
+        krankheitSperrzeiten(von, bis, vertragsbeginn, kurzeMaxTage, abProbezeitende || lesart.ersterTagZaehlt ? 0 : -1, lesart, fristBeginn, []);
+      const folgeKandidaten = spaetere.map((z) => folgeKandidatAus(z, 0));
+      if (erste.wechsel) {
+        const { tag: jahrestag, jahre, ohneLuecke } = erste.wechsel;
+        return {
+          von,
+          bis: erste.bis,
+          kontingent: erste.kontingent,
+          beschreibung:
+            `Krankheit/Unfall: Sperrfrist ${kurzeMaxTage} Tage (${dj}. DJ). Dienstjahreswechsel zum ${jahre + 1}. DJ ` +
+            `am ${formatDatum(jahrestag)} ${ohneLuecke ? 'unmittelbar nach dem letzten Tag dieser Sperrfrist' : 'während laufender Sperrfrist'} → längere Sperrfrist ${erste.kontingent} Tage ` +
+            `${abProbezeitende ? 'ab Ablauf der Probezeit (Art. 336c Abs. 1 OR)' : 'ab erstem AUF-Tag (Art. 77 OR)'}, alte Tage angerechnet. Effektives Ende: ${formatDatum(erste.bis)}. ` +
+            `(BGE 133 III 517, zu verifizieren.)`,
+          normen: [N_336c_1, N_77],
+          folgeKandidaten,
+        };
       }
-
       return {
         von,
-        bis: kurzeEnde,
+        bis: erste.bis,
         kontingent: kurzeMaxTage,
         beschreibung:
           `Krankheit/Unfall: Schutz max. ${kurzeMaxTage} Tage (${dj}. DJ), ${zaehlweise}. ` +
-          `Sperrfrist ${formatDatum(von)} – ${formatDatum(kurzeEnde)}.`,
+          `Sperrfrist ${formatDatum(von)} – ${formatDatum(erste.bis)}.`,
         normen: [N_336c_1, N_77],
+        folgeKandidaten,
       };
     }
 
@@ -412,36 +360,72 @@ function unionIntervalle(ivs: Iv[]): Iv[] {
   return merged;
 }
 
-/** Sperrzeiten eines Rückfalls: Jeder Tag der erneuten Verhinderung zählt gegen den Rest — der
- *  ausgenommene Anfangstag (Art. 77 OR) gehört zum Ersteintritt; eine zweigeteilte Krankheit gibt
- *  so nie mehr Schutz als dieselbe am Stück. Beginnt während des Rückfalls das 2. oder 6. Dienstjahr,
- *  gilt ab dann dessen Kontingent, die bezogenen Tage angerechnet. */
-type RueckfallZeit = Iv & { kontingent: number; bezogenVorher: number; bezogen: number };
-function rueckfallSperrzeiten(
-  von: Date, bis: Date, vertragsbeginn: Date, kontingentBeginn: number, bezogenVorher: number, lesart: Lesart,
-): RueckfallZeit[] {
-  const wechsel = lesart.rueckfallErsteintritt ? [] : [1, 5]
-    .map((jahre) => ({ tag: addYears(vertragsbeginn, jahre), kontingent: kontingentFuerDj(jahre + 1) }))
-    .filter((w) => isAfter(w.tag, von) && !isAfter(w.tag, bis) && w.kontingent > kontingentBeginn);
-  const zeiten: RueckfallZeit[] = [];
+/** Sperrzeiten EINER Krankheit oder eines Unfalls (Ersteintritt oder Rückfall) unter der Regel von
+ *  BGE 133 III 517 E. 3.3 für den Wechsel des Dienstjahrs: Beginnt während der Verhinderung das 2. oder
+ *  das 6. Dienstjahr, gilt ab dann dessen Sperrfrist (90 bzw. 180 Tage, Art. 336c Abs. 1 lit. b OR), die
+ *  schon bezogenen Tage angerechnet. Das Dienstjahr, in dem die Verhinderung begann, ist nicht massgebend
+ *  («ne fait nulle mention du début de l'incapacité de travail»): Auch wer im 2.–4. Dienstjahr erkrankte
+ *  oder über beide Jahrestage krank ist, hat ab dem 6. Dienstjahr 180 Tage (RV-186, 25.12.2026; vorher nur
+ *  bei Beginn im 1. und 5.).
+ *
+ *  Läuft die kürzere Sperrfrist am Jahrestag noch, läuft sie als längere durch (erste Konstellation: 90 bzw.
+ *  180 Tage ab dem ersten Tag). Ist sie vorher abgelaufen, lebt sie am Jahrestag auf (zweite Konstellation):
+ *  eigener Abschnitt, der Jahrestag zählt mit, sonst gäbe es 91 statt 90 Sperrtage (RV-161). Endet sie genau
+ *  am Vortag, ist offen, welcher der beiden Fälle gilt: Der erste verlangt, dass sie nicht «avant le début de
+ *  la nouvelle année de service» endet; der zweite, dass die Kündigungsfrist dazwischen wieder läuft
+ *  («recommence à courir»), was ohne Lücke nicht möglich ist. Gerechnet ist die durchgehende Sperrfrist
+ *  (für den Kündigenden vorsichtiger); das Gegenergebnis steht beim Ergebnis (RV-161, RV-178).
+ *
+ *  `bezogenVorher`: Ersteintritt −1, weil der Anfangstag nicht zählt (Art. 77 OR); beim Rückfall die bezogenen
+ *  Tage derselben Ursache. Dort zählt jeder Tag, damit eine zweigeteilte Krankheit nie mehr Schutz gibt als
+ *  dieselbe am Stück. `fruehere`: Sperrzeiten derselben Ursache vor dieser Verhinderung. */
+type KrankheitSperrzeit = Iv & {
+  kontingent: number; bezogenVorher: number; bezogen: number;
+  /** Beendete Dienstjahre, wenn die Sperrzeit an einem Jahrestag auflebt. */
+  jahre?: number;
+  /** Letzter Jahrestag, an dem sie ohne Unterbruch in die längere Sperrfrist überging. */
+  wechsel?: { tag: Date; jahre: number; ohneLuecke: boolean };
+};
+function krankheitSperrzeiten(
+  von: Date, bis: Date, vertragsbeginn: Date, kontingentBeginn: number, bezogenVorher: number,
+  lesart: Lesart, fristBeginn: Date, fruehere: Iv[], jahrestage: number[] = [1, 5],
+): KrankheitSperrzeit[] {
+  // addYears: Bei Vertragsbeginn 29.2. fällt der Jahrestag auf den 28.2., kein Überlauf zum 1.3.
+  const wechsel = jahrestage
+    .map((jahre) => ({ tag: addYears(vertragsbeginn, jahre), jahre, kontingent: kontingentFuerDj(jahre + 1) }))
+    .filter((w) => !isBefore(w.tag, von) && !isAfter(w.tag, bis) && w.kontingent > kontingentBeginn);
+  const zeiten: KrankheitSperrzeit[] = [];
   let bezogen = bezogenVorher;
-  [{ tag: von, kontingent: kontingentBeginn }, ...wechsel].forEach(({ tag, kontingent }, k) => {
+  [{ tag: von, jahre: undefined, kontingent: kontingentBeginn }, ...wechsel].forEach(({ tag, jahre, kontingent }, k) => {
+    const vorher = zeiten.at(-1);
+    const ohneLuecke = !!vorher && bezogen === vorher.kontingent;
+    const laeuftDurch = !!vorher && isEqual(addDays(vorher.bis, 1), tag) && !(lesart.anschlussBeendet && ohneLuecke);
+    // Gegenprobe zur Anrechnung: Lebt die Sperrfrist am Jahrestag auf, zählen nur die Tage, an denen
+    // die Kündigungsfrist stillstand.
+    if (lesart.nurStillstandAngerechnet && jahre != null && !laeuftDurch) {
+      bezogen = Math.min(bezogen, [...fruehere, ...zeiten]
+        .reduce((n, z) => n + intervallSchnittTage({ von: fristBeginn, bis: z.bis }, z), 0));
+    }
     const grenze = k < wechsel.length ? addDays(wechsel[k].tag, -1) : bis;
     const max = addDays(tag, kontingent - bezogen - 1);
     const ende = isBefore(grenze, max) ? grenze : max;
     if (isBefore(ende, tag)) return;
-    const vorher = zeiten.at(-1);
     const neu = bezogen + differenceInDays(ende, tag) + 1;
-    // Ohne Lücke läuft die Sperrfrist durch (wie bei andauernder Krankheit).
-    if (vorher && isEqual(addDays(vorher.bis, 1), tag) && !(lesart.anschlussBeendet && bezogen === vorher.kontingent)) {
-      Object.assign(vorher, { bis: ende, kontingent, bezogen: neu });
+    if (vorher && laeuftDurch) {
+      Object.assign(vorher, { bis: ende, kontingent, bezogen: neu, wechsel: { tag, jahre, ohneLuecke } });
     } else {
-      zeiten.push({ von: tag, bis: ende, kontingent, bezogenVorher: bezogen, bezogen: neu });
+      zeiten.push({ von: tag, bis: ende, kontingent, bezogenVorher: bezogen, bezogen: neu, jahre });
     }
     bezogen = neu;
   });
   return zeiten;
 }
+
+/** Am Jahrestag auflebende Sperrzeit; `bezogenVorEreignis`: bezogene Tage vor dem Ereignis (Rückfall). */
+const folgeKandidatAus = (z: KrankheitSperrzeit, bezogenVorEreignis: number): FolgeKandidat => ({
+  von: z.von, bis: z.bis, jahrestag: z.von, dj: z.jahre!, neueMaxTage: z.kontingent, zusatzTage: z.kontingent - z.bezogenVorher,
+  bezogen: z.bezogen, bezogenImEreignis: z.bezogen - bezogenVorEreignis,
+});
 
 // Probezeitverlängerung Art. 335b Abs. 3 OR: seit RL-16b (W-08 Stufe 2,
 // 25.9.2026) GERECHNET in berechneKuendigungsfrist (kuendigungsfristProbezeit.ts)
@@ -512,11 +496,11 @@ export function berechneSperrfristen(input: SperrfristenInput): SperrfristenErge
       `Bleibt es bei der Sperrfrist des Dienstjahrs, in dem die Ursache zuerst auftrat, ${rueckfallErsteintritt}.`,
     );
   }
-  const nurStillstand = gegenprobe({ nurStillstandAngerechnet: true });
+  const nurStillstand = ergebnis.status === 'nichtig' ? null : gegenprobe({ nurStillstandAngerechnet: true });
   if (nurStillstand) {
     offen(
       'Anrechnung beim Dienstjahreswechsel: Gerechnet sind alle Sperrtage des früheren Dienstjahrs, zusammen höchstens 90 bzw. 180 Tage (Art. 336c Abs. 1 lit. b OR). ' +
-      `Danach ${folge(ergebnis)}. BGE 133 III 517 E. 3.3 spricht von den Tagen, an denen die Kündigungsfrist stillstand. Zählen nur diese, ${nurStillstand}.`,
+      `Danach ${folge(ergebnis)}. BGE 133 III 517 E. 3.3 will nicht beide Sperrfristen zusammenzählen, spricht bei der Anrechnung aber nur von den Tagen, an denen die Kündigungsfrist stillstand. Zählen nur diese, ${nurStillstand}.`,
     );
   }
   return ergebnis;
@@ -679,6 +663,30 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
   const vb     = parseISO(input.vertragsbeginn);
   const zugang = parseISO(input.zugangKuendigung);
 
+  // ─── Kündigungsfrist, vom Endtermin zurückgerechnet ──────────────────
+
+  const ende_ungehemmt = kb.beendigungsdatum!; // Endtermin aus Modul B (inkl. Art.-335c-III-Resttage)
+  // Rückrechnung vom Endtermin (BGE 134 III 354 E. 2.2/3.3, BGE 115 V 437; abweichend
+  // BGE 131 III 467, in BGE 134 III 354 als nicht massgebend klargestellt).
+  // B1-Folgefix 10.6.2026: Anker der Rückrechnung ist der ORDENTLICHE Endtermin
+  // (ohne Vaterschafts-Resttage) — sonst rutscht das hemmbare Fenster um die
+  // Resttage nach hinten und frühe Sperrgründe gingen verloren; das Fenster
+  // endet aber am verlängerten Endtermin.
+  // RL-16 / S3b-a: halber Monat = 15 Tage, zuletzt gezählt (Art. 77 Abs. 1
+  // Ziff. 3 OR) → in der Rückrechnung zuerst abgezogen; subMonths(…, 0,5)
+  // rechnete vorher einen ganzen Monat zurück.
+  // RV-44 (25.12.2026, deklarierte Fachänderung): `beginn_frist` ist der ERSTE Tag
+  // der Frist. Monatsende: vom Folgetag des Endtermins zurück — 30.9., 1 Monat →
+  // 1.9.; 28.2., 2 Monate → 1.1. Beleg: BGE 119 II 449 E. 2b — 3 Monate auf den
+  // 30.6.1992 laufen «du 1er avril au 30 juin 1992», nicht ab 31.3. Vorher ab dem
+  // Endtermin selbst: subMonths klemmt am kürzeren Monat (30.9. → 30.8., 28.2. →
+  // 28.12.), das Fenster begann 1–3 Tage zu früh und eine vor der Frist beendete
+  // Verhinderung konnte das Ende um einen Monat verschieben.
+  // Freies Datum: die Frist läuft ab dem Tag nach dem Zugang (Art. 77 OR).
+  const beginn_frist = input.kuendigungsterminMonatsende
+    ? subFristMonate(startOfDay(addDays(kb.ordentlichesEndeDatum ?? ende_ungehemmt, 1)), kb.fristMonate)
+    : addDays(zugang, 1);
+
   // ─── Sperrfrist-Intervalle berechnen (§1.3: Rückfall ohne eigene Frist) ───
 
   const intervalle: SperrfristIntervall[] = [];
@@ -736,7 +744,11 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
           ? konto.kontingentErsteintritt : Math.max(konto.kontingent, kontingentFuerDj(djBeginn));
         const restVorher = Math.max(0, kontingentBeginn - konto.bezogen);
         const nurProbezeit = verbrauchtNichts(e.bis); // kein Schutz, keine bezogenen Tage
-        const zeiten = nurProbezeit ? [] : rueckfallSperrzeiten(von, bisEingabe, vb, kontingentBeginn, konto.bezogen, lesart);
+        const zeiten = nurProbezeit ? [] : krankheitSperrzeiten(
+          von, bisEingabe, vb, kontingentBeginn, konto.bezogen, lesart, beginn_frist, konto.sperrzeiten,
+          lesart.rueckfallErsteintritt ? [] : undefined,
+        );
+        const bezogenVorEreignis = konto.bezogen;
         // Ab dem ersten Tag geschützt: gewöhnliche Sperrfrist. Erst ab einem Jahrestag: Die
         // Sperrfrist lebt auf wie bei andauernder Krankheit (Folgekandidat).
         const erste = zeiten.length > 0 && isEqual(zeiten[0].von, von) ? zeiten[0] : null;
@@ -756,11 +768,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
             : ` Während des Rückfalls beginnt ein Dienstjahr mit längerer Sperrfrist: Es gelten ${kontingent} Tage unter Anrechnung der bezogenen Tage (vgl. BGE 133 III 517 E. 3.3).`);
         for (const z of zeiten) {
           if (z !== erste) {
-            folgeKandidaten.push({
-              ereignis: i + 1, typ: e.typ, von: z.von, bis: z.bis, jahrestag: z.von, dj: berechneDienstjahr(vb, z.von) - 1,
-              zusatzTage: z.kontingent - z.bezogenVorher, neueMaxTage: z.kontingent, bezogen: z.bezogen,
-              fruehere: [...konto.sperrzeiten], endeVerhinderung: bisEingabe,
-            });
+            folgeKandidaten.push({ ereignis: i + 1, typ: e.typ, ...folgeKandidatAus(z, bezogenVorEreignis) });
           }
           konto.sperrzeiten.push({ von: z.von, bis: z.bis });
           konto.kontingent = z.kontingent;
@@ -811,7 +819,7 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
         `als eigenständige Ursache gerechnet (eigene Sperrfrist). Bitte die Angabe prüfen.`,
       );
     }
-    const iv = berechneSperrfristIntervall(e, vb, lesart, pzEnde);
+    const iv = berechneSperrfristIntervall(e, vb, lesart, pzEnde, beginn_frist);
     if (iv.keinSchutz) {
       // Tatbestand greift nicht (Randfall-Fix 6.6.2026): kein Intervall, kein
       // Zähler-Eintrag mit negativen Tagen — nur der erklärende Schritt.
@@ -824,7 +832,8 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
       return;
     }
     intervalle.push(iv);
-    if (iv.folgeKandidat) folgeKandidaten.push({ ereignis: i + 1, typ: e.typ, ...iv.folgeKandidat });
+    const folgen = iv.folgeKandidaten ?? [];
+    folgeKandidaten.push(...folgen.map((f) => ({ ereignis: i + 1, typ: e.typ, ...f })));
     sperrIntervalle.push({ von: iso(iv.von), bis: iso(iv.bis), typ: e.typ });
     // Zähler: Krankheit nach Art.-77-Zählung (Anfangstag zählt nicht, daher
     // ohne +1 – deckungsgleich mit dem Kontingent); übrige Typen Kalendertage.
@@ -840,12 +849,12 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
     // UI-06: Konto für spätere Rückfälle derselben Ursache eröffnen.
     if (e.typ === 'krankheit_unfall' && iv.kontingent != null) {
       wurzelVon.set(i, i);
-      const f = iv.folgeKandidat;
+      const f = folgen.at(-1);
       konten.set(i, {
         // Am Jahrestag auflebende Tage sind bezogen, wie bei einer Krankheit am Stück.
         bezogen: f?.bezogen ?? beansprucht, kontingent: f?.neueMaxTage ?? iv.kontingent,
         kontingentErsteintritt: iv.kontingent, dj: berechneDienstjahr(vb, iv.von),
-        sperrzeiten: [{ von: iv.von, bis: iv.bis }, ...(f ? [{ von: f.von, bis: f.bis }] : [])],
+        sperrzeiten: [iv, ...folgen].map(({ von, bis }) => ({ von, bis })),
       });
     }
     rechenweg.push({
@@ -869,11 +878,14 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
     const zaehler = sperrtage.find((s) => s.ereignis === f.ereignis);
     if (zaehler && zaehler.kontingent != null) {
       zaehler.kontingent = f.neueMaxTage;
-      zaehler.beansprucht += differenceInDays(f.bis, f.von) + 1; // der Jahrestag zählt mit
+      zaehler.beansprucht = f.bezogenImEreignis; // der Jahrestag zählt mit
       zaehler.verbleibend = Math.max(0, f.neueMaxTage - f.bezogen);
     }
   };
-  const waehrendSperrfrist = sperrzeiten.find((iv) => istInIntervall(zugang, iv.von, iv.bis));
+  // Die Anrechnung betrifft nur den Stillstand einer laufenden Frist; ihre Gegenprobe läuft nur, wenn
+  // die gerechneten Sperrzeiten den Zugang nicht sperren (berechneSperrfristen).
+  const waehrendSperrfrist = lesart.nurStillstandAngerechnet
+    ? undefined : sperrzeiten.find((iv) => istInIntervall(zugang, iv.von, iv.bis));
 
   if (waehrendSperrfrist) {
     // Audit 5.6.2026: Massgeblich für die Wiederholung ist das Ende der
@@ -935,28 +947,6 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
   rechenweg.push(...kb.ergebnis.rechenweg);
   annahmen.push(...kb.ergebnis.annahmen);
 
-  const ende_ungehemmt = kb.beendigungsdatum!; // Endtermin aus Modul B (inkl. Art.-335c-III-Resttage)
-  // Rückrechnung vom Endtermin (BGE 134 III 354 E. 2.2/3.3, BGE 115 V 437; abweichend
-  // BGE 131 III 467, in BGE 134 III 354 als nicht massgebend klargestellt).
-  // B1-Folgefix 10.6.2026: Anker der Rückrechnung ist der ORDENTLICHE Endtermin
-  // (ohne Vaterschafts-Resttage) — sonst rutscht das hemmbare Fenster um die
-  // Resttage nach hinten und frühe Sperrgründe gingen verloren; das Fenster
-  // endet aber am verlängerten Endtermin.
-  // RL-16 / S3b-a: halber Monat = 15 Tage, zuletzt gezählt (Art. 77 Abs. 1
-  // Ziff. 3 OR) → in der Rückrechnung zuerst abgezogen; subMonths(…, 0,5)
-  // rechnete vorher einen ganzen Monat zurück.
-  // RV-44 (25.12.2026, deklarierte Fachänderung): `beginn_frist` ist der ERSTE Tag
-  // der Frist. Monatsende: vom Folgetag des Endtermins zurück — 30.9., 1 Monat →
-  // 1.9.; 28.2., 2 Monate → 1.1. Beleg: BGE 119 II 449 E. 2b — 3 Monate auf den
-  // 30.6.1992 laufen «du 1er avril au 30 juin 1992», nicht ab 31.3. Vorher ab dem
-  // Endtermin selbst: subMonths klemmt am kürzeren Monat (30.9. → 30.8., 28.2. →
-  // 28.12.), das Fenster begann 1–3 Tage zu früh und eine vor der Frist beendete
-  // Verhinderung konnte das Ende um einen Monat verschieben.
-  // Freies Datum: die Frist läuft ab dem Tag nach dem Zugang (Art. 77 OR).
-  const beginn_frist = input.kuendigungsterminMonatsende
-    ? subFristMonate(startOfDay(addDays(kb.ordentlichesEndeDatum ?? ende_ungehemmt, 1)), kb.fristMonate)
-    : addDays(zugang, 1);
-
   annahmen.push(
     `Hemmung nach Rückrechnungsprinzip: massgeblich ist die rückgerechnete Kündigungsfrist ` +
     `(${formatDatum(beginn_frist)} – ${formatDatum(ende_ungehemmt)}), nicht das Fenster ab Zugang (${formatDatum(zugang)}). ` +
@@ -972,17 +962,6 @@ function rechneSperrfristen(input: SperrfristenInput, lesart: Lesart): Sperrfris
     normen: [N_335c_1, N_336c_2],
     rechtsprechung: [rechtsprechung('BGE_134_III_354'), rechtsprechung('BGE_115_V_437'), rechtsprechung('BGE_131_III_467')],
   });
-
-  // Gegenprobe zur Anrechnung am Jahrestag (wirkt nur, wo die erste Sperrfrist
-  // ganz oder teilweise vor dem Beginn der Kündigungsfrist lag).
-  if (lesart.nurStillstandAngerechnet) {
-    folgeKandidaten.forEach((f) => {
-      const still = Math.min(f.neueMaxTage - f.zusatzTage,
-        f.fruehere.reduce((n, z) => n + intervallSchnittTage({ von: beginn_frist, bis: z.bis }, z), 0));
-      const max = addDays(f.jahrestag, f.neueMaxTage - still - 1);
-      f.bis = isBefore(f.endeVerhinderung, max) ? f.endeVerhinderung : max;
-    });
-  }
 
   // §1.3: Union der Sperrfrist-Intervalle bilden, dann mit dem Fenster schneiden.
   // Bug-Check 10.6.2026 (HOCH, deklarierte fachliche Änderung): Das Fenster
