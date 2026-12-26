@@ -453,7 +453,7 @@ function baue(
   const von = Math.min(...[t.vorspann, t.sachverhalt, t.erwaegungen, t.dispositiv].map((x) => x?.von ?? Infinity));
   const weg = verlust(q, von, t.titel, abschnitte, ref);
   if (weg) return { abschnitte: null, grund: `Verlust-Abgleich: ${weg}` };
-  return { abschnitte, gliederung, befunde, entfernt: [...q.seiten].filter((i) => i >= von).map((i) => q.zeilen[i]) };
+  return { abschnitte, gliederung, befunde, entfernt: [...q.seiten].sort((a, b) => a - b).filter((i) => i >= von).map((i) => q.zeilen[i]) };
 }
 
 /**

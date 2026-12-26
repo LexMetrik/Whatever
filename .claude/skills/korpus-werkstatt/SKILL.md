@@ -188,7 +188,7 @@ sperrt nicht) ⇒ Entwurf, weil check:merge-schutz dann nicht sperrte.
    wenn jeder erneut grün ist. Von Hand quittieren = Eintrag aus dem Block
    streichen (mit Begründung im PR). SG/AG/GR/BE: jeder neue Eintrag in der
    Stichprobe (`DATUM_VOLLPRUEFUNG`).
-   «[quelltreue] nicht aufgenommen» = Volltext ohne Erwägungsteil: kein Ausfall, nicht von Hand nachtragen.
+   «[quelltreue] …» = Text der Quelle nicht belegbar (Grund in der Zeile): nicht von Hand nachtragen; ganzes Gericht = Ausfall.
 2. Pflicht-Gegenprüfung (Skill `gegenpruefung`, Prüfer ≠ Bau-Modell) mit den
    Linsen aus «Verifikation» oben, dazu **normKeys inhaltlich** (Remap-Zuwachs
    an Stichproben gegen den Entscheidtext, Lehre #1099). Die Auto-Stichprobe

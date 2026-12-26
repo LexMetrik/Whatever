@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { renderToString } from 'react-dom/server';
 import { EntscheidBody } from '../components/rechtsprechung/EntscheidBody';
-import { gliederungslage, GLIEDERUNG_UNGEPRUEFT } from '../lib/rechtsprechung/abschnitte';
+import { gliederungslage, GLIEDERUNG_HINWEIS, GLIEDERUNG_UNGEPRUEFT } from '../lib/rechtsprechung/abschnitte';
 import { entscheidVolltextHtml } from '../lib/seo-detail';
 import type { BrowseEntscheid } from '../lib/rechtsprechung/register';
 import type { EntscheidSnapshot, Gliederungsstand } from '../lib/rechtsprechung/typen';
@@ -39,6 +39,26 @@ describe('Hinweis zur Erwägungs-Gliederung (§8)', () => {
     expect(html).not.toContain('data-gliederung');
     expect(html).toContain(FUNDSTELLE);
     expect(seite(mit('am-volltext-geprueft'))).not.toContain('Gliederung');
+  });
+  it('ungegliedert und ohne Begründung: eigener Hinweis mit Link in Leser und Seite, keine Fundstelle', () => {
+    const flach = mit('ungegliedert');
+    flach.abschnitte = [{ typ: 'erwaegung', bloecke: [{ marke: null, text: '1. Es sei die Verfügung aufzuheben.' }] }];
+    const ohne = mit('ohne-begruendung');
+    ohne.abschnitte = [{ typ: 'dispositiv', bloecke: [{ marke: null, text: 'Es wird erkannt:' }, { marke: '1.', text: 'Abgeschrieben.' }, { marke: null, text: 'Versand: heute' }] }];
+    for (const [s, lage] of [[flach, 'ungegliedert'], [ohne, 'ohne-begruendung']] as const) {
+      expect(leser(s)).toContain(GLIEDERUNG_HINWEIS[lage]);
+      expect(leser(s)).toContain('Amtliche Fassung ↗');
+      expect(leser(s)).not.toContain(FUNDSTELLE);
+      expect(seite(s)).toContain(`${GLIEDERUNG_HINWEIS[lage]} <a href=`);
+    }
+    expect(GLIEDERUNG_HINWEIS.ungegliedert).not.toContain('unverändert');
+    // Spruchformel vor, Schlussvermerk nach den Ziffern.
+    expect(leser(ohne)).toMatch(/Es wird erkannt:.*Abgeschrieben\..*Versand: heute/s);
+  });
+  it('eigener Titel eines Abschnitts steht in Leser und Seite', () => {
+    const s = mit('am-volltext-geprueft');
+    s.abschnitte = [{ typ: 'sachverhalt', titel: 'Gegenstand und Anträge', bloecke: [{ marke: null, text: 'betreffend Forderung' }] }, ...s.abschnitte.filter((a) => a.typ !== 'sachverhalt')];
+    for (const html of [leser(s), seite(s)]) expect(html).toMatch(/<h2[^>]*>Gegenstand und Anträge<\/h2>/);
   });
   it('BS (eigener Zerleger) nie; beim BGE zählt das Kennzeichen der gezeigten Ansicht', () => {
     const bs = lies('kanton/BS/bs_appellationsgericht/AUS.2022.1');

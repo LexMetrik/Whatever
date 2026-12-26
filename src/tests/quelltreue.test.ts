@@ -1,7 +1,10 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { quelltreueAbschnitte } from '../../scripts/normtext/quelltreue';
-import { holeEntscheidOCL, mappeEntscheidOCL, teileDispositiv, type OclDecision } from '../../scripts/normtext/adapter-entscheide';
-import { erkenneGuardBefunde } from '../../scripts/rechtsprechung/wochenlauf-kern';
+import { holeBgeLeitentscheid, holeEntscheidOCL, mappeEntscheidOCL, teileDispositiv, type OclDecision } from '../../scripts/normtext/adapter-entscheide';
+import { aufAuszugZurueck } from '../../scripts/normtext/clir-auszug';
+import { fuehreAdditivZusammen, gerichtOhneErgebnis } from '../../scripts/normtext/entscheide-additiv';
+import { erkenneAusfaelle, erkenneGuardBefunde } from '../../scripts/rechtsprechung/wochenlauf-kern';
 
 // Auszüge echter OCL-Antworten (Volltext + /structure, 26.12.2026), auf das Fehlermuster gekürzt.
 type Marken = [string, string][];
@@ -151,6 +154,115 @@ describe('Spruchformel, Dispositiv und Urteile ohne Begründung', () => {
   });
 });
 
+// Gegenprüfung #1517 (26.12.2026): Befunde S1–S3, M1–M4, N1–N5 und die Gegenfälle G1–G10.
+describe('Paginierung: nur belegte Seitenzeilen fallen weg (S1)', () => {
+  const text = (r: ReturnType<typeof lauf>) => [r.sv, ...[...r.erw, ...r.disp].map((b) => b.text)].join(' ').replace(/\s+/g, ' ');
+  it('GR VR1 2026 31: Tabellenwerte «3 / 60» bleiben, Seitenzahlen «n / N» gehen', () => {
+    const e = 'Preis (60 %)\n\n0.15 / 9\n3 / 180\n\n3 / 4\nOrganisation (20 %)\n\n3 / 60\n3 / 60\nReferenzen (5 %)\n\n3 / 15\n1 / 5\nDas Kriterium «Preis» war ausschlaggebend.';
+    const r = lauf(`2 / 4\nSachverhalt\nA.\nVergabe.\nErwägungen\n1.\n${e}\n\n4 / 4${ENDE}`, [['1', e]]);
+    expect(r.stand).toBe('am-volltext-geprueft');
+    expect(text(r)).toContain('0.15 / 9 3 / 180 Organisation (20 %) 3 / 60 3 / 60 Referenzen (5 %) 3 / 15 1 / 5 Das');
+    expect(r.entfernt).toEqual(['3 / 4', '4 / 4']);
+  });
+  it('BPatGer: zitiertes Urteil, BVGer-Nummer, Patentnummer und Bruch bleiben, der eigene Kopf geht', () => {
+    const e = 'Vgl. TFB, arrêt\nO2016_009\ndu 18 décembre 2018; BVGer, Urteil\nB-4371/2019\nvom 4. August 2020;\nWO 2011/069218\nzu je\n1/2\ngemäss\n\nO2024_008\nPage 3\nder Akten.';
+    const r = lauf(`O2024_008\nPage 2\nErwägungen:\n1.\n${e}${ENDE}`, [['1', e]], 'bpatger', 'O2024_008');
+    expect(r.stand).toBe('am-volltext-geprueft');
+    expect(text(r)).toContain('arrêt O2016_009 du 18 décembre 2018; BVGer, Urteil B-4371/2019 vom 4. August 2020; WO 2011/069218 zu je 1/2 gemäss der Akten.');
+    expect(r.entfernt).toEqual(['O2024_008', 'Page 3']);
+  });
+  it('BE: Kopf mit eigener Nummer geht, das Zitat «Urteil des Verwaltungsgerichts … vom …, wonach …» bleibt (G1)', () => {
+    const kopf = (n: number) => `Urteil des Verwaltungsgerichts des Kantons Bern vom 29. Sept. 2026, IV 200 2025 573\n- ${n} -\n`;
+    const zitat = 'Vgl. (\nUrteil des Verwaltungsgerichts des Kantons Bern vom 3. Mai 2024, IV 200 2023 11\nwonach der Anspruch verwirkt ist.';
+    const r = lauf(`${kopf(2)}Erwägungen:\n1.\n${zitat}\n${kopf(3)}Weiter im Text.${ENDE}`, [['1', `${zitat}\n${kopf(3)}Weiter im Text.`]], 'be_verwaltungsgericht', '200 2025 573');
+    expect(text(r)).toContain('vom 3. Mai 2024, IV 200 2023 11 wonach der Anspruch verwirkt ist. Weiter im Text.');
+    expect(text(r)).not.toContain('IV 200 2025 573');
+  });
+  it('AG «n von N» geht (N5), eine lückenhafte oder mehrdeutige Folge bleibt stehen', () => {
+    const q = (a: string, b: string) => lauf(`2 von 4\nErwägungen:\n1.\nErster Satz.\n${a}\nZweiter Satz.\n${b}\nDritter Satz.${ENDE}`, []);
+    expect(text(q('3 von 4', '4 von 4'))).not.toContain('von 4');
+    expect(text(q('3 von 4', '3 von 4'))).toContain('3 von 4');
+  });
+  it('zitierte Webadresse «<https://…>» bleibt (N1)', () => {
+    const e = 'Vgl. <https://www.post.ch/agb> [besucht am 19. Oktober 2026].';
+    expect(text(lauf(`Erwägungen:\n1.\n${e}${ENDE}`, [['1', e]]))).toContain('https://www.post.ch/agb');
+  });
+});
+
+describe('Spruchformel: kein erfundenes Dispositiv (S2, S3)', () => {
+  it('BGE 147 III 561: «Demnach ist … zu entscheiden:» im Sammlungsauszug bleibt Erwägung, auch eine zitierte Formel (G5b)', () => {
+    const a = 'Demnach ist das aufgeworfene Rechtsproblem auf folgende Weise zu entscheiden:\nDie positive Beschlussfeststellungsklage ist zulässig.';
+    const b = 'Das Handelsgericht erkennt:\n1. Die Klage wird gutgeheissen.';
+    const r = lauf(`Erwägungen\nAus den Erwägungen:\n6.5.4\n${a}\n6.6\n${b}`, [['6.5.4', a], ['6.6', b]], 'bge', '147 III 561');
+    expect([r.stand, r.disp, r.erw.map((x) => x.marke)]).toEqual(['am-volltext-geprueft', [], ['E. 6.5.4', 'E. 6.6']]);
+  });
+  it('G9: «Demnach ergibt sich folgende Abrechnung:» gehört zur Erwägung', () => {
+    const e = 'Die Parteikosten sind zu verlegen.\nDemnach ergibt sich folgende Abrechnung:\n1. Honorar Fr. 2000.-\n2. Auslagen Fr. 100.-';
+    const r = lauf(`Erwägungen:\n1.\n${e}\nDemnach erkennt das Gericht:\n1. Die Klage wird abgewiesen.`, [['1', e]]);
+    expect(r.erw.map((b) => b.text).join(' ')).toMatch(/folgende Abrechnung:\s+1\. Honorar Fr\. 2000\.-\s+2\. Auslagen Fr\. 100\.-$/);
+    expect(r.disp.map((b) => b.text)).toEqual(['Demnach erkennt das Gericht:', '1. Die Klage wird abgewiesen.']);
+  });
+  it('G5a: zitierte Formel der Vorinstanz schneidet die Erwägungen nicht ab', () => {
+    const q = (formel: string) => `Erwägungen:\n1.\nDie Vorinstanz hat erkannt. \nDas Bezirksgericht erkennt:\n1. Die Klage wird gutgeheissen.\n2.\nDas trifft nicht zu, die Berufung ist abzuweisen.\n${formel}\n1. Die Berufung wird abgewiesen.`;
+    const r = lauf(q('Demnach erkennt das Gericht'), []);
+    expect(r.erw.map((b) => b.text).join(' ')).toContain('Das trifft nicht zu');
+    expect(r.disp.map((b) => b.text)).toEqual(['Demnach erkennt das Gericht', '1. Die Berufung wird abgewiesen.']);
+    // Nur das Zitat, echte Formel unbekannt: kein Dispositiv, keine Gliederung, nichts verloren.
+    const s = lauf(q('Und nun der Spruch').replace('gutgeheissen.\n2.', 'gutgeheissen.\n1.1.\nDagegen die Berufung.\n2.'), []);
+    expect([s.stand, s.disp]).toEqual(['ungegliedert', []]);
+    expect(s.erw.map((b) => b.text).join(' ')).toContain('Die Berufung wird abgewiesen.');
+  });
+});
+
+describe('Ohne Begründung, Titel, Marken, Vorspann (M1, M2, M4, N2, N3)', () => {
+  const DP = '\nDemnach erkennt das Gericht:\n1. Die Klage wird abgewiesen.';
+  it('G6b, G10, «Erwägung:»: ein begründetes Urteil gilt nie als «ohne Begründung»', () => {
+    const b = 'Die Beschwerde ist begründet, weil die Vorinstanz das Recht verletzte.';
+    for (const kopf of ['I. Prozessgeschichte\nDas Urteil erging ohne schriftliche Begründung.\n\nII. Begründung', 'Sachverhalt:\nDie Partei hat keine Begründung verlangt.\n\nBegründung:', 'Sachverhalt:\nEr hat eine Begründung verlangt.\n\nErwägung:']) {
+      const r = lauf(`${kopf}\n1.\n${b}${DP}`, [['1', b]]);
+      expect([r.stand, r.erw.at(-1)?.marke, r.erw.at(-1)?.text]).toEqual(['am-volltext-geprueft', 'E. 1', b]);
+    }
+    // Titel unbekannt, langer Text vor dem Spruch, Vermerk vorhanden: nicht aufnehmen statt «ohne Begründung».
+    expect(lauf(`Urteil\nmitgeteilt ohne schriftliche Begründung\nbetreffend Forderung\nZur Sache\n${`${b}\n`.repeat(12)}${DP}`, []).stand).toBe('nicht aufgenommen');
+    // Titel unbekannt, kurz, aber ohne Vermerk: ebenso.
+    expect(lauf(`Urteil\nbetreffend Forderung\nZur Sache${DP}`, []).stand).toBe('nicht aufgenommen');
+  });
+  it('G7: umbrochenes «droit» ist kein Erwägungstitel', () => {
+    const r = lauf('Faits :\nA. Le recourant soutient que la décision viole le\ndroit\net demande son annulation.\n\nConsidérant en droit :\n1.\nLe recours est recevable.\nPar ces motifs, le Tribunal prononce :\n1. Le recours est rejeté.', [['1', 'Le recours est recevable.']]);
+    expect([r.stand, r.erw.length]).toEqual(['am-volltext-geprueft', 1]);
+    expect(r.sv).toContain('viole le droit et demande son annulation.');
+  });
+  it.each([
+    ['G2 Zahl im Satz als «E. 3»', '1.\nDie Frist ist gewahrt.\n2.\nDer Zuschlag beträgt\n3. Säule inbegriffen zehn Franken.', [['1', 'Die Frist ist gewahrt.'], ['2', 'Der Zuschlag beträgt'], ['3', 'Säule inbegriffen zehn Franken.']]],
+    ['G3 verschluckte Überschrift «3.»', '1.\nDie Frist ist gewahrt.\n2.\nIn der Sache.\n3.\nKosten trägt sie.', [['1', 'Die Frist ist gewahrt.'], ['2', 'In der Sache.\n3.\nKosten trägt sie.']]],
+    ['G8 «45000» vor der Marke', '1.\nDer Schaden beträgt Franken\n45000\n2.\nDieser Betrag ist geschuldet.', [['1', 'Der Schaden beträgt Franken'], ['2', 'Dieser Betrag ist geschuldet.']]],
+  ] as [string, string, Marken][])('%s ⇒ ungegliedert, kein Zeichen verloren', (_f, e, s) => {
+    const r = lauf(`Erwägungen:\n${e}${DP}`, s);
+    expect(r.stand).toBe('ungegliedert');
+    expect(r.erw.map((b) => b.text).join(' ').replace(/\s+/g, '')).toBe(e.replace(/\s+/g, ''));
+  });
+  it('ZH NE260004: Rechtsbegehren und Urteil der Vorinstanz vor «Erwägungen» werden gezeigt, ohne Marken', () => {
+    const vor = 'betreffend negative Feststellungsklage\nRechtsbegehren:\n1. Es sei festzustellen, dass die Schuld nicht besteht.\nUrteil der Vorinstanz:\n1. Die Klage wird abgewiesen.';
+    const r = lauf(`Obergericht\nMitwirkend: X\n${vor}\nErwägungen:\n1.\nDie Berufung ist zulässig.${DP}`, [['1', 'Die Berufung ist zulässig.']]);
+    expect([r.stand, r.svTitel]).toEqual(['am-volltext-geprueft', 'Gegenstand und Anträge']);
+    expect(r.sv.replace(/\s+/g, ' ')).toBe(vor.replace(/\s+/g, ' '));
+    // Dasselbe vor einem Sachverhalts-Titel, sobald es mehr als ein Rubrum ist.
+    const lang = lauf(`Obergericht\nbetreffend Forderung\nAnträge\n${'Es sei die Klage gutzuheissen und Ersatz zu leisten. '.repeat(15)}\nSachverhalt:\nA. Vertrag.\nErwägungen:\n1.\nZulässig.${DP}`, []);
+    expect(lang.sv).toMatch(/^betreffend Forderung.*Ersatz zu leisten\..*Sachverhalt: A\. Vertrag\.$/s);
+  });
+});
+
+describe('Verlust-Abgleich als eigene Sicherung', () => {
+  const q = `Erwägungen:\n1.\nDie Klage ist verjährt.${ENDE}`;
+  const mit = (teile: typeof teileDispositiv) => quelltreueAbschnitte({ full_text: q }, [{ e_number: '1', text: 'Die Klage ist verjährt.' }], teile);
+  it('ein Zerleger, der Text verliert oder erfindet, wird nicht verwendet', () => {
+    for (const falsch of [[{ marke: '1.', text: 'Die Beschwerde wird abgewiesen.' }], [{ marke: '1.', text: 'Die Beschwerde wird gutgeheissen.' }, { marke: '2.', text: 'Es werden keine Kosten erhoben.' }]]) {
+      const r = mit(() => falsch);
+      expect(r.abschnitte!.at(-1)!.bloecke.map((b) => b.text).join(' ')).toBe('Es wird erkannt: 1. Die Beschwerde wird abgewiesen.\n\n2. Es werden keine Kosten erhoben.'.replace('\n\n', ' '));
+    }
+  });
+});
+
 describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => {
   const det = (full_text: string): OclDecision => ({ decision_id: 'bger_1', court: 'bger', canton: 'CH', language: 'de', docket_number: '5A_1/2025', decision_date: '2025-01-10', full_text });
   afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
@@ -170,5 +282,41 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     expect(gemeldet).toEqual(['5A_1/2025']);
     const log = `....${warn.mock.calls.map((c) => String(c[0])).join('\n')}\n`;
     expect(erkenneGuardBefunde(log).map((g) => g.zeile)).toEqual(['[quelltreue] nicht aufgenommen: bger 5A_1/2025 (bger_1) — nur Zusammenfassung in der Quelle']);
+  });
+  const BGE = 'Erwägungen\nBGE 149 III 12 S. 15\nAus den Erwägungen:\n3.\nDie Beschwerdeführer rügen Treu und Glauben.';
+  const holeBge = async (volltext: string) => {
+    const urteil = { ...det(volltext), decision_id: 'bger_5A_1_2022', docket_number: '5A_1/2022', decision_date: '2022-10-10' };
+    const auszug = { decision_id: 'bge_149_III_12', court: 'bge', canton: 'CH', language: 'de', docket_number: '149 III 12', bge_reference: '149 III 12', decision_date: '2023-01-01', full_text: BGE } as OclDecision;
+    vi.stubGlobal('fetch', async (u: string) => {
+      const bge = u.includes('149');
+      return new Response(JSON.stringify(u.includes('/decisions/') ? (bge ? auszug : urteil)
+        : { erwaegungen_paragraphs: bge ? [{ e_number: '3', text: 'Die Beschwerdeführer rügen Treu und Glauben.' }] : [{ e_number: '1', text: 'Die Beschwerdeführer rügen Treu und Glauben. Sie dringen nicht durch.' }] }), { status: 200 });
+    });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const s = await holeBgeLeitentscheid('149_III_12', '2026-01-01', { azaAz: '5A_1/2022', datumFallback: '2022-10-10' });
+    return { s: s!, log: warn.mock.calls.map((c) => String(c[0]).trim()).filter((z) => z.startsWith('[quelltreue]')) };
+  };
+  it('BGE: Volltext und Auszug tragen je ihr eigenes Kennzeichen; zurückgestuft gilt das des Auszugs', async () => {
+    const { s, log } = await holeBge('Erwägungen:\n1.\nDie Beschwerdeführer rügen Treu und Glauben. Sie dringen nicht durch.\nUnd weiter.' + ENDE);
+    expect([s.azaUrteil?.aktenzeichen, s.gliederung, s.gliederungAuszug, log]).toEqual(['5A_1/2022', 'ungegliedert', 'am-volltext-geprueft', []]);
+    aufAuszugZurueck(s);
+    expect([s.gliederung, s.gliederungAuszug, s.azaUrteil, s.abschnitte[0].bloecke[0].marke]).toEqual(['am-volltext-geprueft', undefined, null, 'E. 3']);
+  });
+  it('BGE: fällt der Volltext durch, heisst die Meldung nicht «nicht aufgenommen» (N4)', async () => {
+    const { s, log } = await holeBge('Nur eine Zusammenfassung.');
+    expect([s.azaUrteil, s.gliederung]).toEqual([null, 'am-volltext-geprueft']);
+    expect(log).toEqual(['[quelltreue] Volltext zu BGE 149 III 12 nicht übernommen, der Sammlungsauszug bleibt: bger 5A_1/2022 (bger_5A_1_2022) — kein Erwägungsteil erkannt und nicht als Entscheid ohne Begründung belegt']);
+    expect(erkenneGuardBefunde(log[0])).toHaveLength(1);
+    expect(erkenneAusfaelle(log[0])).toEqual([]);
+  });
+  it('Total-Durchfall eines Gerichts ist ein Ausfall und zählt nicht als geholt (M3)', () => {
+    const zeile = `[kanton] zh_obergericht: übersprungen — ${gerichtOhneErgebnis(24, 24)}`;
+    expect(erkenneAusfaelle(zeile)).toEqual(['[kanton] zh_obergericht: übersprungen — AUSFALL: 24 IDs, keines aufgenommen, 24 nicht quelltreu abbildbar']);
+    expect(gerichtOhneErgebnis(24, 0)).toBe('24 IDs, aber 0 Details geholt');
+    expect(fuehreAdditivZusammen([], [{ name: 'kantonale', angefordert: 5, geholt: 0, neu: [] }]).abbruch).toContain('Korpus unberührt');
+    const generator = readFileSync('scripts/normtext-entscheide.ts', 'utf8');
+    expect(generator.match(/if \(!ok\.length\) \{\n\s+const grund = gerichtOhneErgebnis\(ids\.length, nichtTreu\);/g)).toHaveLength(2);
+    expect(generator.match(/nichtQuelltreu: \(\) => \{ nichtTreu\+\+; \}/g)).toHaveLength(2);
+    expect(generator).not.toContain('geholt += nichtTreu');
   });
 });

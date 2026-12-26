@@ -90,6 +90,11 @@ describe('3 · Guard-Befunde sichtbar (A7)', () => {
     expect(body).toContain('## Befunde der Guards');
     expect(body).toContain('§8-Konflations-Guard: 1 neue BGE NICHT aufgenommen');
   });
+  it('Quelltreue-Befunde stehen auch in der Zusammenfassung einer Woche ohne neue Entscheide', () => {
+    const z = '[quelltreue] nicht aufgenommen: sg_gerichte B 2023/186 (sg_1) — nur Zusammenfassung in der Quelle';
+    const d = bericht({ guards: erkenneGuardBefunde(z), entscheid: { entscheid: 'kein-diff', gruende: [] } });
+    expect(baueSummary(d, '')).toContain(`Befunde der Quelltreue (nicht oder nur eingeschränkt aufgenommen):\n\n- ${z}`);
+  });
 });
 
 describe('4 · Prüfstrasse: run-parallel zerlegen, Korpus-e2e per Regel', () => {
