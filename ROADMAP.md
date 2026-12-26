@@ -83,9 +83,9 @@ den Bot-Lauf vom 4.1. rot (Normen-Monitor: nur Warnung). Darum alles bis und mit
 Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
 
 1. **Urteile wieder nachführen** (`QS-KORPUS`) · E0 · seit 4.10. kein Nachzug
-   Gelandet: #1514, #1518, #1517; #1520 in der Queue. Weiter: #1315 und #1515 schliessen
-   (Zweige bleiben) → Wochenlauf von Hand, Entwurf prüfen; dabei belegen, ob 27 BGE und 75 Basler Urteile aus #1315
-   nachkommen (BS-Vollabgleich am 3.). *Fertig, wenn* der Lauf gelandet ist. *Ort:* `.github/workflows/rechtsprechung-wochenlauf.yml`.
+   Gelandet: #1514, #1518, #1517, #1520; #1315 und #1515 geschlossen (Zweige bleiben). Weiter: Wochenlauf
+   52005404245 (von Hand, 26.12.): Entwurf prüfen und landen; dabei belegen, ob 27 BGE und 75 Basler Urteile aus
+   #1315 nachkommen (BS-Vollabgleich am 3.). *Fertig, wenn* der Lauf gelandet ist. *Ort:* `.github/workflows/rechtsprechung-wochenlauf.yml`.
 2. **Jedes Bundesgesetz** (`A2-BUNDESGESETZE`) · E1·A · Gegenprüfung ja
    *Teil a, jetzt:* Probelieferung mit 20 der fehlenden Bundesgesetze, Ausnahme von «Ohne Schnitt kein Tranchen-Start»
    (David 26.12.); passt laut Schätzung ohne Vorarbeit, vor dem Bau messen; bekannte Lücken (Schlusszeile,
