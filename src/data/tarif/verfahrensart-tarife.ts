@@ -26,7 +26,7 @@
 //        145.53, Fassung 1.1.2019: Art. 9–20; Zuständigkeit JG bGS 145.31: Art. 14, 24, 25
 //  · VS  LTar/GTar RS 173.8, Fassung 1.1.2025, deutsch und französisch (gelesen 25.12.2026):
 //        Art. 13, 16–19, 27, 29, 32–35
-// Künftige Fassung nur beim Honorar GR (HV BR 310.250, ab 1.1.2027: 250–320 je Stunde; im Hinweis genannt).
+// Honorar GR: HV BR 310.250, Fassung 1.1.2027 (AGS 2026-004, gelesen 26.12.2026): Art. 3, 7; Übergang offen, im Hinweis genannt.
 // Erlass, Quelle, Stand und Bemessungskriterien kommen aus dem Basistarif (§5);
 // Prozent-Tarife werden aus dem Rahmen gerechnet, auf den die Norm verweist.
 // Abnahme David offen (§7): nichts trägt 'geprüft'.

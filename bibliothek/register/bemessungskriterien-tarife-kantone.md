@@ -262,9 +262,9 @@ vollzogen):**
 - Quelle: gesetzessammlung.sg.ch sGS 963.75 (/api) · zitierte Betragsnorm Art. 14 (mittleres Honorar).
 
 ### GR — Bemessungsnorm Art. 2 i.V.m. Art. 3 HV · confidence hoch
-- Kriterien: Ermessen der urteilenden Instanz · üblicher Stundenansatz (210–270 Fr.) · Angemessenheit und Erforderlichkeit des Aufwands · Interessenwertzuschlag nach Streitwert
-- Wortlaut Art. 2 Abs. 1: «Die urteilende Instanz setzt die Parteientschädigung der obsiegenden Partei nach Ermessen fest.» (Abs. 2: massgeblicher in Rechnung gestellter Betrag; Art. 3 Abs. 1: üblicher Stundenansatz 210–270 Fr.)
-- Quelle: gr-lex.gr.ch BR 310.250 (/api) · zitierte Betragsnorm Art. 2/3.
+- Kriterien: Ermessen der urteilenden Instanz · üblicher Stundenansatz (seit 1.1.2027 250–320 Fr., bis 31.12.2026 210–270 Fr.) · Angemessenheit und Erforderlichkeit des Aufwands · Interessenwertzuschlag nach Streitwert
+- Wortlaut Art. 2 Abs. 1: «Die urteilende Instanz setzt die Parteientschädigung der obsiegenden Partei nach Ermessen fest.» (Abs. 2: massgeblicher in Rechnung gestellter Betrag; Art. 3 Abs. 1: üblicher Stundenansatz 210–270 Fr.; seit 1.1.2027 250–320 Fr.)
+- Quelle: gr-lex.gr.ch BR 310.250 (/api) · zitierte Betragsnorm Art. 2/3. Nachtrag 26.12.2026 (Abruf): Art. 3 Abs. 1 geändert per 1.1.2027, AGS 2026-004.
 
 ### AG — Bemessungsnorm §§ 6/7 AnwT (Zu-/Abschläge; Grundentschädigung § 3) · confidence mittel
 - Kriterien: Zahl der Rechtsschriften und Verhandlungen · Umfang des Aktenmaterials · besondere Schwierigkeit · Mehrvertretung · Umfang der Beweiserhebung (Reduktion bis 50 % bei geringem Aufwand)

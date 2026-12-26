@@ -68,7 +68,7 @@ Teil b, gleicher Tag: ebenso SZ, SG, AI, AR, GR und BE; dort bleiben nur die Hon
 - **LU** PE 75–150 % bestätigt (JusKV § 31 Abs. 1, umfasst §§ 4–8); Rechtsmittel-PE
   0.5–1.2 bestätigt (§ 31 Abs. 2); Rechtsmittel-GK 1.0 (§§ 9/10 «gleicher Rahmen»).
 - **GR** PE «alle 1.0» korrekt — HV (BR 310.250) rein aufwandbasiert (Stundenansatz
-  210–270, kein Grundhonorar, keine Verfahrensfaktoren). Die ursprünglichen
+  210–270 (ab 1.1.2027 250–320, AGS 2026-004), kein Grundhonorar, keine Verfahrensfaktoren). Die ursprünglichen
   implausiblen GK-Faktoren (×0.03) waren ein Range-Divisions-Artefakt; VGZ (BR
   320.210) setzt je Verfahrensart eigene absolute Frankenrahmen.
 - **SO** keine Verfahrens-/Instanzfaktoren (GT § 145/§ 160) — alle 1.0 verifiziert.

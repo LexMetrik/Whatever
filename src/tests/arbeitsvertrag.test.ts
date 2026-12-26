@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  AV_DEFAULTS, AV_MINDESTLOEHNE, avZusammenstellen, pruefeAvGates,
+  AV_DEFAULTS, AV_MINDESTLOEHNE, AV_OFFENE_VERIFIKATIONEN, avZusammenstellen, pruefeAvGates,
   type AvAntworten,
 } from '../lib/vorlagen/arbeitsvertrag';
 
@@ -205,13 +205,56 @@ describe('Arbeitsvertrag – Vertiefungs-Gutachten 5.6.2026', () => {
     expect(text).toMatch(/befreit NICHT/);
   });
 
-  it('AT-21 Mindestlöhne 1.1.2026 datiert; Stadt Luzern nur als Hinweis (kein kantonales Flag)', () => {
-    expect(AV_MINDESTLOEHNE.find((m) => m.kanton === 'GE')?.chfProStunde).toBe(24.59);
-    expect(AV_MINDESTLOEHNE.find((m) => m.kanton === 'BS')?.chfProStunde).toBe(22.20);
-    expect(AV_MINDESTLOEHNE.some((m) => m.kanton === 'LU')).toBe(false);
+  it('AT-21 Mindestlöhne 1.1.2027 datiert; Städte nur als Hinweis (kein kantonales Flag)', () => {
+    expect(AV_MINDESTLOEHNE.map((m) => [m.kanton, m.chfProStunde, m.stand])).toEqual([
+      ['GE', 24.73, '1.1.2027'], ['BS', 22.50, '1.1.2027'], ['NE', 21.52, '1.1.2027'],
+      ['JU', 21.40, '1.1.2027'], ['TI', 20.50, '1.1.2027'],
+    ]);
     const r = pruefeAvGates(basis({ lohnModell: 'stundenlohn', lohnBetrag: '22', arbeitsortKanton: 'LU' }));
     expect(r.warnungen.join()).not.toMatch(/Mindestlohn/);
-    expect(r.hinweise.join()).toMatch(/Stadt Luzern.*KOMMUNALEN/s);
+    const lu = r.hinweise.filter((h) => h.includes('KOMMUNALEN'));
+    expect(lu).toEqual(['Stadt Luzern kennt einen KOMMUNALEN Mindestlohn von CHF 23.00/Std. (Stand 1.1.2027) – zu prüfen, falls der Arbeitsort in der Stadt Luzern liegt.']);
+  });
+
+  it('AT-21a Grenzwert: genau der Mindestlohn warnt nicht, ein Rappen darunter schon', () => {
+    const w = (kanton: string, lohn: string) =>
+      pruefeAvGates(basis({ lohnModell: 'stundenlohn', lohnBetrag: lohn, arbeitsortKanton: kanton })).warnungen.join();
+    for (const [kanton, genau, darunter] of [['GE', '24.73', '24.72'], ['BS', '22.50', '22.49'], ['NE', '21.52', '21.51'], ['JU', '21.40', '21.39'], ['TI', '20.50', '20.49']]) {
+      expect(w(kanton, genau), kanton).not.toMatch(/Mindestlohn/);
+      expect(w(kanton, darunter), kanton).toContain(`CHF ${genau}/Std. (Stand 1.1.2027`);
+    }
+  });
+
+  it('AT-21b Kanton ZH: Zürich und Winterthur als Hinweis mit Umsetzungsfrist, nie als Warnung', () => {
+    const zh = (lohn: string) => {
+      const r = pruefeAvGates(basis({ lohnModell: 'stundenlohn', lohnBetrag: lohn, arbeitsortKanton: 'ZH' }));
+      expect(r.warnungen.join()).not.toMatch(/Mindestlohn/);
+      return r.hinweise.filter((h) => h.includes('KOMMUNALEN'));
+    };
+    expect(zh('23.89')).toEqual([
+      'Stadt Zürich kennt einen KOMMUNALEN Mindestlohn von CHF 23.90/Std. (Stand 1.1.2027; Verordnung in Kraft seit 1.1.2027, Übergangsfrist für die Umsetzung bis 31.12.2027) – zu prüfen, falls der Arbeitsort in der Stadt Zürich liegt.',
+      'Stadt Winterthur kennt einen KOMMUNALEN Mindestlohn von CHF 24.70/Std. (Stand 1.1.2027; Verordnung in Kraft seit 1.1.2027, zwingend auszuzahlen ab 1.1.2028) – zu prüfen, falls der Arbeitsort in der Stadt Winterthur liegt.',
+    ]);
+    expect(zh('23.90')).toHaveLength(1); // nur noch Winterthur
+    expect(zh('24.70')).toEqual([]);
+  });
+
+  it('AT-21c Offene Verifikationen: überholte Aussagen zu Luzern, Zürich/Winterthur und AVEG sind weg', () => {
+    const offen = AV_OFFENE_VERIFIKATIONEN.join('\n');
+    expect(offen).not.toMatch(/angefochten|aufgehoben|Schlussabstimmung/);
+    expect(offen).toMatch(/Volksabstimmung am 28\.2\.2027 – am 1\.1\.2027 NICHT in Kraft/);
+  });
+
+  it('AT-21d Hinweistexte je Kanton und Offenlegungen zu GE, Zürich und Luzern', () => {
+    expect(AV_MINDESTLOEHNE.map((m) => m.hinweis)).toEqual([
+      '22.83 Basis bei Anspruch auf 13. ML', undefined, '19.86 Basis bei 13. ML; Landwirtschaft tiefer',
+      'unverändert seit 1.7.2024', 'branchengestaffelt bis 21.00 (NOGA)',
+    ]);
+    const offen = AV_OFFENE_VERIFIKATIONEN.join('\n');
+    expect(offen).toContain('der Beschluss für 2027 war beim Abruf noch nicht in der Gesetzessammlung.');
+    expect(offen).toContain('ob er für 2027 an die Teuerung angepasst wurde, ist nicht bestätigt.');
+    expect(offen).toContain('die kommunale Mindestlöhne untersagt (Motion 419); Stand offen.');
+    for (const s of ['Mitteilung des Staatsrats vom 7.10.2026', 'Zürich: Betrag gemäss Verordnung vom 1.3.2023;', 'Der Kantonsrat hat am 15.9.2025', 'AVEG-Änderung vom 19.6.2026, BBl 2026 1770)', 'zustande gekommen (BBl 2026 2877), Volksabstimmung am 28.2.2027']) expect(offen).toContain(s);
   });
 });
 

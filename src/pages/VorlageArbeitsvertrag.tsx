@@ -483,7 +483,7 @@ const CONFIG: Omit<VorlagenSeitenConfig<AvAntworten, AvZ>, 'zusammenstellen'> = 
         <li><strong>Beidseitig unterzeichnen</strong> – erst die Unterschriften beider Parteien erfüllen die Schriftform der formbedürftigen Klauseln (Konkurrenzverbot, Wegbedingungen, abweichende Fristen).</li>
         <li><strong>Elektronisch nur mit QES:</strong><NormText text={` Die Schriftform erfüllt elektronisch nur die qualifizierte elektronische Signatur mit qualifiziertem Zeitstempel (Art. 14 Abs. 2bis OR) – einfache E-Signatur oder eingescannte Unterschrift genügen nicht.`} /></li>
         <li><strong>GAV/NAV prüfen:</strong> Anwendbare Mindeststandards gehen diesem Vertrag vor (Art. 357/360a OR).</li>
-        <li><strong>Mindestlohn prüfen</strong> bei Arbeitsort in GE, BS, NE, JU, TI (jährlich indexiert; ab 2026 auch Stadt Luzern).</li>
+        <li><strong>Mindestlohn prüfen</strong> bei Arbeitsort in GE, BS, NE, JU, TI (in der Regel jährlich angepasst) und in den Städten Luzern, Zürich und Winterthur (Zürich und Winterthur mit Umsetzungsfrist bis Ende 2027).</li>
         <li><strong>Sozialversicherungen anmelden</strong> (AHV/ALV/BVG/UVG) – nicht Gegenstand dieser Vorlage.</li>
       </ul>
     </>

@@ -21,27 +21,38 @@ import { KTG_GLEICHWERTIGKEIT } from '../lohnfortzahlung';
 //
 // Kein LLM: reines regelbasiertes Zusammensetzen fester Bausteine.
 
-// ── Datierte Parameter: kantonale Mindestlöhne (jährlich indexiert!) ────────
-// Quelle: Gutachten 5.6.2026 (Stand 2025; 2026-Werte wo bekannt). KEINE
-// Blocker-Grösse (GAV-/Branchenvorbehalte), nur Warnung + Verifikationspflicht.
+// ── Datierte Parameter: Mindestlöhne (Verfallsregister, Zeile «Kantonale Mindestlöhne») ──
+// KEINE Blocker-Grösse (GAV-/Branchenvorbehalte), nur Warnung + Verifikationspflicht.
+// Kantonal, Stand 1.1.2027 (Abruf 26.12.2026):
+// GE https://www.ge.ch/document/communique-hebdomadaire-du-conseil-etat-du-7-octobre-2026
+//    (22.83 Basis bei 13. ML: OCIRT, Exemples d'application du salaire minimum genevois 2027, S. 3,
+//    https://www.ge.ch/document/25381/telecharger)
+// BS https://www.bs.ch/medienmitteilungen/wsu/2026-kantonaler-mindestlohn-steigt-2027-auf-2250-franken-pro-stunde
+// NE https://www.ne.ch/sites/default/files/2026-11/M%C3%A9mento%20sur%20le%20salaire%20minimum%20cantonal%202027.pdf
+// JU Ordonnance RSJU 822.411 Art. 5 (21.40 seit 1.7.2024, keine automatische Indexierung)
+// TI LSM-Übergangsnorm (BU 22/2026) und Dekret vom 7.10.2026 (https://www3.ti.ch/CAN/fu/2026/BU_034.pdf)
 export const AV_MINDESTLOEHNE: { kanton: string; chfProStunde: number; stand: string; hinweis?: string }[] = [
-  // Stand 1.1.2026 (Gutachten 5.6.2026; Quellen: ge.ch/OCIRT, bs.ch §3 MiLoG,
-  // ne.ch, jura.ch, ti.ch, gav-service.ch) – jährlich indexiert, zu prüfen.
-  { kanton: 'GE', chfProStunde: 24.59, stand: '1.1.2026', hinweis: '22.70 Basis bei Anspruch auf 13. ML' },
-  { kanton: 'BS', chfProStunde: 22.20, stand: '1.1.2026' },
-  { kanton: 'NE', chfProStunde: 21.35, stand: '1.1.2026', hinweis: '19.71 Basis bei 13. ML; Landwirtschaft tiefer' },
-  { kanton: 'JU', chfProStunde: 21.40, stand: '1.1.2026' },
-  { kanton: 'TI', chfProStunde: 20.00, stand: '1.1.2026', hinweis: 'branchengestaffelt bis 20.50 (NOGA)' },
+  { kanton: 'GE', chfProStunde: 24.73, stand: '1.1.2027', hinweis: '22.83 Basis bei Anspruch auf 13. ML' },
+  { kanton: 'BS', chfProStunde: 22.50, stand: '1.1.2027' },
+  { kanton: 'NE', chfProStunde: 21.52, stand: '1.1.2027', hinweis: '19.86 Basis bei 13. ML; Landwirtschaft tiefer' },
+  { kanton: 'JU', chfProStunde: 21.40, stand: '1.1.2027', hinweis: 'unverändert seit 1.7.2024' },
+  { kanton: 'TI', chfProStunde: 20.50, stand: '1.1.2027', hinweis: 'branchengestaffelt bis 21.00 (NOGA)' },
 ];
 
-// Kommunaler Sonderfall (kein kantonaler Mindestlohn): Stadt Luzern 22.75
-// ab 1.1.2026 (Zuständigkeit gerichtlich angefochten; Übergangsfrist bis
-// 30.6.2026). Zürich/Winterthur sind aufgehoben (VGer ZH 29.11.2024).
-const AV_MINDESTLOHN_STADT_LUZERN = { chfProStunde: 22.75, stand: '1.1.2026' } as const;
+// Kommunal (kein kantonaler Mindestlohn), darum nur Hinweis, nie Warnung (Abruf 26.12.2026):
+// Luzern https://www.stadtluzern.ch/projekte/finanzen/80830 (Publikationsort nach Art. 5 Abs. 1 der Verordnung)
+// Zürich https://www.stadt-zuerich.ch/de/lebenslagen/unterstuetzung-und-beratung/finanzielle-unterstuetzung/mindestlohn.html
+// Winterthur https://stadt.winterthur.ch/medien/stadtratsbeschluss-zum-mindestlohn-ist-rechtskraeftig-hoehe-wird-erstmals-festgelegt
+const AV_MINDESTLOEHNE_KOMMUNAL: { stadt: string; kanton: string; chfProStunde: number; stand: string; hinweis?: string }[] = [
+  { stadt: 'Luzern', kanton: 'LU', chfProStunde: 23.00, stand: '1.1.2027' },
+  { stadt: 'Zürich', kanton: 'ZH', chfProStunde: 23.90, stand: '1.1.2027', hinweis: 'Verordnung in Kraft seit 1.1.2027, Übergangsfrist für die Umsetzung bis 31.12.2027' },
+  { stadt: 'Winterthur', kanton: 'ZH', chfProStunde: 24.70, stand: '1.1.2027', hinweis: 'Verordnung in Kraft seit 1.1.2027, zwingend auszuzahlen ab 1.1.2028' },
+];
 
 export const AV_OFFENE_VERIFIKATIONEN: string[] = [
-  'Kantonale Mindestlöhne Stand 1.1.2026 (Gutachten 5.6.2026; amtliche Quellen) – jährlich indexiert, vor Verwendung beim Kanton verifizieren. Stadt Luzern: kommunal, Zuständigkeit gerichtlich angefochten; Zürich/Winterthur aufgehoben (VGer ZH 29.11.2024).',
-  'AVE-GAV-Vorrang-Gesetz (Vorrang allgemeinverbindlicher GAV-Mindestlöhne vor kantonalen Mindestlöhnen): Schlussabstimmung auf 19.6.2026 angesetzt, Referendum angekündigt – Stand 5.6.2026 NICHT in Kraft; bei Inkrafttreten Mindestlohn-Logik anpassen.',
+  'Kantonale Mindestlöhne Stand 1.1.2027 (amtliche Mitteilungen und Erlasse, Abruf 26.12.2026) – in der Regel jährlich angepasst, vor Verwendung beim Kanton verifizieren. GE: Betrag gemäss Mitteilung des Staatsrats vom 7.10.2026; der Beschluss für 2027 war beim Abruf noch nicht in der Gesetzessammlung.',
+  'Kommunale Mindestlöhne Stand 1.1.2027 (Websites der Städte, Abruf 26.12.2026): Luzern, Zürich, Winterthur. Zürich: Betrag gemäss Verordnung vom 1.3.2023; ob er für 2027 an die Teuerung angepasst wurde, ist nicht bestätigt. Zürich und Winterthur: Ausführungsbestimmungen (Geltungsbereich, Kontrolle) erst im Lauf von 2027. Luzern: Der Kantonsrat hat am 15.9.2025 eine Gesetzesänderung verlangt, die kommunale Mindestlöhne untersagt (Motion 419); Stand offen.',
+  'Vorrang allgemeinverbindlicher GAV-Mindestlöhne vor kantonalen Mindestlöhnen (AVEG-Änderung vom 19.6.2026, BBl 2026 1770): Referendum zustande gekommen (BBl 2026 2877), Volksabstimmung am 28.2.2027 – am 1.1.2027 NICHT in Kraft; bei Inkrafttreten Mindestlohn-Logik anpassen.',
   'BGer 4A_5/2025 vom 26.6.2025 (Karenzentschädigung: kein einseitiger Verzicht ohne Abrede; Ersatzeinkommen nur bei Abrede anrechenbar) ist zur amtlichen Publikation vorgesehen – BGE-Fundstelle nachtragen.',
   'Die Kataloge von Art. 361/362 OR wurden gegen Sekundärquellen verifiziert; vor produktivem Einsatz nochmals mit dem amtlichen SR-220-Text abgleichen.',
   'Lohnfortzahlungs-Skalen (Berner/Basler/Zürcher) sind Gerichtspraxis, keine Norm – Zuordnung nach Gerichtsstand im Einzelfall prüfen.',
@@ -269,8 +280,10 @@ export function pruefeAvGates(a: AvAntworten): AvGateErgebnis {
     if (ml && lohn !== null && lohn < ml.chfProStunde) {
       warnungen.push(`Kanton ${ml.kanton}: kantonaler Mindestlohn CHF ${ml.chfProStunde.toFixed(2)}/Std. (Stand ${ml.stand}${ml.hinweis ? `; ${ml.hinweis}` : ''}) – der erfasste Stundenlohn liegt darunter. Branchen-/GAV-Ausnahmen und aktuelle Indexierung verifizieren.`);
     }
-    if (a.arbeitsortKanton === 'LU' && lohn !== null && lohn < AV_MINDESTLOHN_STADT_LUZERN.chfProStunde) {
-      hinweise.push(`Stadt Luzern kennt einen KOMMUNALEN Mindestlohn von CHF ${AV_MINDESTLOHN_STADT_LUZERN.chfProStunde.toFixed(2)}/Std. (Stand ${AV_MINDESTLOHN_STADT_LUZERN.stand}; Zuständigkeit gerichtlich angefochten) – zu prüfen, falls der Arbeitsort in der Stadt Luzern liegt.`);
+    for (const k of AV_MINDESTLOEHNE_KOMMUNAL) {
+      if (k.kanton === a.arbeitsortKanton && lohn !== null && lohn < k.chfProStunde) {
+        hinweise.push(`Stadt ${k.stadt} kennt einen KOMMUNALEN Mindestlohn von CHF ${k.chfProStunde.toFixed(2)}/Std. (Stand ${k.stand}${k.hinweis ? `; ${k.hinweis}` : ''}) – zu prüfen, falls der Arbeitsort in der Stadt ${k.stadt} liegt.`);
+      }
     }
   }
 
