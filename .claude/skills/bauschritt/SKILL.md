@@ -10,10 +10,10 @@ gestrichen. Davids einziger Input ist der Bau-Prompt.
 
 ## Aufnahme (§14.1–§14.3)
 
-- **Eingang ist `ROADMAP.md`** (ZIEL · JETZT · EINGANG; Form, Grenzen und
+- **Eingang ist `ROADMAP.md`** (ZIEL · FRISTEN · JETZT · EINGANG; Form, Grenzen und
   Reihenfolge-Regel im ROADMAP-Kopf). Neuer Fehler → Zeile in
-  `plan/FEHLERBESTAND.md` Teil A oder EINGANG; Frist, offenes Go, Idee →
-  EINGANG; sessionfähiges Vorhaben → JETZT. Spec-Prosa in Detailplan bzw.
+  `plan/FEHLERBESTAND.md` Teil A oder EINGANG; Kalendertermin → FRISTEN; offenes
+  Go, Idee → EINGANG; sessionfähiges Vorhaben → JETZT. Spec-Prosa in Detailplan bzw.
   Fahrplan, nie als zweiter Einstieg.
 - Vorhaben nennen Ziel und Grenzen, nicht den Weg. Kürzel mit sprechendem
   Namensteil plus Klartext-Titel; bestehende Kürzel nie umbenennen
@@ -38,8 +38,8 @@ gestrichen. Davids einziger Input ist der Bau-Prompt.
    Alarm-Zettel, der älter als 7 Tage ist oder die Landung blockiert (Queue,
    Wächter), wird vor dem Bau behoben oder steht im Bericht an David direkt
    nach der Fortschrittszeile; eine EINGANG-Zeile allein genügt nicht (#1425).
-2. **Was gebaut wird:** Davids Chat-Auftrag, sonst das oberste freie
-   JETZT-Vorhaben. Belegt (Zweig, Worktree oder PR beginnt mit dem Kürzel;
+2. **Was gebaut wird:** Davids Chat-Auftrag, sonst fällige FRISTEN, sonst das
+   oberste freie JETZT-Vorhaben nach der Vorrang-Regel im ROADMAP-Kopf. Belegt (Zweig, Worktree oder PR beginnt mit dem Kürzel;
    Remote ohne PR: `git branch -r | grep -iE '^ *origin/<Kürzel>(/|-|$)'`)
    ⇒ STOPP, melden.
 3. **Sichtbar werden:** Zweig `<Kürzel>/<slug>` anlegen und pushen, BEVOR der
@@ -66,6 +66,10 @@ gestrichen. Davids einziger Input ist der Bau-Prompt.
 
 - Weicht die Spec vom Ist-Code ab: sofort in der Fahrplan-Datei korrigieren,
   dann weiterbauen.
+- **Umfang:** nichts über den Auftrag hinaus. Prüffunde am eigenen Bau sofort
+  beheben, auch niedrige; ein Fund daneben wird eine Zeile (#1503: drei Runden).
+- **Risiko-Auftrag** (`istRisikoPfad`): vor dem Bau Soll-Beispiele mit Zahl oder
+  Wortlaut samt amtlicher Quelle, auch für Grenzfälle; der Prüfer rechnet sie nach.
 - Zusatzpunkte (Prüfer-Befunde, Davids Anmerkungen) bekommen einen frischen
   Agenten als Nachzug, nie den laufenden Bau.
 - Nie mit leerer Antwort enden — sie archiviert die Session.
@@ -160,8 +164,8 @@ bei Queue-Einträgen ⇒ «STILLSTAND»), dann selbst eingreifen; keine
 Monitor-Streams.
 
 Gelandet und Kontext tragfähig ⇒ weiterbauen: nächster Teil desselben
-Vorhabens, sonst oberstes freies JETZT-Vorhaben **gleicher Risikoklasse**
-(Startabfrage als Kollisionsprüfung), sonst E. Je Weiterbau voller Zyklus;
+Vorhabens, sonst oberstes freies JETZT-Vorhaben **gleicher Risikoklasse**, soweit
+die Vorrang-Regel es zulässt (Startabfrage als Kollisionsprüfung), sonst E. Je Weiterbau voller Zyklus;
 Schluss, bevor der Kontext knapp wird.
 
 ## E — Abschluss
