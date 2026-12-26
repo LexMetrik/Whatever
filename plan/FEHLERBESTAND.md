@@ -29,7 +29,7 @@ Archiv). Teil C = die 35 «A\*»-Merkzettel (Prüf-Lücken mit latentem Nutzerri
 «latent» im Ordner bleiben. **Im Ordner `plan/posten/` bleiben damit 472 Dateien** (376 + 61 + 35);
 **414 gehen nach `archiv/posten/`** (A 340 · F 38 · Z 36), verschoben, nicht gelöscht. (überholt 10.10.2026: Ordner gelöscht, Zeilen hier sind die Quelle)
 
-**Reihenfolge (26.12.2026).** R-Zeilen stehen je Bereich zuoberst, nach Schaden: belegt falsch ohne Hinweis (Bereich 1–5: die ersten 14/6/4/1/7) → lückenhaft oder irreführend → Verdacht, latent, erledigt. Einstufung der KI nur nach Zeilentext; neue R-Zeile an passender Stelle einreihen.
+**Reihenfolge (26.12.2026).** R-Zeilen stehen je Bereich zuoberst, nach Schaden: belegt falsch ohne Hinweis (Bereich 1–5: die ersten 14/6/3/1/7) → lückenhaft oder irreführend → Verdacht, latent, erledigt. Einstufung der KI nur nach Zeilentext; neue R-Zeile an passender Stelle einreihen.
 
 **Spalten.** *Nr* = Zeilennummer dieses Anhangs (nur hier gültig) · *offen?* = Stand laut Sichter mit
 Messbedingung («grep 5.10.» = am 5.10. im Arbeitsbaum geprüft, «laut Posten» = nicht nachgeprüft) ·
@@ -47,12 +47,12 @@ Gezählt am 26.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 |---|---:|---:|---:|---:|
 | 1 Bundestext und Bundesmaterialien | 87 | 7 | 0 | 94 |
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
-| 3 Urteilsdaten | 26 | 2 | 0 | 28 |
+| 3 Urteilsdaten | 27 | 3 | 0 | 30 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
 | 5 Rechner und Vorlagen | 77 | 38 | 0 | 115 |
 | 6 Oberfläche | 6 | 67 | 0 | 73 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 41 | 42 |
-| **gesamt** | **222** | **124** | **41** | **387** |
+| **gesamt** | **223** | **125** | **41** | **389** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -185,20 +185,21 @@ Gezählt am 26.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | K-23 | N | 106 §-Erlasse heissen im Leser «Artikel» (109 Seed-Keys fehlen); Ort (Posten): src/lib/normtext/grundart.generated.ts, scripts/normtext/seed-grundart.mjs | ZH-230 «313 Artikel» | ja | – | 2026-10-02-grundart-seed-luecke-109-keys-fehlen-106-erlasse-heissen-im |
 | K-24 | N | Kürzel-Ableitung spaltet Titel falsch (6 Fälle, 41 Kürzel ≠ Titel); Ort (Posten): scripts/normtext/browse-manifest.ts, src/pages/gesetz-leser/titelSchluss.ts | BS-154.123, ZH-211.12 | ja | – | 2026-10-02-kantonales-register-kuerzel-ableitung-spaltet-bei-4-erlassen |
 
-## 3 · Urteilsdaten (28 Zeilen)
+## 3 · Urteilsdaten (30 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
-| U-09 | R | Urteile über OpenCaseLaw: Gliederung ungeprüft übernommen (`adapter-entscheide.ts`, `erwaegung-normalisieren.ts`): Anträge, Diagnosen, Seitenzahlen als «E. n», Text fehlt, Dispositiv als Erwägung; 93 von 170 gemessenen ohne BGE und BS; Schwere hoch; Warnhinweis #1518, Reparatur #1517, Neuerzeugung offen (Generator ohne Schalter, einzelne Bestandseinträge neu zu holen) | BE 100 2025 363, 200 2026 656 (nur Dispositiv) | ja (26.12.2026) | – | 2026-09-25-be-snapshots-nur-mit-dispositiv-100-2025-363-200-2026-656 |
-| U-34 | R | 1333 BGE (Volltexte, Sammlungsauszüge) nicht am Volltext abgeglichen; Stichprobe 4 von 41 mit Lücke | BGE 148 II 106: 15 819 von 58 218 Zeichen als «Vollständiges Urteil» | ja (26.12.2026) | – | – |
+| U-34 | R | 1340 BGE nicht am Volltext abgeglichen, Warnhinweis bleibt (#1520; Vorhaben in ROADMAP EINGANG); Stichprobe 4 von 41 mit Lücke | BGE 148 II 106: 15 819 von 58 218 Zeichen als «Vollständiges Urteil» | ja (26.12.2026) | – | – |
 | U-15 | R | Regesten-Teil je Artikel-Kante falsch: unter OR 41 erscheint 'a Art. 423 OR...' | BGE 151 III 95, OR 41 | ja (11.10.: Formatentscheid nötig, Feld je Kante in Bezüge- und norm-index-Shards) | ja (Format, WARNHINWEIS 11.10.; Empfehlung 2.11.: ja, §1) | 2026-09-25-d3-regesten-teil-je-artikel-kante-bge-151-iii-95-zeigt-unter |
 | U-18 | R | Kantonale Namensvetter: SG-Urteile mit EntG/WAG falsch auf Bundesgesetz; Sperre #1117 zu breit (eidg. Waldgesetz faellt in kantonalen Urteilen weg) | SG B 2023/207 EntG, SG B 2025/70 WAG, WaG | ja | – | 2026-09-25-kantonale-namensvetter-entg-wag-enger-wurzel-fix-sg-kantonsz |
-| U-21 | R | (Dublette zu SG nur Kopf+Leitsatz) SG-Snapshots 3-4 KB statt 60k: normKeys fehlen; 26.12.2026: 9 Einträge sind nur Zusammenfassungen der Quelle, als «Erwägungen» gezeigt; weichen im Daten-PR | sg_gerichte; SG B 2024/161 (ZGB 626, OR 18) | ja | – | 2026-09-25-sg-snapshots-nur-kopf-und-leitsatz-kein-volltext, 2026-09-30-sg-snapshots-nur-publikationskopf-regeste-3-4-kb-statt-60k-z |
+| U-21 | R | (Dublette zu SG nur Kopf+Leitsatz) SG-Snapshots 3-4 KB statt 60k: normKeys fehlen; 26.12.2026: nur Zusammenfassungen der Quelle; 14 Einträge entfernt (13 SG, 1 GR), #1520; SG-Volltexte fehlen weiter | sg_gerichte; SG B 2024/161 (ZGB 626, OR 18) | ja | – | 2026-09-25-sg-snapshots-nur-kopf-und-leitsatz-kein-volltext, 2026-09-30-sg-snapshots-nur-publikationskopf-regeste-3-4-kb-statt-60k-z |
 | U-26 | R | Urteile zu Schluss-/Uebergangsbestimmungen nicht zugeordnet (0 disp_-Schluessel in 322 Bezugs-Shards) | SchlT ZGB Art. 13a, 55; BGE 150 III 160, 152 II 1, 151 III 81 | ja | – | 2026-10-02-rechtsprechungs-zuordnung-bildet-zitate-auf-schluss-uebergan |
+| U-38 | R | Kommt nicht von selbst zurück: Lauf fragt nur die neuesten (`normtext-entscheide.ts:340`) | GR SR2 26 44 | ja (26.12.2026) | – | – |
+| U-40 | R | Angeklebter Seitenkopf bleibt im Text (`quelltreue.ts:85`) | BStGer BV.2026.10 | ja (26.12.2026) | – | – |
+| U-42 | R | Weitere fragliche Sachgebiete, vorbestehend (`sachgebiet-klassierung.ts`) | GR ZR1/ZR2 «öffentlich», BE «privat», ZH PS «öffentlich» | ja (26.12.2026) | – | – |
 | U-01 | R | 11 Urteile tragen AVG-Verknuepfung nicht; 'Art. 7 EOeBV' im Fliesstext unaufloesbar (24/549 Kuerzel); Alias-Kollisionen LC/LSE; Ort (Posten): bezuege-bauen.ts:339, zitat-extraktion.ts:271 | BGE 147 II 397, 148 II 203, 148 II 426, 151 II 178, 151 III 143; BEZ.2023.59 u.a. | ja | – | 2026-09-24-avg-normkeys-nachfuehren-alias-kollisionen |
 | U-05 | R | Bezuege OR.json mischt zitierte Normen und Regeste ohne Kennzeichnung, gewicht uneinheitlich (0/1/2/3/5/null) | OR | ja | – | 2026-09-24-rechtsprechung-bezuege-or-json-zitiert-und-regeste-gemischt |
 | U-07 | R | (Dublette zu Artikel-Ketten) Extraktor nimmt nur letzten Artikel vor Kuerzel; 101 Snapshots nennen GebV SchKG nur im Langtitel (nicht gemappt); verbundene Verfahren | GebV SchKG Art. 61/52 | ja | – | 2026-09-25-artikel-ketten-art-61-abs-1-i-v-m-art-52-gebv-schkg-art-61-u, 2026-09-25-wochenlauf-hinweise-der-gegenpruefung-1130-verbundene-verfah |
-| U-08 | R | BE-Urteil Silbentrennung 'oef- fentlich' im Text | BE 200 2026 656 | ja | – | 2026-09-25-be-200-2026-656-worttrennung-oef-fentlich-im-snapshot |
 | U-12 | R | Bezuege-Extraktion verliert erstes Glied 'Art. X ... und Art. Y BGG' | BGE 152 I 2 (Art. 82, 84, 105, 42 BGG) | ja | – | 2026-09-25-bezuege-extraktion-verliert-bei-art-x-und-art-y-bgg-das-erst |
 | U-14 | R | NUL-Zeichen: 'Beschwerdef.rerin' statt Beschwerdefuehrerin | BS IV.2020.138 | ja | – | 2026-09-25-bs-iv-2020-138-nul-zeichen-statt-umlaut-aus-dem-portal |
 | U-17 | R | fr. 'AIMP' in Beschaffungs-BGE ohne normKey (IVoeB nicht im Register): fehlende Verknuepfung | IVoeB/AIMP | ja | – | 2026-09-25-ivoeb-interkantonal-nicht-im-register-fr-aimp-in-beschaffung |
@@ -213,10 +214,11 @@ Gezählt am 26.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | U-20 | R | Richter-Slug philippe-magne-lucien: Vor-/Nachname evtl. vertauscht ('Lucien Philippe Magne') | - | unklar | – | 2026-09-25-richter-slug-philippe-magne-lucien-pruefen |
 | U-27 | R | Verdacht: BGE 150 III 160 haengt an ZGB Art. 8 und 14 (EMRK-Fehlzuordnung) | BGE 150 III 160 | unklar | – | 2026-10-02-verdacht-emrk-fehlzuordnung-im-rechtsprechungs-generator-bge |
 | U-33 | R | GR vor 1.1.2025: `amtlicherGerichtName` liefert `null`, der Neuzug fällt dann auf den Rückfallnamen «Obergericht GR» zurück (`scripts/normtext/adapter-entscheide.ts:376`, `entscheide-mapping.ts:1176`) — zeitlich falsch, davor bestanden Kantons- und Verwaltungsgericht (GOG GR BR 173.000); Bestand 0 betroffen (alle GR 2026) | GR-Entscheid 2024 | ja (Gegenprüfung #1365, 11.10.) | – | – |
+| U-41 | R | Latent, ohne Vorkommen: Spruchformel-Zitat vor der echten (`quelltreue.ts:297`); «2 / 3» als Seitenzahl (`:85`); Link-Form statt Abruf (`:449`); `teileDispositivInline` trennt «… Plan 3. [Skizze]» (`adapter-entscheide.ts:185`); ohne Test: Marke am Zeilenanfang (`quelltreue.ts:362`) | Adapter | ja (26.12.2026) | – | – |
 | U-35 | R | BS (eigener Zerleger): 52 Entscheide ohne Abschnitt Erwägungen, Zählung springt; nicht am Original geprüft | AUS.2022.27 | ja (26.12.2026) | – | – |
-| U-37 | R | Drei Bündner Urteile nicht abrufbar (HTTP 403) | SBK 26 57, VR1 26 45, ZR1 26 127 | ja (26.12.2026) | – | – |
 | U-32 | N | Erwägungsblock endet auf der Überschrift der nächsten Erwägung («…\n\n4.»): weitere OCL-BGE vermutet (repariert nur 152 III 205, 148 V 70, 150 II 153), über 100 BS-Blöcke aus `scripts/rechtsprechung/bs-parse.ts` | BS-Korpus | ja (Bau #1365, 11.10.) | – | – |
 | U-36 | N | Suche im Entscheid fehlt bei Urteilen ohne Erwägungsnummern (mit #1517 mehr Urteile) | – | ja (26.12.2026) | – | – |
+| U-39 | N | Dispositiv-Ziffern nicht als Blöcke, Text vollständig (`adapter-entscheide.ts:185`) | 24 Urteile | ja (26.12.2026) | – | – |
 
 ## 4 · Verweise (10 Zeilen)
 
@@ -474,7 +476,7 @@ Gezählt am 26.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | S-48 | S | `gen:plz` verwirft Gemeinden mit jedem `ValidTo`, auch künftigem: ein Lauf am 26.12. hätte laut Recherche 10 Gemeinden (VD, BE) still entfernt; auf Stichtag umstellen (Gemeindefusions-PR 1.1.2027) | scripts/plz-generieren.ts | ja (26.12.2026) | – | Session 26.12.2026 |
 | S-49 | S | VwVG-Kommentar «20270101 existiert, HTML noch leer» laut Session überholt (HTML nicht nachgeprüft); beim Re-Pin nachführen | scripts/fedlex-cache.sh:86 | ja (26.12.2026) | – | Session 26.12.2026 |
 | S-50 | S | `scripts/normtext/clir-regeste.ts:48`: private Adresse im Client-Namen der Anfragen (auch OCL) | – | ja (26.12.2026) | – | – |
-| S-51 | S | Niedrig, aus Gegenprüfungen 26.12.: Wochenlauf-Tests bleiben grün bei `\|\| true` an Push eines neuen PR, `gh pr create`, `git commit`; «gerechnet und verworfen», «neuer Zweig», «PR im Lauf geschlossen» ohne echten Lauf (#1514). Leser-Hinweis #1516: PatV-Aufhebungszeile mit heutigem Tag ohne Test, Fedlex-Anzeige bei geltender Fassung ohne HTML ungeprüft, vorgestellte Geräteuhr. «GOG» 18 von 20 vor Schwelle `check:normkeys` (Daten #1515) | – | ja (26.12.2026) | – | – |
+| S-51 | S | Niedrig, aus Gegenprüfungen 26.12.: Wochenlauf-Tests bleiben grün bei `\|\| true` an Push eines neuen PR, `gh pr create`, `git commit`; «gerechnet und verworfen», «neuer Zweig», «PR im Lauf geschlossen» ohne echten Lauf (#1514). Leser-Hinweis #1516: PatV-Aufhebungszeile mit heutigem Tag ohne Test, Fedlex-Anzeige bei geltender Fassung ohne HTML ungeprüft, vorgestellte Geräteuhr. | – | ja (26.12.2026) | – | – |
 | N10-02 | S | Nachtrag 10.10.: Merge-Treiber regen für daten-manifest.json behält die EIGENE Seite → nach main-Nachzug eines Daten-PR alter Manifest-Stand (60511 statt 60527 Artikel), check:datenhaltung rot; Hand-Regeneration datenhaltung:manifest + Nach-Verdikt. Wurzel-Fix: Treiber lässt Generator laufen oder Manifest fällt aus dem Hash (gleiche Wurzel wie 2026-09-30-serielle-landung-daten-manifest-json-…) | #1231/#1232/#1233/#1295/#1303 (4.10.) | ja (laut Posten; Zahlen 4.10., vor Bau neu messen) | – | 2026-10-04-merge-treiber-regen-fuer-daten-manifest-json-behaelt-die-eig |
 | N10-03 | S | Nachtrag 10.10.: fünf Werkzeug-/Tor-Defekte aus dem EINGANG 5.–7.10.: (1) tor-schutz.py Quote-Split (Diff 5260e0118), gate-stopp.py, tor-paritaet (GP #1323), Streich-Runde; (2) Rückbau nach Umstieg (flaechenZeile, trendZeile, Rotation, ci.yml:70); (3) **Vorrang:** check-merge-schutz.ts:43 git diff mit Rename-Erkennung — Risiko-Datei auf Nicht-Risiko-Pfad verschoben fällt aus dem Tor, Fix --no-renames wie kern.ts; (4) Daten-Cache-Bruch nach Deploy: Inhalts-Hash je public-Datei statt Deploy-SHA (#1349 verworfen); (5) check:fachaenderung liest PR-Titel aus dem Ereignis, Re-run nach Titelkorrektur bleibt rot → live per API holen | scripts/check-merge-schutz.ts:43; scripts/check-fachaenderung.ts; vercel.json; src/lib/ladeJson.ts | ja (laut Posten, Stand 8.10.) | ja: Posten 8.10. «PLAN_BUCHUNG_TOKEN steht noch in den GitHub-Secrets … Löschen ist Davids Handgriff» | 2026-10-08-werkzeug-defekte-eingang |
 
