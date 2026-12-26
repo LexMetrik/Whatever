@@ -12,7 +12,7 @@
      A4 Departements-/Amts-VO; daneben Messlauf und Leser-Kernfehler. **E1·B falsche Rechtsergebnisse**
      (eigene Session): B1 Warnhinweis + Urteile → B2 Werkzeuge nach Schaden.
    - **Vorrang** (David 26.12. «Ja, umstellen»): nach zwei gelandeten Rechtslogik- oder Leser-PRs ist der nächste
-     ein PR der Spur A; E0-, Bot- und Sicherheits-PRs sind frei und zählen nicht.
+     ein PR der Spur A; Vorhaben E1·B zählen immer, E0-, Bot- und Sicherheits-PRs sind frei.
    - **E3 Kleinkram** (Feinschliff, Design-Nachlauf, Doku): jede fünfte gelandete Korrektur, Davids
      Alltagsfunde zuerst. **E3·W** Werkzeug-Pflege nur, wenn sie den Bau nachweislich blockiert.
    - **E4 geparkt:** Kantone (Phase 2), Phase 3, Breitbild-Design, VPS, Impressum, Staatsverträge.
@@ -62,14 +62,15 @@ deutscher Fassung, ~2150 (David 7.10.).
 
 ## FRISTEN
 
-E0, vor JETZT. `check:verfall` läuft in jeder PR-Prüfung mit: wird es rot, landet nichts mehr.
+E0, vor JETZT. `check:verfall` läuft nicht in der PR-Prüfung; ein verfallener Termin färbt lokal `npm run check`, den
+Normen-Monitor und den Bot-Lauf vom 4.1. rot. Darum alles bis und mit 1.1. vor dem 4.1. nachführen.
 
-- **bis 31.12.** (rot ab 1.1.): GR Honorarverordnung (FB RV-120), BE EAV, TI LTORF — Nachfolgefassungen vorher klären
-- **1.1.** (rot ab 2.1.): 59 Pins mit neuer Fassung; Aufhebung PatV/VGV, Nachfolger cc/2026/291, cc/2026/358, V-08;
+- **bis 31.12.** (rot ab 1.1.): GR Honorarverordnung (FB RV-120), BE EAV, TI LTORF — Nachfolgefassungen vorher klären, landen ab 1.1.
+- **1.1.** (nie vorher landen: künftiges Recht; rot ab 2.1.): 59 Pins mit neuer Fassung; Aufhebung PatV/VGV, Nachfolger cc/2026/291, cc/2026/358, V-08;
   TI Grundbuchgebühr 12/15 ‰ statt 11/13 ‰ (BU 2026, 281); Mindestlöhne, Handelsregister-Gebühren, Emissionsabgabe,
   Zeile «Fedlex-Re-Pins terminiert», AHV/IV/EO Selbständige samt Verzugszinsen, ZH-Betreibungskreise, Betreibungsämter
 - **4.1. 04:43 UTC:** Bot-Lauf; bis dahin müssen die neuen Fassungen gelandet sein
-- **15.1.:** asylv3/vev/vzae, Formularpflicht Mietzins
+- **15.1.:** asylv3/vev, Formularpflicht Mietzins
 
 *Ort:* `bibliothek/register/parameter-verfall.md`, Skill korpus-werkstatt.
 
@@ -91,7 +92,7 @@ Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
    *Fertig, wenn* `api/suche` Wortanfänge und Synonyme findet, danach #1352 landet und `such-index/artikel.json` entfällt
    (Gesetzes-Wortsuche nur über Server, Entscheide eigene Suche). Reihenfolge zwingend (David 7.10. «Vor dem Live-Gang»); Materialien und
    BGE-Sprung bleiben; Prefix-Index = ein Vollneubau ≈ 260k Zeilen. Zweig `A1-FUNDAMENT/suche-server` gehört hierher.
-4. **Vorarbeiten für alle Bundesgesetze** (`A1-FUNDAMENT`) · E1·A · Gegenprüfung ja, wo Normdaten · je Punkt ein PR
+4. **Vorarbeiten für alle Bundesgesetze** (`A1-VORARBEIT`, bisher `A1-FUNDAMENT`) · E1·A · Gegenprüfung ja, wo Normdaten · je Punkt ein PR
    *Fertig, wenn* (a) `normtext/register.json` (91 % des Deckels, `scripts/perf/daten-budget.ts`) aufgeteilt ist;
    (b) Pins als Datendatei statt Handzeilen in `scripts/fedlex-cache.sh` + `src/lib/fedlex/tabelle.ts`, Kurzname
    ohne amtliche Abkürzung `CH-<SR>`; (c) ein Tor Fussnoten-Sidecars gegen Snapshots prüft (B-75); danach (d) Inkrafttretens-Zeile
