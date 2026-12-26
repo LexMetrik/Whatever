@@ -66,15 +66,15 @@ E0, vor JETZT. `check:verfall` läuft nicht in der PR-Prüfung; ein verfallener 
 den Bot-Lauf vom 4.1. rot (Normen-Monitor: nur Warnung). Darum alles bis und mit 1.1. vor dem 4.1. nachführen.
 
 - **bis 31.12.** (rot ab 1.1.): GR Honorarverordnung (FB RV-120), BE EAV, TI LTORF — Nachfolgefassungen vorher klären, landen ab 1.1.; gebaut und geprüft: Entwurf #1509.
-- **1.1.** (nie vorher landen: künftiges Recht; rot ab 2.1.): 59 Pins mit neuer Fassung; Aufhebung PatV/VGV, Nachfolger cc/2026/291, cc/2026/358, V-08;
+- **1.1.** (nie vorher landen: künftiges Recht; rot ab 2.1.): 59 Pins mit neuer Fassung; Aufhebung PatV/VGV (auch in `aufhebungen.ts`), Nachfolger cc/2026/291, cc/2026/358, V-08;
   TI Grundbuchgebühr 12/15 ‰ statt 11/13 ‰ (BU 2026, 281); Mindestlöhne, Handelsregister-Gebühren, Emissionsabgabe,
   Zeile «Fedlex-Re-Pins terminiert», AHV/IV/EO Selbständige samt Verzugszinsen (alles ausser den Fedlex-Zeilen im Entwurf #1509)
 - **1.1. Gemeindefusionen:** 8 Mutationen (BE Clairval; LU Greppen → Weggis; VD La Vallée de Joux, Mathod-Suscévaz,
   Curtilles → Lucens, Saint-Oyens/Saubraz → Gimel; VS Unnergoms, Baltschieder/Eggerberg → Visp), ein PR, erst mit den
   amtlichen Verzeichnissen vom 1.1.; `gen:plz` vorher nicht fahren (FB S-48)
 - **4.1. 04:43 UTC:** Bot-Lauf; bis dahin müssen die neuen Fassungen gelandet sein
-- **15.1.:** asylv3/vev, vzae, Formularpflicht Mietzins; vorher den Wochen-Abgleich entschärfen: eine Fassung ohne
-  HTML blockiert sonst alle Re-Pins (`scripts/fedlex-*`)
+- **15.1.:** VZAE, VEV, AsylV 3 nachziehen, Formularpflicht Mietzins; fehlt das HTML, bleibt der Montags-Monitor
+  rot, bis es vorliegt
 
 *Ort:* `bibliothek/register/parameter-verfall.md`, Skill korpus-werkstatt.
 
@@ -83,9 +83,11 @@ den Bot-Lauf vom 4.1. rot (Normen-Monitor: nur Warnung). Darum alles bis und mit
 Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
 
 1. **Urteile wieder nachführen** (`QS-KORPUS`) · E0 · seit 4.10. kein Nachzug
-   *Fertig, wenn* ein neuer Wochenlauf ab main gelandet ist (statt Reparatur von #1315) und ein Lauf, dessen Ergebnis
-   verworfen wird, rot meldet statt grün. *Zuerst:* die ~50 Urteile sichern, die sonst wegfallen (Zahl ungeprüft), und Label
-   `in-pruefung` an #1315 klären; betrifft auch den BS-Vollabgleich vom 3.1. *Ort:* `.github/workflows/rechtsprechung-wochenlauf.yml`.
+   Der Wochenlauf meldet Ausfälle (#1514; Probe 51962615861, Kommentar an #1315). Die Gliederung aus OpenCaseLaw
+   ist oft falsch (93 von 170 Bestands-Urteilen ohne BGE und BS, U-09), Rettung #1515 darum widerlegt. Reihenfolge:
+   Warnhinweis #1518 → Reparatur #1517 (zweite Gegenprüfung läuft) → Daten-PR (86 neue, rund 174 bestehende; 9
+   SG-Zusammenfassungen weichen) → #1315, #1515 schliessen → Wochenlauf; bis dahin #1315 offen mit Label (Lauf setzt aus).
+   Danach eigenes Vorhaben: 1333 BGE abgleichen (U-34). *Fertig, wenn* der Lauf gelandet ist. *Ort:* `.github/workflows/rechtsprechung-wochenlauf.yml`.
 2. **Jedes Bundesgesetz** (`A2-BUNDESGESETZE`) · E1·A · Gegenprüfung ja
    *Teil a, jetzt:* Probelieferung mit 20 der fehlenden Bundesgesetze, Ausnahme von «Ohne Schnitt kein Tranchen-Start»
    (David 26.12.); passt laut Schätzung ohne Vorarbeit, vor dem Bau messen; bekannte Lücken (Schlusszeile,
