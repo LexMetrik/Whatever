@@ -418,10 +418,10 @@ function baue(
   const abschnitte: EntscheidAbschnitt[] = [];
   if (t.vorspann) abschnitte.push({ typ: 'sachverhalt', titel: TITEL_VORSPANN, vollstaendig: true, bloecke: ohneMarken(q.spanne(t.vorspann)) });
   if (t.sachverhalt) {
-    const flach = ohneMarken(q.spanne(t.sachverhalt));
+    const flach = ohneMarken(q.spanne(t.sachverhalt)).map((b) => (ref ? { ...b, text: ohneKolumnentitel(b.text, ref).replace(/\s{2,}/g, ' ').trim() } : b)).filter((b) => b.text);
     const geteilt = teileSachverhalt(flach.map((b) => b.text).join('\n\n'));
     const gleich = kern(geteilt.map((b) => `${b.marke ?? ''} ${b.text}`).join(' ')) === kern(flach.map((b) => b.text).join(' '));
-    abschnitte.push({ typ: 'sachverhalt', vollstaendig: true, bloecke: gleich || sammlung ? geteilt : flach });
+    abschnitte.push({ typ: 'sachverhalt', vollstaendig: true, bloecke: gleich ? geteilt : flach });
   }
 
   let befunde: string[] = [];

@@ -182,6 +182,13 @@ describe('Paginierung: nur belegte Seitenzeilen fallen weg (S1)', () => {
     const q = (a: string, b: string) => lauf(`2 von 4\nErwägungen:\n1.\nErster Satz.\n${a}\nZweiter Satz.\n${b}\nDritter Satz.${ENDE}`, []);
     expect(text(q('3 von 4', '4 von 4'))).not.toContain('von 4');
     expect(text(q('3 von 4', '3 von 4'))).toContain('3 von 4');
+    // «1 / 4» steht in einer Tabelle, passt aber nicht in die Folge 2, 3, 4.
+    const t = lauf(`2 / 4\nErwägungen:\n1.\nPreis\n1 / 4\nund\n\n3 / 4\nweiter.\n\n4 / 4${ENDE}`, []);
+    expect([t.entfernt, text(t).includes('Preis 1 / 4 und weiter.')]).toEqual([['3 / 4', '4 / 4'], true]);
+    // «3 / 4» kommt zweimal vor: welche Zeile die Seitenzahl ist, ist offen. Alles bleibt, ohne Gliederung, gemeldet.
+    const d = lauf(`2 / 4\nErwägungen:\n1.\nPreis\n3 / 4\nund\n\n3 / 4\nweiter.\n\n4 / 4${ENDE}`, [['1', 'Preis\n3 / 4\nund\n\n3 / 4\nweiter.']]);
+    expect([d.stand, d.entfernt, text(d).includes('Preis 3 / 4 und 3 / 4 weiter. 4 / 4')]).toEqual(['ungegliedert', [], true]);
+    expect(d.grund).toContain('Seitenzahlen nicht lückenlos: 2, 4');
   });
   it('zitierte Webadresse «<https://…>» bleibt (N1)', () => {
     const e = 'Vgl. <https://www.post.ch/agb> [besucht am 19. Oktober 2026].';
@@ -201,6 +208,10 @@ describe('Spruchformel: kein erfundenes Dispositiv (S2, S3)', () => {
     const r = lauf(`Erwägungen:\n1.\n${e}\nDemnach erkennt das Gericht:\n1. Die Klage wird abgewiesen.`, [['1', e]]);
     expect(r.erw.map((b) => b.text).join(' ')).toMatch(/folgende Abrechnung:\s+1\. Honorar Fr\. 2000\.-\s+2\. Auslagen Fr\. 100\.-$/);
     expect(r.disp.map((b) => b.text)).toEqual(['Demnach erkennt das Gericht:', '1. Die Klage wird abgewiesen.']);
+  });
+  it('«Demnach …:» ohne Spruch-Verb ist auch dann keine Formel, wenn die echte fehlt', () => {
+    const r = lauf('Erwägungen:\n1.\nKosten.\nDemnach ergibt sich folgende Abrechnung:\n1. Honorar Fr. 2000.-\n2. Auslagen Fr. 100.-', []);
+    expect([r.stand, r.disp]).toEqual(['ungegliedert', []]);
   });
   it('G5a: zitierte Formel der Vorinstanz schneidet die Erwägungen nicht ab', () => {
     const q = (formel: string) => `Erwägungen:\n1.\nDie Vorinstanz hat erkannt. \nDas Bezirksgericht erkennt:\n1. Die Klage wird gutgeheissen.\n2.\nDas trifft nicht zu, die Berufung ist abzuweisen.\n${formel}\n1. Die Berufung wird abgewiesen.`;
@@ -231,6 +242,8 @@ describe('Ohne Begründung, Titel, Marken, Vorspann (M1, M2, M4, N2, N3)', () =>
     const r = lauf('Faits :\nA. Le recourant soutient que la décision viole le\ndroit\net demande son annulation.\n\nConsidérant en droit :\n1.\nLe recours est recevable.\nPar ces motifs, le Tribunal prononce :\n1. Le recours est rejeté.', [['1', 'Le recours est recevable.']]);
     expect([r.stand, r.erw.length]).toEqual(['am-volltext-geprueft', 1]);
     expect(r.sv).toContain('viole le droit et demande son annulation.');
+    const de = lauf(`Sachverhalt:\nA. Auf die Rechtsschriften wird in den nachstehenden\nErwägungen\neingegangen.\nErwägungen:\n1.\nZulässig.${DP}`, [['1', 'Zulässig.']]);
+    expect([de.erw.length, de.sv]).toEqual([1, 'A. Auf die Rechtsschriften wird in den nachstehenden Erwägungen eingegangen.']);
   });
   it.each([
     ['G2 Zahl im Satz als «E. 3»', '1.\nDie Frist ist gewahrt.\n2.\nDer Zuschlag beträgt\n3. Säule inbegriffen zehn Franken.', [['1', 'Die Frist ist gewahrt.'], ['2', 'Der Zuschlag beträgt'], ['3', 'Säule inbegriffen zehn Franken.']]],
@@ -238,7 +251,7 @@ describe('Ohne Begründung, Titel, Marken, Vorspann (M1, M2, M4, N2, N3)', () =>
     ['G8 «45000» vor der Marke', '1.\nDer Schaden beträgt Franken\n45000\n2.\nDieser Betrag ist geschuldet.', [['1', 'Der Schaden beträgt Franken'], ['2', 'Dieser Betrag ist geschuldet.']]],
   ] as [string, string, Marken][])('%s ⇒ ungegliedert, kein Zeichen verloren', (_f, e, s) => {
     const r = lauf(`Erwägungen:\n${e}${DP}`, s);
-    expect(r.stand).toBe('ungegliedert');
+    expect([r.stand, r.grund]).toEqual(['ungegliedert', '']); // schon der Beleg der Marken schlägt an, nicht erst der Verlust-Abgleich
     expect(r.erw.map((b) => b.text).join(' ').replace(/\s+/g, '')).toBe(e.replace(/\s+/g, ''));
   });
   it('ZH NE260004: Rechtsbegehren und Urteil der Vorinstanz vor «Erwägungen» werden gezeigt, ohne Marken', () => {
@@ -255,6 +268,13 @@ describe('Ohne Begründung, Titel, Marken, Vorspann (M1, M2, M4, N2, N3)', () =>
 describe('Verlust-Abgleich als eigene Sicherung', () => {
   const q = `Erwägungen:\n1.\nDie Klage ist verjährt.${ENDE}`;
   const mit = (teile: typeof teileDispositiv) => quelltreueAbschnitte({ full_text: q }, [{ e_number: '1', text: 'Die Klage ist verjährt.' }], teile);
+  it('jede Umstellung im Text ⇒ nicht aufgenommen (hier: `bereinigeFliesstext` zieht ein Zitat vor das Normzitat)', () => {
+    expect(lauf(`Erwägungen:\n1.\nSo schon Art. 19 BGE 120 II 5 S. 8 OR.${ENDE}`, [])).toMatchObject({ stand: 'nicht aufgenommen', grund: expect.stringContaining('Verlust-Abgleich') });
+  });
+  it('fremdes «BGE … S. n» im Sachverhalt bleibt, der eigene Kolumnentitel der Sammlung geht', () => {
+    const r = lauf('Sachverhalt\nab Seite 13\nBGE 149 III 12 S. 13\nA.\nDie Klägerin beruft sich auf BGE 120 II 5 S. 8.\nErwägungen\n3.\nText.', [['3', 'Text.']], 'bge', '149 III 12');
+    expect([r.stand, r.sv]).toEqual(['am-volltext-geprueft', expect.stringMatching(/^(?:A\. )?Die Klägerin beruft sich auf BGE 120 II 5 S\. 8\.$/)]);
+  });
   it('ein Zerleger, der Text verliert oder erfindet, wird nicht verwendet', () => {
     for (const falsch of [[{ marke: '1.', text: 'Die Beschwerde wird abgewiesen.' }], [{ marke: '1.', text: 'Die Beschwerde wird gutgeheissen.' }, { marke: '2.', text: 'Es werden keine Kosten erhoben.' }]]) {
       const r = mit(() => falsch);
