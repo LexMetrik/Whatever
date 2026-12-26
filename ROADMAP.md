@@ -40,8 +40,8 @@ deutscher Fassung, ~2150 (David 7.10.).
 > **7.10.2026:** Bundesgesetze 97/348 (dringliche 0/5) · VO der Bundesversammlung 0/25 · Bundesrats-VO
 > 90/926 · Departements-VO 4/340 · Amts-VO 4/303 · **Landesrecht 202/2150** · falsche Rechtsergebnisse
 > offen (FB Klasse A): Rechner/Vorlagen 37 belegt + 12 Verdacht, Urteile 1 + 4 neu (11.10., #1365) · Warnhinweis an 17 Rechnern (11.10., #1364)
-> **25.12.2026:** Bestand unverändert (Bund-Pins nachgeführt, #1462) · kein Werkzeug trägt mehr einen Warnhinweis (#1500), am
-> Morgen 11 · FB Bereich 5: 74 R-Zeilen (Zähler im Dateikopf; Klasse A nicht neu ausgezählt)
+> **26.12.2026:** Bestand unverändert (Materialien-Nachzug #1505) · ein Werkzeug trägt einen Warnhinweis (Lohnfortzahlung, nur
+> Franken-Betrag: RV-282, RV-284, RV-285; #1503), am 25.12. morgens 11 · FB Bereich 5: 72 R-Zeilen (Zähler im Dateikopf; Klasse A nicht neu ausgezählt)
 
 *Zählung:* geltend = Fedlex-SPARQL 7.10. je Erlass-Typ (±2 %); bei uns = 231 Pins (`lesePins`):
 202 Landesrecht, 28 Staatsverträge, 1 aufgehoben (BMV `cc/2009/423`).
@@ -85,7 +85,7 @@ Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
    (7) → prozesskosten (4) → Vorlagen (RV-06, RV-30, RV-31, RV-47, RV-74, RV-77); je Werkzeug
    Warnhinweis entfernen (Zeile in `src/lib/bekannteFehler.ts`, #1364). RL-43 berührt `historie-parse.ts`/`revisionen-extrakt.ts` ⇒ seriell zu Spur A.
    *Ort:* FB Bereich 5; `fahrplaene/FAHRPLAN-RECHTSLOGIK.md` §4 (W-01…W-22).
-   *Stand 25.12.:* Alle Rechner-Teile der Reihenfolge gelandet, `BEKANNTE_FEHLER` leer (#1500); die Prüfung der leeren Liste fand fünf stille Fälle: Prozesskosten behoben (#1502, #1504; offen RV-272), Kündigung und Sperrfristen in #1503; es fehlen die Vorlagen RV-06 (drei Vorlagen), RV-30, RV-31, RV-47, RV-74.
+   *Stand 26.12.:* Alle Rechner-Teile der Reihenfolge gelandet; die Prüfung der leeren Warnliste (#1500) fand fünf stille Fälle: Prozesskosten behoben (#1502, #1504; offen RV-272), Kündigung und Sperrfristen behoben (#1503); Lohnfortzahlung trägt den Warnhinweis für den Franken-Betrag (RV-282, RV-284, RV-285); es fehlen die Vorlagen RV-06 (drei Vorlagen), RV-30, RV-31, RV-47, RV-74.
    Gelandet: notariat-grundbuch #1496 (offen RV-100…102, 261); Fristen #1465, #1489, #1483 (RV-49 VD-Hinweis wartet auf
    David, RV-64, 104, 117, 235); prozesskosten #1470, #1478, #1485, #1487, #1495 (RV-120 ab 1.1.2027, RV-132, 215, 217, 245,
    260); Kündigung/Miete #1476 (RV-240…243); Verjährung #1491 (RV-84 Abnahme David); Gewährleistung #1488; Erbteilung #1490;
@@ -112,8 +112,8 @@ E1·A
 - Sammel: übriger Bundestext FB Bereich 1; A3 (836), A4 (635) als Folge-Lieferungen — FAHRPLAN-FEDLEX-PORTFOLIO §21
 E1·B
 - 15.10. RECHTSLOGIK-Rest: Golden, MWST- und UR-Texte (RV-100…102), übrige Rechner/Urteile — FB Bereiche 3, 5
-- 25.12.: Folgepakete RECHTSLOGIK: RV-241/243 Sperrfristen, RV-245 Bundesgericht, RV-235, RV-173, RV-255, RV-260 BE Obergericht, RV-261 Notariat, RV-266 Vorlagen — FB Bereich 5
-- 25.12.: Lesarten KI, von David ungeprüft: Prozesskosten, Notariat, Fristen, Kündigung, Verjährung, Materialien-Bot — plan/ENTSCHEIDE.md 25.12.
+- 26.12.: Folgepakete RECHTSLOGIK: Lohnfortzahlung Betrag (RV-282, RV-285; eigenes Paket mit Soll-Orakel), RV-272, RV-245, RV-235, RV-173, RV-255, RV-260, RV-261, RV-266 — FB Bereich 5
+- 25./26.12.: Lesarten KI, von David ungeprüft: Prozesskosten, Notariat, Fristen, Kündigung, Lohnfortzahlung, Verjährung, Materialien-Bot — plan/ENTSCHEIDE.md
 - wartet auf David 15.10.: W-16 MWST BS/VD/JU (Empf. ja); AG Grundpfand-Minimum 200 (umgesetzt) oder 300; Abnahme Übergangsrecht Verjährung (RV-84)
 - 5.10.: Gegenprüfungs-Pin «fedlex OR 20260101» überholt (Cache 20261001) ⇒ Gegenprüfungen der OR-Engines neu fällig
 - Abnahme David (nicht proaktiv): Gründungs-Checklisten AG/GmbH nach TJPG — bibliothek/recherche/ag-gruendung.md, gmbh-gruendung.md
@@ -128,9 +128,9 @@ E3·W
 - 7.10./10.10.: §5 vs. Ist (ingest.ts liest public/*.json in die DB, STRUKTUR legt es offen); Einzelentscheide (300 MB) als Release-Artefakt; wartet auf David: scripts/archiv/ (9 Skripte) löschen
 - 25.12.: wartet auf David: #1441 (Lizenz-Ausnahme). Landbar nach Wartefrist: #1458 ab 27.12.2026 12:00 UTC, #1464 ab 31.12.2026 05:15 UTC. Offen: #1352 (JETZT 1), #1315
 - 25.12.: Routinen aus; Playwright ≥1.61, dann Pin ubuntu-24.04 lösen (FB O-85), axe 4.14 (O-86) — ci.yml
-- 25.12.: Materialien-Bot (#1486): Handlauf 51832877192 vom 25.12. 18:58 UTC; Bot-PR prüfen, landen; #1440 schliesst beim ersten grünen Lauf; Takt Mo 02:43 UTC; offen auch #1337
+- 26.12.: Materialien-Bot: erster Nachzug #1505 gelandet, Zähler von Hand (FB B-96), Drift-Probe sieht Neupublikationen nicht (B-97); Takt Mo 02:43 UTC; offen #1337
 - 25.12.: Registerdatei erzwingt serielle Landung quittierter PRs (je ≈ 25 min); korpus-werkstatt verlangt n/a-Trailer, den das Tor nie grün macht (normtext.md:176, SKILL.md:287) — FB S-45
-- 25.12.: Prozess-Funde: Lande-Sperre verwaist bei Neustart; fb-konflikt.py setzt gelöschte FB-Zeilen wieder ein; PRs auf denselben Formular-Dateien früh erkennen — Skill lehren
+- 25./26.12.: Prozess-Funde: Lande-Sperre verwaist bei Neustart; fb-konflikt.py setzt gelöschte FB-Zeilen wieder ein; Betrags-Aufträge mit Soll-Orakel, nichts «weiter als bestellt» — Skill lehren
 E4
 - David 21.9./7.10.: Impressum/Datenschutz erst vor Live-Gang (FB S-01); Staatsverträge SR 0.* (3186, 28 gepinnt) bis dahin Link auf Fedlex; Vercel Hobby nur nicht-kommerziell ⇒ Planwahl vor Live-Gang
 ```
