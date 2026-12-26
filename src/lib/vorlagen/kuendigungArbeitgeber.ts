@@ -3,7 +3,7 @@ import type { VorlageSchema, Antworten } from './engine';
 import { assemble } from './engine';
 import { fmtDatum, fmtDatumLang } from './datum';
 import { berechneSperrfristen, type SperrfristenErgebnis } from '../sperrfristen';
-import { berechneKuendigungsfrist } from '../kuendigungsfrist';
+import { berechneKuendigungsfrist, zahlenFehler } from '../kuendigungsfrist';
 import { STANDARD_ARBEITSTAGE } from '../kuendigungsfristProbezeit';
 import type { Sperrereignis } from '../../types/legal';
 import {
@@ -93,8 +93,17 @@ function kagEngineInput(a: KagAntworten) {
   };
 }
 
+/** Unzulässige Zahlen, geprüft vor der Klemmung der Probezeit (RV-183); ein ausgeblendetes Feld zählt nicht. */
+export const kagZahlenFehler = (a: KagAntworten) => zahlenFehler({
+  kuendigendePartei: 'arbeitgeber',
+  probezeitMonate: a.probezeit === 'vereinbart' ? a.probezeitMonate : 0,
+  abweichendeFristMonate: a.fristQuelle === 'abweichend' ? a.abweichendeFristMonate : undefined,
+  vaterschaftsurlaubResttage: a.vaterschaftsurlaubResttage,
+});
+
 export function kagEngine(a: KagAntworten): SperrfristenErgebnis | null {
   if (!ISO.test(a.vertragsbeginn) || !ISO.test(a.zugangKuendigung)) return null;
+  if (Object.keys(kagZahlenFehler(a)).length > 0) return null;
   // Defensiv gegen fremde Speicherstände (Bug-Check A 6.6.2026): kein Array → leer.
   const ereignisse = Array.isArray(a.sperrereignisse) ? a.sperrereignisse : [];
   if (ereignisse.some((e) => e.bis < e.von)) return null;
@@ -119,7 +128,7 @@ export const KAG_NICHT_BERECHENBAR =
 export type KagGateErgebnis = { blocker: string[]; warnungen: string[]; hinweise: string[] };
 
 export function pruefeKagGates(a: KagAntworten, engine: SperrfristenErgebnis | null, nichtBerechenbar = false): KagGateErgebnis {
-  const blocker: string[] = [];
+  const blocker: string[] = Object.values(kagZahlenFehler(a));
   if (nichtBerechenbar) blocker.push(KAG_NICHT_BERECHENBAR);
   const warnungen: string[] = [];
   const hinweise: string[] = [

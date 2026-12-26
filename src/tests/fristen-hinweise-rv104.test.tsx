@@ -15,13 +15,16 @@ import { RechnerTagerechner } from '../pages/RechnerTagerechner';
 import { parseHTML } from 'linkedom';
 import { AllgemeineFristForm } from '../components/forms/AllgemeineFristForm';
 import { EinfacheFristForm } from '../components/forms/EinfacheFristForm';
-import { FERIEN_OPTIONEN, SCHKG_WECHSEL_ZUSATZ, type EinfacheFristMeldung, type Ferien } from '../components/forms/einfacheFristTexte';
+import { FERIEN_OPTIONEN, SCHKG_WECHSEL_ZUSATZ, type EinfacheFristEingaben } from '../components/forms/einfacheFristTexte';
 import { LocaleProvider } from '../components/locale';
 import { berechneAllgemeineFrist } from '../lib/allgemeineFrist';
+import { hinweisBedingteFeiertage } from '../data/zpoFeiertage';
 import { berechneSchkgFrist } from '../lib/schkgFristen';
 
 const ics = vi.hoisted(() => [] as string[]);
 vi.mock('../components/icsDownload', () => ({ ladeIcs: (_name: string, inhalt: string) => { ics.push(inhalt); } }));
+const pdf = vi.hoisted(() => ({ letzte: null as unknown }));
+vi.mock('../components/PdfExport', () => ({ PdfExportButton: ({ config }: { config: unknown }) => { pdf.letzte = config; return null; } }));
 
 describe('RV-104 · SO 1. Mai: der Hinweis nennt alle drei Verfahrenserlasse', () => {
   it('SO 21.4.2026 + 10 Tage (Standard-Kontext): Ende bleibt 01.05.2026, Hinweis mit ZPO, StPO und VRG', () => {
@@ -55,6 +58,49 @@ describe('RV-104 · SO 1. Mai: der Hinweis nennt alle drei Verfahrenserlasse', (
   });
 });
 
+describe('RV-104 Nachzug · SO Bucheggberg: zeitliche Geltung der Kataloge und massgebender Ort', () => {
+  // Amtlich geöffnet am 24.12.2026 (https://bgs.so.ch/api/de/texts_of_law/<BGS>/versions/<id>):
+  //  - EG StPO § 10bis: eingefügt 12.11.2014, in Kraft 1.3.2015 (Fassung 4367; Fassung 4291 bis 28.2.2015 ohne § 10bis).
+  //  - VRG § 9 Abs. 1: Katalog seit 1.3.2015 (Fassung 4362); Fassung 4089 bis 28.2.2015 stellte nur den 2. Januar,
+  //    den Ostermontag und den Pfingstmontag gleich.
+  //  - EG ZPO § 22 Abs. 2: Fronleichnam, Mariä Himmelfahrt, Allerheiligen gleichgestellt seit 1.1.2011 (Fassung 3367).
+  //  - Art. 78 Abs. 1 OR (Fassung 1.10.2026): «am Erfüllungsorte staatlich anerkannten Feiertag».
+  const fall = (start: string, kontext?: 'stpo') => {
+    const r = berechneAllgemeineFrist({
+      start, laenge: 10, einheit: 'tage', wochenendeVerschieben: true, feiertageVerschieben: true, kanton: 'SO', ...(kontext ? { kontext } : {}),
+    });
+    return { ende: r.endDatum, h: r.hinweise.find((x) => x.includes('Bezirk Bucheggberg'))! };
+  };
+  const GELTUNG = 'EG StPO § 10bis und VRG § 9 Abs. 1 nennen ihn erst seit 1.3.2015, EG ZPO § 22 Abs. 2 seit 1.1.2011';
+  it('StPO-Frist auf Allerheiligen 1.11.2013: Ende unverändert 04.11.2013, Hinweis nennt das Inkrafttreten und Wohnsitz/Sitz', () => {
+    const { ende, h } = fall('2013-10-22', 'stpo');
+    expect(ende).toBe('04.11.2013');
+    expect(h).toContain('Sicherheitshalber bis 01.11.2013 handeln');
+    expect(h).toContain(GELTUNG);
+    expect(h).toContain('Liegt der massgebende Wohnsitz oder Sitz im Bezirk Bucheggberg');
+    expect(h).not.toContain('Erfüllungsort');
+  });
+  it('Fundstelle vor dem 1.9.2014: Hinweis nennt § 1 Abs. 1 lit. c des Ruhetagsgesetzes 1964', () => {
+    // BGS 512.41, https://bgs.so.ch/api/de/versions/3717/pdf_file (Fassung 1.10.2010 bis 31.8.2014, geöffnet 24.12.2026):
+    // § 1 Abs. 1 lit. c «Fronleichnam, Mariä Himmelfahrt und Allerheiligen, mit Ausnahme für den Bezirk Bucheggberg»;
+    // geltendes Ruhetagsgesetz vom 18.5.2014 in Kraft seit 1.9.2014 (§ 2 Abs. 1 lit. b, Fassung 4319).
+    expect(fall('2013-10-22', 'stpo').h).toContain('Ruhetagsgesetz SO § 2 Abs. 1 lit. b (BGS 512.41), jedoch «mit Ausnahme Bezirk Bucheggberg» '
+      + '(bis 31.8.2014 inhaltlich gleich: § 1 Abs. 1 lit. c des Ruhetagsgesetzes vom 24.5.1964); ohne diese Ausnahme');
+  });
+  it('OR-Frist (Fronleichnam 4.6.2026): Erfüllungsort statt Wohnsitz/Sitz; SchKG-, VwVG- und BGG-Wortlaut unverändert', () => {
+    const { ende, h } = fall('2026-05-25');
+    expect(ende).toBe('05.06.2026');
+    expect(h).toContain(GELTUNG);
+    expect(h).toContain('Liegt der massgebende Ort (bei Fristen nach OR der Erfüllungsort, Art. 78 Abs. 1 OR) im Bezirk Bucheggberg');
+    expect(h).not.toContain('Wohnsitz oder Sitz');
+    for (const kontext of ['schkg', 'vwvg', 'bgg'] as const) {
+      const v = hinweisBedingteFeiertage(new Date(2026, 5, 4), 'SO', kontext)!;
+      expect(v, kontext).toContain('Liegt der massgebende Wohnsitz oder Sitz im Bezirk Bucheggberg, zählt er sonst möglicherweise nicht. Er ist hier');
+      expect(v, kontext).not.toContain('Erfüllungsort');
+    }
+  });
+});
+
 describe('RV-104 · SchKG-Ferienhinweis nimmt die Wechselbetreibung aus', () => {
   it('derselbe Wortlaut wie im SchKG-Rechner (Regime schkg_wechsel)', () => {
     const satz = 'Wechselbetreibung (keine Betreibungsferien, Art. 56 Abs. 1 Ziff. 2 SchKG';
@@ -77,6 +123,20 @@ describe('RV-104 · SchKG-Ferienhinweis nimmt die Wechselbetreibung aus', () => 
       }
     }
   });
+  it('Kalendereintrag (.ics) ohne SchKG-Wahl trägt den Zusatz nicht', async () => {
+    for (const code of ['keine', 'stpo', 'zpo', 'vwvg', 'bgg']) {
+      const d = await zeigeElement('', <LocaleProvider><MemoryRouter><EinfacheFristForm /></MemoryRouter></LocaleProvider>);
+      const radio = d.querySelector(`input[value="${code}"]`) as HTMLInputElement;
+      radio.checked = true;
+      await act(async () => { radio.dispatchEvent(new d.defaultView.Event('click', { bubbles: true })); });
+      ics.length = 0;
+      await klick(d, 'In Kalender (.ics)');
+      expect(ics, code).toHaveLength(1);
+      const inhalt = ics[0].replace(/\r?\n /g, '').replaceAll('\\,', ',');
+      expect(inhalt, code).toContain('Fristenlauf: ');
+      expect(inhalt, code).not.toContain(SCHKG_WECHSEL_ZUSATZ);
+    }
+  });
   it('Kalendereintrag (.ics) trägt denselben Zusatz', async () => {
     const d = await zeigeElement('', <LocaleProvider><MemoryRouter><EinfacheFristForm /></MemoryRouter></LocaleProvider>);
     const radio = d.querySelector('input[value="schkg"]') as HTMLInputElement;
@@ -96,12 +156,9 @@ async function raeume() {
   if (root) { const r = root; root = null; await act(async () => r.unmount()); }
 }
 afterEach(async () => { await raeume(); vi.unstubAllGlobals(); });
-const meldung = (ferien: Ferien): EinfacheFristMeldung => ({
-  ferien, werte: { start: '2026-03-27', laenge: 10, einheit: 'tage', kanton: 'NE' }, beruehrt: [],
-});
-const el = (live?: EinfacheFristMeldung) =>
-  <LocaleProvider><MemoryRouter><AllgemeineFristForm live={live} /></MemoryRouter></LocaleProvider>;
-async function zeige(search: string, live?: EinfacheFristMeldung): Promise<Dom> { return zeigeElement(search, el(live)); }
+async function zeige(search: string, oben?: EinfacheFristEingaben): Promise<Dom> {
+  return zeigeElement(search, <LocaleProvider><MemoryRouter><AllgemeineFristForm oben={oben} /></MemoryRouter></LocaleProvider>);
+}
 async function zeigeElement(search: string, element: ReactElement): Promise<Dom> {
   await raeume();
   const { document } = parseHTML('<!doctype html><html><body><div id="app"></div></body></html>');
@@ -121,8 +178,17 @@ async function klick(d: Dom, beschriftung: string) {
 const text = (d: Dom) => d.getElementById('app')!.textContent!.replace(/\s+/g, ' ');
 const NE_Q = '?s=2026-03-27&l=10&e=tage&w=1&f=1&k=NE';
 const RUECK = 'Rückwärts wird nach Art. 77 OR gezählt, nicht nach Art. 90 StPO';
-const WECHSEL = 'Umgestellt auf Art. 77/78 OR';
+const NICHT_STPO = 'Diese Frist-Vorlage rechnet nach Art. 77/78 OR, nicht nach der StPO.';
 const KESB = 'KESB-Beschwerde – 30 Tage';
+
+describe('PDF-Bericht «Allgemein»: Einzahl der Dauer', () => {
+  it('«1 Monat» statt «1 Monate»; Mehrzahl unverändert', async () => {
+    for (const [l, e, soll] of [[1, 'monate', '1 Monat'], [1, 'tage', '1 Tag'], [30, 'tage', '30 Tage']] as const) {
+      await zeige(`?s=2026-03-27&l=${l}&e=${e}&w=1&f=1&k=NE`);
+      expect(pdf.letzte).toMatchObject({ inputs: { 'Fristlänge': soll }, hero: { kontext: `${soll} ab 27.03.2026` } });
+    }
+  });
+});
 
 describe('RV-104 · Rückwärts-Tab im StPO-Modus', () => {
   it('nennt die Zählung nach OR; Ergebnis gleich wie im Standard-Modus (30.6.2026 − 20 Tage → 09.06.2026)', async () => {
@@ -135,29 +201,23 @@ describe('RV-104 · Rückwärts-Tab im StPO-Modus', () => {
   });
 });
 
-describe('RV-104 · Familienrecht-Preset im StPO-Modus kündigt den Regime-Wechsel an', () => {
-  it('Hinweis erst nach dem Klick; im Standard-Modus nie', async () => {
-    const d = await zeige(NE_Q + '&r=s');
-    expect(text(d)).not.toContain(WECHSEL);
-    await klick(d, KESB);
-    expect(text(d)).toContain(WECHSEL);
-    expect(text(d)).toContain('Allgemeine Frist (Art. 77/78 OR)');
-    expect(text(d)).not.toContain('Der einfache Rechner oben');
-    const o = await zeige(NE_Q);
-    await klick(o, KESB);
-    expect(text(o)).not.toContain(WECHSEL);
+// Deklarierte Änderung 25.12.2026: Der Satz hängt an der gewählten Vorlage, nicht mehr daran, was vorher eingestellt war.
+describe('RV-104 · Familienrecht-Preset sagt, dass es nicht nach der StPO rechnet', () => {
+  it('steht, solange die Vorlage gewählt ist, gleich aus welchem Modus und mit welcher Wahl oben', async () => {
+    const oben: EinfacheFristEingaben = { ferien: 'stpo', start: '2026-03-27', laenge: 10, einheit: 'tage', kanton: 'NE' };
+    for (const [q, o] of [[NE_Q + '&r=s', undefined], [NE_Q, undefined], ['', oben]] as const) {
+      const d = await zeige(q, o);
+      expect(text(d), q).not.toContain(NICHT_STPO);
+      await klick(d, KESB);
+      expect(text(d), q).toContain(NICHT_STPO);
+      expect(text(d), q).toContain('Allgemeine Frist (Art. 77/78 OR)');
+      await klick(d, 'Tagesfrist (Kalendertage)');
+      expect(text(d), q).not.toContain(NICHT_STPO);
+    }
   });
-  it('mit «Strafverfahren (StPO)» oben: nennt die Abweichung; ein Regime-Wechsel oben räumt den Hinweis weg', async () => {
-    const d = await zeige('', meldung('stpo'));
-    await klick(d, KESB);
-    expect(text(d)).toContain('Der einfache Rechner oben rechnet weiter nach der StPO.');
-    await act(async () => { root!.render(el(meldung('keine'))); });
-    expect(text(d)).not.toContain(WECHSEL);
-  });
-  it('der im Hinweis empfohlene Weg (Fristart unten wieder auf StPO) räumt ihn weg und rechnet nach StPO', async () => {
+  it('Fristart unten wieder auf StPO: der Satz ist weg, gerechnet wird nach StPO', async () => {
     const d = await zeige(NE_Q + '&r=s');
     await klick(d, KESB);
-    expect(text(d)).toContain(WECHSEL);
     const fristart = d.querySelector('option[value="stpo"]')!.parentElement!;
     await act(async () => {
       // linkedom: `value` hat nur einen Getter — Auswahl über das selected-Attribut (Muster RV-103).
@@ -166,7 +226,7 @@ describe('RV-104 · Familienrecht-Preset im StPO-Modus kündigt den Regime-Wechs
       fristart.dispatchEvent(new d.defaultView.Event('change', { bubbles: true }));
     });
     expect(text(d)).toContain('Strafprozessuale Frist (Art. 90 StPO)');
-    expect(text(d)).not.toContain(WECHSEL);
+    expect(text(d)).not.toContain(NICHT_STPO);
   });
 });
 
@@ -182,14 +242,14 @@ describe('RV-104 · Familienrecht-Preset über die Suche des Tagerechners', () =
     (window.location as unknown as { search: string }).search = '?fp=kesb_beschwerde';
     await act(async () => { treffer.dispatchEvent(new d.defaultView.Event('click', { bubbles: true })); });
   }
-  it('aus dem StPO-Modus: Umstellung auf OR wird angekündigt; aus dem Standard-Modus nicht', async () => {
+  it('aus dem StPO- und dem Standard-Modus: rechnet nach OR und sagt es', async () => {
     for (const [q, sichtbar] of [[NE_Q + '&r=s', true], [NE_Q, false]] as const) {
       const d = await zeigeElement(q, seite);
       expect(text(d).includes('Strafprozessuale Frist (Art. 90 StPO)'), q).toBe(sichtbar);
       await ueberSuche(d);
       expect(text(d), q).toContain('Art. 450b Abs. 1 ZGB: Start = Mitteilung des Entscheids');
       expect(text(d), q).toContain('Allgemeine Frist (Art. 77/78 OR)');
-      expect(text(d).includes(WECHSEL), q).toBe(sichtbar);
+      expect(text(d), q).toContain(NICHT_STPO);
     }
   });
 });

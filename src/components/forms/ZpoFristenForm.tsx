@@ -14,16 +14,19 @@ import { ErgebnisAnzeige } from '../ErgebnisAnzeige';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { DatumsFeld } from '../DatumsFeld';
 import { ErgebnisExport } from '../ErgebnisExport';
+import { LinkTeilenButton } from '../LinkTeilenButton';
 import { BegruendungSlot } from '../BegruendungSlot';
 import { fristbeginnZusatz } from '../../lib/begruendung';
-import { permalinkKodieren } from '../../lib/permalink';
-import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
-import { ZPO_LINK_SPEC } from '../../lib/rechnerPermalinks';
+import { permalinkKodieren, istISO } from '../../lib/permalink';
+import { usePermalinkFelder, useStandAusAdresse } from '../../hooks/usePermalinkFelder';
+import { useAdresse } from '../../hooks/useAdresse';
+import { ZPO_LINK_SPEC, type ZpoLink } from '../../lib/rechnerPermalinks';
 import { FristenKalender } from '../FristenKalender';
 import { PHASEN, PRESETS, MATERIELL_WARNUNG, type ZpoPhase, type ZpoPreset } from '../../lib/zpoPresets';
 import { getStandardKanton } from '../../lib/einstellungen';
 import { usePaneKlasse } from '../layout/PaneKontext';
-import type { EinfacheFristMeldung } from './einfacheFristTexte';
+import type { PresetIndexEintrag } from '../../lib/presetIndex';
+import { regimeSatz, vorlagePasst, type EinfacheFristEingaben } from './einfacheFristTexte';
 
 
 const EINHEITEN: { code: ZpoEinheit; label: string }[] = [
@@ -33,7 +36,9 @@ const EINHEITEN: { code: ZpoEinheit; label: string }[] = [
   { code: 'jahre', label: 'Jahre' },
 ];
 
-const VERFAHREN: { code: ZpoVerfahren; label: string; stillstand: boolean }[] = [
+/** Werte des Felds «Verfahrensart». «bgg» = gerechnet nach Art. 44–46 BGG statt nach ZPO. */
+type Verfahrensart = ZpoVerfahren | 'bgg';
+const VERFAHREN: { code: Verfahrensart; label: string; stillstand: boolean }[] = [
   { code: 'ordentlich', label: 'Ordentliches Verfahren', stillstand: true },
   { code: 'vereinfacht', label: 'Vereinfachtes Verfahren', stillstand: true },
   { code: 'familienrecht', label: 'Familienrechtliches Verfahren (nicht summarisch)', stillstand: true },
@@ -41,6 +46,7 @@ const VERFAHREN: { code: ZpoVerfahren; label: string; stillstand: boolean }[] = 
   { code: 'schlichtung', label: 'Schlichtungsverfahren', stillstand: false },
   { code: 'summarisch', label: 'Summarisches Verfahren', stillstand: false },
   { code: 'rechtsmittel_summarisch', label: 'Rechtsmittel gegen summarischen Entscheid', stillstand: false },
+  { code: 'bgg', label: 'Bundesgericht (BGG)', stillstand: true }, // nur über eine Vorlage oder einen Link
 ];
 
 // Disclaimer in drei Teilen: Der Praxis-Satz (BGer 5A_691/2023) betrifft nur
@@ -61,10 +67,12 @@ const DISCLAIMER = DISCLAIMER_TEIL1 + DISCLAIMER_PRAXIS + DISCLAIMER_TEIL2;
 // RL-07/F1-01: Offenlegung (§8) — die ZPO-Eingaben dieses Formulars wirken auf
 // eine nach BGG gerechnete Frist nicht.
 const BGG_PRESET_ZPO_FELDER =
-  'Verfahrensart, Fristnatur, Zustellart und Berechnungsmodus dieses ZPO-Rechners wirken auf diese '
+  'Fristnatur, Zustellart und Berechnungsmodus dieses ZPO-Rechners wirken auf diese '
   + 'BGG-Frist nicht; Fristbeginn am Folgetag der Eröffnung (Art. 44 Abs. 1 BGG).';
 
-const DEFAULTS: ZpoInput = {
+type FormState = Omit<ZpoInput, 'verfahren'> & { verfahren: Verfahrensart };
+
+const DEFAULTS: FormState = {
   ereignis: '2025-01-15',
   einheit: 'tage',
   laenge: 30,
@@ -75,47 +83,43 @@ const DEFAULTS: ZpoInput = {
   modus: 'bundesgericht',
 };
 
+/** Was eine Vorlage vorgibt. Richterliche Fristen haben keine eigene Dauer. */
+const vorgabe = (p: ZpoPreset): Partial<FormState> => ({
+  verfahren: p.engine === 'bgg' ? 'bgg' : p.verfahren, fristnatur: p.fristnatur,
+  ...(p.laenge != null ? { laenge: p.laenge, einheit: p.einheit } : {}),
+  ...(p.hinweispflichtEntfaellt ? { gerichtshinweisStillstand: true } : {}), // Feld entfällt dort (RL-20/F1-04)
+});
 
-export function ZpoFristenForm({ live }: {
-  /** Live-Brücke des Tagerechners (Auftrag David 1.9.2026): die oben
-   *  BERÜHRTEN Felder überschreiben die geteilten Felder hier, damit der
-   *  Rechenweg automatisch mitrechnet. */
-  live?: EinfacheFristMeldung;
+export function ZpoFristenForm({ oben, wahl }: {
+  /** Tagerechner: Eingaben des einfachen Rechners. Nur beim Öffnen gelesen, danach wirkt oben nichts mehr. */
+  oben?: EinfacheFristEingaben;
+  /** Tagerechner: in der Suche gewählte Vorlage (je Wahl ein neues Objekt); wirkt wie die Wahl im Feld «Frist-Vorlage». */
+  wahl?: PresetIndexEintrag;
 } = {}) {
   const pk = usePaneKlasse();
   // Permalink einmalig lesen (lazy, validiert) — speist die Initialwerte.
   const ausLink = usePermalinkFelder(ZPO_LINK_SPEC);
-  const [form, setForm] = useState<ZpoInput>(() => ({
+  const linkPreset = PRESETS.find((p) => p.key === (ausLink.presetKey ?? ausLink.presetKeyAlt));
+  const [form, setForm] = useState<FormState>(() => ({
     ...DEFAULTS,
     kanton: getStandardKanton(), // Standard-Kanton (Einstellungen); Permalink unten geht vor
-    ...(ausLink.ereignis ? { ereignis: ausLink.ereignis } : {}),
-    ...(ausLink.einheit ? { einheit: ausLink.einheit as ZpoInput['einheit'] } : {}),
+    ...(oben ? { ereignis: oben.start, laenge: oben.laenge, einheit: oben.einheit, kanton: oben.kanton } : {}),
+    ...(linkPreset ? vorgabe(linkPreset) : {}),
+    ...(ausLink.ereignis != null ? { ereignis: ausLink.ereignis } : {}),
+    // Vorlage ohne eigene Dauer: Der Index-Link nennt trotzdem «tage»; ohne Länge sagt das nichts.
+    ...(ausLink.einheit && (ausLink.laenge != null || !linkPreset) ? { einheit: ausLink.einheit as ZpoInput['einheit'] } : {}),
     ...(ausLink.laenge != null ? { laenge: ausLink.laenge } : {}),
-    ...(ausLink.verfahren ? { verfahren: ausLink.verfahren as ZpoInput['verfahren'] } : {}),
+    // Der Index-Link einer BGG-Vorlage nennt daneben eine ZPO-Verfahrensart.
+    ...(ausLink.verfahren && linkPreset?.engine !== 'bgg' ? { verfahren: ausLink.verfahren as Verfahrensart } : {}),
     ...(ausLink.kanton ? { kanton: ausLink.kanton as ZpoInput['kanton'] } : {}),
     ...(ausLink.fristnatur ? { fristnatur: ausLink.fristnatur as ZpoInput['fristnatur'] } : {}),
     ...(ausLink.zustellart ? { zustellart: ausLink.zustellart as ZpoInput['zustellart'] } : {}),
     ...(ausLink.modus ? { modus: ausLink.modus as ZpoInput['modus'] } : {}),
-    ...(ausLink.gerichtshinweisStillstand != null ? { gerichtshinweisStillstand: ausLink.gerichtshinweisStillstand } : {}),
+    ...(ausLink.gerichtshinweisStillstand != null && !linkPreset?.hinweispflichtEntfaellt
+      ? { gerichtshinweisStillstand: ausLink.gerichtshinweisStillstand } : {}),
   }));
-  // FE-3: Preset-Index-Links tragen den Preset-Schlüssel — Phase, Auswahl
-  // und Hinweis werden wiederhergestellt (die Fach-Parameter kommen wie
-  // bisher einzeln aus dem Link, §5: eine Kodierung). Bug-Check 10.6.2026
-  // (NIEDRIG): nur übernehmen, wenn die Link-Parameter dem Preset wirklich
-  // entsprechen — hand-editierte Links (p=berufung&l=10) zeigten sonst
-  // Berufungs-Hinweis neben abweichender Rechnung.
-  const linkPreset = (() => {
-    const p = PRESETS.find((x) => x.key === ausLink.presetKey);
-    if (!p) return undefined;
-    const passt = ausLink.einheit === p.einheit
-      && ausLink.verfahren === p.verfahren
-      && ausLink.fristnatur === p.fristnatur
-      && (p.laenge == null ? ausLink.laenge === undefined : ausLink.laenge === p.laenge);
-    return passt ? p : undefined;
-  })();
-  const [phase, setPhase] = useState<ZpoPhase>(linkPreset?.phase ?? 'rechtsmittel');
+  const [phase, setPhase] = useState<ZpoPhase>((ausLink.phase as ZpoPhase | undefined) ?? linkPreset?.phase ?? 'rechtsmittel');
   const [presetKey, setPresetKey] = useState(linkPreset?.key ?? '');
-  const [presetHinweis, setPresetHinweis] = useState<string | null>(linkPreset?.hinweis ?? null);
   const [erweitert, setErweitert] = useState(false);
   const [fiktionDatum, setFiktionDatum] = useState('');
   const [erstreckungAn, setErstreckungAn] = useState(ausLink.erstreckungAn ?? false);
@@ -124,75 +128,61 @@ export function ZpoFristenForm({ live }: {
     laenge: ausLink.erstreckungLaenge ?? 10,
   });
 
-  // Live-Brücke: Sync während des Renderns (Muster «adjusting state»);
-  // Referenzvergleich genügt, die Seite hält `live` im State. Anwendungsregel
-  // (GP-Befund B2): oben Berührtes gewinnt immer; Unberührtes füllt nur
-  // Felder, die hier weder aus dem Permalink stammen noch von Hand geändert
-  // wurden. Der Preset-Hinweis fällt nur bei echter Wert-Änderung (Muster
-  // presetPasst, Bug-Check 10.6.2026: kein Hinweis neben fremder Rechnung).
-  const ausLinkFelder = { ereignis: !!ausLink.ereignis, laenge: ausLink.laenge != null, einheit: !!ausLink.einheit, kanton: !!ausLink.kanton };
-  // Mount-Stand als einmaliger State-Snapshot (kein Ref — Refs sind im
-  // Render tabu, react-hooks/refs); nie aktualisiert, nur Vergleichsbasis.
-  const [mountForm] = useState(form);
-  const ZUORDNUNG = { start: 'ereignis', laenge: 'laenge', einheit: 'einheit', kanton: 'kanton' } as const;
-  const [letzterLive, setLetzterLive] = useState<EinfacheFristMeldung | undefined>(undefined);
-  if (live && live !== letzterLive) {
-    setLetzterLive(live);
-    const n = { ...form };
-    let geaendert = false;
-    (['start', 'laenge', 'einheit', 'kanton'] as const).forEach((k) => {
-      const feld = ZUORDNUNG[k];
-      if (live.beruehrt.includes(k) || (!ausLinkFelder[feld] && form[feld] === mountForm[feld])) {
-        if (n[feld] !== live.werte[k]) { (n as Record<string, unknown>)[feld] = live.werte[k]; geaendert = true; }
-      }
-    });
-    if (geaendert) {
-      setForm(n);
-      setPresetKey('');
-      setPresetHinweis(null);
-    }
-  }
+  // Mehrere Vorlagen geben dieselben Werte vor, darum bleibt die zuletzt gewählte benannt (`presetKey`). Ob sie gilt,
+  // sagen allein die Feldwerte; gerechnet wird nur mit diesen.
+  const aktPreset = PRESETS.find((p) => p.key === presetKey && vorlagePasst(vorgabe(p), form));
+  const { verfahren } = form;
+  const bgg = verfahren === 'bgg';
+  const aktVerfahren = VERFAHREN.find((v) => v.code === verfahren)!;
 
-  const set = <K extends keyof ZpoInput>(k: K, v: ZpoInput[K]) => setForm((f) => ({ ...f, [k]: v }));
+  const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }));
   const presetsDerPhase = PRESETS.filter((p) => p.phase === phase);
   const ladePreset = (p: ZpoPreset) => {
+    setPhase(p.phase);
     setPresetKey(p.key);
-    setPresetHinweis(p.hinweis ?? null);
-    setForm((f) => ({ ...f, einheit: p.einheit, verfahren: p.verfahren, fristnatur: p.fristnatur, ...(p.laenge != null ? { laenge: p.laenge } : {}) }));
+    setForm((f) => ({ ...f, ...vorgabe(p) }));
     setErstreckungAn(false);
   };
+  const [letzteWahl, setLetzteWahl] = useState(wahl); // beim Öffnen steht die Vorlage schon im Link
+  if (wahl !== letzteWahl) {
+    setLetzteWahl(wahl);
+    const p = PRESETS.find((x) => wahl?.key === `zpo:${x.key}`);
+    if (p) ladePreset(p);
+  }
 
   // Live-Berechnung
-  const eingabe: ZpoInput = { ...form, erstreckung: erstreckungAn && form.fristnatur === 'gerichtlich' ? erstreckung : undefined };
+  // RL-20/F1-04: Presets ohne Art.-145-Abs.-3-Hinweisregel (Arrestprosekution).
+  const hinweispflichtEntfaellt = aktPreset?.hinweispflichtEntfaellt === true;
+  // Zwei Angaben stehen nur je nach Wahl da. Engine und Link lesen sie von hier, nie einen verborgenen Wert.
+  const hinweisWaehlbar = !aktVerfahren.stillstand && !hinweispflichtEntfaellt;
+  const gerichtshinweisStillstand = hinweisWaehlbar ? form.gerichtshinweisStillstand : undefined;
+  const erstreckungWaehlbar = form.fristnatur === 'gerichtlich' && !bgg;
+  const erstreckt = erstreckungWaehlbar && erstreckungAn ? erstreckung : undefined;
   const fehler: string[] = [];
   if (!Number.isInteger(form.laenge) || form.laenge <= 0) fehler.push('Fristlänge muss eine ganze Zahl > 0 sein.');
-  if (!form.ereignis) fehler.push('Bitte ein auslösendes Ereignis (Datum) angeben.');
+  if (!istISO(form.ereignis)) fehler.push('Bitte ein auslösendes Ereignis (Datum) angeben.');
+  if (erstreckt && !(Number.isInteger(erstreckt.laenge) && erstreckt.laenge > 0)) fehler.push('Erstreckung muss eine ganze Zahl > 0 sein.');
   // RL-07/F1-01 (Prüfung Rechtslogik 23.9.2026): Presets mit `engine: 'bgg'`
   // (BGer-Beschwerde in Schiedssachen) rechnen nach Art. 44–46 BGG über die
   // BGG-Engine — Feiertage am Wohnsitz/Sitz der Partei oder ihrer Vertretung
   // (Art. 45 Abs. 2 BGG), nicht am Gerichtsort (Art. 142 Abs. 3 ZPO). Die
-  // ZPO-Engine bleibt unberührt (§1/§4: getrennte Regeln). Massgeblich ist das
-  // GEWÄHLTE Preset (nicht nur `presetPasst`): auch mit geänderter Länge bleibt
-  // es eine BGG-Frist; ein Phasen-/Presetwechsel oder die Live-Brücke setzt
-  // presetKey zurück und damit auf die ZPO-Rechnung.
-  const aktPreset = PRESETS.find((p) => p.key === presetKey);
-  const bggPreset = aktPreset?.engine === 'bgg';
-  // RL-20/F1-04: Presets ohne Art.-145-Abs.-3-Hinweisregel (Arrestprosekution)
-  // — nur solange die Verfahrensart des Presets gewählt ist.
-  const hinweispflichtEntfaellt = aktPreset?.hinweispflichtEntfaellt === true && form.verfahren === aktPreset.verfahren;
+  // ZPO-Engine bleibt unberührt (§1/§4: getrennte Regeln). Das Gesetz ist ein
+  // eigener Feldwert (sichtbar unter «Verfahrensart»): auch mit
+  // geänderter Länge bleibt es eine BGG-Frist.
   let ergebnis: ZpoErgebnis | null = null;
   let bggErgebnis: BvFristResult | null = null;
   if (fehler.length === 0) {
     try {
-      if (bggPreset) {
+      if (verfahren === 'bgg') {
         bggErgebnis = berechneBggVwvgFrist({ regime: 'bgg', ereignis: form.ereignis, einheit: form.einheit, laenge: form.laenge, kanton: form.kanton });
       } else {
-        ergebnis = berechneFrist(hinweispflichtEntfaellt ? { ...eingabe, hinweispflichtEntfaellt: true } : eingabe);
+        ergebnis = berechneFrist({
+          ...form, verfahren, gerichtshinweisStillstand, erstreckung: erstreckt,
+          ...(hinweispflichtEntfaellt ? { hinweispflichtEntfaellt: true } : {}),
+        });
       }
     } catch (err) { fehler.push((err as Error).message); }
   }
-
-  const aktVerfahren = VERFAHREN.find((v) => v.code === form.verfahren)!;
 
   const eingaben: Record<string, string> = {
     'Auslösendes Ereignis': form.ereignis,
@@ -204,13 +194,8 @@ export function ZpoFristenForm({ live }: {
   };
 
   // ── Kalender-Titel (.ics): Preset-Label nur, solange die Form-Werte dem
-  //    Preset noch entsprechen — presetKey überlebt manuelle Änderungen, der
-  //    Eintrag darf dann nicht mehr «Berufung» heissen (§8). Reine Beschriftung (§3).
-  const presetPasst = !!aktPreset && form.einheit === aktPreset.einheit
-    && form.verfahren === aktPreset.verfahren
-    && form.fristnatur === aktPreset.fristnatur
-    && (aktPreset.laenge == null || form.laenge === aktPreset.laenge);
-  const icsTitel = presetPasst
+  //    Preset entsprechen (§8). Reine Beschriftung (§3).
+  const icsTitel = aktPreset
     ? `Fristende – ${aktPreset.label} (${aktPreset.norm})`
     : `Fristende ZPO – ${form.laenge} ${EINHEITEN.find((e) => e.code === form.einheit)?.label}`;
 
@@ -218,11 +203,11 @@ export function ZpoFristenForm({ live }: {
   const istTagesfrist = form.einheit === 'tage';
   // FAHRPLAN-PRAXIS 1.2: Mandats-Referenz für den PDF-Kopf (optional).
   const [aktenzeichen, setAktenzeichen] = useState('');
-  // EINE Quelle für Teilen-Link UND .ics-Rücklink (§5; Bug-Check 7.6.2026 N-2).
-  const zpoQuery = () => permalinkKodieren(ZPO_LINK_SPEC, {
-    ...form, erstreckungAn,
-    erstreckungLaenge: erstreckung.laenge, erstreckungEinheit: erstreckung.einheit,
-  });
+  // EINE Quelle für Teilen-Link UND .ics-Rücklink (§5; Bug-Check 7.6.2026 N-2): genau das, was dasteht.
+  const zpoQuery = () => permalinkKodieren(ZPO_LINK_SPEC, (phase === 'materiell' ? { phase } : {
+    ...form, gerichtshinweisStillstand, phase, presetKey: aktPreset?.key,
+    ...(erstreckt ? { erstreckungAn, erstreckungLaenge: erstreckt.laenge, erstreckungEinheit: erstreckt.einheit } : {}),
+  }) as ZpoLink & Record<string, unknown>);
 
   const pdfConfig: PdfDocConfig = {
     aktenzeichen: aktenzeichen.trim() || undefined,
@@ -237,8 +222,14 @@ export function ZpoFristenForm({ live }: {
     disclaimer: DISCLAIMER_TEIL1 + (istTagesfrist ? '' : DISCLAIMER_PRAXIS) + DISCLAIMER_TEIL2,
   };
 
+  const [obenRegime] = useState(oben?.ferien ?? null); // beim Öffnen; danach wirkt oben nicht mehr
+  const satz = regimeSatz(obenRegime, phase === 'materiell' ? null : bgg ? 'bgg' : 'zpo');
+  useAdresse(fehler.length === 0 || phase === 'materiell' ? null : zpoQuery());
+  const standAusAdresse = useStandAusAdresse();
+
   return (
-    <BeruehrtRahmen>
+    <BeruehrtRahmen start={standAusAdresse}>
+    {satz && <p role="status" className="lc-notice text-body-s text-ink-600 mb-5">{satz}</p>}
     <div className="space-y-6 lc-rechner-spalten">
       {/* Pflicht-Disclaimer (Ziff. 9) – immer sichtbar, kompakt. Volltext im Ergebnis-Panel. */}
       <PflichtDisclaimer kurz="Rechnerische Orientierung (Art. 142–147 ZPO, Praxis BGer 5A_691/2023). Massgeblich ist der Gerichtsort." text={DISCLAIMER} />
@@ -246,7 +237,7 @@ export function ZpoFristenForm({ live }: {
       {/* Verfahrensphase */}
       <div className="space-y-2">
         <GruppenTitel>Verfahrensphase wählen</GruppenTitel>
-        <Tabs items={PHASEN.map((p) => ({ code: p.code, label: p.label }))} value={phase} onChange={(c) => { setPhase(c); setPresetKey(''); setPresetHinweis(null); }} mode="pressed" ariaLabel="Verfahrensphase" />
+        <Tabs items={PHASEN.map((p) => ({ code: p.code, label: p.label }))} value={phase} onChange={(c) => { setPhase(c); setPresetKey(''); }} mode="pressed" ariaLabel="Verfahrensphase" />
       </div>
 
       {/* R9-2 (6.9.2026): `role="status"`, nicht `role="alert"`. Die Meldung
@@ -256,29 +247,32 @@ export function ZpoFristenForm({ live }: {
           tragen aus demselben Grund `role="alert"`. Wächter:
           `src/tests/design-r9-fehlerbox-baustein.test.ts`. */}
       {phase === 'materiell' ? (
+        <>
         <div role="status" className="lc-notice-danger">
           <p className="lc-overline text-danger-700 mb-1">Materielle Frist – nicht von diesem Rechner erfasst</p>
           <p className="text-body-s text-danger-700">{MATERIELL_WARNUNG}</p>
         </div>
+        <LinkTeilenButton query={zpoQuery} />
+        </>
       ) : (
       <>
       {/* Frist-Preset */}
       <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4 items-end', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4 items-end')}>
         <Field label="Frist-Vorlage" hint="Setzt Länge, Verfahren, Stillstand und Erstreckbarkeit automatisch">
-          <select value={presetKey} onChange={(e) => { const p = PRESETS.find((x) => x.key === e.target.value); if (p) ladePreset(p); else setPresetKey(''); }} className={inputCls}>
+          <select value={aktPreset?.key ?? ''} onChange={(e) => { const p = PRESETS.find((x) => x.key === e.target.value); if (p) ladePreset(p); else setPresetKey(''); }} className={inputCls}>
             <option value="">– Vorlage wählen (oder manuell unten) –</option>
             {presetsDerPhase.map((p) => <option key={p.key} value={p.key}>{p.label} · {p.norm}</option>)}
           </select>
         </Field>
-        {presetHinweis && (
-          <div className="lc-notice"><p className="text-body-s text-ink-600">{presetHinweis}</p></div>
+        {aktPreset?.hinweis && (
+          <div className="lc-notice"><p className="text-body-s text-ink-600">{aktPreset.hinweis}</p></div>
         )}
       </div>
 
       {/* Eingaben */}
       <div className={pk('grid grid-cols-1 sm:grid-cols-2 gap-4', 'grid grid-cols-1 @lg/pane:grid-cols-2 gap-4')}>
         <Field label="Auslösendes Ereignis (Datum)" hint="Zustellung/Eröffnung der fristauslösenden Mitteilung">
-          <DatumsFeld value={form.ereignis} onChange={(v) => set('ereignis', v)} className={inputCls} />
+          <DatumsFeld value={form.ereignis} onChange={(_, v) => set('ereignis', v)} className={inputCls} />
         </Field>
 
         {/* LM-078 (B19): zwei eigene Fields statt einem Field für zwei Controls —
@@ -302,13 +296,13 @@ export function ZpoFristenForm({ live }: {
           </Field>
         </div>
 
-        <Field label="Verfahrensart" hint={`Fristenstillstand: ${aktVerfahren.stillstand ? 'gilt' : 'gilt nicht'} (Art. 145 Abs. 2 ZPO)`}>
-          <select value={form.verfahren} onChange={(e) => set('verfahren', e.target.value as ZpoVerfahren)} className={inputCls}>
-            {VERFAHREN.map((v) => <option key={v.code} value={v.code}>{v.label}</option>)}
+        <Field label="Verfahrensart" hint={bgg ? 'Gerechnet nach Art. 44–46 BGG' : `Fristenstillstand: ${aktVerfahren.stillstand ? 'gilt' : 'gilt nicht'} (Art. 145 Abs. 2 ZPO)`}>
+          <select value={verfahren} onChange={(e) => set('verfahren', e.target.value as Verfahrensart)} className={inputCls}>
+            {VERFAHREN.filter((v) => bgg || v.code !== 'bgg').map((v) => <option key={v.code} value={v.code}>{v.label}</option>)}
           </select>
         </Field>
 
-        {!aktVerfahren.stillstand && !hinweispflichtEntfaellt && (
+        {hinweisWaehlbar && (
           <Field label="Hinweis des Gerichts auf Nichtgeltung des Stillstands?" hint="Art. 145 Abs. 3 ZPO – Gültigkeitsvorschrift (BGE 139 III 78)">
             <Checkbox
               checked={form.gerichtshinweisStillstand ?? true}
@@ -319,8 +313,8 @@ export function ZpoFristenForm({ live }: {
           </Field>
         )}
 
-        <Field label={bggPreset ? 'Wohnsitz/Sitz der Partei oder ihrer Vertretung (Kanton)' : 'Gerichtsort (Kanton)'}
-          hint={bggPreset ? 'Massgeblich für Feiertage (Art. 45 Abs. 2 BGG) – nicht der Gerichtsort' : 'Sitz des Gerichts – massgeblich für Feiertage (Art. 142 Abs. 3)'}>
+        <Field label={bgg ? 'Wohnsitz/Sitz der Partei oder ihrer Vertretung (Kanton)' : 'Gerichtsort (Kanton)'}
+          hint={bgg ? 'Massgeblich für Feiertage (Art. 45 Abs. 2 BGG) – nicht der Gerichtsort' : 'Sitz des Gerichts – massgeblich für Feiertage (Art. 142 Abs. 3)'}>
           <select value={form.kanton} onChange={(e) => set('kanton', e.target.value as Kanton)} className={inputCls}>
             {KANTONE.map((k) => <option key={k} value={k}>{k}</option>)}
           </select>
@@ -346,7 +340,12 @@ export function ZpoFristenForm({ live }: {
       <div className="border border-line ">
         <button type="button" onClick={() => setErweitert(!erweitert)}
           className={`w-full flex items-center justify-between px-4 py-3 bg-surface hover:bg-brass-100 text-left ${erweitert ? '' : ''}`}>
-          <span className="text-body-s font-medium text-ink-700">Optionale Funktionen (Berechnungsmodus, Erstreckung, Zustellfiktion)</span>
+          <span className="text-body-s font-medium text-ink-700">
+            Optionale Funktionen (Berechnungsmodus, Erstreckung, Zustellfiktion)
+            {/* Womit gerechnet wird, steht auch zugeklappt da. */}
+            {form.modus === 'mindermeinung' && ' · gewählt: Mindermeinung'}
+            {erstreckt && ` · gewählt: Erstreckung ${erstreckt.laenge} ${erstreckt.einheit === 'tage' ? 'Tage' : 'Wochen'}`}
+          </span>
           <span className="text-ink-500">{erweitert ? '▲' : '▼'}</span>
         </button>
         {erweitert && (
@@ -358,7 +357,7 @@ export function ZpoFristenForm({ live }: {
               </select>
             </Field>
 
-            {form.fristnatur === 'gerichtlich' && (
+            {erstreckungWaehlbar && (
               <div className="space-y-2">
                 <Checkbox
                   checked={erstreckungAn}
@@ -414,6 +413,7 @@ export function ZpoFristenForm({ live }: {
               </Link>
             </p>
           </div>
+          <LinkTeilenButton query={zpoQuery} />
         </ErgebnisBlock>
       )}
       {ergebnis && (

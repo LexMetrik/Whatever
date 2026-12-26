@@ -2,6 +2,7 @@ import { parseISO } from 'date-fns';
 import { formatDatum } from '../../lib/datumsUtils';
 import type { Einheit } from '../../lib/allgemeineFrist';
 import type { Kanton } from '../../types/legal';
+import { getStandardKanton } from '../../lib/einstellungen';
 
 // ─── Beschriftungs-Tabellen des einfachen Fristenrechners ──────────────────
 //
@@ -17,12 +18,8 @@ import type { Kanton } from '../../types/legal';
 // und bekam deshalb den StPO-Hinweis auch bei OR-Fristen. Gleiche Werte wie SchnellRegime (lib/fristenSchnellrechner.ts).
 export type Ferien = 'keine' | 'stpo' | 'zpo' | 'schkg' | 'vwvg' | 'bgg';
 
-// Live-Brücke des Tagerechners (Auftrag David 1.9.2026 «der Rechenweg
-// aktualisiert sich nicht automatisch»): der einfache Rechner meldet seine
-// Eingaben nach oben, die Seite reicht sie als EIN stabiles Objekt an das
-// aktive Voll-Formular weiter (Referenzvergleich dort — deshalb Typ hier,
-// an der einen geteilten Stelle). Reine Beschriftungs-/Transport-Struktur,
-// keine Rechtslogik (§3).
+// Eingaben des einfachen Rechners, wie sie dort stehen (auch leere oder ungültige). Ein Formular im Tagerechner
+// übernimmt sie genau einmal, beim Öffnen; danach nur über den Knopf «Werte von oben übernehmen».
 export type EinfacheFristEingaben = {
   start: string;
   laenge: number;
@@ -32,21 +29,13 @@ export type EinfacheFristEingaben = {
   kanton: Kanton;
 };
 
-// Die Meldung trägt alle vier geteilten Werte PLUS die Liste der seit dem
-// Mount tatsächlich BERÜHRTEN Felder. Anwendungsregel im Voll-Formular
-// (GP-Befund B2, 1.9.2026): Berührtes gewinnt immer; Unberührtes füllt nur
-// Felder, die dort weder aus einem Permalink/Preset stammen noch von Hand
-// geändert wurden. So stampft ein blosser Kanton-Wechsel oben keine per
-// Link geteilte 20-Tage-Frist unten auf den 10-Tage-Default (§1), und ein
-// frisch geöffnetes Voll-Formular startet trotzdem kohärent mit den oben
-// sichtbaren Werten statt mit seinem veralteten Beispiel-Default.
-type EinfacheFristFeld = 'start' | 'laenge' | 'einheit' | 'kanton';
-// Gemeldet wird nur mit gewähltem Regime (RL-24/UI-07) — darum Ferien ohne null.
-export type EinfacheFristMeldung = {
-  ferien: Ferien;
-  werte: Pick<EinfacheFristEingaben, EinfacheFristFeld>;
-  beruehrt: EinfacheFristFeld[];
-};
+/** Anfangswerte des einfachen Rechners: heute (Ortszeit), 10 Tage, ohne Ferien-Wahl. */
+export const startEingaben = (): EinfacheFristEingaben =>
+  ({ start: new Date().toLocaleDateString('sv-SE'), laenge: 10, einheit: 'tage', ferien: null, kanton: getStandardKanton() });
+
+/** Eine Frist-Vorlage gilt als gewählt, solange alle Felder, die sie vorgibt, genau so im Formular stehen. */
+export const vorlagePasst = <T extends object>(vorgabe: Partial<T>, form: T): boolean =>
+  (Object.keys(vorgabe) as (keyof T)[]).every((k) => vorgabe[k] === form[k]);
 
 // RV-104: Wechselbetreibung ausgenommen — Wortlaut wie das Regime-Label 'schkg_wechsel' in
 // lib/schkgFristen.ts (dort nicht exportiert; der Gleichlaut ist in fristen-hinweise-rv104.test.tsx geprüft).
@@ -123,4 +112,19 @@ export function icsTitelSchnellrechner(start: string, laenge: number, einheit: E
   const einheitWort = EINHEITEN.find((e) => e.code === einheit)?.label ?? einheit;
   const regimeWort = FERIEN_OPTIONEN.find((o) => o.code === ferien)?.label ?? ferien;
   return `Fristende – ${laenge} ${einheitWort} ab ${formatDatum(parseISO(start))} · ${regimeWort}`;
+}
+
+/** Regeln, nach denen ein Formular im Tagerechner gerade rechnet; `schkg_zpo` = SchKG-Formular mit ZPO-Stillstand. */
+export type RegimeUnten = 'keine' | 'stpo' | 'zpo' | 'bgg' | 'schkg' | 'schkg_zpo';
+const REGELN_UNTEN: Record<RegimeUnten, string> = {
+  keine: 'Art. 77/78 OR', stpo: 'StPO', zpo: 'ZPO', bgg: 'BGG', schkg: 'SchKG', schkg_zpo: 'SchKG mit dem Stillstand der ZPO',
+};
+/** Satz, solange das Formular nach anderen Regeln rechnet, als beim Öffnen oben gewählt waren (`null`: keine Wahl oben bzw.
+ *  unten rechnet nichts). Er nennt nur, was JETZT im Formular gilt, und bleibt darum nach jeder Änderung dort wahr. */
+export function regimeSatz(obenBeimOeffnen: Ferien | null, unten: RegimeUnten | null): string | null {
+  if (!obenBeimOeffnen || !unten || unten === obenBeimOeffnen || (unten === 'schkg_zpo' && obenBeimOeffnen === 'zpo')) return null;
+  const [dort, hier] = [KANTON_ANKNUEPFUNG[obenBeimOeffnen], unten === 'schkg_zpo' ? '' : KANTON_ANKNUEPFUNG[unten]];
+  return `Dieses Formular rechnet nach ${REGELN_UNTEN[unten]}, nicht nach dem Fristenregime `
+    + `«${FERIEN_OPTIONEN.find((o) => o.code === obenBeimOeffnen)!.label}», das beim Öffnen oben gewählt war; das Ergebnis kann abweichen.`
+    + (hier && dort && hier !== dort ? ` Der Kanton bedeutet hier: ${hier}; dort: ${dort}.` : '');
 }

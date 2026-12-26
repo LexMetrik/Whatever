@@ -30,7 +30,7 @@
 //     sondern schliesst genau diese Lücke.
 
 import { useState } from 'react';
-import { permalinkLesen, type PermalinkSpec } from '../lib/permalink';
+import { adressTeil, permalinkLesen, type AdressTeil, type PermalinkSpec } from '../lib/permalink';
 
 /**
  * Liest die Permalink-Felder der Spec einmalig aus `window.location.search`.
@@ -42,13 +42,22 @@ import { permalinkLesen, type PermalinkSpec } from '../lib/permalink';
  */
 export function usePermalinkFelder<T extends Record<string, unknown>>(
   spec: PermalinkSpec<T>,
+  teil: AdressTeil = 'formular',
 ): Partial<T> {
   const [ausLink] = useState<Partial<T>>(() => {
     try {
-      return permalinkLesen(spec, typeof window === 'undefined' ? '' : window.location.search);
+      return permalinkLesen(spec, typeof window === 'undefined' ? '' : adressTeil(window.location.search, teil));
     } catch {
       return {};
     }
   });
   return ausLink;
+}
+
+/** Trug die Adresse beim Öffnen einen Stand dieses Formulars? Dann gehört auch seine Fehlermeldung dazu. */
+export function useStandAusAdresse(): boolean {
+  const [ja] = useState(() => {
+    try { return typeof window !== 'undefined' && adressTeil(window.location.search, 'formular') !== ''; } catch { return false; }
+  });
+  return ja;
 }

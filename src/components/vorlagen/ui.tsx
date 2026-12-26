@@ -372,8 +372,12 @@ export function LiveHeader() {
 // (display:contents) und setzt «berührt» beim ersten onInput/onChange.
 const BeruehrtContext = createContext(true);
 
-export function BeruehrtRahmen({ children }: { children: React.ReactNode }) {
-  const [beruehrt, setBeruehrt] = useState(false);
+export function BeruehrtRahmen({ children, start = false }: {
+  children: React.ReactNode;
+  /** Schon beim Öffnen berührt: Der Stand kommt aus der Adresse, eine Fehlermeldung gehört dazu. */
+  start?: boolean;
+}) {
+  const [beruehrt, setBeruehrt] = useState(start);
   const merke = () => { if (!beruehrt) setBeruehrt(true); };
   return (
     <BeruehrtContext.Provider value={beruehrt}>

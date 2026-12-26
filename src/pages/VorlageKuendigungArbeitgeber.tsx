@@ -1,6 +1,6 @@
 import { NormText } from '../components/NormText';
 import {
-  KAG_DEFAULTS, KAG_NICHT_BERECHENBAR, KAG_PROBEZEIT, kagZusammenstellen, pruefeKagGates, type KagAntworten, type KagProbezeit,
+  KAG_DEFAULTS, KAG_NICHT_BERECHENBAR, KAG_PROBEZEIT, kagZahlenFehler, kagZusammenstellen, pruefeKagGates, type KagAntworten, type KagProbezeit,
 } from '../lib/vorlagen/kuendigungArbeitgeber';
 import { KDG_ZUGANGS_HINWEIS } from '../lib/vorlagen/kuendigungGemeinsam';
 import type { PdfBanner } from '../lib/vorlagen/banner';
@@ -70,6 +70,7 @@ function statusKachel(a: KagAntworten, { engine, nichtBerechenbar }: KagZusammen
 
 function eingabeInhalt({ a, set, z }: SeiteCtx<KagAntworten, KagZusammenstellung>, schritt: number) {
   const engine = z.engine;
+  const zahlen = kagZahlenFehler(a);
   switch (SCHRITTE[schritt].id) {
     case 'parteien': return (
       <div className="space-y-4">
@@ -104,7 +105,7 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KagAntworten, KagZusammenstellung
           </select>
         </Field>
         {a.probezeit === 'vereinbart' && (
-          <Field label="Vereinbarte Probezeit (Monate)">
+          <Field label="Vereinbarte Probezeit (Monate)" fehlt={zahlen.probezeit}>
             <input type="number" min={KAG_PROBEZEIT.MIN_MONATE} max={KAG_PROBEZEIT.MAX_MONATE} className={inputCls + ' num sm:max-w-[9rem]'} value={a.probezeitMonate}
               onChange={(e) => set('probezeitMonate', Number(e.target.value))} />
           </Field>
@@ -117,7 +118,7 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KagAntworten, KagZusammenstellung
         </Field>
         {a.fristQuelle === 'abweichend' && (
           <div className="space-y-3">
-            <Field label="Abweichende Frist (Monate)">
+            <Field label="Abweichende Frist (Monate)" fehlt={zahlen.frist}>
               <input type="number" min={0} step={0.5} className={inputCls + ' num sm:max-w-[9rem]'} value={a.abweichendeFristMonate}
                 onChange={(e) => set('abweichendeFristMonate', Number(e.target.value))} />
             </Field>
@@ -186,7 +187,7 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KagAntworten, KagZusammenstellung
           checked={a.kuendigungsterminMonatsende}
           onChange={(v) => set('kuendigungsterminMonatsende', v)}
           label={<><span>Kündigungstermin ist das Monatsende <span className="text-ink-500"><NormText text={`(gesetzlicher Regelfall, Art. 335c Abs. 1 OR)`} /></span></span></>} />
-        <Field label="Nicht bezogene Tage Urlaub des andern Elternteils" optional hint="Art. 335c Abs. 3 i.V.m. Art. 329g OR (vormals Vaterschaftsurlaub), verlängern die Frist taggenau">
+        <Field label="Nicht bezogene Tage Urlaub des andern Elternteils" optional fehlt={zahlen.urlaub} hint="Art. 335c Abs. 3 i.V.m. Art. 329g OR (vormals Vaterschaftsurlaub), verlängern die Frist taggenau">
           <input type="number" min={0} className={inputCls + ' num sm:max-w-[9rem]'} value={a.vaterschaftsurlaubResttage}
             onChange={(e) => set('vaterschaftsurlaubResttage', Math.max(0, Number(e.target.value)))} />
         </Field>
@@ -224,6 +225,7 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KagAntworten, KagZusammenstellung
 
 function fehlerEingabe(a: KagAntworten, schritt: number): string[] {
   const f: string[] = [];
+  const zahlen = kagZahlenFehler(a);
   if (schritt === 0) {
     if (!a.absenderName.trim()) f.push('Arbeitgeberin/Arbeitgeber angeben (Firma).');
     if (!a.absenderAdresse.trim()) f.push('Adresse der Arbeitgeberin/des Arbeitgebers angeben.');
@@ -234,12 +236,14 @@ function fehlerEingabe(a: KagAntworten, schritt: number): string[] {
   if (schritt === 1) {
     if (!istIsoDatum(a.vertragsbeginn)) f.push('Vertragsbeginn angeben (für Dienstjahr und Probezeit).');
     if (a.probezeit === 'vereinbart' && (a.probezeitMonate < KAG_PROBEZEIT.MIN_MONATE || a.probezeitMonate > KAG_PROBEZEIT.MAX_MONATE)) f.push(`Vereinbarte Probezeit: ${KAG_PROBEZEIT.MIN_MONATE}–${KAG_PROBEZEIT.MAX_MONATE} Monate (${KAG_PROBEZEIT.NORM}).`);
+    f.push(...[zahlen.probezeit, zahlen.frist].filter((x) => x !== undefined));
   }
   if (schritt === 2) {
     a.sperrereignisse.forEach((e, j) => { if (e.bis < e.von) f.push(`Sperrereignis ${j + 1}: «Bis» liegt vor «Von».`); });
   }
   if (schritt === 3) {
     if (!istIsoDatum(a.zugangKuendigung)) f.push('Erwarteten Zugang der Kündigung angeben (Stichtag für Frist UND Sperrfrist-Prüfung).');
+    if (zahlen.urlaub) f.push(zahlen.urlaub);
   }
   if (schritt === 4) {
     // Bug-Check A (NIEDRIG): Freistellung ohne Datum erzeugte «ab ________».

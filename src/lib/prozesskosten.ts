@@ -113,6 +113,8 @@ interface TarifQuelle {
   hinweis?: string;
   /** true = Betrag bereits inkl. MwSt (kein MwSt-Aufschlag auf die PE). */
   mwstInbegriffen?: boolean;
+  /** Norm dazu, wenn sie nicht in `artikel` steht. */
+  mwstNorm?: string;
   /** I4 — Bemessungskriterien der kantonalen Norm (Anzeige bei Spanne, §8). */
   kriterien?: string[];
   /** Bezeichnung der Bemessungsnorm, aus der `kriterien` stammen. */
@@ -150,7 +152,7 @@ export interface ProzesskostenErgebnis {
 
 const quelle = (t: KantonalerTarif): TarifQuelle => ({
   erlassName: t.erlassName, erlassNr: t.erlassNr, artikel: t.artikel,
-  quelleUrl: t.quelleUrl, stand: t.stand, verifiziert: t.verifiziert, hinweis: t.hinweis, mwstInbegriffen: t.mwstInbegriffen,
+  quelleUrl: t.quelleUrl, stand: t.stand, verifiziert: t.verifiziert, hinweis: t.hinweis, mwstInbegriffen: t.mwstInbegriffen, mwstNorm: t.mwstNorm,
   kriterien: t.kriterien, kriterienNorm: t.kriterienNorm,
 });
 
@@ -367,7 +369,10 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const schlichtungTarif = nv ? SCHLICHTUNG_NV[e.kanton] : schlichtungArbeit?.tarif ?? SCHLICHTUNG[e.kanton];
   const peZusatz = eigenPe ? undefined : eigen?.honorarBasis?.[gegenstand];
   const peBasis = nv ? PARTEIENTSCHAEDIGUNG_NV[e.kanton] : PARTEIENTSCHAEDIGUNG[e.kanton];
-  const peTarif = eigenPe ?? (peZusatz ? mitHinweis(peBasis, peZusatz.hinweis) : peBasis);
+  const peKanton = eigenPe ?? (peZusatz ? mitHinweis(peBasis, peZusatz.hinweis) : peBasis);
+  // SZ: Unter 2000 bemisst sich das Honorar in der Regel nach Zeitaufwand (§ 8 Abs. 1 GebT); dann ist die MwSt. nicht enthalten (§ 2 Abs. 2).
+  const szZeitaufwand = e.kanton === 'SZ' && !eigenPe && !nv && e.streitwertCHF < 2000;
+  const peTarif = szZeitaufwand ? { ...peKanton, mwstInbegriffen: undefined, mwstNorm: undefined } : peKanton;
 
   // Gerichtskosten (Art. 95 II): im Entscheidverfahren die Entscheidgebühr
   // (lit. b) nach kantonalem Tarif; im Schlichtungsverfahren die Pauschale für
@@ -399,7 +404,8 @@ export function berechneProzesskosten(e: ProzesskostenEingabe): ProzesskostenErg
   const eingerechnet = gkErhoeht ? ` (ausser der Erhöhung der Gerichtsgebühr nach Streitwert${e.kanton === 'AR' ? ', die das Gericht vornehmen kann' : ''})`
     : e.kanton === 'VS' && e.phase === 'entscheid' && e.instanz === 'rechtsmittel' ? ' (ausser der Kürzung im Rechtsmittelverfahren)' : '';
   const mwstSatz = !parteientschaedigung.kostenlos && peTarif.mwstInbegriffen
-    ? ', Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen.'
+    ? ', Auslagen und Beweis-/Übersetzungskosten sind nicht enthalten; die MwSt. ist in der Parteientschädigung inbegriffen'
+      + (peTarif.mwstNorm ? ` (${peTarif.mwstNorm}).` : '.')
     : ', Auslagen, Beweis-/Übersetzungskosten und MwSt. sind nicht enthalten.';
   const hinweise = [
     'Prozesskosten = Gerichtskosten + Parteientschädigung (Art. 95 ZPO); die Kantone setzen die Tarife fest (Art. 96 ZPO).',
@@ -664,9 +670,9 @@ export function berechneMwstParteientschaedigung(
   const s = postenSpanne(pe);
   // Enthält der Tarif die MwSt bereits (z. B. Bundesgericht-Reglement, VS LTar),
   // wird KEIN Aufschlag gerechnet — sonst Doppelzählung (§1/§8, Bug-Check 15.6.2026).
-  if (pe.quelle.mwstInbegriffen) {
+  if (pe.quelle.mwstInbegriffen && !pe.kostenlos) {
     return { satzProzent, betrag: null, bruttoSpanne: s,
-      hinweis: `Die Parteientschädigung enthält die MwSt bereits (${pe.quelle.artikel}) — kein zusätzlicher Aufschlag.` };
+      hinweis: `Die Parteientschädigung enthält die MwSt bereits (${pe.quelle.mwstNorm ?? pe.quelle.artikel}) — kein zusätzlicher Aufschlag.` };
   }
   const basis = `MwSt-Normalsatz ${satzProzent.toLocaleString('de-CH')} % (seit 1.1.2024) auf die Parteientschädigung — anwendbar, wenn die berechtigte Partei nicht vorsteuerabzugsberechtigt ist (z. B. Privatperson); die kantonale Behandlung ist uneinheitlich (inkl./zzgl./ohne).`;
   if (!s || (s.vonChf === 0 && s.bisChf === 0)) {

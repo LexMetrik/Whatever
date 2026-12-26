@@ -15,6 +15,7 @@ import { bekannteFehlerTextblock } from '../../lib/bekannteFehler';
 import { KANTONE } from '../../lib/kantone';
 import { icsSammel } from '../../lib/icsExport';
 import { permalinkKodieren, istISO } from '../../lib/permalink';
+import { useAdresse } from '../../hooks/useAdresse';
 import { usePermalinkFelder } from '../../hooks/usePermalinkFelder';
 import { FSP_LINK_SPEC } from '../../lib/rechnerPermalinks';
 import {
@@ -57,8 +58,9 @@ const EREIGNISSE: { code: Ereignis; label: string }[] = [
 ];
 const EREIGNIS_CODES = EREIGNISSE.map((e) => e.code);
 
-function spiegelBeschreibung(z: SpiegelZeile): string {
+function spiegelBeschreibung(z: SpiegelZeile, zusatz?: string): string {
   return [
+    zusatz,
     `${z.normRef} (${NATUR_LABEL[z.fristnatur]})`,
     z.bedingung ? `Bedingung: ${z.bedingung}` : undefined,
   ].filter((t): t is string => Boolean(t)).join('\n');
@@ -72,7 +74,7 @@ const NATUR_LABEL: Record<Fristnatur, string> = {
 
 // Norm-Chips über den GETEILTEN NormLink (Code-Review #6, 7.6.2026: die
 // frühere lokale NormPill-Kopie war der einzige Chip ohne Locale-Logik).
-function ZeileAnzeige({ z, aktenzeichen, query }: { z: SpiegelZeile; aktenzeichen: string; query: () => string }) {
+function ZeileAnzeige({ z, aktenzeichen, query, zusatz }: { z: SpiegelZeile; aktenzeichen: string; query: () => string; zusatz?: string }) {
   return (
     <div className="px-4 py-3 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-2 sm:items-center">
       <div className="min-w-0 space-y-1">
@@ -94,7 +96,7 @@ function ZeileAnzeige({ z, aktenzeichen, query }: { z: SpiegelZeile; aktenzeiche
               vorfristTage={z.fristnatur === 'wartefrist' ? 0 : 3}
               aktenzeichen={aktenzeichen} query={query}
               dateiName={`${z.key}.ics`}
-              beschreibung={spiegelBeschreibung(z)} />
+              beschreibung={spiegelBeschreibung(z, zusatz)} />
           </>
         ) : (
           <span className="lc-badge lc-badge-warn">
@@ -106,13 +108,17 @@ function ZeileAnzeige({ z, aktenzeichen, query }: { z: SpiegelZeile; aktenzeiche
   );
 }
 
+/** Kündigung aus dem Rechner derselben Seite: `ende`, das er zeigt (sonst `null`), und ihre `angaben` als Query (leer:
+ *  keine Kündigung erfasst). Der Block 336b zeigt dieses Ende, solange hier kein eigenes Datum steht. */
+interface EreignisVorgabe { ende: string | null; angaben: string }
+
 /** Karten-Sektion für die Fach-Rechner-Seiten: Überschrift + Ereignis-Block.
  *  `id` dient als Sprungziel (z. B. #ereignis-336b aus dem Sperrfristen-
- *  Rechner); `zustellungVorgabe` füllt das Ereignisdatum live vom Rechner
- *  derselben Seite vor (ersetzt die alte Permalink-Brücke verlustfrei —
+ *  Rechner); `vorgabe` liefert das Ereignisdatum live vom Rechner
+ *  derselben Seite (ersetzt die alte Permalink-Brücke verlustfrei —
  *  die Sperrfristen-VERSCHIEBUNG bleibt im Datum enthalten). */
-export function EreignisFristenSektion({ ereignisse, id, zustellungVorgabe }: {
-  ereignisse: Ereignis[]; id?: string; zustellungVorgabe?: string | null;
+export function EreignisFristenSektion({ ereignisse, id, vorgabe }: {
+  ereignisse: Ereignis[]; id?: string; vorgabe?: EreignisVorgabe;
 }) {
   return (
     <section id={id} aria-label="Ereignis-Fristen"
@@ -124,17 +130,17 @@ export function EreignisFristenSektion({ ereignisse, id, zustellungVorgabe }: {
         mit Norm und Fristnatur, einzeln oder gesammelt als Kalender-Export
         (gerechnet von denselben Engines wie der Rechner oben).
       </AbschnittKopf>
-      <EreignisFristen ereignisse={ereignisse} zustellungVorgabe={zustellungVorgabe} />
+      <EreignisFristen ereignisse={ereignisse} vorgabe={vorgabe} />
     </section>
   );
 }
 
-function EreignisFristen({ ereignisse, zustellungVorgabe }: {
-  ereignisse: Ereignis[]; zustellungVorgabe?: string | null;
+function EreignisFristen({ ereignisse, vorgabe }: {
+  ereignisse: Ereignis[]; vorgabe?: EreignisVorgabe;
 }) {
   const erlaubt = EREIGNISSE.filter((e) => ereignisse.includes(e.code));
   // Vorbefüllung aus dem Permalink (Brücken-/Redirect-Ziel; SSR-sicher).
-  const start = usePermalinkFelder(FSP_LINK_SPEC);
+  const start = usePermalinkFelder(FSP_LINK_SPEC, 'block');
   const fehler = useBekannteFehler();
 
   const [ereignis, setEreignis] = useState<Ereignis>(
@@ -149,14 +155,11 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
 
   // ── A.1 Zivilentscheid ──
   const [zustellung, setZustellung] = useState<string>(start.zustellung ?? '');
-  // Live-Vorgabe vom Rechner derselben Seite (S-5c, z. B. 336b-Beendigung):
-  // Sync während des Renderns («adjusting state»); manuelle Edits bleiben
-  // erhalten, bis sich die Vorgabe erneut ändert.
-  const [letzteVorgabe, setLetzteVorgabe] = useState(zustellungVorgabe ?? null);
-  if ((zustellungVorgabe ?? null) !== letzteVorgabe) {
-    setLetzteVorgabe(zustellungVorgabe ?? null);
-    if (zustellungVorgabe && istISO(zustellungVorgabe)) setZustellung(zustellungVorgabe);
-  }
+  // Block 336b: `zustellung` ist nur das eigene, von Hand gesetzte Datum. Steht keines da, gilt das Ende des Rechners
+  // derselben Seite, bei jedem Rendern hergeleitet und nirgends gemerkt. So kann keines das andere überschreiben.
+  const folgt = vorgabe !== undefined && zustellung === '';
+  const eigenesDatum = vorgabe !== undefined && !folgt;
+  const ereignisdatum = folgt ? vorgabe.ende ?? '' : zustellung;
   const [vermoegensrechtlich, setVermoegensrechtlich] = useState<boolean>(start.vermoegensrechtlich ?? true);
   const [streitwertRoh, setStreitwertRoh] = useState<string>(start.streitwertCHF != null ? String(start.streitwertCHF) : '');
   const [verfahren, setVerfahren] = useState<'ordentlich_vereinfacht' | 'summarisch'>(start.verfahren ?? 'ordentlich_vereinfacht');
@@ -179,27 +182,31 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
         if (!istISO(zugang)) return null;
         return berechneVermieterkuendigungsSpiegel({ zugang, objekt, kanton, kuendigungsart });
       }
-      if (!istISO(zustellung)) return null;
-      if (ereignis === 'zahlungsbefehl') return berechneZahlungsbefehlsSpiegel({ zustellung, kanton });
-      if (ereignis === 'klagebewilligung') return berechneKlagebewilligungsSpiegel({ zustellung, kanton, mietOderPacht });
-      if (ereignis === 'erbgang') return berechneErbgangsSpiegel({ datum: zustellung, kanton, erbenstellung });
-      if (ereignis === 'agkuendigung') return berechneAgKuendigungsSpiegel({ beendigung: zustellung });
+      if (!istISO(ereignisdatum)) return null;
+      if (ereignis === 'zahlungsbefehl') return berechneZahlungsbefehlsSpiegel({ zustellung: ereignisdatum, kanton });
+      if (ereignis === 'klagebewilligung') return berechneKlagebewilligungsSpiegel({ zustellung: ereignisdatum, kanton, mietOderPacht });
+      if (ereignis === 'erbgang') return berechneErbgangsSpiegel({ datum: ereignisdatum, kanton, erbenstellung });
+      if (ereignis === 'agkuendigung') return berechneAgKuendigungsSpiegel({ beendigung: ereignisdatum });
       // Streitwert 0 ist bei einer VERMÖGENSrechtlichen Streitigkeit
       // widersprüchlich (nicht vermögensrechtlich = eigene Checkbox) —
       // wie eine fehlende Eingabe behandeln (Code-Review #4, 7.6.2026).
       if (vermoegensrechtlich && (streitwert === null || !Number.isFinite(streitwert) || streitwert <= 0)) return null;
       return berechneZivilentscheidsSpiegel({
-        zustellung, kanton, vermoegensrechtlich,
+        zustellung: ereignisdatum, kanton, vermoegensrechtlich,
         streitwertCHF: vermoegensrechtlich ? streitwert : null,
         verfahren, familienSummarsache: verfahren === 'summarisch' ? familienSummarsache : false,
         mietOderArbeit, nurDispositiv,
       });
     } catch { return null; }
-  }, [ereignis, zugang, objekt, kanton, kuendigungsart, zustellung, vermoegensrechtlich, streitwert, verfahren, familienSummarsache, mietOderArbeit, nurDispositiv, mietOderPacht, erbenstellung]);
+  }, [ereignis, zugang, objekt, kanton, kuendigungsart, ereignisdatum, vermoegensrechtlich, streitwert, verfahren, familienSummarsache, mietOderArbeit, nurDispositiv, mietOderPacht, erbenstellung]);
 
   // Download über den geteilten Helfer (Code-Review #8); Wartefristen ohne
   // Vorfrist-Alarm — wie beim Einzel-Export (richtungsverkehrte Mahnung).
-  const spiegelQuery = () => permalinkKodieren(FSP_LINK_SPEC, linkWerte());
+  // Folgt der Block dem Rechner, steht von ihm nichts in der Adresse; geteilt wird dann die Kündigung, aus der sein
+  // Datum kommt. Der Empfänger sieht so denselben Zustand.
+  const adresse = () => (folgt ? '' : permalinkKodieren(FSP_LINK_SPEC, linkWerte()));
+  const spiegelQuery = () => (folgt ? vorgabe.angaben : adresse());
+  const icsZusatz = eigenesDatum ? `Ende der Kündigungsfrist: ${zustellung.split('-').reverse().join('.')} (eigenes Datum)` : undefined;
   const hinweisZeilen = bekannteFehlerTextblock(fehler);
   const sammelIcs = () => {
     if (!ergebnis) return;
@@ -209,7 +216,7 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
       .map((z) => ({
         titel: z.label, endISO: z.endeISO!,
         // WARNHINWEIS: wie IcsExportButton — der Hinweis reist mit dem Eintrag.
-        beschreibung: [...hinweisZeilen, spiegelBeschreibung(z)].join('\n'),
+        beschreibung: [...hinweisZeilen, spiegelBeschreibung(z, icsZusatz)].join('\n'),
         aktenzeichen: aktenzeichen.trim() || undefined, url,
         vorfristTage: z.fristnatur === 'wartefrist' ? 0 : 3,
       }));
@@ -223,9 +230,11 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
       case 'klagebewilligung': return { ereignis, kanton, zustellung, mietOderPacht };
       case 'erbgang': return { ereignis, kanton, zustellung, erbenstellung };
       case 'agkuendigung': return { ereignis, zustellung };
-      default: return { ereignis, kanton, zustellung, vermoegensrechtlich, streitwertCHF: vermoegensrechtlich ? streitwert ?? undefined : undefined, verfahren, familienSummarsache, mietOderArbeit, nurDispositiv };
+      default: return { ereignis, kanton, zustellung, vermoegensrechtlich, streitwertCHF: streitwert ?? undefined, verfahren, familienSummarsache: verfahren === 'summarisch' && familienSummarsache, mietOderArbeit, nurDispositiv };
     }
   };
+
+  useAdresse(ergebnis ? null : adresse(), 'block');
 
   return (
     <div className="space-y-6">
@@ -245,7 +254,7 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
         {ereignis === 'vermieterkuendigung' ? (
           <>
             <Field label="Ereignisdatum" hint="Empfang der Kündigung (absolute Empfangstheorie)">
-              <DatumsFeld value={zugang} onChange={setZugang} aria-label="Empfang der Kündigung" />
+              <DatumsFeld value={zugang} onChange={(_, v) => setZugang(v)} aria-label="Empfang der Kündigung" />
             </Field>
             <Field label="Mietobjekt">
               <select value={objekt} onChange={(e) => setObjekt(e.target.value as VermieterkuendigungSpiegelInput['objekt'])} className={inputCls}>
@@ -267,7 +276,7 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
         ) : ereignis === 'zivilentscheid' ? (
           <>
             <Field label="Ereignisdatum" hint={nurDispositiv ? 'Eröffnung des Dispositivs' : 'Zustellung des begründeten Entscheids'}>
-              <DatumsFeld value={zustellung} onChange={setZustellung} aria-label="Zustellung des Entscheids" />
+              <DatumsFeld value={zustellung} onChange={(_, v) => setZustellung(v)} aria-label="Zustellung des Entscheids" />
             </Field>
             <Field label="Verfahren" hint="summarisch: 10 Tage, kein Stillstand (Art. 145 Abs. 2 lit. b ZPO)">
               <select value={verfahren} onChange={(e) => setVerfahren(e.target.value as 'ordentlich_vereinfacht' | 'summarisch')} className={inputCls}>
@@ -302,10 +311,19 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
             <Field label={ereignis === 'agkuendigung' ? 'Ende der Kündigungsfrist' : 'Ereignisdatum'}
               hint={ereignis === 'zahlungsbefehl' ? 'Löst Fristen für Rechtsvorschlag (Art. 74 SchKG) und Fortsetzungsbegehren (Art. 88 SchKG) aus'
                 : ereignis === 'klagebewilligung' ? 'Eröffnung/Zustellung der Klagebewilligung'
-                : ereignis === 'agkuendigung' ? 'Beendigung des Arbeitsverhältnisses — im Sperrfristen-Rechner berechnen'
+                : ereignis === 'agkuendigung' ? (vorgabe?.angaben === '' && !eigenesDatum ? 'Folgt dem Reiter «B+C – Kündigung», sobald dort der Zugang der Kündigung eingegeben ist'
+                  : !eigenesDatum ? 'Beendigung des Arbeitsverhältnisses — im Sperrfristen-Rechner berechnen'
+                  : vorgabe.ende && zustellung !== vorgabe.ende
+                    ? `Eigenes Datum; nach dem Reiter «B+C – Kündigung» endet das Arbeitsverhältnis am ${vorgabe.ende.split('-').reverse().join('.')}`
+                    : 'Eigenes Datum')
                 : erbenstellung === 'gesetzlich' ? 'Kenntnis vom Tod des Erblassers (Art. 567 Abs. 2 ZGB)'
                 : 'Zugang der amtlichen Mitteilung von der Verfügung (Art. 567 Abs. 2 ZGB)'}>
-              <DatumsFeld value={zustellung} onChange={setZustellung} aria-label="Ereignisdatum" />
+              {/* Neues Ende oben: Feld neu aufbauen. Sonst holt React einen beim Verlassen vorgemerkten Text nach, und das alte
+                  Datum stünde neben der neuen Tabelle. */}
+              <DatumsFeld key={vorgabe?.ende} value={ereignisdatum} onChange={(_, v) => setZustellung(v)} aria-label="Ereignisdatum" />
+              {eigenesDatum && vorgabe.ende && (
+                <button type="button" className="lc-btn-outline lc-btn-sm mt-2" onClick={() => setZustellung('')}>Ende von oben übernehmen</button>
+              )}
             </Field>
             {ereignis === 'klagebewilligung' && (
               <Field label="Streitsache">
@@ -354,7 +372,7 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
               <p className="lc-overline"><span className="num">{ergebnis.zeilen.length}</span> Zeilen</p>
             </div>
             <div className="divide-y divide-line">
-              {ergebnis.zeilen.map((z) => <ZeileAnzeige key={z.key} z={z} aktenzeichen={aktenzeichen} query={spiegelQuery} />)}
+              {ergebnis.zeilen.map((z) => <ZeileAnzeige key={z.key} z={z} aktenzeichen={aktenzeichen} query={spiegelQuery} zusatz={icsZusatz} />)}
             </div>
           </div>
 
@@ -364,7 +382,7 @@ function EreignisFristen({ ereignisse, zustellungVorgabe }: {
               disabled={!ergebnis.zeilen.some((z) => z.endeISO)}>
               Alle Fristen als Kalender (.ics)
             </button>
-            <LinkTeilenButton query={spiegelQuery} />
+            <LinkTeilenButton query={spiegelQuery} adresse={adresse()} teil="block" />
           </div>
 
           {ergebnis.warnungen.length > 0 && (

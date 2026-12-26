@@ -2902,12 +2902,13 @@
      Zustandsmatrix (F4 gesamt) ist deklarierter Bau von W2·10-UI-NAV
      (FAHRPLAN-UI-QUALITAET §3c), hier kein Vorgriff darauf.
      Muss NACH .lc-chip stehen (gleiche Spezifität → Quellreihenfolge gewinnt). */
-  .lc-chip-selected {
+  /* `.lc-chip-wahl` (Frist-Vorlagen im Tagerechner): dieselbe Form, sobald der Knopf gedrückt ist. */
+  .lc-chip-selected, .lc-chip-wahl[aria-pressed="true"] {
     background: var(--brass-100);
     border-left-color: var(--brass-700);
     color: var(--brass-800);
   }
-  .lc-chip-selected::before { content: '✓'; margin-right: .375em; font-weight: 600; }
+  .lc-chip-selected::before, .lc-chip-wahl[aria-pressed="true"]::before { content: '✓'; margin-right: .375em; font-weight: 600; }
   /* W2·29-WERKBANK-TOR (22.9.2026): hier stand `.lc-chip-aktuell` — der
      «Aktuelle Position»-Zustand für Sprung-Anker (LM-005, W2·17-UI-BEFUNDE-B3,
      K-01), gebaut als Variante von `.lc-chip-selected` ohne ✓-Präfix. Repo-weit

@@ -180,7 +180,8 @@ export function usePaneLayout(ersetzeAdresse?: (ziel: string) => void): PaneLayo
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const u = new URL(window.location.href);
-    if (u.searchParams.has('p')) {
+    // Nur Pfade sind ein Layout. Rechner-Links trugen unter `p` die Frist-Vorlage; sie ging hier beim Laden verloren.
+    if (u.searchParams.get('p')?.includes('/')) {
       u.searchParams.delete('p');
       const ziel = u.pathname + u.search + u.hash;
       if (ersetzeRef.current) ersetzeRef.current(ziel);

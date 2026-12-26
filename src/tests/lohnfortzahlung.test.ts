@@ -295,6 +295,27 @@ describe('Audit-Fix B5 – KTG-Kriterium «alle Risiken abgedeckt» wirkt', () =
     expect(alle).toContain('Gleichwertigkeit fraglich');
     expect(alle).toContain('Nicht alle relevanten Risiken abgedeckt');
   });
+
+  it('RV-184: «Kriterien erfüllt» nur, wenn alle sechs Angaben der Checkliste da sind (Art. 324a Abs. 4 OR)', () => {
+    const voll = {
+      taggeldProzent: 80, leistungsdauerTage: 720, karenzTage: 3, praemienAnteilArbeitgeberProzent: 50,
+      alleRisikenAbgedeckt: true, schriftlichVereinbart: true,
+    };
+    const schritt0 = (ktgKriterien: Partial<typeof voll>) => {
+      const r = berechneLohnfortzahlung({
+        vertragsbeginn: '2024-01-01', verhinderungBeginn: '2026-01-15', arbeitsunfaehigkeitProzent: 100, kanton: 'BS',
+        ktgGleichwertigVorhanden: true, ktgKriterien,
+      });
+      expect(r.status).toBe('ktg_regime');
+      return r.rechenweg[0].zwischenergebnis;
+    };
+    expect(schritt0(voll)).toContain('Kriterien erfüllt');
+    for (const k of [{}, ...Object.keys(voll).map((f) => ({ ...voll, [f]: undefined }))]) {
+      expect(schritt0(k), JSON.stringify(k)).not.toContain('Kriterien erfüllt');
+      expect(schritt0(k), JSON.stringify(k)).toContain('Gleichwertigkeit nicht geprüft');
+    }
+    expect(schritt0({ ...voll, karenzTage: undefined })).toContain('Es fehlt: Karenzfrist.');
+  });
 });
 
 describe('Bug-Check-Fix 10.6.2026: Anspruch ab dem ERSTEN Tag des vierten Monats (Art. 324a Abs. 1 OR)', () => {

@@ -11,6 +11,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { parseHTML } from 'linkedom';
 import { LocaleProvider } from '../components/locale';
 import { KombinierteAnsicht } from '../components/forms/KombinierteAnsicht';
+import { KuendigungSperrForm } from '../components/forms/KuendigungSperrForm';
 import { MietrechtForm } from '../components/forms/MietrechtForm';
 import { berechneSperrfristen } from '../lib/sperrfristen';
 import { KAG_DEFAULTS, KAG_NICHT_BERECHENBAR, kagZusammenstellen, pruefeKagGates, type KagAntworten } from '../lib/vorlagen/kuendigungArbeitgeber';
@@ -381,8 +382,17 @@ describe('Nachzug 8: Eintritt am 29. Februar, Krankheit in der Probezeit, unvoll
   });
 
   it('Kombinierte Ansicht: «Von» ohne «Bis» gibt dieselbe Meldung wie das Rechner-Formular, die Lohnfortzahlung bleibt', () => {
-    const ansicht = (bis: string) => html(<KombinierteAnsicht startwerte={{ sperrereignisse: krank(['2025-04-01', '2025-04-20'], ['2025-05-10', bis, 0]) }} />);
-    expect(ansicht('')).toContain('Sperrereignis 2: «Bis» liegt vor «Von».');
+    // DEKLARIERTE ÄNDERUNG (Zusammenführung mit #1465, 25.12.2026, §6.3): Der Stand kommt aus der Adresse (vor der ersten
+    // Eingabe zeigt die Ansicht sonst keine Meldung), und bei leerem «Bis» nennt sie die fehlende Angabe, wie das Rechner-Formular.
+    const mitStand = (bis: string, was: ReactNode) => {
+      vi.stubGlobal('window', { location: { search: `?se=${encodeURIComponent(JSON.stringify(krank(['2025-04-01', '2025-04-20'], ['2025-05-10', bis, 0])))}`, hash: '', pathname: '/', origin: 'https://lexmetrik.ch' } });
+      try { return html(was); } finally { vi.unstubAllGlobals(); }
+    };
+    const ansicht = (bis: string) => mitStand(bis, <KombinierteAnsicht />);
+    for (const [bis, meldung] of [['', 'Sperrereignis 2: Bitte «Von» und «Bis» angeben.'], ['2025-05-01', 'Sperrereignis 2: «Bis» liegt vor «Von».']]) {
+      expect(ansicht(bis)).toContain(meldung);
+      expect(mitStand(bis, <KuendigungSperrForm />)).toContain(meldung);
+    }
     expect(ansicht('')).toContain('A – Lohnfortzahlung');
     expect(ansicht('')).not.toContain('B+C – Kündigung');
     expect(ansicht('2025-06-10')).not.toContain('liegt vor «Von»');

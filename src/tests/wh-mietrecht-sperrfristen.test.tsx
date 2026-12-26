@@ -12,6 +12,7 @@ import { parseHTML } from 'linkedom';
 import { LocaleProvider } from '../components/locale';
 import { KuendigungSperrForm } from '../components/forms/KuendigungSperrForm';
 import { KombinierteAnsicht } from '../components/forms/KombinierteAnsicht';
+import { kuendigungAusAdresse } from '../components/forms/kuendigungEingaben';
 import { MietrechtForm } from '../components/forms/MietrechtForm';
 import { berechneAgKuendigungsSpiegel } from '../lib/fristenspiegel/agKuendigung';
 import { formatDatum, formatISO } from '../lib/datumsUtils';
@@ -599,18 +600,19 @@ describe('Fristen bei missbräuchlicher Kündigung für beide Parteien (RV-33)',
   // Zugang 12.8.2025, 1. Dienstjahr → Ende 30.9.2025 = letzter Tag der Einsprache; + 180 Tage = 29.3.2026.
   const q = '?vb=2025-03-01&z=2025-08-12&kp=arbeitnehmer';
 
+  // DEKLARIERTE ÄNDERUNG (Zusammenführung mit #1465, 25.12.2026, §6.3): Das Ende meldet nicht mehr das Formular
+  // (`onBeendigung`), die Seite leitet es aus der Adresse her. Soll unverändert 30.09.2025.
   it('Art. 336a Abs. 1 und Art. 336b OR: auch die Kündigung durch den Arbeitnehmer führt zu den 336b-Fristen', async () => {
     const { window, document } = parseHTML('<!doctype html><html><body><div id="w"></div></body></html>');
     Object.defineProperty(window, 'location', { value: { search: q, hash: '', pathname: '/', origin: 'https://lexmetrik.ch' }, configurable: true });
     vi.stubGlobal('window', window);
     vi.stubGlobal('document', document);
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-    const gemeldet: (string | null)[] = [];
     const wurzel = createRoot(document.getElementById('w')!);
     await act(async () => {
-      wurzel.render(<LocaleProvider><MemoryRouter><KuendigungSperrForm onBeendigung={(d) => gemeldet.push(d)} /></MemoryRouter></LocaleProvider>);
+      wurzel.render(<LocaleProvider><MemoryRouter><KuendigungSperrForm /></MemoryRouter></LocaleProvider>);
     });
-    expect(gemeldet.at(-1)).toBe('2025-09-30');
+    expect(kuendigungAusAdresse(q).ende).toBe('2025-09-30');
     expect(document.querySelector('a[href="#ereignis-336b"]')).not.toBeNull();
     await act(async () => { wurzel.unmount(); });
   });
