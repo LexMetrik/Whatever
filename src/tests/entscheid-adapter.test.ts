@@ -351,6 +351,11 @@ describe('mappeEntscheidOCL — #1 Zukunfts-Datum-Wächter', () => {
 });
 
 describe('teileDispositivInline', () => {
+  it('GR: Schlussziffern in Klammern stehen je für sich, auch nach einem Satz ohne Punkt (ZR1 26 170)', () => {
+    const t = '1. Auf die Beschwerde wird nicht eingetreten. 2. Es werden keine Kosten erhoben 3. [Rechtsmittelbelehrung] 4. [Mitteilungen]';
+    expect(teileDispositivInline(t)!.map((b) => `${b.marke} ${b.text}`).join(' ')).toBe(t);
+    expect(teileDispositivInline(t)!.map((b) => b.marke)).toEqual(['1.', '2.', '3.', '4.']);
+  });
   it('splittet einzeiligen Blob in aufsteigende Punkte', () => {
     const r = teileDispositivInline('1. Die Beschwerde wird abgewiesen. 2. Es werden keine Kosten erhoben. 3. Mitteilung.')!;
     expect(r.map((b) => b.marke)).toEqual(['1.', '2.', '3.']);

@@ -49,8 +49,9 @@ export function bereinigeBestandSnapshot(snap: EntscheidSnapshot): Bereinigung {
   const out: Bereinigung = { seitenmarker: 0, zitierteNormen: 0, gerichtName: 0, aktenzeichen: 0, vorinstanz: 0, erwaegungen: 0 };
 
   // U-13: Phantom-Blöcke aus Kommentar-Zitaten und verschluckte Haupt-Überschriften (nur OCL-Herkunft;
-  // der BS-Eigenimport hat einen anderen Parser).
-  if (snap.quelle === 'opencaselaw') {
+  // der BS-Eigenimport hat einen anderen Parser). Mit Kennzeichen `gliederung` ist der Text Zeichen für Zeichen
+  // am Volltext abgeglichen (quelltreue.ts) — daran wird nichts mehr repariert.
+  if (snap.quelle === 'opencaselaw' && !snap.gliederung) {
     for (const a of snap.abschnitte) {
       if (a.typ !== 'erwaegung') continue;
       const neu = repariereErwaegungsBloecke(a.bloecke);
