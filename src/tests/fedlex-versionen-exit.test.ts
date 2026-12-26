@@ -53,7 +53,7 @@ function stub(o: Optionen): typeof fetch {
     if (s === 'html') return new Response('<html>Fehler</html>', { headers: { 'content-type': 'text/html' } });
     const q = decodeURIComponent(String(init?.body ?? '').replace(/^query=/, ''));
     const elis = [...q.matchAll(/<https:\/\/fedlex\.data\.admin\.ch\/eli\/([^>]+)>/g)].map((m) => m[1]);
-    const bindings = elis.flatMap((eli) => {
+    const bindings = elis.flatMap<object>((eli) => {
       const p = PINS[eli];
       const abstract = { value: `https://fedlex.data.admin.ch/eli/${eli}` };
       if (q.includes('isExemplifiedBy')) {
