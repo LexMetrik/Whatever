@@ -136,6 +136,11 @@ describe('Geldminimum hängt nur an den bezahlten Tagen, nicht an ihrer Verteilu
     expect(geld(e)).toEqual(['111', '22200.00']);
     expect(schritt(e, '7')).toContain('Bezahlt 20.01.2022 bis 30.04.2022: 3 Monate und 11 Tage = 101 Tage = ~CHF 20200.00; 01.03.2023 bis 10.03.2023: 10 Tage = ~CHF 2000.00.');
   });
+  it('zahlt nur ein Kredit, ist seine Skala-Dauer die Obergrenze', () => {
+    // 70 %: 2 Monate werden gerundet 3. Einen Tag vor deren Ende wären es 90 Tage zu 70 % = 63, das Budget ist 60.
+    for (const bis of ['2025-08-30', '2025-08-31']) expect(geld(f('2024-01-01', '2025-06-01', bis, { arbeitsunfaehigkeitProzent: 70 })), bis).toEqual(['60', '12000.00']);
+    expect(geld(f('2024-01-01', '2025-06-01', '2025-07-31', { arbeitsunfaehigkeitProzent: 70 }))).toEqual(['42', '8400.00']);
+  });
   it('Eintritt am 29.2.: gleiche bezahlte Tage, gleicher Betrag, kein Hinweis', () => {
     for (const [bis, tage, chf] of [['2022-03-15', '45', '9000.00'], ['2022-04-15', '75', '15000.00']]) {
       for (const vb of ['2020-02-28', '2020-02-29', '2020-03-01']) {
