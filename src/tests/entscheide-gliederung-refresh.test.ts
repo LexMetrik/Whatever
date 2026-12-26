@@ -1,8 +1,15 @@
-import { describe, it, expect } from 'vitest';
-import { brauchtRefresh, gliederungRefresh, oclId, type Frisch } from '../../scripts/normtext/entscheide-gliederung-refresh';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { brauchtRefresh, gliederungRefresh, gliederungRefreshLauf, oclId, SACHGEBIET_BELEGT, zeigtAufEntscheid, type Frisch } from '../../scripts/normtext/entscheide-gliederung-refresh';
 import { bereinigeBestandSnapshot } from '../../scripts/normtext/entscheide-bestandsbereinigung';
 import { sha256EntscheidBloecke } from '../../scripts/normtext/sha-entscheide';
 import type { EntscheidSnapshot } from '../lib/rechtsprechung/typen';
+
+const netz = vi.hoisted(() => ({ hole: vi.fn(), schreibe: vi.fn(() => ({ anzahl: 0, normBuckets: 0 })), bestand: [] as unknown[] }));
+vi.mock('../../scripts/normtext/adapter-entscheide', async (o) => ({ ...await o<object>(), holeEntscheidOCL: netz.hole }));
+vi.mock('../../scripts/normtext/entscheide-schreiben', async (o) => ({ ...await o<object>(), schreibeKorpus: netz.schreibe, ladeBestandSnapshots: () => netz.bestand }));
 
 const snap = (id: string, x: Partial<EntscheidSnapshot> = {}): EntscheidSnapshot => ({
   id, gericht: 'zh_obergericht', gerichtName: 'Obergericht des Kantons Zürich', kanton: 'ZH', nummer: 'LF260001', datum: '2026-01-10',
@@ -30,9 +37,20 @@ describe('--gliederung-refresh', () => {
   });
   it('übernimmt nur belegt überholte Metadaten: Quellen-Link, Datums-Hinweis, widersprochene Abteilung', async () => {
     const mit = async (alt: Partial<EntscheidSnapshot>, q: Partial<EntscheidSnapshot>) => (await gliederungRefresh([snap('a', alt)], async () => ({ snap: neu('a', q) }))).basis[0];
-    const s = await mit({ quelleUrl: 'https://alt', datumPortal: '2026-01-20', abteilung: 'I.' }, { quelleUrl: 'https://neu', abteilung: 'II.' });
-    expect([s.quelleUrl, s.datumPortal, s.abteilung]).toEqual(['https://neu', undefined, 'II.']);
+    const s = await mit({ quelleUrl: 'https://alt.ch/1', datumPortal: '2026-01-20', abteilung: 'I.' }, { quelleUrl: 'https://neu.ch/1', abteilung: 'II.' });
+    expect([s.quelleUrl, s.datumPortal, s.abteilung]).toEqual(['https://neu.ch/1', undefined, 'II.']);
+    // GR SR2 26 44: Die Quelle nennt nur die Startseite, oder gar keinen Link. Der Bestands-Link bleibt.
+    for (const quelleUrl of ['https://entscheidsuche.gr.ch/', undefined]) expect((await mit({ quelleUrl: 'https://alt.ch/1' }, { quelleUrl })).quelleUrl).toBe('https://alt.ch/1');
     expect((await mit({ abteilung: null }, { abteilung: 'HOR' })).abteilung).toBeNull();
+  });
+  it('Quellen-Link zeigt auf den Entscheid, nicht auf die Startseite des Portals', () => {
+    expect(['https://entscheidsuche.gr.ch/?dec=6100e327&index=OG&locale=de', 'https://decwork.ag.ch/api/main/v1/de/decrees_pdf/12143'].map(zeigtAufEntscheid)).toEqual([true, true]);
+    expect(['https://entscheidsuche.gr.ch/', 'https://entscheidsuche.gr.ch/?locale=de', 'https://www.bger.ch', '', null].map(zeigtAufEntscheid)).toEqual([false, false, false, false, false]);
+  });
+  it('Sachgebiet: am Urteil belegter Wert gilt, sonst der Bestand', async () => {
+    const id = 'kanton/GR/gr_gerichte/ZR12026112';
+    const r = await gliederungRefresh([snap(id, { sachgebiet: 'oeffentlich' }), snap('kanton/ZH/a', { sachgebiet: 'privat' })], async (s) => ({ snap: neu(s.id, { sachgebiet: 'oeffentlich' }) }));
+    expect(r.basis.map((s) => s.sachgebiet)).toEqual([SACHGEBIET_BELEGT[id], 'privat']);
   });
   it('kein einzelnes Urteil ⇒ entfernt mit Grund; alles andere Ungelöste bricht ab', async () => {
     const grund = 'nur Zusammenfassung in der Quelle';
@@ -52,5 +70,23 @@ describe('--gliederung-refresh', () => {
     const mit = (x: Partial<EntscheidSnapshot>) => { const s = snap('kanton/ZH/a', { abschnitte: structuredClone(abschnitte), sha: sha256EntscheidBloecke(abschnitte), ...x }); bereinigeBestandSnapshot(s); return s.abschnitte; };
     expect(mit({})).not.toEqual(abschnitte);
     expect(mit({ gliederung: 'ungegliedert' })).toEqual(abschnitte);
+  });
+});
+
+describe('gliederungRefreshLauf mit --dazu', () => {
+  const datei = (t: string) => { const f = join(mkdtempSync(join(tmpdir(), 'dazu-')), 'ids.txt'); writeFileSync(f, t); return f; };
+  beforeEach(() => { netz.hole.mockReset(); netz.schreibe.mockClear(); netz.bestand = [neu('bund/bvger/a')]; });
+
+  it('nimmt genannte Urteile auf und überspringt schon Vorhandenes', async () => {
+    netz.hole.mockImplementation(async (id: string) => neu(id === 'bvger_a' ? 'bund/bvger/a' : 'kanton/ZH/b'));
+    await gliederungRefreshLauf('2026-12-26', datei('bvger_a\nzh_obergericht_b\n'), {});
+    expect((netz.schreibe.mock.calls as unknown as [EntscheidSnapshot[]][])[0][0].map((s) => s.id)).toEqual(['bund/bvger/a', 'kanton/ZH/b']);
+    expect(netz.hole.mock.calls.map((c) => c[2].nurMitAmtlichemKopf)).toEqual([false, true]);
+  });
+  it('leere Datei oder Ausfall ⇒ Abbruch vor dem Schreiben', async () => {
+    await expect(gliederungRefreshLauf('2026-12-26', datei('\n'), {})).rejects.toThrow('keine ids');
+    netz.hole.mockResolvedValue(null);
+    await expect(gliederungRefreshLauf('2026-12-26', datei('zh_obergericht_b'), {})).rejects.toThrow('ABBRUCH, nichts geändert');
+    expect(netz.schreibe).not.toHaveBeenCalled();
   });
 });

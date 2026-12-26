@@ -184,8 +184,10 @@ export { spracheAusBody };
  */
 export function teileDispositivInline(roh: string): EntscheidBlock[] | null {
   const s = String(roh).replace(/\s+/g, ' ').trim();
-  // «]»: GR schliesst mit «3. [Rechtsmittelbelehrung] 4. [Mitteilungen]»; «4. [» trennt auch nach einem Satz ohne Punkt.
-  const re = /(?:^|(?<=[.!?\]]) | (?=\d{1,2}\. \[\p{L}+\]))(\d{1,2})\.\s+(?!\d{4}\b)(?!(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)/gu;
+  // Neue Ziffer nach Satzende; nach einer Ziffer, die nur aus einer Klammer besteht (GR «3. [Rechtsmittelbelehrung] 4. …»); vor
+  // «4. [Mitteilungen]», auch nach einem Satz ohne Punkt; nach verwaistem PDF-Strich (ZH «…kasse. \uF02D 6. …»). Nicht nach
+  // jeder Klammer: «KESB [Region] 2. Abteilung».
+  const re = /(?:^|(?<=[.!?]) |(?<=\d\. \[[^\]]*\]) | (?=\d{1,2}\. \[\p{Lu}[^\]]*\])|(?<=\. \uF02D) )(\d{1,2})\.\s+(?!\d{4}\b)(?!(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)/gu;
   const idx: { n: string; at: number; end: number }[] = [];
   for (let m; (m = re.exec(s));) idx.push({ n: m[1], at: m.index, end: re.lastIndex });
   if (idx.length < 2 || !idx.every((x, i) => Number(x.n) === i + 1)) return null;

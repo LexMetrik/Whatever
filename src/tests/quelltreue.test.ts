@@ -450,3 +450,31 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     expect(generator.match(/nichtQuelltreu: \(z\) => nichtTreu\.push\(z\)/g)).toHaveLength(2);
   });
 });
+
+describe('Seitenköpfe: Folge ab Seite 3, angeklebter Kopf; römische Teile im Dispositiv (Gegenprüfung #1520)', () => {
+  const text = (n: number) => `Der Text der Seite ${n} läuft ${'weiter und '.repeat(40)}endet hier`;
+  const seiten = (kopf: (n: number) => string, ns: number[]) => `Erwägungen:\n${text(0)}\n${ns.map((n) => `${kopf(n)}\n${text(n)}`).join('\n')}`;
+  const E = (r: ReturnType<typeof lauf>) => r.erw.map((b) => b.text).join(' ');
+
+  it('BPatGer O2023_013: Köpfe beginnen auf Seite 3 und tragen je das eigene Aktenzeichen', () => {
+    const r = lauf(seiten((n) => `O2023_013\nPage ${n}`, [3, 4, 5]) + ENDE, [], 'bpatger', 'O2023_013');
+    expect(r.entfernt).toEqual(['O2023_013', 'Page 3', 'O2023_013', 'Page 4', 'O2023_013', 'Page 5']);
+    expect(E(r)).not.toMatch(/Page|O2023/);
+  });
+  it('ohne eigenes Aktenzeichen an jeder Zahl, mit fremdem oder mit Lücke bleibt alles stehen', () => {
+    for (const [kopf, ns] of [[(n: number) => `Page ${n}`, [3, 4, 5]], [(n: number) => `O2016_009\nPage ${n}`, [3, 4, 5]], [(n: number) => `O2023_013\nPage ${n}`, [3, 5, 7]]] as [(n: number) => string, number[]][]) {
+      const r = lauf(seiten(kopf, ns) + ENDE, [], 'bpatger', 'O2023_013');
+      expect(r.entfernt).toEqual([]);
+      expect(E(r)).toContain('Page 5');
+    }
+  });
+  it('BStGer BV.2026.10: Kopf klebt am Zeilenende — die Folge läuft weiter, die Textzeile bleibt', () => {
+    const r = lauf(seiten((n) => (n === 3 ? 'EICKER/FRANK/ACHER-BV.2026.10-11\n\n3' : `BV.2026.10-11\n\n${n}`), [2, 3, 4, 5]) + ENDE, [], 'bstger', 'BV.2026.10');
+    expect(r.entfernt).toEqual(['BV.2026.10-11', '2', '3', 'BV.2026.10-11', '4', 'BV.2026.10-11', '5']);
+    expect(E(r)).toContain('EICKER/FRANK/ACHER-BV.2026.10-11');
+  });
+  it('BStGer SK.2025.57: Ziffern unter «I.» bleiben Ziffern, «II.» steht für sich', () => {
+    const r = lauf(`Erwägungen:\n${text(0)}.\nDer Einzelrichter erkennt:\nI.\n\n1.\nA. wird freigesprochen.\n2.\nDie Kosten trägt die Eidgenossenschaft.\nII.\n\nDieses Urteil wird mündlich eröffnet.`, []);
+    expect(r.disp.map((b) => [b.marke, b.text])).toEqual([[null, 'Der Einzelrichter erkennt:'], [null, 'I.'], ['1.', 'A. wird freigesprochen.'], ['2.', 'Die Kosten trägt die Eidgenossenschaft.'], [null, 'II.'], [null, 'Dieses Urteil wird mündlich eröffnet.']]);
+  });
+});

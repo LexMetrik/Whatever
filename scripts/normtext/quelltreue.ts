@@ -47,43 +47,53 @@ const SEITENFORMEN = [
   /^(\d{1,3})$/,                                                      // BStGer, nur unter dem eigenen Aktenzeichen
 ];
 
-/** Erkennt Kopfzeilen mit dem EIGENEN Aktenzeichen; ein fremdes ist immer ein Zitat. */
-function eigenerKopf(docket: string): (z: string) => boolean {
+/** Erkennt Kopfzeilen mit dem EIGENEN Aktenzeichen; ein fremdes ist immer ein Zitat. `amEnde`: am Zeilenende angeklebt («…/ACHER-BV.2026.10-11»). */
+function eigenerKopf(docket: string): { ganz: (z: string) => boolean; amEnde: (z: string) => boolean } {
   const eigene = docket.split(/[,;&]/).map((t) => t.match(/[A-Za-zÄÖÜ]+|\d+/g)).filter((t) => !!t && t.length > 1)
     .map((t) => new RegExp(`(?<![\\p{L}\\d])${t!.join('[ ._/-]{0,2}')}(?!\\d)`, 'gu'));
-  return (z) => {
+  const enden = eigene.map((re) => new RegExp(`${re.source}(?:-\\d{1,4})?$`, 'u'));
+  const ganz = (z: string): boolean => {
     if (!eigene.some((re) => z.search(re) >= 0)) return false;
     if (/^Urteil des Verwaltungsgerichts des Kantons Bern vom \S+(?: \S+)? \d{4}, /.test(z) || /^Urteil des Verwaltungsgerichts des Kantons Bern vom [\d.]+, /.test(z)) return true;
     return /^[\s,;/&+\-–\d]{0,12}$/.test(eigene.reduce((s, re) => s.replace(re, ''), z));
   };
+  return { ganz, amEnde: (z) => enden.some((re) => re.test(z)) };
 }
 
 /**
  * Zeilennummern belegter Paginierung. Beleg: Mindestens zwei Zahlen einer Form zählen durch das Dokument
- * lückenlos ab 1 oder 2 (bei «n / N» bis N ≥ 3), und dazwischen steht je eine Seite Text (`SEITENTEXT`; eine Notenreihe
+ * lückenlos ab 1 oder 2 (bei «n / N» bis N ≥ 3) — ab einer höheren Zahl nur, wenn an JEDER das eigene Aktenzeichen
+ * steht (BPatGer: die Köpfe beginnen auf Seite 3) —, und dazwischen steht je eine Seite Text (`SEITENTEXT`; eine Notenreihe
  * «2 / 5 … 5 / 5» hat das nicht). Eine doppelt vorkommende Seitenzeile ist mehrdeutig und bleibt stehen. Kopfzeilen fallen nur mit eigenem Aktenzeichen direkt neben einer belegten Seitenzahl.
  */
 const SEITENTEXT = 300;
 export function belegteSeiten(zeilen: readonly string[], docket: string): Set<number> {
-  const istKopf = eigenerKopf(docket);
+  const { ganz: istKopf, amEnde } = eigenerKopf(docket);
   const nachbar = (i: number, schritt: number): number => {
     let j = i + schritt;
     while (j >= 0 && j < zeilen.length && !zeilen[j]) j += schritt;
     return j;
   };
   const amKopf = (i: number) => [nachbar(i, -1), nachbar(i, 1)].filter((j) => zeilen[j] !== undefined && istKopf(zeilen[j]));
+  /** Der Kopf klebt am Ende der Zeile darüber: Er belegt die Zahl, die Zeile selbst ist Text und bleibt. */
+  const angeklebt = (i: number) => amEnde(zeilen[nachbar(i, -1)] ?? '');
   const weg = new Set<number>();
   SEITENFORMEN.forEach((form, f) => {
     const jeN = new Map<string, { i: number; n: number }[]>();
     zeilen.forEach((z, i) => {
       const m = form.exec(z);
-      if (!m || (f === 3 && !amKopf(i).length)) return;
+      if (!m || (f === 3 && !amKopf(i).length && !angeklebt(i))) return;
       const gesamt = m[2] ?? '';
       jeN.set(gesamt, [...(jeN.get(gesamt) ?? []), { i, n: Number(m[1]) }]);
     });
     for (const [gesamt, alle] of jeN) {
-      const folge: { i: number; n: number }[] = [];
-      for (const x of alle) if (folge.length ? x.n === folge[folge.length - 1].n + 1 : x.n === 1 || x.n === 2) folge.push(x);
+      const zaehle = (liste: typeof alle, ab: (n: number) => boolean) => {
+        const folge: typeof alle = [];
+        for (const x of liste) if (folge.length ? x.n === folge[folge.length - 1].n + 1 : ab(x.n)) folge.push(x);
+        return folge;
+      };
+      let folge = zaehle(alle, (n) => n === 1 || n === 2);
+      if (folge.length < 2) folge = zaehle(alle.filter((x) => amKopf(x.i).length), (n) => n > 2);
       if (folge.length < 2 || (gesamt && (Number(gesamt) < 3 || folge[folge.length - 1].n !== Number(gesamt)))) continue;
       const text = zeilen.slice(folge[0].i + 1, folge[folge.length - 1].i).join('').length;
       if (text < SEITENTEXT * (folge.length - 1)) continue;
@@ -457,6 +467,13 @@ function istZusammenfassung(q: Quelle, docket: string, paras: readonly OclParagr
     && kern(q.zeilen.join('')).length <= 1700;
 }
 
+/** Dispositiv unter «I.», «II.» … auf eigener Zeile (BStGer SK.2025.57): je Teil eigene Ziffern. Sonst ein einziger Teil. */
+function roemischeTeile(spruch: readonly string[]): { kopf: string[]; zeilen: string[] }[] {
+  const ab = spruch.flatMap((z, i) => (/^[IVX]+\.$/.test(z) ? [i] : []));
+  const gezaehlt = ab.length > 1 && !kern(spruch.slice(0, ab[0]).join('')) && ab.every((i, k) => spruch[i] === `${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][k]}.`);
+  return gezaehlt ? ab.map((i, k) => ({ kopf: [spruch[i]], zeilen: spruch.slice(i + 1, ab[k + 1]) })) : [{ kopf: [], zeilen: [...spruch] }];
+}
+
 function baue(
   q: Quelle, paras: readonly OclParagraph[], teileDispositiv: (roh: string) => EntscheidBlock[] | null, ref: string, gliedern: boolean, docket: string,
 ): Quelltreu {
@@ -497,8 +514,8 @@ function baue(
     let s = t.nachFormel;
     while (s < t.dispositiv.bis && !SCHLUSS.test(q.zeilen[s])) s++;
     const spruch = q.spanne({ von: t.nachFormel, bis: s });
-    const ziffern = teileDispositiv(spruch.join('\n'));
-    const treu = !!ziffern && kern(ziffern.map((b) => `${b.marke ?? ''} ${b.text}`).join(' ')) === kern(spruch.join(' '));
+    const ziffern = roemischeTeile(spruch).flatMap(({ kopf, zeilen }) => [...ohneMarken(kopf), ...(teileDispositiv(zeilen.join('\n')) ?? ohneMarken(zeilen))]);
+    const treu = kern(ziffern.map((b) => `${b.marke ?? ''} ${b.text}`).join(' ')) === kern(spruch.join(' '));
     abschnitte.push({ typ: 'dispositiv', bloecke: [...ohneMarken(formel), ...(treu ? ziffern : ohneMarken(spruch)), ...ohneMarken(q.spanne({ von: s, bis: t.dispositiv.bis }))] });
   }
   const von = Math.min(...[t.vorspann, t.sachverhalt, t.erwaegungen, t.dispositiv].map((x) => x?.von ?? Infinity));
