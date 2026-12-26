@@ -30,7 +30,7 @@ Quellen ist der einzige tragfähige Weg.
 
 | Kt. | System | Ämter | Gemeinde→Amt ableitbar | Verzeichnis (abgerufen 7.6.2026) | Prüfung |
 |---|---|---|---|---|---|
-| ZH | Bezirks-/Regionalämter | 55 | ja | https://www.betreibungsinspektorat-zh.ch/deu/geo.php | ✓✓ |
+| ZH | Bezirks-/Regionalämter | 54 | ja | https://www.betreibungsinspektorat-zh.ch/deu/geo.php | ✓✓ |
 | BE | Bezirks-/Regionalämter | 4 | nein | https://www.baka.dij.be.ch/de/start/ueber-uns/Standort.html | ✓✓ |
 | LU | gemischt | ? | ja | https://gerichte.lu.ch/organisation/betreibungsaemter | ✓✓ |
 | UR | gemischt | 2 | ja | https://www.ur.ch/rechtsgebiete/3912 | ✓✓ |
@@ -62,25 +62,25 @@ Verzeichnis, Beispieladresse) im adversarialen Durchgang an der Quelle
 bestätigt; ✓ = Kernbefund bestätigt, genannte Lücke im Kantonsabschnitt
 erläutert. «?» bei Ämterzahl = amtlich nicht zählbar (dezentral).
 
-## ZH — Bezirks-/Regionalämter (55 Ämter)
+## ZH — Bezirks-/Regionalämter (54 Ämter)
 
 Der Kanton Zürich kennt kein kantonales Einheitsamt und auch nicht durchgehend ein Amt pro Gemeinde. Massgeblich sind Betreibungskreise: Ein Betreibungskreis umfasst das Gebiet einer oder mehrerer, in der Regel im gleichen Bezirk liegenden politischen Gemeinden (§ 1 Abs. 1 EG SchKG, LS 281). Der Regierungsrat legt die Betreibungskreise nach Anhörung der Gemeinden fest (§ 1 Abs. 2 EG SchKG). In jedem Kreis besteht ein Betreibungsamt; umfasst ein Kreis mehrere Gemeinden, vereinbaren diese Sitz und Bezeichnung des Amtes (§ 2 EG SchKG). Für die Städte Zürich und Winterthur können mehrere Kreise gebildet werden (§ 1 Abs. 1 EG SchKG); die Stadt Zürich hat 12, Winterthur 3 Stadtkreis-Ämter. Die Ämter sind in der Praxis vielfach mit den Gemeindeammann-/Stadtammannämtern zusammengefasst (Betreibungs- und Gemeindeammannamt). Die fachliche Aufsicht übt das dem Obergericht (Verwaltungskommission) zugeordnete Betreibungsinspektorat aus. Das System ist somit ein Regional-/Kreissystem mit weitgehender Orientierung an den Bezirken, ergänzt um Mehrfachkreise in den beiden Städten.
 
-- **Rechtsgrundlage:** Einführungsgesetz zum Bundesgesetz über Schuldbetreibung und Konkurs (EG SchKG) (LS 281), Zürcher Gesetzessammlung (ZH-Lex / zhlex), Erlass Nr. 281; konsolidierte Fassung Stand 1.7.2025 (Version 129).
-  Stand: konsolidierte Fassung, Stand 1.7.2025 (Erlass vom 26.11.2007, in Kraft seit 1.7.2010; geltend, nicht aufgehoben). https://www.notes.zh.ch/appl/zhlex_r.nsf/WebView/347C639309597C8EC1258CAD002C1BA9/$File/281_26.11.07_129.pdf (am Wortlaut geprüft).
+- **Rechtsgrundlage:** Einführungsgesetz zum Bundesgesetz über Schuldbetreibung und Konkurs (EG SchKG) (LS 281), Zürcher Gesetzessammlung (ZH-Lex / zhlex), Erlass Nr. 281.
+  Stand: Nachtrag 134, publiziert 1.9.2026 (Erlass vom 26.11.2007, in Kraft seit 1.7.2010; geltend). https://www.notes.zh.ch/appl/zhlex_r.nsf/WebView/DA2692A92E002344C1258E5D0033CE64/$File/281_26.11.07_134.pdf (§§ 1–3 am Wortlaut geprüft 26.12.2026).
   Kern: § 1 Abs. 1: "Ein Betreibungskreis umfasst das Gebiet einer oder mehrerer, in der Regel im gleichen Bezirk liegenden politischen Gemeinden. Für die Städte Zürich und Winterthur können mehrere Kreise gebildet werden." § 1 Abs. 2: "Der Regierungsrat legt nach Anhörung der Gemeinden die Betreibungskreise fest." § 2 Abs. 1: Umfasst ein Betreibungskreis mehrere Gemeinden, vereinbaren diese den Sitz und die Bezeichnung des Betreibungsamtes sowie wer die Rechte und Pflichten der Gemeinde wahrnimmt.
 - **Amtliches Verzeichnis** (suchmaske, gemeindescharf ableitbar: ja): https://www.betreibungsinspektorat-zh.ch/deu/geo.php
-  Das Betreibungsinspektorat des Kantons Zürich (dem Obergericht zugeordnet) führt unter 'Örtliche Zuständigkeiten' eine Suchmaske (nach PLZ/Ort) sowie eine PDF-Ämterliste (https://www.betreibungsinspektorat-zh.ch/deu/documents/Aemterliste_001.pdf). Die Ämterliste ordnet jeder politischen Gemeinde (mit Stadtkreis bei Zürich/Winterthur) das zuständige Betreibungsamt, den Bezirk und einen Link zur Amtsadresse zu. Damit ist die Zuordnung Gemeinde -> Betreibungsamt gemeindescharf und deterministisch ableitbar. Die Detailseiten (geo_det.php) nennen je Amt vollständige Postadresse und alle zugeordneten Gemeinden.
+  Das Betreibungsinspektorat des Kantons Zürich (dem Obergericht zugeordnet) führt unter 'Örtliche Zuständigkeiten' eine Suchmaske (nach PLZ/Ort) sowie eine PDF-Ämterliste (https://www.betreibungsinspektorat-zh.ch/deu/documents/Aemterliste_002.pdf). Die Ämterliste ordnet jeder politischen Gemeinde (mit Stadtkreis bei Zürich/Winterthur) das zuständige Betreibungsamt, den Bezirk und einen Link zur Amtsadresse zu. Damit ist die Zuordnung Gemeinde -> Betreibungsamt gemeindescharf und deterministisch ableitbar. Die Detailseiten (geo_det.php) nennen je Amt vollständige Postadresse und alle zugeordneten Gemeinden.
 - **Beispielämter (adressgeprüft):**
   - Betreibungs- und Gemeindeammannamt Andelfingen — Schlossgasse 14, 8450 Andelfingen (https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=8)
   - Betreibungs- und Gemeindeammannamt Küsnacht-Zollikon-Zumikon — Postfach, 8125 Zollikerberg (zuständig für Forch, Küsnacht, Zollikerberg, Zollikon, Zumikon) (https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=158_8700)
 - **Adversariale Prüfung:** System ja · Rechtsgrundlage ja · Verzeichnis ja · Adresse ja.
   **Korrekturen/Präzisierungen des Prüf-Agents:** 1) Aktuellste konsolidierte Fassung des EG SchKG ist nicht mehr Version 129, sondern Version 132 (laut zh.ch-Erlassseite als 'aktuell' markiert); die verifizierten §§ 1-3 sind inhaltlich unveraendert. 2) Beispiel-Adresse Kuesnacht-Zollikon-Zumikon: physische Amtsadresse ist 'Wilhofstrasse 1, 8125 Zollikerberg' (die Behauptung nennt nur das Postfach). 3) Anzahl: VGBZ/zh.ch nennen aktuell 56 Betreibungskreise; die Zahl 55 entspricht der Inspektorats-Zaehlung kombinierter Aemter - Zaehlweise sollte transparent gemacht werden. 4) Eine vom Regierungsrat am 5.11.2025 angestossene Reorganisation (Reduktion auf 34 bzw. 18 Kreise) ist noch nicht in Kraft, aber zu beobachten.
 - **Risiken/Pflege:**
-  - Die offizielle Zahl '55 Betreibungs- und Gemeindeammann-/Stadtammannämter' (Quelle: Betreibungsinspektorat) fasst Betreibungs- und Gemeindeammann-/Stadtammannämter zusammen; davon 12 in der Stadt Zürich und 3 in Winterthur. Die Zahl der reinen Betreibungskreise/-ämter kann je nach Zählung leicht abweichen; anzahlAemter=55 entspricht der amtlich genannten Gesamtzahl.
+  - Amtliche Zahl: 54 Ämter bzw. Kreise (RRB 906/2026 vom 2.9.2026; Ämterliste, Dateistand 18.6.2026, Nr. 1–54; abgerufen 26.12.2026), davon 12 in Zürich und 3 in Winterthur. Der Anhang EG SchKG zählt 55 Kreise, weil er den Bezirk Andelfingen in zwei Gruppen führt; beide haben dasselbe Amt.
   - Gemeindefusionen und Zusammenlegungen von Betreibungskreisen wurden in den letzten Jahren mehrfach durch Regierungsratsbeschluss (Festsetzung der Betreibungskreise) angepasst; massgeblich ist stets die aktuelle Ämterliste/Suchmaske des Betreibungsinspektorats, nicht ältere Listen.
-  - Der EG-SchKG-Erlassstand auf der zh.ch-Erlassseite (Fassung 108) war bis 1.1.2023 gültig und wurde abgelöst; belegt und gelesen wurde hier die geltende konsolidierte Fassung Stand 1.7.2025 (Version 129) aus der amtlichen Sammlung (notes.zh.ch/zhlex_r).
-  - Die maschinelle Zählung der PDF-Ämterliste (rund 61 Verlinkungen) deckt sich nicht exakt mit der amtlich genannten Zahl 55, da Stadtkreise/Mehrfachzeilen und Gemeindeammannfunktionen die Zeilenzahl erhöhen; für die deterministische Zuordnung ist die Suchmaske/Detailseite massgeblich.
+  - EG SchKG, abgelöste Fassungen: 108 (bis 1.1.2023), 129 (bis 1.4.2026), 132 (bis 1.9.2026).
+  - Kreis Sihltal aufgehoben (RRB 687/2026 vom 24.6.2026): Kreis Thalwil = Adliswil, Kilchberg, Langnau am Albis, Rüschlikon, Thalwil, in Kraft seit 1.9.2026 (Anhang EG SchKG, Nachtrag 134; https://www.zhlex.zh.ch/Erlass.html?Open&Ordnr=281). Derselbe Anhang führt Furttal und Regensdorf getrennt.
 
 ## BE — Bezirks-/Regionalämter (4 Ämter)
 
@@ -605,7 +605,7 @@ Der Kanton Jura bildet seit dem 1. Juli 2025 EINEN einzigen Betreibungs- und Kon
   kantonales Amt (z. T. mit Zweigstellen-Geschichte: AI hat Oberegg per
   1.6.2024 integriert, SH ist seit 1.1.2025 Einheitsamt, OW seit 1.1.2000;
   OW-Zweigstelle Engelberg ist geschlossen). Zuordnung trivial: Kanton → Amt.
-- **Bezirks-/Regionalämter (10):** ZH (55 Kreise), BE (4 Regionen/8
+- **Bezirks-/Regionalämter (10):** ZH (54 Kreise), BE (4 Regionen/8
   Dienststellen seit 1.1.2026), FR (7 = Verwaltungsbezirke), SO (5 =
   Amtschreibereikreise, amtliche Gemeinde-Zuordnungsliste!), AR (3), GR (11 =
   Regionen), TG (5 = Bezirke), TI (8 circondari), VD (10), VS (5) — Zuordnung
@@ -655,11 +655,10 @@ Recherche erfasst; bei Bedarf eigener Arbeitsgang.
 
 ## Pflege (Einträge im Verfallsregister, S6)
 
-- **ZH-Reorganisation:** RR-Beschluss/Vernehmlassung 5.11.2025 — Reduktion
-  von 56 auf 34 oder 18 Kreise; noch NICHT in Kraft. Halbjährlich prüfen.
-- **ZH EG SchKG:** zitierte Konsolidierung Version 129 (1.7.2025); zh.ch
-  führt inzwischen Version 132 als aktuell (§§ 1–3 unverändert,
-  prüfer-verifiziert). Beim Bau neueste Version pinnen.
+- **ZH-Reorganisation:** Varianten 34/18 Kreise verworfen (RRB 906/2026);
+  neuer Vorschlag des Obergerichts offen, kein Termin. Halbjährlich prüfen.
+- **ZH EG SchKG:** geltend Nachtrag 134 (publiziert 1.9.2026, mit Anhang
+  Betreibungskreise). Beim Bau neueste Version pinnen.
 - **ZG-Ämterliste:** kantonales PDF trägt Stand Februar 2023 — vor Bau
   aktualität prüfen.
 - **AG-Verzeichnis-URL:** betreibungsamt-ag.ch beim Prüflauf 7.6.2026
@@ -792,7 +791,7 @@ ZH, FR, SO, AR, GR, TG, TI, VD, ZG, UR, SZ. Tests: 26 Akzeptanztests.
    Bedarf eigener Arbeitsgang (Anliegen konkursbegehren/kollokation).
 
 **Pflege (Verfallsregister):**
-7. **ZH-Kreis-Reorganisation** (Vernehmlassung 56→34/18, RR 5.11.2025): bei
+7. **ZH-Kreis-Reorganisation** (34/18 verworfen, RRB 906/2026; offen): bei
    Inkrafttreten Ämterliste + Gemeinde-Karte KOMPLETT neu — halbjährlich prüfen.
 8. **BE «Avenir Berne romande»** (Moutier-Kantonswechsel 1.1.2026): Umzüge der
    Dienststellen Berner Jura/Biel innert ~3 Jahren — ab 2027 Adressen prüfen.
