@@ -8,7 +8,7 @@
 //   vite-node scripts/normtext-entscheide.ts -- --datum=2026-06-23 --limit=45 \
 //     --courts=zh_obergericht,be_verwaltungsgericht --kanton-pro=8
 import {
-  holeEntscheidOCL, enumeriereNeueste, enumeriereNeuesteAlle, citedRefZuId, enumeriereBge, enumeriereBgeBaender, holeBgeLeitentscheid,
+  holeEntscheidOCL, enumeriereNeueste, enumeriereNeuesteAlle, citedRefZuId, enumeriereBge, enumeriereBgeBaender, holeBgeLeitentscheid, type NichtQuelltreu,
 } from './normtext/adapter-entscheide';
 import { schreibeKorpus, ladeBestandSnapshots, berichteBezuege } from './normtext/entscheide-schreiben';
 import { kopfdatumRefreshLauf } from './normtext/entscheide-kopfdatum-refresh';
@@ -257,9 +257,9 @@ async function kantonKorpus(ausschluss: ReadonlySet<string> = new Set(), additiv
       continue;
     }
     const zurueck: Zurueckgehalten[] = [];
-    let nichtTreu = 0; // geholt, aber nicht quelltreu abbildbar (quelltreue.ts)
+    const nichtTreu: NichtQuelltreu[] = []; // geholt, aber nicht quelltreu abbildbar (quelltreue.ts)
     const snaps = await mapLimit(ids.slice(0, kantonPro * 4), 4, async (id) => {
-      const s = await holeEntscheidOCL(id, datum, { sprache: 'de', nurMitAmtlichemKopf: true, zurueckgehalten: (z) => zurueck.push(z), nichtQuelltreu: () => { nichtTreu++; } });
+      const s = await holeEntscheidOCL(id, datum, { sprache: 'de', nurMitAmtlichemKopf: true, zurueckgehalten: (z) => zurueck.push(z), nichtQuelltreu: (z) => nichtTreu.push(z) });
       process.stdout.write(s ? '.' : 'x');
       return s;
     });
@@ -268,9 +268,9 @@ async function kantonKorpus(ausschluss: ReadonlySet<string> = new Set(), additiv
     if (zurueck.length) console.log(zurueckhalteZeile(court, zurueck, behalten.length));
     const ok = [...snaps.filter((s): s is EntscheidSnapshot => !!s), ...behalten];
     if (!ok.length) {
-      const grund = gerichtOhneErgebnis(ids.length, nichtTreu);
-      console.log(`[kanton] ${court}: übersprungen — ${grund}`);
-      uebersprungen.push(`${court} (${nichtTreu ? grund : '0 Details'})`);
+      const e = gerichtOhneErgebnis('kanton', court, Math.min(ids.length, kantonPro * 4), nichtTreu, zurueck.length);
+      for (const z of e.zeilen) console.log(z);
+      if (e.ausfall) uebersprungen.push(e.ausfall); else geholt += nichtTreu.length;
       continue;
     }
     geholt += ok.length;
@@ -317,18 +317,18 @@ async function eidgKorpus(ausschluss: ReadonlySet<string> = new Set()): Promise<
       continue;
     }
     const sachgebietHint = EIDG_SACHGEBIET[court] ?? null;
-    let nichtTreu = 0;
+    const nichtTreu: NichtQuelltreu[] = []; // geholt, aber nicht quelltreu abbildbar (quelltreue.ts)
     const snaps = await mapLimit(ids.slice(0, eidgPro * 4), 4, async (id) => {
-      const s = await holeEntscheidOCL(id, datum, { sprache: null, sachgebietHint, nichtQuelltreu: () => { nichtTreu++; } });
+      const s = await holeEntscheidOCL(id, datum, { sprache: null, sachgebietHint, nichtQuelltreu: (z) => nichtTreu.push(z) });
       process.stdout.write(s ? (s.sprache === 'de' ? '.' : '·') : 'x');
       return s;
     });
     process.stdout.write('\n');
     const ok = snaps.filter((s): s is EntscheidSnapshot => !!s);
     if (!ok.length) {
-      const grund = gerichtOhneErgebnis(ids.length, nichtTreu);
-      console.log(`[eidg] ${court}: übersprungen — ${grund}`);
-      uebersprungen.push(`${court} (${nichtTreu ? grund : '0 Details'})`);
+      const e = gerichtOhneErgebnis('eidg', court, Math.min(ids.length, eidgPro * 4), nichtTreu);
+      for (const z of e.zeilen) console.log(z);
+      if (e.ausfall) uebersprungen.push(e.ausfall); else geholt += nichtTreu.length;
       continue;
     }
     geholt += ok.length;

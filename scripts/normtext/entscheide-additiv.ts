@@ -17,6 +17,8 @@
 //    Quellausfall und bricht nicht ab.
 import type { EntscheidSnapshot } from '../../src/lib/rechtsprechung/typen';
 import { oclAktenzeichen } from '../../src/lib/rechtsprechung/kantonale-gerichte';
+import type { NichtQuelltreu } from './adapter-entscheide';
+import { NUR_ZUSAMMENFASSUNG } from './quelltreue';
 import type { Zurueckgehalten } from './entscheid-kantonsdatum';
 export type { Zurueckgehalten };
 
@@ -81,12 +83,26 @@ export function waehleNeue(
 }
 
 /**
- * Grund, warum ein Gericht kein einziges Urteil liefert (Zeile «[kanton|eidg] <gericht>: übersprungen — …»).
- * Auch der Total-Durchfall an der Quelltreue ist ein AUSFALL: dann hat die Quelle ihr Format geändert, und
- * «nichts Neues» wäre falsch (§8). Einzelne Durchgefallene sind es nicht; sie stehen je als [quelltreue]-Zeile.
+ * Ein Gericht liefert kein einziges Urteil (`gefragt` IDs; `zurueck` = ohne eigenen Urteilskopf zurückgehalten).
+ * AUSFALL, wenn nichts geholt wurde oder ein Urteil an der Quelltreue scheiterte: dann hat die Quelle womöglich ihr
+ * Format geändert, und «nichts Neues» wäre falsch (§8). Führt die Quelle nur Zusammenfassungen (SG, Normalfall),
+ * ist das kein Ausfall, sondern ein Befund im Bericht — ausser die Mehrheit der IDs blieb ohne Antwort.
  */
-export const gerichtOhneErgebnis = (ids: number, nichtQuelltreu: number): string =>
-  nichtQuelltreu ? `AUSFALL: ${ids} IDs, keines aufgenommen, ${nichtQuelltreu} nicht quelltreu abbildbar` : `${ids} IDs, aber 0 Details geholt`;
+export function gerichtOhneErgebnis(
+  zweig: 'kanton' | 'eidg', court: string, gefragt: number, durchgefallen: readonly NichtQuelltreu[], zurueck = 0,
+): { zeilen: string[]; ausfall: string | null } {
+  const n = durchgefallen.length;
+  const ohneAntwort = gefragt - n - zurueck;
+  if (n && durchgefallen.every((d) => d.grund === NUR_ZUSAMMENFASSUNG) && ohneAntwort <= gefragt / 2) {
+    return {
+      zeilen: [`[${zweig}] ${court}: 0 aufgenommen — ${n} von ${gefragt} sind in der Quelle nur Zusammenfassungen`,
+        `[quelltreue] ${court}: alle ${n} geholten Entscheide sind in der Quelle nur Zusammenfassungen, kein Urteil aufgenommen: ${durchgefallen.map((d) => d.nummer).join(', ')}`],
+      ausfall: null,
+    };
+  }
+  const grund = n ? `AUSFALL: ${gefragt} IDs, keines aufgenommen, ${n} nicht quelltreu abbildbar` : `${gefragt} IDs, aber 0 Details geholt`;
+  return { zeilen: [`[${zweig}] ${court}: übersprungen — ${grund}`], ausfall: `${court} (${n ? grund : '0 Details'})` };
+}
 
 /** Bestand + neue Zweige zusammenführen; Bestand gewinnt jede id-Kollision. */
 export function fuehreAdditivZusammen(

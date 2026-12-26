@@ -406,14 +406,28 @@ export type Quelltreu =
   | { abschnitte: EntscheidAbschnitt[]; gliederung: Gliederungsstand; befunde: string[]; entfernt: string[]; seitenBelassen?: string }
   | { abschnitte: null; grund: string };
 
+/** Grund für Einträge, die bei der Quelle gar kein Urteil sind (heute nur SG): kein Ausfall (entscheide-additiv.ts). */
+export const NUR_ZUSAMMENFASSUNG = 'nur Zusammenfassung in der Quelle';
+/**
+ * Eng und positiv belegt: Portalkopf der Kurzfassung (die ersten drei Zeilen «Ort Gericht Datum Nummer» auf DE/FR/IT,
+ * gleiches Ende), keine Erwägungs-Absätze, und höchstens 1700 Buchstaben/Ziffern. Gemessen 26.12.2026: die 9 SG-
+ * Einträge haben 704–1396, das kürzeste Urteil mit Erwägungen 1725. Jeder andere Text ohne Erwägungen ist KEINE
+ * Zusammenfassung, auch ein kurzer: dann hat womöglich die Quelle ihre Form geändert.
+ */
+function istZusammenfassung(q: Quelle, docket: string, paras: readonly OclParagraph[]): boolean {
+  const kopf = q.zeilen.filter(Boolean).slice(0, 3).map((z) => / \d{2}\.\d{2}\.\d{4} .+$/.exec(z)?.[0]);
+  return !!docket && !paras.length && kopf.length === 3 && !!kopf[0]?.endsWith(` ${docket}`) && kopf.every((k) => k === kopf[0])
+    && kern(q.zeilen.join('')).length <= 1700;
+}
+
 function baue(
-  q: Quelle, paras: readonly OclParagraph[], teileDispositiv: (roh: string) => EntscheidBlock[] | null, ref: string, gliedern: boolean,
+  q: Quelle, paras: readonly OclParagraph[], teileDispositiv: (roh: string) => EntscheidBlock[] | null, ref: string, gliedern: boolean, docket: string,
 ): Quelltreu {
   const sammlung = !!ref;
   const t = teile(q, sammlung);
   if (!t.erwaegungen && !t.ohneBegruendung) {
-    const zusammenfassung = !paras.length && !t.dispositiv && kern(q.zeilen.join('')).length < 2500;
-    return { abschnitte: null, grund: zusammenfassung ? 'nur Zusammenfassung in der Quelle' : 'kein Erwägungsteil erkannt und nicht als Entscheid ohne Begründung belegt' };
+    const zusammenfassung = !t.dispositiv && istZusammenfassung(q, docket, paras);
+    return { abschnitte: null, grund: zusammenfassung ? NUR_ZUSAMMENFASSUNG : 'kein Erwägungsteil erkannt und nicht als Entscheid ohne Begründung belegt' };
   }
   const abschnitte: EntscheidAbschnitt[] = [];
   if (t.vorspann) abschnitte.push({ typ: 'sachverhalt', titel: TITEL_VORSPANN, vollstaendig: true, bloecke: ohneMarken(q.spanne(t.vorspann)) });
@@ -467,8 +481,8 @@ export function quelltreueAbschnitte(
   const volltext = String(det.full_text ?? '');
   const docket = String(det.docket_number ?? '');
   const ref = det.court === 'bge' ? docket.replace(/^(?:BGE|ATF|DTF)\s+/i, '') : '';
-  const erster = baue(new Quelle(volltext, docket, true), paras, teileDispositiv, ref, true);
+  const erster = baue(new Quelle(volltext, docket, true), paras, teileDispositiv, ref, true, docket);
   if (erster.abschnitte || !erster.grund.startsWith('Verlust')) return erster;
-  const zweiter = baue(new Quelle(volltext, docket, false), paras, teileDispositiv, ref, false);
+  const zweiter = baue(new Quelle(volltext, docket, false), paras, teileDispositiv, ref, false, docket);
   return zweiter.abschnitte ? { ...zweiter, seitenBelassen: erster.grund } : erster;
 }

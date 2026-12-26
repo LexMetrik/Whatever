@@ -41,7 +41,7 @@ export function gliederungslage(snap: Pick<EntscheidSnapshot, 'quelle' | 'gliede
 export const abschnittTitel = (a: Pick<EntscheidAbschnitt, 'typ' | 'titel'>): string => a.titel ?? ABSCHNITT_TITEL[a.typ];
 
 /** Hinweis-Wortlaut — EINE Quelle für Leser und prerenderte Seite (§5). */
-export const GLIEDERUNG_UNGEPRUEFT = 'Gliederung maschinell übernommen und noch nicht am Volltext geprüft — Nummern und Abschnitte können vom amtlichen Urteil abweichen. Massgeblich ist das amtliche Urteil.';
+export const GLIEDERUNG_UNGEPRUEFT = 'Text maschinell übernommen und noch nicht am Volltext geprüft — Nummern, Reihenfolge und Vollständigkeit können vom amtlichen Urteil abweichen. Massgeblich ist das amtliche Urteil.';
 /** Wortlaut je Lage; null = die Gliederung ist belegt oder stammt aus der Amtsquelle. */
 export const GLIEDERUNG_HINWEIS: Record<Gliederungslage, string | null> = {
   ungeprueft: GLIEDERUNG_UNGEPRUEFT,

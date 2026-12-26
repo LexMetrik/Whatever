@@ -4,7 +4,7 @@ import { quelltreueAbschnitte } from '../../scripts/normtext/quelltreue';
 import { holeBgeLeitentscheid, holeEntscheidOCL, mappeEntscheidOCL, teileDispositiv, type OclDecision } from '../../scripts/normtext/adapter-entscheide';
 import { aufAuszugZurueck } from '../../scripts/normtext/clir-auszug';
 import { fuehreAdditivZusammen, gerichtOhneErgebnis } from '../../scripts/normtext/entscheide-additiv';
-import { erkenneAusfaelle, erkenneGuardBefunde } from '../../scripts/rechtsprechung/wochenlauf-kern';
+import { erkenneAusfaelle, erkenneGuardBefunde, kantonalAusfall } from '../../scripts/rechtsprechung/wochenlauf-kern';
 
 // Auszüge echter OCL-Antworten (Volltext + /structure, 26.12.2026), auf das Fehlermuster gekürzt.
 type Marken = [string, string][];
@@ -14,6 +14,8 @@ const lauf = (volltext: string, s: Marken, court = '', docket_number = '') => {
   const bl = (typ: string) => r.abschnitte.filter((a) => a.typ === typ).flatMap((a) => a.bloecke);
   return { stand: r.gliederung, erw: bl('erwaegung'), disp: bl('dispositiv'), sv: bl('sachverhalt').map((b) => b.text).join(' '), svTitel: r.abschnitte.find((a) => a.typ === 'sachverhalt')?.titel, grund: r.seitenBelassen ?? '', befunde: r.befunde, entfernt: r.entfernt };
 };
+// Portalkopf der SG-Kurzfassungen (B 2024/120).
+const SG_KOPF = (nr: string) => ['St.Gallen', 'Saint-Gall', 'San Gallo'].map((o) => `${o} Verwaltungsgericht 23.10.2024 ${nr}`).join('\n');
 const ENDE = '\nEs wird erkannt:\n1. Die Beschwerde wird abgewiesen.\n2. Es werden keine Kosten erhoben.';
 
 const FALSCH: { fall: string; q: string; s: Marken; az?: string }[] = [
@@ -148,8 +150,12 @@ describe('Spruchformel, Dispositiv und Urteile ohne Begründung', () => {
     expect([r.stand, r.erw.length, r.disp.length]).toEqual(['ohne-begruendung', 0, 3]);
   });
   it('weder Erwägungsteil noch Vermerk ⇒ nicht aufgenommen, mit Grund', () => {
-    const r = lauf('St.Gallen Verwaltungsgericht 23.10.2024 B 2024/120\nDas Verwaltungsgericht weist die Beschwerde ab.', []);
-    expect(r).toMatchObject({ stand: 'nicht aufgenommen', grund: 'nur Zusammenfassung in der Quelle' });
+    const sg = (text: string, s: Marken = []) => lauf(`${SG_KOPF('B 2024/120')}\n${text}`, s, 'sg_gerichte', 'B 2024/120').grund;
+    expect(sg('Das Verwaltungsgericht weist die Beschwerde ab.')).toBe('nur Zusammenfassung in der Quelle');
+    // Eng: ohne Portalkopf, mit Erwägungs-Absätzen oder als langer Text ist es keine Zusammenfassung.
+    expect(lauf('Das Verwaltungsgericht weist die Beschwerde ab.', [], 'sg_gerichte', 'B 2024/120').grund).toContain('kein Erwägungsteil');
+    expect(sg('Das Verwaltungsgericht weist die Beschwerde ab.', [['1', 'Text.']])).toContain('kein Erwägungsteil');
+    expect(sg('Der Kläger hat Anspruch auf Ersatz, weil der Vertrag verletzt ist. '.repeat(40))).toContain('kein Erwägungsteil');
     expect(lauf(`Urteil\nParteien\n${'Der Kläger hat Anspruch auf Ersatz, weil der Vertrag verletzt ist. '.repeat(60)}`, []).grund).toContain('kein Erwägungsteil');
   });
 });
@@ -295,7 +301,7 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     expect(mappeEntscheidOCL(det(''), { erwaegungen_paragraphs: [{ e_number: '1', text: 'Text.' }] }, '2026-01-01')!.gliederung).toBeUndefined();
   });
   it('holeEntscheidOCL meldet das nicht aufgenommene Urteil; der Wochenlauf-Bericht erkennt die Zeile', async () => {
-    vi.stubGlobal('fetch', async (u: string) => new Response(JSON.stringify(u.includes('/decisions/') ? det('Nur eine Zusammenfassung.') : {}), { status: 200 }));
+    vi.stubGlobal('fetch', async (u: string) => new Response(JSON.stringify(u.includes('/decisions/') ? { ...det(`${SG_KOPF('5A_1/2025')}\nNur eine Zusammenfassung.`) } : {}), { status: 200 }));
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const gemeldet: string[] = [];
     expect(await holeEntscheidOCL('bger_1', '2026-01-01', { nichtQuelltreu: (z) => gemeldet.push(z.nummer) })).toBeNull();
@@ -329,14 +335,30 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     expect(erkenneGuardBefunde(log[0])).toHaveLength(1);
     expect(erkenneAusfaelle(log[0])).toEqual([]);
   });
-  it('Total-Durchfall eines Gerichts ist ein Ausfall und zählt nicht als geholt (M3)', () => {
-    const zeile = `[kanton] zh_obergericht: übersprungen — ${gerichtOhneErgebnis(24, 24)}`;
-    expect(erkenneAusfaelle(zeile)).toEqual(['[kanton] zh_obergericht: übersprungen — AUSFALL: 24 IDs, keines aufgenommen, 24 nicht quelltreu abbildbar']);
-    expect(gerichtOhneErgebnis(24, 0)).toBe('24 IDs, aber 0 Details geholt');
+  const faelle = (grund: string, n: number) => Array.from({ length: n }, (_x, i) => ({ decisionId: `id_${i}`, court: 'c', nummer: `B 2025/${i + 1}`, grund }));
+  const LANG = 'kein Erwägungsteil erkannt und nicht als Entscheid ohne Begründung belegt';
+  it('Total-Durchfall eines Gerichts ist ein Ausfall, auch gemischt mit Zusammenfassungen (M3)', () => {
+    for (const d of [faelle(LANG, 24), [...faelle('nur Zusammenfassung in der Quelle', 23), ...faelle(LANG, 1)]]) {
+      const e = gerichtOhneErgebnis('kanton', 'zh_obergericht', 24, d);
+      expect(e.ausfall).toBe('zh_obergericht (AUSFALL: 24 IDs, keines aufgenommen, 24 nicht quelltreu abbildbar)');
+      expect(erkenneAusfaelle(e.zeilen.join('\n'))).toEqual(['[kanton] zh_obergericht: übersprungen — AUSFALL: 24 IDs, keines aufgenommen, 24 nicht quelltreu abbildbar']);
+    }
+    const leer = gerichtOhneErgebnis('eidg', 'bvger', 20, []);
+    expect([leer.zeilen, leer.ausfall]).toEqual([['[eidg] bvger: übersprungen — 20 IDs, aber 0 Details geholt'], 'bvger (0 Details)']);
     expect(fuehreAdditivZusammen([], [{ name: 'kantonale', angefordert: 5, geholt: 0, neu: [] }]).abbruch).toContain('Korpus unberührt');
+  });
+  it('SG-Woche nur mit Zusammenfassungen: kein Ausfall, aber mit Zahl und Aktenzeichen im Bericht', () => {
+    const e = gerichtOhneErgebnis('kanton', 'sg_gerichte', 3, faelle('nur Zusammenfassung in der Quelle', 2), 1);
+    const log = e.zeilen.join('\n');
+    expect([e.ausfall, erkenneAusfaelle(log), kantonalAusfall(true, ['sg_gerichte'], log)]).toEqual([null, [], []]);
+    expect(erkenneGuardBefunde(log).map((g) => g.zeile)).toEqual(['[quelltreue] sg_gerichte: alle 2 geholten Entscheide sind in der Quelle nur Zusammenfassungen, kein Urteil aufgenommen: B 2025/1, B 2025/2']);
+    // Blieb die Mehrheit der IDs ohne Antwort, ist die Quelle ausgefallen.
+    expect(gerichtOhneErgebnis('kanton', 'sg_gerichte', 24, faelle('nur Zusammenfassung in der Quelle', 2)).ausfall).toContain('AUSFALL');
+  });
+  it('der Generator verwendet genau diese Regel in beiden Zweigen', () => {
     const generator = readFileSync('scripts/normtext-entscheide.ts', 'utf8');
-    expect(generator.match(/if \(!ok\.length\) \{\n\s+const grund = gerichtOhneErgebnis\(ids\.length, nichtTreu\);/g)).toHaveLength(2);
-    expect(generator.match(/nichtQuelltreu: \(\) => \{ nichtTreu\+\+; \}/g)).toHaveLength(2);
-    expect(generator).not.toContain('geholt += nichtTreu');
+    expect(generator.match(/if \(!ok\.length\) \{\n\s+const e = gerichtOhneErgebnis\(/g)).toHaveLength(2);
+    expect(generator.match(/if \(e\.ausfall\) uebersprungen\.push\(e\.ausfall\); else geholt \+= nichtTreu\.length;/g)).toHaveLength(2);
+    expect(generator.match(/nichtQuelltreu: \(z\) => nichtTreu\.push\(z\)/g)).toHaveLength(2);
   });
 });
