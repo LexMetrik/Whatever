@@ -229,7 +229,7 @@ describe('E4-B01 Nachzug · Strahl = Liste bei gespeicherter Kantonwahl', () => 
   it('ein Kanton ohne Kante im Erlass schneidet nichts — gleich viel wie ohne Kantonwahl', () => {
     const kopf = (kanton: string, status: BezugStatus, datum: string) => ({
       zitierung: '', regesteKurz: null, datum,
-      facetten: { quelltyp: 'entscheid' as const, ebene: kanton === 'CH' ? 'bund' as const : 'kanton' as const, kanton, gericht: 'x', status },
+      facetten: { quelltyp: 'rechtsprechung' as const, ebene: kanton === 'CH' ? 'bund' as const : 'kanton' as const, kanton, gericht: 'x', status },
     });
     const s: BezugsShard = {
       erzeugt: '2026-01-01', erlass: 'X', erlassEbene: 'bund',
