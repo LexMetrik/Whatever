@@ -230,7 +230,7 @@ export function EntscheidBody({ abschnitte, zitierung, bgeReferenz, quarantaene,
       <section id={abschnittAnker(a.typ)} className="scroll-mt-[7rem] space-y-3">
         <h2 className="lc-overline text-brass-700">{ABSCHNITT_TITEL[a.typ]}</h2>
         {a.typ === hinweisVor && !zitierbar && (
-          <p className="lc-notice-warn text-body-s" data-gliederung={gliederung}>
+          <p className="lc-notice-warn text-body-s max-w-reading-s" data-gliederung={gliederung}>
             {GLIEDERUNG_UNGEPRUEFT}
             {amtlicheUrl && <>{' '}<QuellLink href={amtlicheUrl} /></>}
           </p>
