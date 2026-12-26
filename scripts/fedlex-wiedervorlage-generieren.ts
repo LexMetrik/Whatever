@@ -383,6 +383,7 @@ export async function erhebeLauf(
     throw new Error(
       `Kanonik-Auflösung (isExemplifiedBy) nicht möglich (${e instanceof Error ? e.message : e}).\n` +
         'Ohne sie liesse sich nicht entscheiden, welche Erlasse einen Frische-Chip verdienen — Abbruch statt Rateschluss.',
+      { cause: e },
     );
   }
   for (const p of vollPins) {
