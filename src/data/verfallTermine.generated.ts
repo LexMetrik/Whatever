@@ -57,14 +57,6 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "rhythmus": "einmalig — Snapshot ersetzen/entfernen (§7/§8), Nachfolge prüfen"
   },
   {
-    "label": "Betreibungsämter-Stammdaten 26 Kt. (130 Kreis-Ämter in 13 Kt. + 10 Einheitsämter, Gemeinde-Karten 11 Kt.)",
-    "datum": "2027-01-01",
-    "quelle": "Tabelle",
-    "fundstelle": "`src/data/betreibungsaemter.ts` + `src/data/betreibung/aemterKantone.json` ↔ `behoerden/betreibungskreise-kantone.md` — VERDRAHTET 7.6.2026 (Etappen 1–3)",
-    "wert": "Extraktion + adversariale Stichproben 7.6.2026; gemeindescharf: ZH/FR/SO/AR/GR/TG/TI/VD/ZG/UR/SZ. Verzeichnis-Link (keine belastbare Liste, §8): LU (gerichte.lu.ch→Verbands-Plattform, Fusionen) · AG (~14/19 Kreise, Verbands-URL tot) · SG (Negativbefund: kein amtl. Verzeichnis) · ZG-PDF Stand 2/2023 (jüngste amtl. Gesamtliste) · BE: «Avenir Berne romande» (Moutier 1.1.2026 → Jura/Biel-Umzüge bis ~2029)",
-    "rhythmus": "jährlich; ZH bei Kreis-Reorganisation KOMPLETT neu; ZG-PDF + AG/LU bei amtlicher Gesamtliste nachziehen"
-  },
-  {
     "label": "Emissionsabgabe (1 %, Freibetrag CHF 1 Mio.)",
     "datum": "2027-01-01",
     "quelle": "Tabelle",
@@ -577,12 +569,12 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "rhythmus": "einmalig: Sätze, Stand und Hinweise umstellen"
   },
   {
-    "label": "ZH-Betreibungskreis-Reorganisation (56 → 34 oder 18 Kreise)",
-    "datum": "2027-01-01",
+    "label": "Betreibungsämter-Stammdaten 26 Kt. (Kreis-Ämter in 13 Kt. + 10 Einheitsämter, Gemeinde-Karten 11 Kt.)",
+    "datum": "2027-01-15",
     "quelle": "Tabelle",
-    "fundstelle": "nur Dossier (`behoerden/betreibungskreise-kantone.md`) — nicht verdrahtet",
-    "wert": "RR-Beschluss/Vernehmlassung 5.11.2025, NOCH NICHT in Kraft; aktuell massgeblich: Ämterliste Betreibungsinspektorat",
-    "rhythmus": "halbjährlich bis Inkrafttreten; danach Ämterliste + ZH-Zuordnung komplett neu erfassen"
+    "fundstelle": "`src/data/betreibungsaemter.ts` + `src/data/betreibung/aemterKantone.json` ↔ `behoerden/betreibungskreise-kantone.md` — VERDRAHTET 7.6.2026 (Etappen 1–3)",
+    "wert": "ZH nachgeführt 26.12.2026 (PR #1510, Kreis Sihltal in Thalwil aufgegangen): danach 136 Kreis-Ämter, davor 137 (aus den Daten gezählt). Offen: Gemeindefusionen VD per 1.1.2027 (La Vallée de Joux, Mathod-Suscévaz). Extraktion + adversariale Stichproben 7.6.2026; gemeindescharf: ZH/FR/SO/AR/GR/TG/TI/VD/ZG/UR/SZ. Verzeichnis-Link (keine belastbare Liste, §8): LU (gerichte.lu.ch→Verbands-Plattform, Fusionen) · AG (~14/19 Kreise, Verbands-URL tot) · SG (Negativbefund: kein amtl. Verzeichnis) · ZG-PDF Stand 2/2023 (jüngste amtl. Gesamtliste) · BE: «Avenir Berne romande» (Moutier 1.1.2026 → Jura/Biel-Umzüge bis ~2029)",
+    "rhythmus": "jährlich; ZH bei Kreis-Reorganisation KOMPLETT neu; ZG-PDF + AG/LU bei amtlicher Gesamtliste nachziehen"
   },
   {
     "label": "Formularpflicht-Kantone (Mietzins)",
@@ -679,6 +671,14 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "fundstelle": "`scripts/fedlex-cache.sh` (OR)",
     "wert": "gepinnt 1.10.2026",
     "rhythmus": "einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7)"
+  },
+  {
+    "label": "ZH-Betreibungskreis-Reorganisation (Verringerung der Kreise)",
+    "datum": "2027-07-01",
+    "quelle": "Tabelle",
+    "fundstelle": "`src/data/betreibungsaemter.ts` (ZH-Hinweis) ↔ `behoerden/betreibungskreise-kantone.md`",
+    "wert": "Varianten 34/18 verworfen (RRB 906/2026 vom 2.9.2026, https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2026/906/RRB-2026-0906.pdf), neuer Vorschlag des Obergerichts offen, kein Termin; massgeblich: Ämterliste Betreibungsinspektorat",
+    "rhythmus": "halbjährlich bis Inkrafttreten; danach Ämterliste + ZH-Zuordnung komplett neu erfassen"
   },
   {
     "label": "PAT `AUTOMERGE_TOKEN` (GitHub-Secret der Bot-PRs; Fine-grained Token `lexmetrik-automerge-2026-09`)",
