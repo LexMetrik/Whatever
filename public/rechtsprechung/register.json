@@ -43,30 +43,6 @@
       ]
     },
     {
-      "key": "gr_gerichte_ZR12026170",
-      "gericht": "gr_gerichte",
-      "gerichtName": "Obergericht GR",
-      "gerichtstyp": "kantonal",
-      "kanton": "GR",
-      "nummer": "ZR1 26 170",
-      "bgeReferenz": null,
-      "datum": "2026-10-30",
-      "zitierung": "Obergericht GR ZR1 26 170 vom 30.10.2026",
-      "leitcharakter": "routine",
-      "regesteVorhanden": false,
-      "regesteKurz": null,
-      "sachgebiet": "privat",
-      "sprache": "de",
-      "normKeys": [
-        "ZGB"
-      ],
-      "bestand": "snapshot",
-      "kuratierung": "maschinell",
-      "datei": "kanton/GR/gr_gerichte/ZR12026170.json",
-      "quelle": "opencaselaw",
-      "quelleUrl": "https://entscheidsuche.gr.ch/?dec=c9abcac0c5f54b1aa95a4b34c7a30a57&index=OG&locale=de"
-    },
-    {
       "key": "bvger_E_5313_2022",
       "gericht": "bvger",
       "gerichtName": "Bundesverwaltungsgericht",
@@ -343,43 +319,6 @@
       "quelleUrl": "https://entscheidsuche.gr.ch/?dec=90235cfde38240a180ca2f3e56445afc&index=OG&locale=de"
     },
     {
-      "key": "bvger_C_4806_2026",
-      "gericht": "bvger",
-      "gerichtName": "Bundesverwaltungsgericht",
-      "gerichtstyp": "bundesverwaltungsgericht",
-      "kanton": "CH",
-      "nummer": "C-4806/2026",
-      "bgeReferenz": null,
-      "datum": "2026-10-22",
-      "zitierung": "BVGer C-4806/2026 vom 22. Oktober 2026",
-      "leitcharakter": "routine",
-      "regesteVorhanden": true,
-      "regesteKurz": "Zwangsanschluss an die Auffangeinrichtung",
-      "sachgebiet": "sozialversicherung",
-      "sprache": "de",
-      "normKeys": [
-        "BGG",
-        "BVG",
-        "VGG",
-        "VWVG"
-      ],
-      "bestand": "snapshot",
-      "kuratierung": "maschinell",
-      "datei": "bund/bvger/C_4806_2026.json",
-      "quelle": "opencaselaw",
-      "quelleUrl": "https://bvger.weblaw.ch/cache?id=1c77a702-ba4e-4964-afa5-6dc02b8b0988&guiLanguage=de",
-      "richter": [
-        {
-          "s": "egli-philipp",
-          "r": "vorsitz"
-        },
-        {
-          "s": "meier-andrea",
-          "r": "gerichtsschreiber"
-        }
-      ]
-    },
-    {
       "key": "bvger_E_5533_2025",
       "gericht": "bvger",
       "gerichtName": "Bundesverwaltungsgericht",
@@ -419,84 +358,6 @@
         },
         {
           "s": "breitenmoser-irene",
-          "r": "gerichtsschreiber"
-        }
-      ]
-    },
-    {
-      "key": "bvger_E_7454_2026",
-      "gericht": "bvger",
-      "gerichtName": "Bundesverwaltungsgericht",
-      "gerichtstyp": "bundesverwaltungsgericht",
-      "kanton": "CH",
-      "nummer": "E-7454/2026",
-      "bgeReferenz": null,
-      "datum": "2026-10-22",
-      "zitierung": "BVGer E-7454/2026 vom 22. Oktober 2026",
-      "leitcharakter": "routine",
-      "regesteVorhanden": true,
-      "regesteKurz": "Asyl und Wegweisung (Mehrfachgesuch/Wiedererwägung)",
-      "sachgebiet": "oeffentlich",
-      "sprache": "de",
-      "normKeys": [
-        "ASYLG",
-        "BV",
-        "VGG",
-        "VWVG"
-      ],
-      "bestand": "snapshot",
-      "kuratierung": "maschinell",
-      "datei": "bund/bvger/E_7454_2026.json",
-      "quelle": "opencaselaw",
-      "quelleUrl": "https://bvger.weblaw.ch/cache?id=31ae3d82-1bdf-4b14-bde7-248b2f0f4cc4&guiLanguage=de",
-      "richter": [
-        {
-          "s": "balmelli-barbara",
-          "r": "vorsitz"
-        },
-        {
-          "s": "scherrer-banziger-jeannine",
-          "r": "mitglied"
-        },
-        {
-          "s": "gloor-olivier",
-          "r": "gerichtsschreiber"
-        }
-      ]
-    },
-    {
-      "key": "bvger_C_3212_2026",
-      "gericht": "bvger",
-      "gerichtName": "Bundesverwaltungsgericht",
-      "gerichtstyp": "bundesverwaltungsgericht",
-      "kanton": "CH",
-      "nummer": "C-3212/2026",
-      "bgeReferenz": null,
-      "datum": "2026-10-21",
-      "zitierung": "BVGer C-3212/2026 vom 21. Oktober 2026",
-      "leitcharakter": "routine",
-      "regesteVorhanden": true,
-      "regesteKurz": "Befreiung Versicherungspflicht",
-      "sachgebiet": "sozialversicherung",
-      "sprache": "de",
-      "normKeys": [
-        "BGG",
-        "KVG",
-        "VGG",
-        "VWVG"
-      ],
-      "bestand": "snapshot",
-      "kuratierung": "maschinell",
-      "datei": "bund/bvger/C_3212_2026.json",
-      "quelle": "opencaselaw",
-      "quelleUrl": "https://bvger.weblaw.ch/cache?id=a73b61bc-ec4e-4515-a403-bffd723eda5c&guiLanguage=de",
-      "richter": [
-        {
-          "s": "egli-philipp",
-          "r": "vorsitz"
-        },
-        {
-          "s": "meier-andrea",
           "r": "gerichtsschreiber"
         }
       ]
@@ -658,47 +519,6 @@
         },
         {
           "s": "peerdeman-flurina",
-          "r": "gerichtsschreiber"
-        }
-      ]
-    },
-    {
-      "key": "bvger_E_4570_2026",
-      "gericht": "bvger",
-      "gerichtName": "Bundesverwaltungsgericht",
-      "gerichtstyp": "bundesverwaltungsgericht",
-      "kanton": "CH",
-      "nummer": "E-4570/2026",
-      "bgeReferenz": null,
-      "datum": "2026-10-15",
-      "zitierung": "BVGer E-4570/2026 vom 15. Oktober 2026",
-      "leitcharakter": "routine",
-      "regesteVorhanden": true,
-      "regesteKurz": "Asile et renvoi",
-      "sachgebiet": "oeffentlich",
-      "sprache": "fr",
-      "normKeys": [
-        "ASYLG",
-        "EMRK",
-        "VGG",
-        "VWVG"
-      ],
-      "bestand": "snapshot",
-      "kuratierung": "maschinell",
-      "datei": "bund/bvger/E_4570_2026.json",
-      "quelle": "opencaselaw",
-      "quelleUrl": "https://bvger.weblaw.ch/cache?id=8cb2ccf2-70c4-4c06-8e80-f75821a7ea59&guiLanguage=fr",
-      "richter": [
-        {
-          "s": "daveni-deborah",
-          "r": "vorsitz"
-        },
-        {
-          "s": "tornare-villanueva-chrystel",
-          "r": "mitglied"
-        },
-        {
-          "s": "stevanin-alessandra",
           "r": "gerichtsschreiber"
         }
       ]
@@ -1489,31 +1309,6 @@
       ]
     },
     {
-      "key": "be_verwaltungsgericht_2002025261",
-      "gericht": "be_verwaltungsgericht",
-      "gerichtName": "Verwaltungsgericht BE",
-      "gerichtstyp": "kantonal",
-      "kanton": "BE",
-      "nummer": "200 2025 261",
-      "bgeReferenz": null,
-      "datum": "2026-10-07",
-      "zitierung": "Verwaltungsgericht BE 200 2025 261 vom 07.10.2026",
-      "leitcharakter": "routine",
-      "regesteVorhanden": false,
-      "regesteKurz": null,
-      "sachgebiet": "sozialversicherung",
-      "sprache": "de",
-      "normKeys": [
-        "ATSG",
-        "UVG"
-      ],
-      "bestand": "snapshot",
-      "kuratierung": "maschinell",
-      "datei": "kanton/BE/be_verwaltungsgericht/2002025261.json",
-      "quelle": "opencaselaw",
-      "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2025_261_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad297226f502bdba528d14f2bde2d7dfa5f14e894a1d9ff04602fd21858779d20a0ccfae9d90dfad806954da79e9fe2a8f1?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad297226f502bdba528d14f2bde2d7dfa5f14e894a1d9ff04602fd21858779d20a0ccfae9d90dfad806954da79e9fe2a8f1&pathIsEncrypted=1&dossiernummer=200_2025_261"
-    },
-    {
       "key": "gr_gerichte_SR2202641",
       "gericht": "gr_gerichte",
       "gerichtName": "Obergericht GR",
@@ -1565,32 +1360,6 @@
       "datei": "kanton/BE/be_verwaltungsgericht/100202665.json",
       "quelle": "opencaselaw",
       "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/100_2026_65_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2ee73de18325d592cddd1cca617c0cb65aa29395fe82e1238f796dbed9af91445ee0105e5968c7501affaf398b4d9f591?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2ee73de18325d592cddd1cca617c0cb65aa29395fe82e1238f796dbed9af91445ee0105e5968c7501affaf398b4d9f591&pathIsEncrypted=1&dossiernummer=100_2026_65"
-    },
-    {
-      "key": "be_verwaltungsgericht_2002025173",
-      "gericht": "be_verwaltungsgericht",
-      "gerichtName": "Verwaltungsgericht BE",
-      "gerichtstyp": "kantonal",
-      "kanton": "BE",
-      "nummer": "200 2025 173",
-      "bgeReferenz": null,
-      "datum": "2026-10-06",
-      "zitierung": "Verwaltungsgericht BE 200 2025 173 vom 06.10.2026",
-      "leitcharakter": "routine",
-      "regesteVorhanden": false,
-      "regesteKurz": null,
-      "sachgebiet": "sozialversicherung",
-      "sprache": "de",
-      "normKeys": [
-        "ATSG",
-        "IVG",
-        "IVV"
-      ],
-      "bestand": "snapshot",
-      "kuratierung": "maschinell",
-      "datei": "kanton/BE/be_verwaltungsgericht/2002025173.json",
-      "quelle": "opencaselaw",
-      "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2025_173_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2f26d714c6fe3456dd2dc9560ca7a106be2cadf8aaf228314734f9c04c60da6dd687da8783345693809211873b3604c80?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2f26d714c6fe3456dd2dc9560ca7a106be2cadf8aaf228314734f9c04c60da6dd687da8783345693809211873b3604c80&pathIsEncrypted=1&dossiernummer=200_2025_173"
     },
     {
       "key": "be_verwaltungsgericht_200202529",
@@ -1729,42 +1498,6 @@
       ]
     },
     {
-      "key": "bstger_SK_2025_11",
-      "gericht": "bstger",
-      "gerichtName": "Bundesstrafgericht",
-      "gerichtstyp": "bundesstrafgericht",
-      "kanton": "CH",
-      "nummer": "SK.2025.11",
-      "bgeReferenz": null,
-      "datum": "2026-10-01",
-      "zitierung": "BStGer SK.2025.11 vom 1. Oktober 2026",
-      "leitcharakter": "routine",
-      "regesteVorhanden": true,
-      "regesteKurz": "Abschreibung des Verfahrens (Art. 10 Abs. 4 VStrR analog)",
-      "sachgebiet": "straf",
-      "sprache": "de",
-      "normKeys": [
-        "STBOG",
-        "STPO",
-        "VSTRR"
-      ],
-      "bestand": "snapshot",
-      "kuratierung": "maschinell",
-      "datei": "bund/bstger/SK_2025_11.json",
-      "quelle": "opencaselaw",
-      "quelleUrl": "https://bstger.weblaw.ch/api/getDocumentContent/26628af0-4dd3-3170-ba5f-61aa9c601faf",
-      "richter": [
-        {
-          "s": "demont-maric",
-          "r": "vorsitz"
-        },
-        {
-          "s": "seydel-annina",
-          "r": "gerichtsschreiber"
-        }
-      ]
-    },
-    {
       "key": "bs_appellationsgericht_AUS.2026.80",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -1868,28 +1601,6 @@
       "datei": "kanton/BE/be_verwaltungsgericht/2002025853.json",
       "quelle": "opencaselaw",
       "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2025_853_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad25ea4796d0af6176384cb850af479035af8c69e0fbe73f3d9302bc1279a7260f025ec6d0ec04a0ab19e09fe182ebb3095?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad25ea4796d0af6176384cb850af479035af8c69e0fbe73f3d9302bc1279a7260f025ec6d0ec04a0ab19e09fe182ebb3095&pathIsEncrypted=1&dossiernummer=200_2025_853"
-    },
-    {
-      "key": "be_verwaltungsgericht_2002026762",
-      "gericht": "be_verwaltungsgericht",
-      "gerichtName": "Verwaltungsgericht BE",
-      "gerichtstyp": "kantonal",
-      "kanton": "BE",
-      "nummer": "200 2026 762",
-      "bgeReferenz": null,
-      "datum": "2026-09-30",
-      "zitierung": "Verwaltungsgericht BE 200 2026 762 vom 30.09.2026",
-      "leitcharakter": "routine",
-      "regesteVorhanden": false,
-      "regesteKurz": null,
-      "sachgebiet": "oeffentlich",
-      "sprache": "de",
-      "normKeys": [],
-      "bestand": "snapshot",
-      "kuratierung": "maschinell",
-      "datei": "kanton/BE/be_verwaltungsgericht/2002026762.json",
-      "quelle": "opencaselaw",
-      "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2026_762_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2ac80aab5d00efbdbcade76af4494abbb36ce702e095f068e46fcb63a64b0e0b5c2576bb1101b2a5f84f7d01961ab8310?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2ac80aab5d00efbdbcade76af4494abbb36ce702e095f068e46fcb63a64b0e0b5c2576bb1101b2a5f84f7d01961ab8310&pathIsEncrypted=1&dossiernummer=200_2026_762"
     },
     {
       "key": "be_verwaltungsgericht_2002025520",

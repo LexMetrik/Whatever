@@ -176,18 +176,18 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
     "LugÜ",
     "HZÜ"
   ],
-  "rechtsprechungVolltext": 5564,
+  "rechtsprechungVolltext": 5555,
   "rechtsprechungVollurteilVerweise": 1333,
   "rechtsprechungSachgebiete": [
     {
       "id": "privat",
       "label": "Privatrecht",
-      "anzahl": 1106
+      "anzahl": 1105
     },
     {
       "id": "straf",
       "label": "Strafrecht",
-      "anzahl": 1515
+      "anzahl": 1514
     },
     {
       "id": "prozess",
@@ -197,7 +197,7 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
     {
       "id": "oeffentlich",
       "label": "Öffentliches Recht",
-      "anzahl": 1497
+      "anzahl": 1494
     },
     {
       "id": "steuern",
@@ -207,7 +207,7 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
     {
       "id": "sozialversicherung",
       "label": "Sozialversicherung",
-      "anzahl": 1226
+      "anzahl": 1222
     }
   ],
   "rechtsprechungLeitentscheide": 1340,

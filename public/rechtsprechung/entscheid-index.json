@@ -25,15 +25,6 @@
       ]
     },
     {
-      "key": "gr_gerichte_ZR12026170",
-      "nummer": "ZR1 26 170",
-      "bgeReferenz": null,
-      "datum": "2026-10-30",
-      "zitierung": "Obergericht GR ZR1 26 170 vom 30.10.2026",
-      "leitcharakter": "routine",
-      "datei": "kanton/GR/gr_gerichte/ZR12026170.json"
-    },
-    {
       "key": "bvger_E_5313_2022",
       "nummer": "E-5313/2022",
       "bgeReferenz": null,
@@ -174,25 +165,6 @@
       "datei": "kanton/GR/gr_gerichte/VR3202663.json"
     },
     {
-      "key": "bvger_C_4806_2026",
-      "nummer": "C-4806/2026",
-      "bgeReferenz": null,
-      "datum": "2026-10-22",
-      "zitierung": "BVGer C-4806/2026 vom 22. Oktober 2026",
-      "leitcharakter": "routine",
-      "datei": "bund/bvger/C_4806_2026.json",
-      "richter": [
-        {
-          "s": "egli-philipp",
-          "r": "vorsitz"
-        },
-        {
-          "s": "meier-andrea",
-          "r": "gerichtsschreiber"
-        }
-      ]
-    },
-    {
       "key": "bvger_E_5533_2025",
       "nummer": "E-5533/2025",
       "bgeReferenz": null,
@@ -211,48 +183,6 @@
         },
         {
           "s": "breitenmoser-irene",
-          "r": "gerichtsschreiber"
-        }
-      ]
-    },
-    {
-      "key": "bvger_E_7454_2026",
-      "nummer": "E-7454/2026",
-      "bgeReferenz": null,
-      "datum": "2026-10-22",
-      "zitierung": "BVGer E-7454/2026 vom 22. Oktober 2026",
-      "leitcharakter": "routine",
-      "datei": "bund/bvger/E_7454_2026.json",
-      "richter": [
-        {
-          "s": "balmelli-barbara",
-          "r": "vorsitz"
-        },
-        {
-          "s": "scherrer-banziger-jeannine",
-          "r": "mitglied"
-        },
-        {
-          "s": "gloor-olivier",
-          "r": "gerichtsschreiber"
-        }
-      ]
-    },
-    {
-      "key": "bvger_C_3212_2026",
-      "nummer": "C-3212/2026",
-      "bgeReferenz": null,
-      "datum": "2026-10-21",
-      "zitierung": "BVGer C-3212/2026 vom 21. Oktober 2026",
-      "leitcharakter": "routine",
-      "datei": "bund/bvger/C_3212_2026.json",
-      "richter": [
-        {
-          "s": "egli-philipp",
-          "r": "vorsitz"
-        },
-        {
-          "s": "meier-andrea",
           "r": "gerichtsschreiber"
         }
       ]
@@ -339,29 +269,6 @@
         },
         {
           "s": "peerdeman-flurina",
-          "r": "gerichtsschreiber"
-        }
-      ]
-    },
-    {
-      "key": "bvger_E_4570_2026",
-      "nummer": "E-4570/2026",
-      "bgeReferenz": null,
-      "datum": "2026-10-15",
-      "zitierung": "BVGer E-4570/2026 vom 15. Oktober 2026",
-      "leitcharakter": "routine",
-      "datei": "bund/bvger/E_4570_2026.json",
-      "richter": [
-        {
-          "s": "daveni-deborah",
-          "r": "vorsitz"
-        },
-        {
-          "s": "tornare-villanueva-chrystel",
-          "r": "mitglied"
-        },
-        {
-          "s": "stevanin-alessandra",
           "r": "gerichtsschreiber"
         }
       ]
@@ -746,15 +653,6 @@
       ]
     },
     {
-      "key": "be_verwaltungsgericht_2002025261",
-      "nummer": "200 2025 261",
-      "bgeReferenz": null,
-      "datum": "2026-10-07",
-      "zitierung": "Verwaltungsgericht BE 200 2025 261 vom 07.10.2026",
-      "leitcharakter": "routine",
-      "datei": "kanton/BE/be_verwaltungsgericht/2002025261.json"
-    },
-    {
       "key": "gr_gerichte_SR2202641",
       "nummer": "SR2 26 41",
       "bgeReferenz": null,
@@ -771,15 +669,6 @@
       "zitierung": "Verwaltungsgericht BE 100 2026 65 vom 06.10.2026",
       "leitcharakter": "routine",
       "datei": "kanton/BE/be_verwaltungsgericht/100202665.json"
-    },
-    {
-      "key": "be_verwaltungsgericht_2002025173",
-      "nummer": "200 2025 173",
-      "bgeReferenz": null,
-      "datum": "2026-10-06",
-      "zitierung": "Verwaltungsgericht BE 200 2025 173 vom 06.10.2026",
-      "leitcharakter": "routine",
-      "datei": "kanton/BE/be_verwaltungsgericht/2002025173.json"
     },
     {
       "key": "be_verwaltungsgericht_200202529",
@@ -833,25 +722,6 @@
       ]
     },
     {
-      "key": "bstger_SK_2025_11",
-      "nummer": "SK.2025.11",
-      "bgeReferenz": null,
-      "datum": "2026-10-01",
-      "zitierung": "BStGer SK.2025.11 vom 1. Oktober 2026",
-      "leitcharakter": "routine",
-      "datei": "bund/bstger/SK_2025_11.json",
-      "richter": [
-        {
-          "s": "demont-maric",
-          "r": "vorsitz"
-        },
-        {
-          "s": "seydel-annina",
-          "r": "gerichtsschreiber"
-        }
-      ]
-    },
-    {
       "key": "bs_appellationsgericht_AUS.2026.80",
       "nummer": "AUS.2026.80",
       "bgeReferenz": null,
@@ -901,15 +771,6 @@
       "zitierung": "Verwaltungsgericht BE 200 2025 853 vom 30.09.2026",
       "leitcharakter": "routine",
       "datei": "kanton/BE/be_verwaltungsgericht/2002025853.json"
-    },
-    {
-      "key": "be_verwaltungsgericht_2002026762",
-      "nummer": "200 2026 762",
-      "bgeReferenz": null,
-      "datum": "2026-09-30",
-      "zitierung": "Verwaltungsgericht BE 200 2026 762 vom 30.09.2026",
-      "leitcharakter": "routine",
-      "datei": "kanton/BE/be_verwaltungsgericht/2002026762.json"
     },
     {
       "key": "be_verwaltungsgericht_2002025520",

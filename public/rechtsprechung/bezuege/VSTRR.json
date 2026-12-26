@@ -34,7 +34,6 @@
 "bstger_BE_2026_26":{"zitierung":"BStGer BE.2026.26 vom 7. Oktober 2026","regesteKurz":"Entsiegelung (Art. 50 Abs. 3 VStrR)","datum":"2026-10-07","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bstger","status":"eidg"}},
 "bstger_BV_2026_10":{"zitierung":"BStGer BV.2026.10-11 vom 21. August 2026","regesteKurz":"Sequestro (art. 46 DPA)","datum":"2026-08-21","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bstger","status":"eidg"}},
 "bstger_BV_2026_12":{"zitierung":"BStGer BV.2026.12 vom 30. September 2026","regesteKurz":"Revisione (art. 88 DPA)","datum":"2026-09-30","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bstger","status":"eidg"}},
-"bstger_SK_2025_11":{"zitierung":"BStGer SK.2025.11 vom 1. Oktober 2026","regesteKurz":"Abschreibung des Verfahrens (Art. 10 Abs. 4 VStrR analog)","datum":"2026-10-01","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bstger","status":"eidg"}},
 "bstger_SK_2026_22":{"zitierung":"BStGer SK.2026.22 vom 31. August 2026","regesteKurz":"Exercice d'une activité d'assurance sans autorisation de la FINMA (art. 44 LFINMA, en lien avec l'art. 3 al. 1 LSA)","datum":"2026-08-31","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bstger","status":"eidg"}},
 "bvger_A_1724_2026":{"zitierung":"BVGer A-1724/2026 vom 16. September 2026","regesteKurz":"Amtshilfe","datum":"2026-09-16","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bvger","status":"eidg"}}
 },
@@ -45,7 +44,6 @@
 "6":[{"key":"bs_appellationsgericht_BES.2024.91","gewicht":null}],
 "8":[{"key":"bge_149_IV_395","gewicht":0},{"key":"bge_148_IV_96","gewicht":1}],
 "9":[{"key":"bge_148_IV_96","gewicht":0}],
-"10":[{"key":"bstger_SK_2025_11","gewicht":null}],
 "11":[{"key":"bge_150_II_177","gewicht":0},{"key":"bge_148_II_106","gewicht":0},{"key":"bge_150_IV_57__voll","gewicht":0,"erwaegungen":["E. 1.2.3"]},{"key":"bge_148_IV_96__voll","gewicht":0,"erwaegungen":["E. 3.4"]},{"key":"bs_appellationsgericht_SB.2024.2","gewicht":null}],
 "12":[{"key":"bge_151_II_345","gewicht":0},{"key":"bge_150_II_437","gewicht":0},{"key":"bge_150_IV_57","gewicht":1},{"key":"bge_150_II_177","gewicht":1},{"key":"bge_149_II_129","gewicht":1},{"key":"bge_148_II_491","gewicht":0},{"key":"bge_147_V_417","gewicht":0}],
 "14":[{"key":"bge_151_IV_228","gewicht":0},{"key":"bge_148_IV_96__voll","gewicht":0,"erwaegungen":["E. 3.2"]},{"key":"bstger_BV_2026_12","gewicht":null}],
@@ -88,7 +86,7 @@
 "88":[{"key":"bstger_BV_2026_12","gewicht":null}],
 "92":[{"key":"bvger_A_1724_2026","gewicht":null}],
 "94":[{"key":"bs_appellationsgericht_SB.2024.2","gewicht":null}],
-"97":[{"key":"bstger_SK_2025_11","gewicht":null},{"key":"bstger_SK_2026_22","gewicht":null}]
+"97":[{"key":"bstger_SK_2026_22","gewicht":null}]
 },
 "gesamtProArtikel":{
 "1":{"bge":2,"bger":2,"kantonal":2},
@@ -97,7 +95,6 @@
 "6":{"kantonal":1},
 "8":{"bge":2},
 "9":{"bge":1},
-"10":{"eidg":1},
 "11":{"bge":2,"bger":2,"kantonal":1},
 "12":{"bge":7},
 "14":{"bge":1,"bger":1,"eidg":1},
@@ -140,6 +137,6 @@
 "88":{"eidg":1},
 "92":{"eidg":1},
 "94":{"kantonal":1},
-"97":{"eidg":2}
+"97":{"eidg":1}
 }
 }
