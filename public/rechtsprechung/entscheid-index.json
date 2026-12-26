@@ -1,6 +1,822 @@
 {
-  "erzeugt": "2026-10-04",
+  "erzeugt": "2026-12-26",
   "entscheide": [
+    {
+      "key": "bvger_F_7864_2026",
+      "nummer": "F-7864/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-30",
+      "zitierung": "BVGer F-7864/2026 vom 30. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/F_7864_2026.json",
+      "richter": [
+        {
+          "s": "cupa-basil",
+          "r": "vorsitz"
+        },
+        {
+          "s": "antoniazza-hafner-yannick",
+          "r": "mitglied"
+        },
+        {
+          "s": "beeler-andrea",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "gr_gerichte_ZR12026170",
+      "nummer": "ZR1 26 170",
+      "bgeReferenz": null,
+      "datum": "2026-10-30",
+      "zitierung": "Obergericht GR ZR1 26 170 vom 30.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/ZR12026170.json"
+    },
+    {
+      "key": "bvger_E_5313_2022",
+      "nummer": "E-5313/2022",
+      "bgeReferenz": null,
+      "datum": "2026-10-29",
+      "zitierung": "BVGer E-5313/2022 vom 29. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/E_5313_2022.json",
+      "richter": [
+        {
+          "s": "balmelli-barbara",
+          "r": "vorsitz"
+        },
+        {
+          "s": "bruschweiler-daniela",
+          "r": "mitglied"
+        },
+        {
+          "s": "hostettler-eva",
+          "r": "mitglied"
+        },
+        {
+          "s": "gloor-olivier",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_E_6442_2026",
+      "nummer": "E-6442/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-29",
+      "zitierung": "BVGer E-6442/2026 vom 29. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/E_6442_2026.json",
+      "richter": [
+        {
+          "s": "leisinger-constance",
+          "r": "vorsitz"
+        },
+        {
+          "s": "cattaneo-daniele",
+          "r": "mitglied"
+        },
+        {
+          "s": "eberhardt-saskia",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_A_3356_2026",
+      "nummer": "A-3356/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-28",
+      "zitierung": "BVGer A-3356/2026 vom 28. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/A_3356_2026.json",
+      "richter": [
+        {
+          "s": "pasqualetto-pequignot-claudia",
+          "r": "vorsitz"
+        },
+        {
+          "s": "misic-alexander",
+          "r": "mitglied"
+        },
+        {
+          "s": "metzger-stephan",
+          "r": "mitglied"
+        },
+        {
+          "s": "gurtner-jerome",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_A_3811_2026",
+      "nummer": "A-3811/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-28",
+      "zitierung": "BVGer A-3811/2026 vom 28. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/A_3811_2026.json",
+      "richter": [
+        {
+          "s": "marcel-tiefenthal-jurg",
+          "r": "vorsitz"
+        },
+        {
+          "s": "ackermann-christine",
+          "r": "mitglied"
+        },
+        {
+          "s": "attenhofer-jonas",
+          "r": "mitglied"
+        },
+        {
+          "s": "leuenberger-romano-gloria",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "gr_gerichte_ZR12026142",
+      "nummer": "ZR1 26 142",
+      "bgeReferenz": null,
+      "datum": "2026-10-28",
+      "zitierung": "Obergericht GR ZR1 26 142 vom 28.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/ZR12026142.json"
+    },
+    {
+      "key": "gr_gerichte_SV1202641",
+      "nummer": "SV1 26 41",
+      "bgeReferenz": null,
+      "datum": "2026-10-27",
+      "zitierung": "Obergericht GR SV1 26 41 vom 27.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SV1202641.json"
+    },
+    {
+      "key": "gr_gerichte_ZR12026167",
+      "nummer": "ZR1 26 167",
+      "bgeReferenz": null,
+      "datum": "2026-10-27",
+      "zitierung": "Obergericht GR ZR1 26 167 vom 27.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/ZR12026167.json"
+    },
+    {
+      "key": "gr_gerichte_VR3202663",
+      "nummer": "VR3 26 63",
+      "bgeReferenz": null,
+      "datum": "2026-10-26",
+      "zitierung": "Obergericht GR VR3 26 63 vom 26.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/VR3202663.json"
+    },
+    {
+      "key": "bvger_C_4806_2026",
+      "nummer": "C-4806/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-22",
+      "zitierung": "BVGer C-4806/2026 vom 22. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/C_4806_2026.json",
+      "richter": [
+        {
+          "s": "egli-philipp",
+          "r": "vorsitz"
+        },
+        {
+          "s": "meier-andrea",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_E_5533_2025",
+      "nummer": "E-5533/2025",
+      "bgeReferenz": null,
+      "datum": "2026-10-22",
+      "zitierung": "BVGer E-5533/2025 vom 22. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/E_5533_2025.json",
+      "richter": [
+        {
+          "s": "noli-lorenz",
+          "r": "vorsitz"
+        },
+        {
+          "s": "scherrer-banziger-jeannine",
+          "r": "mitglied"
+        },
+        {
+          "s": "breitenmoser-irene",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_E_7454_2026",
+      "nummer": "E-7454/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-22",
+      "zitierung": "BVGer E-7454/2026 vom 22. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/E_7454_2026.json",
+      "richter": [
+        {
+          "s": "balmelli-barbara",
+          "r": "vorsitz"
+        },
+        {
+          "s": "scherrer-banziger-jeannine",
+          "r": "mitglied"
+        },
+        {
+          "s": "gloor-olivier",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_C_3212_2026",
+      "nummer": "C-3212/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-21",
+      "zitierung": "BVGer C-3212/2026 vom 21. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/C_3212_2026.json",
+      "richter": [
+        {
+          "s": "egli-philipp",
+          "r": "vorsitz"
+        },
+        {
+          "s": "meier-andrea",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_D_7327_2026",
+      "nummer": "D-7327/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-21",
+      "zitierung": "BVGer D-7327/2026 vom 21. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/D_7327_2026.json",
+      "richter": [
+        {
+          "s": "theis-contessina",
+          "r": "vorsitz"
+        },
+        {
+          "s": "gerber-kaspar",
+          "r": "mitglied"
+        },
+        {
+          "s": "von-wattenwyl-martina",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bpatger_O2024_008",
+      "nummer": "O2024_008",
+      "bgeReferenz": null,
+      "datum": "2026-10-21",
+      "zitierung": "BPatGer O2024_008 vom 21. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bpatger/O2024_008.json"
+    },
+    {
+      "key": "bvger_A_1238_2026",
+      "nummer": "A-1238/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-15",
+      "zitierung": "BVGer A-1238/2026 vom 15. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/A_1238_2026.json",
+      "richter": [
+        {
+          "s": "widmer-iris",
+          "r": "vorsitz"
+        },
+        {
+          "s": "imstepf-ralf",
+          "r": "mitglied"
+        },
+        {
+          "s": "mutombo-keita",
+          "r": "mitglied"
+        },
+        {
+          "s": "begemann-anna",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_A_6499_2025",
+      "nummer": "A-6499/2025",
+      "bgeReferenz": null,
+      "datum": "2026-10-15",
+      "zitierung": "BVGer A-6499/2025 vom 15. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/A_6499_2025.json",
+      "richter": [
+        {
+          "s": "misic-alexander",
+          "r": "vorsitz"
+        },
+        {
+          "s": "attenhofer-jonas",
+          "r": "mitglied"
+        },
+        {
+          "s": "marcel-tiefenthal-jurg",
+          "r": "mitglied"
+        },
+        {
+          "s": "peerdeman-flurina",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_E_4570_2026",
+      "nummer": "E-4570/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-15",
+      "zitierung": "BVGer E-4570/2026 vom 15. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/E_4570_2026.json",
+      "richter": [
+        {
+          "s": "daveni-deborah",
+          "r": "vorsitz"
+        },
+        {
+          "s": "tornare-villanueva-chrystel",
+          "r": "mitglied"
+        },
+        {
+          "s": "stevanin-alessandra",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_F_6599_2026",
+      "nummer": "F-6599/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-15",
+      "zitierung": "BVGer F-6599/2026 vom 15. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/F_6599_2026.json",
+      "richter": [
+        {
+          "s": "chatton-gregor",
+          "r": "vorsitz"
+        },
+        {
+          "s": "genner-susanne",
+          "r": "mitglied"
+        },
+        {
+          "s": "vallenari-alissa",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_F_7333_2026",
+      "nummer": "F-7333/2026",
+      "bgeReferenz": null,
+      "datum": "2026-10-15",
+      "zitierung": "BVGer F-7333/2026 vom 15. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/F_7333_2026.json",
+      "richter": [
+        {
+          "s": "truttmann-aileen",
+          "r": "vorsitz"
+        },
+        {
+          "s": "preisig-christa",
+          "r": "mitglied"
+        },
+        {
+          "s": "jakobovits-dorit",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "be_verwaltungsgericht_2002024496",
+      "nummer": "200 2024 496",
+      "bgeReferenz": null,
+      "datum": "2026-10-15",
+      "zitierung": "Verwaltungsgericht BE 200 2024 496 vom 15.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002024496.json"
+    },
+    {
+      "key": "bstger_BG_2026_80",
+      "nummer": "BG.2026.80",
+      "bgeReferenz": null,
+      "datum": "2026-10-14",
+      "zitierung": "BStGer BG.2026.80 vom 14. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BG_2026_80.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "ulrich-felix",
+          "r": "mitglied"
+        },
+        {
+          "s": "ebneter-stephan",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_RH_2026_11",
+      "nummer": "RH.2026.11",
+      "bgeReferenz": null,
+      "datum": "2026-10-14",
+      "zitierung": "BStGer RH.2026.11 vom 14. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/RH_2026_11.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "ulrich-felix",
+          "r": "mitglied"
+        },
+        {
+          "s": "blattler-grivet-fojaja-chantal",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_RR_2026_106",
+      "nummer": "RR.2026.106",
+      "bgeReferenz": null,
+      "datum": "2026-10-14",
+      "zitierung": "BStGer RR.2026.106 vom 14. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/RR_2026_106.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "forni-miriam",
+          "r": "mitglied"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "blattler-grivet-fojaja-chantal",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "gr_gerichte_SV2202652",
+      "nummer": "SV2 26 52",
+      "bgeReferenz": null,
+      "datum": "2026-10-14",
+      "zitierung": "Obergericht GR SV2 26 52 vom 14.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SV2202652.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026289",
+      "nummer": "200 2026 289",
+      "bgeReferenz": null,
+      "datum": "2026-10-14",
+      "zitierung": "Verwaltungsgericht BE 200 2026 289 vom 14.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026289.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026369",
+      "nummer": "200 2026 369",
+      "bgeReferenz": null,
+      "datum": "2026-10-14",
+      "zitierung": "Verwaltungsgericht BE 200 2026 369 vom 14.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026369.json"
+    },
+    {
+      "key": "bstger_BE_2025_23",
+      "nummer": "BE.2025.23",
+      "bgeReferenz": null,
+      "datum": "2026-10-13",
+      "zitierung": "BStGer BE.2025.23 vom 13. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BE_2025_23.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "forni-miriam",
+          "r": "mitglied"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "ebneter-stephan",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_BG_2026_79",
+      "nummer": "BG.2026.79",
+      "bgeReferenz": null,
+      "datum": "2026-10-13",
+      "zitierung": "BStGer BG.2026.79 vom 13. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BG_2026_79.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "garre-roy",
+          "r": "mitglied"
+        },
+        {
+          "s": "zufferey-nathalie",
+          "r": "mitglied"
+        },
+        {
+          "s": "fontana-joelle",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_BB_2026_57",
+      "nummer": "BB.2026.57",
+      "bgeReferenz": null,
+      "datum": "2026-10-13",
+      "zitierung": "BStGer BB.2026.57 vom 13. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BB_2026_57.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "forni-miriam",
+          "r": "mitglied"
+        },
+        {
+          "s": "ulrich-felix",
+          "r": "mitglied"
+        },
+        {
+          "s": "ebneter-stephan",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_BG_2026_76",
+      "nummer": "BG.2026.76",
+      "bgeReferenz": null,
+      "datum": "2026-10-13",
+      "zitierung": "BStGer BG.2026.76 vom 13. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BG_2026_76.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "forni-miriam",
+          "r": "mitglied"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "ebneter-stephan",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "be_verwaltungsgericht_2002024798",
+      "nummer": "200 2024 798",
+      "bgeReferenz": null,
+      "datum": "2026-10-13",
+      "zitierung": "Verwaltungsgericht BE 200 2024 798 vom 13.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002024798.json"
+    },
+    {
+      "key": "gr_gerichte_ZR2202545",
+      "nummer": "ZR2 25 45",
+      "bgeReferenz": null,
+      "datum": "2026-10-12",
+      "zitierung": "Obergericht GR ZR2 25 45 vom 12.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/ZR2202545.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026572",
+      "nummer": "200 2026 572",
+      "bgeReferenz": null,
+      "datum": "2026-10-12",
+      "zitierung": "Verwaltungsgericht BE 200 2026 572 vom 12.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026572.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002025672",
+      "nummer": "200 2025 672",
+      "bgeReferenz": null,
+      "datum": "2026-10-12",
+      "zitierung": "Verwaltungsgericht BE 200 2025 672 vom 12.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002025672.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002025673",
+      "nummer": "200 2025 673",
+      "bgeReferenz": null,
+      "datum": "2026-10-12",
+      "zitierung": "Verwaltungsgericht BE 200 2025 673 vom 12.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002025673.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002025687",
+      "nummer": "200 2025 687",
+      "bgeReferenz": null,
+      "datum": "2026-10-09",
+      "zitierung": "Verwaltungsgericht BE 200 2025 687 vom 09.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002025687.json"
+    },
+    {
+      "key": "gr_gerichte_SBK202686",
+      "nummer": "SBK 26 86",
+      "bgeReferenz": null,
+      "datum": "2026-10-08",
+      "zitierung": "Obergericht GR SBK 26 86 vom 08.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SBK202686.json"
+    },
+    {
+      "key": "gr_gerichte_SBK2026101",
+      "nummer": "SBK 26 101",
+      "bgeReferenz": null,
+      "datum": "2026-10-08",
+      "zitierung": "Obergericht GR SBK 26 101 vom 08.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SBK2026101.json"
+    },
+    {
+      "key": "gr_gerichte_VR320266",
+      "nummer": "VR3 26 6",
+      "bgeReferenz": null,
+      "datum": "2026-10-08",
+      "zitierung": "Obergericht GR VR3 26 6 vom 08.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/VR320266.json"
+    },
+    {
+      "key": "bstger_BE_2026_26",
+      "nummer": "BE.2026.26",
+      "bgeReferenz": null,
+      "datum": "2026-10-07",
+      "zitierung": "BStGer BE.2026.26 vom 7. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BE_2026_26.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "ulrich-felix",
+          "r": "mitglied"
+        },
+        {
+          "s": "ebneter-stephan",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "be_verwaltungsgericht_2002025261",
+      "nummer": "200 2025 261",
+      "bgeReferenz": null,
+      "datum": "2026-10-07",
+      "zitierung": "Verwaltungsgericht BE 200 2025 261 vom 07.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002025261.json"
+    },
+    {
+      "key": "gr_gerichte_SR2202641",
+      "nummer": "SR2 26 41",
+      "bgeReferenz": null,
+      "datum": "2026-10-06",
+      "zitierung": "Obergericht GR SR2 26 41 vom 06.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SR2202641.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_100202665",
+      "nummer": "100 2026 65",
+      "bgeReferenz": null,
+      "datum": "2026-10-06",
+      "zitierung": "Verwaltungsgericht BE 100 2026 65 vom 06.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/100202665.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002025173",
+      "nummer": "200 2025 173",
+      "bgeReferenz": null,
+      "datum": "2026-10-06",
+      "zitierung": "Verwaltungsgericht BE 200 2025 173 vom 06.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002025173.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_200202529",
+      "nummer": "200 2025 29",
+      "bgeReferenz": null,
+      "datum": "2026-10-06",
+      "zitierung": "Verwaltungsgericht BE 200 2025 29 vom 06.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/200202529.json"
+    },
+    {
+      "key": "gr_gerichte_SV2202636",
+      "nummer": "SV2 26 36",
+      "bgeReferenz": null,
+      "datum": "2026-10-06",
+      "zitierung": "Obergericht GR SV2 26 36 vom 06.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SV2202636.json"
+    },
+    {
+      "key": "gr_gerichte_ZR12026155",
+      "nummer": "ZR1 26 155",
+      "bgeReferenz": null,
+      "datum": "2026-10-06",
+      "zitierung": "Obergericht GR ZR1 26 155 vom 06.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/ZR12026155.json"
+    },
+    {
+      "key": "gr_gerichte_SR2202669",
+      "nummer": "SR2 26 69",
+      "bgeReferenz": null,
+      "datum": "2026-10-05",
+      "zitierung": "Obergericht GR SR2 26 69 vom 05.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SR2202669.json"
+    },
     {
       "key": "bs_appellationsgericht_AUS.2026.85",
       "nummer": "AUS.2026.85",
@@ -17,6 +833,25 @@
       ]
     },
     {
+      "key": "bstger_SK_2025_11",
+      "nummer": "SK.2025.11",
+      "bgeReferenz": null,
+      "datum": "2026-10-01",
+      "zitierung": "BStGer SK.2025.11 vom 1. Oktober 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/SK_2025_11.json",
+      "richter": [
+        {
+          "s": "demont-maric",
+          "r": "vorsitz"
+        },
+        {
+          "s": "seydel-annina",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.80",
       "nummer": "AUS.2026.80",
       "bgeReferenz": null,
@@ -28,6 +863,222 @@
         {
           "s": "zurcher-alexander",
           "r": "vorsitz"
+        }
+      ]
+    },
+    {
+      "key": "bstger_BV_2026_12",
+      "nummer": "BV.2026.12",
+      "bgeReferenz": null,
+      "datum": "2026-09-30",
+      "zitierung": "BStGer BV.2026.12 vom 30. September 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BV_2026_12.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "garre-roy",
+          "r": "mitglied"
+        },
+        {
+          "s": "zufferey-nathalie",
+          "r": "mitglied"
+        },
+        {
+          "s": "vacalli-giampiero",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "be_verwaltungsgericht_2002025853",
+      "nummer": "200 2025 853",
+      "bgeReferenz": null,
+      "datum": "2026-09-30",
+      "zitierung": "Verwaltungsgericht BE 200 2025 853 vom 30.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002025853.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026762",
+      "nummer": "200 2026 762",
+      "bgeReferenz": null,
+      "datum": "2026-09-30",
+      "zitierung": "Verwaltungsgericht BE 200 2026 762 vom 30.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026762.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002025520",
+      "nummer": "200 2025 520",
+      "bgeReferenz": null,
+      "datum": "2026-09-29",
+      "zitierung": "Verwaltungsgericht BE 200 2025 520 vom 29.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002025520.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002025573",
+      "nummer": "200 2025 573",
+      "bgeReferenz": null,
+      "datum": "2026-09-29",
+      "zitierung": "Verwaltungsgericht BE 200 2025 573 vom 29.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002025573.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026682",
+      "nummer": "200 2026 682",
+      "bgeReferenz": null,
+      "datum": "2026-09-29",
+      "zitierung": "Verwaltungsgericht BE 200 2026 682 vom 29.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026682.json"
+    },
+    {
+      "key": "bstger_BB_2026_89",
+      "nummer": "BB.2026.89",
+      "bgeReferenz": null,
+      "datum": "2026-09-25",
+      "zitierung": "BStGer BB.2026.89 vom 25. September 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BB_2026_89.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "zufferey-nathalie",
+          "r": "mitglied"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "husson-albertoni-claude-fabienne",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_BG_2026_67",
+      "nummer": "BG.2026.67",
+      "bgeReferenz": null,
+      "datum": "2026-09-25",
+      "zitierung": "BStGer BG.2026.67 vom 25. September 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BG_2026_67.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "zufferey-nathalie",
+          "r": "mitglied"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "husson-albertoni-claude-fabienne",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "be_verwaltungsgericht_2002025186",
+      "nummer": "200 2025 186",
+      "bgeReferenz": null,
+      "datum": "2026-09-25",
+      "zitierung": "Verwaltungsgericht BE 200 2025 186 vom 25.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002025186.json"
+    },
+    {
+      "key": "bstger_RR_2026_114",
+      "nummer": "RR.2026.114",
+      "bgeReferenz": null,
+      "datum": "2026-09-24",
+      "zitierung": "BStGer RR.2026.114 vom 24. September 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/RR_2026_114.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "garre-roy",
+          "r": "mitglied"
+        },
+        {
+          "s": "zufferey-nathalie",
+          "r": "mitglied"
+        },
+        {
+          "s": "fontana-joelle",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_BE_2026_18",
+      "nummer": "BE.2026.18",
+      "bgeReferenz": null,
+      "datum": "2026-09-23",
+      "zitierung": "BStGer BE.2026.18 vom 23. September 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BE_2026_18.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "zufferey-nathalie",
+          "r": "mitglied"
+        },
+        {
+          "s": "ulrich-felix",
+          "r": "mitglied"
+        },
+        {
+          "s": "alder-moynat-yann",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_BG_2026_74",
+      "nummer": "BG.2026.74",
+      "bgeReferenz": null,
+      "datum": "2026-09-23",
+      "zitierung": "BStGer BG.2026.74 vom 23. September 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BG_2026_74.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "garre-roy",
+          "r": "mitglied"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "vacalli-giampiero",
+          "r": "gerichtsschreiber"
         }
       ]
     },
@@ -57,6 +1108,15 @@
       "zitierung": "Obergericht GR SBK 26 91 vom 21.09.2026",
       "leitcharakter": "routine",
       "datei": "kanton/GR/gr_gerichte/SBK202691.json"
+    },
+    {
+      "key": "zh_obergericht_NH260004",
+      "nummer": "NH260004",
+      "bgeReferenz": null,
+      "datum": "2026-09-18",
+      "zitierung": "Obergericht ZH NH260004 vom 18.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/NH260004.json"
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.77",
@@ -227,6 +1287,15 @@
       "zitierung": "Obergericht GR VR1 25 64 vom 16.09.2026",
       "leitcharakter": "routine",
       "datei": "kanton/GR/gr_gerichte/VR1202564.json"
+    },
+    {
+      "key": "zh_obergericht_PA260007",
+      "nummer": "PA260007",
+      "bgeReferenz": null,
+      "datum": "2026-09-16",
+      "zitierung": "Obergericht ZH PA260007 vom 16.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PA260007.json"
     },
     {
       "key": "bvger_D_6406_2026",
@@ -665,6 +1734,15 @@
       ]
     },
     {
+      "key": "zh_obergericht_PQ260060",
+      "nummer": "PQ260060",
+      "bgeReferenz": null,
+      "datum": "2026-09-03",
+      "zitierung": "Obergericht ZH PQ260060 vom 03.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PQ260060.json"
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.75",
       "nummer": "AUS.2026.75",
       "bgeReferenz": null,
@@ -861,6 +1939,42 @@
       "datei": "kanton/BE/be_verwaltungsgericht/2002026218.json"
     },
     {
+      "key": "zh_obergericht_PQ260079",
+      "nummer": "PQ260079",
+      "bgeReferenz": null,
+      "datum": "2026-08-31",
+      "zitierung": "Obergericht ZH PQ260079 vom 31.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PQ260079.json"
+    },
+    {
+      "key": "zh_obergericht_LB260022",
+      "nummer": "LB260022",
+      "bgeReferenz": null,
+      "datum": "2026-08-31",
+      "zitierung": "Obergericht ZH LB260022 vom 31.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/LB260022.json"
+    },
+    {
+      "key": "zh_obergericht_PP260016",
+      "nummer": "PP260016",
+      "bgeReferenz": null,
+      "datum": "2026-08-31",
+      "zitierung": "Obergericht ZH PP260016 vom 31.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PP260016.json"
+    },
+    {
+      "key": "zh_obergericht_PS260335",
+      "nummer": "PS260335",
+      "bgeReferenz": null,
+      "datum": "2026-08-31",
+      "zitierung": "Obergericht ZH PS260335 vom 31.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PS260335.json"
+    },
+    {
       "key": "be_verwaltungsgericht_2002026259",
       "nummer": "200 2026 259",
       "bgeReferenz": null,
@@ -870,6 +1984,15 @@
       "datei": "kanton/BE/be_verwaltungsgericht/2002026259.json"
     },
     {
+      "key": "zh_obergericht_PS260168",
+      "nummer": "PS260168",
+      "bgeReferenz": null,
+      "datum": "2026-08-28",
+      "zitierung": "Obergericht ZH PS260168 vom 28.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PS260168.json"
+    },
+    {
       "key": "be_verwaltungsgericht_2002025401",
       "nummer": "200 2025 401",
       "bgeReferenz": null,
@@ -877,6 +2000,24 @@
       "zitierung": "Verwaltungsgericht BE 200 2025 401 vom 27.08.2026",
       "leitcharakter": "routine",
       "datei": "kanton/BE/be_verwaltungsgericht/2002025401.json"
+    },
+    {
+      "key": "zh_obergericht_LF260089",
+      "nummer": "LF260089",
+      "bgeReferenz": null,
+      "datum": "2026-08-27",
+      "zitierung": "Obergericht ZH LF260089 vom 27.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/LF260089.json"
+    },
+    {
+      "key": "zh_obergericht_PS260266",
+      "nummer": "PS260266",
+      "bgeReferenz": null,
+      "datum": "2026-08-27",
+      "zitierung": "Obergericht ZH PS260266 vom 27.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PS260266.json"
     },
     {
       "key": "bstger_RR_2025_198",
@@ -906,6 +2047,51 @@
       ]
     },
     {
+      "key": "zh_obergericht_PA260006",
+      "nummer": "PA260006",
+      "bgeReferenz": null,
+      "datum": "2026-08-26",
+      "zitierung": "Obergericht ZH PA260006 vom 26.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PA260006.json"
+    },
+    {
+      "key": "zh_obergericht_PS260166",
+      "nummer": "PS260166",
+      "bgeReferenz": null,
+      "datum": "2026-08-26",
+      "zitierung": "Obergericht ZH PS260166 vom 26.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PS260166.json"
+    },
+    {
+      "key": "zh_obergericht_PF260041",
+      "nummer": "PF260041",
+      "bgeReferenz": null,
+      "datum": "2026-08-26",
+      "zitierung": "Obergericht ZH PF260041 vom 26.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PF260041.json"
+    },
+    {
+      "key": "zh_obergericht_PS250362",
+      "nummer": "PS250362",
+      "bgeReferenz": null,
+      "datum": "2026-08-26",
+      "zitierung": "Obergericht ZH PS250362 vom 26.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PS250362.json"
+    },
+    {
+      "key": "zh_obergericht_PS250363",
+      "nummer": "PS250363",
+      "bgeReferenz": null,
+      "datum": "2026-08-26",
+      "zitierung": "Obergericht ZH PS250363 vom 26.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PS250363.json"
+    },
+    {
       "key": "be_verwaltungsgericht_200202668",
       "nummer": "200 2026 68",
       "bgeReferenz": null,
@@ -913,6 +2099,33 @@
       "zitierung": "Verwaltungsgericht BE 200 2026 68 vom 25.08.2026",
       "leitcharakter": "routine",
       "datei": "kanton/BE/be_verwaltungsgericht/200202668.json"
+    },
+    {
+      "key": "zh_obergericht_PP260018",
+      "nummer": "PP260018",
+      "bgeReferenz": null,
+      "datum": "2026-08-25",
+      "zitierung": "Obergericht ZH PP260018 vom 25.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PP260018.json"
+    },
+    {
+      "key": "zh_obergericht_PS260238",
+      "nummer": "PS260238",
+      "bgeReferenz": null,
+      "datum": "2026-08-25",
+      "zitierung": "Obergericht ZH PS260238 vom 25.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PS260238.json"
+    },
+    {
+      "key": "zh_obergericht_PS260283",
+      "nummer": "PS260283",
+      "bgeReferenz": null,
+      "datum": "2026-08-25",
+      "zitierung": "Obergericht ZH PS260283 vom 25.08.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PS260283.json"
     },
     {
       "key": "be_verwaltungsgericht_2002026454",
@@ -1478,6 +2691,15 @@
       "zitierung": "Obergericht ZH PS260072 vom 21.07.2026",
       "leitcharakter": "routine",
       "datei": "kanton/ZH/zh_obergericht/PS260072.json"
+    },
+    {
+      "key": "bpatger_S2026_003",
+      "nummer": "S2026_003",
+      "bgeReferenz": null,
+      "datum": "2026-07-20",
+      "zitierung": "BPatGer S2026_003 vom 20. Juli 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bpatger/S2026_003.json"
     },
     {
       "key": "bpatger_S2025_003",

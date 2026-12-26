@@ -1,5 +1,5 @@
 {
-"erzeugt":"2026-10-04",
+"erzeugt":"2026-12-26",
 "erlass":"IPRG",
 "erlassEbene":"bund",
 "dokumente":{
@@ -134,7 +134,8 @@
 "bs_appellationsgericht_ZK.2025.3":{"zitierung":"Appellationsgericht BS ZK.2025.3 vom 25.09.2025","regesteKurz":"vorsorgliche Massnahmen betreffend UWG/Persönlichkeitsschutz","datum":"2025-09-25","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_appellationsgericht","status":"kantonal"}},
 "bs_sozialversicherungsgericht_ZV.2021.5":{"zitierung":"Sozialversicherungsgericht BS ZV.2021.5 vom 17.02.2022","regesteKurz":"Krankentaggeld; keine Versicherungsunterstellung","datum":"2022-02-17","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_sozialversicherungsgericht","status":"kantonal"}},
 "bs_sozialversicherungsgericht_ZV.2024.2":{"zitierung":"Sozialversicherungsgericht BS ZV.2024.2 vom 25.09.2024","regesteKurz":"Krankentaggeldversicherung nach VVG Nichteintreten mangels örtlicher Zuständigkeit","datum":"2024-09-25","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_sozialversicherungsgericht","status":"kantonal"}},
-"bs_zivilgericht_GS.2024.38":{"zitierung":"Zivilgericht BS GS.2024.38 vom 18.06.2026","regesteKurz":"(nicht rechtskräftig)","datum":"2026-06-18","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_zivilgericht","status":"kantonal"}}
+"bs_zivilgericht_GS.2024.38":{"zitierung":"Zivilgericht BS GS.2024.38 vom 18.06.2026","regesteKurz":"(nicht rechtskräftig)","datum":"2026-06-18","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_zivilgericht","status":"kantonal"}},
+"gr_gerichte_ZR2202545":{"zitierung":"Obergericht GR ZR2 25 45 vom 12.10.2026","regesteKurz":null,"datum":"2026-10-12","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"GR","gericht":"gr_gerichte","status":"kantonal"}}
 },
 "proArtikel":{
 "1":[{"key":"bge_152_III_127","gewicht":0},{"key":"bge_151_III_122","gewicht":0},{"key":"bge_150_III_268","gewicht":0},{"key":"bge_150_III_413","gewicht":0},{"key":"bge_149_III_379","gewicht":0},{"key":"bge_149_III_249","gewicht":0},{"key":"bge_149_III_81","gewicht":1},{"key":"bge_152_III_115__voll","gewicht":0,"erwaegungen":["E. 3"]},{"key":"bge_148_III_242__voll","gewicht":0,"erwaegungen":["E. 3.1"]},{"key":"bge_147_III_337__voll","gewicht":0,"erwaegungen":["E. 2"]},{"key":"bs_zivilgericht_GS.2024.38","gewicht":null},{"key":"bs_appellationsgericht_ZK.2025.3","gewicht":null}],
@@ -195,6 +196,7 @@
 "115":[{"key":"bs_appellationsgericht_VD.2022.92","gewicht":null}],
 "116":[{"key":"bge_149_III_478","gewicht":0}],
 "117":[{"key":"bs_appellationsgericht_ZK.2020.3","gewicht":null},{"key":"bs_appellationsgericht_SB.2018.46","gewicht":null}],
+"118":[{"key":"gr_gerichte_ZR2202545","gewicht":null}],
 "119":[{"key":"bge_150_II_417","gewicht":0}],
 "120":[{"key":"bge_152_III_30","gewicht":0}],
 "121":[{"key":"bs_zivilgericht_GS.2024.38","gewicht":null},{"key":"bs_appellationsgericht_BEZ.2021.36","gewicht":null}],
@@ -204,7 +206,7 @@
 "133":[{"key":"bs_appellationsgericht_ZB.2024.43","gewicht":null},{"key":"bs_appellationsgericht_SB.2018.46","gewicht":null}],
 "135":[{"key":"bge_150_III_413","gewicht":0}],
 "136":[{"key":"bge_146_III_225__voll","gewicht":0,"erwaegungen":["E. 2"]},{"key":"bs_appellationsgericht_ZK.2025.3","gewicht":null}],
-"148":[{"key":"bge_148_III_420","gewicht":0}],
+"148":[{"key":"bge_148_III_420","gewicht":0},{"key":"gr_gerichte_ZR2202545","gewicht":null}],
 "154":[{"key":"bge_151_III_361","gewicht":0},{"key":"bge_149_III_478","gewicht":0},{"key":"bge_147_IV_361","gewicht":0}],
 "155":[{"key":"bge_147_IV_361","gewicht":0},{"key":"bge_148_III_242__voll","gewicht":0,"erwaegungen":["E. 3.3"]}],
 "156":[{"key":"bge_147_IV_361","gewicht":0}],
@@ -302,6 +304,7 @@
 "115":{"kantonal":1},
 "116":{"bge":1},
 "117":{"kantonal":2},
+"118":{"kantonal":1},
 "119":{"bge":1},
 "120":{"bge":1},
 "121":{"kantonal":2},
@@ -311,7 +314,7 @@
 "133":{"kantonal":2},
 "135":{"bge":1},
 "136":{"bger":1,"kantonal":1},
-"148":{"bge":1},
+"148":{"bge":1,"kantonal":1},
 "154":{"bge":3},
 "155":{"bge":1,"bger":1},
 "156":{"bge":1},
