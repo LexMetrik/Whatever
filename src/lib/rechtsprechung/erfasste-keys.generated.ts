@@ -6821,7 +6821,6 @@ export const ERFASST: ReadonlySet<string> = new Set([
   "gr_gerichte_SBK202691",
   "gr_gerichte_SR2202589",
   "gr_gerichte_SR2202641",
-  "gr_gerichte_SR2202644",
   "gr_gerichte_SR2202669",
   "gr_gerichte_SV1202641",
   "gr_gerichte_SV120269",
