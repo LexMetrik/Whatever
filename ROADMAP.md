@@ -83,11 +83,9 @@ den Bot-Lauf vom 4.1. rot (Normen-Monitor: nur Warnung). Darum alles bis und mit
 Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
 
 1. **Urteile wieder nachführen** (`QS-KORPUS`) · E0 · seit 4.10. kein Nachzug
-   Der Wochenlauf meldet Ausfälle (#1514; Probe 51962615861, Kommentar an #1315). Die Gliederung aus OpenCaseLaw
-   ist oft falsch (93 von 170 Bestands-Urteilen ohne BGE und BS, U-09), Rettung #1515 darum widerlegt. Reihenfolge:
-   Warnhinweis #1518 → Reparatur #1517 (zweite Gegenprüfung läuft) → Daten-PR (86 neue, rund 174 bestehende; 9
-   SG-Zusammenfassungen weichen) → #1315, #1515 schliessen → Wochenlauf; bis dahin #1315 offen mit Label (Lauf setzt aus).
-   Danach eigenes Vorhaben: 1333 BGE abgleichen (U-34). *Fertig, wenn* der Lauf gelandet ist. *Ort:* `.github/workflows/rechtsprechung-wochenlauf.yml`.
+   Gelandet: #1514, #1518, #1517, #1520; #1315 und #1515 geschlossen (Zweige bleiben). Weiter: Wochenlauf
+   52005404245 (von Hand, 26.12.): Entwurf prüfen und landen; dabei belegen, ob 27 BGE und 75 Basler Urteile aus
+   #1315 nachkommen (BS-Vollabgleich am 3.). *Fertig, wenn* der Lauf gelandet ist. *Ort:* `.github/workflows/rechtsprechung-wochenlauf.yml`.
 2. **Jedes Bundesgesetz** (`A2-BUNDESGESETZE`) · E1·A · Gegenprüfung ja
    *Teil a, jetzt:* Probelieferung mit 20 der fehlenden Bundesgesetze, Ausnahme von «Ohne Schnitt kein Tranchen-Start»
    (David 26.12.); passt laut Schätzung ohne Vorarbeit, vor dem Bau messen; bekannte Lücken (Schlusszeile,
@@ -129,6 +127,7 @@ E1·B
 - 15.10. RECHTSLOGIK-Rest: Golden, MWST- und UR-Texte (RV-100…102), übrige Rechner/Urteile — FB Bereiche 3, 5
 - 26.12.: Folgepakete RECHTSLOGIK: Lohnfortzahlung Betrag (RV-282, RV-285; eigenes Paket mit Soll-Beispielen), RV-272, RV-245, RV-235, RV-173, RV-255, RV-260, RV-261, RV-266 — FB Bereich 5
 - 25./26.12.: Lesarten KI, von David ungeprüft: Prozesskosten, Notariat, Fristen, Kündigung, Lohnfortzahlung, Verjährung, Materialien-Bot — plan/ENTSCHEIDE.md
+- 26.12.: Vorhaben BGE-Abgleich: bis 5400 Abrufe, bger.ch sperrt Automaten — FB U-34
 - 5.10.: Gegenprüfungs-Pin «fedlex OR 20260101» überholt (Cache 20261001) ⇒ Gegenprüfungen der OR-Engines neu fällig
 - Abnahme David (nicht proaktiv): Gründungs-Checklisten AG/GmbH nach TJPG — bibliothek/recherche/ag-gruendung.md, gmbh-gruendung.md
 E3
@@ -145,6 +144,7 @@ E3·W
 - 26.12.: Materialien-Bot: erster Nachzug #1505 gelandet, Zähler von Hand (FB B-96), Drift-Probe sieht Neupublikationen nicht (B-97); Takt Mo 02:43 UTC; offen #1337
 - 25.12.: Registerdatei erzwingt serielle Landung quittierter PRs (je ≈ 25 min); korpus-werkstatt verlangt n/a-Trailer, den das Tor nie grün macht (normtext.md:176, SKILL.md:287) — FB S-45
 - 25./26.12.: Prozess-Funde: Lande-Sperre verwaist bei Neustart; fb-konflikt.py setzt gelöschte FB-Zeilen wieder ein — Skill lehren
+- 26.12. wartet auf David: Wochenlauf nennt der Quelle eine private Adresse als Client-Namen; Empfehlung neutrale Kennung — FB S-50
 E4
 - David 21.9./7.10.: Impressum/Datenschutz erst vor Live-Gang (FB S-01); Staatsverträge SR 0.* (3186, 28 gepinnt) bis dahin Link auf Fedlex; Vercel Hobby nur nicht-kommerziell ⇒ Planwahl vor Live-Gang
 ```
