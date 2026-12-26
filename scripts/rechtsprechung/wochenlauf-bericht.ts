@@ -191,5 +191,5 @@ export function baueSummary(d: BerichtDaten, bericht: string): string {
   const nichtTreu = d.guards.map((g) => g.zeile).filter((z) => z.startsWith('[quelltreue]'));
   return `${kopf}: keine neuen Entscheide\n\n${aus.length
     ? `**Achtung — Quellen ausgefallen, «nichts Neues» ist darum nicht belegt:**\n\n${aus.map((q) => `- ${q.name} (Exit ${q.code}): ${q.ausfaelle.slice(0, 5).join(' · ')}`).join('\n')}\n`
-    : 'Alle Quellen erreicht, kein Inhalts-Diff — kein PR.\n'}${nichtTreu.length ? `\nNicht aufgenommen (Text nicht quelltreu abbildbar):\n\n${liste(nichtTreu)}\n` : ''}`;
+    : 'Alle Quellen erreicht, kein Inhalts-Diff — kein PR.\n'}${nichtTreu.length ? `\nBefunde der Quelltreue (nicht oder nur eingeschränkt aufgenommen):\n\n${liste(nichtTreu)}\n` : ''}`;
 }

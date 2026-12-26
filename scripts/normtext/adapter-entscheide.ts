@@ -250,6 +250,10 @@ export interface HoleOpts extends KopfHoleOpts {
   sprache?: string | null;
   /** Meldung, wenn ein Urteil wegen der Quelltreue NICHT aufgenommen wird (quelltreue.ts). */
   nichtQuelltreu?: (z: NichtQuelltreu) => void;
+  /** Meldung, wenn die Seitenköpfe stehen bleiben mussten, weil ihre Entfernung nicht belegt war. */
+  seitenBelassen?: (z: NichtQuelltreu) => void;
+  /** Das Urteil ist nur der Volltext dieses Leitentscheids: fällt es durch, bleibt der BGE beim Sammlungsauszug. */
+  volltextZu?: string;
 }
 export interface NichtQuelltreu { decisionId: string; court: string; nummer: string; grund: string }
 
@@ -280,17 +284,19 @@ export function mappeEntscheidOCL(
 
   // ── Abschnitte aus der amtlichen Gliederung (oder Fallback full_text) ──
   // Mit Struktur UND Volltext entscheidet der Abgleich (quelltreue.ts); ohne eines von beiden
-    // bleibt die ungeprüfte Abbildung — ohne `gliederung`, die UI warnt dann (§8).
+  // bleibt die ungeprüfte Abbildung — ohne `gliederung`, die UI warnt dann (§8).
   const istBge = String(det.court ?? '') === 'bge';
   let abschnitte: EntscheidAbschnitt[] = [];
   let gliederung: Gliederungsstand | undefined;
   if (str && String(det.full_text ?? '').trim()) {
-    const q = quelltreueAbschnitte(det.full_text, Array.isArray(str.erwaegungen_paragraphs) ? str.erwaegungen_paragraphs : [], teileDispositiv, istBge);
-    if (q.abschnitte) ({ abschnitte, gliederung } = q);
-    else {
-      opts.nichtQuelltreu?.({ decisionId: String(det.decision_id), court: String(det.court ?? ''), nummer: String(det.docket_number ?? ''), grund: q.grund });
+    const q = quelltreueAbschnitte(det, Array.isArray(str.erwaegungen_paragraphs) ? str.erwaegungen_paragraphs : [], teileDispositiv);
+    const melde = (grund: string): NichtQuelltreu => ({ decisionId: String(det.decision_id), court: String(det.court ?? ''), nummer: String(det.docket_number ?? ''), grund });
+    if (!q.abschnitte) {
+      opts.nichtQuelltreu?.(melde(q.grund));
       return null;
     }
+    ({ abschnitte, gliederung } = q);
+    if (q.seitenBelassen) opts.seitenBelassen?.(melde(q.seitenBelassen));
   } else if (str) {
     // Sachverhalt: vollen Text aus full_text schneiden (Excerpt ist bei ~1000 Z. gekappt).
     const sv = extrahiereSachverhalt(det.full_text, str.sachverhalt_excerpt, str.sachverhalt_chars);
@@ -461,10 +467,14 @@ export function mappeEntscheidOCL(
 }
 
 /** Nie still (§8): jedes nicht aufgenommene Urteil steht mit Grund im Log und so im Wochenlauf-Bericht (GUARD_MUSTER). */
-const meldeNichtQuelltreu = (weiter?: HoleOpts['nichtQuelltreu']) => (z: NichtQuelltreu): void => {
-  console.warn(`\n[quelltreue] nicht aufgenommen: ${z.court} ${z.nummer} (${z.decisionId}) — ${z.grund}`);
-  weiter?.(z);
-};
+const quelltreueMeldungen = (opts: HoleOpts): Pick<HoleOpts, 'nichtQuelltreu' | 'seitenBelassen'> => ({
+  nichtQuelltreu: (z) => {
+    const was = opts.volltextZu ? `Volltext zu BGE ${opts.volltextZu} nicht übernommen, der Sammlungsauszug bleibt` : 'nicht aufgenommen';
+    console.warn(`\n[quelltreue] ${was}: ${z.court} ${z.nummer} (${z.decisionId}) — ${z.grund}`);
+    opts.nichtQuelltreu?.(z);
+  },
+  seitenBelassen: (z) => console.warn(`\n[quelltreue] Seitenköpfe stehen gelassen, ohne Gliederung: ${z.court} ${z.nummer} (${z.decisionId}) — ${z.grund}`),
+});
 
 /** Holt einen Entscheid über OCL keyed-Lookups (Netz) und mappt ihn. */
 export async function holeEntscheidOCL(
@@ -483,7 +493,7 @@ export async function holeEntscheidOCL(
   const str = await jget<OclStructure>(`${API}/structure/${decisionId}?paragraph_excerpt_chars=5000`);
   await fuelleGekappteErwaegungen(decisionId, str);
   // `?? {}`: fällt /structure aus, trägt der Volltext das Urteil allein (ungegliedert).
-  return mappeEntscheidOCL(det, str ?? {}, abgerufen, { ...opts, amtlicheKopfSeiten: seiten, nichtQuelltreu: meldeNichtQuelltreu(opts.nichtQuelltreu) });
+  return mappeEntscheidOCL(det, str ?? {}, abgerufen, { ...opts, amtlicheKopfSeiten: seiten, ...quelltreueMeldungen(opts) });
 }
 
 /** Enumeration via Atom-Feed (Frische): IDs aus dem <id>-Element (atomIds, ocl-abruf.ts). */
@@ -714,7 +724,7 @@ export async function holeBgeLeitentscheid(
     // sprache:null — das unterliegende bger-Urteil eines fr/it-BGE ist im Original
     // (fr/it) abgelegt; der 'de'-Filter verwarf es bisher und der Leitentscheid blieb
     // Auszug-only. Der amtliche Sammlungstext (auszugAbschnitte) bleibt deutsch.
-    const cand = await holeEntscheidOCL(azaKey, abgerufen, { sprache: null });
+    const cand = await holeEntscheidOCL(azaKey, abgerufen, { sprache: null, volltextZu: String(det.docket_number ?? '').replace(/^(?:BGE|ATF|DTF)\s+/i, '') });
     if (cand) {
       const azaJahr = Number(String(cand.datum).slice(0, 4)) || null;
       // Fenster [Band-Jahr − 5 … Band-Jahr]: das unterliegende Urteil datiert nie
@@ -744,7 +754,7 @@ export async function holeBgeLeitentscheid(
     ],
     legalArea: det.legal_area,
   });
-  const basis = ersetzeKonflatiertenAuszug(mappeEntscheidOCL(det, str ?? {}, abgerufen, { sachgebietHint: bgeHint ?? roemHint ?? undefined, nichtQuelltreu: meldeNichtQuelltreu() }), kopf.clirAuszug, spracheAusBody); // Konflations-Rückfall (clir-auszug.ts)
+  const basis = ersetzeKonflatiertenAuszug(mappeEntscheidOCL(det, str ?? {}, abgerufen, { sachgebietHint: bgeHint ?? roemHint ?? undefined, ...quelltreueMeldungen({}) }), kopf.clirAuszug, spracheAusBody); // Konflations-Rückfall (clir-auszug.ts)
   if (!basis) return null;
   basis.gerichtName = 'Bundesgericht';
 

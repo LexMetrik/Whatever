@@ -4,7 +4,7 @@ import { EntscheidBody } from '../components/rechtsprechung/EntscheidBody';
 import RegesteBlock from '../components/rechtsprechung/RegesteBlock';
 import { spracheBadgeTitel } from '../components/rechtsprechung/format';
 import { Tabs } from '../components/ui/Tabs';
-import { ABSCHNITT_TITEL, abschnittAnker, ersteFundstelle, gliederungslage } from '../lib/rechtsprechung/abschnitte';
+import { abschnittTitel, abschnittAnker, ersteFundstelle, gliederungslage } from '../lib/rechtsprechung/abschnitte';
 import { StatusBadge } from '../components/verzahnung/StatusBadge';
 import { entscheidDatum } from '../lib/verzahnung/artikel-revisionen';
 import { zitatMitAusweis, heuteIso } from '../lib/format';
@@ -557,7 +557,7 @@ function EntscheidLeserInhalt({ schluessel, ansichtParam, normParam, leseParam }
     .filter((t) => vorhandene.has(t))
     .map((t) => ({
       anker: t === 'regeste' ? 'abschnitt-regeste' : abschnittAnker(t),
-      label: t === 'regeste' && !snap.regesteAmtlich ? 'Zusammenfassung' : ABSCHNITT_TITEL[t],
+      label: t === 'regeste' && !snap.regesteAmtlich ? 'Zusammenfassung' : abschnittTitel(aktiveAbschnitte.find((a) => a.typ === t) ?? { typ: t }),
     }));
 
   // ── LM-208 · Herkunft der Ankunft (nur bei ?norm=) ────────────────────────

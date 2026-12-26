@@ -1,4 +1,4 @@
-import { ABSCHNITT_TITEL, abschnittAnker, gruppiereErwaegungen } from '../lib/rechtsprechung/abschnitte';
+import { abschnittTitel, abschnittAnker, gruppiereErwaegungen } from '../lib/rechtsprechung/abschnitte';
 import type { EntscheidAbschnitt } from '../lib/rechtsprechung/typen';
 import type { LandkarteEinheit } from '../components/leser/landkarteModell';
 
@@ -37,7 +37,7 @@ import type { LandkarteEinheit } from '../components/leser/landkarteModell';
 export function entscheidLandkarteEinheiten(abschnitte: EntscheidAbschnitt[]): LandkarteEinheit[] {
   const einheiten: LandkarteEinheit[] = [];
   for (const a of abschnitte) {
-    const etikett = ABSCHNITT_TITEL[a.typ];
+    const etikett = abschnittTitel(a);
     if (a.typ !== 'erwaegung') {
       for (const b of a.bloecke) {
         einheiten.push({ id: abschnittAnker(a.typ), label: etikett, umfang: b.text.length, abschnitt: etikett });

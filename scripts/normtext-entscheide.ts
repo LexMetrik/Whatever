@@ -17,31 +17,15 @@ import {
   normKeysVonSnapshot, remapNormKeys, undeklarierteAltKeys, literaturEntfernteNormKeys,
   sperrEntfernteNormKeys,
 } from './normtext/entscheide-mapping';
-import { sha256EntscheidBloecke } from './normtext/sha-entscheide';
 import { holeRegesteSprachfassungen, holeClirHtml, parseClirUrteilskopf, bgeRefZuClirId } from './normtext/clir-regeste';
 import { verschlechtertDatum } from './normtext/bge-bandjahr';
 import { mergeB1Ergebnis } from './normtext/entscheide-b1-merge';
 import { findeFremdeFundstelleImBody } from './normtext/entscheide-koerper-konflation';
-import { parseClirAuszug } from './normtext/clir-auszug';
-import { waehleNeue, fuehreAdditivZusammen, nachDatumDesc, kantonSortierer, bestandStattZurueckgehalten, zurueckhalteZeile, type Zurueckgehalten } from './normtext/entscheide-additiv';
+import { aufAuszugZurueck, parseClirAuszug } from './normtext/clir-auszug';
+import { waehleNeue, gerichtOhneErgebnis, fuehreAdditivZusammen, nachDatumDesc, kantonSortierer, bestandStattZurueckgehalten, zurueckhalteZeile, type Zurueckgehalten } from './normtext/entscheide-additiv';
 import type { EntscheidSnapshot } from '../src/lib/rechtsprechung/typen';
 import type { Rechtsgebiet } from '../src/lib/normtext/register';
 import * as path from 'node:path';
-
-/** Stuft einen BGE auf Auszug-only zurück (Body = Sammlungstext, kein azaUrteil/Volltext,
- *  Bandjahr-Platzhalterdatum). Für die Kollisions-Quarantäne (§8): unsichere aza-Zuordnung. */
-function aufAuszugZurueck(s: EntscheidSnapshot): void {
-  if (s.auszugAbschnitte && s.auszugAbschnitte.length) {
-    s.abschnitte = s.auszugAbschnitte;
-    s.auszugAbschnitte = undefined;
-    s.gliederung = s.gliederungAuszug;
-    s.gliederungAuszug = undefined;
-    s.sha = sha256EntscheidBloecke(s.abschnitte);
-  }
-  const band = parseInt(s.bgeReferenz ?? '', 10);
-  if (band) s.datum = `${band + 1874}-01-01`;   // Bandjahr-Platzhalter (UI: «BGE-Jahrgang»)
-  s.azaUrteil = null;
-}
 
 /**
  * Amtlich degradierte DE-clir-Regeste erkennen (Erzeuger-seitiger Spiegel des
@@ -273,7 +257,7 @@ async function kantonKorpus(ausschluss: ReadonlySet<string> = new Set(), additiv
       continue;
     }
     const zurueck: Zurueckgehalten[] = [];
-    let nichtTreu = 0; // geholt, aber nicht quelltreu abbildbar (quelltreue.ts) — kein Quellen-Ausfall
+    let nichtTreu = 0; // geholt, aber nicht quelltreu abbildbar (quelltreue.ts)
     const snaps = await mapLimit(ids.slice(0, kantonPro * 4), 4, async (id) => {
       const s = await holeEntscheidOCL(id, datum, { sprache: 'de', nurMitAmtlichemKopf: true, zurueckgehalten: (z) => zurueck.push(z), nichtQuelltreu: () => { nichtTreu++; } });
       process.stdout.write(s ? '.' : 'x');
@@ -283,10 +267,10 @@ async function kantonKorpus(ausschluss: ReadonlySet<string> = new Set(), additiv
     const behalten = bestandStattZurueckgehalten(zurueck, bestand);
     if (zurueck.length) console.log(zurueckhalteZeile(court, zurueck, behalten.length));
     const ok = [...snaps.filter((s): s is EntscheidSnapshot => !!s), ...behalten];
-    geholt += nichtTreu;
-    if (!ok.length && !nichtTreu) {
-      console.log(`[kanton] ${court}: übersprungen — ${ids.length} IDs, aber 0 Details geholt`);
-      uebersprungen.push(`${court} (0 Details)`);
+    if (!ok.length) {
+      const grund = gerichtOhneErgebnis(ids.length, nichtTreu);
+      console.log(`[kanton] ${court}: übersprungen — ${grund}`);
+      uebersprungen.push(`${court} (${nichtTreu ? grund : '0 Details'})`);
       continue;
     }
     geholt += ok.length;
@@ -341,10 +325,10 @@ async function eidgKorpus(ausschluss: ReadonlySet<string> = new Set()): Promise<
     });
     process.stdout.write('\n');
     const ok = snaps.filter((s): s is EntscheidSnapshot => !!s);
-    geholt += nichtTreu;
-    if (!ok.length && !nichtTreu) {
-      console.log(`[eidg] ${court}: übersprungen — ${ids.length} IDs, aber 0 Details geholt`);
-      uebersprungen.push(`${court} (0 Details)`);
+    if (!ok.length) {
+      const grund = gerichtOhneErgebnis(ids.length, nichtTreu);
+      console.log(`[eidg] ${court}: übersprungen — ${grund}`);
+      uebersprungen.push(`${court} (${nichtTreu ? grund : '0 Details'})`);
       continue;
     }
     geholt += ok.length;

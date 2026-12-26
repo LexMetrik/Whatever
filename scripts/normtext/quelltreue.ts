@@ -1,228 +1,474 @@
-// ─── Quelltreue: OCL-Gliederung gegen den Volltext derselben Quelle (rein, §2) ─
+// ─── Quelltreue: Urteil aus dem Volltext, OCL-Gliederung nur geprüft (rein, §2) ─
 //
 // OpenCaseLaw macht unter /structure aus Zahlen am Zeilenanfang (zitierte Anträge,
 // Diagnoselisten, Daten, Seitenzahlen, «8.1 %») Erwägungen, sortiert sie nach Nummer
 // und verliert dabei teils Text (Analyse 26.12.2026). `full_text` derselben Quelle ist
-// vollständig und in Lesereihenfolge. Darum: Sachverhalt und Dispositiv immer aus dem
-// Volltext; die «E. n»-Gliederung nur, wenn sie den Erwägungsteil Zeichen für Zeichen
-// wiedergibt, sonst der Volltext OHNE Marken (lieber ungegliedert und richtig, §1).
-// Bewusst KEINE eigene Nummern-Erkennung: zitierte Anträge sehen aus wie Erwägungen.
-//
+// vollständig und in Lesereihenfolge. Darum:
+//  · Jeder angezeigte Text kommt aus dem Volltext, in seiner Reihenfolge. OCL liefert nur,
+//    WO eine Erwägung beginnt, und nur, wenn das am Volltext belegt ist; sonst ungegliedert.
+//  · Entfernt wird allein BELEGTE Paginierung (`belegteSeiten`), nie eine Zeile, die bloss so
+//    aussieht: «3 / 60» steht auch in Bewertungstabellen, «O2016_009» in Zitaten.
+//  · Der Verlust-Abgleich (`verlust`) hält das Ergebnis am Schluss Zeichen für Zeichen gegen den
+//    Volltext — unabhängig davon, wie es zustande kam.
+// Bewusst KEINE eigene Nummern-Erkennung: zitierte Anträge sehen aus wie Erwägungen (§1).
 // Läuft bei jedem Abruf (Wochen- und Handlauf), weil der Volltext nicht gespeichert wird.
 
 import type { EntscheidAbschnitt, EntscheidBlock, Gliederungsstand } from '../../src/lib/rechtsprechung/typen';
 import { bereinigeFliesstext } from '../../src/lib/rechtsprechung/register';
+import { teileSachverhalt } from '../../src/lib/rechtsprechung/sachverhalt';
 import type { OclParagraph } from './adapter-typen';
 import { normalisiereErwaegung } from './erwaegung-normalisieren';
-import { teileSachverhalt } from '../../src/lib/rechtsprechung/sachverhalt';
 
-// ── Quelltext aufbereiten ────────────────────────────────────────────────────
-const LINK = /\[([^\]]+)\]\((?:https?:|\/)[^)]*\)|\s*<https?:\/\/[^>]*>/g;
-/**
- * Seitenköpfe/-füsse (Paginierung, kein Urteilstext), je ganze Zeile: BE «Urteil des
- * Verwaltungsgerichts … vom …, IV 200 2026 94», «- 2 -», «Seite 3», GR «5 / 11», eidg. Gerichte
- * «E-165/2026», «RR.2026.114 / 4», «O2022_007».
- */
-const SEITE = /^[ \t]*(?:Urteil des Verwaltungsgerichts des Kantons Bern vom [^\n]{0,60}\d{4}[^\n]*|-[ \t]?\d{1,3}[ \t]?-|\d{1,3}[ \t]?\/[ \t]?\d{1,3}|(?:Seite|Page|Pagina)[ \t]\d{1,3}|[A-F]-\d+\/\d{4}|[A-Z]{2}[ .]\d{4}[./]\d+(?:[ \t]*\n+[ \t]*\d{1,3})?|[OS]\d{4}_\d{3})[ \t]*$/gm;
+/** Nur Buchstaben und Ziffern: darin müssen Quelle und Anzeige übereinstimmen. */
+const kern = (s: string): string => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+/** Markdown-Links der OCL-Struktur → Text; zitierte Webadressen «<https://…>» bleiben als Text stehen. */
+const ohneLinks = (s: string): string => s.replace(/\[([^\]]+)\]\((?:https?:|\/)[^)]*\)/g, '$1').replace(/<(https?:\/\/[^>]*)>/g, '$1');
+/** BGE-Sammlung: ihr EIGENER Kolumnentitel («BGE 149 III 12 S. 15», «ab Seite 13») wandert bzw. entfällt (register.ts, sachverhalt.ts). */
+const ohneKolumnentitel = (s: string, ref: string): string => (ref ? s.replace(new RegExp(`\\bBGE\\s+${ref.replace(/\s+/g, '\\s+')}\\s+S\\.\\s*\\d+|\\bab Seite\\s+\\d+`, 'g'), ' ') : s);
+const MONAT = '(?:Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez|janv|févr|mars|avr|mai|juin|juil|août|sept|oct|déc|genn|febbr|marzo|aprile|magg|giugno|luglio|agosto|sett|ott|dic)';
 
-/** Volltext bzw. OCL-Absatz ohne Links und Seitenköpfe; über den Seitenumbruch läuft der Satz weiter. */
-export function quelltext(roh: string | undefined): string {
-  return String(roh ?? '').replace(/\r\n?/g, '\n').replace(/\f/g, '\n').replace(LINK, '$1')
-    .replace(SEITE, '\f')
-    .replace(/([^\s\f]?)[\s\f]*\f[\s\f]*/g, (_m, vor: string) => (vor && !/[.:;!?]/.test(vor) ? `${vor}\n` : `${vor}\n\n`));
+/** Absatz endet, wo die Zeile mit Satz-/Aufzählungszeichen schliesst (nicht mit «Abs.», «E.» vor der Zahl). */
+const ZEILE_ZU = /(?<!(?:^|[\s(])(?:Art|Abs|Ziff|Nr|act|Urk|Fr|lit|let|al|ch|consid|cons|cpv|E|N|S|p))[.:;,!?)»"”]$/;
+/** Gliederungsnummer am Zeilenanfang («2.», «2.1», «2.1. Text», «2.a)»), nicht Datum, Betrag oder Prozent. */
+function nummerAmZeilenanfang(z: string): number[] | null {
+  const m = new RegExp(`^(\\d{1,2}(?:\\.\\d{1,2})*)(\\.?)(?:a\\))?(?=\\s|$)(?!\\s+(?:${MONAT}|%|\\d))`).exec(z);
+  return m && (m[2] || m[1].includes('.')) ? m[1].split('.').map(Number) : null;
 }
+const istFolge = (vor: number[], n: number[]): boolean => {
+  if (n.length === vor.length + 1) return n[vor.length] === 1 && vor.every((x, i) => n[i] === x);
+  return n.length <= vor.length && n.every((x, i) => x === vor[i] + (i === n.length - 1 ? 1 : 0));
+};
 
-/** Vergleichsform: nur Buchstaben und Ziffern, ohne die Kolumnentitel der Sammlung («BGE 149 III 12 S. 15»). */
-const kern = (s: string): string => s.replace(/\bBGE\s+\d+\s+[IVX]+\s+\d+\s+S\.\s*\d+/g, ' ')
-  .normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+// ── Paginierung ──────────────────────────────────────────────────────────────
+const SEITENFORMEN = [
+  /^(?:Seite |Page |Pagina )?(\d{1,3}) ?(?:\/|von|sur|di) ?(\d{1,3})$/, // GR «5 / 11», SG «2/8», AG «3 von 5»
+  /^- ?(\d{1,3}) ?-$/,                                                // ZH, BE, AG
+  /^(?:Seite|Page|Pagina) (\d{1,3})$/,                                // BE, eidg. Gerichte
+  /^(\d{1,3})$/,                                                      // BStGer, nur unter dem eigenen Aktenzeichen
+];
 
-// ── Teile des Urteils im Quelltext ───────────────────────────────────────────
-const zeile = (muster: string[]) => new RegExp(`(?:^|\\n)[ \\t]*(?:${muster.join('|')})[ \\t]*(?=\\n|$)`, 'i');
-const TITEL_SACHVERHALT = zeile([
-  String.raw`(?:Sachverhalt|Prozessgeschichte|Faits|En fait|Fatti|In fatto)\s?:?`,
-  String.raw`(?:[^\n]{3,60}, )?vu(?: que)?\s?[:,]?`,
-  String.raw`Nach Einsicht(?: in)?\s?[:,]?`,
-  String.raw`[^\n]{3,60} (?:stellt|hält) fest(?:, dass)?\s?[:,]?`,
-  String.raw`[^\n]{3,60} entnimmt den\s+Akten\s?:?`,
-]);
-const TITEL_ERWAEGUNG = zeile([
-  String.raw`(?:Sachverhalt und |Aus den )?Erw[aä]gungen\s?:?`,
-  String.raw`(?:[^\n]{0,80}\s)?in Erwägung(?:, dass)?\s?[:,]?`,
-  String.raw`(?:[^\n]{3,80}\s)?erwägt(?:, dass)?\s?[:,]?`,
-  String.raw`(?:et |[^\n]{3,60}\s)?consid(?:érants?|ère)(?: que| en droit| en fait et en droit)?\s?[:,]?`,
-  String.raw`(?:In |En )?(?:diritto|droit)\s?:?`,
-  String.raw`Considerand[oi](?: in diritto)?\s?:?`,
-  String.raw`[^\n]{3,60}\sconsiders\s?:?`,
-]);
-/** Zweite Überschrift der BGE-Sammlung unter «Erwägungen» (dazwischen ihr Kolumnentitel). */
-const AUS_DEN_ERWAEGUNGEN = /^\s*(?:BGE \d+ [IVX]+ \d+ S\. \d+\s*)?(?:Aus den Erwägungen|Extrait des considérants|Dai considerandi|Estratto dei considerandi)\s?:?[ \t]*(?=\n)/i;
-/**
- * Spruchformeln DE/FR/IT/EN als eigene Zeile mit Doppelpunkt: «Demnach erkennt das Bundesgericht:»,
- * «Demnach entscheidet der Einzelrichter:», «Es wird beschlossen und erkannt:», «wird erkannt:»,
- * «Das Bundespatentgericht beschliesst:», «verfügt die Einzelrichterin:», «Par ces motifs, la Cour des
- * plaintes prononce:», «Le président décide :», «Per questi motivi, il Tribunale federale pronuncia:».
- */
-const VERB = 'erkennt|entscheidet|beschliesst|verfügt|prononce|décide|ordonne|arrête|reconnaît|pronuncia|decide|decreta|decides|orders';
-const SPRUCH = new RegExp([
-  String.raw`(?:^|\n)[ \t]*(?:`,
-  String.raw`(?:Demnach|Demgemäss|Aus diesen Gründen|Par ces motifs|Per questi motivi)[^\n:]{0,90}(?:\n[^\n:]{1,60})?`,
-  String.raw`|(?:Es )?wird (?:sodann |demnach )?(?:erkannt|beschlossen|verfügt|entschieden)(?: und (?:erkannt|beschlossen|verfügt))?`,
-  String.raw`|(?:Der|Die|Das|Le|La|Il|The|L['’])[^\n:]{2,90}\s(?:${VERB})(?: und (?:${VERB}))?`,
-  String.raw`|(?:erkennt|verfügt|beschliesst|entscheidet) (?:der|die|das) [^\n:]{3,50}`,
-  String.raw`)\s?:[ \t]*(?=\n|$)`,
-  // SG: Überschrift «Entscheid» (mit Verfahrenszeile) unmittelbar vor Ziff. 1.
-  String.raw`|(?:^|\n)[ \t]*Entscheid[ \t]*(?:\n[ \t]*im [^\n]{3,80})?(?=\n\s*1\.)`,
-].join(''), 'gi');
-/** Vermerk «ohne schriftliche Begründung» bzw. Dispositiv, das eine Begründung erst auf Verlangen vorsieht. */
-const OHNE_BEGRUENDUNG = /ohne\s+schriftliche\s+Begründung|Auf\s+eine\s+schriftliche\s+Begründung[\s\S]{0,80}verzichtet|(?:eine|keine)\s+Begründung\s+verlangt/i;
-
-interface Teile {
-  sachverhalt: string; erwaegungen: string; dispositiv: string; ohneBegruendung: boolean;
-  /** Spruchformel samt Dispositiv, in Vergleichsform. */
-  abSpruch: string;
-}
-
-/** Steht zwischen zwei Spruchformeln nur eine Dispositiv-Ziffernfolge ab 1? (Beschluss und Urteil in einem.) */
-const nurZiffern = (s: string): boolean => /^\s*1\.\s/.test(s) && !/\n[ \t]*\d{1,2}\.\d/.test(s);
-
-export function teileQuelle(q: string): Teile {
-  const e = TITEL_ERWAEGUNG.exec(q);
-  const eVon = e?.index ?? 0;
-  let eBis = e ? e.index + e[0].length : 0;
-  eBis += AUS_DEN_ERWAEGUNGEN.exec(q.slice(eBis))?.[0].length ?? 0;
-  const spruch = [...q.matchAll(SPRUCH)].filter((m) => m.index >= eBis).map((m) => ({ von: m.index, bis: m.index + m[0].length }));
-  // Massgeblich ist die LETZTE Formel (frühere stehen im Zitat der Vorinstanz), samt unmittelbar
-  // vorangehendem Beschluss desselben Gerichts («Es wird beschlossen: 1.–3. … Es wird erkannt: 1.–9.»).
-  let k = spruch.length - 1;
-  while (k > 0 && nurZiffern(q.slice(spruch[k - 1].bis, spruch[k].von))) k--;
-  const d = spruch[k];
-  const s = e ? TITEL_SACHVERHALT.exec(q.slice(0, eVon)) : null;
-  return {
-    sachverhalt: s ? q.slice(s.index + s[0].length, eVon).trim() : '',
-    erwaegungen: e ? q.slice(eBis, d?.von).trim() : '',
-    dispositiv: d ? q.slice(d.bis).trim() : '',
-    abSpruch: d ? kern(q.slice(d.von)) : '',
-    ohneBegruendung: !e && !!d && OHNE_BEGRUENDUNG.test(q),
+/** Erkennt Kopfzeilen mit dem EIGENEN Aktenzeichen; ein fremdes ist immer ein Zitat. */
+function eigenerKopf(docket: string): (z: string) => boolean {
+  const eigene = docket.split(/[,;&]/).map((t) => t.match(/[A-Za-zÄÖÜ]+|\d+/g)).filter((t) => !!t && t.length > 1)
+    .map((t) => new RegExp(`(?<![\\p{L}\\d])${t!.join('[ ._/-]{0,2}')}(?!\\d)`, 'gu'));
+  return (z) => {
+    if (!eigene.some((re) => z.search(re) >= 0)) return false;
+    if (/^Urteil des Verwaltungsgerichts des Kantons Bern vom \S+(?: \S+)? \d{4}, /.test(z) || /^Urteil des Verwaltungsgerichts des Kantons Bern vom [\d.]+, /.test(z)) return true;
+    return /^[\s,;/&+\-–\d]{0,12}$/.test(eigene.reduce((s, re) => s.replace(re, ''), z));
   };
 }
 
-// ── Prüfung ──────────────────────────────────────────────────────────────────
-/** So viele Buchstaben/Ziffern müssen wieder übereinstimmen, damit nach einer Abweichung weitergelesen wird. */
-const STUECK = 24;
+/**
+ * Zeilennummern belegter Paginierung. Beleg: Die Zahlen einer Form zählen durch das Dokument
+ * lückenlos ab 1 oder 2 (bei «n / N» bis N); eine doppelt vorkommende Seitenzeile ist mehrdeutig und
+ * bleibt stehen. Kopfzeilen fallen nur mit eigenem Aktenzeichen direkt neben einer belegten Seitenzahl.
+ */
+export function belegteSeiten(zeilen: readonly string[], docket: string): Set<number> {
+  const istKopf = eigenerKopf(docket);
+  const nachbar = (i: number, schritt: number): number => {
+    let j = i + schritt;
+    while (j >= 0 && j < zeilen.length && !zeilen[j]) j += schritt;
+    return j;
+  };
+  const amKopf = (i: number) => [nachbar(i, -1), nachbar(i, 1)].filter((j) => zeilen[j] !== undefined && istKopf(zeilen[j]));
+  const weg = new Set<number>();
+  SEITENFORMEN.forEach((form, f) => {
+    const jeN = new Map<string, { i: number; n: number }[]>();
+    zeilen.forEach((z, i) => {
+      const m = form.exec(z);
+      if (!m || (f === 3 && !amKopf(i).length)) return;
+      const gesamt = m[2] ?? '';
+      jeN.set(gesamt, [...(jeN.get(gesamt) ?? []), { i, n: Number(m[1]) }]);
+    });
+    for (const [gesamt, alle] of jeN) {
+      const folge: { i: number; n: number }[] = [];
+      for (const x of alle) if (folge.length ? x.n === folge[folge.length - 1].n + 1 : x.n === 1 || x.n === 2) folge.push(x);
+      if (!folge.length || (gesamt && folge[folge.length - 1].n !== Number(gesamt))) continue;
+      if (!gesamt && folge.length === 1 && !(folge[0].n === 2 && (f === 1 || amKopf(folge[0].i).length))) continue;
+      for (const x of folge) {
+        if (alle.filter((y) => y.n === x.n).length > 1) continue;
+        weg.add(x.i);
+        for (const j of amKopf(x.i)) weg.add(j);
+      }
+    }
+  });
+  return weg;
+}
+
+// ── Teile des Urteils ────────────────────────────────────────────────────────
+/** Reine Abschnittstitel: Die Oberfläche setzt denselben Titel, darum nicht zusätzlich im Text. */
+const NUR_TITEL = new Set(['sachverhalt', 'prozessgeschichte', 'faits', 'enfait', 'fatti', 'infatto', 'erwägungen', 'erwägung',
+  'ausdenerwägungen', 'extraitdesconsidérants', 'daiconsiderandi', 'estrattodeiconsiderandi', 'considérant', 'considérants', 'considérantendroit',
+  'considerando', 'considerandi', 'considerandoindiritto', 'droit', 'endroit', 'diritto', 'indiritto', 'begründung']);
+const TITEL_SACHVERHALT = [
+  /^(?:Sachverhalt|SACHVERHALT|(?:[IVX]+\. )?Prozessgeschichte|Faits|FAITS|En fait|EN FAIT|Fatti|FATTI|In fatto|IN FATTO)\s?:?$/,
+  /^(?:.{3,60}, )?[Vv]u(?: que)?\s?[:,]?$/,
+  /^Nach Einsicht(?: in)?\s?[:,]?$/,
+  /^.{3,60} (?:stellt|hält) fest(?:, dass)?\s?[:,]?$/,
+  /^.{3,60} entnimmt den Akten\s?:?$/,
+];
+const TITEL_ERWAEGUNG = [
+  /^(?:Sachverhalt und |Aus den |[IVX]+\. )?(?:Erwägung(?:en)?|Erwagungen|ERWÄGUNG(?:EN)?)\s?:?$/,
+  /^(?:.{0,80}\s)?[Ii]n Erwägung(?:, dass)?\s?[:,]?$/,
+  /^(?!.*(?:Vorinstanz|Bezirksgericht)).{3,80}\serwägt(?:, dass)?\s?[:,]?$/,
+  /^erwägt\s?:$/,
+  /^(?:et considérant|(?:La|Le|The) .{3,60} (?:considère|considers))(?: que| en droit| en fait et en droit)?\s?[:,]?$/,
+  /^(?:Considérants?|CONSIDÉRANTS?)(?: en droit)?\s?:?$/,
+  /^(?:En droit|EN DROIT|Droit|DROIT|In diritto|IN DIRITTO|Diritto|DIRITTO|Considerand[oi](?: in diritto)?)\s?:?$/,
+];
+/** Nur wenn kein üblicher Titel gefunden wird. */
+const TITEL_BEGRUENDUNG = [/^(?:[IVX]+\. )?Begründung\s?:?$/];
+const AUS_DEN_ERWAEGUNGEN = /^(?:Aus den Erwägungen|Extrait des considérants|Dai considerandi|Estratto dei considerandi)\s?:?$/i;
 
 /**
- * Liest die Erwägungs-Blöcke und den Erwägungsteil der Quelle Zeichen für Zeichen nebeneinander.
- * Leer = quelltreu. Damit fallen auf: Umstellung, Lücke, verlorener Anfang, Doppelung, fremder Text,
- * Dispositiv in einer Erwägung. Einzige zulässige Abweichung: Vor einer Marke fehlt die nackte Nummer
- * einer übergeordneten Überschrift («2.» vor «2.1») — die Marke selbst sagt sie.
+ * Spruchformeln DE/FR/IT/EN, immer mit Spruch-Verb: «Demnach erkennt das Bundesgericht:», «Es wird
+ * beschlossen und erkannt:», «Das Bundespatentgericht beschliesst:», «verfügt die Einzelrichterin:», «Par
+ * ces motifs, la Cour des plaintes prononce:», «Per questi motivi, il Tribunale federale pronuncia:».
+ * «Demnach ist … zu entscheiden:» (BGE 147 III 561) ist keine.
  */
-export function pruefeErwaegungen(bloecke: readonly EntscheidBlock[], erwaegungen: string): string[] {
-  const quelle = kern(erwaegungen);
-  let text = '';
-  const anfang = new Set<number>();
+const VERB = '(?:erkennt|entscheidet|beschliesst|verfügt|stellt.{3,60}fest|prononce|décide|ordonne|arrête|reconnaît|pronuncia|decide|decreta|decides|orders)';
+const PARTIZIP = '(?:erkannt|beschlossen|verfügt|entschieden)';
+const SPRUCH = [
+  new RegExp(`^(?:Demnach|Demgemäss|Aus diesen Gründen|Par ces motifs|Per questi motivi)\\b.{0,60}?\\s(?:${VERB}|wird ${PARTIZIP})(?:\\s.{0,60})?$`, 'i'),
+  new RegExp(`^(?:Es )?wird (?:sodann |demnach )?${PARTIZIP}(?: und ${PARTIZIP})?$`, 'i'),
+  new RegExp(`^(?:Der|Die|Das|Le|La|Il|The|L['’]).{2,90}\\s${VERB}(?: und ${VERB})?$`, 'i'),
+  /^(?:erkennt|verfügt|beschliesst|entscheidet) (?:der|die|das) .{3,50}$/i,
+];
+/** Vermerk «ohne schriftliche Begründung» bzw. Dispositiv, das eine Begründung erst auf Verlangen vorsieht. */
+const OHNE_BEGRUENDUNG = /ohne\s+schriftliche\s+Begründung|Auf\s+eine\s+schriftliche\s+Begründung[\s\S]{0,80}verzichtet|(?:eine|keine)\s+Begründung\s+verlangt/i;
+/** Ab hier folgen Unterschriften und Rechtsmittelbelehrung — sie gehören nicht zur letzten Dispositiv-Ziffer. */
+const SCHLUSS = /^(?:(?:Im Namen|Au nom|In nome) |Rechtsmittelbelehrung|(?:Indication des )?voies de (?:droit|recours)|(?:Indicazione dei )?rimedi giuridici|(?:Lausanne|Luzern|Lucerne|Lugano|Bellinzon[ae]|St\. Gallen), (?:den |le |li |il )?\d|(?:Der|Die|Le|La|Il) [^.]{3,60}:$)/i;
+/** Beginn des Teils zwischen Parteien und Erwägungen (ZH, eidg. Gerichte). */
+const GEGENSTAND = /^(?:betreffend\b|Gegenstand\b|Objet\b|Oggetto\b)/i;
+export const TITEL_VORSPANN = 'Gegenstand und Anträge';
+
+interface Spanne { von: number; bis: number }
+interface Teile {
+  /** Titelzeilen, die nicht im Text stehen (Oberfläche setzt sie). */
+  titel: Set<number>;
+  vorspann: Spanne | null; sachverhalt: Spanne | null; erwaegungen: Spanne | null; dispositiv: Spanne | null;
+  /** Zeile nach einem Erwägungstitel, der im Text bleibt («Die Kammer zieht in Erwägung:»), bzw. nach der Spruchformel. */
+  nachTitel: number; nachFormel: number;
+  ohneBegruendung: boolean; befunde: string[];
+}
+
+class Quelle {
+  readonly zeilen: string[];
+  readonly seiten: Set<number>;
+  constructor(volltext: string, docket: string, mitSeiten: boolean) {
+    this.zeilen = ohneLinks(volltext).replace(/\r\n?|\f/g, '\n').split('\n').map((z) => z.replace(/\s+/g, ' ').trim());
+    this.seiten = mitSeiten ? belegteSeiten(this.zeilen, docket) : new Set();
+  }
+  /** Nächste bzw. vorige Zeile mit Text (ohne Paginierung). */
+  text(i: number, schritt: 1 | -1): number {
+    let j = i;
+    while (j >= 0 && j < this.zeilen.length && (!this.zeilen[j] || this.seiten.has(j))) j += schritt;
+    return j;
+  }
+  /** Setzt an dieser Zeile ein neuer Satz an? Nicht bei «…, / 2. Aufl. 2020» oder «beträgt / 3. Säule». */
+  neuerSatz(i: number): boolean {
+    const vor = this.zeilen[this.text(i - 1, -1)];
+    return !vor || !this.zeilen[i - 1] || ZEILE_ZU.test(vor) && !vor.endsWith(',') || /^[\d.]+$|^[IVX]+\.(?:\s|$)|\]$/.test(vor) || !/\p{L}{3}/u.test(vor) || NUR_TITEL.has(kern(vor))
+      // Zwischenüberschrift ohne Satzzeichen, danach die nackte Nummer («Compétence du Tribunal / 11.»).
+      || (/^\d{1,2}\.$/.test(this.zeilen[i]) && vor.length <= 60 && /^\p{Lu}/u.test(vor) && ZEILE_ZU.test(this.zeilen[this.text(this.text(i - 1, -1) - 1, -1)] ?? ''));
+  }
+  /** Gliederungsnummer am Zeilenanfang; eine einfache «3.» nur, wenn dort ein Satz beginnt, «5.2» nicht nach «E.». */
+  nummer(i: number): number[] | null {
+    const n = this.seiten.has(i) ? null : nummerAmZeilenanfang(this.zeilen[i]);
+    if (!n) return null;
+    const vor = this.zeilen[this.text(i - 1, -1)] ?? '';
+    return (n.length > 1 ? !/(?:^|[\s(])(?:E|consid|Erw|Erwägung(?:en)?|Ziff|Ziffer|Art|N|Rz|n|und|et|bis|sowie)\.?,?$/.test(vor) : this.neuerSatz(i)) ? n : null;
+  }
+  /** Zeilen einer Spanne; über einen Seitenumbruch läuft der Satz weiter. */
+  spanne({ von, bis }: Spanne, ohne: ReadonlySet<number> = new Set()): string[] {
+    const out: string[] = [];
+    let umbruch = false;
+    for (let i = von; i < bis; i++) {
+      if (this.seiten.has(i)) { umbruch = true; while (out.length && !out[out.length - 1]) out.pop(); continue; }
+      if (ohne.has(i) || (umbruch && !this.zeilen[i])) continue;
+      if (umbruch && out.length && /[.:;!?]$/.test(out[out.length - 1])) out.push('');
+      umbruch = false;
+      out.push(this.zeilen[i]);
+    }
+    return out;
+  }
+}
+
+/** Titel über ein oder zwei Zeilen, als eigene Zeile belegt; liefert die Zeile danach. */
+function titelBei(q: Quelle, i: number, muster: readonly RegExp[]): number | null {
+  const z = q.zeilen[i];
+  if (!z || q.seiten.has(i)) return null;
+  const vor = q.zeilen[q.text(i - 1, -1)] ?? '';
+  // Ein allein umbrochenes Wort im Satz ist kein Titel.
+  const frei = !vor || !q.zeilen[i - 1] || q.seiten.has(i - 1) || /[.:;,!?)»"”\]]$/.test(vor);
+  for (const bis of /[.:;!?]$/.test(z) ? [i + 1] : [i + 1, i + 2]) { // über zwei Zeilen nur im selben Satz
+    const t = bis === i + 1 ? z : `${z} ${q.zeilen[i + 1] ?? ''}`;
+    if (muster.some((re) => re.test(t)) && (frei || t.endsWith(':') || nummerAmZeilenanfang(q.zeilen[q.text(bis, 1)] ?? '')) && q.text(bis, 1) < q.zeilen.length) return bis;
+  }
+  return null;
+}
+function sucheTitel(q: Quelle, von: number, bis: number, muster: readonly RegExp[]): Spanne | null {
+  for (let i = von; i < bis; i++) { const e = titelBei(q, i, muster); if (e !== null) return { von: i, bis: e }; }
+  return null;
+}
+
+interface Formel extends Spanne { art: string }
+function formelBei(q: Quelle, i: number): Formel | null {
+  const z = q.zeilen[i];
+  if (!z || q.seiten.has(i)) return null;
+  // SG: Überschrift «Entscheid» (mit Verfahrenszeile) unmittelbar vor Ziff. 1.
+  if (z === 'Entscheid') {
+    const j = q.text(i + 1, 1);
+    const bis = /^im .{3,80}$/.test(q.zeilen[j] ?? '') ? j + 1 : i + 1;
+    return /^1\./.test(q.zeilen[q.text(bis, 1)] ?? '') ? { von: i, bis, art: 'Entscheid' } : null;
+  }
+  for (const bis of /[.:;!?]$/.test(z) ? [i + 1] : [i + 1, i + 2]) { // über zwei Zeilen nur im selben Satz
+    const t = bis === i + 1 ? z : `${z} ${q.zeilen[i + 1] ?? ''}`;
+    const k = SPRUCH.findIndex((re) => re.test(t.replace(/\s?:$/, '')));
+    if (k < 0) continue;
+    const folge = q.zeilen[q.text(bis, 1)] ?? '';
+    const ziffer = /^(?:1\.|1$|1 |I\.|I$|A\.$|a\))/.test(folge);
+    // Mit Doppelpunkt auch vor einem einzigen Spruch ohne Ziffer; ohne Doppelpunkt nur «Demnach …»/«Es wird …» vor Ziff. 1.
+    if (t.endsWith(':') ? ziffer || /^\p{Lu}/u.test(folge) : ziffer && k < 2) {
+      return { von: i, bis, art: k === 1 ? 'passiv' : kern(t.replace(new RegExp(VERB, 'gi'), '')) };
+    }
+  }
+  return null;
+}
+
+/** Laufen zwischen `von` und `bis` (nach einer Formel) die Erwägungsnummern weiter? Dann war sie zitiert. */
+function nummernLaufenWeiter(q: Quelle, eVon: number, formel: number, von: number, bis: number): boolean {
+  let letzte: number[] | null = null;
+  for (let i = eVon; i < formel; i++) letzte = q.nummer(i) ?? letzte;
+  if (!letzte) return false;
+  let ziffer = 0; // letzte Ziffer des Dispositivs selbst
+  for (let i = von; i < bis; i++) {
+    if (!q.seiten.has(i) && SCHLUSS.test(q.zeilen[i])) return false;
+    const n = q.nummer(i);
+    if (!n) continue;
+    if (n.length === 1 && (n[0] === ziffer + 1 || n[0] === 1)) { ziffer = n[0]; continue; }
+    if (istFolge(letzte, n)) return true;
+  }
+  return false;
+}
+
+function teile(q: Quelle, sammlung: boolean): Teile {
+  const ende = q.zeilen.length;
+  const t: Teile = { titel: new Set(), vorspann: null, sachverhalt: null, erwaegungen: null, dispositiv: null, nachTitel: 0, nachFormel: ende, ohneBegruendung: false, befunde: [] };
+  const merke = (s: Spanne): number => {
+    if (NUR_TITEL.has(kern(q.zeilen.slice(s.von, s.bis).join(' ')))) { for (let i = s.von; i < s.bis; i++) t.titel.add(i); return s.bis; }
+    return s.von; // Titel mit eigenem Inhalt («Die Kammer zieht in Erwägung:») bleibt im Text
+  };
+  const e = sucheTitel(q, 0, ende, TITEL_ERWAEGUNG) ?? sucheTitel(q, 0, ende, TITEL_BEGRUENDUNG);
+
+  // ── Spruchformel: die letzte zählt; ein Sammlungsauszug hat nie eine ──
+  const formeln: Formel[] = [];
+  for (let i = e?.bis ?? 0; i < ende && !sammlung; i++) { const f = formelBei(q, i); if (f) { formeln.push(f); i = f.bis - 1; } }
+  let k = formeln.length - 1;
+  const letzteFormel = formeln[k];
+  // Beschluss und Urteil in einem («Es wird beschlossen: 1.–3. … Es wird erkannt: 1.–9.»): nur gleichartige Formeln,
+  // zwischen denen nichts als Dispositiv steht.
+  while (k > 0 && formeln[k - 1].art === formeln[k].art && e && !nummernLaufenWeiter(q, e.bis, formeln[k - 1].von, formeln[k - 1].bis, formeln[k].von)) k--;
+  if (e && letzteFormel && nummernLaufenWeiter(q, e.bis, formeln[k].von, letzteFormel.bis, ende)) {
+    t.befunde.push('nach der Spruchformel laufen Erwägungsnummern weiter');
+    k = -1;
+  }
+  const d = formeln[k] ?? null;
+  if (d) { t.dispositiv = { von: d.von, bis: ende }; t.nachFormel = d.bis; }
+
+  const vorE = e?.von ?? d?.von ?? ende;
+  const s = sucheTitel(q, 0, vorE, TITEL_SACHVERHALT);
+  let g = 0;
+  while (g < (s?.von ?? vorE) && !GEGENSTAND.test(q.zeilen[g])) g++;
+  const kopfEnde = s?.von ?? vorE;
+  const zwischen = kern(q.zeilen.slice(g < kopfEnde ? g : 0, kopfEnde).join('')).length;
+
+  if (!e) {
+    // Vermerk «ohne Begründung» gilt nur, wenn zwischen Parteien und Spruch auch keine steht.
+    t.ohneBegruendung = !!d && !s && zwischen <= (g < kopfEnde ? 400 : 700) && OHNE_BEGRUENDUNG.test(q.zeilen.join('\n'));
+    return t;
+  }
+  // Steht vor dem Sachverhalts-Titel mehr als ein Rubrum (Rechtsbegehren o. ä.), wird es mitgezeigt, samt Titelzeile.
+  if (s) t.sachverhalt = { von: !sammlung && zwischen > (g < kopfEnde ? 500 : 1500) ? (g < kopfEnde ? g : 0) : merke(s), bis: e.von };
+  else if (!sammlung && (zwischen > 250 || q.zeilen.slice(g < kopfEnde ? g : 0, kopfEnde).some((z) => /(?:begehren|Antr[aä]ge?|Urteil|Entscheid|Verfügung|Beschluss|Anklage)\b[^:]{0,60}:$/i.test(z)))) {
+    // Rechtsbegehren, Urteil der Vorinstanz, Anträge ohne Sachverhalts-Titel (ZH): zeigen, im Zweifel samt Rubrum.
+    t.vorspann = { von: g < kopfEnde ? g : 0, bis: e.von };
+  }
+  let eVon = merke(e);
+  if (eVon === e.bis) {
+    const zweite = q.zeilen.findIndex((z, i) => i >= eVon && !!z && !/^BGE \d+ [IVX]+ \d+ S\. \d+$/.test(z));
+    if (AUS_DEN_ERWAEGUNGEN.test(q.zeilen[zweite] ?? '')) { t.titel.add(zweite); eVon = zweite + 1; }
+  }
+  t.erwaegungen = { von: eVon, bis: d?.von ?? ende };
+  t.nachTitel = Math.max(eVon, e.bis);
+  return t;
+}
+
+// ── Erwägungen: OCL-Marken am Volltext belegen ───────────────────────────────
+interface Beginn { zeile: number; marke: string }
+
+/**
+ * Sucht zu jeder OCL-Erwägung die Zeile, an der ihre Nummer steht und ab der ihr Text Zeichen für
+ * Zeichen folgt. Zwischen zwei Erwägungen darf nur Paginierung stehen und die nackte Nummer der
+ * übergeordneten Überschrift («2.» vor «2.1»). Alles andere ist ein Befund.
+ */
+function belegeMarken(q: Quelle, e: Spanne, ref: string, bloecke: readonly EntscheidBlock[]): { beginne: Beginn[]; eltern: Set<number>; befunde: string[] } {
+  const ab: number[] = [];
+  let k = '';
+  for (let i = 0; i < q.zeilen.length; i++) { ab.push(k.length); if (i >= e.von) k += kern(ohneKolumnentitel(q.zeilen[i], ref)); }
+  ab.push(k.length);
+  /** Kein Text: leer, Paginierung, blosse Satzzeichen, Kolumnentitel der Sammlung. */
+  const leer = (i: number) => q.seiten.has(i) || !kern(q.zeilen[i]) || (!!ref && q.zeilen[i].startsWith(`BGE ${ref} S. `));
+  const beginne: Beginn[] = [];
+  const eltern = new Set<number>();
+  const aus = (b: string) => ({ beginne, eltern, befunde: [b] });
+  let zeile = e.von, bisher = 0;
   for (const b of bloecke) {
-    const marke = kern((b.marke ?? '').replace(/^E\./, ''));
-    for (let k = 0; k <= marke.length && marke; k++) anfang.add(text.length + k);
-    text += marke + kern(b.text);
+    const marke = (b.marke ?? '').replace(/^E\.\s*/, '');
+    if (!marke) return aus('Quelle führt die Erwägungen ohne verlässliche Nummern');
+    const soll = kern(marke) + kern(ohneKolumnentitel(b.text, ref));
+    let j = zeile;
+    while (j < e.bis && !(new RegExp(`^${marke.replace(/\./g, '\\.')}[.)]?(?:\\s|$)`).test(q.zeilen[j]) && k.startsWith(soll, ab[j]))) j++;
+    if (j < e.bis && j > e.von && !marke.includes('.') && !q.neuerSatz(j) && !eltern.has(q.text(j - 1, -1))) return aus(`E. ${marke} steht mitten im Satz`);
+    if (j >= e.bis) return aus(`E. ${marke}: Nummer und Text stehen so nicht am Anfang einer Zeile des Volltexts`);
+    for (let i = zeile; i < j; i++) {
+      if (leer(i) || ab[i + 1] <= bisher) continue;
+      const nr = /^(\d+(?:\.\d+)*)\.?$/.exec(q.zeilen[i])?.[1];
+      if (!nr || ab[i] < bisher || !marke.startsWith(`${nr}.`)) return aus(`vor E. ${marke} fehlt Text der Quelle: «${q.zeilen[i].slice(0, 60)}»`);
+      eltern.add(i);
+    }
+    beginne.push({ zeile: j, marke });
+    bisher = ab[j] + soll.length;
+    zeile = j + 1;
+    while (zeile < e.bis && ab[zeile] < bisher) zeile++;
   }
-  const befunde: string[] = [];
-  const zeige = (s: string) => `${s.length} Zeichen «${s.slice(0, 40)}»`;
-  let i = 0, q = 0;
-  while (i < text.length || q < quelle.length) {
-    if (i < text.length && text[i] === quelle[q]) { i++; q++; continue; }
-    let j = i, at = -1;
-    while (j + STUECK <= text.length && (at = quelle.indexOf(text.slice(j, j + STUECK), q)) < 0) j++;
-    if (at < 0) { j = text.length; at = quelle.length; }
-    if (j > i) befunde.push(`nicht an dieser Stelle der Quelle: ${zeige(text.slice(i, j))}`);
-    const fehlt = quelle.slice(q, at);
-    if (fehlt && !(anfang.has(i) && /^\d{1,5}$/.test(fehlt))) befunde.push(`Quelltext fehlt: ${zeige(fehlt)}`);
-    i = j; q = at;
-  }
-  return befunde;
+  for (let i = zeile; i < e.bis; i++) if (!leer(i)) return aus(`am Ende der Erwägungen fehlt Text der Quelle: «${q.zeilen[i].slice(0, 60)}»`);
+  if (!beginne.length) return aus('Quelle liefert keine Erwägungen');
+  return { beginne, eltern, befunde: [] };
 }
 
 /**
- * Zählung der Marken: aufsteigend, ab 1, ohne übersprungene Hauptziffer. Fängt das Zitat, das zufällig
- * in der Reihenfolge steht (GR ZR1 26 142: «…, 4. Aufl. 2024» ⇒ «E. 4» nach E. 1.3). Sammlungsauszüge
- * (BGE) drucken nur einzelne Erwägungen — dort nur aufsteigend.
+ * Zählung: aufsteigend, ab 1, ohne übersprungene Hauptziffer (GR ZR1 26 142: «…, 4. Aufl. 2024» ⇒ «E. 4» nach
+ * E. 1.3); und keine Folgenummer am Zeilenanfang INNERHALB einer Erwägung (übersehene Überschrift). BGE-
+ * Auszüge drucken nur einzelne Erwägungen — dort nur aufsteigend.
  */
-function pruefeZaehlung(bloecke: readonly EntscheidBlock[], sammlung: boolean): string[] {
+function pruefeZaehlung(q: Quelle, e: Spanne, beginne: readonly Beginn[], eltern: ReadonlySet<number>, sammlung: boolean): string[] {
   let vor: number[] = [0];
-  for (const b of bloecke) {
-    const n = (b.marke?.match(/\d+/g) ?? []).map(Number);
-    if (!n.length) continue;
-    const i = n.findIndex((x, k) => x !== vor[k]);
-    const steigt = i >= 0 ? n[i] > (vor[i] ?? -1) : /[a-z]$/.test(b.marke ?? '');
-    if (!steigt || (!sammlung && n[0] > vor[0] + 1)) return [`Zählung springt: ${b.marke} nach ${vor.join('.')}`];
+  for (const [x, { zeile, marke }] of beginne.entries()) {
+    const n = marke.split('.').map(Number);
+    const i = n.findIndex((y, k) => y !== vor[k]);
+    if (n.some(Number.isNaN) || i < 0 || n[i] <= (vor[i] ?? -1) || (!sammlung && n[0] > vor[0] + 1)) return [`Zählung springt: E. ${marke} nach ${vor.join('.')}`];
+    for (let z = zeile; z < (beginne[x + 1]?.zeile ?? e.bis); z++) {
+      if (q.seiten.has(z) || eltern.has(z)) continue;
+      const innen = z === zeile ? nummerAmZeilenanfang(q.zeilen[z].replace(/^[\d.]+[.)]?\s*/, '')) : q.nummer(z);
+      if (innen && istFolge(n, innen)) return [`E. ${marke} enthält die nächste Nummer ${innen.join('.')} am Zeilenanfang`];
+    }
     vor = n;
   }
   return [];
 }
 
 // ── Aufbau ───────────────────────────────────────────────────────────────────
-/** Absatz endet, wo die Zeile mit Satz-/Aufzählungszeichen schliesst (nicht mit «Abs.», «E.» vor der Zahl) … */
-const ZEILE_ZU = /(?<!(?:^|[\s(])(?:Art|Abs|Ziff|Nr|act|Urk|Fr|lit|let|al|ch|consid|cons|cpv|E|N|S|p))[.:;,!?)»"”]$/;
-/** … und die nächste mit Ziffer, Strich oder «dass/que» neu ansetzt. Reiner Umbruch, kein Wort ändert sich. */
+/** Neuer Absatz, wo nach einer solchen Zeile die nächste mit Ziffer, Strich oder «dass/que» neu ansetzt. Reiner Umbruch, kein Wort ändert sich. */
 const ZEILE_NEU = /^(?:\d{1,2}(?:\.\d{1,2})*\.?[a-z]?(?:\s+[^\d\s%].*)?|[a-z]\)(?:\s.*)?|[-–−•\uF02D](?:\s.*)?|(?:dass|que|qu['’]).*)$/;
 
 /** Fliesstext in Absätze: Leerzeilen der Quelle, sonst Zeilen, die erkennbar neu ansetzen (PDF-Zeilenumbrüche heilen). */
-function absaetze(s: string): string[] {
-  const zeilen = s.split('\n').map((z) => z.trim());
+function absaetze(zeilen: readonly string[]): string[] {
   let out = '';
-  zeilen.forEach((z, i) => {
-    const vor = zeilen[i - 1] ?? '';
-    out += (i ? (ZEILE_ZU.test(vor) && ZEILE_NEU.test(z) ? '\n\n' : '\n') : '') + z;
-  });
+  zeilen.forEach((z, i) => { out += (i ? (ZEILE_ZU.test(zeilen[i - 1]) && ZEILE_NEU.test(z) ? '\n\n' : '\n') : '') + z; });
   return bereinigeFliesstext(out).split('\n\n').filter(Boolean);
 }
-const ohneMarken = (s: string): EntscheidBlock[] => absaetze(s).map((text) => ({ marke: null, text }));
+const ohneMarken = (zeilen: readonly string[]): EntscheidBlock[] => absaetze(zeilen).map((text) => ({ marke: null, text }));
 
-/** Ab hier folgen Unterschriften und Rechtsmittelbelehrung — sie gehören nicht zur letzten Dispositiv-Ziffer. */
-const SCHLUSS = /\n[ \t]*(?:(?:Im Namen|Au nom|In nome) |Rechtsmittelbelehrung|(?:Indication des )?voies de (?:droit|recours)|(?:Indicazione dei )?rimedi giuridici|(?:Lausanne|Luzern|Lucerne|Lugano|Bellinzon[ae]|St\. Gallen), (?:den |le |li |il )?\d|(?:Der|Die|Le|La|Il)[ \t][^\n.]{3,60}:[ \t]*(?:\n|$))/i;
-
-/** OCL trennt das Dispositiv nicht immer ab: der letzte Absatz endet dann mit Spruchformel und Dispositiv. */
-function ohneAngehaengtesDispositiv(text: string, abSpruch: string): string {
-  const m = [...text.matchAll(SPRUCH)].find((x) => abSpruch.startsWith(kern(text.slice(x.index))));
-  return m ? text.slice(0, m.index) : text;
+/**
+ * Verlust-Abgleich: Der gezeigte Text muss den UNGEKÜRZTEN Volltext ab dem ersten gezeigten Teil bis zum
+ * Ende wiedergeben, Zeichen für Zeichen und in Reihenfolge. Ausgenommen sind nur belegte Paginierung, die
+ * nackten Abschnittstitel und die Elternnummer, die in der Marke steckt. null = kein Verlust.
+ */
+function verlust(q: Quelle, von: number, titel: ReadonlySet<number>, abschnitte: readonly EntscheidAbschnitt[], ref: string): string | null {
+  // Gegenprobe zu `belegteSeiten`, aus den entfernten Zeilen selbst: eine Zahl je Seite, lückenlos aufsteigend.
+  const zahlen = [...q.seiten].sort((a, b) => a - b).map((i) => SEITENFORMEN.map((re) => re.exec(q.zeilen[i])?.[1]).find(Boolean)).filter(Boolean).map(Number);
+  if (zahlen.some((n, i) => i > 0 && n !== zahlen[i - 1] + 1)) return `entfernte Seitenzahlen nicht lückenlos: ${zahlen.join(', ').slice(0, 80)}`;
+  const soll = kern(ohneKolumnentitel(q.zeilen.filter((_z, i) => i >= von && !q.seiten.has(i) && !titel.has(i)).join('\n'), ref));
+  let pos = 0;
+  for (const b of abschnitte.flatMap((a) => a.bloecke)) {
+    const segmente = (b.marke ?? '').replace(/^E\.\s*(?=\d)/, '').split('.').filter(Boolean);
+    const ist = kern(segmente.join('')) + kern(ohneKolumnentitel(b.text, ref));
+    const eltern = ['', ...segmente.slice(0, -1).map((_s, i) => segmente.slice(0, i + 1).join(''))];
+    const vorsatz = eltern.flatMap((_x, i) => eltern.slice(i).map((_y, j) => eltern.slice(i, i + j + 1).join(''))).find((v) => soll.startsWith(v + ist, pos));
+    if (vorsatz === undefined) return `Anzeige weicht ab bei «${soll.slice(pos, pos + 50)}»`;
+    pos += vorsatz.length + ist.length;
+  }
+  return pos === soll.length ? null : `Anzeige endet vor «${soll.slice(pos, pos + 50)}»`;
 }
 
 export type Quelltreu =
-  | { abschnitte: EntscheidAbschnitt[]; gliederung: Gliederungsstand; befunde: string[] }
+  | { abschnitte: EntscheidAbschnitt[]; gliederung: Gliederungsstand; befunde: string[]; entfernt: string[]; seitenBelassen?: string }
   | { abschnitte: null; grund: string };
 
-/**
- * Abschnitte eines Urteils aus dem Volltext, mit der OCL-Gliederung der Erwägungen, wenn sie quelltreu
- * ist. `abschnitte: null` ⇒ nicht aufnehmen (kein Erwägungsteil und kein Vermerk «ohne Begründung»).
- */
-export function quelltreueAbschnitte(
-  fullText: string | undefined, paras: readonly OclParagraph[], teileDispositiv: (roh: string) => EntscheidBlock[] | null,
-  /** true ⇒ BGE-Sammlungsauszug (nur einzelne Erwägungen abgedruckt). */
-  sammlung = false,
+function baue(
+  q: Quelle, paras: readonly OclParagraph[], teileDispositiv: (roh: string) => EntscheidBlock[] | null, ref: string, gliedern: boolean,
 ): Quelltreu {
-  const t = teileQuelle(quelltext(fullText));
-  if (!t.erwaegungen && !t.ohneBegruendung) return { abschnitte: null, grund: 'kein Erwägungsteil und kein Vermerk «ohne Begründung» im Volltext' };
+  const sammlung = !!ref;
+  const t = teile(q, sammlung);
+  if (!t.erwaegungen && !t.ohneBegruendung) {
+    const zusammenfassung = !paras.length && !t.dispositiv && kern(q.zeilen.join('')).length < 2500;
+    return { abschnitte: null, grund: zusammenfassung ? 'nur Zusammenfassung in der Quelle' : 'kein Erwägungsteil erkannt und nicht als Entscheid ohne Begründung belegt' };
+  }
   const abschnitte: EntscheidAbschnitt[] = [];
-  if (t.sachverhalt) abschnitte.push({ typ: 'sachverhalt', vollstaendig: true, bloecke: teileSachverhalt(absaetze(t.sachverhalt).join('\n\n')) });
+  if (t.vorspann) abschnitte.push({ typ: 'sachverhalt', titel: TITEL_VORSPANN, vollstaendig: true, bloecke: ohneMarken(q.spanne(t.vorspann)) });
+  if (t.sachverhalt) {
+    const flach = ohneMarken(q.spanne(t.sachverhalt));
+    const geteilt = teileSachverhalt(flach.map((b) => b.text).join('\n\n'));
+    const gleich = kern(geteilt.map((b) => `${b.marke ?? ''} ${b.text}`).join(' ')) === kern(flach.map((b) => b.text).join(' '));
+    abschnitte.push({ typ: 'sachverhalt', vollstaendig: true, bloecke: gleich || sammlung ? geteilt : flach });
+  }
 
   let befunde: string[] = [];
   let gliederung: Gliederungsstand = 'ohne-begruendung';
   if (t.erwaegungen) {
-    const gegliedert = normalisiereErwaegung(
-      paras.map((p) => ({ ...p, text: ohneAngehaengtesDispositiv(quelltext(p.text ?? p.text_excerpt), t.abSpruch) })), []);
-    befunde = [...pruefeErwaegungen(gegliedert, t.erwaegungen), ...pruefeZaehlung(gegliedert, sammlung),
+    const e = t.erwaegungen;
+    const ocl = normalisiereErwaegung(paras.map((p) => ({ ...p, text: ohneLinks(String(p.text ?? p.text_excerpt ?? '')) })), []);
+    const m = belegeMarken(q, { von: t.nachTitel, bis: e.bis }, ref, ocl);
+    befunde = [...(gliedern ? [] : ['ohne Gliederung aufgebaut']), ...t.befunde, ...m.befunde,
+      ...(m.befunde.length ? [] : pruefeZaehlung(q, e, m.beginne, m.eltern, sammlung)),
       ...(sammlung || t.dispositiv ? [] : ['keine Spruchformel erkannt — das Dispositiv steckt womöglich in einer Erwägung'])];
     gliederung = befunde.length ? 'ungegliedert' : 'am-volltext-geprueft';
-    const bloecke = befunde.length ? ohneMarken(t.erwaegungen) : gegliedert;
-    if (befunde.length && pruefeErwaegungen(bloecke, t.erwaegungen).length) return { abschnitte: null, grund: 'auch der ungegliederte Text gibt den Volltext nicht wieder' };
+    const bloecke = befunde.length ? ohneMarken(q.spanne(e, t.titel)) : [...ohneMarken(q.spanne({ von: e.von, bis: t.nachTitel })), ...m.beginne.map(({ zeile, marke }, i): EntscheidBlock => {
+      const [erste, ...rest] = q.spanne({ von: zeile, bis: m.beginne[i + 1]?.zeile ?? e.bis }, m.eltern);
+      return { marke: `E. ${marke}`, tiefe: marke.split('.').length, text: absaetze([erste.slice(marke.length).replace(/^[.)]?\s*/, ''), ...rest]).join('\n\n') };
+    })];
     abschnitte.push({ typ: 'erwaegung', bloecke });
   }
 
   if (t.dispositiv) {
-    const schluss = SCHLUSS.exec(t.dispositiv)?.index ?? t.dispositiv.length;
-    const ziffern = teileDispositiv(t.dispositiv.slice(0, schluss));
-    const bloecke = [...(ziffern ?? ohneMarken(t.dispositiv.slice(0, schluss))), ...ohneMarken(t.dispositiv.slice(schluss))];
-    const treu = kern(bloecke.map((b) => `${b.marke ?? ''} ${b.text}`).join(' ')) === kern(t.dispositiv);
-    abschnitte.push({ typ: 'dispositiv', bloecke: treu ? bloecke : ohneMarken(t.dispositiv) });
+    const formel = q.spanne({ von: t.dispositiv.von, bis: t.nachFormel });
+    let s = t.nachFormel;
+    while (s < t.dispositiv.bis && !SCHLUSS.test(q.zeilen[s])) s++;
+    const spruch = q.spanne({ von: t.nachFormel, bis: s });
+    const ziffern = teileDispositiv(spruch.join('\n'));
+    const treu = !!ziffern && kern(ziffern.map((b) => `${b.marke ?? ''} ${b.text}`).join(' ')) === kern(spruch.join(' '));
+    abschnitte.push({ typ: 'dispositiv', bloecke: [...ohneMarken(formel), ...(treu ? ziffern : ohneMarken(spruch)), ...ohneMarken(q.spanne({ von: s, bis: t.dispositiv.bis }))] });
   }
-  return { abschnitte, gliederung, befunde };
+  const von = Math.min(...[t.vorspann, t.sachverhalt, t.erwaegungen, t.dispositiv].map((x) => x?.von ?? Infinity));
+  const weg = verlust(q, von, t.titel, abschnitte, ref);
+  if (weg) return { abschnitte: null, grund: `Verlust-Abgleich: ${weg}` };
+  return { abschnitte, gliederung, befunde, entfernt: [...q.seiten].filter((i) => i >= von).map((i) => q.zeilen[i]) };
+}
+
+/**
+ * Abschnitte eines Urteils aus dem Volltext. Besteht der Aufbau den Verlust-Abgleich nicht, zweiter Versuch
+ * aus dem unveränderten Volltext (Seitenzahlen bleiben stehen) ohne Gliederung; sonst nicht aufnehmen.
+ */
+export function quelltreueAbschnitte(
+  det: { full_text?: string; docket_number?: string; court?: string },
+  paras: readonly OclParagraph[], teileDispositiv: (roh: string) => EntscheidBlock[] | null,
+): Quelltreu {
+  const volltext = String(det.full_text ?? '');
+  const docket = String(det.docket_number ?? '');
+  const ref = det.court === 'bge' ? docket.replace(/^(?:BGE|ATF|DTF)\s+/i, '') : '';
+  const erster = baue(new Quelle(volltext, docket, true), paras, teileDispositiv, ref, true);
+  if (erster.abschnitte || !erster.grund.startsWith('Verlust')) return erster;
+  const zweiter = baue(new Quelle(volltext, docket, false), paras, teileDispositiv, ref, false);
+  return zweiter.abschnitte ? { ...zweiter, seitenBelassen: erster.grund } : erster;
 }

@@ -80,6 +80,14 @@ export function waehleNeue(
   return sortierer(geholt.filter((s) => !bestandIds.has(s.id))).slice(0, n);
 }
 
+/**
+ * Grund, warum ein Gericht kein einziges Urteil liefert (Zeile «[kanton|eidg] <gericht>: übersprungen — …»).
+ * Auch der Total-Durchfall an der Quelltreue ist ein AUSFALL: dann hat die Quelle ihr Format geändert, und
+ * «nichts Neues» wäre falsch (§8). Einzelne Durchgefallene sind es nicht; sie stehen je als [quelltreue]-Zeile.
+ */
+export const gerichtOhneErgebnis = (ids: number, nichtQuelltreu: number): string =>
+  nichtQuelltreu ? `AUSFALL: ${ids} IDs, keines aufgenommen, ${nichtQuelltreu} nicht quelltreu abbildbar` : `${ids} IDs, aber 0 Details geholt`;
+
 /** Bestand + neue Zweige zusammenführen; Bestand gewinnt jede id-Kollision. */
 export function fuehreAdditivZusammen(
   basis: EntscheidSnapshot[],

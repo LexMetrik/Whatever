@@ -33,7 +33,7 @@ import { fassungslage } from './normtext/revisionen';
 import { GEBIET_LABEL } from './normtext/register';
 import { GATTUNG_RANG, gattungVon } from './materialien/gattung';
 import { erlassAltPfad, erlassPfad } from './normtext/erlassAdresse';
-import { ABSCHNITT_TITEL, GLIEDERUNG_HINWEIS, gliederungslage } from './rechtsprechung/abschnitte';
+import { abschnittTitel, GLIEDERUNG_HINWEIS, gliederungslage } from './rechtsprechung/abschnitte';
 import type { Rechtsgebiet } from './normtext/register';
 import type { BrowseErlass } from './normtext/browse-typen';
 import type { CurrencyEintrag } from './normtext/browse';
@@ -425,13 +425,16 @@ export function entscheidVolltextHtml(e: BrowseEntscheid, snap: EntscheidSnapsho
   }
   // Derselbe Hinweis wie im Leser (§8/§5): am Kopf der Erwägungen, sonst am ersten Abschnitt.
   const lage = gliederungslage(snap);
-  const hinweis = lage && lage !== 'am-volltext-geprueft' ? `<p>${esc(GLIEDERUNG_HINWEIS[lage])}</p>` : '';
+  const hinweisText = lage && GLIEDERUNG_HINWEIS[lage];
+  const hinweis = hinweisText
+    ? `<p>${esc(hinweisText)} <a href="${esc(snap.azaUrteil?.quelleUrl ?? snap.quelleUrl)}" rel="nofollow noopener" target="_blank">${esc(AMTLICHE_FASSUNG)} ↗</a></p>`
+    : '';
   const hinweisVor = snap.abschnitte.find((a) => a.typ === 'erwaegung') ?? snap.abschnitte[0];
   for (const a of snap.abschnitte) {
     const bloecke = a.bloecke
       .map((b) => `<p>${b.marke ? `<b>${esc(b.marke)}</b> ` : ''}${esc(b.text)}</p>`)
       .join('');
-    if (bloecke) inhalt += `<section><h2>${esc(ABSCHNITT_TITEL[a.typ] ?? a.typ)}</h2>${a === hinweisVor ? hinweis : ''}${bloecke}</section>`;
+    if (bloecke) inhalt += `<section><h2>${esc(abschnittTitel(a) ?? a.typ)}</h2>${a === hinweisVor ? hinweis : ''}${bloecke}</section>`;
   }
   return `<main>${kopf}${inhalt}</main>`;
 }
