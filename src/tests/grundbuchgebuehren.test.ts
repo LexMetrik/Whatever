@@ -286,9 +286,10 @@ describe('Grundbuch — geltende Fassungen', () => {
     expect(g('eigentum_erbgang', 'TI', 20_001)).toBe(30);           // 30.0015
     expect(g('eigentum_erbgang', 'TI', 20_100)).toBe(30.15);        // schon Promille, nicht mehr fest 30
     expect(g('eigentum_erbgang', 'TI', 25_000)).toBe(37.5);
+    expect(g('eigentum_erbgang', 'TI', 10_000_000)).toBe(18_750);   // 1,875 ‰ des ganzen Werts, ohne Obergrenze
     // 20’001 rundet auf 30.00: die Grenze selbst zeigt nur das Band
     const regel = tarifFuerGb('eigentum_erbgang', 'TI')!.tarif.regel;
-    expect(regel).toMatchObject({ typ: 'staffel_voll_prozent', baender: [{ bisChf: 20_000, fixChf: 30, prozent: 0 }, { bisChf: 2_000_000, fixChf: 0, prozent: 0.15 }, { fixChf: 0, prozent: 0.1875 }] });
+    expect(regel).toMatchObject({ typ: 'staffel_voll_prozent', baender: [{ bisChf: 20_000, fixChf: 30, prozent: 0 }, { bisChf: 2_000_000, fixChf: 0, prozent: 0.15 }, { bisChf: Infinity, fixChf: 0, prozent: 0.1875 }] });
     expect(g('eigentum_erbgang', 'TI', 2_000_000)).toBe(3000);
     expect(g('eigentum_erbgang', 'TI', 2_000_001)).toBe(3750);      // 3750.001875
     expect(g('stockwerkeigentum', 'TI', 1_000_000)).toBe(500);
