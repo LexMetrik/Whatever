@@ -248,12 +248,15 @@ describe('Betreibungsämter — Gemeinde-Auflösung (Goldwerte aus den Prüf-Sti
     });
     expect(fremd).toEqual([]);
   });
-  it('ZH: Adressen Zürich 1 (umgezogen), 2 und 5 (Besuchsadresse mit Strassen-PLZ, nicht Postfach-PLZ 8027/8031)', async () => {
+  it('ZH: Adressen Zürich 1 (umgezogen), 2 und 5 (Besuchsadresse mit Strassen-PLZ; Postfach 8027/8031 als Hinweis)', async () => {
     // stadt-zuerich.ch, Seiten Betreibungsamt Zürich 1 und 2; Zürich 1 ebenso geo_det.php?amt_search=160;
     // Zürich 5: Bundes-Adressregister «Fabrikstrasse 3 8005 Zürich» (api3.geo.admin.ch); abgerufen 26.12.2026
     const t = await betreibungsamtFuer('ZH', 'Zürich');
     const adressen = t?.art === 'stadtkreise' ? [0, 1, 4].map((i) => t.aemter[i]).map((a) => `${a.strasse}, ${a.plzOrt}`) : null;
     expect(adressen).toEqual(['Werdmühleplatz 3 / Amtshaus V, 8001 Zürich', 'Ulmbergstrasse 1, 8002 Zürich', 'Fabrikstrasse 3, 8005 Zürich']);
+    // «Postadresse: Postfach 8027 Zürich» bzw. «Postfach 8031 Zürich» auf den Seiten der Stadt
+    const hinweise = t?.art === 'stadtkreise' ? [1, 4].map((i) => t.aemter[i].hinweis) : null;
+    expect(hinweise).toEqual(['Postadresse: Postfach, 8027 Zürich', 'Postadresse: Postfach, 8031 Zürich']);
   });
   it('ZH-Städte lösen auf Stadtkreis-Ämter auf (Zürich 12, Winterthur 3)', async () => {
     const zh = await betreibungsamtFuer('ZH', 'Zürich');
