@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import type { InternRefs } from '../../components/NormText';
 import type { BrowseErlass, BrowseManifest } from '../../lib/normtext/browse-typen';
 import type { CurrencyMap, ErlassKopf } from '../../lib/normtext/browse';
+import { bezugstag } from '../../lib/normtext/revisionen';
+import { heuteIso } from '../../lib/format';
 import { KontextPanel } from '../../components/kontext/KontextPanel';
 import { QuellLink } from '../../components/ui/QuellLink';
 import { Datum } from '../../components/ui/Datum';
@@ -186,7 +188,7 @@ function PdfEmbedAnsicht({ erlass, currency, teilausfall, kopf, internRefs }: {
       <FruehUebersicht erlass={erlass} kopf={kopf} currency={currency} />
       {/* Einheitliches Kontext-Panel (B3): Entscheide/Materialien/Werkzeuge zu
           diesem Erlass am Leseende (Single Source mit dem Volltext-Reader). */}
-      <KontextPanel typ="norm" normKeys={[erlass.key]} stichtag={currency?.[erlass.key]?.geprueftAm ?? null} />
+      <KontextPanel typ="norm" normKeys={[erlass.key]} stichtag={bezugstag(currency?.[erlass.key]?.geprueftAm, heuteIso(new Date()))} />
       <nav className="mt-4 border-t border-line pt-5 flex flex-wrap justify-between gap-3 text-body-s" aria-label="Weitere Erlasse">
         <Link to="/gesetze" className="text-ink-500 hover:text-brass-700">← Alle Gesetze</Link>
         <a href={`/normtext/${erlass.pdfPfad}`} target="_blank" rel="noopener noreferrer" className="lc-link text-brass-700 hover:text-brass-800">Amtliches PDF in neuem Tab öffnen ↗</a>
@@ -240,7 +242,7 @@ function LiveVerweisAnsicht({ erlass, currency, teilausfall }: {
       <FruehUebersicht erlass={erlass} kopf={null} currency={currency} />
       {/* Einheitliches Kontext-Panel (B3) auch hier: Entscheide/Materialien/
           Werkzeuge zu diesem Erlass (Single Source, §5). */}
-      <KontextPanel typ="norm" normKeys={[erlass.key]} stichtag={currency?.[erlass.key]?.geprueftAm ?? null} />
+      <KontextPanel typ="norm" normKeys={[erlass.key]} stichtag={bezugstag(currency?.[erlass.key]?.geprueftAm, heuteIso(new Date()))} />
       <nav className="mt-4 border-t border-line pt-5 flex flex-wrap justify-between gap-3 text-body-s" aria-label="Weitere Erlasse">
         <Link to="/gesetze" className="text-ink-500 hover:text-brass-700">← Alle Gesetze</Link>
         {erlass.quelleUrl && <QuellLink href={erlass.quelleUrl} />}

@@ -3,7 +3,8 @@ import { standEtikett } from '../../../lib/normtext/international-extern';
 import type { CurrencyEintrag, ErlassKopf } from '../../../lib/normtext/browse';
 import type { ErlassTyp } from '../../../lib/normtext/register';
 import { erfassungsgrad, type Erfassungsgrad } from '../../../lib/normtext/erfassungsgrad';
-import { nichtKonsolidiertSatz, naechsteFassungSatz, zaehlWort } from '../../../lib/normtext/erlassKopfText';
+import { nichtKonsolidiertSatz, zaehlWort } from '../../../lib/normtext/erlassKopfText';
+import { fassungslage } from '../../../lib/normtext/revisionen';
 import type { KantonSystematik } from '../../../lib/normtext/systematik';
 import type { GliederungsKennzahlen } from '../gliederungsModell';
 import { AMTLICHE_FASSUNG, AMTLICHE_FASSUNG_AUFGEHOBEN } from '../../../lib/benennung';
@@ -64,7 +65,7 @@ export interface UebersichtsAngaben {
    *  §5); das «⚠» setzt das UI `aria-hidden` davor (B3). Die Box zeigt es seit
    *  Ä81 nicht mehr — das Feld bleibt als Aussage über den Erlass. */
   warnung: string | null;
-  /** Angekündigte, noch nicht geltende Fassung — andere Aussage als `warnung`,
+  /** Angekündigte oder bereits geltende neuere Fassung (`fassungslage`) — andere Aussage als `warnung`,
    *  beide können zugleich zutreffen. Seit Ä97 ebenfalls nur Titelblatt-Sache. */
   vorbehalt: string | null;
   /** §8-Sätze über die Grenzen der eigenen Erfassung. Leer ⇒ kein Block, statt
@@ -255,8 +256,7 @@ export function uebersichtsAngaben(e: UebersichtsEingabe): UebersichtsAngaben {
     zeilen,
     links,
     warnung: lebt && e.nichtKonsolidiert ? nichtKonsolidiertSatz(e.nichtKonsolidiertSeit) : null,
-    vorbehalt: lebt && e.currency?.naechsteFassungAb
-      ? naechsteFassungSatz(e.currency.naechsteFassungAb) : null,
+    vorbehalt: fassungslage(erlass, e.currency)?.satz ?? null,
     hinweise,
   };
 }

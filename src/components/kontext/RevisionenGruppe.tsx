@@ -27,7 +27,7 @@ const MAX_REVISIONEN = 10;
 
 // ─── S6 · Befund AE-1 (W2·29-WERKBANK-LESER, 23.9.2026) ─────────────────────
 // Der Marker `nichtKonsolidiert` umfasst KÜNFTIGE Änderungen; die Zeile sagte
-// trotzdem «In Kraft». Klassifikation und Stichtag (`currency.geprueftAm`) sind
+// trotzdem «In Kraft». Klassifikation und Bezugstag sind
 // dieselben wie im V3-Reiter «Änderungen» (`aenderungZeitbezug`, §5).
 function ZeitbezugZeile({ r, stichtag }: { r: RevisionBezug; stichtag: string | null }) {
   const bezug = aenderungZeitbezug(r, stichtag);
@@ -60,7 +60,7 @@ export function RevisionenGruppe({ revFehler, revAenderungen, revMarker, botscha
    *  Revisions-Verweis «Botschaft ansehen» ohne zweiten Fetch (§15). */
   botschaftNachKey: Map<string, BotschaftBezug>;
   locale: Locale;
-  /** `currency.geprueftAm` des Erlasses (§2: nie die Uhr); fehlt er, keine
+  /** Bezugstag (`lib/normtext/revisionen.bezugstag`), vom Aufrufer; fehlt er, keine
    *  Aussage «in Kraft» (S6). */
   stichtag?: string | null;
 }) {

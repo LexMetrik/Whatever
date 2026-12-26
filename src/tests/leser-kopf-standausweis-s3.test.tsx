@@ -83,13 +83,43 @@ describe('S3/F5 — Standausweis: eine Quelle, zwei Orte', () => {
     expect(standausweisSatz(GEPRUEFT)).not.toMatch(/verifiziert|gegengeprüft|garantiert|aktuell\b/);
   });
 
-  it('auch die künftige Fassung kommt aus derselben Quelle', () => {
+  it('künftige Fassung: Kopf «nächste Fassung ab», prerenderte Seite ohne Tagesdatum datumsneutral', () => {
     const datei: NormSnapshotDatei = JSON.parse(readFileSync(join(PUB, 'normtext', or.datei!), 'utf8'));
-    const c: CurrencyEintrag = { geprueftAm: GEPRUEFT, naechsteFassungAb: '2026-10-01' };
-    const satz = naechsteFassungSatz('2026-10-01');
-    expect(satz).toBe('nächste Fassung ab 01.10.2026');
+    // Datum hinter dem echten OR-Stand: auf eine schon gezeigte Fassung weist der Kopf nicht hin.
+    const c: CurrencyEintrag = { geprueftAm: GEPRUEFT, naechsteFassungAb: '2099-10-01' };
+    const satz = naechsteFassungSatz('2099-10-01');
+    expect(satz).toBe('nächste Fassung ab 01.10.2099');
     expect(kopf({ currency: c })).toContain(satz);
-    expect(erlassVolltextHtml(or, datei, c)).toContain(satz);
+    // Die statische Seite wird am Stichtag nicht neu gebaut: sie sagt nur, was bei der Prüfung feststand.
+    const seo = erlassVolltextHtml({ ...or, stand: '2026-10-01' }, datei, c);
+    expect(seo).toContain('geprüft am 14.08.2026 (maschinell) · bei dieser Prüfung angekündigt: Fassung ab 01.10.2099 — hier steht die Kopie vom 01.10.2026</p>');
+    expect(seo).not.toContain('nächste Fassung');
+  });
+
+  it('überholt: Kopf und prerenderte Seite sagen es im selben Satz, ohne Prüfdatum und ohne «nächste Fassung»', () => {
+    const datei: NormSnapshotDatei = JSON.parse(readFileSync(join(PUB, 'normtext', or.datei!), 'utf8'));
+    const satz = 'seit 15.01.2099 gilt eine neuere Fassung — hier steht die Kopie vom 01.10.2026';
+    const erlass = { ...or, stand: '2026-10-01' };
+    const faelle: CurrencyEintrag[] = [
+      { neuereFassungSeit: '2099-01-15' },
+      { geprueftAm: '2099-01-18', naechsteFassungAb: '2099-01-15' },
+    ];
+    for (const c of faelle) {
+      for (const html of [kopf({ erlass, currency: c }), erlassVolltextHtml(erlass, datei, c)]) {
+        expect(html).toContain(satz);
+        expect(html).not.toContain('nächste Fassung ab');
+      }
+    }
+    const ui = kopf({ erlass, currency: faelle[0] });
+    // Der Satz selbst führt auf die geltende Fassung, im Kopf wie in der prerenderten Seite.
+    for (const html of [ui, erlassVolltextHtml(erlass, datei, faelle[0])]) {
+      expect(html).toMatch(new RegExp(`<a href="${or.quelleUrl}"[^>]*>${satz}`));
+    }
+    expect(ui).not.toContain('geprüft am');
+    // «(+N weitere)» nur am künftigen Hinweis.
+    const zukunft = { art: 'inzwischen', ab: '2099-01-15', satz, weitere: 2, link: null } as const;
+    expect(kopf({ erlass, zukunft })).not.toContain('weitere)');
+    expect(kopf({ erlass, zukunft: { ...zukunft, art: 'kuenftig' } })).toContain('(+2 weitere)');
   });
 
   it('die Datumsform ist dieselbe Funktion wie im Reader (kein zweiter Formatierer)', () => {

@@ -1,9 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { createElement } from 'react';
+import { renderToString } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
 import {
   fassungsLink, zukunftsHinweis,
 } from '../pages/gesetz-leser/zukunftsfassungen';
+import { useZukunftsfassung } from '../pages/gesetz-leser/v3/useZukunftsfassung';
 import { naechsteFassungSatz } from '../lib/normtext/erlassKopfText';
 import type { BrowseErlass } from '../lib/normtext/browse-typen';
 import type { CurrencyEintrag } from '../lib/normtext/browse';
@@ -58,14 +61,60 @@ describe('W2·27 · Zukunftsfassungen-Hinweis im Leserkopf', () => {
     expect(h!.art).toBe('inzwischen');
     expect(h!.satz).toBe('seit 01.08.2026 gilt eine neuere Fassung — hier steht die Kopie vom 01.01.2026');
     expect(h!.satz).not.toContain('nächste Fassung');
-    // Der Link zeigt auf die Fassung, die GILT — das ist hier dieselbe Adresse.
-    expect(h!.link).toBe('https://www.fedlex.admin.ch/eli/cc/27/317_321_377/20260801/de');
+    // Der Link zeigt auf die Fassung, die GILT: undatiert, denn seither kann eine weitere gelten.
+    expect(h!.link).toBe('https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de');
   });
 
   it('INZWISCHEN IN KRAFT ohne Stand: kein erfundenes zweites Datum (§8)', () => {
     const c: CurrencyEintrag = { geprueftAm: GEPRUEFT, naechsteFassungAb: '2026-08-01' };
     const h = zukunftsHinweis(erlassBauen({ stand: '' }), c);
     expect(h!.satz).toBe('seit 01.08.2026 gilt eine neuere Fassung');
+  });
+
+  it('STICHTAG VERSTRICHEN zwischen zwei Abgleichen: ab dem Tag selbst der Überholt-Satz', () => {
+    const c: CurrencyEintrag = { geprueftAm: '2027-01-11', naechsteFassungAb: '2027-01-15' };
+    const satz = (heute: string) => zukunftsHinweis(erlassBauen(), c, [], heute)!.satz;
+    expect(satz('2027-01-14')).toBe('nächste Fassung ab 15.01.2027');
+    expect(satz('2027-01-15')).toBe('seit 15.01.2027 gilt eine neuere Fassung — hier steht die Kopie vom 01.01.2026');
+    // Eine falsch gehende Geräteuhr macht einen festgestellten Befund nicht rückgängig.
+    expect(zukunftsHinweis(erlassBauen(), { ...c, geprueftAm: '2027-01-18' }, [], '2020-01-01')!.art).toBe('inzwischen');
+  });
+
+  it('Der Leser reicht den heutigen Tag herein (Hook): derselbe Eintrag kippt am Stichtag', () => {
+    const c: CurrencyEintrag = { geprueftAm: '2027-01-11', naechsteFassungAb: '2027-01-15' };
+    const Probe = () => useZukunftsfassung(erlassBauen(), c)?.art ?? null;
+    // Zone festgelegt: die CI läuft in UTC und sähe den Unterschied sonst nicht.
+    vi.stubEnv('TZ', 'Europe/Zurich');
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date('2027-01-14T12:00:00+01:00'));
+      expect(renderToString(createElement(Probe))).toBe('kuenftig');
+      vi.setSystemTime(new Date('2027-01-15T00:30:00+01:00')); // Ortszeit; in UTC noch der 14.
+      expect(renderToString(createElement(Probe))).toBe('inzwischen');
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('ÜBERHOLT laut Generator: Überholt-Satz mit Link auf die geltende Fassung, ohne jede Uhr', () => {
+    const c: CurrencyEintrag = { neuereFassungSeit: '2027-01-15' };
+    expect(zukunftsHinweis(erlassBauen(), c)).toEqual({
+      art: 'inzwischen', ab: '2027-01-15', weitere: 0,
+      satz: 'seit 15.01.2027 gilt eine neuere Fassung — hier steht die Kopie vom 01.01.2026',
+      link: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de',
+    });
+    // VZAE am 18.1.2027: seit 1.1. überholt, seit 15.1. gilt schon die übernächste.
+    const zwei = zukunftsHinweis(erlassBauen({ stand: '2026-10-01' }), { neuereFassungSeit: '2027-01-01' }, ['2027-01-01', '2027-01-15'])!;
+    expect(zwei.satz).toBe('seit 01.01.2027 gilt eine neuere Fassung — hier steht die Kopie vom 01.10.2026');
+    expect(zwei.link).not.toMatch(/\d{8}/);
+    expect(zukunftsHinweis(erlassBauen({ aufgehoben: { seit: '2025-01-01' } }), c)).toBeNull();
+  });
+
+  it('KEIN FEHLALARM: der Text steht bereits auf der genannten Fassung (älteres Sidecar)', () => {
+    const aktuell = erlassBauen({ stand: '2027-01-15' });
+    expect(zukunftsHinweis(aktuell, { neuereFassungSeit: '2027-01-15' })).toBeNull();
+    expect(zukunftsHinweis(aktuell, { geprueftAm: '2027-01-11', naechsteFassungAb: '2027-01-15' }, [], '2027-01-16')).toBeNull();
   });
 
   it('MEHRERE: weitere künftige Inkrafttreten werden gezählt, Doppeldaten nur einmal', () => {
