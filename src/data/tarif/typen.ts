@@ -67,6 +67,8 @@ export interface KantonalerTarif {
   mwstInbegriffen?: boolean;
   /** Norm dazu, wenn sie nicht in `artikel` steht (SZ: § 2 Abs. 2 GebT). */
   mwstNorm?: string;
+  /** Bedingung dazu als Satzteil (SZ: nur bei pauschaler Zusprechung). */
+  mwstBedingung?: string;
   /** I4 — Bemessungskriterien: wonach die Behörde die konkrete Gebühr / das
    *  Honorar INNERHALB des Rahmens festsetzt. Aufzählung der Faktoren aus der
    *  kantonalen Bemessungsnorm (§7, wörtlich belegt in

@@ -400,6 +400,9 @@ describe('RV-170: Schlichtung im Instanzenzug', () => {
       ['zusatzversicherung_kvg', 'vereinfacht', 50_000, false, ['eine kantonale Instanz']],
       ['miete_pacht', 'ordentlich', 100_000, false, ['eine kantonale Instanz']],
     ] as [M, V, number, boolean, string[]][]) {
+      // DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3, RV-271): SG, AR und AI kennen für summarische Sachen vor der einzigen Instanz eigene
+      // Gebühren (SG Art. 10 Ziff. 211 und 312 GKV, AR Art. 16 Gebührenordnung, AI Art. 12 GGV); Beträge in prozesskosten-rv271.test.ts.
+      if (v === 'summarisch' && ['SG', 'AR', 'AI'].includes(kanton)) continue;
       const z = berechneInstanzenzug(kanton, sw, materie, v, alle, nv);
       expect(z.gesamtTitel).toMatch(/zwei kantonale Instanzen$/);
       expect(z.weitereSummen.filter((s) => s.titel.endsWith('eine kantonale Instanz')).map((s) => s.titel)).toEqual(titel);
@@ -1352,9 +1355,11 @@ describe('RV-22 eigene Tarife je Verfahrensart: LU, UR, OW', () => {
     // Kantone bleiben wortgleich und werden ohne diese zehn geprüft (jene in prozesskosten-kantone-deutschschweiz.test.ts), ebenso
     // FR, TI, VD, NE, GE, JU (prozesskosten-kantone-romandie.test.ts).
     const uebrige = (v: string[]) => v.filter((x) => !/^(ZH|NW|GL|ZG|SO|BS|BL|SH|AG|TG|FR|TI|VD|NE|GE|JU), /.test(x));
-    expect(vergleich('erstinstanz', 'summarisch').map((v) => v.slice(0, 2))).toEqual(['UR', 'GL', 'FR', 'BS', 'BL', 'SH', 'TG', 'TI', 'VS', 'VS']);
+    // DEKLARIERTE ÄNDERUNG (RV-271, 25.12.2026, §6.3): SG, AR und AI nennen den Rahmen der einzigen kantonalen Instanz (prozesskosten-rv271.test.ts).
+    const ohneEinzige = vergleich('erstinstanz', 'summarisch').filter((v) => !/^(SG|AR|AI), /.test(v));
+    expect(ohneEinzige.map((v) => v.slice(0, 2))).toEqual(['UR', 'GL', 'FR', 'BS', 'BL', 'SH', 'TG', 'TI', 'VS', 'VS']);
     // DEKLARIERTE ÄNDERUNG (RV-131, 25.12.2026, §6.3): VS nennt die Ansätze ohne Endurteil (Art. 18, 34 LTar) und in SchKG-Sachen (Art. 33 LTar).
-    expect(uebrige(vergleich('erstinstanz', 'summarisch'))).toEqual([UR_SUMM,
+    expect(uebrige(ohneEinzige)).toEqual([UR_SUMM,
       'VS, Gerichtskosten im summarischen Verfahren: Ausgewiesen ist der gemeinsame Rahmen zweier Ansätze. Endet das Verfahren mit einem Endurteil, gilt bei diesem Streitwert 1800–6000 (Art. 16 LTar), sonst 90–4800 (Art. 18 LTar).',
       'VS, Parteientschädigung im summarischen Verfahren: Ausgewiesen ist der gemeinsame Rahmen dreier Ansätze. Endet das Verfahren mit einem Endurteil, gilt bei diesem Streitwert 5800–8200 (Art. 32 LTar), sonst 1100–11 000 (Art. 34 LTar); in Betreibungs- und Konkurssachen gilt 250–3300 (Art. 33 LTar).']);
     // DEKLARIERTE ÄNDERUNG (RV-22 Teil b, 24.12.2026, §6.3): BE, SZ, AR, SG und GR haben seither eigene Rechtsmittel-Tarife

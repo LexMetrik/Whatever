@@ -141,7 +141,7 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
     kanton: 'SZ', erlassName: 'Gebührentarif für Rechtsanwälte', erlassNr: 'SRSZ 280.411',
     artikel: '§ 8', stand: '1.1.2015', kriterien: ['Wichtigkeit der Streitsache', 'Schwierigkeit', 'Umfang und Art der Arbeitsleistung', 'notwendiger Zeitaufwand'],
     kriterienNorm: '§ 2 Abs. 1 GebT Rechtsanwälte',
-    verifiziert: 'doppelt', mwstInbegriffen: true, mwstNorm: '§ 2 Abs. 2 GebT', // Pauschale (RV-112); unter 2000 Zeitaufwand: siehe prozesskosten.ts
+    verifiziert: 'doppelt', mwstInbegriffen: true, mwstNorm: '§ 2 Abs. 2 GebT', mwstBedingung: 'sofern das Gericht sie pauschal zuspricht', // Pauschale (RV-112); unter 2000 Zeitaufwand: siehe prozesskosten.ts
     quelleUrl: 'https://www.sz.ch/public/upload/assets/5862/280_411.pdf',
     hinweis: PE_HINWEIS.SZ.v,
     regel: { typ: 'staffel_rahmen', baender: [
