@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import {
-  erhebe, abstraktEli, isoAusToken, deDatum,
+  erhebe, erhebeLauf, abstraktEli, isoAusToken, deDatum,
   baueAutoBlock, schreibeVerfallMd, currencyJson,
   type ErlassBasis,
 } from '../../scripts/fedlex-wiedervorlage-generieren';
+import { lesePinsVoll } from '../../scripts/fedlex-pins';
 import { sammleTermine } from '../../scripts/verfall-parse';
 import { istRisikoPfad } from '../../scripts/gegenpruefung/kern';
 
@@ -296,6 +297,47 @@ describe('AUTO-Block ist Verfall-grammatik-konform', () => {
     expect(t?.datum).toBe('2026-10-01'); // aus der letzten Spalte «1.10.2026»
     // Header-Zeile («Nächste Prüfung») darf NICHT als Termin auftauchen
     expect(termine.some((x) => x.label.includes('Nächste Prüfung'))).toBe(false);
+  });
+});
+
+describe('Fassung ohne HTML (26.12.2026): sichtbar im Register statt verschwunden', () => {
+  const erlasse = [
+    erlass({ key: 'VEV', sr: '142.204', kuerzel: 'VEV', quelleUrl: 'https://www.fedlex.admin.ch/eli/cc/2018/493/de', fassungsToken: '20261001' }),
+    erlass({ key: 'MEPV', sr: '812.213', kuerzel: 'MepV', quelleUrl: 'https://www.fedlex.admin.ch/eli/cc/2020/552/de', fassungsToken: '20260701' }),
+  ];
+  const f = fakeFetch([{ eli: 'cc/2018/493', date: '2027-01-15' }, { eli: 'cc/2020/552', date: '2027-01-15' }]);
+  const stand = (kons: string) => ({ kons, file: 'x' });
+
+  it('Zeile mit Vermerk und Termin + 7 Tage; mit vorliegendem HTML keine Zeile', async () => {
+    const r = await erhebe(erlasse, '2027-01-18', f, new Map(), new Map([
+      ['cc/2018/493', [stand('2026-10-01')]],
+      ['cc/2020/552', [stand('2026-07-01'), stand('2027-01-15')]],
+    ]));
+    expect(r.ohneHtml.map((o) => o.key)).toEqual(['VEV']);
+    expect(r.currency.VEV).toBeUndefined(); // kein geprüft-Chip (§8)
+    const { termine } = sammleTermine(baueAutoBlock(r.wiedervorlage, '2027-01-18', [], r.ohneHtml));
+    expect(termine).toHaveLength(1);
+    expect(termine[0]).toMatchObject({ label: 'Fassung ohne HTML: VEV (SR 142.204)', datum: '2027-01-25' });
+    expect(termine[0].wert).toContain('Fedlex führt die Fassung 15.1.2027 als geltend, liefert sie aber noch nicht als HTML (geprüft 18.1.2027); unser Text ist seit 15.1.2027 überholt');
+  });
+
+  // Der ganze Weg, den main() schreibt: Pins → html-Abfrage → Erhebung → AUTO-Block.
+  it.each([undefined, '2028-01-01'])('erhebeLauf verdrahtet bis zur Register-Zeile (angekündigte Aufhebung: %s)', async (noLonger) => {
+    const pins = lesePinsVoll('  "vev|cc/2018/493|20261001|1|art_1|142.204"\n  "mepv|cc/2020/552|20260701|2|art_1|812.213"\n');
+    const zeile = (eli: string, date: string, mehr = {}) => ({ abstract: { value: `https://fedlex.data.admin.ch/eli/${eli}` }, date: { value: date }, ...mehr });
+    const file = (n: number) => ({ file: { value: `https://x.test/a-de-html-${n}.html` } });
+    const netz = (async (_u: unknown, init?: RequestInit) => new Response(JSON.stringify({ results: { bindings:
+      decodeURIComponent(String(init?.body)).includes('isExemplifiedBy')
+        ? [zeile('cc/2018/493', '2026-10-01', file(1)), zeile('cc/2020/552', '2026-07-01', file(2)), zeile('cc/2020/552', '2027-01-15', file(1))]
+        : [zeile('cc/2018/493', '2026-10-01'), zeile('cc/2018/493', '2027-01-15', noLonger ? { noLonger: { value: noLonger } } : {}),
+          zeile('cc/2020/552', '2026-07-01'), zeile('cc/2020/552', '2027-01-15')],
+    } }), { headers: { 'content-type': 'application/json' } })) as unknown as typeof fetch;
+    const { block, erhebung } = await erhebeLauf(erlasse, pins, '2027-01-18', netz);
+    const labels = sammleTermine(block).termine.map((t) => t.label);
+    expect(labels).toContain('Fassung ohne HTML: VEV (SR 142.204)');
+    expect(labels.some((l) => l.includes('MepV'))).toBe(false);
+    expect(labels.some((l) => l.startsWith('Aufhebung angekündigt: VEV'))).toBe(!!noLonger);
+    expect(erhebung.currency).toEqual({});
   });
 });
 

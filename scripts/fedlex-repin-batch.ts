@@ -16,7 +16,9 @@
 // Mechanik je Ziel (rein amtlich, KEIN Parser-Eingriff):
 //   1. neues Konsolidierungsdatum = geltend (SPARQL dateApplicability ≤ Laufdatum)
 //   2. neues kanonisches html-N = isExemplifiedBy der HTML-Manifestation dieses
-//      NEUEN Datums (fedlex-manifest.ts — nicht die 1–5-Fallback-Heuristik)
+//      NEUEN Datums (fedlex-manifest.ts — nicht die 1–5-Fallback-Heuristik).
+//      Führt Fedlex die geltende Fassung (noch) ohne html, ist das Ziel die neueste
+//      geltende Fassung MIT html; der Rest bleibt als «ohne HTML» gemeldet
 //   3. in scripts/fedlex-cache.sh NUR Feld 3 (kons) + Feld 4 (html-N) dieser
 //      einen Datenzeile ersetzen (Anker/SR/eli/Kommentare byte-genau, wie
 //      fedlex-repin-kanonik.ts)
@@ -44,7 +46,7 @@ import { fileURLToPath } from 'node:url';
 // von parameter-verfall.md + currency.json). §5: die Logik bleibt dort (SSoT).
 import type { ErlassBasis, UeberholtEintrag } from './fedlex-wiedervorlage-generieren.ts';
 import { lesePinsVoll, type PinVoll } from './fedlex-pins.ts';
-import { loeseHtmlManifeste } from './fedlex-manifest.ts';
+import { loeseHtmlManifeste, nAusUrl, neuesterHtmlStand, ohneHtml, type ManifestBefund } from './fedlex-manifest.ts';
 import type { FetchImpl } from './fedlex-sparql.ts';
 
 // Muss VOR dem dynamischen Import unten stehen: unterdrückt die main()-Ausführung
@@ -64,9 +66,12 @@ export type RepinZiel = {
   neuN: number | null; // null = keine kanonische html-Manifestation für das neue Datum
 };
 
+/** `ohneHtml`: Fedlex liefert die geltende Fassung noch nicht als HTML (sonst: html unklar, Arbiter bleibt rot). */
+export type RepinUngeloest = RepinZiel & { ohneHtml: boolean };
+
 export type RepinBefund = {
   ziele: RepinZiel[]; // re-pinnbar (neuN !== null)
-  ungeloest: RepinZiel[]; // überholt, aber html-Manifestation des neuen Datums nicht auflösbar → Handschritt
+  ungeloest: RepinUngeloest[]; // auch nach dem Re-Pin überholt → Handschritt-Zettel
   kuenftigNichtFaellig: number; // künftige Fassungen (§7: nicht re-pinnen)
 };
 
@@ -104,19 +109,28 @@ export async function erhebeRepin(
     })
     .filter((x): x is { name: string; eli: string; konsKompakt: string } => x !== null);
 
-  const manifeste = synth.length ? await loeseHtmlManifeste(synth, fetchImpl) : new Map();
+  const manifeste: Map<string, ManifestBefund> = synth.length ? await loeseHtmlManifeste(synth, fetchImpl) : new Map();
 
   const ziele: RepinZiel[] = [];
-  const ungeloest: RepinZiel[] = [];
+  const ungeloest: RepinUngeloest[] = [];
   for (const u of ueberholt) {
     const p = pinFuer(u);
     if (!p) continue; // Register-key ohne cache.sh-Pin (z. B. pdf-embed) → hier nicht behandelt
-    const befund = manifeste.get(p.name);
-    const z: RepinZiel = {
-      name: p.name, eli: p.eli, altKons: u.gepinnt, neuKons: u.geltend,
-      altN: p.n, neuN: befund ? befund.n : null,
-    };
-    (z.neuN === null ? ungeloest : ziele).push(z);
+    const html = manifeste.get(p.name)?.html ?? [];
+    const stand = neuesterHtmlStand(html, u.gepinnt, datum);
+    const neuN = stand ? nAusUrl(stand.file) : null;
+    const basis = { name: p.name, eli: p.eli };
+    if (stand && neuN !== null) {
+      ziele.push({ ...basis, altKons: u.gepinnt, neuKons: stand.kons, altN: p.n, neuN });
+      if (stand.kons < u.geltend) {
+        ungeloest.push({ ...basis, altKons: stand.kons, neuKons: u.geltend, altN: neuN, neuN: null, ohneHtml: true });
+      }
+    } else {
+      ungeloest.push({
+        ...basis, altKons: u.gepinnt, neuKons: u.geltend, altN: p.n, neuN: null,
+        ohneHtml: ohneHtml(html, u.gepinnt, datum),
+      });
+    }
   }
   return { ziele, ungeloest, kuenftigNichtFaellig: wiedervorlage.length };
 }
@@ -173,11 +187,15 @@ async function main() {
     console.log(`  ✎ ${z.name}: ${z.altKons}/N${z.altN} → ${z.neuKons}/N${z.neuN}`);
   }
   for (const z of ungeloest) {
-    console.log(`  ⚠ ${z.name}: überholt (${z.altKons} → ${z.neuKons}), aber KEINE kanonische html-Manifestation — manuell prüfen (Anker-Sonde in cache.sh)`);
+    console.log(`  ⚠ ${z.name}: ${z.ohneHtml
+      ? `Fedlex führt die Fassung ${z.neuKons} als geltend, liefert sie aber noch nicht als HTML — Pin steht auf ${z.altKons}, nächster Lauf versucht es erneut`
+      : `überholt (${z.altKons} → ${z.neuKons}), html-Manifestation nicht zuordenbar — manuell prüfen (check:fedlex-versionen bleibt rot)`}`);
   }
 
   if (ziele.length === 0) {
-    console.log('\nKein Re-Pin nötig (kein Bund-Pin überholt). §7-konform: künftige Fassungen bleiben Wiedervorlage.');
+    console.log(ungeloest.length > 0
+      ? '\nKein Re-Pin möglich — die überholten Pins oben (⚠) bleiben stehen.'
+      : '\nKein Re-Pin nötig (kein Bund-Pin überholt). §7-konform: künftige Fassungen bleiben Wiedervorlage.');
     return;
   }
 

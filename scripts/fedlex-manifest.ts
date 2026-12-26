@@ -30,7 +30,24 @@ export type ManifestBefund = {
   n: number | null; // null = keine html-Manifestation via isExemplifiedBy auflösbar
   /** Volle Filestore-URL der kanonischen html-Manifestation (oder null). */
   file: string | null;
+  /** ALLE Konsolidierungen dieses Erlasses mit html-Manifestation (kons ISO, aufsteigend). */
+  html: HtmlStand[];
 };
+export type HtmlStand = { kons: string; file: string };
+
+/** Neueste geltende Konsolidierung MIT html, die neuer ist als der Pin (= Re-Pin-Ziel); null = keine. */
+export function neuesterHtmlStand(html: readonly HtmlStand[], gepinnt: string, heute: string): HtmlStand | null {
+  return html.filter((h) => h.kons > gepinnt && h.kons <= heute).at(-1) ?? null;
+}
+
+/**
+ * Zustand «ohne HTML» eines ÜBERHOLTEN Pins (den Überholt-Befund trägt der Aufrufer): keine
+ * der neueren geltenden Fassungen hat eine html-Manifestation. Eng gefasst (§6.7): kennt die
+ * Antwort zum Erlass gar kein html, ist das kein Beleg für «fehlt noch» ⇒ false, bleibt rot.
+ */
+export function ohneHtml(html: readonly HtmlStand[], gepinnt: string, heute: string): boolean {
+  return html.length > 0 && neuesterHtmlStand(html, gepinnt, heute) === null;
+}
 
 /** Liest das html-N aus einer Filestore-URL: `…-de-html-3.html`→3, `…-de-html.html`→0. */
 export function nAusUrl(file: string): number | null {
@@ -79,9 +96,18 @@ SELECT ?abstract ?date ?file WHERE {
     index.set(`${eli}|${datum}`, b.file.value);
   }
 
+  const htmlProEli = new Map<string, HtmlStand[]>();
+  for (const [schluessel, file] of index) {
+    const [eli, k] = schluessel.split('|');
+    const liste = htmlProEli.get(eli) ?? [];
+    liste.push({ kons: `${k.slice(0, 4)}-${k.slice(4, 6)}-${k.slice(6, 8)}`, file });
+    htmlProEli.set(eli, liste);
+  }
+  for (const liste of htmlProEli.values()) liste.sort((a, b) => a.kons.localeCompare(b.kons));
+
   for (const p of pins) {
     const file = index.get(`${p.eli}|${p.konsKompakt}`) ?? null;
-    ergebnis.set(p.name, { n: file ? nAusUrl(file) : null, file });
+    ergebnis.set(p.name, { n: file ? nAusUrl(file) : null, file, html: htmlProEli.get(p.eli) ?? [] });
   }
   return ergebnis;
 }
