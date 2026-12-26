@@ -79,10 +79,14 @@ export const ladeKantonLuecken = sidecarStreng<KantonLueckenMap>(
 // ── Currency-Sidecar (P1-d): geltend-geprüft-Datum + angekündigte Fassung ────
 /** Ein Currency-Eintrag je Erlass-Key (public/normtext/currency.json). */
 export interface CurrencyEintrag {
-  /** Laufdatum des letzten maschinellen Fedlex-Currency-Abgleichs (ISO). */
-  geprueftAm: string;
+  /** Laufdatum des letzten maschinellen Fedlex-Currency-Abgleichs (ISO). Fehlt am
+   *  überholten Erlass: dort trägt der Eintrag nur `neuereFassungSeit` (§8). */
+  geprueftAm?: string;
   /** Falls Fedlex eine künftige Konsolidierung angekündigt hat (ISO). */
   naechsteFassungAb?: string;
+  /** Überholt: Datum der ERSTEN geltenden Fedlex-Fassung nach unserem Text (ISO) —
+   *  seither ist die Kopie überholt; inzwischen kann eine noch jüngere gelten. */
+  neuereFassungSeit?: string;
 }
 export type CurrencyMap = Record<string, CurrencyEintrag>;
 
