@@ -83,9 +83,9 @@ den Bot-Lauf vom 4.1. rot (Normen-Monitor: nur Warnung). Darum alles bis und mit
 Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
 
 1. **Urteile wieder nachführen** (`QS-KORPUS`) · E0 · seit 4.10. kein Nachzug
-   Gelandet: #1514, #1518, #1517, #1520; #1315 und #1515 geschlossen (Zweige bleiben). Weiter: Wochenlauf
-   52005404245 (von Hand, 26.12.): Entwurf prüfen und landen; dabei belegen, ob 27 BGE und 75 Basler Urteile aus
-   #1315 nachkommen (BS-Vollabgleich am 3.). *Fertig, wenn* der Lauf gelandet ist. *Ort:* `.github/workflows/rechtsprechung-wochenlauf.yml`.
+   Gelandet: #1514, #1518, #1517, #1520; #1315, #1515 geschlossen. Wochenlauf 26.12.: Entwurf #1522 rot, in Prüfung
+   (FB U-43). Weiter: Code-PR (BGE nur mit Regeste de/fr/it, `CV`→VRK, drei Erwägungstitel, Datum «nicht lesbar»)
+   → #1522 schliessen, Lauf neu → 6 GR-Daten sichten → Gegenprüfung → landen. 75 Basler Urteile aus #1315 fehlen. *Fertig, wenn* der Lauf gelandet ist. *Ort:* `.github/workflows/rechtsprechung-wochenlauf.yml`.
 2. **Jedes Bundesgesetz** (`A2-BUNDESGESETZE`) · E1·A · Gegenprüfung ja
    *Teil a, jetzt:* Probelieferung mit 20 der fehlenden Bundesgesetze, Ausnahme von «Ohne Schnitt kein Tranchen-Start»
    (David 26.12.); passt laut Schätzung ohne Vorarbeit, vor dem Bau messen; bekannte Lücken (Schlusszeile,
@@ -145,6 +145,7 @@ E3·W
 - 25.12.: Registerdatei erzwingt serielle Landung quittierter PRs (je ≈ 25 min); korpus-werkstatt verlangt n/a-Trailer, den das Tor nie grün macht (normtext.md:176, SKILL.md:287) — FB S-45
 - 25./26.12.: Prozess-Funde: Lande-Sperre verwaist bei Neustart; fb-konflikt.py setzt gelöschte FB-Zeilen wieder ein — Skill lehren
 - 26.12. wartet auf David: Wochenlauf nennt der Quelle eine private Adresse als Client-Namen; Empfehlung neutrale Kennung — FB S-50
+- 26.12. wartet auf David: bger.ch weist Regeste-Abrufe des Wochenlaufs ab (403); Zugang beim Gericht anfragen? Bis dahin kein neuer BGE — FB U-43
 E4
 - David 21.9./7.10.: Impressum/Datenschutz erst vor Live-Gang (FB S-01); Staatsverträge SR 0.* (3186, 28 gepinnt) bis dahin Link auf Fedlex; Vercel Hobby nur nicht-kommerziell ⇒ Planwahl vor Live-Gang
 ```

@@ -47,12 +47,12 @@ Gezählt am 26.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 |---|---:|---:|---:|---:|
 | 1 Bundestext und Bundesmaterialien | 87 | 7 | 0 | 94 |
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
-| 3 Urteilsdaten | 27 | 3 | 0 | 30 |
+| 3 Urteilsdaten | 28 | 3 | 0 | 31 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
 | 5 Rechner und Vorlagen | 77 | 38 | 0 | 115 |
 | 6 Oberfläche | 6 | 67 | 0 | 73 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 41 | 42 |
-| **gesamt** | **223** | **125** | **41** | **389** |
+| **gesamt** | **224** | **125** | **41** | **390** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -185,7 +185,7 @@ Gezählt am 26.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | K-23 | N | 106 §-Erlasse heissen im Leser «Artikel» (109 Seed-Keys fehlen); Ort (Posten): src/lib/normtext/grundart.generated.ts, scripts/normtext/seed-grundart.mjs | ZH-230 «313 Artikel» | ja | – | 2026-10-02-grundart-seed-luecke-109-keys-fehlen-106-erlasse-heissen-im |
 | K-24 | N | Kürzel-Ableitung spaltet Titel falsch (6 Fälle, 41 Kürzel ≠ Titel); Ort (Posten): scripts/normtext/browse-manifest.ts, src/pages/gesetz-leser/titelSchluss.ts | BS-154.123, ZH-211.12 | ja | – | 2026-10-02-kantonales-register-kuerzel-ableitung-spaltet-bei-4-erlassen |
 
-## 3 · Urteilsdaten (30 Zeilen)
+## 3 · Urteilsdaten (31 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -197,6 +197,7 @@ Gezählt am 26.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | U-38 | R | Kommt nicht von selbst zurück: Lauf fragt nur die neuesten (`normtext-entscheide.ts:340`) | GR SR2 26 44 | ja (26.12.2026) | – | – |
 | U-40 | R | Angeklebter Seitenkopf bleibt im Text (`quelltreue.ts:85`) | BStGer BV.2026.10 | ja (26.12.2026) | – | – |
 | U-42 | R | Weitere fragliche Sachgebiete, vorbestehend (`sachgebiet-klassierung.ts`) | GR ZR1/ZR2 «öffentlich», BE «privat», ZH PS «öffentlich» | ja (26.12.2026) | – | – |
+| U-43 | R | Wochenlauf #1522 rot: bger.ch 403, 47 BGE ohne fr/it-Regeste (`check-entscheide.ts:261` prüft nur «nicht leer»); BS-Delta `fetch failed`, 75 BS fehlen; GR-Datum unprüfbar; Erwägungstitel verfehlt (`quelltreue.ts:122`, `:216`); Datum unlesbar = Fehltreffer (`wochenlauf-kern.ts:345`); Alias `CV` fehlt | BGE 152 I 169, BVGer F-8970/2026, BStGer RR.2026.87 | ja (26.12.2026) | – | – |
 | U-01 | R | 11 Urteile tragen AVG-Verknuepfung nicht; 'Art. 7 EOeBV' im Fliesstext unaufloesbar (24/549 Kuerzel); Alias-Kollisionen LC/LSE; Ort (Posten): bezuege-bauen.ts:339, zitat-extraktion.ts:271 | BGE 147 II 397, 148 II 203, 148 II 426, 151 II 178, 151 III 143; BEZ.2023.59 u.a. | ja | – | 2026-09-24-avg-normkeys-nachfuehren-alias-kollisionen |
 | U-05 | R | Bezuege OR.json mischt zitierte Normen und Regeste ohne Kennzeichnung, gewicht uneinheitlich (0/1/2/3/5/null) | OR | ja | – | 2026-09-24-rechtsprechung-bezuege-or-json-zitiert-und-regeste-gemischt |
 | U-07 | R | (Dublette zu Artikel-Ketten) Extraktor nimmt nur letzten Artikel vor Kuerzel; 101 Snapshots nennen GebV SchKG nur im Langtitel (nicht gemappt); verbundene Verfahren | GebV SchKG Art. 61/52 | ja | – | 2026-09-25-artikel-ketten-art-61-abs-1-i-v-m-art-52-gebv-schkg-art-61-u, 2026-09-25-wochenlauf-hinweise-der-gegenpruefung-1130-verbundene-verfah |
