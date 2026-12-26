@@ -4,7 +4,7 @@ import { EntscheidBody } from '../components/rechtsprechung/EntscheidBody';
 import RegesteBlock from '../components/rechtsprechung/RegesteBlock';
 import { spracheBadgeTitel } from '../components/rechtsprechung/format';
 import { Tabs } from '../components/ui/Tabs';
-import { ABSCHNITT_TITEL, abschnittAnker, ersteFundstelle } from '../lib/rechtsprechung/abschnitte';
+import { ABSCHNITT_TITEL, abschnittAnker, ersteFundstelle, gliederungslage } from '../lib/rechtsprechung/abschnitte';
 import { StatusBadge } from '../components/verzahnung/StatusBadge';
 import { entscheidDatum } from '../lib/verzahnung/artikel-revisionen';
 import { zitatMitAusweis, heuteIso } from '../lib/format';
@@ -535,6 +535,7 @@ function EntscheidLeserInhalt({ schluessel, ansichtParam, normParam, leseParam }
   // Body folgt der Ansicht (nicht nur dem rohen Tab): im Auszug der amtliche
   // Sammlungstext, sonst das vollständige Urteil.
   const aktiveAbschnitte = ansicht === 'auszug' && hatAuszug ? snap.auszugAbschnitte! : snap.abschnitte;
+  const gliederung = gliederungslage(snap, aktiveAbschnitte !== snap.abschnitte);
   // sticky-Höhe als CSS-Variable: zweizeilig (Tabs + Sprung-Chips) bzw. einzeilig
   // (nur Sprung-Chips). Anker-Sektionen verrechnen das als scroll-margin-top.
   // In der Einzelansicht klebt die Leiste UNTER dem Inhalts-Kopf (Topbar 4rem +
@@ -1077,7 +1078,7 @@ function EntscheidLeserInhalt({ schluessel, ansichtParam, normParam, leseParam }
             {/* Lesespalte 60–75 Zeichen (Reglement R1). */}
             {!lese && (
               <article ref={koerperRef} className="rsp-anker mx-auto w-full max-w-reading" style={{ '--rsp-fs': `${FS_STUFEN[fsIdx]}rem` } as CSSProperties}>
-                <EntscheidBody abschnitte={aktiveAbschnitte} zitierung={snap.zitierung} bgeReferenz={snap.bgeReferenz} quarantaene={snap.quarantaene} />
+                <EntscheidBody abschnitte={aktiveAbschnitte} zitierung={snap.zitierung} bgeReferenz={snap.bgeReferenz} quarantaene={snap.quarantaene} gliederung={gliederung} amtlicheUrl={massgeblicheUrl} />
               </article>
             )}
           </div>
@@ -1149,7 +1150,7 @@ function EntscheidLeserInhalt({ schluessel, ansichtParam, normParam, leseParam }
       </nav>
 
       {lese && (
-        <LesemodusOverlay snap={snap} abschnitte={aktiveAbschnitte}
+        <LesemodusOverlay snap={snap} abschnitte={aktiveAbschnitte} gliederung={gliederung}
           // A-5: die Overlay-Schicht DIESES Panes (null ausserhalb) — der
           // Lesemodus bleibt damit im Pane, statt über beide zu quellen.
           ziel={(imPane && overlayWurzel?.current) || null}

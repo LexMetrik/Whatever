@@ -188,7 +188,8 @@ export function baueSummary(d: BerichtDaten, bericht: string): string {
     return `${kopf}: ${d.entscheid.entscheid === 'entwurf' ? '**ENTWURF — ROT**' : 'PR bereit zur Gegenprüfung'}\n\n${bericht}`;
   }
   const aus = d.quellen.filter(ausgefallen);
+  const nichtTreu = d.guards.map((g) => g.zeile).filter((z) => z.startsWith('[quelltreue]'));
   return `${kopf}: keine neuen Entscheide\n\n${aus.length
     ? `**Achtung — Quellen ausgefallen, «nichts Neues» ist darum nicht belegt:**\n\n${aus.map((q) => `- ${q.name} (Exit ${q.code}): ${q.ausfaelle.slice(0, 5).join(' · ')}`).join('\n')}\n`
-    : 'Alle Quellen erreicht, kein Inhalts-Diff — kein PR.\n'}`;
+    : 'Alle Quellen erreicht, kein Inhalts-Diff — kein PR.\n'}${nichtTreu.length ? `\nNicht aufgenommen (Text nicht quelltreu abbildbar):\n\n${liste(nichtTreu)}\n` : ''}`;
 }

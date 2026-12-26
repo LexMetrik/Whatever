@@ -49,11 +49,13 @@ const TITEL_ERWAEGUNG = zeile([
   String.raw`(?:Sachverhalt und |Aus den )?Erw[aä]gungen\s?:?`,
   String.raw`(?:[^\n]{0,80}\s)?in Erwägung(?:, dass)?\s?[:,]?`,
   String.raw`(?:[^\n]{3,80}\s)?erwägt(?:, dass)?\s?[:,]?`,
-  String.raw`(?:et |[^\n]{3,60}\s)?consid(?:érant|ère)(?: que| en droit| en fait et en droit)?\s?[:,]?`,
+  String.raw`(?:et |[^\n]{3,60}\s)?consid(?:érants?|ère)(?: que| en droit| en fait et en droit)?\s?[:,]?`,
   String.raw`(?:In |En )?(?:diritto|droit)\s?:?`,
-  String.raw`Considerando(?: in diritto)?\s?:?`,
+  String.raw`Considerand[oi](?: in diritto)?\s?:?`,
   String.raw`[^\n]{3,60}\sconsiders\s?:?`,
 ]);
+/** Zweite Überschrift der BGE-Sammlung unter «Erwägungen» (dazwischen ihr Kolumnentitel). */
+const AUS_DEN_ERWAEGUNGEN = /^\s*(?:BGE \d+ [IVX]+ \d+ S\. \d+\s*)?(?:Aus den Erwägungen|Extrait des considérants|Dai considerandi|Estratto dei considerandi)\s?:?[ \t]*(?=\n)/i;
 /**
  * Spruchformeln DE/FR/IT/EN als eigene Zeile mit Doppelpunkt: «Demnach erkennt das Bundesgericht:»,
  * «Demnach entscheidet der Einzelrichter:», «Es wird beschlossen und erkannt:», «wird erkannt:»,
@@ -68,6 +70,8 @@ const SPRUCH = new RegExp([
   String.raw`|(?:Der|Die|Das|Le|La|Il|The|L['’])[^\n:]{2,90}\s(?:${VERB})(?: und (?:${VERB}))?`,
   String.raw`|(?:erkennt|verfügt|beschliesst|entscheidet) (?:der|die|das) [^\n:]{3,50}`,
   String.raw`)\s?:[ \t]*(?=\n|$)`,
+  // SG: Überschrift «Entscheid» (mit Verfahrenszeile) unmittelbar vor Ziff. 1.
+  String.raw`|(?:^|\n)[ \t]*Entscheid[ \t]*(?:\n[ \t]*im [^\n]{3,80})?(?=\n\s*1\.)`,
 ].join(''), 'gi');
 /** Vermerk «ohne schriftliche Begründung» bzw. Dispositiv, das eine Begründung erst auf Verlangen vorsieht. */
 const OHNE_BEGRUENDUNG = /ohne\s+schriftliche\s+Begründung|Auf\s+eine\s+schriftliche\s+Begründung[\s\S]{0,80}verzichtet|(?:eine|keine)\s+Begründung\s+verlangt/i;
@@ -84,7 +88,8 @@ const nurZiffern = (s: string): boolean => /^\s*1\.\s/.test(s) && !/\n[ \t]*\d{1
 export function teileQuelle(q: string): Teile {
   const e = TITEL_ERWAEGUNG.exec(q);
   const eVon = e?.index ?? 0;
-  const eBis = e ? e.index + e[0].length : 0;
+  let eBis = e ? e.index + e[0].length : 0;
+  eBis += AUS_DEN_ERWAEGUNGEN.exec(q.slice(eBis))?.[0].length ?? 0;
   const spruch = [...q.matchAll(SPRUCH)].filter((m) => m.index >= eBis).map((m) => ({ von: m.index, bis: m.index + m[0].length }));
   // Massgeblich ist die LETZTE Formel (frühere stehen im Zitat der Vorinstanz), samt unmittelbar
   // vorangehendem Beschluss desselben Gerichts («Es wird beschlossen: 1.–3. … Es wird erkannt: 1.–9.»).
@@ -155,8 +160,8 @@ function pruefeZaehlung(bloecke: readonly EntscheidBlock[], sammlung: boolean): 
 }
 
 // ── Aufbau ───────────────────────────────────────────────────────────────────
-/** Absatz endet, wo die Zeile mit Satz-/Aufzählungszeichen schliesst … */
-const ZEILE_ZU = /[.:;,!?)»"”]$/;
+/** Absatz endet, wo die Zeile mit Satz-/Aufzählungszeichen schliesst (nicht mit «Abs.», «E.» vor der Zahl) … */
+const ZEILE_ZU = /(?<!(?:^|[\s(])(?:Art|Abs|Ziff|Nr|act|Urk|Fr|lit|let|al|ch|consid|cons|cpv|E|N|S|p))[.:;,!?)»"”]$/;
 /** … und die nächste mit Ziffer, Strich oder «dass/que» neu ansetzt. Reiner Umbruch, kein Wort ändert sich. */
 const ZEILE_NEU = /^(?:\d{1,2}(?:\.\d{1,2})*\.?[a-z]?(?:\s+[^\d\s%].*)?|[a-z]\)(?:\s.*)?|[-–−•\uF02D](?:\s.*)?|(?:dass|que|qu['’]).*)$/;
 
@@ -204,7 +209,8 @@ export function quelltreueAbschnitte(
   if (t.erwaegungen) {
     const gegliedert = normalisiereErwaegung(
       paras.map((p) => ({ ...p, text: ohneAngehaengtesDispositiv(quelltext(p.text ?? p.text_excerpt), t.abSpruch) })), []);
-    befunde = [...pruefeErwaegungen(gegliedert, t.erwaegungen), ...pruefeZaehlung(gegliedert, sammlung)];
+    befunde = [...pruefeErwaegungen(gegliedert, t.erwaegungen), ...pruefeZaehlung(gegliedert, sammlung),
+      ...(sammlung || t.dispositiv ? [] : ['keine Spruchformel erkannt — das Dispositiv steckt womöglich in einer Erwägung'])];
     gliederung = befunde.length ? 'ungegliedert' : 'am-volltext-geprueft';
     const bloecke = befunde.length ? ohneMarken(t.erwaegungen) : gegliedert;
     if (befunde.length && pruefeErwaegungen(bloecke, t.erwaegungen).length) return { abschnitte: null, grund: 'auch der ungegliederte Text gibt den Volltext nicht wieder' };

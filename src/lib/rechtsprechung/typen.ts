@@ -180,6 +180,8 @@ export interface EntscheidSnapshot {
   /** true nur beim amtlich publizierten BGE; sonst maschinelle Zusammenfassung. */
   regesteAmtlich: boolean;
   abschnitte: EntscheidAbschnitt[];  // sachverhalt / erwaegung / dispositiv
+  /** Volltext-Abgleich von `abschnitte` (nur OCL-Abrufe); fehlend = nie abgeglichen. */
+  gliederung?: Gliederungsstand;
   /**
    * Nur bei BGE mit aufgelöstem Volltext: der amtliche BGE-Sammlungstext (der
    * publizierte «Auszug aus dem Urteil»). `abschnitte` trägt dann das VOLLSTÄNDIGE
@@ -187,6 +189,8 @@ export interface EntscheidSnapshot {
    * UI bietet einen Umschalter zwischen beiden. null/leer ⇒ kein separater Auszug.
    */
   auszugAbschnitte?: EntscheidAbschnitt[];
+  /** Volltext-Abgleich von `auszugAbschnitte` — der Sammlungstext kommt über dieselbe OCL-Gliederung. */
+  gliederungAuszug?: Gliederungsstand;
   dispositivOrders: string[];
   /**
    * Nur gesetzt, wenn die amtliche QUELLE selbst (nicht nur eine aza-Auswahl)

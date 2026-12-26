@@ -153,6 +153,7 @@ export function ersetzeKonflatiertenAuszug(
   const neu: EntscheidSnapshot = {
     ...basis,
     abschnitte: clirAuszug,
+    gliederung: undefined, // das Kennzeichen galt dem ersetzten OCL-Body
     sprache,
     rubrum: null,
     dispositivOrders: [],

@@ -34,6 +34,8 @@ function aufAuszugZurueck(s: EntscheidSnapshot): void {
   if (s.auszugAbschnitte && s.auszugAbschnitte.length) {
     s.abschnitte = s.auszugAbschnitte;
     s.auszugAbschnitte = undefined;
+    s.gliederung = s.gliederungAuszug;
+    s.gliederungAuszug = undefined;
     s.sha = sha256EntscheidBloecke(s.abschnitte);
   }
   const band = parseInt(s.bgeReferenz ?? '', 10);

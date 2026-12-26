@@ -769,7 +769,9 @@ export async function holeBgeLeitentscheid(
       // bleibt in `auszugAbschnitte`.
       sprache: spracheAusBody(azaSnap.abschnitte) ?? azaSnap.sprache,
       abschnitte: azaSnap.abschnitte,
+      gliederung: azaSnap.gliederung,
       auszugAbschnitte: basis.abschnitte,
+      gliederungAuszug: basis.gliederung,
       rubrum: azaSnap.rubrum ?? basis.rubrum,
       dispositivOrders: azaSnap.dispositivOrders,
       zitierteEntscheide: azaSnap.zitierteEntscheide.length ? azaSnap.zitierteEntscheide : basis.zitierteEntscheide,

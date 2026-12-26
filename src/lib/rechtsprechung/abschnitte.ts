@@ -1,7 +1,7 @@
 // Abschnitts-Metadaten (Titel + Anker) — getrennt von der Komponente, damit die
 // Komponentendatei nur Komponenten exportiert (react-refresh).
 
-import type { Abschnittstyp, EntscheidAbschnitt, EntscheidBlock } from './typen';
+import type { Abschnittstyp, EntscheidAbschnitt, EntscheidBlock, EntscheidSnapshot, Gliederungsstand } from './typen';
 import { fedlexLinkFuerArtikel, normVerweiseImText } from '../fedlex';
 
 export const ABSCHNITT_TITEL: Record<Abschnittstyp, string> = {
@@ -25,6 +25,24 @@ export const ABSCHNITT_TITEL: Record<Abschnittstyp, string> = {
 export function erwaegungsWort(n: number): string {
   return n === 1 ? 'Erwägung' : ABSCHNITT_TITEL.erwaegung;
 }
+
+/**
+ * Was die UI über die Erwägungs-Gliederung sagen muss (§8). Der Bezugsweg steht im Snapshot
+ * (`quelle`): Nur OpenCaseLaw liefert eine fremde Gliederung — ohne Abgleichs-Kennzeichen gilt sie
+ * als ungeprüft. Andere Quellen (BS, eigener Zerleger) ⇒ null.
+ */
+export type Gliederungslage = Gliederungsstand | 'ungeprueft';
+export function gliederungslage(snap: Pick<EntscheidSnapshot, 'quelle' | 'gliederung' | 'gliederungAuszug'>, auszug = false): Gliederungslage | null {
+  if (snap.quelle !== 'opencaselaw') return null;
+  return (auszug ? snap.gliederungAuszug : snap.gliederung) ?? 'ungeprueft';
+}
+
+/** Hinweis-Wortlaut je Lage — EINE Quelle für Leser und prerenderte Seite (§5). */
+export const GLIEDERUNG_HINWEIS: Record<Exclude<Gliederungslage, 'am-volltext-geprueft'>, string> = {
+  ungeprueft: 'Gliederung maschinell übernommen und noch nicht am Volltext geprüft — Nummern und Abschnitte können vom amtlichen Urteil abweichen. Massgeblich ist das amtliche Urteil.',
+  ungegliedert: 'Strukturierte Gliederung der Erwägungen nicht verfügbar — der Text wird unverändert und ohne Erwägungsnummern als Fundstelle wiedergegeben.',
+  'ohne-begruendung': 'Dieser Entscheid ist ohne schriftliche Begründung ergangen — wiedergegeben ist nur das Dispositiv.',
+};
 
 /** Anker-Id eines Abschnitts (für die Sprung-Navigation). */
 export function abschnittAnker(typ: Abschnittstyp): string {

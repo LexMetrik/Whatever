@@ -16,6 +16,8 @@ const PDF_SEITEN = [
   'Kanton St.Gallen Gerichte 1/16 Versicherungsgericht Abteilung III Entscheid vom 21. Oktober 2025 Besetzung Versicherungsrichter Michael Rutz (Vorsitz) Geschäftsnr. UV 2025/14 Parteien',
 ];
 const PDF_URL = 'https://www.gerichte.sg.ch/entscheid/UV-2025-14.pdf';
+// Urteilstext: ohne Erwägungsteil nähme `holeEntscheidOCL` das Urteil seit dem Volltext-Abgleich gar nicht auf (quelltreue.ts).
+const OCL_TEXT = `${OCL_KOPF}\nErwägungen\n1. Die Beschwerde ist abzuweisen.`;
 const sg = (over: Partial<OclDecision> = {}): OclDecision => ({
   decision_id: 'sg_gerichte_UV_2025_14', court: 'sg_gerichte', canton: 'SG', language: 'de', docket_number: 'UV 2025/14',
   decision_date: '2025-10-23', full_text: OCL_KOPF, pdf_url: PDF_URL, content_hash: 'h', ...over,
@@ -95,7 +97,7 @@ describe('Punkt 2 — Live-Import: fehlendes PDF ist erkennbar (Quelle plattform
     const pdfAbrufe: string[] = [];
     vi.stubGlobal('fetch', async (u: string) => {
       if (u === PDF_URL) { pdfAbrufe.push(u); throw new TypeError('fetch failed'); }
-      if (u.includes('/decisions/')) return new Response(JSON.stringify(sg()), { status: 200 });
+      if (u.includes('/decisions/')) return new Response(JSON.stringify(sg({ full_text: OCL_TEXT })), { status: 200 });
       return new Response('', { status: 404 });
     });
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -209,7 +211,7 @@ describe('Befund D — Generator-Kantonszweig: zurückhalten statt Plattformdatu
   it('holeEntscheidOCL: PDF kommt ohne eigenen Kopf ⇒ mit nurMitAmtlichemKopf null + Meldekanal; sonst Plattformdatum mit Warnung', async () => {
     vi.stubGlobal('fetch', async (u: string) => {
       if (u === PDF_URL) return new Response(minimalPdf('Scan ohne Kopf'), { status: 200 });
-      if (u.includes('/decisions/')) return new Response(JSON.stringify(sg()), { status: 200 });
+      if (u.includes('/decisions/')) return new Response(JSON.stringify(sg({ full_text: OCL_TEXT })), { status: 200 });
       return new Response('', { status: 404 });
     });
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
