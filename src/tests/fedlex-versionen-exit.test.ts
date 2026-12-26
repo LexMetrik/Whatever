@@ -4,6 +4,8 @@
 //    Rot-Beweis vor Fix: Stub-Lauf auf faa801732 (Pin ÜBERHOLT + Filestore tot) ⇒ Exit 2.
 //  Befund 2 — Struktur-/Programmfehler (leere Pin-Liste, 4xx, HTML statt JSON) sind kein
 //    Netzausfall ⇒ Exit 1; nur NetzFehler (fetch-Wurf, Timeout, 429/5xx) ⇒ 2.
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fuehreAus, netzFetch, NetzFehler } from '../../scripts/fedlex-versionen-pruefen';
 
@@ -83,8 +85,8 @@ function stub(o: Optionen): typeof fetch {
   }) as typeof fetch;
 }
 
-const lauf = (o: Optionen, textvergleich = true): Promise<number> =>
-  fuehreAus({ fetchImpl: stub(o), heute: HEUTE, shText: SH, textvergleich });
+const lauf = (o: Optionen, textvergleich = true, ohneHtmlMeldet = false): Promise<number> =>
+  fuehreAus({ fetchImpl: stub(o), heute: HEUTE, shText: SH, textvergleich, ohneHtmlMeldet });
 
 describe('check:fedlex-versionen — Exit-Vorrang Drift vor Netz (Befund 1)', () => {
   beforeEach(() => {
@@ -124,30 +126,49 @@ describe('check:fedlex-versionen — Exit-Vorrang Drift vor Netz (Befund 1)', ()
 
   // 26.12.2026: Fassung gilt, Fedlex liefert sie aber noch nicht als HTML ⇒ eigener Zustand.
   const ZGB = 'cc/24/233_245_233';
-  it('überholt MIT HTML ⇒ ÜBERHOLT, Exit 1; dieselbe Lage OHNE HTML ⇒ gemeldet, Exit 0', async () => {
+  it('überholt MIT HTML ⇒ ÜBERHOLT; dieselbe Lage OHNE HTML ⇒ eigene Zeile, Exit 1 — nur mit --ohne-html-meldet Exit 0', async () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     log.mockClear();
     expect(await lauf({ geltend: { [ZGB]: '2026-10-01' } })).toBe(1);
     expect(log.mock.calls.flat().join('\n')).toMatch(/^ÜBERHOLT +zgb: /m);
     log.mockClear();
-    expect(await lauf({ geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB] })).toBe(0);
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB] })).toBe(1);
     const text = log.mock.calls.flat().join('\n');
     expect(text).toMatch(/^OHNE HTML +zgb: gepinnt 2026-07-01, Fedlex führt 2026-10-01 als geltend/m);
     expect(text).toContain('1 Pin(s) OHNE HTML');
-    expect(text).not.toContain('Alle Pins aktuell');
+    expect(text).not.toMatch(/^ÜBERHOLT/m);
+    log.mockClear();
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB] }, true, true)).toBe(0);
+    const mitSchalter = log.mock.calls.flat().join('\n');
+    expect(mitSchalter).toMatch(/^OHNE HTML +zgb: /m);
+    expect(mitSchalter).not.toContain('Alle Pins aktuell');
   });
 
   it.each(['wirft', 503] as const)('html-Abfrage scheitert (%s) ⇒ überholter Pin bleibt ÜBERHOLT, Exit 1, nie OHNE HTML', async (manifest) => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     log.mockClear();
-    expect(await lauf({ geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB], manifest })).toBe(1);
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB], manifest }, true, true)).toBe(1);
     const text = log.mock.calls.flat().join('\n');
     expect(text).toMatch(/^ÜBERHOLT +zgb: /m);
     expect(text).not.toContain('OHNE HTML');
   });
 
-  it('ohne HTML verdeckt keinen anderen Befund: zweiter Pin überholt mit HTML ⇒ Exit 1', async () => {
-    expect(await lauf({ geltend: { [ZGB]: '2026-10-01', 'cc/27/317_321_377': '2026-10-10' }, ohneHtml: [ZGB] })).toBe(1);
+  it('Schalter verdeckt keinen anderen Befund: überholt mit HTML, PRÜFEN, nicht-kanonisch ⇒ Exit 1', async () => {
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01', 'cc/27/317_321_377': '2026-10-10' }, ohneHtml: [ZGB] }, true, true)).toBe(1);
+    const basis = { geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB] };
+    expect(await lauf({ ...basis, status: { 'cc/27/317_321_377': '3' } }, true, true)).toBe(1);
+    expect(await lauf({ ...basis, kanonischN: { 'cc/27/317_321_377': 3 } }, false, true)).toBe(1);
+  });
+
+  it('den Schalter setzt nur der Wochen-Bot (jeder seiner Aufrufe), nie Monitor oder Netz-Kette', () => {
+    const lies = (p: string) => readFileSync(resolve(__dirname, '../..', p), 'utf8');
+    const befehle = lies('.github/workflows/fedlex-frische.yml').split('\n')
+      .filter((z) => /^\s*(if )?npm run check:fedlex-versionen\b/.test(z));
+    expect(befehle).toHaveLength(2);
+    for (const z of befehle) expect(z).toContain('check:fedlex-versionen -- --ohne-html-meldet');
+    const uebrige = readdirSync(resolve(__dirname, '../../.github/workflows'))
+      .filter((d) => d !== 'fedlex-frische.yml').map((d) => `.github/workflows/${d}`);
+    for (const p of ['package.json', 'scripts/run-netz-alle.ts', ...uebrige]) expect(lies(p), p).not.toContain('--ohne-html-meldet');
   });
 
   // Alle Pins (auch pdf-embed) sind beliefert: PRÜFEN ist der EINZIGE Rot-Befund des Laufs.

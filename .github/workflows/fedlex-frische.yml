@@ -124,7 +124,7 @@ jobs:
       - name: Kanonik-Arbiter + Selbstheilung (isExemplifiedBy-Revision)
         run: |
           set -uo pipefail
-          if npm run check:fedlex-versionen; then
+          if npm run check:fedlex-versionen -- --ohne-html-meldet; then
             echo "Kanonik-Arbiter grün — jeder Pin zeigt auf die registrierte Manifestation."
             exit 0
           fi
@@ -136,9 +136,9 @@ jobs:
           # löst (überholte oder aufgehobene Konsolidierung) — dann ROT statt
           # eines PR, der eine Heilung behauptet, die nicht stattfand (§8).
           # Liefert Fedlex die geltende Fassung noch nicht als HTML («OHNE HTML»),
-          # ist das seit 26.12.2026 nicht rot: Zettel + Register melden es, die
-          # übrigen Re-Pins landen.
-          npm run check:fedlex-versionen
+          # ist das NUR hier nicht rot (--ohne-html-meldet): Zettel + Register melden
+          # es, die übrigen Re-Pins landen. Der Normen-Monitor bleibt rot.
+          npm run check:fedlex-versionen -- --ohne-html-meldet
 
       # ── §17-Wurzelfix (12.9.2026, Gegenprüfung #806, Lauf 34107274098) ──────
       # Befund: dieser Schritt regenerierte NUR bei einem cache.sh-Diff (Re-Pin).

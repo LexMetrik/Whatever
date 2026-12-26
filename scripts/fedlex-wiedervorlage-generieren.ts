@@ -452,7 +452,7 @@ async function main() {
     for (const u of ueberholt) console.log(`      ${u.key}: gepinnt ${u.gepinnt} < geltend ${u.geltend}`);
   }
   if (erhebung.ohneHtml.length > 0) {
-    console.log(`      davon ${erhebung.ohneHtml.length} ohne HTML bei Fedlex (→ Register-Zeile, nicht rot): ${erhebung.ohneHtml.map((o) => o.key).join(', ')}`);
+    console.log(`      davon ${erhebung.ohneHtml.length} ohne HTML bei Fedlex (→ Register-Zeile): ${erhebung.ohneHtml.map((o) => o.key).join(', ')}`);
   }
   if (nichtKanonisch.length > 0) {
     console.log(`  ⚠ ${nichtKanonisch.length} NICHT-KANONISCH (kein geprüft-Chip; check:fedlex-versionen rot):`);

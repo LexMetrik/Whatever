@@ -41,10 +41,9 @@
 //          pinnen bzw. Snapshot entfernen/ersetzen oder aufhebungen.ts
 //          nachführen, Anker/Wortlaute neu verifizieren (§7), Quellen-Register
 //          nachführen.
-//          Eigener Zustand OHNE HTML (nicht rot, 26.12.2026): neuere geltende Konsolidierung,
-//          aber KEINE davon als HTML ausgeliefert — neu pinnen ist dann unmöglich (mit
-//          angekündigter Aufhebung bleibt es rot). Gemeldet
-//          über Handschritt-Zettel + Verfallsregister; sobald HTML vorliegt, wieder ÜBERHOLT.
+//          Eigener Befund OHNE HTML (rot, 26.12.2026): neuere geltende Konsolidierung, aber
+//          KEINE davon als HTML ausgeliefert — unser Text ist nicht der geltende, neu pinnen
+//          aber unmöglich. Einzige Ausnahme vom Rot: der Schalter --ohne-html-meldet (unten).
 // Exit 0 → alle Pins aktuell; künftige Fassungen/Aufhebungen nur als HINWEIS;
 //          anerkannte Aufhebungen als ehrliches OK «bewusst historisch».
 // Exit 2 → Endpoint/Netz-Fehler (keine Aussage möglich) — NUR wenn kein Rot-Befund vorliegt:
@@ -52,6 +51,10 @@
 //          Netzfehler = NetzFehler aus netzFetch (fetch-Wurf, Timeout, 429/5xx, Abbruch beim
 //          Lesen). Struktur-/Programmfehler (leere Pin-Liste, 4xx, HTML statt JSON, Parse- und
 //          Code-Fehler) sind KEIN Netzausfall ⇒ Exit 1 (Gegenprüfung Runde 2, 5.10.2026).
+//
+// --ohne-html-meldet (NUR fedlex-frische.yml): OHNE HTML wird gemeldet, zählt aber nicht als
+// Rot, damit der Wochen-Bot die übrigen Pins hebt. Alles andere bleibt rot, auch OHNE HTML mit
+// angekündigter Aufhebung (dort ÜBERHOLT). Meldeweg des Bots: Handschritt-Zettel + Register.
 //
 // --kanonik-textvergleich (nur im Normen-Monitor, `check:netz:kette`; Entscheid David
 // 5.10.2026 «wichtig ist gesetzestext»): ein nicht-kanonischer Pin wird gegen die kanonische
@@ -381,6 +384,8 @@ export type LaufOptionen = {
   /** ISO-Datum; Default: heutiges Lokaldatum. */
   heute?: string;
   textvergleich?: boolean;
+  /** Schalter --ohne-html-meldet: OHNE HTML nicht als Rot zählen (nur Wochen-Bot). */
+  ohneHtmlMeldet?: boolean;
   /** Inhalt von fedlex-cache.sh (Tests); Default: die Datei. */
   shText?: string;
 };
@@ -429,7 +434,7 @@ async function lauf(opt: LaufOptionen = {}): Promise<number> {
     ohneAussage++;
   }
 
-  console.log(`Fedlex-Versions-Monitoring: ${pins.length} gepinnte Gesetze (${cachePins.length} cache.sh + ${pins.length - cachePins.length} pdf-embed; heute: ${heute})\n`);
+  console.log(`Fedlex-Versions-Monitoring: ${pins.length} gepinnte Gesetze (${cachePins.length} cache.sh + ${pins.length - cachePins.length} pdf-embed; heute: ${heute}${opt.ohneHtmlMeldet ? '; --ohne-html-meldet' : ''})\n`);
   for (const pin of pins) {
     const befund = konsolidierungen.get(pin.eli);
     const v = bewerte(pin, befund?.daten, befund?.noLonger ?? null, heute, befund ? { status: befund.status, endApp: befund.endApp } : undefined, manifeste?.get(pin.name)?.html);
@@ -486,7 +491,8 @@ async function lauf(opt: LaufOptionen = {}): Promise<number> {
   }
 
   console.log('');
-  const rot = ueberholt > 0 || unkanonisch > 0 || aufgehoben > 0 || zuPruefen > 0;
+  const rot = ueberholt > 0 || unkanonisch > 0 || aufgehoben > 0 || zuPruefen > 0
+    || (ohneHtmlFassung > 0 && !opt.ohneHtmlMeldet);
   if (rot) {
     if (aufgehoben > 0) console.log(`${aufgehoben} Pin(s) AUFGEHOBEN — der Erlass ist ganz ausser Kraft bzw. die Aufhebungs-Deklaration stimmt nicht mit der amtlichen Quelle überein: Snapshot entfernen/ersetzen oder aufhebungen.ts nachführen (§7/§8).`);
     if (zuPruefen > 0) console.log(`${zuPruefen} Pin(s) zu PRÜFEN — Status und Daten von Fedlex widersprechen sich: Geltung von Hand klären (§7).`);
@@ -497,7 +503,7 @@ async function lauf(opt: LaufOptionen = {}): Promise<number> {
     console.log(`${ohneAussage} Kanonik-Prüfung(en) ohne Aussage (Quelle nicht erreichbar)${rot ? ' — echter Befund hat Vorrang, Exit 1.' : ' — Exit 2.'}`);
   }
   if (ohneHtmlFassung > 0) {
-    console.log(`${ohneHtmlFassung} Pin(s) OHNE HTML — Fedlex führt eine neuere geltende Fassung, liefert sie aber noch nicht als HTML; unser Text ist dort NICHT der geltende Stand (Zettel «Fedlex-Re-Pin Handschritt», Verfallsregister).`);
+    console.log(`${ohneHtmlFassung} Pin(s) OHNE HTML — Fedlex führt eine neuere geltende Fassung, liefert sie aber noch nicht als HTML; unser Text ist dort NICHT der geltende Stand${opt.ohneHtmlMeldet ? ' — hier nicht rot (--ohne-html-meldet), gemeldet über Zettel «Fedlex-Re-Pin Handschritt» und Verfallsregister' : ''}.`);
   }
   const exit = verbindeExits([rot ? 1 : 0, ohneAussage > 0 ? 2 : 0]);
   if (exit !== 0) return exit;
@@ -525,5 +531,8 @@ export async function fuehreAus(opt: LaufOptionen = {}): Promise<number> {
 }
 
 if (!process.env.VITEST) {
-  void fuehreAus({ textvergleich: process.argv.includes('--kanonik-textvergleich') }).then((code) => process.exit(code));
+  void fuehreAus({
+    textvergleich: process.argv.includes('--kanonik-textvergleich'),
+    ohneHtmlMeldet: process.argv.includes('--ohne-html-meldet'),
+  }).then((code) => process.exit(code));
 }
