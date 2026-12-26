@@ -18,7 +18,7 @@
 import type { EntscheidSnapshot } from '../../src/lib/rechtsprechung/typen';
 import { oclAktenzeichen } from '../../src/lib/rechtsprechung/kantonale-gerichte';
 import type { NichtQuelltreu } from './adapter-entscheide';
-import { NUR_ZUSAMMENFASSUNG } from './quelltreue';
+import { NUR_ZUSAMMENFASSUNG, SAMMLUNGSSEITE } from './quelltreue';
 import type { Zurueckgehalten } from './entscheid-kantonsdatum';
 export type { Zurueckgehalten };
 
@@ -85,18 +85,19 @@ export function waehleNeue(
 /**
  * Ein Gericht liefert kein einziges Urteil (`gefragt` IDs; `zurueck` = ohne eigenen Urteilskopf zurückgehalten).
  * AUSFALL, wenn nichts geholt wurde oder ein Urteil an der Quelltreue scheiterte: dann hat die Quelle womöglich ihr
- * Format geändert, und «nichts Neues» wäre falsch (§8). Führt die Quelle nur Zusammenfassungen (SG, Normalfall),
- * ist das kein Ausfall, sondern ein Befund im Bericht — ausser die Mehrheit der IDs blieb ohne Antwort.
+ * Format geändert, und «nichts Neues» wäre falsch (§8). Führt die Quelle nur Zusammenfassungen (SG, Normalfall) oder
+ * Sammlungsseiten (AG), ist das kein Ausfall, sondern ein Befund im Bericht — ausser die Mehrheit der IDs blieb ohne Antwort.
  */
 export function gerichtOhneErgebnis(
   zweig: 'kanton' | 'eidg', court: string, gefragt: number, durchgefallen: readonly NichtQuelltreu[], zurueck = 0,
 ): { zeilen: string[]; ausfall: string | null } {
   const n = durchgefallen.length;
   const ohneAntwort = gefragt - n - zurueck;
-  if (n && durchgefallen.every((d) => d.grund === NUR_ZUSAMMENFASSUNG) && ohneAntwort <= gefragt / 2) {
+  const KEIN_URTEIL = [NUR_ZUSAMMENFASSUNG, SAMMLUNGSSEITE];
+  if (n && durchgefallen.every((d) => KEIN_URTEIL.includes(d.grund)) && ohneAntwort <= gefragt / 2) {
     return {
-      zeilen: [`[${zweig}] ${court}: 0 aufgenommen — ${n} von ${gefragt} sind in der Quelle nur Zusammenfassungen`,
-        `[quelltreue] ${court}: alle ${n} geholten Entscheide sind in der Quelle nur Zusammenfassungen, kein Urteil aufgenommen: ${durchgefallen.map((d) => d.nummer).join(', ')}`],
+      zeilen: [`[${zweig}] ${court}: 0 aufgenommen — ${n} von ${gefragt} sind in der Quelle kein einzelnes Urteil`,
+        `[quelltreue] ${court}: alle ${n} geholten Einträge sind in der Quelle kein einzelnes Urteil, nichts aufgenommen: ${durchgefallen.map((d) => `${d.nummer} (${d.grund})`).join(', ')}`],
       ausfall: null,
     };
   }

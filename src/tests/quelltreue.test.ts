@@ -14,6 +14,8 @@ const lauf = (volltext: string, s: Marken, court = '', docket_number = '') => {
   const bl = (typ: string) => r.abschnitte.filter((a) => a.typ === typ).flatMap((a) => a.bloecke);
   return { stand: r.gliederung, erw: bl('erwaegung'), disp: bl('dispositiv'), sv: bl('sachverhalt').map((b) => b.text).join(' '), svTitel: r.abschnitte.find((a) => a.typ === 'sachverhalt')?.titel, grund: r.seitenBelassen ?? '', befunde: r.befunde, entfernt: r.entfernt };
 };
+// Eine Seite Text im Rubrum (nur Unterstriche, darum nicht angezeigt): Seitenzahlen gelten nur mit Text dazwischen.
+const SEITE = `${'_'.repeat(900)}\n`;
 // Portalkopf der SG-Kurzfassungen (B 2024/120).
 const SG_KOPF = (nr: string) => ['St.Gallen', 'Saint-Gall', 'San Gallo'].map((o) => `${o} Verwaltungsgericht 23.10.2024 ${nr}`).join('\n');
 const ENDE = '\nEs wird erkannt:\n1. Die Beschwerde wird abgewiesen.\n2. Es werden keine Kosten erhoben.';
@@ -44,7 +46,7 @@ const FALSCH: { fall: string; q: string; s: Marken; az?: string }[] = [
     q: 'Erwägungen:\n1. Am 17. Juni 2026 erhob der Beschwerdeführer Beschwerde.\n4. Die vorinstanzlichen Akten wurden beigezogen. Das Verfahren ist spruchreif.\n5. Die Beschwerde ist abzuweisen.',
     s: [['1', 'Am 17. Juni 2026 erhob der Beschwerdeführer Beschwerde.'], ['5', 'Die Beschwerde ist abzuweisen.']] },
   { fall: 'BStGer RR.2026.114: Begründung ohne Nummern fehlt, Seitenzahl 3 als Marke',
-    az: 'RR.2026.114', q: 'RR.2026.114\n\n2\nLa Cour des plaintes, vu:\n\n-\nle recours daté du 16 septembre 2026,\n\net considérant que:\n\nla Cour des plaintes est compétente pour connaître des recours;\n\nRR.2026.114\n\n3\nle délai de recours est de trente jours, si bien que le recours est tardif;',
+    az: 'RR.2026.114', q: 'RR.2026.114\n\n2\n' + SEITE + 'La Cour des plaintes, vu:\n\n-\nle recours daté du 16 septembre 2026,\n\net considérant que:\n\nla Cour des plaintes est compétente pour connaître des recours;\n\nRR.2026.114\n\n3\nle délai de recours est de trente jours, si bien que le recours est tardif;',
     s: [['3', 'le délai de recours est de trente jours, si bien que le recours est tardif;']] },
   { fall: 'BPatGer S2026_003: Gliederung beginnt zu spät',
     q: 'Le président considère :\n1.\nPar requête datée du 10 juillet 2026, la demanderesse a demandé des mesures.\n2.\nLe Tribunal fédéral des brevets est compétent.\n3.\nLa demanderesse est une société active dans le domaine.',
@@ -56,7 +58,7 @@ const FALSCH: { fall: string; q: string; s: Marken; az?: string }[] = [
     q: 'Erwägungen:\n1.\n1.1\nDas spielt praktisch keine Rolle (BGE 149 V 218 E.\n5.2 S. 220).\nObjektivierbar sind Untersuchungsergebnisse, die reproduzierbar sind.\n1.2\nZur Beurteilung bedarf es verlässlicher Entscheidungsgrundlagen.',
     s: [['1.1', 'Das spielt praktisch keine Rolle (BGE 149 V 218 E.'], ['1.2', 'Zur Beurteilung bedarf es verlässlicher Entscheidungsgrundlagen.'], ['5.2', 'S. 220).\nObjektivierbar sind Untersuchungsergebnisse, die reproduzierbar sind.']] },
   { fall: 'GR SBK 26 16: Seitenzahl «5 / 5» als E. 5',
-    q: '2 / 5\nSachverhalt\nA.\n\n3 / 5\nText.\n\n4 / 5\nErwägungen\n4.\nDer Pfändungsvollzug wurde in Bezug auf das Kontoguthaben\n\n5 / 5\nbei der E._____ im Umfang von CHF 3\'200.00 beurkundet.',
+    q: '2 / 5\n' + SEITE + 'Sachverhalt\nA.\n\n3 / 5\nText.\n\n4 / 5\nErwägungen\n4.\nDer Pfändungsvollzug wurde in Bezug auf das Kontoguthaben\n\n5 / 5\nbei der E._____ im Umfang von CHF 3\'200.00 beurkundet.',
     s: [['4', 'Der Pfändungsvollzug wurde in Bezug auf das Kontoguthaben'], ['5', '/ 5\nbei der E._____ im Umfang von CHF 3\'200.00 beurkundet.']] },
   { fall: 'GR ZR1 26 142: «4. Aufl. 2024» als E. 4 — in der richtigen Reihenfolge',
     q: 'Erwägungen\n1.1.\nWird der Vorschuss nicht geleistet, ist nicht einzutreten (Basler Kommentar,\n4. Aufl. 2024, Art. 101 N. 1).',
@@ -83,13 +85,13 @@ describe('Quelltreue: falsche OCL-Gliederung wird erkannt, der Volltext trägt d
 describe('Quelltreue: richtige Gliederung bleibt stehen', () => {
   const GUT: { fall: string; q: string; s: Marken; disp: string; az?: string; vorweg?: string }[] = [
     { fall: 'BPatGer O2024_008', az: 'O2024_008', vorweg: 'Le Tribunal fédéral des brevets considère:', disp: '\nLe Tribunal fédéral des brevets décide :\n1. La demande est rejetée.\n2. Les frais sont mis à sa charge.',
-      q: 'O2024_008\nPage 2\nLe Tribunal fédéral des brevets considère :\n1.\nLe 23 août 2024, la demanderesse a déposé sa demande avec les\n\n\nO2024_008\nPage 3\nconclusions suivantes : « (1) Ordonner à la Défenderesse de cesser. »\n2.\nLa défenderesse a conclu au rejet\nde la demande.',
+      q: 'O2024_008\nPage 2\n' + SEITE + 'Le Tribunal fédéral des brevets considère :\n1.\nLe 23 août 2024, la demanderesse a déposé sa demande avec les\n\n\nO2024_008\nPage 3\nconclusions suivantes : « (1) Ordonner à la Défenderesse de cesser. »\n2.\nLa défenderesse a conclu au rejet\nde la demande.',
       s: [['1', 'Le 23 août 2024, la demanderesse a déposé sa demande avec les\n\n\nO2024_008\nPage 3\nconclusions suivantes : « (1) Ordonner à la Défenderesse de cesser. »'], ['2', 'La défenderesse a conclu au rejet\nde la demande.\nLe Tribunal fédéral des brevets décide :\n1. La demande est rejetée.\n2. Les frais sont mis à sa charge.']] },
     { fall: 'BVGer A-1238/2026', vorweg: 'Das Bundesverwaltungsgericht zieht in Erwägung:', disp: '\nDemnach erkennt das Bundesverwaltungsgericht:\n1. Die Beschwerde wird abgewiesen.\n2. Dieses Urteil geht an die Parteien.',
       q: 'Sachverhalt:\nA.\nDie A._______ GmbH bezweckt den Handel.\nDas Bundesverwaltungsgericht zieht in Erwägung:\n1.\n1.1 Gemäss Art. 31 VGG beurteilt das Gericht Beschwerden.\n1.2 Die Beschwerdeführerin ist legitimiert.\n2.\n2.1 Streitig ist die Nachforderung.',
       s: [['1.1', 'Gemäss Art. 31 VGG beurteilt das Gericht Beschwerden.'], ['1.2', 'Die Beschwerdeführerin ist legitimiert.'], ['2.1', 'Streitig ist die Nachforderung.']] },
     { fall: 'GR SV2 26 36', disp: ENDE,
-      q: '2 / 4\nSachverhalt\nA.\nA._____ ist Geschäftsführer.\n\n3 / 4\nErwägungen\n1.\nDas Obergericht ist zuständig.\n2.1.\nDer Arbeitgeber haftet für den\n\n4 / 4\nverursachten Schaden.\n2.2.\nGrobfahrlässig handelt, wer elementare Vorsicht missachtet.',
+      q: '2 / 4\n' + SEITE + 'Sachverhalt\nA.\nA._____ ist Geschäftsführer.\n\n3 / 4\nErwägungen\n1.\nDas Obergericht ist zuständig.\n2.1.\nDer Arbeitgeber haftet für den\n\n4 / 4\nverursachten Schaden.\n2.2.\nGrobfahrlässig handelt, wer elementare Vorsicht missachtet.',
       s: [['1', 'Das Obergericht ist zuständig.'], ['2.1', 'Der Arbeitgeber haftet für den\n\n4 / 4\nverursachten Schaden.'], ['2.2', 'Grobfahrlässig handelt, wer elementare Vorsicht missachtet.']] },
     { fall: 'BGer 5A_678/2025', disp: '\n\nDemnach erkennt das Bundesgericht:\n\n1.\n\nAuf die Beschwerde wird nicht eingetreten.\n\n2.\n\nEs werden keine Kosten erhoben.\n\nLausanne, 3. September 2025',
       q: 'Sachverhalt:\n\nA.\n\nDas Betreibungsamt pfändete den Lohn.\n\nErwägungen:\n\n1.\n\n1.1.\nEntscheide kantonaler Aufsichtsbehörden unterliegen der Beschwerde (\nArt. 72 Abs. 2 lit. a BGG\n).\n\n1.2.\nDie Beschwerde ist zu begründen.',
@@ -165,14 +167,14 @@ describe('Paginierung: nur belegte Seitenzeilen fallen weg (S1)', () => {
   const text = (r: ReturnType<typeof lauf>) => [r.sv, ...[...r.erw, ...r.disp].map((b) => b.text)].join(' ').replace(/\s+/g, ' ');
   it('GR VR1 2026 31: Tabellenwerte «3 / 60» bleiben, Seitenzahlen «n / N» gehen', () => {
     const e = 'Preis (60 %)\n\n0.15 / 9\n3 / 180\n\n3 / 4\nOrganisation (20 %)\n\n3 / 60\n3 / 60\nReferenzen (5 %)\n\n3 / 15\n1 / 5\nDas Kriterium «Preis» war ausschlaggebend.';
-    const r = lauf(`2 / 4\nSachverhalt\nA.\nVergabe.\nErwägungen\n1.\n${e}\n\n4 / 4${ENDE}`, [['1', e]]);
+    const r = lauf(`2 / 4\n${SEITE}Sachverhalt\nA.\nVergabe.\nErwägungen\n1.\n${e}\n\n4 / 4${ENDE}`, [['1', e]]);
     expect(r.stand).toBe('am-volltext-geprueft');
     expect(text(r)).toContain('0.15 / 9 3 / 180 Organisation (20 %) 3 / 60 3 / 60 Referenzen (5 %) 3 / 15 1 / 5 Das');
     expect(r.entfernt).toEqual(['3 / 4', '4 / 4']);
   });
   it('BPatGer: zitiertes Urteil, BVGer-Nummer, Patentnummer und Bruch bleiben, der eigene Kopf geht', () => {
     const e = 'Vgl. TFB, arrêt\nO2016_009\ndu 18 décembre 2018; BVGer, Urteil\nB-4371/2019\nvom 4. August 2020;\nWO 2011/069218\nzu je\n1/2\ngemäss\n\nO2024_008\nPage 3\nder Akten.';
-    const r = lauf(`O2024_008\nPage 2\nErwägungen:\n1.\n${e}${ENDE}`, [['1', e]], 'bpatger', 'O2024_008');
+    const r = lauf(`O2024_008\nPage 2\n${SEITE}Erwägungen:\n1.\n${e}${ENDE}`, [['1', e]], 'bpatger', 'O2024_008');
     expect(r.stand).toBe('am-volltext-geprueft');
     expect(text(r)).toContain('arrêt O2016_009 du 18 décembre 2018; BVGer, Urteil B-4371/2019 vom 4. August 2020; WO 2011/069218 zu je 1/2 gemäss der Akten.');
     expect(r.entfernt).toEqual(['O2024_008', 'Page 3']);
@@ -180,21 +182,43 @@ describe('Paginierung: nur belegte Seitenzeilen fallen weg (S1)', () => {
   it('BE: Kopf mit eigener Nummer geht, das Zitat «Urteil des Verwaltungsgerichts … vom …, wonach …» bleibt (G1)', () => {
     const kopf = (n: number) => `Urteil des Verwaltungsgerichts des Kantons Bern vom 29. Sept. 2026, IV 200 2025 573\n- ${n} -\n`;
     const zitat = 'Vgl. (\nUrteil des Verwaltungsgerichts des Kantons Bern vom 3. Mai 2024, IV 200 2023 11\nwonach der Anspruch verwirkt ist.';
-    const r = lauf(`${kopf(2)}Erwägungen:\n1.\n${zitat}\n${kopf(3)}Weiter im Text.${ENDE}`, [['1', `${zitat}\n${kopf(3)}Weiter im Text.`]], 'be_verwaltungsgericht', '200 2025 573');
+    const r = lauf(`${kopf(2)}${SEITE}Erwägungen:\n1.\n${zitat}\n${kopf(3)}Weiter im Text.${ENDE}`, [['1', `${zitat}\n${kopf(3)}Weiter im Text.`]], 'be_verwaltungsgericht', '200 2025 573');
     expect(text(r)).toContain('vom 3. Mai 2024, IV 200 2023 11 wonach der Anspruch verwirkt ist. Weiter im Text.');
     expect(text(r)).not.toContain('IV 200 2025 573');
   });
   it('AG «n von N» geht (N5), eine lückenhafte oder mehrdeutige Folge bleibt stehen', () => {
-    const q = (a: string, b: string) => lauf(`2 von 4\nErwägungen:\n1.\nErster Satz.\n${a}\nZweiter Satz.\n${b}\nDritter Satz.${ENDE}`, []);
+    const q = (a: string, b: string) => lauf(`2 von 4\n${SEITE}Erwägungen:\n1.\nErster Satz.\n${a}\nZweiter Satz.\n${b}\nDritter Satz.${ENDE}`, []);
     expect(text(q('3 von 4', '4 von 4'))).not.toContain('von 4');
     expect(text(q('3 von 4', '3 von 4'))).toContain('3 von 4');
     // «1 / 4» steht in einer Tabelle, passt aber nicht in die Folge 2, 3, 4.
-    const t = lauf(`2 / 4\nErwägungen:\n1.\nPreis\n1 / 4\nund\n\n3 / 4\nweiter.\n\n4 / 4${ENDE}`, []);
+    const t = lauf(`2 / 4\n${SEITE}Erwägungen:\n1.\nPreis\n1 / 4\nund\n\n3 / 4\nweiter.\n\n4 / 4${ENDE}`, []);
     expect([t.entfernt, text(t).includes('Preis 1 / 4 und weiter.')]).toEqual([['3 / 4', '4 / 4'], true]);
     // «3 / 4» kommt zweimal vor: welche Zeile die Seitenzahl ist, ist offen. Alles bleibt, ohne Gliederung, gemeldet.
-    const d = lauf(`2 / 4\nErwägungen:\n1.\nPreis\n3 / 4\nund\n\n3 / 4\nweiter.\n\n4 / 4${ENDE}`, [['1', 'Preis\n3 / 4\nund\n\n3 / 4\nweiter.']]);
+    const d = lauf(`2 / 4\n${SEITE}Erwägungen:\n1.\nPreis\n3 / 4\nund\n\n3 / 4\nweiter.\n\n4 / 4${ENDE}`, [['1', 'Preis\n3 / 4\nund\n\n3 / 4\nweiter.']]);
     expect([d.stand, d.entfernt, text(d).includes('Preis 3 / 4 und 3 / 4 weiter. 4 / 4')]).toEqual(['ungegliedert', [], true]);
     expect(d.grund).toContain('Seitenzahlen nicht lückenlos: 2, 4');
+  });
+  // Gegenprüfung Runde 2, P1–P7: Texte ohne echte Seitenzählung (die Zeilen stehen im Satz oder in einer Tabelle).
+  const FERN = `${'Die Vorinstanz hat den Sachverhalt richtig festgestellt. '.repeat(8)}\n`;
+  it.each([
+    ['P1 Notenreihe 2/5 … 5/5', 'Preis\n2 / 5\nQualität\n3 / 5\nTermine\n4 / 5\nReferenzen\n5 / 5\nDamit ist der Zuschlag begründet.'],
+    ['P2 1/3, 2/3, 3/3', 'Die Noten lauten:\n1 / 3\nfür den Preis,\n2 / 3\nfür die Qualität,\n3 / 3\nfür die Termine.'],
+    ['P3 einzelne «2 / 2»', 'Der Beschwerdeführer erhielt die volle Note\n2 / 2\nim Kriterium Preis.'],
+    ['P3 «1 / 2» und «2 / 2» weit auseinander', `Note Preis\n1 / 2\n${FERN}Note Termin\n2 / 2\nerreicht.`],
+    ['P4 «1 / 1»', 'Die Erbin ist Alleineigentümerin zu\n1 / 1\nam Grundstück.'],
+    ['P5 einzelne «- 2 -»', 'Geschuldet sind folgende Posten:\n- 2 -\nStunden zu je Fr. 300.'],
+    ['P6 zitierte Seite 2, 3, 4', 'Vgl. die Klageantwort,\nSeite 2\n, und die Replik,\nSeite 3\n, ferner die Duplik,\nSeite 4\nunten.'],
+    ['P7 eigenes Aktenzeichen und nackte Zahl', 'Wie festgehalten (Urteil\nXY.2026.1\n2\nSeite) ist die Sache spruchreif.'],
+    ['nackte Zahlen ohne eigenes Aktenzeichen', `Geschuldet sind Franken\n2\n${FERN}und Franken\n3\nZins.`],
+  ])('%s bleibt stehen', (_f, e) => {
+    const r = lauf(`Sachverhalt:\nA.\nKlage.\nErwägungen:\n1.\n${e}${ENDE}`, [['1', e]], 'zh_obergericht', 'XY.2026.1');
+    expect(r.entfernt).toEqual([]);
+    expect(text(r)).toContain(e.replace(/\s+/g, ' ').replace(/ ,/g, ','));
+  });
+  it('Seitenumbruch: mitten im Satz läuft er weiter, nach einem Satzende beginnt ein Absatz', () => {
+    const q = (vor: string) => lauf(`2 / 4\n${SEITE}Erwägungen:\n1.\n${vor}\n\n3 / 4\nder Vertrag verletzt.\n\n4 / 4${ENDE}`, []).erw.map((b) => b.text);
+    expect(q('Damit ist')).toEqual(['1. Damit ist der Vertrag verletzt.']);
+    expect(q('So ist es.')).toEqual(['1. So ist es.', 'der Vertrag verletzt.']);
   });
   it('zitierte Webadresse «<https://…>» bleibt (N1)', () => {
     const e = 'Vgl. <https://www.post.ch/agb> [besucht am 19. Oktober 2026].';
@@ -228,6 +252,44 @@ describe('Spruchformel: kein erfundenes Dispositiv (S2, S3)', () => {
     const s = lauf(q('Und nun der Spruch').replace('gutgeheissen.\n2.', 'gutgeheissen.\n1.1.\nDagegen die Berufung.\n2.'), []);
     expect([s.stand, s.disp]).toEqual(['ungegliedert', []]);
     expect(s.erw.map((b) => b.text).join(' ')).toContain('Die Berufung wird abgewiesen.');
+  });
+});
+
+describe('Beschluss und Urteil in einem: nur zurück, wenn dazwischen Dispositiv steht', () => {
+  const q = (formel: string, zwischen: string) => `Erwägungen:\n1.\nDas Bezirksgericht entschied wie folgt.\n${formel}\n1.\nDie Klage wird abgewiesen.\n${zwischen}Es wird erkannt:\n1. Die Berufung wird abgewiesen.\n2. Kostenlos.`;
+  const teile = (r: ReturnType<typeof lauf>) => [r.erw, r.disp].map((x) => x.map((b) => b.text).join(' ').replace(/\s+/g, ' '));
+  const FLIESS = 'Dies ist nach dem Gesagten nicht zu beanstanden.\n';
+  it('F1: zitiertes «Es wird erkannt:» in der letzten Erwägung bleibt samt Würdigung dort', () => {
+    for (const zwischen of [FLIESS, '']) {
+      const [erw, disp] = teile(lauf(q('Es wird erkannt:', zwischen), []));
+      expect(erw).toContain(`Es wird erkannt: 1. Die Klage wird abgewiesen.${zwischen && ` ${zwischen.trim()}`}`);
+      expect(disp).toBe('Es wird erkannt: Die Berufung wird abgewiesen. Kostenlos.');
+    }
+  });
+  it('«Es wird beschlossen:» mit Fliesstext danach: offen, ob zitiert — ohne Gliederung, nichts verschoben', () => {
+    const r = lauf(q('Es wird beschlossen:', FLIESS), []);
+    expect([r.stand, r.befunde[0]]).toEqual(['ungegliedert', 'zwischen Beschluss und Urteil steht Fliesstext']);
+    expect(teile(r)[1]).toBe('Es wird erkannt: Die Berufung wird abgewiesen. Kostenlos.');
+    // Ohne Fliesstext gehört der Beschluss zum Dispositiv, auch wenn ein Satz über die Zeile läuft.
+    expect(teile(lauf(q('Es wird beschlossen:', '2. Mitteilung gemäss Art.\nZPO mit nachfolgendem\nErkenntnis.\n'), []))[1]).toMatch(/^Es wird beschlossen: .*Erkenntnis\. Es wird erkannt:/);
+  });
+});
+
+describe('Aargauer Sammlungsseiten (AGVE) werden nicht aufgenommen', () => {
+  const FALL = (nr: string) => `Art. 12 BGFA\nAus dem Entscheid der Anwaltskommission vom 22. Juli 2020\n(${nr}), i.S. Aufsichtsanzeige\nAus den Erwägungen\n2.\nDie Anzeige ist begründet.\n`;
+  const grund = (q: string, az = 'AVV.2019.45') => lauf(q, [['2', 'Die Anzeige ist begründet.']], 'ag_gerichte', az).grund;
+  const S = 'Sammlungsseite mit mehreren Fällen';
+  it.each([
+    ['AVV.2019.45: Kolumnentitel zuoberst', `2020\n \nAnwaltsrecht\n525\n2'600.00 in monatlichen Raten zahlt.\n${FALL('AVV.2019.45')}`, undefined],
+    ['Kolumnentitel in einer Zeile', `2020 Anwaltsrecht 525\nzahlt.\n${FALL('AVV.2019.45')}`, undefined],
+    ['linke Seite: Seite, Titel, Jahr', `526\nAnwaltskommission\n2020\nzahlt.\n${FALL('AVV.2019.45')}`, undefined],
+    ['zwei Fallköpfe mit verschiedenen Nummern', `${FALL('AVV.2019.45')}${FALL('AVV.2020.54')}`, undefined],
+    ['AGVE 2019 17: Bandzeile', `Aargau Verwaltungsgericht 03.10.2019\nBaubewilligungsgebühr\nAGVE 2019 - Band 17\n${FALL('WBE.2018.1')}`, 'WBE.2018.1'],
+    ['AGVE 2019 30: Kennung', FALL('WBE.2018.1'), 'AGVE 2019 30'],
+  ])('%s', (_f, q, az) => { expect(grund(q, az)).toBe(S); });
+  it('eng: Tabelle «2019 / Einkommen / 30» im Text, ein Fallkopf und ein zitierter Entscheid genügen nicht', () => {
+    expect(grund(`Obergericht\n${FALL('AVV.2019.45')}2019\nEinkommen\n30\n2020\nEinkommen\n31`)).not.toBe(S);
+    expect(grund(`Obergericht\nErwägungen:\n2.\nAus dem Entscheid des Bezirksgerichts vom 3. Mai\nfolgt nichts. Ebenso\nAus dem Urteil des Bundesgerichts\nvom 4. Juni.${ENDE}`)).not.toBe(S);
   });
 });
 
@@ -265,6 +327,9 @@ describe('Ohne Begründung, Titel, Marken, Vorspann (M1, M2, M4, N2, N3)', () =>
     const r = lauf(`Obergericht\nMitwirkend: X\n${vor}\nErwägungen:\n1.\nDie Berufung ist zulässig.${DP}`, [['1', 'Die Berufung ist zulässig.']]);
     expect([r.stand, r.svTitel]).toEqual(['am-volltext-geprueft', 'Gegenstand und Anträge']);
     expect(r.sv.replace(/\s+/g, ' ')).toBe(vor.replace(/\s+/g, ' '));
+    // Beginnt der Text nicht mit Gegenstand oder Anträgen, verspricht der Titel es nicht; ein Antragswort genügt.
+    const titel = (kopf: string) => lauf(`${kopf}\n${'Die Parteien stritten über den Vertrag und seine Folgen. '.repeat(8)}\nErwägungen:\n1.\nZulässig.${DP}`, []).svTitel;
+    expect([titel('Leitsatz der Sammlung'), titel('Rechtsbegehren:'), titel('Berufungsanträge')]).toEqual(['Text vor den Erwägungen', 'Gegenstand und Anträge', 'Gegenstand und Anträge']);
     // Dasselbe vor einem Sachverhalts-Titel, sobald es mehr als ein Rubrum ist.
     const lang = lauf(`Obergericht\nbetreffend Forderung\nAnträge\n${'Es sei die Klage gutzuheissen und Ersatz zu leisten. '.repeat(15)}\nSachverhalt:\nA. Vertrag.\nErwägungen:\n1.\nZulässig.${DP}`, []);
     expect(lang.sv).toMatch(/^betreffend Forderung.*Ersatz zu leisten\..*Sachverhalt: A\. Vertrag\.$/s);
@@ -351,7 +416,10 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     const e = gerichtOhneErgebnis('kanton', 'sg_gerichte', 3, faelle('nur Zusammenfassung in der Quelle', 2), 1);
     const log = e.zeilen.join('\n');
     expect([e.ausfall, erkenneAusfaelle(log), kantonalAusfall(true, ['sg_gerichte'], log)]).toEqual([null, [], []]);
-    expect(erkenneGuardBefunde(log).map((g) => g.zeile)).toEqual(['[quelltreue] sg_gerichte: alle 2 geholten Entscheide sind in der Quelle nur Zusammenfassungen, kein Urteil aufgenommen: B 2025/1, B 2025/2']);
+    expect(erkenneGuardBefunde(log).map((g) => g.zeile)).toEqual(['[quelltreue] sg_gerichte: alle 2 geholten Einträge sind in der Quelle kein einzelnes Urteil, nichts aufgenommen: B 2025/1 (nur Zusammenfassung in der Quelle), B 2025/2 (nur Zusammenfassung in der Quelle)']);
+    // Aargauer Sammlungsseiten zählen gleich.
+    const ag = gerichtOhneErgebnis('kanton', 'ag_gerichte', 2, [...faelle('Sammlungsseite mit mehreren Fällen', 1), ...faelle('nur Zusammenfassung in der Quelle', 1)]);
+    expect([ag.ausfall, ag.zeilen[1]]).toEqual([null, expect.stringContaining('B 2025/1 (Sammlungsseite mit mehreren Fällen)')]);
     // Blieb die Mehrheit der IDs ohne Antwort, ist die Quelle ausgefallen.
     expect(gerichtOhneErgebnis('kanton', 'sg_gerichte', 24, faelle('nur Zusammenfassung in der Quelle', 2)).ausfall).toContain('AUSFALL');
   });

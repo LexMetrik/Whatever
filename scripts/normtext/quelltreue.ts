@@ -59,10 +59,11 @@ function eigenerKopf(docket: string): (z: string) => boolean {
 }
 
 /**
- * Zeilennummern belegter Paginierung. Beleg: Die Zahlen einer Form zählen durch das Dokument
- * lückenlos ab 1 oder 2 (bei «n / N» bis N); eine doppelt vorkommende Seitenzeile ist mehrdeutig und
- * bleibt stehen. Kopfzeilen fallen nur mit eigenem Aktenzeichen direkt neben einer belegten Seitenzahl.
+ * Zeilennummern belegter Paginierung. Beleg: Mindestens zwei Zahlen einer Form zählen durch das Dokument
+ * lückenlos ab 1 oder 2 (bei «n / N» bis N ≥ 3), und dazwischen steht je eine Seite Text (`SEITENTEXT`; eine Notenreihe
+ * «2 / 5 … 5 / 5» hat das nicht). Eine doppelt vorkommende Seitenzeile ist mehrdeutig und bleibt stehen. Kopfzeilen fallen nur mit eigenem Aktenzeichen direkt neben einer belegten Seitenzahl.
  */
+const SEITENTEXT = 300;
 export function belegteSeiten(zeilen: readonly string[], docket: string): Set<number> {
   const istKopf = eigenerKopf(docket);
   const nachbar = (i: number, schritt: number): number => {
@@ -83,8 +84,9 @@ export function belegteSeiten(zeilen: readonly string[], docket: string): Set<nu
     for (const [gesamt, alle] of jeN) {
       const folge: { i: number; n: number }[] = [];
       for (const x of alle) if (folge.length ? x.n === folge[folge.length - 1].n + 1 : x.n === 1 || x.n === 2) folge.push(x);
-      if (!folge.length || (gesamt && folge[folge.length - 1].n !== Number(gesamt))) continue;
-      if (!gesamt && folge.length === 1 && !(folge[0].n === 2 && (f === 1 || amKopf(folge[0].i).length))) continue;
+      if (folge.length < 2 || (gesamt && (Number(gesamt) < 3 || folge[folge.length - 1].n !== Number(gesamt)))) continue;
+      const text = zeilen.slice(folge[0].i + 1, folge[folge.length - 1].i).join('').length;
+      if (text < SEITENTEXT * (folge.length - 1)) continue;
       for (const x of folge) {
         if (alle.filter((y) => y.n === x.n).length > 1) continue;
         weg.add(x.i);
@@ -141,6 +143,9 @@ const SCHLUSS = /^(?:(?:Im Namen|Au nom|In nome) |Rechtsmittelbelehrung|(?:Indic
 /** Beginn des Teils zwischen Parteien und Erwägungen (ZH, eidg. Gerichte). */
 const GEGENSTAND = /^(?:betreffend\b|Gegenstand\b|Objet\b|Oggetto\b)/i;
 export const TITEL_VORSPANN = 'Gegenstand und Anträge';
+/** Beginnt der Text nicht erkennbar mit Gegenstand oder Anträgen, sagt der Titel nur, wo er steht. */
+export const TITEL_NEUTRAL = 'Text vor den Erwägungen';
+const VORSPANN_WORT = new RegExp(`${GEGENSTAND.source}|^\\S{0,20}(?:begehren|antr[aä]ge?)\\b|^(?:Conclusions?|Conclusioni)\\b`, 'i');
 
 interface Spanne { von: number; bis: number }
 interface Teile {
@@ -212,7 +217,7 @@ function sucheTitel(q: Quelle, von: number, bis: number, muster: readonly RegExp
   return null;
 }
 
-interface Formel extends Spanne { art: string }
+interface Formel extends Spanne { art: string; beschluss: boolean }
 function formelBei(q: Quelle, i: number): Formel | null {
   const z = q.zeilen[i];
   if (!z || q.seiten.has(i)) return null;
@@ -220,7 +225,7 @@ function formelBei(q: Quelle, i: number): Formel | null {
   if (z === 'Entscheid') {
     const j = q.text(i + 1, 1);
     const bis = /^im .{3,80}$/.test(q.zeilen[j] ?? '') ? j + 1 : i + 1;
-    return /^1\./.test(q.zeilen[q.text(bis, 1)] ?? '') ? { von: i, bis, art: 'Entscheid' } : null;
+    return /^1\./.test(q.zeilen[q.text(bis, 1)] ?? '') ? { von: i, bis, art: 'Entscheid', beschluss: false } : null;
   }
   for (const bis of /[.:;!?]$/.test(z) ? [i + 1] : [i + 1, i + 2]) { // über zwei Zeilen nur im selben Satz
     const t = bis === i + 1 ? z : `${z} ${q.zeilen[i + 1] ?? ''}`;
@@ -230,7 +235,7 @@ function formelBei(q: Quelle, i: number): Formel | null {
     const ziffer = /^(?:1\.|1$|1 |I\.|I$|A\.$|a\))/.test(folge);
     // Mit Doppelpunkt auch vor einem einzigen Spruch ohne Ziffer; ohne Doppelpunkt nur «Demnach …»/«Es wird …» vor Ziff. 1.
     if (t.endsWith(':') ? ziffer || /^\p{Lu}/u.test(folge) : ziffer && k < 2) {
-      return { von: i, bis, art: k === 1 ? 'passiv' : kern(t.replace(new RegExp(VERB, 'gi'), '')) };
+      return { von: i, bis, art: k === 1 ? 'passiv' : kern(t.replace(new RegExp(VERB, 'gi'), '')), beschluss: /beschl(?:ossen|iesst)|ordonne/i.test(t) };
     }
   }
   return null;
@@ -252,6 +257,16 @@ function nummernLaufenWeiter(q: Quelle, eVon: number, formel: number, von: numbe
   return false;
 }
 
+/** Setzt nach einem abgeschlossenen Satz eine Zeile ohne Ziffer neu an? Dispositivziffern beginnen mit Nummer oder Strich. */
+function hatFliesstext(q: Quelle, von: number, bis: number): boolean {
+  for (let i = q.text(von, 1) + 1; i < bis; i++) {
+    if (!q.zeilen[i] || q.seiten.has(i)) continue;
+    const vor = q.text(i - 1, -1);
+    if (vor >= von && /^\p{Lu}\p{L}/u.test(q.zeilen[i]) && /[^\d][.!?]$/.test(q.zeilen[vor]) && ZEILE_ZU.test(q.zeilen[vor])) return true;
+  }
+  return false;
+}
+
 function teile(q: Quelle, sammlung: boolean): Teile {
   const ende = q.zeilen.length;
   const t: Teile = { titel: new Set(), vorspann: null, sachverhalt: null, erwaegungen: null, dispositiv: null, nachTitel: 0, nachFormel: ende, ohneBegruendung: false, befunde: [] };
@@ -266,9 +281,13 @@ function teile(q: Quelle, sammlung: boolean): Teile {
   for (let i = e?.bis ?? 0; i < ende && !sammlung; i++) { const f = formelBei(q, i); if (f) { formeln.push(f); i = f.bis - 1; } }
   let k = formeln.length - 1;
   const letzteFormel = formeln[k];
-  // Beschluss und Urteil in einem («Es wird beschlossen: 1.–3. … Es wird erkannt: 1.–9.»): nur gleichartige Formeln,
-  // zwischen denen nichts als Dispositiv steht.
-  while (k > 0 && formeln[k - 1].art === formeln[k].art && e && !nummernLaufenWeiter(q, e.bis, formeln[k - 1].von, formeln[k - 1].bis, formeln[k].von)) k--;
+  // Beschluss und Urteil in einem («Es wird beschlossen: 1.–3. … Es wird erkannt: 1.–9.»): Die frühere Formel ist ein
+  // Beschluss derselben Instanz, und dazwischen steht nichts als dessen Dispositiv. Steht Fliesstext dazwischen, ist offen,
+  // ob die Formel zitiert ist: Sie bleibt in den Erwägungen, ohne Gliederung.
+  while (k > 0 && formeln[k - 1].beschluss && formeln[k - 1].art === formeln[k].art && e && !nummernLaufenWeiter(q, e.bis, formeln[k - 1].von, formeln[k - 1].bis, formeln[k].von)) {
+    if (hatFliesstext(q, formeln[k - 1].bis, formeln[k].von)) { t.befunde.push('zwischen Beschluss und Urteil steht Fliesstext'); break; }
+    k--;
+  }
   if (e && letzteFormel && nummernLaufenWeiter(q, e.bis, formeln[k].von, letzteFormel.bis, ende)) {
     t.befunde.push('nach der Spruchformel laufen Erwägungsnummern weiter');
     k = -1;
@@ -406,10 +425,24 @@ export type Quelltreu =
   | { abschnitte: EntscheidAbschnitt[]; gliederung: Gliederungsstand; befunde: string[]; entfernt: string[]; seitenBelassen?: string }
   | { abschnitte: null; grund: string };
 
-/** Grund für Einträge, die bei der Quelle gar kein Urteil sind (heute nur SG): kein Ausfall (entscheide-additiv.ts). */
-export const NUR_ZUSAMMENFASSUNG = 'nur Zusammenfassung in der Quelle';
+/** Gründe für Einträge, die bei der Quelle gar kein (einzelnes) Urteil sind: kein Ausfall (entscheide-additiv.ts). */
+export const NUR_ZUSAMMENFASSUNG = 'nur Zusammenfassung in der Quelle'; // SG, Aargauer Anwaltskommission
+export const SAMMLUNGSSEITE = 'Sammlungsseite mit mehreren Fällen'; // AG: Seiten der AGVE samt Nachbarfällen
 /**
- * Eng und positiv belegt: Portalkopf der Kurzfassung (die ersten drei Zeilen «Ort Gericht Datum Nummer» auf DE/FR/IT,
+ * Seitenauszug der Aargauer Sammlung (AGVE): Er beginnt mitten im vorangehenden und endet im nächsten Fall (AVV.2019.45).
+ * Beleg: Kennung bzw. Bandzeile «AGVE 2019 …», Kolumnentitel «Jahr / Rechtsgebiet / Seite» als allererster Text, oder
+ * zwei Fallköpfe «Aus dem Entscheid des … (Nummer)» mit verschiedenen Nummern. Kolumnentitel allein im Text zählen
+ * nicht: «2019 / Einkommen / 30» steht auch in Tabellen.
+ */
+function istSammlungsseite(q: Quelle, docket: string): boolean {
+  const z = q.zeilen.filter(Boolean);
+  if (/^AGVE \d{4} \d+$/.test(docket) || z.slice(0, 8).some((x) => /^AGVE \d{4} - Band \d+$/.test(x))) return true;
+  if (/^(?:(?:19|20)\d{2} \p{Lu}[^\d]{3,80} \d{1,3}|\d{1,3} \p{Lu}[^\d]{3,80} (?:19|20)\d{2})(?: |$)/u.test(z.slice(0, 3).join(' ')) && z.slice(0, 3).some((x) => /^(?:19|20)\d{2}(?: \p{Lu}[^\d]+ \d{1,3})?$/u.test(x))) return true;
+  const nummern = z.flatMap((x, i) => (/^Aus dem (?:Entscheid|Urteil) de[sr] /.test(x) ? [/\(([^()]*\d{4}[^()]*)\)/.exec(z.slice(i, i + 3).join(' '))?.[1] ?? ''] : [])).filter(Boolean);
+  return new Set(nummern).size > 1;
+}
+/**
+ * «Nur Zusammenfassung», eng und positiv belegt: Portalkopf der Kurzfassung (die ersten drei Zeilen «Ort Gericht Datum Nummer» auf DE/FR/IT,
  * gleiches Ende), keine Erwägungs-Absätze, und höchstens 1700 Buchstaben/Ziffern. Gemessen 26.12.2026: die 9 SG-
  * Einträge haben 704–1396, das kürzeste Urteil mit Erwägungen 1725. Jeder andere Text ohne Erwägungen ist KEINE
  * Zusammenfassung, auch ein kurzer: dann hat womöglich die Quelle ihre Form geändert.
@@ -424,13 +457,14 @@ function baue(
   q: Quelle, paras: readonly OclParagraph[], teileDispositiv: (roh: string) => EntscheidBlock[] | null, ref: string, gliedern: boolean, docket: string,
 ): Quelltreu {
   const sammlung = !!ref;
+  if (!sammlung && istSammlungsseite(q, docket)) return { abschnitte: null, grund: SAMMLUNGSSEITE };
   const t = teile(q, sammlung);
   if (!t.erwaegungen && !t.ohneBegruendung) {
     const zusammenfassung = !t.dispositiv && istZusammenfassung(q, docket, paras);
     return { abschnitte: null, grund: zusammenfassung ? NUR_ZUSAMMENFASSUNG : 'kein Erwägungsteil erkannt und nicht als Entscheid ohne Begründung belegt' };
   }
   const abschnitte: EntscheidAbschnitt[] = [];
-  if (t.vorspann) abschnitte.push({ typ: 'sachverhalt', titel: TITEL_VORSPANN, vollstaendig: true, bloecke: ohneMarken(q.spanne(t.vorspann)) });
+  if (t.vorspann) abschnitte.push({ typ: 'sachverhalt', titel: VORSPANN_WORT.test(q.zeilen[q.text(t.vorspann.von, 1)]) ? TITEL_VORSPANN : TITEL_NEUTRAL, vollstaendig: true, bloecke: ohneMarken(q.spanne(t.vorspann)) });
   if (t.sachverhalt) {
     const flach = ohneMarken(q.spanne(t.sachverhalt)).map((b) => (ref ? { ...b, text: ohneKolumnentitel(b.text, ref).replace(/\s{2,}/g, ' ').trim() } : b)).filter((b) => b.text);
     const geteilt = teileSachverhalt(flach.map((b) => b.text).join('\n\n'));
