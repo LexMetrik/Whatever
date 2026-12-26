@@ -14,6 +14,9 @@
 # (Skill korpus-werkstatt, «Wochen-Nachzug prüfen und landen»).
 # Rotes Tor, Quellen-Ausfall oder Fehltreffer ⇒ PR als ENTWURF, Befund im
 # Body, dazu ::warning:: und Summary-Kopf «ENTWURF — ROT».
+# Wochen-PR in Prüfung ⇒ nichts gerechnet, Lauf grün, Bericht als Kommentar am
+# PR. Beginnt die Prüfung während des Laufs oder scheitert der PR-Schritt ⇒
+# ROT, das Gerechnete liegt als Artefakt am Lauf (QS-KORPUS, 26.12.2026).
 name: Rechtsprechung-Wochenlauf
 
 on:
@@ -96,7 +99,7 @@ jobs:
           NR: ${{ steps.basis.outputs.nr }}
           GRUND: ${{ steps.basis.outputs.grund }}
         run: |
-          echo "::warning::PR #${NR} ist in Prüfung (${GRUND}) — nicht überschrieben; Nachzug nächste Woche."
+          echo "::warning::PR #${NR} ist in Prüfung (${GRUND}) — nichts nachgezogen. Zu tun: PR #${NR} prüfen und landen oder schliessen."
           echo "## Rechtsprechungs-Wochenlauf: ausgesetzt — PR #${NR} in Prüfung (${GRUND})" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Wochenlauf (Quellen · Nachbau · Tore · Stichprobe)
@@ -114,6 +117,7 @@ jobs:
         run: cat "$RUNNER_TEMP/wochenlauf/summary.md" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "Kein Bericht — Lauf abgestürzt, siehe Log." >> "$GITHUB_STEP_SUMMARY"
 
       - name: PR eröffnen oder aktualisieren (NIE Auto-Merge)
+        id: pr
         if: steps.lauf.outputs.entscheid == 'pr' || steps.lauf.outputs.entscheid == 'entwurf'
         env:
           GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN || github.token }}
@@ -128,12 +132,8 @@ jobs:
           titel="feat(rechtsprechung): Wochen-Nachzug ${DATUM} (QS-KORPUS)"
           # Ein offener, unberührter Auto-PR wurde im Schritt «Basis wählen»
           # ausgecheckt und main eingemergt — der Lauf baute auf SEINEM Kopf auf,
-          # die Einträge der Vorwoche bleiben (A6). Direkt vor dem Push noch
-          # einmal prüfen: der Lauf dauert bis zu drei Stunden (A9).
-          if [ -n "$NR" ]; then
-            npx vite-node scripts/rechtsprechung/wochenlauf-basis.ts -- --pruefe="$NR" --branch="$BRANCH" || {
-              echo "**PR #${NR} inzwischen in Prüfung — nicht überschrieben.**" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
-          fi
+          # die Einträge der Vorwoche bleiben (A6). Liess main sich nicht
+          # einmergen, ist NR leer: neuer Zweig, neuer PR, der alte bleibt stehen.
           git checkout -q -B "$BRANCH"
           # Positivliste statt `git add -A` (A11): nur, was der Lauf erwartet
           # schreibt (wochenlauf-kern.ts ERWARTETE_PFADE); Unerwartetes steht im
@@ -141,6 +141,23 @@ jobs:
           git reset -q
           if [ -s "$AUS/pfade.nul" ]; then git --literal-pathspecs add -A --pathspec-from-file="$AUS/pfade.nul" --pathspec-file-nul; fi
           git commit -q -F "$AUS/commit.txt"
+          # Direkt vor dem Push noch einmal prüfen: der Lauf dauert bis zu drei
+          # Stunden (A9). Nur Exit 3 heisst «in Prüfung», alles andere ist ein
+          # Fehler der Prüfung selbst. Der Commit steht schon, damit der Schritt
+          # «Ergebnis sichern» ihn mitnehmen kann.
+          if [ -n "$NR" ]; then
+            code=0
+            npx vite-node scripts/rechtsprechung/wochenlauf-basis.ts -- --pruefe="$NR" --branch="$BRANCH" || code=$?
+            if [ "$code" -eq 3 ]; then
+              echo "**PR #${NR} inzwischen in Prüfung — nicht überschrieben, Ergebnis verworfen (Artefakt «wochenlauf-ergebnis»).**" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error title=Ergebnis des Wochenlaufs verworfen::PR #${NR} kam während des Laufs in Prüfung und wurde nicht überschrieben. Zu tun: PR #${NR} prüfen und landen oder schliessen, dann den Lauf neu starten. Das Gerechnete liegt als Artefakt «wochenlauf-ergebnis» an diesem Lauf."
+              exit 1
+            elif [ "$code" -ne 0 ]; then
+              echo "**Prüfung von PR #${NR} vor dem Push gescheitert (Exit ${code}) — nicht überschrieben (Artefakt «wochenlauf-ergebnis»).**" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error title=Prüfung vor dem Push gescheitert::Ob PR #${NR} in Prüfung ist, liess sich nicht feststellen (Exit ${code}, siehe Log). Nichts überschrieben. Zu tun: Lauf neu starten. Das Gerechnete liegt als Artefakt «wochenlauf-ergebnis» an diesem Lauf."
+              exit 1
+            fi
+          fi
           # Lease: überschreibt nur, wenn der Branch noch auf dem Stand vom
           # Laufstart steht — ein zwischenzeitlicher fremder Push lässt den
           # Push scheitern statt ihn zu verwerfen.
@@ -168,3 +185,33 @@ jobs:
           # PR-Ereignis — ein doppelter Lauf ist der Preis für eine Regel ohne Fallunterscheidung.
           gh workflow run ci.yml --ref "$BRANCH" || echo "::warning::ci.yml-Dispatch fehlgeschlagen — der Wächter zieht nach."
           echo "PR #${nr} (${ENTSCHEID}) auf ${BRANCH}." >> "$GITHUB_STEP_SUMMARY"
+
+      # Zurückholen: Artefakt laden, dann
+      #   git fetch ergebnis.bundle '+refs/heads/*:refs/heads/rettung/*'
+      - name: Ergebnis sichern (nur wenn der PR-Schritt scheiterte)
+        if: failure() && (steps.lauf.outputs.entscheid == 'pr' || steps.lauf.outputs.entscheid == 'entwurf')
+        env:
+          BRANCH: ${{ steps.basis.outputs.branch }}
+          AUS: ${{ runner.temp }}/wochenlauf
+        run: git bundle create "$AUS/ergebnis.bundle" "$BRANCH" --not origin/main
+      - name: Ergebnis als Artefakt ablegen
+        if: failure() && (steps.lauf.outputs.entscheid == 'pr' || steps.lauf.outputs.entscheid == 'entwurf')
+        uses: actions/upload-artifact@v7
+        with:
+          name: wochenlauf-ergebnis
+          path: ${{ runner.temp }}/wochenlauf
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Bericht am blockierenden PR (ein Kommentar, je Lauf fortgeschrieben)
+        if: ${{ !cancelled() && (steps.basis.outputs.aussetzen == 'true' || steps.pr.outputs.verworfen == 'true') }}
+        env:
+          GH_TOKEN: ${{ github.token }} # nie das PAT: sein Kommentar zählte als Mensch und sperrte den PR (inPruefung)
+          NR: ${{ steps.basis.outputs.nr }}
+          GRUND: ${{ steps.pr.outputs.grund || steps.basis.outputs.grund }}
+          DATUM: ${{ steps.datum.outputs.iso }}
+          VERWORFEN: ${{ steps.pr.outputs.verworfen }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          npx vite-node scripts/rechtsprechung/wochenlauf-meldung.ts -- \
+            --nr="$NR" --datum="$DATUM" --grund="$GRUND" --lauf="$RUN_URL" ${VERWORFEN:+--verworfen}

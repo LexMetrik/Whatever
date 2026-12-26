@@ -172,14 +172,14 @@ Ausfälle, Befunde der Guards, BS-Takedowns/-Aktualisierungen, Tore (npm test,
 npm run check, Build, perf-budget, Korpus-e2e — wie merge_group), Budget,
 Frische je Gericht, Stichprobe (auch PDF). Am 3. des Monats statt dessen der
 BS-Vollabgleich (Inhalts-Hash aller BS-Dokumente). Ein offener, unberührter
-Auto-PR wird fortgeführt (main eingemergt, Vorwoche bleibt), nie dupliziert.
+Auto-PR wird fortgeführt (main eingemergt); bei Konflikt neuer PR, alter bleibt.
 Signale: ENTWURF ⇒ Draft + `::warning::` + Summary-Kopf «ENTWURF — ROT»,
 Lauf grün (Exit 0); Exit 1 nur bei Absturz oder kein Diff mit Quellen-Ausfall
 (Wächter-Issue). Ohne Risiko-Datei im Diff (public/rechtsprechung/** allein
 sperrt nicht) ⇒ Entwurf, weil check:merge-schutz dann nicht sperrte.
 
 0. **In Prüfung nehmen:** Label `in-pruefung` setzen (oder kommentieren/
-   committen) — der nächste Lauf überschreibt den PR dann nicht, er setzt aus
+   committen) — jeder Lauf setzt dann aus und meldet es als Kommentar am PR
    (das Label legt der Lauf selbst an).
 1. PR lesen. ENTWURF = etwas war rot (Grund im Kopf) — erst beheben, dann weiter.
    «Kalendergebunden» (check:verfall u. a.) trifft auch main: dort fixen.
