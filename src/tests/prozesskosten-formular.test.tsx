@@ -209,6 +209,22 @@ describe('Prozesskosten: Instanzenzug, BGG-Texte, Staatsverträge (RV-170, RV-17
   });
 });
 
+describe('Prozesskosten: einzige kantonale Instanz im summarischen Verfahren (RV-271)', () => {
+  it.each([['SG', '300–5000 (Art. 10 Ziff. 211)'], ['AR', '30–2000 (Art. 16 Abs. 1)'], ['AI', '300–5000 für Endentscheide (Art. 12 lit. a)']])('%s: Instanzenzug auch bei Instanz «Rechtsmittel» auf Karte und im PDF; Kantonsvergleich', async (kanton, rahmen) => {
+    await oeffnen(<ProzesskostenForm />, `?kt=${kanton}&sw=20000`);
+    await waehle('Verfahrensart', 'summarisch');
+    await waehle('Instanz', 'rechtsmittel');
+    expect(text()).not.toContain(rahmen);
+    await klick('Gesamtkosten über den Instanzenzug');
+    for (const t of [text(), pdf]) { expect(t).toContain(rahmen); expect(t).toContain('ine kantonale Instanz ('); }
+    await waehle('Kanton', 'ZH');
+    await waehle('Instanz', 'erstinstanz');
+    expect(text()).not.toContain(rahmen);
+    await klick('Was würde es in anderen Kantonen kosten?');
+    expect(text()).toContain(rahmen);
+  });
+});
+
 describe('Betreibungskosten: Art. 48 Abs. 2 und 3 GebV SchKG', () => {
   it('beide Angaben wirken; Abs. 3 geht vor', async () => {
     await oeffnen(<GebvKostenForm />, '?f=50000&sw=50000');
