@@ -119,7 +119,7 @@ const REFERENZEN: Referenzzelle[] = [
     zelle: 'bstger×de', key: 'bund/bstger/SK_2025_57', sprache: 'de',
     rubrumLabels: ['parteien', 'besetzung'],
     sachverhaltMarken: [],
-    sha: '7494dad1d8a1002a83e755059fe2a709f881e74de3f97c58f37f1b87ec10e739',
+    sha: 'a705ac645d3b269f8cf1a90414ddc8409a814826c198c3d731ed7e725fabbfe0',
   },
   {
     zelle: 'bstger×it', key: 'bund/bstger/RR_2026_46', sprache: 'it',

@@ -182,12 +182,12 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
     {
       "id": "privat",
       "label": "Privatrecht",
-      "anzahl": 1107
+      "anzahl": 1109
     },
     {
       "id": "straf",
       "label": "Strafrecht",
-      "anzahl": 1515
+      "anzahl": 1516
     },
     {
       "id": "prozess",
@@ -197,7 +197,7 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
     {
       "id": "oeffentlich",
       "label": "Öffentliches Recht",
-      "anzahl": 1491
+      "anzahl": 1487
     },
     {
       "id": "steuern",
@@ -207,7 +207,7 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
     {
       "id": "sozialversicherung",
       "label": "Sozialversicherung",
-      "anzahl": 1225
+      "anzahl": 1226
     }
   ],
   "rechtsprechungLeitentscheide": 1340,

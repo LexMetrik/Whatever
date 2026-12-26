@@ -2960,7 +2960,7 @@
       "leitcharakter": "routine",
       "regesteVorhanden": false,
       "regesteKurz": null,
-      "sachgebiet": "oeffentlich",
+      "sachgebiet": "privat",
       "sprache": "de",
       "normKeys": [
         "BGG",
@@ -3224,7 +3224,7 @@
       "kuratierung": "maschinell",
       "datei": "kanton/GR/gr_gerichte/SR2202644.json",
       "quelle": "opencaselaw",
-      "quelleUrl": "https://entscheidsuche.gr.ch/"
+      "quelleUrl": "https://entscheidsuche.gr.ch/tribunavtplus/ServletDownload/SR2_2026_44_ea3b182beef59b8c349185d9526f43b08ca2264ab0e2c0acca19b59adcd60976ad0200e97f39840961001526f4d9c5459f93439a9254f168afcdbee30ae23edaedc1bc0425c099a9488a18062b80f8de?path=ea3b182beef59b8c349185d9526f43b08ca2264ab0e2c0acca19b59adcd60976ad0200e97f39840961001526f4d9c5459f93439a9254f168afcdbee30ae23edaedc1bc0425c099a9488a18062b80f8de&pathIsEncrypted=1&dossiernummer=SR2_2026_44"
     },
     {
       "key": "gr_gerichte_VR2202645",
@@ -3398,7 +3398,7 @@
       "leitcharakter": "routine",
       "regesteVorhanden": true,
       "regesteKurz": "Entraide judiciaire internationale en matière pénale à la France; mandat d'arrêt en vue d'extradition (art. 48 al. 2 EIMP)",
-      "sachgebiet": "oeffentlich",
+      "sachgebiet": "straf",
       "sprache": "fr",
       "normKeys": [
         "BGG",
@@ -6163,7 +6163,7 @@
       "leitcharakter": "routine",
       "regesteVorhanden": false,
       "regesteKurz": null,
-      "sachgebiet": "oeffentlich",
+      "sachgebiet": "privat",
       "sprache": "de",
       "normKeys": [
         "BGG",
@@ -9178,7 +9178,7 @@
       "leitcharakter": "routine",
       "regesteVorhanden": false,
       "regesteKurz": null,
-      "sachgebiet": "oeffentlich",
+      "sachgebiet": "sozialversicherung",
       "sprache": "de",
       "normKeys": [
         "ATSG",
@@ -9693,7 +9693,7 @@
       "leitcharakter": "routine",
       "regesteVorhanden": false,
       "regesteKurz": null,
-      "sachgebiet": "privat",
+      "sachgebiet": "oeffentlich",
       "sprache": "de",
       "normKeys": [
         "BV",
@@ -10419,7 +10419,7 @@
       "leitcharakter": "routine",
       "regesteVorhanden": false,
       "regesteKurz": null,
-      "sachgebiet": "oeffentlich",
+      "sachgebiet": "privat",
       "sprache": "de",
       "normKeys": [
         "VVG",

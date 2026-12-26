@@ -40,20 +40,24 @@
               "text": "I."
             },
             {
-              "marke": null,
-              "text": "1. A. wird vom Vorwurf der Geldwäscherei freigesprochen (Art. 305bis Ziff. 1 StGB)."
+              "marke": "1.",
+              "text": "A. wird vom Vorwurf der Geldwäscherei freigesprochen (Art. 305bis Ziff. 1 StGB)."
+            },
+            {
+              "marke": "2.",
+              "text": "Die Verfahrenskosten werden von der Eidgenossenschaft getragen."
+            },
+            {
+              "marke": "3.",
+              "text": "A. wird von der Eidgenossenschaft mit CHF 408.30 entschädigt."
+            },
+            {
+              "marke": "4.",
+              "text": "Rechtsanwalt Andrea Taormina wird für die Verteidigung von A. von der Eidgenossenschaft mit CHF 92'620.-- entschädigt."
             },
             {
               "marke": null,
-              "text": "2. Die Verfahrenskosten werden von der Eidgenossenschaft getragen."
-            },
-            {
-              "marke": null,
-              "text": "3. A. wird von der Eidgenossenschaft mit CHF 408.30 entschädigt."
-            },
-            {
-              "marke": null,
-              "text": "4. Rechtsanwalt Andrea Taormina wird für die Verteidigung von A. von der Eidgenossenschaft mit CHF 92'620.-- entschädigt. II."
+              "text": "II."
             },
             {
               "marke": null,
@@ -94,7 +98,12 @@
           ]
         }
       ],
-      "dispositivOrders": [],
+      "dispositivOrders": [
+        "A. wird vom Vorwurf der Geldwäscherei freigesprochen (Art. 305bis Ziff. 1 StGB).",
+        "Die Verfahrenskosten werden von der Eidgenossenschaft getragen.",
+        "A. wird von der Eidgenossenschaft mit CHF 408.30 entschädigt.",
+        "Rechtsanwalt Andrea Taormina wird für die Verteidigung von A. von der Eidgenossenschaft mit CHF 92'620.-- entschädigt."
+      ],
       "zitierteNormen": [
         "Art. 29a Abs. 1 GWG",
         "Art. 305bis STGB",
@@ -120,7 +129,7 @@
       "quelleUrl": "https://bstger.weblaw.ch/api/getDocumentContent/c34bd5c2-e25e-3daa-9792-d3ce0d025691",
       "abgerufen": "2026-12-26",
       "fassungsToken": "f08bd76f9f22c7d410872fc2fb9159c854f035edafbe73eb6bae734f254a269c",
-      "sha": "7494dad1d8a1002a83e755059fe2a709f881e74de3f97c58f37f1b87ec10e739",
+      "sha": "a705ac645d3b269f8cf1a90414ddc8409a814826c198c3d731ed7e725fabbfe0",
       "ecli": "ECLI:CH:BSTGER:2026:SK.2025.57",
       "gliederung": "ohne-begruendung"
     }
