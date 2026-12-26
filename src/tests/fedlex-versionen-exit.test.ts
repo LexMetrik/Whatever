@@ -4,6 +4,8 @@
 //    Rot-Beweis vor Fix: Stub-Lauf auf faa801732 (Pin ÜBERHOLT + Filestore tot) ⇒ Exit 2.
 //  Befund 2 — Struktur-/Programmfehler (leere Pin-Liste, 4xx, HTML statt JSON) sind kein
 //    Netzausfall ⇒ Exit 1; nur NetzFehler (fetch-Wurf, Timeout, 429/5xx) ⇒ 2.
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fuehreAus, netzFetch, NetzFehler } from '../../scripts/fedlex-versionen-pruefen';
 
@@ -16,6 +18,10 @@ const SH = [
 type Optionen = {
   /** Neueste geltende Konsolidierung je ELI (Default: das gepinnte Datum). */
   geltend?: Record<string, string>;
+  /** ELIs, deren `geltend`-Fassung Fedlex (noch) nicht als HTML liefert (Default: HTML liegt vor). */
+  ohneHtml?: string[];
+  /** Nur die html-Abfrage (isExemplifiedBy) scheitert, die Konsolidierungen kommen an. */
+  manifest?: 'wirft' | 503;
   /** Kanonisches html-N je ELI (Default: das gepinnte n). */
   kanonischN?: Record<string, number>;
   /** inForceStatus-Code je ELI, ohne Enddatum (Default: keiner). */
@@ -50,12 +56,21 @@ function stub(o: Optionen): typeof fetch {
     if (typeof s === 'number') return new Response('x', { status: s });
     if (s === 'html') return new Response('<html>Fehler</html>', { headers: { 'content-type': 'text/html' } });
     const q = decodeURIComponent(String(init?.body ?? '').replace(/^query=/, ''));
+    if (o.manifest && q.includes('isExemplifiedBy')) {
+      if (o.manifest === 'wirft') throw new TypeError('fetch failed');
+      return new Response('x', { status: o.manifest });
+    }
     const elis = [...q.matchAll(/<https:\/\/fedlex\.data\.admin\.ch\/eli\/([^>]+)>/g)].map((m) => m[1]);
-    const bindings = elis.map((eli) => {
+    const bindings = elis.flatMap<object>((eli) => {
       const p = PINS[eli];
       const abstract = { value: `https://fedlex.data.admin.ch/eli/${eli}` };
       if (q.includes('isExemplifiedBy')) {
-        return p ? { abstract, date: { value: iso(p.kons) }, file: { value: datei(eli, p.kons, o.kanonischN?.[eli] ?? p.n) } } : null;
+        if (!p) return [];
+        const neu = o.geltend?.[eli];
+        return [
+          { abstract, date: { value: iso(p.kons) }, file: { value: datei(eli, p.kons, o.kanonischN?.[eli] ?? p.n) } },
+          ...(neu && !o.ohneHtml?.includes(eli) ? [{ abstract, date: { value: neu }, file: { value: datei(eli, neu.replace(/-/g, ''), 1) } }] : []),
+        ];
       }
       const code = o.status?.[eli];
       return {
@@ -63,15 +78,15 @@ function stub(o: Optionen): typeof fetch {
         date: { value: o.geltend?.[eli] ?? (p ? iso(p.kons) : '2000-01-01') },
         ...(code ? { status: { value: `https://fedlex.data.admin.ch/vocabulary/enforcement-status/${code}` } } : {}),
       };
-    }).filter(Boolean);
+    });
     return new Response(JSON.stringify({ results: { bindings } }), {
       headers: { 'content-type': 'application/sparql-results+json' },
     });
   }) as typeof fetch;
 }
 
-const lauf = (o: Optionen, textvergleich = true): Promise<number> =>
-  fuehreAus({ fetchImpl: stub(o), heute: HEUTE, shText: SH, textvergleich });
+const lauf = (o: Optionen, textvergleich = true, ohneHtmlMeldet = false): Promise<number> =>
+  fuehreAus({ fetchImpl: stub(o), heute: HEUTE, shText: SH, textvergleich, ohneHtmlMeldet });
 
 describe('check:fedlex-versionen — Exit-Vorrang Drift vor Netz (Befund 1)', () => {
   beforeEach(() => {
@@ -107,6 +122,53 @@ describe('check:fedlex-versionen — Exit-Vorrang Drift vor Netz (Befund 1)', ()
 
   it('alles aktuell ⇒ Exit 0', async () => {
     expect(await lauf({})).toBe(0);
+  });
+
+  // 26.12.2026: Fassung gilt, Fedlex liefert sie aber noch nicht als HTML ⇒ eigener Zustand.
+  const ZGB = 'cc/24/233_245_233';
+  it('überholt MIT HTML ⇒ ÜBERHOLT; dieselbe Lage OHNE HTML ⇒ eigene Zeile, Exit 1 — nur mit --ohne-html-meldet Exit 0', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    log.mockClear();
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01' } })).toBe(1);
+    expect(log.mock.calls.flat().join('\n')).toMatch(/^ÜBERHOLT +zgb: /m);
+    log.mockClear();
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB] })).toBe(1);
+    const text = log.mock.calls.flat().join('\n');
+    expect(text).toMatch(/^OHNE HTML +zgb: gepinnt 2026-07-01, Fedlex führt 2026-10-01 als geltend/m);
+    expect(text).toContain('1 Pin(s) OHNE HTML');
+    expect(text).not.toMatch(/^ÜBERHOLT/m);
+    log.mockClear();
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB] }, true, true)).toBe(0);
+    const mitSchalter = log.mock.calls.flat().join('\n');
+    expect(mitSchalter).toMatch(/^OHNE HTML +zgb: /m);
+    expect(mitSchalter).not.toContain('Alle Pins aktuell');
+  });
+
+  it.each(['wirft', 503] as const)('html-Abfrage scheitert (%s) ⇒ überholter Pin bleibt ÜBERHOLT, Exit 1, nie OHNE HTML', async (manifest) => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    log.mockClear();
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB], manifest }, true, true)).toBe(1);
+    const text = log.mock.calls.flat().join('\n');
+    expect(text).toMatch(/^ÜBERHOLT +zgb: /m);
+    expect(text).not.toContain('OHNE HTML');
+  });
+
+  it('Schalter verdeckt keinen anderen Befund: überholt mit HTML, PRÜFEN, nicht-kanonisch ⇒ Exit 1', async () => {
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01', 'cc/27/317_321_377': '2026-10-10' }, ohneHtml: [ZGB] }, true, true)).toBe(1);
+    const basis = { geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB] };
+    expect(await lauf({ ...basis, status: { 'cc/27/317_321_377': '3' } }, true, true)).toBe(1);
+    expect(await lauf({ ...basis, kanonischN: { 'cc/27/317_321_377': 3 } }, false, true)).toBe(1);
+  });
+
+  it('den Schalter setzt nur der Wochen-Bot (jeder seiner Aufrufe), nie Monitor oder Netz-Kette', () => {
+    const lies = (p: string) => readFileSync(resolve(__dirname, '../..', p), 'utf8');
+    const befehle = lies('.github/workflows/fedlex-frische.yml').split('\n')
+      .filter((z) => /^\s*(if )?npm run check:fedlex-versionen\b/.test(z));
+    expect(befehle).toHaveLength(2);
+    for (const z of befehle) expect(z).toContain('check:fedlex-versionen -- --ohne-html-meldet');
+    const uebrige = readdirSync(resolve(__dirname, '../../.github/workflows'))
+      .filter((d) => d !== 'fedlex-frische.yml').map((d) => `.github/workflows/${d}`);
+    for (const p of ['package.json', 'scripts/run-netz-alle.ts', ...uebrige]) expect(lies(p), p).not.toContain('--ohne-html-meldet');
   });
 
   // Alle Pins (auch pdf-embed) sind beliefert: PRÜFEN ist der EINZIGE Rot-Befund des Laufs.

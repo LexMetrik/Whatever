@@ -293,6 +293,8 @@ Wortlaut von §14.4/§14.5 im Skill `bauschritt` (Definition of Done, Trailer).
    nur mit `--vorschau`, nie pinnen),
    Stand/html-N in `scripts/fedlex-cache.sh` übernehmen,
    Cache neu laden — **nie aus dem Gedächtnis rekonstruieren**.
+   Meldet es `OHNE HTML`: nicht pinnen, Fedlex liefert die Fassung noch
+   nicht als HTML; der Wochenlauf hebt sie, sobald sie vorliegt.
 2. **Quelle / OCL nicht erreichbar** → Lauf abbrechen statt halben Korpus
    schreiben; offline über `npm run entscheide:seed` / Fixtures; ehrlicher
    §8-Fallback-Status statt erfundener Werte.
