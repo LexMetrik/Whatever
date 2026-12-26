@@ -198,8 +198,9 @@ export function ErlassLeserKopf({
             )
             : hinweisZukunft.satz}
           {/* «(+2 weitere)»: der Kopf sagt, DASS mehr bevorsteht; welche,
-              steht im Reiter «Änderungen» (Ä81/Ä97). */}
-          {hinweisZukunft.weitere > 0 ? ` (+${hinweisZukunft.weitere} weitere)` : ''}
+              steht im Reiter «Änderungen» (Ä81/Ä97). Nicht am überholten Text:
+              hinter «Kopie vom …» läse es sich als weitere Kopie. */}
+          {hinweisZukunft.art === 'kuenftig' && hinweisZukunft.weitere > 0 ? ` (+${hinweisZukunft.weitere} weitere)` : ''}
         </span>
       )
       : null,

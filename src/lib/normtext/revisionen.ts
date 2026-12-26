@@ -12,6 +12,9 @@
 
 import { kodiereSchluessel } from './dateiUrl';
 import { IST_SPA_RUECKFALL, ladeJson, pruefeFelder } from '../ladeJson';
+import type { CurrencyEintrag } from './browse';
+import type { BrowseErlass } from './browse-typen';
+import { datumCh, naechsteFassungSatz } from './erlassKopfText';
 
 const PRUEFER = pruefeFelder('normtext/revisionen/<Erlass>.json', { revisionen: 'array' });
 /** Für den Voll-/Stichprobenlauf gegen public/ (src/tests/ladeJson-public.test.ts). */
@@ -236,6 +239,43 @@ export function fruehestesInKraft(
 ): string | null {
   if (!stichtag) return null;
   return inkrafttreten.find((d) => d <= stichtag) ?? null;
+}
+
+/** Aussage zur Fassungslage eines Erlasses: `kuenftig` = angekündigt, `inzwischen` = gilt bereits. */
+export interface Fassungslage {
+  art: 'kuenftig' | 'inzwischen';
+  /** ISO-Datum der künftigen bzw. der neueren geltenden Fassung. */
+  ab: string;
+  satz: string;
+}
+
+/**
+ * EINE Ableitung für Leser-Kopf, Übersicht und prerenderte Seite (§5): gilt eine neuere
+ * Fassung als die gezeigte, oder ist erst eine angekündigt? `null` = nichts zu sagen.
+ *
+ *   `neuereFassungSeit`                → überholt (Befund des Generators)
+ *   `naechsteFassungAb <= Bezugstag`   → der Stichtag ist zwischen zwei Abgleichen verstrichen
+ *   `naechsteFassungAb >  Bezugstag`   → «nächste Fassung ab …»
+ *
+ * Bezugstag = der spätere von `geprueftAm` und `heute`. `heute` ist Eingabe (§2): nur die
+ * Anzeige im Browser reicht es herein; die prerenderte Seite kennt allein `geprueftAm`.
+ */
+export function fassungslage(
+  erlass: Pick<BrowseErlass, 'stand' | 'aufgehoben'>,
+  currency: CurrencyEintrag | undefined,
+  heute = '',
+): Fassungslage | null {
+  const ab = currency?.neuereFassungSeit ?? currency?.naechsteFassungAb;
+  // Am ganz aufgehobenen Erlass ist die Aufhebung DIE Aussage (§8).
+  if (!currency || !ab || erlass.aufgehoben) return null;
+  // Unser Text ist schon auf diesem Stand (Register und Sidecar sind zwei Abrufe, einer
+  // kann älter sein): kein Hinweis auf eine Fassung, die hier bereits steht.
+  if (erlass.stand && ab <= erlass.stand) return null;
+  // ISO-Daten vergleichen lexikografisch = chronologisch (§2, keine Date-Arithmetik).
+  const gilt = !!currency.neuereFassungSeit || ab <= (currency.geprueftAm ?? '') || ab <= heute;
+  if (!gilt) return { art: 'kuenftig', ab, satz: naechsteFassungSatz(ab) };
+  const kopie = erlass.stand ? ` — hier steht die Kopie vom ${datumCh(erlass.stand)}` : '';
+  return { art: 'inzwischen', ab, satz: `seit ${datumCh(ab)} gilt eine neuere Fassung${kopie}` };
 }
 
 /** Locale-Titel eines Eintrags (DE Fallback). Rein. */

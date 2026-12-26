@@ -85,11 +85,35 @@ describe('S3/F5 — Standausweis: eine Quelle, zwei Orte', () => {
 
   it('auch die künftige Fassung kommt aus derselben Quelle', () => {
     const datei: NormSnapshotDatei = JSON.parse(readFileSync(join(PUB, 'normtext', or.datei!), 'utf8'));
-    const c: CurrencyEintrag = { geprueftAm: GEPRUEFT, naechsteFassungAb: '2026-10-01' };
-    const satz = naechsteFassungSatz('2026-10-01');
-    expect(satz).toBe('nächste Fassung ab 01.10.2026');
+    // Datum hinter dem echten OR-Stand: auf eine schon gezeigte Fassung weist der Kopf nicht hin.
+    const c: CurrencyEintrag = { geprueftAm: GEPRUEFT, naechsteFassungAb: '2099-10-01' };
+    const satz = naechsteFassungSatz('2099-10-01');
+    expect(satz).toBe('nächste Fassung ab 01.10.2099');
     expect(kopf({ currency: c })).toContain(satz);
     expect(erlassVolltextHtml(or, datei, c)).toContain(satz);
+  });
+
+  it('überholt: Kopf und prerenderte Seite sagen es im selben Satz, ohne Prüfdatum und ohne «nächste Fassung»', () => {
+    const datei: NormSnapshotDatei = JSON.parse(readFileSync(join(PUB, 'normtext', or.datei!), 'utf8'));
+    const satz = 'seit 15.01.2099 gilt eine neuere Fassung — hier steht die Kopie vom 01.10.2026';
+    const erlass = { ...or, stand: '2026-10-01' };
+    const faelle: CurrencyEintrag[] = [
+      { neuereFassungSeit: '2099-01-15' },
+      { geprueftAm: '2099-01-18', naechsteFassungAb: '2099-01-15' },
+    ];
+    for (const c of faelle) {
+      for (const html of [kopf({ erlass, currency: c }), erlassVolltextHtml(erlass, datei, c)]) {
+        expect(html).toContain(satz);
+        expect(html).not.toContain('nächste Fassung ab');
+      }
+    }
+    const ui = kopf({ erlass, currency: faelle[0] });
+    expect(ui).toContain('/20990115/de"'); // Link auf die geltende Fassung
+    expect(ui).not.toContain('geprüft am');
+    // «(+N weitere)» nur am künftigen Hinweis.
+    const zukunft = { art: 'inzwischen', ab: '2099-01-15', satz, weitere: 2, link: null } as const;
+    expect(kopf({ erlass, zukunft })).not.toContain('weitere)');
+    expect(kopf({ erlass, zukunft: { ...zukunft, art: 'kuenftig' } })).toContain('(+2 weitere)');
   });
 
   it('die Datumsform ist dieselbe Funktion wie im Reader (kein zweiter Formatierer)', () => {

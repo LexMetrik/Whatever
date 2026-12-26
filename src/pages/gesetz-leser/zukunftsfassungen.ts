@@ -1,6 +1,6 @@
 import type { CurrencyEintrag } from '../../lib/normtext/browse';
 import type { BrowseErlass } from '../../lib/normtext/browse-typen';
-import { datumCh, naechsteFassungSatz } from '../../lib/normtext/erlassKopfText';
+import { fassungslage, type Fassungslage } from '../../lib/normtext/revisionen';
 
 // ═══ W2·27 (BUND-FERTIG, §4 b) · DER ZUKUNFTSFASSUNGS-HINWEIS ════════════════
 //
@@ -23,38 +23,22 @@ import { datumCh, naechsteFassungSatz } from '../../lib/normtext/erlassKopfText'
 //      unehrlichere der beiden Formen (§8, dieselbe Regel wie STAND_UNBEKANNT).
 //
 // ─── §2 · WELCHER TAG ENTSCHEIDET, OB EINE FASSUNG «KÜNFTIG» IST ─────────────
-// Kein `Date.now()`. Der Kopf wird prerendert; eine Bauzeit-Gegenwart veraltete
-// still, und eine Client-Uhr machte dieselbe Seite je nach Gerät verschieden
-// (wortgleiche Herleitung wie `fruehestesInKraft` in `lib/normtext/revisionen`).
-// Massgeblich ist der DATENGETRAGENE Stichtag `currency.geprueftAm` — der Tag
-// des letzten maschinellen Abgleichs gegen den Fedlex-Konsolidierungsgraphen.
-//
-//   `ab >  geprueftAm`  → künftig: «nächste Fassung ab TT.MM.JJJJ»
-//   `ab <= geprueftAm`  → sie gilt bereits: «seit TT.MM.JJJJ gilt eine neuere
-//                          Fassung — hier steht die Kopie vom <Stand>»
-//
-// Der zweite Fall kann zum Zeitpunkt der Generierung nicht entstehen (der
-// Generator setzt `naechsteFassungAb` per Konstruktion auf ein Datum NACH
-// `geprueftAm`, `scripts/fedlex-wiedervorlage-generieren.ts`). Er entsteht,
-// sobald ein Currency-Lauf altert, ohne dass der Snapshot nachgezogen wird —
-// und genau dann muss der Kopf es sagen statt den Hinweis still fallen zu
-// lassen. §6.7 lit. b: eine nicht getroffene Feststellung wird nie zur
-// günstigen.
+// Die Regel steht in `lib/normtext/revisionen.fassungslage`. Bis 26.12.2026 zählte
+// allein `currency.geprueftAm`, der Tag des letzten Abgleichs. Zwischen Stichtag und
+// nächstem Wochenlauf stand darum «nächste Fassung ab» mit vergangenem Datum. Seither
+// reicht der Hook `v3/useZukunftsfassung` zusätzlich den heutigen Tag herein (die Uhr
+// sitzt an der UI-Grenze, Muster `VerfallUebersicht`); hier bleibt alles rein.
+// Hat der Lauf die Überholung festgestellt, sagt es der Eintrag selbst
+// (`neuereFassungSeit`), unabhängig von jeder Uhr.
 //
 // ─── §8 · WARUM «KOPIE» UND NICHT «SNAPSHOT» ─────────────────────────────────
 // Ä-Rest der Live-Prüfung 18.8.2026 (Herleitung in `v3/LeserErlassKopfZone`):
 // «Snapshot» ist unser Bau-Vokabular, nicht die Sprache des Lesers. Der
 // Erlass-Kopf sagt darüber bereits «Kopie vom <Datum>»; dieser Satz benutzt
 // dasselbe Wort, damit der Leser nicht zwei Namen für eine Sache lernt (§5).
-export interface ZukunftsHinweis {
-  /** `kuenftig` = angekündigt · `inzwischen` = am Stichtag bereits in Kraft. */
-  art: 'kuenftig' | 'inzwischen';
-  /** ISO-Datum der nächsten Fassung (= `currency.naechsteFassungAb`). */
-  ab: string;
-  /** Der fertige Satz. Im Fall `kuenftig` Zeichen für Zeichen der EINE Satz aus
-   *  `lib/normtext/erlassKopfText.naechsteFassungSatz` — derselbe String, den
-   *  der prerenderte SEO-Kopf setzt (`lib/seo-detail.ts`, §5). */
-  satz: string;
+// Art, Datum und Satz stammen aus `lib/normtext/revisionen.fassungslage` — derselbe
+// String, den der prerenderte SEO-Kopf setzt (`lib/seo-detail.ts`, §5).
+export interface ZukunftsHinweis extends Fassungslage {
   /** Zahl der WEITEREN künftigen Inkrafttreten nach `ab` (0 = keine). */
   weitere: number;
   /** Amtlicher Link auf die datierte Fedlex-Manifestation — `null` heisst
@@ -102,6 +86,8 @@ export function fassungsLink(quelleUrl: string, abIso: string): string | null {
  * Der Hinweis zu EINEM Erlass — rein und deterministisch (§2): gleiche Eingabe,
  * gleiche Ausgabe, kein `Date.now()`, kein Zugriff auf irgendeine Uhr.
  *
+ * `heute` (ISO) kommt vom Aufrufer; ohne zählt allein `currency.geprueftAm`.
+ *
  * `null` = kein Hinweis. Der Aufrufer rendert dann NICHTS — kein leeres
  * Element, keine reservierte Zeile, keine Layout-Verschiebung. Für die 1 516
  * Erlasse ohne `naechsteFassungAb` (gemessen 14.9.2026: 62 von 1 578 tragen es)
@@ -118,30 +104,18 @@ export function zukunftsHinweis(
   erlass: Pick<BrowseErlass, 'quelleUrl' | 'stand' | 'aufgehoben'>,
   currency: CurrencyEintrag | undefined,
   kuenftigeInkrafttreten: readonly string[] = [],
+  heute = '',
 ): ZukunftsHinweis | null {
-  const ab = currency?.naechsteFassungAb;
-  if (!ab) return null;
-  // Am ganz aufgehobenen Erlass ist die Aufhebung DIE Aussage (§8) — wortgleiche
-  // Schranke wie `standausweisSatz`/`naechsteFassungSatz` im Kopf und im
-  // prerenderten SEO-Kopf (`lib/seo-detail.ts`, `!e.aufgehoben`).
-  if (erlass.aufgehoben) return null;
-
-  const stichtag = currency?.geprueftAm;
-  const art: ZukunftsHinweis['art'] = stichtag && ab <= stichtag ? 'inzwischen' : 'kuenftig';
+  const lage = fassungslage(erlass, currency, heute);
+  if (!lage) return null;
 
   // ISO-Daten vergleichen lexikografisch = chronologisch (§2, keine Date-Arithmetik).
   // `> ab` und nicht `>= ab`: zwei Revisionen mit DEMSELBEN Inkrafttreten sind
   // EINE künftige Fassung, nicht zwei (der Leser zählt Fassungen, nicht
   // Änderungserlasse). Deduplizierung darum über die Menge der Daten.
-  const weitere = new Set(kuenftigeInkrafttreten.filter((d) => d > ab)).size;
+  const weitere = new Set(kuenftigeInkrafttreten.filter((d) => d > lage.ab)).size;
 
-  const satz = art === 'kuenftig'
-    ? naechsteFassungSatz(ab)
-    : erlass.stand
-      ? `seit ${datumCh(ab)} gilt eine neuere Fassung — hier steht die Kopie vom ${datumCh(erlass.stand)}`
-      : `seit ${datumCh(ab)} gilt eine neuere Fassung`;
-
-  return { art, ab, satz, weitere, link: fassungsLink(erlass.quelleUrl, ab) };
+  return { ...lage, weitere, link: fassungsLink(erlass.quelleUrl, lage.ab) };
 }
 
 // ═══ W2·29-WERKBANK-LESER S6 · Befund AE-1 (23.9.2026) · ZEITBEZUG EINER ÄNDERUNG ═══
@@ -154,7 +128,7 @@ export function zukunftsHinweis(
 // umfasst künftige Änderungen. Gemessen 23.9.2026 mit Stichtag 2026-09-21:
 // 109 markierte Zeilen, davon 105 künftig und 4 tatsächlich geltend.
 //
-// Der Stichtag ist DERSELBE wie oben im Kopf (`currency.geprueftAm`, §2/§5) und
+// Der Stichtag ist `currency.geprueftAm` (§2/§5; der Kopf nimmt zusätzlich «heute») und
 // dieselbe Grenze: `d <= stichtag` = am Stichtag in Kraft (Grenzfall
 // Inkrafttreten = Stichtag gilt als in Kraft, wie `ab <= stichtag` →
 // 'inzwischen'). Ohne Stichtag wird «in Kraft» nie behauptet ('unbestimmt').

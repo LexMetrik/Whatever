@@ -61,8 +61,8 @@ describe('erhebe()', () => {
     // AAA: aktuell + künftig 2026-10-01
     expect(r.currency.AAA).toEqual({ geprueftAm: '2026-07-04', naechsteFassungAb: '2026-10-01' });
     expect(r.wiedervorlage.find((w) => w.key === 'AAA')?.naechste).toBe('2026-10-01');
-    // BBB: überholt → KEIN geprüft-Chip (§8-Ehrlichkeit), in ueberholt gelistet
-    expect(r.currency.BBB).toBeUndefined();
+    // BBB: überholt → KEIN geprüft-Chip, dafür das Datum der geltenden Fassung (§8, 26.12.2026)
+    expect(r.currency.BBB).toEqual({ neuereFassungSeit: '2026-07-01' });
     expect(r.ueberholt).toContainEqual({ key: 'BBB', gepinnt: '2024-01-01', geltend: '2026-07-01' });
     // CCC: aktuell, keine künftige → geprüft ohne naechsteFassungAb, nicht in Wiedervorlage
     expect(r.currency.CCC).toEqual({ geprueftAm: '2026-07-04' });
@@ -254,7 +254,7 @@ describe('erhebe() — Kanonik-Ausschluss', () => {
       ['cc/2/2', { gepinntN: 3, kanonischN: 6 }],
     ]);
     const r = await erhebe(zwei, '2026-08-15', f, kanonik);
-    expect(r.currency).toEqual({});
+    expect(r.currency).toEqual({ ZWEI: { neuereFassungSeit: '2026-07-01' } });
     expect(r.ueberholt.map((u) => u.key)).toEqual(['ZWEI']);
     // Die Doppel-Betroffenheit verschwindet nicht in der Überholt-Liste, und die
     // Ausgabe ist deterministisch nach key sortiert (§2).
@@ -314,7 +314,8 @@ describe('Fassung ohne HTML (26.12.2026): sichtbar im Register statt verschwunde
       ['cc/2020/552', [stand('2026-07-01'), stand('2027-01-15')]],
     ]));
     expect(r.ohneHtml.map((o) => o.key)).toEqual(['VEV']);
-    expect(r.currency.VEV).toBeUndefined(); // kein geprüft-Chip (§8)
+    // Für den Leser gleich, ob mit oder ohne HTML: überholt, kein geprüft-Chip (§8).
+    expect(r.currency).toEqual({ VEV: { neuereFassungSeit: '2027-01-15' }, MEPV: { neuereFassungSeit: '2027-01-15' } });
     const { termine } = sammleTermine(baueAutoBlock(r.wiedervorlage, '2027-01-18', [], r.ohneHtml));
     expect(termine).toHaveLength(1);
     expect(termine[0]).toMatchObject({ label: 'Fassung ohne HTML: VEV (SR 142.204)', datum: '2027-01-25' });
@@ -337,7 +338,7 @@ describe('Fassung ohne HTML (26.12.2026): sichtbar im Register statt verschwunde
     expect(labels).toContain('Fassung ohne HTML: VEV (SR 142.204)');
     expect(labels.some((l) => l.includes('MepV'))).toBe(false);
     expect(labels.some((l) => l.startsWith('Aufhebung angekündigt: VEV'))).toBe(!!noLonger);
-    expect(erhebung.currency).toEqual({});
+    expect(erhebung.currency).toEqual({ VEV: { neuereFassungSeit: '2027-01-15' }, MEPV: { neuereFassungSeit: '2027-01-15' } });
   });
 });
 

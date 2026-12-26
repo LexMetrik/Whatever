@@ -24,17 +24,18 @@ import { AMTLICHE_FASSUNG, AMTLICHE_FASSUNG_AUFGEHOBEN, AMTLICHE_FASSUNG_NOMEN, 
 import {
   aufgehobenSeitSatz,
   GELTUNG_UNGEPRUEFT_SATZ,
-  naechsteFassungSatz,
   nachfolgerHinweis,
   STAND_UNBEKANNT,
   standausweisSatz,
 } from './normtext/erlassKopfText';
+import { fassungslage } from './normtext/revisionen';
 import { GEBIET_LABEL } from './normtext/register';
 import { GATTUNG_RANG, gattungVon } from './materialien/gattung';
 import { erlassAltPfad, erlassPfad } from './normtext/erlassAdresse';
 import { ABSCHNITT_TITEL } from './rechtsprechung/abschnitte';
 import type { Rechtsgebiet } from './normtext/register';
 import type { BrowseErlass } from './normtext/browse-typen';
+import type { CurrencyEintrag } from './normtext/browse';
 import type { NormSnapshotDatei } from './normtext/typen';
 import type { BrowseEntscheid } from './rechtsprechung/register';
 import type { EntscheidSnapshot } from './rechtsprechung/typen';
@@ -335,7 +336,7 @@ function bloeckeHtml(
 export function erlassVolltextHtml(
   e: BrowseErlass,
   datei: NormSnapshotDatei,
-  currency?: { geprueftAm?: string; naechsteFassungAb?: string },
+  currency?: CurrencyEintrag,
 ): string {
   const srZeile = e.sr ? ` · SR ${esc(e.sr)}` : '';
   // P1-d: Currency-Angaben schon im prerenderten Kopf (CLS=0, kein async-
@@ -353,12 +354,13 @@ export function erlassVolltextHtml(
       : e.ebene === 'kanton' && !e.aufgehoben
         ? ` · ${esc(GELTUNG_UNGEPRUEFT_SATZ)}`
         : '';
-  const kuenftig = currency?.naechsteFassungAb ? ` · ${esc(naechsteFassungSatz(currency.naechsteFassungAb))}` : '';
+  const lage = fassungslage(e, currency);
+  const fassung = lage ? ` · ${esc(lage.satz)}` : '';
   const standSegment = e.stand ? `Stand ${esc(e.stand)}` : esc(STAND_UNBEKANNT);
   // Gegenprüfung PR #823/W2·18 (12.9.2026): der Live-Link hiess bis hierher
   // IMMER «amtliche Fassung (geltend)» — auch am GANZ aufgehobenen Erlass
   // (Beleg dist/gesetze/bund/BMV.html). `e.aufgehoben` ist dieselbe Ableitung,
-  // die `geprueft`/`kuenftig` zwei Zeilen darüber bereits gatet (§5).
+  // die `geprueft`/`fassung` zwei Zeilen darüber bereits gatet (§5).
   // Nachtrag Gegenprüfung PR #826 (12.9.2026, A3): der Linktext am
   // aufgehobenen Erlass ist jetzt der KANON `AMTLICHE_FASSUNG_AUFGEHOBEN`
   // (`benennung.ts`, dieselbe Zeichenkette wie `QuellLink(variante:
@@ -379,7 +381,7 @@ export function erlassVolltextHtml(
     `<h1>${esc(e.kuerzel)} — ${esc(e.titel)}</h1>` +
     `<p>${esc(e.kuerzel)}${srZeile} · ${standSegment} · ` +
     `<a href="${esc(e.quelleUrl)}" rel="nofollow noopener" target="_blank">${esc(linkText)}</a>` +
-    `${aufgehobenSegment}${nachfolgerSegment}${geprueft}${kuenftig}</p>` +
+    `${aufgehobenSegment}${nachfolgerSegment}${geprueft}${fassung}</p>` +
     `</header>`;
   const artikel = datei.eintraege
     .map((a) => {

@@ -120,7 +120,8 @@ test.describe('Gesperrter Speicher und Sidecar-Ausfall (W2·17-UI-BEFUNDE BG-01�
     await page.setViewportSize({ width: 1440, height: 900 });
     let ruf = 0;
     await page.route('**/normtext/currency.json', (route) => (++ruf === 1 ? route.abort() : route.continue()));
-    await page.goto('/gesetze/bund/AHVG');
+    // BV: nächste Fassung erst 2029 — am AHVG kippte der Satz schon am 1.1.2027.
+    await page.goto('/gesetze/bund/BV');
     const hinweis = page.locator('[data-leser-teilausfall~="fassung"]');
     await expect(hinweis).toBeVisible({ timeout: 30_000 });
     await expect(hinweis).toContainText('Fassungsangaben konnten nicht geladen werden');

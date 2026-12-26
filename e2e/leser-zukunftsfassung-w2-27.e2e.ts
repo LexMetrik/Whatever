@@ -34,7 +34,7 @@ const MIT = erlasse
   .filter((e) => currency[e.key]?.naechsteFassungAb)
   .sort((a, b) => a.key.localeCompare(b.key))[0];
 const OHNE = erlasse
-  .filter((e) => currency[e.key] && !currency[e.key].naechsteFassungAb)
+  .filter((e) => currency[e.key]?.geprueftAm && !currency[e.key].naechsteFassungAb)
   .sort((a, b) => a.key.localeCompare(b.key))[0];
 
 const DATUM_CH = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
@@ -42,6 +42,8 @@ const DATUM_CH = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.
 test('Erlass MIT künftiger Fassung: Hinweis im Kopf, verlinkt auf die datierte amtliche Fassung', async ({ page }) => {
   expect(MIT, 'kein Bundeserlass mit `naechsteFassungAb` im ausgelieferten Bestand').toBeTruthy();
   const ab = currency[MIT.key].naechsteFassungAb!;
+  // Uhr auf den Tag des Abgleichs: ab dem Stichtag steht dort der Überholt-Satz (Test unten).
+  await page.clock.setFixedTime(new Date(`${currency[MIT.key].geprueftAm}T12:00:00`));
   await page.goto(`/gesetze/bund/${MIT.key}`);
 
   const kopf = page.locator('header:has(h1)');
@@ -57,6 +59,15 @@ test('Erlass MIT künftiger Fassung: Hinweis im Kopf, verlinkt auf die datierte 
   await expect(hinweis).toHaveAttribute('href', ziel);
   await expect(hinweis).toHaveAttribute('target', '_blank');
   await expect(hinweis).toHaveAttribute('rel', /noopener/);
+});
+
+test('Stichtag erreicht, Abgleich steht noch aus: «seit … gilt eine neuere Fassung» statt «nächste Fassung ab»', async ({ page }) => {
+  const ab = currency[MIT.key].naechsteFassungAb!;
+  await page.clock.setFixedTime(new Date(`${ab}T12:00:00`));
+  await page.goto(`/gesetze/bund/${MIT.key}`);
+  const kopf = page.locator('header:has(h1)');
+  await expect(kopf.getByRole('link', { name: `seit ${DATUM_CH(ab)} gilt eine neuere Fassung` })).toBeVisible({ timeout: 20_000 });
+  await expect(kopf.getByText(/nächste Fassung ab/)).toHaveCount(0);
 });
 
 test('Erlass OHNE künftige Fassung: kein Hinweis, kein leeres Element', async ({ page }) => {
