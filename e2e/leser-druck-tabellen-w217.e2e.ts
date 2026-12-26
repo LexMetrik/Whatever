@@ -111,6 +111,22 @@ test.describe('W2·17 · Druck (page.pdf, A4) verliert keinen Rechtsinhalt', () 
     expect(fehlt, `im PDF fehlen ${fehlt.length} von ${zellen.length} Zellen`).toEqual([])
   })
 
+  // E3W-WACKLER (#1506): Die Sprung-Verdeckung (`data-lr6-anker-warten`) galt auch
+  // im Druck; ein PDF während des Einschwingens kam ohne Gesetzestext heraus. Hier
+  // wird das Attribut ohne laufenden Sprung gesetzt (kein Rennen gegen das Aufdecken).
+  test('G03 · Sprung-Verdeckung gilt nur am Bildschirm: das PDF bleibt vollständig', async ({ page }) => {
+    test.slow()
+    const zellen = zellenAusKorpus('public/normtext/kanton/ZH-211.11.json', '4')
+    await page.goto(ERLASS_ZH)
+    await tabelleMit(page, 'Grundgebühr')
+    await page.evaluate(() => document.documentElement.setAttribute('data-lr6-anker-warten', ''))
+    await expect(page.locator('#lc-lesespalte'), 'Positiv-Sonde: am Bildschirm ist verdeckt').toBeHidden()
+    const text = await pdfText(page)
+    await expect(page.locator('html'), 'Positiv-Sonde: verdeckt auch noch nach dem Druck').toHaveAttribute('data-lr6-anker-warten', '')
+    const fehlt = fehlendeZellen(text, zellen.slice(1), zellen[1])
+    expect(fehlt, `im PDF fehlen ${fehlt.length} von ${zellen.length} Zellen`).toEqual([])
+  })
+
   test('G02 · StPO Art. 3: Absatz-Nummern und Litera stehen im Druck, Bedienelemente nicht', async ({ page }) => {
     test.slow()
     await page.goto('/gesetze/bund/STPO#art-3')
