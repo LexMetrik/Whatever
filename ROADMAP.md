@@ -62,8 +62,8 @@ deutscher Fassung, ~2150 (David 7.10.).
 
 ## FRISTEN
 
-E0, vor JETZT. `check:verfall` läuft nicht in der PR-Prüfung; ein verfallener Termin färbt lokal `npm run check`, den
-Normen-Monitor und den Bot-Lauf vom 4.1. rot. Darum alles bis und mit 1.1. vor dem 4.1. nachführen.
+E0, vor JETZT. `check:verfall` läuft nicht in der PR-Prüfung; ein verfallener Termin färbt lokal `npm run check` und
+den Bot-Lauf vom 4.1. rot (Normen-Monitor: nur Warnung). Darum alles bis und mit 1.1. vor dem 4.1. nachführen.
 
 - **bis 31.12.** (rot ab 1.1.): GR Honorarverordnung (FB RV-120), BE EAV, TI LTORF — Nachfolgefassungen vorher klären, landen ab 1.1.
 - **1.1.** (nie vorher landen: künftiges Recht; rot ab 2.1.): 59 Pins mit neuer Fassung; Aufhebung PatV/VGV, Nachfolger cc/2026/291, cc/2026/358, V-08;
@@ -92,7 +92,7 @@ Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
    *Fertig, wenn* `api/suche` Wortanfänge und Synonyme findet, danach #1352 landet und `such-index/artikel.json` entfällt
    (Gesetzes-Wortsuche nur über Server, Entscheide eigene Suche). Reihenfolge zwingend (David 7.10. «Vor dem Live-Gang»); Materialien und
    BGE-Sprung bleiben; Prefix-Index = ein Vollneubau ≈ 260k Zeilen. Zweig `A1-FUNDAMENT/suche-server` gehört hierher.
-4. **Vorarbeiten für alle Bundesgesetze** (`A1-VORARBEIT`, bisher `A1-FUNDAMENT`) · E1·A · Gegenprüfung ja, wo Normdaten · je Punkt ein PR
+4. **Vorarbeiten für alle Bundesgesetze** (`A1-VORARBEIT`, bisher `A1-FUNDAMENT`, vom Suche-Zweig belegt) · E1·A · Gegenprüfung ja, wo Normdaten · je Punkt ein PR
    *Fertig, wenn* (a) `normtext/register.json` (91 % des Deckels, `scripts/perf/daten-budget.ts`) aufgeteilt ist;
    (b) Pins als Datendatei statt Handzeilen in `scripts/fedlex-cache.sh` + `src/lib/fedlex/tabelle.ts`, Kurzname
    ohne amtliche Abkürzung `CH-<SR>`; (c) ein Tor Fussnoten-Sidecars gegen Snapshots prüft (B-75); danach (d) Inkrafttretens-Zeile
