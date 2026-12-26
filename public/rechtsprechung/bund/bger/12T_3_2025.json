@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/12T_3_2025",
@@ -23,6 +23,10 @@
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "erwägt:"
+            },
             {
               "marke": "E. 1.1",
               "tiefe": 2,
@@ -71,13 +75,17 @@
             {
               "marke": "E. 4",
               "tiefe": 1,
-              "text": "Das Aufsichtsverfahren ist - besondere Umstände vorbehalten, die hier nicht vorliegen - kostenlos (Art. 10 der Verordnung über Kosten und Entschädigungen im Verwaltungsverfahren; SR 172.041.0).\n\nDemnach stellt das Schweizerische Bundesgericht fest:"
+              "text": "Das Aufsichtsverfahren ist - besondere Umstände vorbehalten, die hier nicht vorliegen - kostenlos (Art. 10 der Verordnung über Kosten und Entschädigungen im Verwaltungsverfahren; SR 172.041.0)."
             }
           ]
         },
         {
           "typ": "dispositiv",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Demnach stellt das Schweizerische Bundesgericht fest:"
+            },
             {
               "marke": "1.",
               "text": "Die lange Verfahrensdauer ist auf strukturelle Mängel organisatorischer oder administrativer Natur zurückzuführen."
@@ -92,7 +100,19 @@
             },
             {
               "marke": null,
-              "text": "Lausanne, 15. Juni 2026\n\nIm Namen der Verwaltungskommission des Schweizerischen Bundesgerichts\n\nDer Präsident: Chaix\n\nDer Gerichtsschreiber: Lüscher"
+              "text": "Lausanne, 15. Juni 2026"
+            },
+            {
+              "marke": null,
+              "text": "Im Namen der Verwaltungskommission des Schweizerischen Bundesgerichts"
+            },
+            {
+              "marke": null,
+              "text": "Der Präsident: Chaix"
+            },
+            {
+              "marke": null,
+              "text": "Der Gerichtsschreiber: Lüscher"
             }
           ]
         }
@@ -124,10 +144,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://15-06-2026-12T_3-2025&lang=de&type=show_document",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "fcf298092e572c35960df03344dc3ac39b939b584f431e3ef2f5b1051ae98623",
-      "sha": "d51db0e0510ac6b773f38610292b89a73928c138eb1cbc99e6d6065cd1b978c9",
-      "ecli": "ECLI:CH:BGER:2026:12T_3.2025"
+      "sha": "562645161e97aef8a0eda0cb10d47ca893bd162eb861b785f62c3dcca5cfdc6e",
+      "ecli": "ECLI:CH:BGER:2026:12T_3.2025",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "kanton/AG/ag_gerichte/VBE_2024_584",
@@ -21,52 +21,129 @@
       "regesteAmtlich": false,
       "abschnitte": [
         {
+          "typ": "sachverhalt",
+          "vollstaendig": true,
+          "bloecke": [
+            {
+              "marke": null,
+              "text": "Das Versicherungsgericht entnimmt den Akten: 1. Der 1985 geborene Beschwerdeführer meldete sich am 13. Februar 2024 unter Hinweis auf eine chronische Ruptur der distalen Bicepssehne rechts bei der Beschwerdegegnerin zum Bezug von Leistungen der Eidgenössischen Invalidenversicherung (IV) an. Die Beschwerdegegnerin tätigte Abklärungen in medizinischer und erwerblicher Hinsicht, insbesondere holte sie die Akten des Unfallversicherers ein und hielt Rücksprache mit dem Regionalen Ärztlichen Dienst (RAD). Nach durchgeführtem Vorbescheidverfahren verneinte sie einen Anspruch des Beschwerdeführers auf eine Rente mit Verfügung vom 8. November 2024. 2. 2.1. Mit (zunächst der Beschwerdegegnerin eingereichter) Eingabe vom 2. Dezember 2024 erhob der Beschwerdeführer Beschwerde und beantragte sinngemäss die Aufhebung der Verfügung vom 8. November 2024 sowie die Vornahme weiterer Abklärungen. 2.2. Die Beschwerdegegnerin beantragte mit Vernehmlassung vom 30. Januar 2025 die Abweisung der Beschwerde. 2.3. Mit instruktionsrichterlicher Verfügung vom 7. Februar 2025 wurde die berufliche Vorsorgeeinrichtung des Beschwerdeführers im Verfahren beigeladen und ihr Gelegenheit zur Stellungnahme eingeräumt. Die Beigeladene liess sich nicht vernehmen. 2.4. Am 13. Februar, 14. April und 4. Juni 2025 (jeweils Postaufgabe) reichte der Beschwerdeführer weitere Unterlagen ein."
+            }
+          ]
+        },
+        {
           "typ": "erwaegung",
           "bloecke": [
             {
               "marke": null,
-              "text": "Die angefochtene Verfügung vom 8. November 2024 basiert in medizinischer Hinsicht im Wesentlichen auf der Stellungnahme des RAD-Arztes Dr. med. B._____, Facharzt für Orthopädische Chirurgie und Traumatologie des Bewegungsapparates, vom 11. September 2024. Darin führte dieser aus, für die angestammte Tätigkeit im Lager bestehe keine Arbeitsfähigkeit mehr. In einer angepassten, körperlich sehr leichten Tätigkeit ohne Belastung der rechten oberen Extremität bestehe \"aktuell\" eine 100%ige Arbeitsfähigkeit (VB 36/2). An dieser Einschätzung hielt Dr. med. B._____ in seiner (mit der Vernehmlassung eingereichten) Beurteilung vom 27. Januar 2025 fest (VB 48)."
+              "text": "Das Versicherungsgericht zieht in Erwägung:"
             },
             {
-              "marke": null,
-              "text": "Hinsichtlich des Beweiswertes eines Arztberichtes ist entscheidend, ob dieser für die streitigen Belange umfassend ist, auf allseitigen Untersuchungen beruht, auch die geklagten Beschwerden berücksichtigt, in Kenntnis der Vorakten (Anamnese) abgegeben worden ist, in der Beurteilung der medizinischen Zusammenhänge und der medizinischen Situation einleuchtet und ob die Schlussfolgerungen des Experten begründet sind (BGE 134 V 231 E. 5.1 S. 232; 125 V 351 E. 3a S. 352).\n\n- 4 -"
+              "marke": "E. 1",
+              "tiefe": 1,
+              "text": "Streitig und zu prüfen ist, ob die Beschwerdegegnerin den Anspruch des Beschwerdeführers auf eine Rente mit Verfügung vom 8. November 2024 (Vernehmlassungsbeilage [VB] 42) zu Recht verneint hat."
             },
             {
-              "marke": null,
+              "marke": "E. 2.1",
+              "tiefe": 2,
+              "text": "Anspruch auf eine Rente haben Versicherte, die ihre Erwerbsfähigkeit oder die Fähigkeit, sich im Aufgabenbereich zu betätigen, nicht durch zumutbare Eingliederungsmassnahmen wieder herstellen, erhalten oder verbessern können, während eines Jahres ohne wesentlichen Unterbruch durchschnittlich mindestens 40 % arbeitsunfähig (Art. 6 ATSG) gewesen sind und nach Ablauf dieses Jahres zu mindestens 40 % invalid (Art. 8 ATSG) sind (Art. 28 Abs. 1 IVG)."
+            },
+            {
+              "marke": "E. 2.2",
+              "tiefe": 2,
+              "text": "Invalidität gemäss Art. 4 Abs. 1 IVG i.V.m. Art. 7 f. ATSG bedeutet im Allgemeinen den durch die Beeinträchtigung der körperlichen, geistigen oder psychischen Gesundheit verursachten und nach zumutbarer Behandlung und Eingliederung verbleibenden ganzen oder teilweisen Verlust der Erwerbsmöglichkeiten auf dem in Betracht kommenden ausgeglichenen Arbeitsmarkt (MEYER/REICHMUTH, Rechtsprechung des Bundesgerichts zum Sozialversicherungsrecht, Bundesgesetz über die Invalidenversicherung [IVG], 4. Aufl. 2022, N. 123 zu Art. 4 IVG mit Hinweis auf BGE 130 V 343 E. 3.2.1 S. 346)."
+            },
+            {
+              "marke": "E. 3",
+              "tiefe": 1,
+              "text": "Die angefochtene Verfügung vom 8. November 2024 basiert in medizinischer Hinsicht im Wesentlichen auf der Stellungnahme des RAD-Arztes Dr. med. B._____, Facharzt für Orthopädische Chirurgie und Traumatologie des Bewegungsapparates, vom 11. September 2024. Darin führte dieser aus, für die angestammte Tätigkeit im Lager bestehe keine Arbeitsfähigkeit mehr. In einer angepassten, körperlich sehr leichten Tätigkeit ohne Belastung der rechten oberen Extremität bestehe \"aktuell\" eine 100%ige Arbeitsfähigkeit (VB 36/2).\n\nAn dieser Einschätzung hielt Dr. med. B._____ in seiner (mit der Vernehmlassung eingereichten) Beurteilung vom 27. Januar 2025 fest (VB 48)."
+            },
+            {
+              "marke": "E. 4.1",
+              "tiefe": 2,
+              "text": "Hinsichtlich des Beweiswertes eines Arztberichtes ist entscheidend, ob dieser für die streitigen Belange umfassend ist, auf allseitigen Untersuchungen beruht, auch die geklagten Beschwerden berücksichtigt, in Kenntnis der Vorakten (Anamnese) abgegeben worden ist, in der Beurteilung der medizinischen Zusammenhänge und der medizinischen Situation einleuchtet und ob die Schlussfolgerungen des Experten begründet sind (BGE 134 V 231 E. 5.1 S. 232; 125 V 351 E. 3a S. 352)."
+            },
+            {
+              "marke": "E. 4.2",
+              "tiefe": 2,
               "text": "Auch wenn die Rechtsprechung den Berichten versicherungsinterner medizinischer Fachpersonen stets Beweiswert zuerkannt hat, kommt ihnen praxisgemäss nicht dieselbe Beweiskraft wie einem gerichtlichen oder einem im Verfahren nach Art. 44 ATSG vom Versicherungsträger in Auftrag gegebenen Gutachten zu (BGE 125 V 351 E. 3a S. 352 ff.; 122 V 157 E. 1c S. 160 ff.). Zwar lässt das Anstellungsverhältnis der versicherungsinternen Fachperson zum Versicherungsträger alleine nicht schon auf mangelnde Objektivität und Befangenheit schliessen (BGE 125 V 351 E. 3b/ee S. 353 ff.). Soll ein Versicherungsfall jedoch ohne Einholung eines externen Gutachtens entschieden werden, so sind an die Beweiswürdigung strenge Anforderungen zu stellen. Bestehen auch nur geringe Zweifel an der Zuverlässigkeit und Schlüssigkeit der versicherungsinternen ärztlichen Feststellungen, so sind ergänzende Abklärungen vorzunehmen (BGE 135 V 465 E. 4.4 S. 469 f.; 122 V 157 E. 1d S. 162 f.)."
             },
             {
-              "marke": null,
+              "marke": "E. 4.3",
+              "tiefe": 2,
               "text": "Auch eine reine Aktenbeurteilung kann beweistauglich sein, wenn es im Wesentlichen um die Beurteilung eines feststehenden medizinischen Sachverhalts geht und sich neue Untersuchungen erübrigen (Urteile des Bundesgerichts 9C_411/2018 vom 24. Oktober 2018 E. 4.2; 9C_335/2015 vom 1. September 2015 E. 3.1; 9C_1063/2009 vom 22. Januar 2010 E. 4.2.1 mit Hinweis auf Urteil des Bundesgerichts I 1094/06 vom 14. November 2007 E. 3.1.1 in fine)."
             },
             {
-              "marke": null,
+              "marke": "E. 5.1",
+              "tiefe": 2,
               "text": "Der Beschwerdeführer macht im Wesentlichen geltend, seine Alltagsaktivitäten seien eingeschränkt, er leide unter ständigen Schmerzen, und Funktion, Beweglichkeit und Bewegungsumfang von Hand, Arm und Schulter seien eingeschränkt."
             },
             {
-              "marke": null,
-              "text": "Zunächst ist darauf hinzuweisen, dass dem Beschwerdeführer in den aktenkundigen medizinischen Unterlagen der behandelnden Ärzte (im vorliegend relevanten Zeitraum ab Oktober 2024 [Ablauf des Wartejahres; vgl. Art. 28 Abs. 1 lit. b IVG]) keine Arbeitsunfähigkeit in angepassten Tätigkeiten attestiert wurde. Die einzigen Unterlagen, welche sich (betreffend die Zeit bis zum Verfügungserlass) zu dieser Thematik äussern, stammen von Dr. med. C._____, Facharzt für Orthopädische Chirurgie und Traumatologie des Bewegungsapparates, vom Kantonsspital E._____. Dieser ging bereits im Bericht vom 25. Juli 2024 davon aus, leichte Tätigkeiten mit Belastungen von maximal 5 kg seien zu 50 % möglich (VB 30/4 f.). In seinem Arbeitsunfähigkeitszeugnis vom 19. November 2024 hielt er schliesslich fest, dem Beschwerdeführer seien leichte Arbeiten ganztags zumutbar, soweit sie keine wiederholten oder maximalen Krafteinsätze, kein Steigen auf\n\n- 5 - Leitern und Gerüste und keine Exposition gegenüber Stössen, Schlägen und Vibrationen beinhalteten (VB 43/3). Es besteht somit bezüglich der Arbeitsfähigkeit des Beschwerdeführers in einer Verweistätigkeit im Wesentlichen Einigkeit zwischen dem behandelnden Arzt des Kantonsspitals E._____ und RAD-Arzt Dr. med. B._____, welcher in seiner Stellungnahme vom 11. September 2024 gar bloss von der Zumutbarkeit einer sehr leichten Tätigkeit ohne Belastung der rechten oberen Extremität ausging. Der RAD-Arzt verwies zudem darauf, dass der Bericht des Kantonsspitals E._____ vom 24. (gemeint wohl: 28.) August 2024 keine objektivierbaren pathologischen Befunde erkennen lasse (VB 36/2). Dies trifft denn auch zu. Ausser einem atrophen Musculus biceps brachii und einer Sensibilitätsstörung wurden darin keine nennenswerten Befunde erhoben. Eine neurologische Abklärung (vgl. VB 34/2 ff.) habe ebenfalls keine weiteren Auffälligkeiten ergeben. Dem Beschwerdeführer wurde eine weiterhin bestehende Arbeitsunfähigkeit für belastende Tätigkeiten attestiert (VB 34/5 f.). Auch den nach Beschwerdeerhebung entstandenen und/oder eingereichten – indes vorliegend zu berücksichtigenden (vgl. BGE 121 V 362 E. 1b S. 366) – Arztberichten lassen sich keine neuen Erkenntnisse entnehmen, welche die übereinstimmende Beurteilung des behandelnden Orthopäden des Kantonsspitals E._____ und des RAD-Arztes Dr. med. B._____ einer vollständigen Arbeitsfähigkeit in angepassten Tätigkeiten in Zweifel zu ziehen vermöchten. Im Bericht der Klinik D._____ vom 3. Februar 2025 wird über eine Hypästhesie im Bereich des anterioren Vorderarmes und \"eine subjektive Symptomatik in der Hand mit Schwäche/Gefühlsänderung\" berichtet, weshalb eine neurologische Abklärung in die Wege geleitet werde, um eine eventuelle Schädigung des Nervus cutaneus antebrachii lateralis oder des PIN zu evaluieren (eingereicht mit Eingabe vom 13. Februar 2025). Diese Untersuchung vom 19. März 2025 zeigte elektrophysiologische Normalbefunde. Lediglich die Neurographie des Nervus cutaneus antebrachii lateralis sei bei Muskelartefakten bei Aktivierung des Musculus biceps rechts nicht ableitbar gewesen (Bericht der Klinik D._____ vom 31. März 2025, eingereicht mit Eingabe vom 14. April 2025). Eine neurosonographische Untersuchung vom 23. April 2025 ergab keine abgrenzbare Pathologie des Nervus radialis, insbesondere des ramus profundus, und fehlende Hinweise für eine axonale Veränderung der radial versorgten Extensorenlogen und keinen sicheren Nachweis eines Neuroms des Nervus cutaneus antebrachii lateralis rechts. Lediglich eine verdünnte und strukturell alterierte Bizepssehne ohne sonographisch sicheren Nachweis einer intakten Insertion wurde festgestellt (Bericht der Klinik D._____ vom 5. Mai 2025, eingereicht mit Eingabe vom 4. Juni 2025). Im Bericht vom 3. Juni 2025 (ebenfalls eingereicht mit Eingabe vom 4. Juni 2025) hielten die Ärzte der Klinik D._____ fest, nach gründlicher Analyse und Bewertung aller relevanten Faktoren kämen sie aufgrund der Tatsache, dass die distale Bizepssehne bei den bildgebenden Verfahren am richtigen Ort inseriert sei, wobei sie jedoch sehr ausgedünnt, aber trotzdem klinisch gut palpabel sei,\n\n- 6 - zum Schluss, dass die vorliegenden Beschwerden als pseudo-neurologisch zu interpretieren seien. Es werde eine neue Refixation mit potenzieller Allografts-Augmentation erwogen, um den aktuellen Zustand des Beschwerdeführers zu optimieren. Sie seien sich allerdings nicht sicher, inwiefern dies eine hilfreiche Massnahme darstellen könnte. Nach eingehender Untersuchung sei zudem ein erneutes Auftreten eines subakromialen Impingements diagnostiziert worden, welches sich a.e. als Bursitis subacromialis rechts manifestiere. Um eine eindeutige Diagnose stellen zu können, sei es notwendig, eine Arthro-MRT-Untersuchung durchzuführen, um eine Tendinopathie bzw. eine Partialruptur der Supraspinatussehne auszuschliessen. Davon abgesehen, dass daraus nicht erkennbar ist, ob das \"erneute Auftreten eines subakromialen Impingements\" bereits im relevanten Zeitraum bis zum Erlass der angefochtenen Verfügung vorlag (vgl. BGE 121 V 362 E. 1b S. 366), bestehen damit keine neuen objektivierbaren Befunde, welche Zweifel an den Beurteilungen des RAD-Arztes und des behandelnden Orthopäden des Kantonsspitals E._____ einer vollständigen Arbeitsfähigkeit in einer angepassten, (sehr) leichten Tätigkeit ohne Belastung der rechten oberen Extremität zu begründen vermöchten, zumal auch der Hausarzt des Beschwerdeführers in seinen Arbeitsunfähigkeitszeugnissen vom 25. April und 4. Juni 2025 festhielt, eine leichte Arbeit (mit den bereits zuvor erwähnten Einschränkungen) sei dem Beschwerdeführer ganztags zumutbar (eingereicht mit Eingabe vom 4. Juni 2025)."
+              "marke": "E. 5.2",
+              "tiefe": 2,
+              "text": "Zunächst ist darauf hinzuweisen, dass dem Beschwerdeführer in den aktenkundigen medizinischen Unterlagen der behandelnden Ärzte (im vorliegend relevanten Zeitraum ab Oktober 2024 [Ablauf des Wartejahres; vgl. Art. 28 Abs. 1 lit. b IVG]) keine Arbeitsunfähigkeit in angepassten Tätigkeiten attestiert wurde. Die einzigen Unterlagen, welche sich (betreffend die Zeit bis zum Verfügungserlass) zu dieser Thematik äussern, stammen von Dr. med. C._____, Facharzt für Orthopädische Chirurgie und Traumatologie des Bewegungsapparates, vom Kantonsspital E._____. Dieser ging bereits im Bericht vom 25. Juli 2024 davon aus, leichte Tätigkeiten mit Belastungen von maximal 5 kg seien zu 50 % möglich (VB 30/4 f.). In seinem Arbeitsunfähigkeitszeugnis vom 19. November 2024 hielt er schliesslich fest, dem Beschwerdeführer seien leichte Arbeiten ganztags zumutbar, soweit sie keine wiederholten oder maximalen Krafteinsätze, kein Steigen auf Leitern und Gerüste und keine Exposition gegenüber Stössen, Schlägen und Vibrationen beinhalteten (VB 43/3). Es besteht somit bezüglich der Arbeitsfähigkeit des Beschwerdeführers in einer Verweistätigkeit im Wesentlichen Einigkeit zwischen dem behandelnden Arzt des Kantonsspitals E._____ und RAD-Arzt Dr. med. B._____, welcher in seiner Stellungnahme vom 11. September 2024 gar bloss von der Zumutbarkeit einer sehr leichten Tätigkeit ohne Belastung der rechten oberen Extremität ausging. Der RAD-Arzt verwies zudem darauf, dass der Bericht des Kantonsspitals E._____ vom 24. (gemeint wohl: 28.) August 2024 keine objektivierbaren pathologischen Befunde erkennen lasse (VB 36/2). Dies trifft denn auch zu. Ausser einem atrophen Musculus biceps brachii und einer Sensibilitätsstörung wurden darin keine nennenswerten Befunde erhoben. Eine neurologische Abklärung (vgl. VB 34/2 ff.) habe ebenfalls keine weiteren Auffälligkeiten ergeben. Dem Beschwerdeführer wurde eine weiterhin bestehende Arbeitsunfähigkeit für belastende Tätigkeiten attestiert (VB 34/5 f.).\n\nAuch den nach Beschwerdeerhebung entstandenen und/oder eingereichten – indes vorliegend zu berücksichtigenden (vgl. BGE 121 V 362 E. 1b S. 366) – Arztberichten lassen sich keine neuen Erkenntnisse entnehmen, welche die übereinstimmende Beurteilung des behandelnden Orthopäden des Kantonsspitals E._____ und des RAD-Arztes Dr. med. B._____ einer vollständigen Arbeitsfähigkeit in angepassten Tätigkeiten in Zweifel zu ziehen vermöchten. Im Bericht der Klinik D._____ vom 3. Februar 2025 wird über eine Hypästhesie im Bereich des anterioren Vorderarmes und \"eine subjektive Symptomatik in der Hand mit Schwäche/Gefühlsänderung\" berichtet, weshalb eine neurologische Abklärung in die Wege geleitet werde, um eine eventuelle Schädigung des Nervus cutaneus antebrachii lateralis oder des PIN zu evaluieren (eingereicht mit Eingabe vom 13. Februar 2025). Diese Untersuchung vom 19. März 2025 zeigte elektrophysiologische Normalbefunde. Lediglich die Neurographie des Nervus cutaneus antebrachii lateralis sei bei Muskelartefakten bei Aktivierung des Musculus biceps rechts nicht ableitbar gewesen (Bericht der Klinik D._____ vom 31. März 2025, eingereicht mit Eingabe vom 14. April 2025). Eine neurosonographische Untersuchung vom 23. April 2025 ergab keine abgrenzbare Pathologie des Nervus radialis, insbesondere des ramus profundus, und fehlende Hinweise für eine axonale Veränderung der radial versorgten Extensorenlogen und keinen sicheren Nachweis eines Neuroms des Nervus cutaneus antebrachii lateralis rechts. Lediglich eine verdünnte und strukturell alterierte Bizepssehne ohne sonographisch sicheren Nachweis einer intakten Insertion wurde festgestellt (Bericht der Klinik D._____ vom 5. Mai 2025, eingereicht mit Eingabe vom 4. Juni 2025). Im Bericht vom 3. Juni 2025 (ebenfalls eingereicht mit Eingabe vom 4. Juni 2025) hielten die Ärzte der Klinik D._____ fest, nach gründlicher Analyse und Bewertung aller relevanten Faktoren kämen sie aufgrund der Tatsache, dass die distale Bizepssehne bei den bildgebenden Verfahren am richtigen Ort inseriert sei, wobei sie jedoch sehr ausgedünnt, aber trotzdem klinisch gut palpabel sei, zum Schluss, dass die vorliegenden Beschwerden als pseudo-neurologisch zu interpretieren seien. Es werde eine neue Refixation mit potenzieller Allografts-Augmentation erwogen, um den aktuellen Zustand des Beschwerdeführers zu optimieren. Sie seien sich allerdings nicht sicher, inwiefern dies eine hilfreiche Massnahme darstellen könnte. Nach eingehender Untersuchung sei zudem ein erneutes Auftreten eines subakromialen Impingements diagnostiziert worden, welches sich a.e. als Bursitis subacromialis rechts manifestiere. Um eine eindeutige Diagnose stellen zu können, sei es notwendig, eine Arthro-MRT-Untersuchung durchzuführen, um eine Tendinopathie bzw. eine Partialruptur der Supraspinatussehne auszuschliessen.\n\nDavon abgesehen, dass daraus nicht erkennbar ist, ob das \"erneute Auftreten eines subakromialen Impingements\" bereits im relevanten Zeitraum bis zum Erlass der angefochtenen Verfügung vorlag (vgl. BGE 121 V 362 E. 1b S. 366), bestehen damit keine neuen objektivierbaren Befunde, welche Zweifel an den Beurteilungen des RAD-Arztes und des behandelnden Orthopäden des Kantonsspitals E._____ einer vollständigen Arbeitsfähigkeit in einer angepassten, (sehr) leichten Tätigkeit ohne Belastung der rechten oberen Extremität zu begründen vermöchten, zumal auch der Hausarzt des Beschwerdeführers in seinen Arbeitsunfähigkeitszeugnissen vom 25. April und 4. Juni 2025 festhielt, eine leichte Arbeit (mit den bereits zuvor erwähnten Einschränkungen) sei dem Beschwerdeführer ganztags zumutbar (eingereicht mit Eingabe vom 4. Juni 2025)."
             },
             {
-              "marke": null,
-              "text": "Soweit der Beschwerdeführer schliesslich auf eingeschränkte Alltagsaktivitäten und Schmerzen hinweist, ist darauf hinzuweisen, dass das blosse Abstellen auf subjektive Angaben des Beschwerdeführers oder dessen Schmerzangaben nicht genügt, um eine Arbeitsunfähigkeit zu begründen. Vielmehr wird verlangt, dass die Schmerzangaben durch damit korrelierende, fachärztlich schlüssig feststellbare Befunde hinreichend erklärbar sind. Dabei müssen die Schmerzangaben zuverlässiger medizinischer Feststellung und Überprüfung zugänglich sein (BGE 143 V 124 E. 2.2 S. 127 mit Hinweis auf BGE 130 V 396 E. 5.3.2 S. 398; vgl. auch BGE 139 V 547 E. 5.4 S. 556). Dies ist vorliegend nach dem zuvor Dargelegten gerade nicht der Fall. Darüber hinaus ist in diesem Zusammenhang auf die Beurteilung der Rehaklinik D._____ vom 25. Oktober 2024 hinzuweisen, in welcher von einer erheblichen Symptomausweitung des Beschwerdeführers im Rahmen der physischen Leistungstests ausgegangen wurde. Das Ausmass der demonstrierten physischen Einschränkungen lasse sich mit den objektivierbaren pathologischen Befunden der klinischen Untersuchung, der bildgebenden Abklärung sowie den Diagnosen aus somatischer Sicht nicht erklären (Beschwerdebeilagen).\n\n- 7 -"
+              "marke": "E. 5.3",
+              "tiefe": 2,
+              "text": "Soweit der Beschwerdeführer schliesslich auf eingeschränkte Alltagsaktivitäten und Schmerzen hinweist, ist darauf hinzuweisen, dass das blosse Abstellen auf subjektive Angaben des Beschwerdeführers oder dessen Schmerzangaben nicht genügt, um eine Arbeitsunfähigkeit zu begründen. Vielmehr wird verlangt, dass die Schmerzangaben durch damit korrelierende, fachärztlich schlüssig feststellbare Befunde hinreichend erklärbar sind. Dabei müssen die Schmerzangaben zuverlässiger medizinischer Feststellung und Überprüfung zugänglich sein (BGE 143 V 124 E. 2.2 S. 127 mit Hinweis auf BGE 130 V 396 E. 5.3.2 S. 398; vgl. auch BGE 139 V 547 E. 5.4 S. 556). Dies ist vorliegend nach dem zuvor Dargelegten gerade nicht der Fall. Darüber hinaus ist in diesem Zusammenhang auf die Beurteilung der Rehaklinik D._____ vom 25. Oktober 2024 hinzuweisen, in welcher von einer erheblichen Symptomausweitung des Beschwerdeführers im Rahmen der physischen Leistungstests ausgegangen wurde. Das Ausmass der demonstrierten physischen Einschränkungen lasse sich mit den objektivierbaren pathologischen Befunden der klinischen Untersuchung, der bildgebenden Abklärung sowie den Diagnosen aus somatischer Sicht nicht erklären (Beschwerdebeilagen)."
             },
             {
-              "marke": null,
+              "marke": "E. 5.4",
+              "tiefe": 2,
               "text": "Zusammenfassend ergeben sich demnach keine auch nur geringen Zweifel an der Beurteilung von RAD-Arzt Dr. med. B._____, wonach der Beschwerdeführer in einer angepassten, körperlich sehr leichten Tätigkeit ohne Belastung der rechten oberen Extremität (spätestens) seit September 2024 eine 100%ige Arbeitsfähigkeit aufweise (vgl. E. 3.). Der rechtserhebliche medizinische Sachverhalt erweist sich somit als rechtsgenüglich erstellt, weshalb auf weitere Abklärungen verzichtet werden kann (vgl. BGE 144 V 361 E. 6.5 S. 368 mit Hinweisen)."
             },
             {
+              "marke": "E. 6",
+              "tiefe": 1,
+              "text": "Der von der Beschwerdegegnerin vorgenommene Einkommensvergleich unter Ermittlung eines rentenausschliessenden (vgl. Art. 28 Abs. 1 lit. c IVG) Invaliditätsgrades von 12 % wird vom Beschwerdeführer nicht beanstandet und gibt zu keinen Weiterungen Anlass. Die Beschwerdegegnerin hat einen Rentenanspruch des Beschwerdeführers mit Verfügung vom 8. November 2024 demnach zu Recht verneint, weshalb die dagegen erhobene Beschwerde abzuweisen ist."
+            },
+            {
+              "marke": "E. 7.1",
+              "tiefe": 2,
+              "text": "Gemäss Art. 69 Abs. 1bis IVG ist das Verfahren kostenpflichtig. Die Kosten werden nach dem Verfahrensausgang und unabhängig vom Streitwert im Rahmen von Fr. 200.00 bis Fr. 1'000.00 festgesetzt. Für das vorliegende Verfahren betragen diese Fr. 800.00. Sie sind gemäss dem Verfahrensausgang dem Beschwerdeführer aufzuerlegen."
+            },
+            {
+              "marke": "E. 7.2",
+              "tiefe": 2,
+              "text": "Dem Beschwerdeführer steht nach dem Ausgang des Verfahrens (Art. 61 lit. g ATSG) und der Beschwerdegegnerin aufgrund ihrer Stellung als Sozialversicherungsträgerin (BGE 126 V 143 E. 4 S. 149 ff.) keine Parteientschädigung zu."
+            }
+          ]
+        },
+        {
+          "typ": "dispositiv",
+          "bloecke": [
+            {
               "marke": null,
-              "text": "Der von der Beschwerdegegnerin vorgenommene Einkommensvergleich unter Ermittlung eines rentenausschliessenden (vgl. Art. 28 Abs. 1 lit. c IVG) Invaliditätsgrades von 12 % wird vom Beschwerdeführer nicht beanstandet und gibt zu keinen Weiterungen Anlass. Die Beschwerdegegnerin hat einen Rentenanspruch des Beschwerdeführers mit Verfügung vom"
+              "text": "Das Versicherungsgericht erkennt:"
+            },
+            {
+              "marke": "1.",
+              "text": "Die Beschwerde wird abgewiesen."
+            },
+            {
+              "marke": "2.",
+              "text": "Die Verfahrenskosten von Fr. 800.00 werden dem Beschwerdeführer auferlegt."
+            },
+            {
+              "marke": "3.",
+              "text": "Es werden keine Parteientschädigungen zugesprochen. Beschwerde in öffentlich-rechtlichen Angelegenheiten Gegen diesen Entscheid kann innert 30 Tagen seit der Zustellung beim Bundesgericht Beschwerde eingereicht werden (Art. 82 ff. in Verbindung mit Art. 90 ff. BGG). Die Frist steht während folgender Zeiten still: vom siebten Tag vor Ostern bis und mit dem siebten Tag nach Ostern, vom 15. Juli bis und mit 15. August sowie vom 18. Dezember bis und mit dem 2. Januar (Art. 46 BGG). Die Beschwerdeschrift ist dem Bundesgericht, Schweizerhofquai 6, 6004 Luzern, zuzustellen. Die Beschwerdeschrift hat die Begehren, deren Begründung mit Angabe der Beweismittel und die Unterschrift des Beschwerdeführers oder seines Vertreters zu enthalten; der angefochtene Entscheid sowie die als Beweismittel angerufenen Urkunden sind beizulegen, soweit die Partei sie in Händen hat (Art. 42 BGG). Aarau, 11. September 2025 Versicherungsgericht des Kantons Aargau 3. Kammer"
             },
             {
               "marke": null,
-              "text": "November 2024 demnach zu Recht verneint, weshalb die dagegen erhobene Beschwerde abzuweisen ist. 7. 7.1. Gemäss Art. 69 Abs. 1bis IVG ist das Verfahren kostenpflichtig. Die Kosten werden nach dem Verfahrensausgang und unabhängig vom Streitwert im Rahmen von Fr. 200.00 bis Fr. 1'000.00 festgesetzt. Für das vorliegende Verfahren betragen diese Fr. 800.00. Sie sind gemäss dem Verfahrensausgang dem Beschwerdeführer aufzuerlegen. 7.2. Dem Beschwerdeführer steht nach dem Ausgang des Verfahrens (Art. 61 lit. g ATSG) und der Beschwerdegegnerin aufgrund ihrer Stellung als Sozialversicherungsträgerin (BGE 126 V 143 E. 4 S. 149 ff.) keine Parteientschädigung zu. Das Versicherungsgericht erkennt: 1. Die Beschwerde wird abgewiesen. 2. Die Verfahrenskosten von Fr. 800.00 werden dem Beschwerdeführer auferlegt. 3. Es werden keine Parteientschädigungen zugesprochen.\n\n- 8 - Beschwerde in öffentlich-rechtlichen Angelegenheiten Gegen diesen Entscheid kann innert 30 Tagen seit der Zustellung beim Bundesgericht Beschwerde eingereicht werden (Art. 82 ff. in Verbindung mit Art. 90 ff. BGG). Die Frist steht während folgender Zeiten still: vom siebten Tag vor Ostern bis und mit dem siebten Tag nach Ostern, vom 15. Juli bis und mit 15. August sowie vom 18. Dezember bis und mit dem 2. Januar (Art. 46 BGG). Die Beschwerdeschrift ist dem Bundesgericht, Schweizerhofquai 6, 6004 Luzern, zuzustellen. Die Beschwerdeschrift hat die Begehren, deren Begründung mit Angabe der Beweismittel und die Unterschrift des Beschwerdeführers oder seines Vertreters zu enthalten; der angefochtene Entscheid sowie die als Beweismittel angerufenen Urkunden sind beizulegen, soweit die Partei sie in Händen hat (Art. 42 BGG). Aarau, 11. September 2025 Versicherungsgericht des Kantons Aargau 3. Kammer Die Präsidentin: Der Gerichtsschreiber: Gössi Battaglia"
+              "text": "Die Präsidentin: Der Gerichtsschreiber:"
+            },
+            {
+              "marke": null,
+              "text": "Gössi Battaglia"
             }
           ]
         }
       ],
-      "dispositivOrders": [],
+      "dispositivOrders": [
+        "Die Beschwerde wird abgewiesen.",
+        "Die Verfahrenskosten von Fr. 800.00 werden dem Beschwerdeführer auferlegt.",
+        "Es werden keine Parteientschädigungen zugesprochen. Beschwerde in öffentlich-rechtlichen Angelegenheiten Gegen diesen Entscheid kann innert 30 Tagen seit der Zustellung beim Bundesgericht Beschwerde eingereicht werden (Art. 82 ff. in Verbindung mit Art. 90 ff. BGG). Die Frist steht während folgender Zeiten still: vom siebten Tag vor Ostern bis und mit dem siebten Tag nach Ostern, vom 15. Juli bis und mit 15. August sowie vom 18. Dezember bis und mit dem 2. Januar (Art. 46 BGG). Die Beschwerdeschrift ist dem Bundesgericht, Schweizerhofquai 6, 6004 Luzern, zuzustellen. Die Beschwerdeschrift hat die Begehren, deren Begründung mit Angabe der Beweismittel und die Unterschrift des Beschwerdeführers oder seines Vertreters zu enthalten; der angefochtene Entscheid sowie die als Beweismittel angerufenen Urkunden sind beizulegen, soweit die Partei sie in Händen hat (Art. 42 BGG). Aarau, 11. September 2025 Versicherungsgericht des Kantons Aargau 3. Kammer"
+      ],
       "zitierteNormen": [
         "Art. 28 Abs. 1 IVG",
         "Art. 4 Abs. 1 IVG",
@@ -87,10 +164,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://decwork.ag.ch/api/main/v1/de/decrees_pdf/11534",
-      "abgerufen": "2026-06-26",
-      "fassungsToken": "cd6801037f7d10926b55ad219742fd98e2a3ddc37a20096a3ce580ca319f0878",
-      "sha": "e6b7c2e5ddec8b46866a2d83396f6040803c5496b07d41981426c249830505e8",
-      "ecli": "ECLI:CH:AGG:2025:VBE.2024.584"
+      "abgerufen": "2026-12-26",
+      "fassungsToken": "1ad781abaf75d718d3b8c1aa9e1524c7479e1211155fc9f6d2cac287ca27fe39",
+      "sha": "25c6bf76242e00b116f0ef5782a657e405fac1d591d9f1351eb2f3448d35e7c3",
+      "ecli": "ECLI:CH:AGG:2025:VBE.2024.584",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

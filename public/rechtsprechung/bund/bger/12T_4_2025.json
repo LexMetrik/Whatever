@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/12T_4_2025",
@@ -23,6 +23,10 @@
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "erwägt:"
+            },
             {
               "marke": "E. 1.1",
               "tiefe": 2,
@@ -76,13 +80,17 @@
             {
               "marke": "E. 4",
               "tiefe": 1,
-              "text": "Das Aufsichtsverfahren ist - besondere Umstände vorbehalten, die hier nicht vorliegen - kostenlos (Art. 10 der Verordnung über Kosten und Entschädigungen im Verwaltungsverfahren; SR 172.041.0).\n\nDemnach stellt das Schweizerische Bundesgericht fest:"
+              "text": "Das Aufsichtsverfahren ist - besondere Umstände vorbehalten, die hier nicht vorliegen - kostenlos (Art. 10 der Verordnung über Kosten und Entschädigungen im Verwaltungsverfahren; SR 172.041.0)."
             }
           ]
         },
         {
           "typ": "dispositiv",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Demnach stellt das Schweizerische Bundesgericht fest:"
+            },
             {
               "marke": "1.",
               "text": "Die lange Verfahrensdauer ist auf strukturelle Mängel organisatorischer oder administrativer Natur zurückzuführen."
@@ -97,7 +105,19 @@
             },
             {
               "marke": null,
-              "text": "Lausanne, 15. Juni 2026\n\nIm Namen der Verwaltungskommission des Schweizerischen Bundesgerichts\n\nDer Präsident: Chaix\n\nDer Generalsekretär: Lüscher"
+              "text": "Lausanne, 15. Juni 2026"
+            },
+            {
+              "marke": null,
+              "text": "Im Namen der Verwaltungskommission des Schweizerischen Bundesgerichts"
+            },
+            {
+              "marke": null,
+              "text": "Der Präsident: Chaix"
+            },
+            {
+              "marke": null,
+              "text": "Der Generalsekretär: Lüscher"
             }
           ]
         }
@@ -129,10 +149,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://15-06-2026-12T_4-2025&lang=de&type=show_document",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "0fd6901ee45586181d4eefcf136c916ba251f5513feb3e37c8454dc2a30c015c",
-      "sha": "39c082480bea6ff890072726c52b12415908a928df47c20298ecd386d075258b",
-      "ecli": "ECLI:CH:BGER:2026:12T_4.2025"
+      "sha": "db25d660eba41f67b57b24504b68923ea401293ee8652b974f9b9f28115482d9",
+      "ecli": "ECLI:CH:BGER:2026:12T_4.2025",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

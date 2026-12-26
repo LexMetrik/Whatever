@@ -20,7 +20,7 @@ const PDF_URL = 'https://www.gerichte.sg.ch/entscheid/UV-2025-14.pdf';
 const OCL_TEXT = `${OCL_KOPF}\nErwägungen\n1. Die Beschwerde ist abzuweisen.`;
 const sg = (over: Partial<OclDecision> = {}): OclDecision => ({
   decision_id: 'sg_gerichte_UV_2025_14', court: 'sg_gerichte', canton: 'SG', language: 'de', docket_number: 'UV 2025/14',
-  decision_date: '2025-10-23', full_text: OCL_KOPF, pdf_url: PDF_URL, content_hash: 'h', ...over,
+  decision_date: '2025-10-23', full_text: OCL_KOPF, source_url: PDF_URL, pdf_url: PDF_URL, content_hash: 'h', ...over,
 } as OclDecision);
 /** Bestand wie nach dem Refresh vom 25.9.2026: Kopfdatum 21.10.2025 (aus dem amtlichen PDF). */
 const bestand = () => mappeEntscheidOCL(sg(), null, '2026-06-26', { amtlicheKopfSeiten: PDF_SEITEN, sprache: null })!;

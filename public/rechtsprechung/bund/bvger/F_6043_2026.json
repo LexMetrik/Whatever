@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-28",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bvger/F_6043_2026",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": "A.",
@@ -50,13 +50,22 @@
             {
               "marke": "D.",
               "tiefe": 1,
-              "text": "Mit Eingabe vom 4. Mai 2026 beantragte der Beschwerdeführer beim SEM die Wiedererwägung des Entscheids vom 12. Februar 2026. Mit Verfügung vom 31. Juli 2026, die ihm am 3. August 2026 zugestellt wurde, wies die Vorinstanz das Wie"
+              "text": "Mit Eingabe vom 4. Mai 2026 beantragte der Beschwerdeführer beim SEM die Wiedererwägung des Entscheids vom 12. Februar 2026. Mit Verfügung vom 31. Juli 2026, die ihm am 3. August 2026 zugestellt wurde, wies die Vorinstanz das Wiedererwägungsgesuch ab."
+            },
+            {
+              "marke": "E.",
+              "tiefe": 1,
+              "text": "Gegen diesen Entscheid erhob der Beschwerdeführer am 31. August 2026 Beschwerde beim Bundesverwaltungsgericht. Er beantragte, die angefochtene Verfügung sei vollumfänglich aufzuheben und das Wiedererwägungsgesuch gutzuheissen. Die Vorinstanz sei anzuweisen, auf das Asylgesuch einzutreten und es materiell zu prüfen. Eventualiter sei festzustellen, dass der Vollzug der Wegweisung unzulässig bzw. unzumutbar sei, weshalb die vorläufige Aufnahme anzuordnen sei. Subeventualiter sei die angefochtene Verfügung aufzuheben und die Sache zur vollständigen und rechtsgenüglichen Sachverhaltsfeststellung sowie zur neuen individuellen Prüfung an die Vorinstanz zurückzuweisen. In verfahrensrechtlicher Hinsicht ersuchte der Beschwerdeführer um Gewährung der aufschiebenden Wirkung sowie um die Erteilung der unentgeltlichen Rechtspflege mitsamt der Beiordnung des rubrizierten Rechtsvertreters als unentgeltlichen Rechtsbeistand. Auf die Erhebung eines Kostenvorschusses sei zu verzichten."
             }
           ]
         },
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Das Bundesverwaltungsgericht zieht in Erwägung:"
+            },
             {
               "marke": "E. 1.1",
               "tiefe": 2,
@@ -158,6 +167,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesverwaltungsgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird abgewiesen."
             },
@@ -171,7 +184,11 @@
             },
             {
               "marke": "4.",
-              "text": "Dieses Urteil geht an den Beschwerdeführer, das SEM und die zuständige kantonale Migrationsbehörde. Der Einzelrichter: Der Gerichtsschreiber: Gregor Chatton Matthew Pydar Versand:"
+              "text": "Dieses Urteil geht an den Beschwerdeführer, das SEM und die zuständige kantonale Migrationsbehörde."
+            },
+            {
+              "marke": null,
+              "text": "Der Einzelrichter: Der Gerichtsschreiber: Gregor Chatton Matthew Pydar Versand:"
             }
           ]
         }
@@ -180,7 +197,7 @@
         "Die Beschwerde wird abgewiesen.",
         "Das Gesuch um Gewährung der unentgeltlichen Rechtspflege wird abgewiesen.",
         "Die Verfahrenskosten von Fr. 1'500.- werden dem Beschwerdeführer auferlegt. Dieser Betrag ist innert 30 Tagen ab Versand des Urteils zugunsten der Gerichtskasse zu überweisen.",
-        "Dieses Urteil geht an den Beschwerdeführer, das SEM und die zuständige kantonale Migrationsbehörde.\nDer Einzelrichter:\nDer Gerichtsschreiber:\nGregor Chatton\nMatthew Pydar\nVersand:"
+        "Dieses Urteil geht an den Beschwerdeführer, das SEM und die zuständige kantonale Migrationsbehörde."
       ],
       "zitierteNormen": [
         "Art. 105 ASYLG",
@@ -210,10 +227,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bvger.weblaw.ch/cache?id=25d6f466-d87d-4acc-ac98-2adbbbf13d19&guiLanguage=de",
-      "abgerufen": "2026-09-28",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "a97e75333a773cc7caa1334b1d4d3a1ca327ac6ac04c5021780e07e86eef1ad9",
-      "sha": "94a3b8a1dac5868e593fbf05e852e8b581693b6afd6e6b079f0debc1235696bf",
-      "ecli": "ECLI:CH:BVGER:2026:F-6043.2026"
+      "sha": "828a7f382f2337ce8e04fe3be8195a9f8eac5789e8351c5556952cc6f7cdde87",
+      "ecli": "ECLI:CH:BVGER:2026:F-6043.2026",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

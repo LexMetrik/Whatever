@@ -94,55 +94,56 @@ const REFERENZEN: Referenzzelle[] = [
   //    Zellen frieren die mehrsprachige Voll-Urteil-Darstellung (A2-Extraktion: Kopf-
   //    Block, Sachverhalts-Gliederung, Sprach-Label aus dem Body) gegen Regression
   //    ein — analog zu bge×de/fr. Werte aus dem generierten Snapshot (27.6.2026,
-  //    maschinell, verifiziert:false). Eine bewusste Aktualisierung ist eine
+  //    maschinell, verifiziert:false; Marken und sha am 26.12.2026 neu, Text am Volltext
+  //    abgeglichen, `--gliederung-refresh`). Eine bewusste Aktualisierung ist eine
   //    DEKLARIERTE fachliche Änderung (§6.3), kein stiller Test-Fix.
   {
     zelle: 'bvger×de', key: 'bund/bvger/F_3740_2026', sprache: 'de',
     rubrumLabels: ['gegenstand', 'parteien', 'besetzung'],
-    sachverhaltMarken: ['A.', 'B.', 'C.'],
-    sha: '2c9447814d0d6b0b1f88ba4eef78b44b593bb573b6c2a55cdaf112987c399a5e',
+    sachverhaltMarken: ['A.', 'B.', 'C.', 'D.', 'E.', 'F.', 'G.', 'H.', 'I.', 'J.'],
+    sha: 'ec23fac458aab29364b835fed55522394f51e0645a5c5c5abb759d0b93540a4c',
   },
   {
     zelle: 'bvger×fr', key: 'bund/bvger/E_165_2026', sprache: 'fr',
     rubrumLabels: ['parteien', 'besetzung'],
-    sachverhaltMarken: [],
-    sha: 'c5f5a9e46097ac762dbbbd30afe7c99f0f68d8fa5d8792b79a3dfb35e854a3ca',
+    sachverhaltMarken: [null],
+    sha: '1536805a79340a8f65ed986c9067b8cdb5ed7e4b8daf04734b40dcf715b364e3',
   },
   {
     zelle: 'bvger×it', key: 'bund/bvger/F_4218_2026', sprache: 'it',
     rubrumLabels: ['gegenstand', 'parteien', 'besetzung'],
     sachverhaltMarken: ['A.', 'B.', 'C.', 'D.', 'E.', 'F.', 'G.', 'H.', 'I.'],
-    sha: '1f1b344a9338618e537d3ce2e4a58bee8b94fa4b6baf1532de335350f3932a28',
+    sha: '02d29eb9460a839307cc40bf5c4dbba8fa40b3f32b71fc35bf9ebf2dda5757f3',
   },
   {
     zelle: 'bstger×de', key: 'bund/bstger/SK_2025_57', sprache: 'de',
     rubrumLabels: ['parteien', 'besetzung'],
     sachverhaltMarken: [],
-    sha: 'cc56b4aa928cec468f7b8c9ced8b90ebc0c68520d8416b75d65f77ab71abf410',
+    sha: 'a705ac645d3b269f8cf1a90414ddc8409a814826c198c3d731ed7e725fabbfe0',
   },
   {
     zelle: 'bstger×it', key: 'bund/bstger/RR_2026_46', sprache: 'it',
     rubrumLabels: ['parteien', 'besetzung'],
     sachverhaltMarken: ['A.', 'B.', 'C.', 'D.', 'E.', 'F.'],
-    sha: '54cf3cd6a0d8eebae1e988806df4379548fb76d7d410b4e536e26219581ab6c8',
+    sha: 'c9fe6c0b5f781b49c650b4649a30acf98e6713ff17810ae6c582d1487ec288e9',
   },
   {
     zelle: 'bstger×fr', key: 'bund/bstger/BB_2026_50', sprache: 'fr',
     rubrumLabels: ['besetzung'],
-    sachverhaltMarken: [],
-    sha: 'b53a7923889e07532f12a297f07eb3441d557c6b59c8147ed4e5c7d4d5e6b891',
+    sachverhaltMarken: [null],
+    sha: 'a7c5f8843171ef74f5fa6db8731d576b4350febb548b5b88583d2ce5ca7f0f3f',
   },
   {
     zelle: 'bpatger×de', key: 'bund/bpatger/O2025_005', sprache: 'de',
     rubrumLabels: ['gegenstand', 'besetzung'],
     sachverhaltMarken: [],
-    sha: '512ad97f1275ed6ed7c758051e62d0ad3b8fe218d08c0da63072570566a7d30c',
+    sha: '8de821ccf422b4c91f275869d4d5bcb69a501167d78e222eb163c557a60f01c0',
   },
   {
     zelle: 'bpatger×fr', key: 'bund/bpatger/O2024_007', sprache: 'fr',
     rubrumLabels: [],
     sachverhaltMarken: [],
-    sha: '3e2f3674ad36ba00ccedfab6d9d2b96f2a38c539bf20b546c49154fd214cd547',
+    sha: 'ca4daa125e36f1cc76b2e929071f5785ab10c43b45706d3dcfd064cbf79caf71',
   },
 ];
 

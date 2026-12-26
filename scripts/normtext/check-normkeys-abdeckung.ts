@@ -210,6 +210,14 @@ const IGNORE: Record<string, IgnoreEintrag> = {
       + 'Bundes-key wäre falsch (§1). Nachzug 28.9.2026: BE-Zuwachs +12 hob das '
       + 'Token über die Schwelle.',
   },
+  GOG: {
+    grund: 'kantonal',
+    kommentar:
+      'Gerichtsorganisationsgesetz — kantonale Erlasse gleichen Kürzels (ZH: LS 211.1, GR: '
+      + 'BR 173.000, dazu AG, BL, GL, OW, UR, ZG). Belege: kanton/GR/gr_gerichte/ZR12024196 «GOG '
+      + '(BR 173.000)», bund/bge/149_III_12 und weitere mit «GOG/ZH»; keine Nennung meint einen '
+      + 'Bundeserlass (alle 45 Dateien ausserhalb BS durchgesehen, 26.12.2026).',
+  },
 
   // ── ausserhalb des Korpus (EU-Recht / Bundeserlass ohne Register-Eintrag) ──
   RL: {

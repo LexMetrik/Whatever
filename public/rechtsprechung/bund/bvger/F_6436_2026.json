@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-25",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bvger/F_6436_2026",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": "A.",
@@ -45,7 +45,7 @@
             {
               "marke": "C.",
               "tiefe": 1,
-              "text": "Par ordonnance de mesures superprovisionnelles du 11 septembre 2026, la juge instructeure a provisoirement suspendu l'exécution du transfert. Droit: 1. 1.1 Le Tribunal est compétent pour traiter de la prés"
+              "text": "Par ordonnance de mesures superprovisionnelles du 11 septembre 2026, la juge instructeure a provisoirement suspendu l'exécution du transfert."
             }
           ]
         },
@@ -88,6 +88,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Par ces motifs, le Tribunal administratif fédéral prononce:"
+            },
+            {
               "marke": "1.",
               "text": "Le recours est rejeté."
             },
@@ -97,7 +101,11 @@
             },
             {
               "marke": "3.",
-              "text": "Le présent arrêt est adressé au recourant, à l'autorité inférieure et à l'autorité cantonale. La juge unique: La greffière: Aileen Truttmann Coralie Dorthe-Chatton Expédition:"
+              "text": "Le présent arrêt est adressé au recourant, à l'autorité inférieure et à l'autorité cantonale."
+            },
+            {
+              "marke": null,
+              "text": "La juge unique: La greffière: Aileen Truttmann Coralie Dorthe-Chatton Expédition:"
             }
           ]
         }
@@ -105,7 +113,7 @@
       "dispositivOrders": [
         "Le recours est rejeté.",
         "Les frais de procédure, d'un montant de 750 francs, sont mis à la charge du recourant. Ce montant doit être versé sur le compte du Tribunal dans les 30 jours dès l'expédition du présent arrêt.",
-        "Le présent arrêt est adressé au recourant, à l'autorité inférieure et à l'autorité cantonale.\nLa juge unique :"
+        "Le présent arrêt est adressé au recourant, à l'autorité inférieure et à l'autorité cantonale."
       ],
       "zitierteNormen": [
         "Art. 105 LASI",
@@ -132,10 +140,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bvger.weblaw.ch/cache?id=4b2ff233-7bfd-423c-aa04-2e50f92c0c57&guiLanguage=fr",
-      "abgerufen": "2026-09-25",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "45076a8a3ecf0c393f92f580ecefd87e59d550d940b3283ce98b14776ffe82d0",
-      "sha": "144504490dc16d872438d125e47a30b4f22f712421b390083a120b1aee2f8b6c",
-      "ecli": "ECLI:CH:BVGER:2026:F-6436.2026"
+      "sha": "aa972173d804b48c5e8023cdee5188732f58587ee9bfafc61406bcb5a1cbf9d7",
+      "ecli": "ECLI:CH:BVGER:2026:F-6436.2026",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

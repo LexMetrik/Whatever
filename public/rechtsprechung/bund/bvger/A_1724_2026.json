@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-28",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bvger/A_1724_2026",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": "A.",
@@ -45,13 +45,97 @@
             {
               "marke": "A.b",
               "tiefe": 2,
-              "text": "Mit Bezug auf den Sachverhalt wurde im Ersuchen zusammengefasst Folgendes ausgeführt: Anlässlich einer zollrechtlichen Kontrolle eines kauf"
+              "text": "Mit Bezug auf den Sachverhalt wurde im Ersuchen zusammengefasst Folgendes ausgeführt: Anlässlich einer zollrechtlichen Kontrolle eines kaufmännischen Praktikanten der A._______ GmbH an einer Packstation der Deutschen Post in (...) durch Beamte des Hauptzollamts (...) seien mehrere, bereits zum Versand an deutsche Kunden vorbereitete Pakete festgestellt worden. Die Pakete beinhalteten Parfümartikel im Gesamtwert von EUR 7'706.--. Als Absender der Pakete war ausnahmslos eine in (Ort in Deutschland) ansässige Unternehmung benannt. Der Praktikant habe während seiner Vernehmung gesagt, er sei bereits schätzungsweise zum dritten Male mit einer solchen Fahrt beauftragt worden, wobei auch weitere Kollegen solche Fahrten erledigt hätten. Die als Absender genannte Unternehmung sei lediglich für die Begleichung der Rechnungen zuständig und sei in die Herstellung sowie Auslieferung der Waren nicht eingebunden. Der Geschäftsführer der A._______ GmbH habe daraufhin die angefallenen Einfuhrsteuern vor Ort entrichtet und gegenüber den Beamten angegeben, dass die zollrechtliche Abwicklung sowie die Auslieferung der Waren für gewöhnlich durch eine Spedition erfolgen würden. An diesem Tag sei jedoch etwas schiefgelaufen und man müsse ab und zu auch mal etwas riskieren. Anhand der ermittelten beglichenen Rechnungen habe festgestellt werden können, dass in den letzten zwei Jahren von der in (Ort in Deutschland) ansässigen Unternehmung Zahlungen in der Höhe von EUR 698'332.56 auf ein deutsches Konto der A._______ GmbH geleistet wurden. Diese Zahlungen könnten den zum zollrechtlich freien Verkehr abgefertigten Waren nicht zugeordnet werden, was gepaart mit der Aussage des Geschäftsführers der A._______ GmbH den Verdacht aufkommen lasse, dass es bereits häufiger zur Beauftragung von Praktikanten mit einer solchen Fahrt gekommen sei. Es bestehe der Verdacht, dass die Parfümartikel aus der Schweiz vorschriftswidrig in die EU verbracht, die Finanzbehörde pflichtwidrig über steuerlich erhebliche Tatsachen in Unkenntnis gelassen und somit Einfuhrabgaben in nicht geringer Höhe hinterzogen worden seien."
+            },
+            {
+              "marke": "A.c",
+              "tiefe": 2,
+              "text": "Das ZFA (...) ersuchte daher - gestützt auf den Beschluss vom (...) des Amtsgerichts (...) (vgl. nachfolgend Sachverhalt Bst. A.d) - um Durchsuchung der Geschäftsräume der A._______ GmbH, die Beschlagnahme der fallrelevanten Unterlagen als Beweismittel und deren Übermittlung."
+            },
+            {
+              "marke": "A.d",
+              "tiefe": 2,
+              "text": "Dem Ersuchen beigelegt war der Beschluss vom (...) des Amtsgerichts (...), in welchem die Durchsuchung betreffend die Räumlichkeiten der A._______ GmbH und die Durchsuchung der Sachen, der Verkaufs-, der Büro-, der Lager- und der Nebenräume, der Garagen und der Kraftfahrzeuge der A._______GmbH angeordnet wurde. Die Durchsuchung diene insbesondere der Auffindung von Beweismitteln im strafrechtlich relevanten Ermittlungszeitraum wie Rechnungen, Zahlungsbelegen, Buchhaltungs- und Geschäftsunterlagen, E-Mail-Verkehr, Bestellaufträgen und Zollanmeldungen. Die Beschlagnahme all dieser Gegenstände werde angeordnet, soweit diese nicht freiwillig herausgegeben würden (Vernehmlassungsbeilage [VB] 15, Beschluss vom [...] des Amtsgerichts [...])."
+            },
+            {
+              "marke": "B.",
+              "tiefe": 1,
+              "text": ""
+            },
+            {
+              "marke": "B.a",
+              "tiefe": 2,
+              "text": "In der Zwischenverfügung vom 6. Dezember 2021 prüfte die Oberzolldirektion (nachfolgend: OZD) das Amtshilfeersuchen und hielt fest, dass die inhaltlichen und formellen Voraussetzungen gemäss Art. 18 BBA erfüllt sind. Die OZD bewilligte die im Ersuchen beantragten Massnahmen und beauftragte die Zollfahndung (...) mit deren Vollzug (VB 2, Zwischenverfügung vom 6. Dezember 2021). Diese Zwischenverfügung wurde der A._______ GmbH erst anlässlich des Vollzugs der Amtshilfemassnahme (hierzu: Sachverhalt Bst. B.d) eröffnet."
+            },
+            {
+              "marke": "B.b",
+              "tiefe": 2,
+              "text": "Mit nachträglichem Beschluss vom (...) des Amtsgerichts (...) wurde zusätzlich die Durchsuchung des weiteren Geschäftssitzes und die Durchsuchung der Sachen, der Verkaufs-, der Büro-, der Lager- und der Nebenräume, der Garagen und der Kraftfahrzeuge der A._______ GmbH «(Adresse)» angeordnet (VB 16, nachträglicher Beschluss vom [...] des Amtsgerichts [...])."
+            },
+            {
+              "marke": "B.c",
+              "tiefe": 2,
+              "text": "Mit Durchsuchungsbefehl vom 25. August 2022 verfügte der Stellvertreter des Chefs Zollfahndung, Direktionsbereich Strafverfolgung des BAZG, eine Durchsuchung der Geschäftsräume inkl. Nebenräume an beiden Geschäftssitzen sowie sämtlicher weiterer Objekte und Räumlichkeiten und Fahrzeuge der A._______ GmbH. Zudem wurden eine Durchsuchung und die Beschlagnahme oder Sicherung von Waren (Gegenständen), Schriftstücken, Ton-, Bild- und anderen Aufzeichnungen, Datenträgern sowie Anlagen zur Verarbeitung und Speicherung von Informationen, die als Beweismittel von Bedeutung sein können, angeordnet (VB 3, Durchsuchungsbefehl vom 25. August 2022)."
+            },
+            {
+              "marke": "B.d",
+              "tiefe": 2,
+              "text": "Am 8. September 2022 wurden die Durchsuchungen an beiden Geschäftssitzen der A._______ GmbH durchgeführt. Dabei wurden diverse Unterlagen und elektronische Daten sichergestellt (vgl. VB 4 und VB 7, Protokolle über die Durchsuchung im Bereich der internationalen Amtshilfe; VB 5 und VB 8, Beschlagnahmeverzeichnisse und VB 6, Multimedia Inventarliste)."
+            },
+            {
+              "marke": "B.e",
+              "tiefe": 2,
+              "text": "Mit gleichentags erlassenen Beschlagnahmeverfügungen wurden die Unterlagen und elektronische Daten als Beweismittel beschlagnahmt (VB 5, VB 6 und VB 8, Beschlagnahmeverfügungen, je vom 8. September 2022)."
+            },
+            {
+              "marke": "B.f",
+              "tiefe": 2,
+              "text": "Auf die mit Eingabe vom 12. September 2022 erhobene Beschwerde «betreffend Durchsuchung und Beschlagnahme vom 8. September 2022» bei der Beschwerdekammer des Bundesstrafgerichts, die mit Schreiben vom 13. September 2022 zuständigkeitshalber an das Bundesverwaltungsgericht weitergeleitet wurde, trat das Bundesverwaltungsgericht mit Urteil A-4015/2022 vom 26. Januar 2024 nicht ein."
+            },
+            {
+              "marke": "C.",
+              "tiefe": 1,
+              "text": ""
+            },
+            {
+              "marke": "C.a",
+              "tiefe": 2,
+              "text": "Am 20. Januar 2026 wurde der A._______ GmbH Einsicht in die Unterlagen gewährt, die im Amtshilfeverfahren auf Ersuchen des ZFA (...) zur Übermittlung vorgesehen sind. Der A._______ GmbH wurde überdies die Durchsicht sämtlicher forensisch gesicherten Daten gewährt (vgl. VB 12, Aktennotiz des BAZG sowie VB 18, Aktennotiz zum forensischen Verzeichnis)."
+            },
+            {
+              "marke": "C.b",
+              "tiefe": 2,
+              "text": "Mit Schreiben vom 26. Januar 2026 teilte die A._______ GmbH mit, dass sie mit der Übermittlung der Unterlagen im vereinfachten Verfahren nicht einverstanden sei (Art. 115g des Zollgesetzes vom 18. März 2005 [ZG, SR 631.0]) und verlangte stattdessen die Ausfertigung einer anfechtbaren Schlussverfügung gemäss Art. 115h ZG (VB 13, Schreiben der A._______ GmbH)."
+            },
+            {
+              "marke": "C.c",
+              "tiefe": 2,
+              "text": "Das BAZG erliess daraufhin am 4. Februar 2026 eine anfechtbare Schlussverfügung. Darin verfügte es, dass dem Amtshilfeersuchen entsprochen werde (Dispositiv-Ziff. 1) und die beschlagnahmten Akten nach Eintritt der Rechtskraft der Schlussverfügung unter Hinweis auf den Spezialitätsvorbehalt der ersuchenden Behörde übermittelt werden (Dispositiv-Ziff. 2). Zur Begründung führte das BAZG zusammengefasst aus, bei den beschlagnahmten Unterlagen handle es sich um Buchhaltungsunterlagen, E-Mails, Verzollungsnachweise und -unterlagen, welche in offensichtlichem Zusammenhang mit den Vorgängen stünden, die Gegenstand des ausländischen Verfahrens bildeten. Daher seien die Voraussetzungen für die Gewährung der Amtshilfe erfüllt."
+            },
+            {
+              "marke": "D.",
+              "tiefe": 1,
+              "text": ""
+            },
+            {
+              "marke": "D.a",
+              "tiefe": 2,
+              "text": "Mit Eingabe vom 9. März 2026 erhob die A._______ GmbH (nachfolgend: Beschwerdeführerin) Beschwerde beim Bundesverwaltungsgericht gegen die Schlussverfügung vom 4. Februar 2026 des BAZG. Die Beschwerdeführerin beantragt, diese sei vollumfänglich aufzuheben (Ziff. 1) und die beschlagnahmten Unterlagen und elektronischen Informationen seien nicht an die ersuchende Behörde zu übermitteln und stattdessen an die Beschwerdeführerin herauszugeben resp. zu löschen (Ziff. 2); dies unter Kosten- und Entschädigungsfolgen (zzgl. Mehrwertsteuer auf die Parteientschädigung) zulasten der Beschwerdegegnerin (Ziff. 3). Die Beschwerdeführerin führt im Wesentlichen aus, es ergebe sich aus dem Ersuchen kein hinreichender Tatverdacht für die angebliche Steuerhinterziehung bei der Einfuhr von Parfümartikel und der Durchsuchungsbefehl sei nicht hinreichend bestimmt. Die Durchsuchung sei somit unzulässig bzw. eine «fishing expedition» gewesen. Zudem seien die Zwangsmassnahmen unverhältnismässig und das Subsidiaritätsprinzip gemäss Art. 10 BBA sei verletzt."
+            },
+            {
+              "marke": "D.b",
+              "tiefe": 2,
+              "text": "Mit Vernehmlassung vom 9. Juni 2026 beantragt das BAZG (nachfolgend auch: Vorinstanz), die Beschwerde vom 9. März 2026 sei kostenpflichtig abzuweisen. Der Durchsuchungsbefehl sei hinreichend bestimmt bzw. erfülle alle Voraussetzungen gemäss Art. 241 der Schweizerischen Strafprozessordnung vom 5. Oktober 2007 (StPO, SR 312.0); es liege demnach auch keine «fishing expedition» vor. Schliesslich zähle das Ersuchen genügend konkrete Anhaltspunkte für den Verdacht einer Straftat auf und nenne auch den Namen der verdächtigen Person; es liege offenkundig keine «fishing expedition» vor. Der Verhältnismässigkeitsgrundsatz sei nicht verletzt. Auf die detaillierten Vorbringen der Verfahrensparteien und die Beweismittel wird - soweit dies für den Entscheid wesentlich ist - im Rahmen der nachfolgenden Erwägungen eingegangen."
             }
           ]
         },
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Das Bundesverwaltungsgericht zieht in Erwägung:"
+            },
             {
               "marke": "E. 1.1",
               "tiefe": 2,
@@ -268,6 +352,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesverwaltungsgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird abgewiesen."
             },
@@ -285,7 +373,19 @@
             },
             {
               "marke": "5.",
-              "text": "Dieses Urteil geht an die Beschwerdeführerin und die Vorinstanz. Die vorsitzende Richterin: Die Gerichtsschreiberin: Iris Widmer Anna Strässle Versand: Zustellung erfolgt an: - die Beschwerdeführerin (Gerichtsurkunde) - die Vorinstanz (Ref-Nr. [...]; Gerichtsurkunde)"
+              "text": "Dieses Urteil geht an die Beschwerdeführerin und die Vorinstanz."
+            },
+            {
+              "marke": null,
+              "text": "Die vorsitzende Richterin: Die Gerichtsschreiberin: Iris Widmer Anna Strässle Versand: Zustellung erfolgt an:"
+            },
+            {
+              "marke": null,
+              "text": "- die Beschwerdeführerin (Gerichtsurkunde)"
+            },
+            {
+              "marke": null,
+              "text": "- die Vorinstanz (Ref-Nr. [...]; Gerichtsurkunde)"
             }
           ]
         }
@@ -295,7 +395,7 @@
         "Das Gesuch um Herausgabe der beschlagnahmten Akten wird zuständigkeitshalber an die Vorinstanz weitergeleitet.",
         "Die Verfahrenskosten in Höhe von Fr. 3'000.-- werden der Beschwerdeführerin auferlegt. Der einbezahlte Kostenvorschuss in derselben Höhe wird zur Bezahlung der Verfahrenskosten verwendet.",
         "Es wird keine Parteientschädigung zugesprochen.",
-        "Dieses Urteil geht an die Beschwerdeführerin und die Vorinstanz.\nDie vorsitzende Richterin:\nDie Gerichtsschreiberin:\nIris Widmer\nAnna Strässle\nVersand:\nZustellung erfolgt an:\n- die Beschwerdeführerin (Gerichtsurkunde)\n- die Vorinstanz (Ref-Nr. [...]; Gerichtsurkunde)"
+        "Dieses Urteil geht an die Beschwerdeführerin und die Vorinstanz."
       ],
       "zitierteNormen": [
         "Art. 10 BBA",
@@ -341,10 +441,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bvger.weblaw.ch/cache?id=08878acf-15b4-4a38-8a85-ae03a6af2416&guiLanguage=de",
-      "abgerufen": "2026-09-28",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "37693f0adbc58364bf914439dbfa2b17d2e6bd25cae7fb1633c74935a22be882",
-      "sha": "056ce5f14bb6d08d986d4227eaf5bff0e5b463ec9e95a9dcf31f8bb15877d541",
-      "ecli": "ECLI:CH:BVGER:2026:A-1724.2026"
+      "sha": "c5cd79682332fc6df264ac50da35cf7d1c2d0122dc4e0e7d637ddffcb671394e",
+      "ecli": "ECLI:CH:BVGER:2026:A-1724.2026",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

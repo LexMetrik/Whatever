@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-10-04",
+  "erzeugt": "2026-12-26",
   "richter": {
     "abegg-lukas": {
       "name": "Lukas Abegg",
@@ -15,7 +15,7 @@
     },
     "ackermann-christine": {
       "name": "Christine Ackermann",
-      "count": 1
+      "count": 2
     },
     "aellen-nicole": {
       "name": "Nicole Aellen",
@@ -63,7 +63,7 @@
     },
     "antoniazza-hafner-yannick": {
       "name": "Yannick Antoniazza-Hafner",
-      "count": 1
+      "count": 2
     },
     "antonioni-luftensteiner-emilia": {
       "name": "Emilia Antonioni Luftensteiner",
@@ -79,7 +79,7 @@
     },
     "attenhofer-jonas": {
       "name": "Jonas Attenhofer",
-      "count": 1
+      "count": 3
     },
     "attinger": {
       "name": "Attinger",
@@ -100,6 +100,10 @@
     "baier-kim": {
       "name": "Kim Baier",
       "count": 0
+    },
+    "balmelli-barbara": {
+      "name": "Barbara Balmelli",
+      "count": 2
     },
     "bammatter-glattli-s": {
       "name": "S. Bammatter-Glättli",
@@ -145,6 +149,14 @@
       "name": "Christoph Becker",
       "count": 1
     },
+    "beeler-andrea": {
+      "name": "Andrea Beeler",
+      "count": 0
+    },
+    "begemann-anna": {
+      "name": "Anna Begemann",
+      "count": 0
+    },
     "berger": {
       "name": "Berger",
       "count": 17
@@ -187,6 +199,10 @@
     },
     "bittel": {
       "name": "Bittel",
+      "count": 0
+    },
+    "blattler-grivet-fojaja-chantal": {
+      "name": "Chantal Blättler Grivet Fojaja",
       "count": 0
     },
     "bleichenbacher-anna": {
@@ -245,6 +261,10 @@
       "name": "Braun",
       "count": 0
     },
+    "breitenmoser-irene": {
+      "name": "Irene Breitenmoser",
+      "count": 0
+    },
     "bremi-tobias": {
       "name": "Tobias Bremi",
       "count": 10
@@ -268,6 +288,10 @@
     "brunner-a": {
       "name": "A. Brunner",
       "count": 0
+    },
+    "bruschweiler-daniela": {
+      "name": "Daniela Brüschweiler",
+      "count": 1
     },
     "bucher-sven": {
       "name": "Sven Bucher",
@@ -331,7 +355,7 @@
     },
     "cattaneo-daniele": {
       "name": "Daniele Cattaneo",
-      "count": 2
+      "count": 3
     },
     "ces": {
       "name": "Ces",
@@ -343,7 +367,7 @@
     },
     "chatton-gregor": {
       "name": "Gregor Chatton",
-      "count": 4
+      "count": 5
     },
     "chevalley-cyrill": {
       "name": "Cyrill Chevalley",
@@ -391,7 +415,7 @@
     },
     "cupa-basil": {
       "name": "Basil Cupa",
-      "count": 1
+      "count": 2
     },
     "curchod": {
       "name": "Curchod",
@@ -403,7 +427,7 @@
     },
     "daveni-deborah": {
       "name": "Deborah D'Aveni",
-      "count": 2
+      "count": 3
     },
     "de-chambrier": {
       "name": "de Chambrier",
@@ -432,6 +456,10 @@
     "dellagana-sabry-yasmine": {
       "name": "Yasmine Dellagana-Sabry",
       "count": 0
+    },
+    "demont-maric": {
+      "name": "Maric Demont",
+      "count": 1
     },
     "denys": {
       "name": "Denys",
@@ -509,9 +537,17 @@
       "name": "Dyens",
       "count": 0
     },
+    "eberhardt-saskia": {
+      "name": "Saskia Eberhardt",
+      "count": 0
+    },
     "ebneter-stephan": {
       "name": "Stephan Ebneter",
       "count": 0
+    },
+    "egli-philipp": {
+      "name": "Philipp Egli",
+      "count": 2
     },
     "eisenhart-a-k": {
       "name": "A.-K. Eisenhart",
@@ -635,7 +671,7 @@
     },
     "forni-miriam": {
       "name": "Miriam Forni",
-      "count": 8
+      "count": 12
     },
     "forster": {
       "name": "Forster",
@@ -675,7 +711,7 @@
     },
     "garre-roy": {
       "name": "Roy Garré",
-      "count": 12
+      "count": 16
     },
     "gassmann-gregor": {
       "name": "Gregor Gassmann",
@@ -701,13 +737,17 @@
       "name": "Claudius Gelzer",
       "count": 542
     },
+    "genner-susanne": {
+      "name": "Susanne Genner",
+      "count": 1
+    },
     "gerber": {
       "name": "Gerber",
       "count": 0
     },
     "gerber-kaspar": {
       "name": "Kaspar Gerber",
-      "count": 2
+      "count": 3
     },
     "germann-tabitha": {
       "name": "Tabitha Germann",
@@ -720,6 +760,10 @@
     "glassey": {
       "name": "Glassey",
       "count": 1
+    },
+    "gloor-olivier": {
+      "name": "Olivier Gloor",
+      "count": 0
     },
     "gloor-u": {
       "name": "U. Gloor",
@@ -781,6 +825,10 @@
       "name": "M. Güntert",
       "count": 0
     },
+    "gurtner-jerome": {
+      "name": "Jérôme Gurtner",
+      "count": 0
+    },
     "guth-michele": {
       "name": "Michèle Guth",
       "count": 0
@@ -835,7 +883,7 @@
     },
     "heimgartner-stefan": {
       "name": "Stefan Heimgartner",
-      "count": 3
+      "count": 12
     },
     "heine": {
       "name": "Heine",
@@ -901,6 +949,10 @@
       "name": "Hösli",
       "count": 0
     },
+    "hostettler-eva": {
+      "name": "Eva Hostettler",
+      "count": 1
+    },
     "huber": {
       "name": "Huber",
       "count": 0
@@ -917,6 +969,10 @@
       "name": "Hurni",
       "count": 151
     },
+    "husson-albertoni-claude-fabienne": {
+      "name": "Claude-Fabienne Husson Albertoni",
+      "count": 0
+    },
     "hutter-sandra": {
       "name": "Sandra Hutter",
       "count": 0
@@ -927,7 +983,7 @@
     },
     "imstepf-ralf": {
       "name": "Ralf Imstepf",
-      "count": 1
+      "count": 2
     },
     "inglese-nicola": {
       "name": "Nicola Inglese",
@@ -951,6 +1007,10 @@
     },
     "jakob-alexandra": {
       "name": "Alexandra Jakob",
+      "count": 0
+    },
+    "jakobovits-dorit": {
+      "name": "Dorit Jakobovits",
       "count": 0
     },
     "jametti": {
@@ -1161,8 +1221,16 @@
       "name": "Leemann",
       "count": 0
     },
+    "leisinger-constance": {
+      "name": "Constance Leisinger",
+      "count": 1
+    },
     "lenz": {
       "name": "Lenz",
+      "count": 0
+    },
+    "leuenberger-romano-gloria": {
+      "name": "Gloria Leuenberger-Romano",
       "count": 0
     },
     "levante": {
@@ -1233,6 +1301,10 @@
       "name": "N. Marbot",
       "count": 0
     },
+    "marcel-tiefenthal-jurg": {
+      "name": "Jürg Marcel Tiefenthal",
+      "count": 2
+    },
     "maria-mosch-joana": {
       "name": "Joana Maria Mösch",
       "count": 0
@@ -1281,6 +1353,10 @@
       "name": "A. Meier",
       "count": 20
     },
+    "meier-andrea": {
+      "name": "Andrea Meier",
+      "count": 0
+    },
     "melo-de-almeida-diane": {
       "name": "Diane Melo de Almeida",
       "count": 0
@@ -1309,6 +1385,10 @@
       "name": "Métral",
       "count": 54
     },
+    "metzger-stephan": {
+      "name": "Stephan Metzger",
+      "count": 1
+    },
     "meyer": {
       "name": "Meyer",
       "count": 30
@@ -1319,7 +1399,7 @@
     },
     "misic-alexander": {
       "name": "Alexander Misic",
-      "count": 1
+      "count": 3
     },
     "mockli": {
       "name": "Möckli",
@@ -1391,7 +1471,7 @@
     },
     "mutombo-keita": {
       "name": "Keita Mutombo",
-      "count": 1
+      "count": 2
     },
     "nabold": {
       "name": "Nabold",
@@ -1408,6 +1488,10 @@
     "niquille": {
       "name": "Niquille",
       "count": 97
+    },
+    "noli-lorenz": {
+      "name": "Lorenz Noli",
+      "count": 1
     },
     "noser-dussy-barbara": {
       "name": "Barbara Noser Dussy",
@@ -1461,12 +1545,20 @@
       "name": "Parrino",
       "count": 209
     },
+    "pasqualetto-pequignot-claudia": {
+      "name": "Claudia Pasqualetto Péquignot",
+      "count": 1
+    },
     "pasquini": {
       "name": "Pasquini",
       "count": 0
     },
     "pauen-borer-barbara": {
       "name": "Barbara Pauen Borer",
+      "count": 0
+    },
+    "peerdeman-flurina": {
+      "name": "Flurina Peerdeman",
       "count": 0
     },
     "perrenoud": {
@@ -1531,7 +1623,7 @@
     },
     "preisig-christa": {
       "name": "Christa Preisig",
-      "count": 2
+      "count": 3
     },
     "puringer-jessica": {
       "name": "Jessica Püringer",
@@ -1595,7 +1687,7 @@
     },
     "robert-nicoud-patrick": {
       "name": "Patrick Robert-Nicoud",
-      "count": 8
+      "count": 22
     },
     "rohrer": {
       "name": "Rohrer",
@@ -1669,6 +1761,10 @@
       "name": "Regula Schenker Senn",
       "count": 3
     },
+    "scherrer-banziger-jeannine": {
+      "name": "Jeannine Scherrer-Bänziger",
+      "count": 2
+    },
     "scherrer-reber": {
       "name": "Scherrer Reber",
       "count": 123
@@ -1739,6 +1835,10 @@
     },
     "seiler-benedikt": {
       "name": "Benedikt Seiler",
+      "count": 0
+    },
+    "seydel-annina": {
+      "name": "Annina Seydel",
       "count": 0
     },
     "sialm-philipp": {
@@ -1873,6 +1973,10 @@
       "name": "Thalmann",
       "count": 0
     },
+    "theis-contessina": {
+      "name": "Contessina Theis",
+      "count": 1
+    },
     "thelin": {
       "name": "Thélin",
       "count": 0
@@ -1905,6 +2009,10 @@
       "name": "Tissot-Daguette",
       "count": 0
     },
+    "tornare-villanueva-chrystel": {
+      "name": "Chrystel Tornare Villanueva",
+      "count": 1
+    },
     "tornay-schaller": {
       "name": "Tornay Schaller",
       "count": 0
@@ -1927,7 +2035,7 @@
     },
     "truttmann-aileen": {
       "name": "Aileen Truttmann",
-      "count": 3
+      "count": 4
     },
     "uebersax": {
       "name": "Uebersax",
@@ -1935,7 +2043,7 @@
     },
     "ulrich-felix": {
       "name": "Felix Ulrich",
-      "count": 3
+      "count": 8
     },
     "unseld": {
       "name": "Unseld",
@@ -1959,6 +2067,10 @@
     },
     "vallat": {
       "name": "Vallat",
+      "count": 0
+    },
+    "vallenari-alissa": {
+      "name": "Alissa Vallenari",
       "count": 0
     },
     "van-de-graaf": {
@@ -2003,6 +2115,10 @@
     },
     "von-sprecher-stephanie": {
       "name": "Stephanie von Sprecher",
+      "count": 0
+    },
+    "von-wattenwyl-martina": {
+      "name": "Martina von Wattenwyl",
       "count": 0
     },
     "von-werdt": {
@@ -2063,7 +2179,7 @@
     },
     "widmer-iris": {
       "name": "Iris Widmer",
-      "count": 2
+      "count": 3
     },
     "wiedler": {
       "name": "Wiedler",
@@ -2151,7 +2267,7 @@
     },
     "zufferey-nathalie": {
       "name": "Nathalie Zufferey",
-      "count": 11
+      "count": 17
     },
     "zund": {
       "name": "Zünd",

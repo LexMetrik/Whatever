@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-27",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bvger/F_3740_2026",
@@ -7,7 +7,7 @@
       "gerichtName": "Bundesverwaltungsgericht",
       "gerichtstyp": "bundesverwaltungsgericht",
       "kanton": "CH",
-      "abteilung": "Abteilung V (Asylrecht)",
+      "abteilung": "Abteilung VI (Ausländer- und Bürgerrecht)",
       "nummer": "F-3740/2026",
       "bgeReferenz": null,
       "zitierung": "BVGer F-3740/2026 vom 16. Juni 2026",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": "A.",
@@ -45,13 +45,52 @@
             {
               "marke": "C.",
               "tiefe": 1,
-              "text": "Anlässlich des am 2. März 2026 gemäss Art. 5 der Verordnung (EU) Nr. 604/2013 des Europäischen Parlaments und des Rates vom 26. Juni 2013 zur Festlegung der Kriterien und Verfahren zur Bestimmung des Mitgliedstaats, der für die Prüfung eines von einem Drittstaatsangehörigen oder Staatenlosen in einem Mitgliedstaat gestellten Antrags auf internationalen Schutz zuständig ist (Dublin-III-Verordnung), durchgeführten persönlichen Gesprächs (nachfolgend: Dublin-Gespräch) gab der Beschwerdeführer 1 unter anderem an, sich zuvor in Schweden, Deutschlan"
+              "text": "Anlässlich des am 2. März 2026 gemäss Art. 5 der Verordnung (EU) Nr. 604/2013 des Europäischen Parlaments und des Rates vom 26. Juni 2013 zur Festlegung der Kriterien und Verfahren zur Bestimmung des Mitgliedstaats, der für die Prüfung eines von einem Drittstaatsangehörigen oder Staatenlosen in einem Mitgliedstaat gestellten Antrags auf internationalen Schutz zuständig ist (Dublin-III-Verordnung), durchgeführten persönlichen Gesprächs (nachfolgend: Dublin-Gespräch) gab der Beschwerdeführer 1 unter anderem an, sich zuvor in Schweden, Deutschland und Italien aufgehalten zu haben. Weiter führte er aus, die Beschwerdeführenden verfügten in Italien über eine Aufenthaltsberechtigung (permesso di soggiorno)."
+            },
+            {
+              "marke": "D.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 13. April 2026 reichten die Beschwerdeführenden Kopien ihrer italienischen Aufenthaltsberechtigungen mit Gültigkeit bis zum 20. November 2025 zu den Akten."
+            },
+            {
+              "marke": "E.",
+              "tiefe": 1,
+              "text": "Im Rahmen des Dublin-Gesprächs vom 2. März 2026 beziehungsweise der darauffolgenden Anhörung zu den Asylgründen nach Art. 29 AsylG vom 13. April 2026 brachte der Beschwerdeführer 1 hinsichtlich einer Wegweisung nach Italien vor, die italienischen Behörden hätten den Beschwerdeführenden zwar eine Aufenthaltsberechtigung sowie eine Unterkunft gewährt, sie jedoch darüber hinaus nicht ausreichend unterstützt. Insbesondere seien die Bildungsmöglichkeiten seines Sohnes nicht sichergestellt worden. Bei einer Rückkehr nach Italien müsse dieser auf der Strasse leben. In gesundheitlicher Hinsicht gab der Beschwerdeführer 1 an, sein Sohn beziehungsweise der Beschwerdeführer 2 sei gesund. Er selbst leide hingegen an Asthma sowie Herzbeschwerden. Bezüglich des 12-jährigen Beschwerdeführers 2 erklärte der Beschwerdeführer 1 zudem, es sei zu begrüssen, wenn die Vorinstanz diesen persönlich anhören würde, insbesondere hinsichtlich der familiären Verhältnisse. Weiter führte er aus, die Mutter des Beschwerdeführers 2 verfüge ebenfalls über eine Aufenthaltsberechtigung in Italien. Der Beschwerdeführer 2 habe jedoch keinen Kontakt zu ihr und wünsche einen solchen auch nicht. Der Beschwerdeführer 1 gab in diesem Zusammenhang an, über das Sorgerecht für seinen Sohn zu verfügen. Auf Nachfrage erklärte er, er sei mit der Kindsmutter nie zivilrechtlich verheiratet gewesen; eine Scheidung habe folglich nicht stattgefunden. Nach der Trennung sei ihm das Sorgerecht «automatisch» zugefallen."
+            },
+            {
+              "marke": "F.",
+              "tiefe": 1,
+              "text": "Am 23. April 2026 ersuchte die Vorinstanz die italienischen Behörden gestützt auf das Abkommen zwischen der Schweizerischen Eidgenossenschaft und der Italienischen Republik über die Rückübernahme von Personen mit unbefugtem Aufenthalt vom 10. September 1998 (SR 0.142.114.549; nachfolgend: Rückübernahmeabkommen) um die Rückübernahme der Beschwerdeführenden. Mit Schreiben vom 29. April 2026 nahmen die italienischen Behörden zum Ersuchen Stellung (eingehend E. 3 und 4)."
+            },
+            {
+              "marke": "G.",
+              "tiefe": 1,
+              "text": "In ihrer Stellungnahme vom 5. Mai 2026 im Rahmen der erneuten Gewährung des rechtlichen Gehörs (Schreiben der Vorinstanz vom 30. April 2026) betreffend den beabsichtigten Nichteintretensentscheid nach Art. 31a Abs. 1 Bst. a AsylG (SR 142.31) sowie die Wegweisung nach Italien machten die Beschwerdeführenden im Wesentlichen geltend, dem Schreiben der italienischen Behörden vom 29. April 2026 lasse sich keine Zusicherung ihrer Rückübernahme entnehmen."
+            },
+            {
+              "marke": "H.",
+              "tiefe": 1,
+              "text": "Die Vorinstanz stellte den Beschwerdeführenden am 13. Mai 2026 einen Entwurf eines Nichteintretensentscheids gestützt auf Art. 31a Abs. 1 Bst. a AsylG zu. Mit Stellungnahme vom selben Tag hielten die Beschwerdeführenden an ihrem bereits am 5. Mai 2026 vorgebrachten Standpunkt fest, wonach keine gültige Rückübernahmezusicherung der italienischen Behörden vorliege."
+            },
+            {
+              "marke": "I.",
+              "tiefe": 1,
+              "text": "Mit Verfügung vom 19. Mai 2026 (eröffnet am selben Tag) trat die Vorinstanz auf die Asylgesuche der Beschwerdeführenden nicht ein, ordnete ihre Wegweisung aus der Schweiz nach Italien an und beauftragte den Kanton Bern mit dem Vollzug der Wegweisung."
+            },
+            {
+              "marke": "J.",
+              "tiefe": 1,
+              "text": "Gegen diese Verfügung erhoben die Beschwerdeführenden Beschwerde beim Bundesverwaltungsgericht. Sie beantragten die Aufhebung der Verfügung sowie die Rückweisung der Sache an die Vorinstanz zur vollständigen Abklärung des Sachverhalts. In prozessualer Hinsicht ersuchten sie um Gewährung der unentgeltlichen Rechtspflege, insbesondere um Verzicht auf die Erhebung eines Kostenvorschusses."
             }
           ]
         },
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Das Bundesverwaltungsgericht zieht in Erwägung:"
+            },
             {
               "marke": "E. 1.1",
               "tiefe": 2,
@@ -148,6 +187,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesverwaltungsgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird gutgeheissen."
             },
@@ -165,7 +208,11 @@
             },
             {
               "marke": "5.",
-              "text": "Dieses Urteil geht an die Beschwerdeführenden und die Vorinstanz. Der Einzelrichter: Die Gerichtsschreiberin: Sebastian Kempe Joana Maria Mösch Versand:"
+              "text": "Dieses Urteil geht an die Beschwerdeführenden und die Vorinstanz."
+            },
+            {
+              "marke": null,
+              "text": "Der Einzelrichter: Die Gerichtsschreiberin: Sebastian Kempe Joana Maria Mösch Versand:"
             }
           ]
         }
@@ -175,7 +222,7 @@
         "Die Verfügung wird aufgehoben und die Sache zur Abklärung und Neubeurteilung im Sinne der Erwägungen an die Vorinstanz zurückgewiesen.",
         "Es werden keine Verfahrenskosten erhoben.",
         "Es wird keine Parteientschädigung ausgerichtet.",
-        "Dieses Urteil geht an die Beschwerdeführenden und die Vorinstanz.\nDer Einzelrichter:\nDie Gerichtsschreiberin:\nSebastian Kempe\nJoana Maria Mösch\nVersand:"
+        "Dieses Urteil geht an die Beschwerdeführenden und die Vorinstanz."
       ],
       "zitierteNormen": [
         "Art. 102h ASYLG",
@@ -205,10 +252,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bvger.weblaw.ch/cache?id=5b056ff0-b9e3-465d-b05f-7426277840bc&guiLanguage=de",
-      "abgerufen": "2026-06-27",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "6e65edf9405035c89a2c90189d68866827483b3baecc90dba6cdebcd952bf571",
-      "sha": "2c9447814d0d6b0b1f88ba4eef78b44b593bb573b6c2a55cdaf112987c399a5e",
-      "ecli": "ECLI:CH:BVGER:2026:F-3740.2026"
+      "sha": "ec23fac458aab29364b835fed55522394f51e0645a5c5c5abb759d0b93540a4c",
+      "ecli": "ECLI:CH:BVGER:2026:F-3740.2026",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

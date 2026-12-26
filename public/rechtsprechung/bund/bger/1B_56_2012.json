@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/1B_56_2012",
@@ -128,6 +128,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird abgewiesen."
             },
@@ -141,15 +145,19 @@
             },
             {
               "marke": null,
-              "text": "Luzern sowie dem Zwangsmassnahmengericht und dem Obergericht des Kantons Luzern, 2. Abteilung, schriftlich mitgeteilt. Lausanne, 22. Februar 2012 Im Namen der I. öffentlich-rechtlichen Abteilung des Schweizerischen Bundesgerichts Der Präsident: Fonjallaz Der Gerichtsschreiber: Stohner"
+              "text": "Luzern sowie dem Zwangsmassnahmengericht und dem Obergericht des Kantons Luzern, 2. Abteilung, schriftlich mitgeteilt."
+            },
+            {
+              "marke": null,
+              "text": "Lausanne, 22. Februar 2012 Im Namen der I. öffentlich-rechtlichen Abteilung des Schweizerischen Bundesgerichts Der Präsident: Fonjallaz Der Gerichtsschreiber: Stohner"
             }
           ]
         }
       ],
       "dispositivOrders": [
         "Die Beschwerde wird abgewiesen.",
-        "Das Gesuch um unentgeltliche Rechtspflege wird gutgeheissen:\n2.1  Es werden keine Gerichtskosten erhoben.\n2.2  Rechtsanwalt Beat Hess wird zum unentgeltlichen Rechtsbeistand ernannt und für das bundesgerichtliche Verfahren aus der Bundesgerichtskasse mit Fr. 1'500.-- entschädigt.",
-        "Dieses Urteil wird dem Beschwerdeführer, der Staatsanwaltschaft Luzern sowie dem Zwangsmassnahmengericht und dem Obergericht des Kantons Luzern, 2. Abteilung, schriftlich mitgeteilt."
+        "Das Gesuch um unentgeltliche Rechtspflege wird gutgeheissen: 2.1 Es werden keine Gerichtskosten erhoben. 2.2 Rechtsanwalt Beat Hess wird zum unentgeltlichen Rechtsbeistand ernannt und für das bundesgerichtliche Verfahren aus der Bundesgerichtskasse mit Fr. 1'500.-- entschädigt.",
+        "Dieses Urteil wird dem Beschwerdeführer, der Staatsanwaltschaft"
       ],
       "zitierteNormen": [
         "Art. 10 Abs. 2 STGB",
@@ -173,10 +181,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=highlight_simple_query&page=12&from_date=08.02.2012&to_date=27.02.2012&sort=relevance&insertion_date=&top_subcollection_aza=all&query_words=&rank=116&azaclir=aza&highlight_docid=aza%3A%2F%2F22-02-2012-1B_56-2012&number_of_ranks=442",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "fe8862c3bd0eab65d370921ad31c3e796779a9c6eb89089710cd148b7ff4adab",
-      "sha": "4012c16f2794aa89448a8ad5e64c713c790b484006dc820091e76a9cc502e96d",
-      "ecli": "ECLI:CH:BGER:2012:1B_56.2012"
+      "sha": "4e7c8fcd04206a2390db9c07c9df57ff4fc28ae0f9eb4c7c695afd727f721af0",
+      "ecli": "ECLI:CH:BGER:2012:1B_56.2012",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

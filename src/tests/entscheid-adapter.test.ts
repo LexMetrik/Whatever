@@ -351,6 +351,28 @@ describe('mappeEntscheidOCL — #1 Zukunfts-Datum-Wächter', () => {
 });
 
 describe('teileDispositivInline', () => {
+  it('GR: Schlussziffern in Klammern stehen je für sich, auch nach einem Satz ohne Punkt (ZR1 26 170)', () => {
+    const t = '1. Auf die Beschwerde wird nicht eingetreten. 2. Es werden keine Kosten erhoben 3. [Rechtsmittelbelehrung] 4. [Mitteilungen]';
+    expect(teileDispositivInline(t)!.map((b) => `${b.marke} ${b.text}`).join(' ')).toBe(t);
+    expect(teileDispositivInline(t)!.map((b) => b.marke)).toEqual(['1.', '2.', '3.', '4.']);
+  });
+  it.each([
+    ['GR: nach einer Ziffer, die nur aus einer Klammer besteht', '1. Abgewiesen. 2. [Rechtsmittelbelehrung] 3. Mitteilung an: A.', ['1.', '2.', '3.']],
+    ['GR: Klammer mit Leerzeichen', '1. Abgewiesen. 2. [Rechtsmittelbelehrung] 3. [Mitteilung an:]', ['1.', '2.', '3.']],
+    ['FR ohne Punkt vor der Klammer', '1. Le recours est rejeté. 2. Sans frais 3. [Voies de droit] 4. [Communications]', ['1.', '2.', '3.', '4.']],
+    ['Klammer im Satz ist keine Grenze (KESB)', '1. Die Sache wird an die KESB [Region] 2. Abteilung zurückgewiesen. 2. Keine Kosten.', ['1.', '2.']],
+    ['Klammer im Satz ist keine Grenze (FR)', '1. Le recours est renvoyé au tribunal [de la Sarine] 2. Cour. 2. Sans frais.', ['1.', '2.']],
+    ['Klammer im Satz ist keine Grenze (BR)', '1. Nach GOG [BR 173.000] 1. Instanz bleibt zuständig. 2. Keine Kosten.', ['1.', '2.']],
+    ['ZH: verwaister PDF-Strich nach Satzende (PS260110)', '1. Abgewiesen. 2. Mitteilung an die Obergerichtskasse. \uF02D 3. Eine Beschwerde ist möglich.', ['1.', '2.', '3.']],
+    ['PDF-Strich in der Aufzählung ist keine Grenze', '1. Abgewiesen. 2. Mitteilung an \uF02D 3. Kammer, je gegen Empfangsschein.', ['1.', '2.']],
+  ])('%s', (_n, t, marken) => {
+    const r = teileDispositivInline(t)!;
+    expect(r.map((b) => b.marke)).toEqual(marken);
+    expect(r.map((b) => `${b.marke} ${b.text}`).join(' ')).toBe(t);
+  });
+  it('eine einzige Ziffer mit Klammer im Satz wird nicht geteilt', () => {
+    expect(teileDispositivInline('1. Der Entscheid der KESB [Region] 2. Kammer wird aufgehoben.')).toBeNull();
+  });
   it('splittet einzeiligen Blob in aufsteigende Punkte', () => {
     const r = teileDispositivInline('1. Die Beschwerde wird abgewiesen. 2. Es werden keine Kosten erhoben. 3. Mitteilung.')!;
     expect(r.map((b) => b.marke)).toEqual(['1.', '2.', '3.']);

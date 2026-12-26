@@ -1,0 +1,133 @@
+{
+  "erzeugt": "2026-12-26",
+  "eintraege": [
+    {
+      "id": "kanton/GR/gr_gerichte/ZR12026170",
+      "gericht": "gr_gerichte",
+      "gerichtName": "Obergericht GR",
+      "gerichtstyp": "kantonal",
+      "kanton": "GR",
+      "abteilung": "ZR1",
+      "nummer": "ZR1 26 170",
+      "bgeReferenz": null,
+      "zitierung": "Obergericht GR ZR1 26 170 vom 30.10.2026",
+      "datum": "2026-10-30",
+      "sprache": "de",
+      "leitcharakter": "routine",
+      "sachgebiet": "privat",
+      "legalArea": "civil",
+      "rubrum": null,
+      "regeste": null,
+      "regesteAmtlich": false,
+      "abschnitte": [
+        {
+          "typ": "erwaegung",
+          "bloecke": [
+            {
+              "marke": null,
+              "text": "In Erwägung,"
+            },
+            {
+              "marke": null,
+              "text": "– dass A._____ am 28. September 2026 von Dr. med. B._____ für maximal sechs Wochen fürsorgerisch in der Klinik C._____ (Klinik C._____) fürsorgerisch untergebracht wurde,"
+            },
+            {
+              "marke": null,
+              "text": "– dass A._____ (nachstehend Beschwerdeführer) mit Eingabe vom 28. Oktober 2026, eingegangen beim Obergericht des Kantons Graubünden am 29. Oktober 2026 sinngemäss Beschwerde gegen die fürsorgerische Unterbringung erhob,"
+            },
+            {
+              "marke": null,
+              "text": "– dass er dabei geltend machte, die freiwillige Einweisung sei ein Missverständnis, und auf einen Brief der Kindes- und Erwachsenenschutzbehörde Graubünden, Zweigstelle Mittelbünden/Moesa, verwies,"
+            },
+            {
+              "marke": null,
+              "text": "– dass eine von der fürsorgerischen Unterbringung betroffene oder eine ihr nahestehende Person innert zehn Tagen seit Mitteilung des Entscheids Beschwerde beim Obergericht des Kantons Graubünden erheben kann,"
+            },
+            {
+              "marke": null,
+              "text": "– dass aus der von der Klinik beigezogenen Einweisungsverfügung ergibt, dass der Beschwerdeführer am 28. September 2026 über den Grund und den Ort der Einweisung informiert wurde und Stellung nehmen konnte,"
+            },
+            {
+              "marke": null,
+              "text": "– dass die Beschwerde vom 28. Oktober 2026 folglich nicht innert der von Art. 439 Abs. 2 ZGB vorgesehenen Frist von 10 Tagen seit der Anordnung der fürsorgerischen Unterbringung eingereicht wurde,"
+            },
+            {
+              "marke": null,
+              "text": "– dass auf die Beschwerde folglich nicht einzutreten ist,"
+            },
+            {
+              "marke": null,
+              "text": "– dass eine von einer fürsorgerischen Unterbringung betroffene Person indessen die Klinik jederzeit um Entlassung ersuchen kann (Art. 428 Abs. 4 ZGB),"
+            },
+            {
+              "marke": null,
+              "text": "– dass die vorliegende Beschwerde daher zur Prüfung eines allfälligen Entlassungsgesuchs der Klinik C._____ weiterzuleiten ist,"
+            },
+            {
+              "marke": null,
+              "text": "– dass vorliegend aufgrund des geringen Aufwandes keine Kosten erhoben werden,"
+            },
+            {
+              "marke": null,
+              "text": "– dass dieser Entscheid in Anwendung von Art. 38 Abs. 3 GOG in einzelrichterlicher Kompetenz ergeht,"
+            }
+          ]
+        },
+        {
+          "typ": "dispositiv",
+          "bloecke": [
+            {
+              "marke": null,
+              "text": "wird erkannt:"
+            },
+            {
+              "marke": "1.",
+              "text": "Auf die Beschwerde wird nicht eingetreten."
+            },
+            {
+              "marke": "2.",
+              "text": "Die Beschwerde wird der Klinik C._____ zur allfälligen weiteren Behandlung als Entlassungsgesuch weitergeleitet."
+            },
+            {
+              "marke": "3.",
+              "text": "Es werden keine Kosten erhoben"
+            },
+            {
+              "marke": "4.",
+              "text": "[Rechtsmittelbelehrung]"
+            },
+            {
+              "marke": "5.",
+              "text": "[Mitteilungen]"
+            }
+          ]
+        }
+      ],
+      "gliederung": "ungegliedert",
+      "dispositivOrders": [
+        "Auf die Beschwerde wird nicht eingetreten.",
+        "Die Beschwerde wird der Klinik C._____ zur allfälligen weiteren Behandlung als Entlassungsgesuch weitergeleitet.",
+        "Es werden keine Kosten erhoben",
+        "[Rechtsmittelbelehrung]",
+        "[Mitteilungen]"
+      ],
+      "zitierteNormen": [
+        "Art. 38 Abs. 3 GOG",
+        "Art. 428 Abs. 4 ZGB",
+        "Art. 439 Abs. 2 ZGB"
+      ],
+      "normKeys": [
+        "ZGB"
+      ],
+      "zitierteEntscheide": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://entscheidsuche.gr.ch/?dec=c9abcac0c5f54b1aa95a4b34c7a30a57&index=OG&locale=de",
+      "abgerufen": "2026-12-26",
+      "fassungsToken": "2808205ced39d822bfeaf17eb9379656b23c8354814644b249ad1d86e3b47e38",
+      "sha": "05526023aa4b8b5adfad404c280ee0df3ed0786c7e77be2b6a7deaff09e9512c",
+      "ecli": "ECLI:CH:GRG:2026:ZR1.2026.170"
+    }
+  ]
+}

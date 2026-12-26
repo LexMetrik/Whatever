@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-28",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bvger/A_2239_2026",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": "A.",
@@ -45,13 +45,37 @@
             {
               "marke": "C.",
               "tiefe": 1,
-              "text": "Gegen die besagte Verfügung des NDB (nachfolgend: Vorinstanz) liess der Verein «A._______» (nachfolgend: Beschwerdeführerin) mit Schreiben vom 25. März 2026 Beschwerde beim Bundesverwaltungsgericht führen mit dem Hauptantrag auf Aufhebung der Verfügung sowie Auskunftserteilung und z. T. Löschung"
+              "text": "Gegen die besagte Verfügung des NDB (nachfolgend: Vorinstanz) liess der Verein «A._______» (nachfolgend: Beschwerdeführerin) mit Schreiben vom 25. März 2026 Beschwerde beim Bundesverwaltungsgericht führen mit dem Hauptantrag auf Aufhebung der Verfügung sowie Auskunftserteilung und z. T. Löschung von Daten."
+            },
+            {
+              "marke": "D.",
+              "tiefe": 1,
+              "text": "Mit Zwischenverfügung vom 2. April 2026 forderte die Instruktionsrichterin die Beschwerdeführerin unter anderem dazu auf, bis zum 4. Mai 2026 einen Kostenvorschuss von Fr. 2'500.-- zugunsten der Gerichtskasse zu überweisen. Werde der Kostenvorschuss nicht innert der angesetzten Frist bezahlt, werde auf die Beschwerde unter Kostenfolge nicht eingetreten."
+            },
+            {
+              "marke": "E.",
+              "tiefe": 1,
+              "text": "Am 22. Mai 2026 ging der Kostenvorschuss beim Bundesverwaltungsgericht ein."
+            },
+            {
+              "marke": "F.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 2. Juni 2026 teilte die Instruktionsrichterin der Beschwerdeführerin mit, dass die Zahlung des Kostenvorschusses als verspätet erscheine. Sie gewährte der Beschwerdeführerin deshalb die Gelegenheit, bis zum 23. Juni 2026 mit Belegen nachzuweisen, dass der Betrag von Fr. 2'500.-- rechtzeitig zugunsten des Bundesverwaltungsgerichts der Schweizerischen Post übergeben oder einem Post- oder Bankkonto in der Schweiz belastet wurde."
+            },
+            {
+              "marke": "G.",
+              "tiefe": 1,
+              "text": "Die Beschwerdeführerin äusserte sich dazu innert erstreckter Frist mit Schreiben vom 14. August 2026."
             }
           ]
         },
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Das Bundesverwaltungsgericht zieht in Erwägung:"
+            },
             {
               "marke": "E. 1.1",
               "tiefe": 2,
@@ -123,6 +147,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesverwaltungsgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Ein Doppel des Schreibens der Beschwerdeführerin vom 14. August 2026 geht samt Beilagen an die Vorinstanz."
             },
@@ -140,11 +168,19 @@
             },
             {
               "marke": "5.",
-              "text": "Dieses Urteil geht an die Beschwerdeführerin und die Vorinstanz. Für die Rechtsmittelbelehrung wird auf die nächste Seite verwiesen. Die vorsitzende Richterin: Der Gerichtsschreiber: Christine Ackermann Andreas Kunz Rechtsmittelbelehrung: Gegen diesen Entscheid kann innert 30 Tagen nach Eröffnung beim Bundesgericht, 1000"
+              "text": "Dieses Urteil geht an die Beschwerdeführerin und die Vorinstanz. Für die Rechtsmittelbelehrung wird auf die nächste Seite verwiesen."
             },
             {
               "marke": null,
-              "text": "Lausanne 14, Beschwerde in öffentlich-rechtlichen Angelegenheiten geführt werden (Art. 82 ff., 90 ff. und 100 BGG). Die Frist ist gewahrt, wenn die Beschwerde spätestens am letzten Tag der Frist beim Bundesgericht eingereicht oder zu dessen Handen der Schweizerischen Post oder einer schweizerischen diplomatischen oder konsularischen Vertretung übergeben worden ist (Art. 48 Abs. 1 BGG). Die Rechtsschrift hat die Begehren, deren Begründung mit Angabe der Beweismittel und die Unterschrift zu enthalten. Der angefochtene Entscheid und die Beweismittel sind, soweit sie die beschwerdeführende Partei in Händen hat, beizulegen (Art. 42 BGG). Versand: Zustellung erfolgt an: - die Beschwerdeführerin (Gerichtsurkunde) - die Vorinstanz (Ref-Nr. [...]; Einschreiben; samt Beilagen)"
+              "text": "Die vorsitzende Richterin: Der Gerichtsschreiber: Christine Ackermann Andreas Kunz Rechtsmittelbelehrung: Gegen diesen Entscheid kann innert 30 Tagen nach Eröffnung beim Bundesgericht, 1000 Lausanne 14, Beschwerde in öffentlich-rechtlichen Angelegenheiten geführt werden (Art. 82 ff., 90 ff. und 100 BGG). Die Frist ist gewahrt, wenn die Beschwerde spätestens am letzten Tag der Frist beim Bundesgericht eingereicht oder zu dessen Handen der Schweizerischen Post oder einer schweizerischen diplomatischen oder konsularischen Vertretung übergeben worden ist (Art. 48 Abs. 1 BGG). Die Rechtsschrift hat die Begehren, deren Begründung mit Angabe der Beweismittel und die Unterschrift zu enthalten. Der angefochtene Entscheid und die Beweismittel sind, soweit sie die beschwerdeführende Partei in Händen hat, beizulegen (Art. 42 BGG). Versand: Zustellung erfolgt an:"
+            },
+            {
+              "marke": null,
+              "text": "- die Beschwerdeführerin (Gerichtsurkunde)"
+            },
+            {
+              "marke": null,
+              "text": "- die Vorinstanz (Ref-Nr. [...]; Einschreiben; samt Beilagen)"
             }
           ]
         }
@@ -154,7 +190,7 @@
         "Auf die Beschwerde wird nicht eingetreten.",
         "Der Beschwerdeführerin werden Verfahrenskosten von Fr. 300.-- auferlegt. Dieser Betrag wird dem verspätet geleisteten Kostenvorschuss von Fr. 2'500.-- entnommen. Der Restbetrag von Fr. 2'200.-- wird der Beschwerdeführerin nach Eintritt der Rechtskraft dieses Urteils zurückerstattet.",
         "Es wird keine Parteientschädigung zugesprochen.",
-        "Dieses Urteil geht an die Beschwerdeführerin und die Vorinstanz.\nFür die Rechtsmittelbelehrung wird auf die nächste Seite verwiesen.\nDie vorsitzende Richterin:\nDer Gerichtsschreiber:\nChristine Ackermann\nAndreas Kunz\nRechtsmittelbelehrung:\nGegen diesen Entscheid kann innert 30 Tagen nach Eröffnung beim Bundesgericht, 1000 Lausanne 14, Beschwerde in öffentlich-rechtlichen Angelegenheiten geführt werden (Art. 82 ff., 90 ff. und 100 BGG). Die Frist ist gewahrt, wenn die Beschwerde spätestens am letzten Tag der Frist beim Bundesgericht eingereicht oder zu dessen Handen der Schweizerischen Post oder einer schweizerischen diplomatischen oder konsularischen Vertretung übergeben worden ist (Art. 48 Abs. 1 BGG). Die Rechtsschrift hat die Begehren, deren Begründung mit Angabe der Beweismittel und die Unterschrift zu enthalten. Der angefochtene Entscheid und die Beweismittel sind, soweit sie die beschwerdeführende Partei in Händen hat, beizulegen (Art. 42 BGG).\nVersand:\nZustellung erfolgt an:\n- die Beschwerdeführerin (Gerichtsurkunde)\n- die Vorinstanz (Ref-Nr. [...]; Einschreiben; samt Beilagen)"
+        "Dieses Urteil geht an die Beschwerdeführerin und die Vorinstanz. Für die Rechtsmittelbelehrung wird auf die nächste Seite verwiesen."
       ],
       "zitierteNormen": [
         "Art. 24 Abs. 1 VWVG",
@@ -189,10 +225,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bvger.weblaw.ch/cache?id=474e4f46-5415-416c-9c73-c6e9876783e3&guiLanguage=de",
-      "abgerufen": "2026-09-28",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "16328bc356a12d575ceb98217e2d75ab69d1bf2da5accf142bc3d2970b3c0d27",
-      "sha": "169be9843793558d8316a2121a2f85d0847dd3e8dfb87ed81eb5980466665400",
-      "ecli": "ECLI:CH:BVGER:2026:A-2239.2026"
+      "sha": "2dec1250cc01aaf3f55164a8eb0c8e9478f67e5d3c55f57d0681afd183e24ea9",
+      "ecli": "ECLI:CH:BVGER:2026:A-2239.2026",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

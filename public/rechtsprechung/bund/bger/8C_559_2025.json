@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/8C_559_2025",
@@ -130,6 +130,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird abgewiesen."
             },
@@ -147,7 +151,23 @@
             },
             {
               "marke": null,
-              "text": "Luzern, 12. Juni 2026\n\nIm Namen der IV. öffentlich-rechtlichen Abteilung\n\ndes Schweizerischen Bundesgerichts\n\nDie Präsidentin: Viscione\n\nDer Gerichtsschreiber: Hochuli"
+              "text": "Luzern, 12. Juni 2026"
+            },
+            {
+              "marke": null,
+              "text": "Im Namen der IV. öffentlich-rechtlichen Abteilung"
+            },
+            {
+              "marke": null,
+              "text": "des Schweizerischen Bundesgerichts"
+            },
+            {
+              "marke": null,
+              "text": "Die Präsidentin: Viscione"
+            },
+            {
+              "marke": null,
+              "text": "Der Gerichtsschreiber: Hochuli"
             }
           ]
         }
@@ -156,7 +176,7 @@
         "Die Beschwerde wird abgewiesen.",
         "Die Gerichtskosten von Fr. 800.- werden der Beschwerdeführerin auferlegt.",
         "Die Beschwerdeführerin hat die Beschwerdegegnerin für das bundesgerichtliche Verfahren mit Fr. 3'000.- zu entschädigen.",
-        "Dieses Urteil wird den Parteien, dem Sozialversicherungsgericht des Kantons Zürich und dem Bundesamt für Sozialversicherungen schriftlich mitgeteilt.\n\nLuzern, 12. Juni 2026"
+        "Dieses Urteil wird den Parteien, dem Sozialversicherungsgericht des Kantons Zürich und dem Bundesamt für Sozialversicherungen schriftlich mitgeteilt."
       ],
       "zitierteNormen": [
         "Art. 105 Abs. 1 BGG",
@@ -190,10 +210,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://12-06-2026-8C_559-2025&lang=de&type=show_document",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "f4387fe77f59e5e46227aee6f1dac900c21300d1f80dd297e83dbbd09d3dccb1",
-      "sha": "ac6088142e9a788946d1ac79aaacf988aa4227db058f5d98a53c67ce77e9c92d",
-      "ecli": "ECLI:CH:BGER:2026:8C_559.2025"
+      "sha": "572467394bbea6366abac0938f8c403d5d8e8b9b9e479c59c8abb5152390e041",
+      "ecli": "ECLI:CH:BGER:2026:8C_559.2025",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

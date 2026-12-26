@@ -224,9 +224,9 @@ describe('E4-B01 Nachzug · Strahl = Liste bei gespeicherter Kantonwahl', () => 
     });
   }
 
-  it('OR + ZH schneidet nichts (ZH fehlt in OR) — gleich viel wie ohne Kantonwahl', () => {
+  it('OR + SG schneidet nichts (SG fehlt in OR) — gleich viel wie ohne Kantonwahl', () => {
     const s = shard('OR');
-    const mit = histogrammAusShard(s, BEDIENBARE_KLASSEN, ['ZH']);
+    const mit = histogrammAusShard(s, BEDIENBARE_KLASSEN, ['SG']);
     const ohne = histogrammAusShard(s, BEDIENBARE_KLASSEN, []);
     expect(mit).toEqual(ohne);
   });

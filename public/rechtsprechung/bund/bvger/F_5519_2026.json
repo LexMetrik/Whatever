@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-25",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bvger/F_5519_2026",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": "A.",
@@ -65,13 +65,42 @@
             {
               "marke": "B.c",
               "tiefe": 2,
-              "text": "Mit Entscheid 26 302 / 303 vom 22. Juni 2026 verfügte das ZMG unter anderem die umgehende Haftentlassung des Beschwerdeführers. B"
+              "text": "Mit Entscheid 26 302 / 303 vom 22. Juni 2026 verfügte das ZMG unter anderem die umgehende Haftentlassung des Beschwerdeführers."
+            },
+            {
+              "marke": "B.d",
+              "tiefe": 2,
+              "text": "Am 8. Juli 2026 reichte der Beschwerdeführer, vertreten durch die rubrizierte Rechtsvertretung, eine zusätzliche Eingabe mit neuen Behauptungen bei der Vorinstanz ein."
+            },
+            {
+              "marke": "B.e",
+              "tiefe": 2,
+              "text": "Am 14. Juli 2026 entschied die Vorinstanz in einer in italienischer Sprache verfassten Verfügung, auf das Wiedererwägungsgesuch nicht einzutreten und die Verfahrenskosten in Höhe von Fr. 600.- dem Beschwerdeführer aufzuerlegen. Im Übrigen entzog sie einer allfälligen Beschwerde die aufschiebende Wirkung."
+            },
+            {
+              "marke": "C.",
+              "tiefe": 1,
+              "text": ""
+            },
+            {
+              "marke": "C.a",
+              "tiefe": 2,
+              "text": "Mit seiner am 10. August 2026 in deutscher Sprache verfassten Eingabe erhob der Beschwerdeführer Beschwerde gegen diesen Entscheid beim Bundesverwaltungsgericht (nachfolgend: BVGer oder Gericht) und beantragte, die angefochtene Verfügung sei aufzuheben und die Vorin-stanz sei anzuweisen, auf das Asylgesuch einzutreten. Eventualiter sei die Sache zur Neubeurteilung an die Vorinstanz zurückzuweisen. In verfahrensrechtlicher Hinsicht beantragte er die Erteilung der aufschiebenden Wirkung und eines superprovisorischen Vollzugsstopps sowie die Gewährung der unentgeltlichen Rechtspflege."
+            },
+            {
+              "marke": "C.b",
+              "tiefe": 2,
+              "text": "Am 11. August 2026 verfügte der Instruktionsrichter einen superprovisorischen Vollzugsstopp."
             }
           ]
         },
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Das Bundesverwaltungsgericht zieht in Erwägung:"
+            },
             {
               "marke": "E. 1.1",
               "tiefe": 2,
@@ -183,6 +212,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesverwaltungsgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird gutgeheissen."
             },
@@ -200,7 +233,11 @@
             },
             {
               "marke": "5.",
-              "text": "Dieses Urteil geht an den Beschwerdeführer, die Vorinstanz und an das kantonale Migrationsamt. Der Einzelrichter: Der Gerichtsschreiber: Gregor Chatton Matthew Pydar Versand:"
+              "text": "Dieses Urteil geht an den Beschwerdeführer, die Vorinstanz und an das kantonale Migrationsamt."
+            },
+            {
+              "marke": null,
+              "text": "Der Einzelrichter: Der Gerichtsschreiber: Gregor Chatton Matthew Pydar Versand:"
             }
           ]
         }
@@ -210,7 +247,7 @@
         "Die angefochtene Verfügung vom 14. Juli 2026 wird aufgehoben und die Sache im Sinne der Erwägungen zu neuer Prüfung und zu neuem Entscheid an die Vorinstanz zurückgewiesen.",
         "Es werden keine Verfahrenskosten erhoben.",
         "Es wird keine Parteientschädigung zugesprochen.",
-        "Dieses Urteil geht an den Beschwerdeführer, die Vorinstanz und an das kantonale Migrationsamt.\nDer Einzelrichter:\nDer Gerichtsschreiber:\nGregor Chatton\nMatthew Pydar\nVersand:"
+        "Dieses Urteil geht an den Beschwerdeführer, die Vorinstanz und an das kantonale Migrationsamt."
       ],
       "zitierteNormen": [
         "Art. 105 ASYLG",
@@ -245,10 +282,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bvger.weblaw.ch/cache?id=022fedf1-b0e7-454d-910e-df6f5eb8472b&guiLanguage=de",
-      "abgerufen": "2026-09-25",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "47ccb0b21c80670d439d5369a9d9e2644ad66cbd05179ec9707a32de315eb2e0",
-      "sha": "8df9962b81a8931c7a2e492c4c06879f82b714de886276cc7f6fe4bdced92da9",
-      "ecli": "ECLI:CH:BVGER:2026:F-5519.2026"
+      "sha": "080d77430406253845d15560265016bee9ec28563932ad1adcaba1af2a63be03",
+      "ecli": "ECLI:CH:BVGER:2026:F-5519.2026",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

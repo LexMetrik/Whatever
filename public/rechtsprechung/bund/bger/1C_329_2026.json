@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/1C_329_2026",
@@ -74,6 +74,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt der Präsident:"
+            },
+            {
               "marke": "1.",
               "text": "Auf die Beschwerde wird nicht eingetreten."
             },
@@ -87,7 +91,23 @@
             },
             {
               "marke": null,
-              "text": "Lausanne, 12. Juni 2026\n\nIm Namen der I. öffentlich-rechtlichen Abteilung\n\ndes Schweizerischen Bundesgerichts\n\nDer Präsident: Haag\n\nDer Gerichtsschreiber: Baur"
+              "text": "Lausanne, 12. Juni 2026"
+            },
+            {
+              "marke": null,
+              "text": "Im Namen der I. öffentlich-rechtlichen Abteilung"
+            },
+            {
+              "marke": null,
+              "text": "des Schweizerischen Bundesgerichts"
+            },
+            {
+              "marke": null,
+              "text": "Der Präsident: Haag"
+            },
+            {
+              "marke": null,
+              "text": "Der Gerichtsschreiber: Baur"
             }
           ]
         }
@@ -125,10 +145,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://12-06-2026-1C_329-2026&lang=de&type=show_document",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "80dc208520f32d93613e32973b2e1385dca5f3beeb2849284ce821a680328f5f",
-      "sha": "29444adac3bc96b38695133d7b89fd56f615a2f48d4644bebbf0e6d88419f251",
-      "ecli": "ECLI:CH:BGER:2026:1C_329.2026"
+      "sha": "a2785359c99d50b87f7356f69a46a3a4c700111c6ad30641147f70dcaeb23c23",
+      "ecli": "ECLI:CH:BGER:2026:1C_329.2026",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

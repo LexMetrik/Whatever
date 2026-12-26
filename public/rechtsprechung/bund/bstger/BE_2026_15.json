@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-28",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bstger/BE_2026_15",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": "A.",
@@ -40,13 +40,22 @@
             {
               "marke": "B.",
               "tiefe": 1,
-              "text": "Mit Gesuch vom 8. Juli 2026 an die Beschwerdekammer des Bundesstrafgerichts beantragt die ESBK (act. 1): 1. Die Gesuchstellerin sei zu ermächtigen, den folgenden, am 3./4. Juli 2026 durch die Kantonspolizei Zürich bei A. sichergestellten Gegensta"
+              "text": "Mit Gesuch vom 8. Juli 2026 an die Beschwerdekammer des Bundesstrafgerichts beantragt die ESBK (act. 1): 1. Die Gesuchstellerin sei zu ermächtigen, den folgenden, am 3./4. Juli 2026 durch die Kantonspolizei Zürich bei A. sichergestellten Gegenstand, zu entsiegeln und zu durchsuchen: - Mobiltelefon «iPhone Air», Asservaten-Nr. U64336 / pol. Asservaten-Nr. A021374469, Siegel-Nr. 028894. Die Gesuchstellerin sei des Weiteren zu ermächtigen, die von der Kantonspolizei Zürich erstellte forensische Kopie der gesicherten Daten des Mobiltelefons U64336, pol. Asservaten-Nr. A021383711, Siegel-Nr. 028893, zu durchsuchen. 2. Die Verfahrenskosten sind zur Hauptsache zu schlagen."
+            },
+            {
+              "marke": "C.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 16. Juli 2026 teilte A., vertreten durch Rechtsanwalt Chrisoph Zobl, mit, auf das Einreichen einer Gesuchsantwort zu verzichten (act. 3), was der ESBK mit vorliegendem Beschluss zur Kenntnis gebracht wird. Auf die Ausführungen der Parteien und die eingereichten Akten wird, soweit erforderlich, in den nachfolgenden Erwägungen Bezug genommen."
             }
           ]
         },
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Die Beschwerdekammer zieht in Erwägung:"
+            },
             {
               "marke": "E. 1.1",
               "tiefe": 2,
@@ -70,12 +79,12 @@
             {
               "marke": "E. 2.3",
               "tiefe": 2,
-              "text": "Nach dem Gesagten ist auf das Entsiegelungsgesuch nicht einzutreten (vgl. hierzu das Urteil des Bundesgerichts 1B_464/2019 vom 17. März 2020). Die\n\nBE.2026.15"
+              "text": "Nach dem Gesagten ist auf das Entsiegelungsgesuch nicht einzutreten (vgl. hierzu das Urteil des Bundesgerichts 1B_464/2019 vom 17. März 2020). Die Gesuchstellerin kann ohne Weiteres die Durchsuchung, Triage und allfällige Beschlagnahme der sichergestellten Daten vornehmen."
             },
             {
-              "marke": "E. 4",
+              "marke": "E. 3",
               "tiefe": 1,
-              "text": "Gesuchstellerin kann ohne Weiteres die Durchsuchung, Triage und allfällige Beschlagnahme der sichergestellten Daten vornehmen.\n\n3. Die Verfahrenskosten bleiben bei der Hauptsache (vgl. TPF 2024 187 E. 2.9), d.h. im Verwaltungsstrafverfahren Nr. 521-2023/100 der Gesuchstellerin. Die Gerichtsgebühr ist auf Fr. 300.– festzusetzen (vgl. Art. 73 Abs. 2 und 3 StBOG).\n\nBE.2026.15"
+              "text": "Die Verfahrenskosten bleiben bei der Hauptsache (vgl. TPF 2024 187 E. 2.9), d.h. im Verwaltungsstrafverfahren Nr. 521-2023/100 der Gesuchstellerin. Die Gerichtsgebühr ist auf Fr. 300.– festzusetzen (vgl. Art. 73 Abs. 2 und 3 StBOG)."
             }
           ]
         },
@@ -83,23 +92,51 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt die Beschwerdekammer:"
+            },
+            {
               "marke": "1.",
-              "text": "Auf das Entsiegelungsgesuch wird nicht eingetreten. Das Mobiltelefon des Ge- suchsgegners und die von der Kantonspolizei Zürich erstellte forensische Kopie der gesicherten Daten des Mobiltelefons des Gesuchsgegners werden zur Durch- suchung und weiteren Verwendung nach Eintritt der Rechtskraft des vorliegenden Beschlusses bei der Gesuchstellerin belassen."
+              "text": "Auf das Entsiegelungsgesuch wird nicht eingetreten. Das Mobiltelefon des Gesuchsgegners und die von der Kantonspolizei Zürich erstellte forensische Kopie der gesicherten Daten des Mobiltelefons des Gesuchsgegners werden zur Durchsuchung und weiteren Verwendung nach Eintritt der Rechtskraft des vorliegenden Beschlusses bei der Gesuchstellerin belassen."
             },
             {
               "marke": "2.",
-              "text": "Die Verfahrenskosten bleiben bei der Hauptsache. Die Gerichtsgebühr wird auf Fr. 300.– festgesetzt. Bellinzona, 12. August 2026"
+              "text": "Die Verfahrenskosten bleiben bei der Hauptsache. Die Gerichtsgebühr wird auf Fr. 300.– festgesetzt."
             },
             {
               "marke": null,
-              "text": "Im Namen der Beschwerdekammer des Bundesstrafgerichts Die Vizepräsidentin: Der Gerichtsschreiber: Zustellung an - Eidgenössische Spielbankenkommission - Rechtsanwalt Christoph Zobl Rechtsmittelbelehrung Gegen Entscheide der Beschwerdekammer über Zwangsmassnahmen kann innert 30 Tagen nach der Eröffnung der vollständigen Ausfertigung beim Bundesgericht Beschwerde geführt werden (Art. 79 und 100 Abs. 1 des Bundesgesetzes über das Bundesgericht vom 17. Juni 2005; BGG). Eingaben müssen spätestens am letzten Tag der Frist beim Bundesgericht eingereicht oder zu dessen Handen der Schweizerischen Post oder einer schweizerischen diplomatischen oder konsularischen Vertretung übergeben werden (Art. 48 Abs. 1 BGG). Im Falle der elektronischen Einreichung ist für die Wahrung einer Frist der Zeitpunkt massgebend, in dem die Quittung ausgestellt wird, die bestätigt, dass alle Schritte abgeschlossen sind, die auf der Seite der Partei für die Übermittlung notwendig sind (Art. 48 Abs. 2 BGG). Das Verfahren richtet sich nach den Artikeln 90 ff. BGG. Eine Beschwerde hemmt den Vollzug des angefochtenen Entscheides nur, wenn der Instruktionsrichter oder die Instruktionsrichterin es anordnet (Art. 103 BGG)."
+              "text": "Bellinzona, 12. August 2026"
+            },
+            {
+              "marke": null,
+              "text": "Im Namen der Beschwerdekammer des Bundesstrafgerichts"
+            },
+            {
+              "marke": null,
+              "text": "Die Vizepräsidentin:"
+            },
+            {
+              "marke": null,
+              "text": "Der Gerichtsschreiber:"
+            },
+            {
+              "marke": null,
+              "text": "Zustellung an"
+            },
+            {
+              "marke": null,
+              "text": "- Eidgenössische Spielbankenkommission - Rechtsanwalt Christoph Zobl"
+            },
+            {
+              "marke": null,
+              "text": "Rechtsmittelbelehrung Gegen Entscheide der Beschwerdekammer über Zwangsmassnahmen kann innert 30 Tagen nach der Eröffnung der vollständigen Ausfertigung beim Bundesgericht Beschwerde geführt werden (Art. 79 und 100 Abs. 1 des Bundesgesetzes über das Bundesgericht vom 17. Juni 2005; BGG). Eingaben müssen spätestens am letzten Tag der Frist beim Bundesgericht eingereicht oder zu dessen Handen der Schweizerischen Post oder einer schweizerischen diplomatischen oder konsularischen Vertretung übergeben werden (Art. 48 Abs. 1 BGG). Im Falle der elektronischen Einreichung ist für die Wahrung einer Frist der Zeitpunkt massgebend, in dem die Quittung ausgestellt wird, die bestätigt, dass alle Schritte abgeschlossen sind, die auf der Seite der Partei für die Übermittlung notwendig sind (Art. 48 Abs. 2 BGG). Das Verfahren richtet sich nach den Artikeln 90 ff. BGG. Eine Beschwerde hemmt den Vollzug des angefochtenen Entscheides nur, wenn der Instruktionsrichter oder die Instruktionsrichterin es anordnet (Art. 103 BGG)."
             }
           ]
         }
       ],
       "dispositivOrders": [
-        "Auf das Entsiegelungsgesuch wird nicht eingetreten. Das Mobiltelefon des Ge-\nsuchsgegners und die von der Kantonspolizei Zürich erstellte forensische Kopie\nder gesicherten Daten des Mobiltelefons des Gesuchsgegners werden zur Durch-\nsuchung und weiteren Verwendung nach Eintritt der Rechtskraft des vorliegenden\nBeschlusses bei der Gesuchstellerin belassen.",
-        "Die Verfahrenskosten bleiben bei der Hauptsache. Die Gerichtsgebühr wird auf\nFr. 300.– festgesetzt."
+        "Auf das Entsiegelungsgesuch wird nicht eingetreten. Das Mobiltelefon des Gesuchsgegners und die von der Kantonspolizei Zürich erstellte forensische Kopie der gesicherten Daten des Mobiltelefons des Gesuchsgegners werden zur Durchsuchung und weiteren Verwendung nach Eintritt der Rechtskraft des vorliegenden Beschlusses bei der Gesuchstellerin belassen.",
+        "Die Verfahrenskosten bleiben bei der Hauptsache. Die Gerichtsgebühr wird auf Fr. 300.– festgesetzt."
       ],
       "zitierteNormen": [
         "Art. 103 BGG",
@@ -127,10 +164,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bstger.weblaw.ch/api/getDocumentContent/06c9be0c-a38a-3b0f-a147-ddc6099ede1c",
-      "abgerufen": "2026-09-28",
-      "fassungsToken": "a5c59dfdcb56d660e26ab4eeb115e3956118ef03584a5c5f54d451abb53cd6ca",
-      "sha": "6801fa39b8a404ff0a93bc632a0927d86ceb7fcc8a646870ba35eda60a2cd7fa",
-      "ecli": "ECLI:CH:BSTGER:2026:BE.2026.15"
+      "abgerufen": "2026-12-26",
+      "fassungsToken": "3f166c6e5a4d6146b2fa7788b3ca3810341d86dd048a26457ea3cd32fc7731c7",
+      "sha": "50e1131195990eca4b19d39932b8d39c1344f65097a17cb8ea77393c999ac1a1",
+      "ecli": "ECLI:CH:BSTGER:2026:BE.2026.15",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

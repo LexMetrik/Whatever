@@ -1,8 +1,9 @@
 {
-"erzeugt":"2026-10-04",
+"erzeugt":"2026-12-26",
 "erlass":"VVG",
 "erlassEbene":"bund",
 "dokumente":{
+"ag_gerichte_HOR_2024_19":{"zitierung":"Handelsgericht AG HOR.2024.19 vom 02.12.2025","regesteKurz":null,"datum":"2025-12-02","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"AG","gericht":"ag_gerichte","status":"kantonal"}},
 "bge_146_III_14":{"zitierung":"BGE 146 III 14","regesteKurz":"Art. 60 Abs. 1 OR; Art. 127 i.V.m. Art. 130 Abs. 1 OR; Schadenersatzansprüche der Erben eines Asbestopfers; Beginn der absoluten Verjährung vertraglicher und ausservertraglicher Ansprüche. Keine Änderung der Rechtsprechung nach dem Urteil…","datum":"2019-11-06","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bge","status":"bge"}},
 "bge_146_III_25__voll":{"zitierung":"Urteil 4A_554/2013 (nicht publ. in BGE 146 III 25)","regesteKurz":null,"datum":"2019-11-06","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bger","status":"bger"},"unpubliziert":{"bge":"146 III 25","urteil":"4A_554/2013"}},
 "bge_146_III_339":{"zitierung":"BGE 146 III 339","regesteKurz":"VVG; Kollektivkrankentaggeldversicherung. Abgrenzung zwischen einer Summen- und einer Schadensversicherung. In casu fällt die abgeschlossene Versicherung in die zweite Kategorie (E. 5.1, 5.2.3 und 5.2.4). Regeste LCA; assurance collective…","datum":"2020-07-14","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bge","status":"bge"}},
@@ -73,7 +74,7 @@
 "41":[{"key":"bs_sozialversicherungsgericht_ZV.2023.6","gewicht":null},{"key":"bs_sozialversicherungsgericht_ZV.2022.2","gewicht":null},{"key":"bs_sozialversicherungsgericht_ZV.2022.1","gewicht":null},{"key":"bs_appellationsgericht_BEZ.2022.64","gewicht":null},{"key":"bs_sozialversicherungsgericht_ZV.2021.7","gewicht":null}],
 "45":[{"key":"bs_sozialversicherungsgericht_ZV.2020.18-20241219","gewicht":null},{"key":"bs_sozialversicherungsgericht_BV.2023.2","gewicht":null},{"key":"bs_sozialversicherungsgericht_ZV.2020.18","gewicht":null}],
 "46":[{"key":"bge_149_III_242","gewicht":0},{"key":"bge_147_III_78","gewicht":1},{"key":"bge_146_III_14","gewicht":0},{"key":"bge_151_III_591__voll","gewicht":0,"erwaegungen":["E. 3.2"]},{"key":"bge_146_III_25__voll","gewicht":1,"erwaegungen":["E. 5"]},{"key":"bs_sozialversicherungsgericht_ZV.2025.3","gewicht":null},{"key":"bs_sozialversicherungsgericht_ZV.2024.6","gewicht":null},{"key":"bs_sozialversicherungsgericht_ZV.2024.1","gewicht":null},{"key":"bs_sozialversicherungsgericht_BV.2020.5","gewicht":null}],
-"60":[{"key":"bge_151_III_35","gewicht":0},{"key":"bge_151_III_348__voll","gewicht":0,"erwaegungen":["E. 3.7"]}],
+"60":[{"key":"bge_151_III_35","gewicht":0},{"key":"bge_151_III_348__voll","gewicht":0,"erwaegungen":["E. 3.7"]},{"key":"ag_gerichte_HOR_2024_19","gewicht":null}],
 "61":[{"key":"bs_sozialversicherungsgericht_ZV.2020.18-20241219","gewicht":null}],
 "72":[{"key":"bge_146_III_339","gewicht":0},{"key":"bge_146_III_362__voll","gewicht":0}],
 "73":[{"key":"gr_gerichte_ZR12024196","gewicht":null},{"key":"bs_sozialversicherungsgericht_ZV.2023.8","gewicht":null},{"key":"bs_sozialversicherungsgericht_ZV.2023.2","gewicht":null}],
@@ -111,7 +112,7 @@
 "41":{"kantonal":5},
 "45":{"kantonal":3},
 "46":{"bge":3,"bger":2,"kantonal":4},
-"60":{"bge":1,"bger":1},
+"60":{"bge":1,"bger":1,"kantonal":1},
 "61":{"kantonal":1},
 "72":{"bge":1,"bger":1},
 "73":{"kantonal":3},

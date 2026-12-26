@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/1B_278_2022",
@@ -118,6 +118,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird abgewiesen, soweit darauf einzutreten ist."
             },
@@ -138,7 +142,7 @@
       ],
       "dispositivOrders": [
         "Die Beschwerde wird abgewiesen, soweit darauf einzutreten ist.",
-        "Das Gesuch um unentgeltliche Rechtspflege wird gutgeheissen und es wird dem Beschwerdeführer Rechtsanwalt Willy Bolliger als unentgeltlicher Rechtsbeistand beigegeben.\n2.1.\nEs werden keine Gerichtskosten erhoben.\n2.2.\nRechtsanwalt Willy Bolliger wird aus der Gerichtskasse mit Fr. 1'500.-- entschädigt.",
+        "Das Gesuch um unentgeltliche Rechtspflege wird gutgeheissen und es wird dem Beschwerdeführer Rechtsanwalt Willy Bolliger als unentgeltlicher Rechtsbeistand beigegeben. 2.1. Es werden keine Gerichtskosten erhoben. 2.2. Rechtsanwalt Willy Bolliger wird aus der Gerichtskasse mit Fr. 1'500.-- entschädigt.",
         "Dieses Urteil wird dem Beschwerdeführer, der Staatsanwaltschaft Muri-Bremgarten, dem Zwangsmassnahmengericht des Kantons Aargau und dem Obergericht des Kantons Aargau, Beschwerdekammer in Strafsachen, schriftlich mitgeteilt."
       ],
       "zitierteNormen": [
@@ -162,10 +166,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=highlight_simple_query&page=7&from_date=18.06.2022&to_date=21.06.2022&sort=relevance&insertion_date=&top_subcollection_aza=all&query_words=&rank=61&azaclir=aza&highlight_docid=aza%3A%2F%2F20-06-2022-1B_278-2022&number_of_ranks=64",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "381e060d2406bdfb7cd2490c9853dc47f7ff1445660a688e65ccfaf5af756069",
-      "sha": "48b77209aa57cf66c6dd56d25bdd870f4d74d2e45131d20afe84ce84ebece5e5",
-      "ecli": "ECLI:CH:BGER:2022:1B_278.2022"
+      "sha": "fed6bff139906b299ae1b8c1f7d2d8797e30ccf858534615daffc4c2493c5a06",
+      "ecli": "ECLI:CH:BGER:2022:1B_278.2022",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

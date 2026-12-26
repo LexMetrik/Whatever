@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-27",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bvger/F_4218_2026",
@@ -7,7 +7,7 @@
       "gerichtName": "Bundesverwaltungsgericht",
       "gerichtstyp": "bundesverwaltungsgericht",
       "kanton": "CH",
-      "abteilung": "Abteilung V (Asylrecht)",
+      "abteilung": "Abteilung VI (Ausländer- und Bürgerrecht)",
       "nummer": "F-4218/2026",
       "bgeReferenz": null,
       "zitierung": "BVGer F-4218/2026 vom 19. Juni 2026",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": "A.",
@@ -83,55 +83,114 @@
           "typ": "erwaegung",
           "bloecke": [
             {
-              "marke": "E. 4.1",
-              "tiefe": 2,
-              "text": "Il ricorrente intende appellarsi alla sua presunta minore età al momento del deposito della domanda di asilo in Svizzera. Quale minorenne si considera un cittadino di uno Stato terzo di età inferiore ai 18 anni (art. 2 lett. i RD III; art. 1a lett. d dell'Ordinanza 1 sull'asilo dell'11 agosto 1999 [OAsi 1, RS 142.311]). I minorenni non accompagnati sono esclusi dalla procedura di ripresa in carico (cfr. art. 8 para. 4 RD III; Filzwieser/Sprung, Dublin-III-VO, Vienna 2014, cap. 15 e seg. ad Art. 8). Nel caso di una minore età del ricorrente sussisterebbe dunque una competenza della Svizzera anziché della Croazia per una ripresa in carico (cfr. sentenza del Tribunale F-7749/2024 dell'8 gennaio 2025 consid. 3.3)."
+              "marke": null,
+              "text": "1."
             },
             {
-              "marke": "E. 4.2",
-              "tiefe": 2,
-              "text": "L'onere della prova spetta al ricorrente, per cui la minore età nell'ambito di una procedura d'asilo va come minimo resa credibile (cfr. DTAF 2018 VI/3 consid. 4.2.3)."
+              "marke": null,
+              "text": "1.1 La procedura è disciplinata dalla PA, dalla LTAF e dalla LTF, nella misura in cui la LAsi non disponga altrimenti (art. 37 LTAF e art. 6 LAsi [RS 142.31])."
             },
             {
-              "marke": "E. 4.3",
-              "tiefe": 2,
-              "text": "Dall'esame della fattispecie è risultato tuttavia che il ricorrente fosse con molta probabilità maggiorenne al momento del deposito della domanda d'asilo, per cui i dati da egli forniti in merito alla sua biografia ed i mezzi di prova raccolti dinanzi l'autorità inferiore non rendono possibile ribaltare tale giudizio (vedi sopra consid. 3.2 e seguenti). Il ricorrente non è dunque stato in grado di rendere credibile la sua minore età. Poiché è stato costatato che il ricorrente al momento del deposito della sua domanda d'asilo in Svizzera era con elevatissima probabilità maggiorenne, egli non è escluso a priori da una procedura di ripresa a carico."
+              "marke": null,
+              "text": "1.2 Il ricorrente domanda l'annullamento della decisione dell'autorità inferiore e la rettifica dell'iscrizione nel SIMIC. Il ricorso è pertanto diretto sia contro la decisione di non entrata nel merito ai sensi dell'art. 31a cpv. 1 lett. b LAsi, sia contro l'iscrizione nel SIMIC concernente la sua data di nascita. Il procedimento di ricorso relativo alla rettifica dei dati SIMIC è trattato separatamente dal presente procedimento in materia di asilo con il numero F-4243/2026, e saranno emanate due decisioni separate. La determinazione della data di nascita del ricorrente - cifra 5 della decisione impugnata - non costituisce pertanto oggetto del presente procedimento."
             },
             {
-              "marke": "E. 5.1",
-              "tiefe": 2,
-              "text": "La SEM ha dedotto correttamente che di principio la competenza per il completamento della procedura così come per un eventuale trattamento materiale dell'asilo appartiene alla Croazia giusta l'art. 18 para. 1 lett. b RD III. Avendo tale Paese accettato la ripresa in carico, e non essendo necessario un esame di fondo dei criteri secondo il capo III del RD III, essa è di principio competente (cfr. DTAF 2017 VI/5 consid. 6.2 e 8.2.1; mutatis mutandis sentenza del Tribunale F-7613/2024 del 3 febbraio 2010 consid. 5.10)."
+              "marke": null,
+              "text": "1.3 Il ricorso è ammissibile (art. 105 LAsi; art. 31 segg. LTAF). Gli altri requisiti per la valutazione della causa (legittimazione [art. 48 cpv. 1 PA], termine [art. 108 cpv. 3 LAsi, art. 50 cpv. 1 PA] e forma [art. 52 cpv. 1 PA]) sono soddisfatti. Occorre entrare nel merito del ricorso. Il Tribunale decide in via definitiva in merito (art. 83 lett. d n. 1 LTF)."
             },
             {
-              "marke": "E. 5.2",
-              "tiefe": 2,
-              "text": "Di seguito l'autorità inferiore ha dedotto correttamente che il sistema d'asilo croato non è soggetto a carenze sistemiche per le quali la competenza giusta l'art. 3 para. 2 RD III debba essere trasferita alla Svizzera (cfr. la sentenza di riferimento del TAF E-1488/2020 del 22 marzo 2023 consid. 9.4 e 9.5; successivamente confermata in ripetute occasioni, a titolo esemplificativo cfr. le sentenze del TAF F-3057/2026 del 4 maggio 2026 consid. 3.1; F-2805/2026 del 30 aprile 2026 consid. 3.1) e che nel caso presente non sussistono motivi di diritto internazionale per cui la Svizzera sia costretta ad applicare la clausola di sovranità giusta l'art. 17 para. 1 RD III. Inoltre, l'autorità inferiore ha deciso di non entrare nel merito della domanda d'asilo in ottemperanza del suo margine d'apprezzamento garantito dall'art. 17 para. 1 RD III e l'art. 29a cpv. 3 OAsi 1, la cui applicazione risulta nel presente caso priva di violazioni di diritto. Di conseguenza l'autorità inferiore ha correttamente stabilito di non entrare nel merito della domanda d'asilo del ricorrente in base all'art. 31a cpv. 1 lett. b LAsi e, in applicazione dell'art. 44 Lasi, ne ha disposto l'allontanamento verso la Croazia. Per ulteriori dettagli si fa riferimento alle motivazioni addotte dall'autorità inferiore."
+              "marke": null,
+              "text": "2."
             },
             {
-              "marke": "E. 5.3",
-              "tiefe": 2,
-              "text": "Tale giudizio non permette di essere ribaltato dalle allegazioni ricorsuali. Infatti, le dichiarazioni secondo cui il ricorrente possa rischiare un trattamento contrario all'art. 3 CEDU non risultano supportate da alcun mezzo di prova che possa effettivamente accertarne la veridicità. Inoltre, va rammentato che la Croazia è uno stato di diritto con un sistema giudiziario funzionante. Qualora il ricorrente lo riterrà opportuno, egli potrà adire alle vie di diritto necessarie per far valere i propri diritti, se dovesse incombere in una loro violazione nell'ambito del sistema d'accoglienza croato (cfr. ex multis sentenza del Tribunale F-316/2026 del 19 gennaio 2026 consid. 5.3). Infine, le considerazioni in merito ad una presunta applicazione erronea del RD III risultano del tutto infondate, dato che il Tribunale non esegue un esame di fondo dei criteri secondo il capo III del RD III ed essendo che la Croazia ha esplicitamente accettato la ripresa in carico del ricorrente (vedi sentenza del Tribunale del 24 aprile 2026 F-697/2026 consid. 5.2). Infine, neanche i certificati medici prodotti innanzi l'autorità inferiore permettono di fondare gli estremi per l'applicazione delle clausole di discrezionalità (cfr. SEM-atti 24/5, 16/5; in considerazione della sentenza della Corte europea per i diritti dell'Uomo Paposhvili contro Belgio del 13 dicembre 2016, Grande Camera, 41738/10, §§ 180-193 con ulteriori riferimenti, confermata nella sentenza Savran contro Danimarca del 7 dicembre 2021, Grande Camera, No. 57467/15 §§ 121 e segg.)."
+              "marke": null,
+              "text": "2.1 Con il ricorso è possibile censurare la violazione del diritto federale (compreso l'abuso e l'eccesso di potere discrezionale) nonché l'accertamento inesatto o incompleto dei fatti rilevanti dal punto di vista giuridico (art. 106 cpv. 1 LAsi)."
             },
             {
-              "marke": "E. 6",
-              "tiefe": 1,
-              "text": "Per le ragioni sopra menzionate la decisione impugnata non è da confutare (art. 106 LAsi) ed il ricorso è da respingere. Con la presente sentenza decade la misura supercautelare dell' 8 maggio 2026. La domanda tendente all'effetto sospensivo del ricorso è inoltre divenuta priva di oggetto."
+              "marke": null,
+              "text": "2.2 Il ricorso risulta manifestamente infondato, motivo per cui deve essere trattato da un giudice unico con l'approvazione di un secondo giudice o di una seconda giudice (art. 111 lett. e LAsi), senza scambio di scritti e con motivazione sommaria (art. 111a cpv. 1 e 2 LAsi)."
             },
             {
-              "marke": "E. 7",
-              "tiefe": 1,
-              "text": "Essendo le allegazioni ricorsuali sprovviste di probabilità di esito favorevole, la domanda di assistenza giudiziaria nel senso della dispensa dal versamento delle spese processuali è respinta."
+              "marke": null,
+              "text": "3."
             },
             {
-              "marke": "E. 8",
-              "tiefe": 1,
-              "text": "Visto l'esito della procedura, le spese processuali di Fr. 750.- sono poste a carico del ricorrente (art. 63 cpv. 1 e 5 PA; nonché art. 3 lett. a del regolamento sulle tasse e sulle spese ripetibili dinanzi al Tribunale amministrativo federale del 21 febbraio 2008 [TS-TAF, RS 173.320.2]). (dispositivo alla pagina successiva)"
+              "marke": null,
+              "text": "3.1 Il ricorrente si appella a dei vizi formali, in quanto la valutazione della sua età sarebbe stata frutto di mezzi di prova insufficienti, per cui la SEM avrebbe violato la massima inquisitoria (Art. 12 PA combinato con art. 6 LAsi). Censure di questo tipo vanno esaminate preliminarmente, in quanto suscettibili di condurre all'annullamento della decisione avversata (cfr. DTF 148 III 30 consid. 3.1; DTF 144 I 11 consid. 5.3 e giurisprudenza ivi citata; DTF 142 II 218 consid. 2.8.1; per l'obbligo inquisitorio cfr. DTAF 2019 I/6 consid. 5.1, per lo stabilimento esatto e corretto dei fatti giuridicamente rilevanti DTAF 2014/2 consid. 5.1; 2007/37 consid. 2.3)."
+            },
+            {
+              "marke": null,
+              "text": "3.2 Il ricorrente contesta in particolare il valore probatorio attribuito alla perizia medica del 7 maggio 2026 (SEM-atti 26/1), in quanto non risulterebbe sufficiente per attestare la maggiore età. Di fatto, gli stessi medici avrebbero constatato una significativa discrepanza tra l'età scheletrica rilevata e quella dentaria, la quale risulterebbe inemendabile. Tali considerazioni, tuttavia, non sono idonee a intaccare il valore probatorio della perizia. Infatti, benché alcuni aspetti dell'esame non abbiano potuto tenere conto di certune specificità, è stata eseguita una perizia basata sull'anamnesi del ricorrente, per cui sono stati presi in considerazione elementi relativi all'età dentaria e l'età ossea del ricorrente. In base a questi ultimi è stata dedotta un'età minima di 19 anni. Benché l'esame sia stato oggetto di alcune limitazioni, riconosciute dagli stessi medici responsabili, questi hanno dedotto con elevata probabilità, prossima alla certezza, la maggiore età del ricorrente (vedi SEM-atti 22/1, p. 8). Va infine precisato che solamente quando l'analisi scheletrica rispettivamente delle clavicole congiuntamente a quella odontostomatologica conducono entrambe ad un'età minima inferiore ai 18 anni, i risultati medici non possono essere considerati attendibili per valutare l'età del ricorrente (DTAF 2018 VI/3 consid. 4.2.2). Non essendo questo il caso, e mancando ulteriori mezzi di prova divergenti (cfr. di seguito), la perizia eseguita ha valore probatorio sufficiente per asserire la maggiore età del ricorrente (cfr. ex pluris sentenze del Tribunale D-2771/2024 del 24 giugno 2024 consid. 7.2. sul valore probatorio di una perizia odontostomatologica parziale; D-6639/2024 del 16 gennaio 2025 consid. 5.3.2)."
+            },
+            {
+              "marke": null,
+              "text": "3.3 Allo scopo di rendere credibili le sue considerazioni in merito alla presunta minore età il ricorrente ha inoltrato copia della propria Tazkara (SEM-atti 18/3, ID-0012). In tale merito va ricordato che si tratta di un documento dal valore probatorio estremamente ridotto (sentenza del Tribunale Federale 1C_240/2012 del 13 agosto 2012 consid. 5.1; DTAF 2013/30 consid. 4.2.2). Inoltre, l'autenticità di quest'ultimo non può essere dimostrata, essendone inoltrata all'autorità inferiore solamente una copia e non l'originale (vedi esemplativamente sentenza del TAF F-1884/2026 del 19 marzo 2026 consid. 2.3)."
+            },
+            {
+              "marke": null,
+              "text": "3.4 Vanno inoltre analizzate le dichiarazioni fatte dal ricorrente nell'ambito della PA-RMNA. Egli ha dichiarato, in particolare, di conoscere la sua data di nascita sulla base della Tazkara, nonostante non abbia familiarità con il calendario afghano (cfr. SEM-atti 14/10, p. 3). Tuttavia, la data da lui fatta valere del 5 marzo 2009, non appare nel documento indicato (SEM-atti 18/3, ID-0012). Inoltre, in sede di audizione il ricorrente è stato confrontato sul fatto che su tale documento non è indicata alcuna data di nascita, ma solamente un'età apparente di 11 anni nell'anno 1399. Attribuendo la presunta conoscenza dell'età fatta valere ad un suo compagno di stanza in Iran prima, e, successivamente, a sua madre, il ricorrente non è riuscito a fornire ragioni sufficientemente valide per spiegare la lampante contraddizione delle sue affermazioni e cambiando più volte versioni nel suo racconto (cfr. SEM-atti 14/10, p. 3). Per quanto riguarda le dichiarazioni in merito alla sua scolarizzazione e le sue attività lavorative, il ricorrente ha fornito a tratti indicazioni precise alternandole ad informazioni vaghe e poco chiare. In particolare, egli ha dichiarato di non ricordare a che età avrebbe smesso di lavorare con suo padre, quanti anni avesse quando avrebbe iniziato a lavorare come gommista e quanti invece ne avesse avuti al momento dell'interruzione di tale attività (cfr. SEM-atti 14/10, p. 5). Inoltre, non ha fornito indicazioni in merito alla differenza di età che avrebbe con i suoi fratelli, nonostante abbia dato una stima sulle loro età (SEM-atti 14/10, p. 6). Tali lacune non trovano valida giustificazione a maggior ragione che sul proprio viaggio - al contrario - il ricorrente è riuscito a fornire dati più chiari e definiti (cfr. SEM-atti 14/10, p. 5). Pertanto, il ricorrente si è dimostrato lacunoso, impreciso e nel suo racconto talvolta contraddittorio, in modo da non rendere credibili le sue affermazioni."
+            },
+            {
+              "marke": null,
+              "text": "3.5 A tali elementi va aggiunto il fatto che le autorità croate abbiano registrato il ricorrente sotto un alias riportante la data di nascita del (...) (cfr. SEM-atti 36/2). Sulla base di questi elementi le autorità straniere hanno accettato la richiesta di ripresa in carico da parte della Svizzera il 4 giugno 2026. Considerando che l'autorità inferiore aveva fornito i dati della perizia, annettendoli alla richiesta di ripresa in carico (cfr. SEM-atti 28/5), va ritenuto che le autorità croate considerassero il ricorrente quale maggiorenne al momento della richiesta della Svizzera. In caso contrario, la Croazia avrebbe insistito sul suo rifiuto iniziale (cfr. SEM-atti 31/1, 36/2)."
+            },
+            {
+              "marke": null,
+              "text": "3.6 Soppesando gli indizi che avrebbero potuto argomentare una minore età (vedi documenti forniti dal ricorrente di scarso valore probatorio) con gli accertamenti condotti dall'autorità inferiore (scarsa credibilità del ricorrente in ambito di PA-RMNA, perizia medica e dichiarazioni delle autorità straniere) emerge che il ricorrente era, al momento del deposito della domanda d'asilo, con molta probabilità maggiorenne. L'autorità inferiore ha condotto pertanto un esame completo e veritiero dei fatti rilevanti (cfr. art. 106 cpv. 1 lett. b LAsi), attenendosi dunque al suo obbligo inquisitorio. Le censure mosse dal ricorrente in tal senso risultano prive di fondamento."
+            },
+            {
+              "marke": null,
+              "text": "4."
+            },
+            {
+              "marke": null,
+              "text": "4.1 Il ricorrente intende appellarsi alla sua presunta minore età al momento del deposito della domanda di asilo in Svizzera. Quale minorenne si considera un cittadino di uno Stato terzo di età inferiore ai 18 anni (art. 2 lett. i RD III; art. 1a lett. d dell'Ordinanza 1 sull'asilo dell'11 agosto 1999 [OAsi 1, RS 142.311]). I minorenni non accompagnati sono esclusi dalla procedura di ripresa in carico (cfr. art. 8 para. 4 RD III; Filzwieser/Sprung, Dublin-III-VO, Vienna 2014, cap. 15 e seg. ad Art. 8). Nel caso di una minore età del ricorrente sussisterebbe dunque una competenza della Svizzera anziché della Croazia per una ripresa in carico (cfr. sentenza del Tribunale F-7749/2024 dell'8 gennaio 2025 consid. 3.3)."
+            },
+            {
+              "marke": null,
+              "text": "4.2 L'onere della prova spetta al ricorrente, per cui la minore età nell'ambito di una procedura d'asilo va come minimo resa credibile (cfr. DTAF 2018 VI/3 consid. 4.2.3)."
+            },
+            {
+              "marke": null,
+              "text": "4.3 Dall'esame della fattispecie è risultato tuttavia che il ricorrente fosse con molta probabilità maggiorenne al momento del deposito della domanda d'asilo, per cui i dati da egli forniti in merito alla sua biografia ed i mezzi di prova raccolti dinanzi l'autorità inferiore non rendono possibile ribaltare tale giudizio (vedi sopra consid. 3.2 e seguenti). Il ricorrente non è dunque stato in grado di rendere credibile la sua minore età. Poiché è stato costatato che il ricorrente al momento del deposito della sua domanda d'asilo in Svizzera era con elevatissima probabilità maggiorenne, egli non è escluso a priori da una procedura di ripresa a carico."
+            },
+            {
+              "marke": null,
+              "text": "5."
+            },
+            {
+              "marke": null,
+              "text": "5.1 La SEM ha dedotto correttamente che di principio la competenza per il completamento della procedura così come per un eventuale trattamento materiale dell'asilo appartiene alla Croazia giusta l'art. 18 para. 1 lett. b RD III. Avendo tale Paese accettato la ripresa in carico, e non essendo necessario un esame di fondo dei criteri secondo il capo III del RD III, essa è di principio competente (cfr. DTAF 2017 VI/5 consid. 6.2 e 8.2.1; mutatis mutandis sentenza del Tribunale F-7613/2024 del 3 febbraio 2010 consid. 5.10)."
+            },
+            {
+              "marke": null,
+              "text": "5.2 Di seguito l'autorità inferiore ha dedotto correttamente che il sistema d'asilo croato non è soggetto a carenze sistemiche per le quali la competenza giusta l'art. 3 para. 2 RD III debba essere trasferita alla Svizzera (cfr. la sentenza di riferimento del TAF E-1488/2020 del 22 marzo 2023 consid. 9.4 e 9.5; successivamente confermata in ripetute occasioni, a titolo esemplificativo cfr. le sentenze del TAF F-3057/2026 del 4 maggio 2026 consid. 3.1; F-2805/2026 del 30 aprile 2026 consid. 3.1) e che nel caso presente non sussistono motivi di diritto internazionale per cui la Svizzera sia costretta ad applicare la clausola di sovranità giusta l'art. 17 para. 1 RD III. Inoltre, l'autorità inferiore ha deciso di non entrare nel merito della domanda d'asilo in ottemperanza del suo margine d'apprezzamento garantito dall'art. 17 para. 1 RD III e l'art. 29a cpv. 3 OAsi 1, la cui applicazione risulta nel presente caso priva di violazioni di diritto. Di conseguenza l'autorità inferiore ha correttamente stabilito di non entrare nel merito della domanda d'asilo del ricorrente in base all'art. 31a cpv. 1 lett. b LAsi e, in applicazione dell'art. 44 Lasi, ne ha disposto l'allontanamento verso la Croazia. Per ulteriori dettagli si fa riferimento alle motivazioni addotte dall'autorità inferiore."
+            },
+            {
+              "marke": null,
+              "text": "5.3 Tale giudizio non permette di essere ribaltato dalle allegazioni ricorsuali. Infatti, le dichiarazioni secondo cui il ricorrente possa rischiare un trattamento contrario all'art. 3 CEDU non risultano supportate da alcun mezzo di prova che possa effettivamente accertarne la veridicità. Inoltre, va rammentato che la Croazia è uno stato di diritto con un sistema giudiziario funzionante. Qualora il ricorrente lo riterrà opportuno, egli potrà adire alle vie di diritto necessarie per far valere i propri diritti, se dovesse incombere in una loro violazione nell'ambito del sistema d'accoglienza croato (cfr. ex multis sentenza del Tribunale F-316/2026 del 19 gennaio 2026 consid. 5.3). Infine, le considerazioni in merito ad una presunta applicazione erronea del RD III risultano del tutto infondate, dato che il Tribunale non esegue un esame di fondo dei criteri secondo il capo III del RD III ed essendo che la Croazia ha esplicitamente accettato la ripresa in carico del ricorrente (vedi sentenza del Tribunale del 24 aprile 2026 F-697/2026 consid. 5.2). Infine, neanche i certificati medici prodotti innanzi l'autorità inferiore permettono di fondare gli estremi per l'applicazione delle clausole di discrezionalità (cfr. SEM-atti 24/5, 16/5; in considerazione della sentenza della Corte europea per i diritti dell'Uomo Paposhvili contro Belgio del 13 dicembre 2016, Grande Camera, 41738/10, §§ 180-193 con ulteriori riferimenti, confermata nella sentenza Savran contro Danimarca del 7 dicembre 2021, Grande Camera, No. 57467/15 §§ 121 e segg.)."
+            },
+            {
+              "marke": null,
+              "text": "6. Per le ragioni sopra menzionate la decisione impugnata non è da confutare (art. 106 LAsi) ed il ricorso è da respingere. Con la presente sentenza decade la misura supercautelare dell' 8 maggio 2026. La domanda tendente all'effetto sospensivo del ricorso è inoltre divenuta priva di oggetto."
+            },
+            {
+              "marke": null,
+              "text": "7. Essendo le allegazioni ricorsuali sprovviste di probabilità di esito favorevole, la domanda di assistenza giudiziaria nel senso della dispensa dal versamento delle spese processuali è respinta."
+            },
+            {
+              "marke": null,
+              "text": "8. Visto l'esito della procedura, le spese processuali di Fr. 750.- sono poste a carico del ricorrente (art. 63 cpv. 1 e 5 PA; nonché art. 3 lett. a del regolamento sulle tasse e sulle spese ripetibili dinanzi al Tribunale amministrativo federale del 21 febbraio 2008 [TS-TAF, RS 173.320.2]). (dispositivo alla pagina successiva)"
             }
           ]
         },
         {
           "typ": "dispositiv",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Per questi motivi, il Tribunale amministrativo federale pronuncia:"
+            },
             {
               "marke": "1.",
               "text": "Il procedimento di ricorso relativo alla modifica dei dati nel SIMIC viene disgiunto dal presente procedimento Dublino (F-4243/2026) e viene condotto con il numero di procedimento F-4218/2026."
@@ -146,7 +205,11 @@
             },
             {
               "marke": "4.",
-              "text": "Questa sentenza è comunicata al ricorrente, all'autorità inferiore ed all'autorità cantonale competente. La giudice unica: Il cancelliere: Regula Schenker Senn Matthew Pydar Data di spedizione:"
+              "text": "Questa sentenza è comunicata al ricorrente, all'autorità inferiore ed all'autorità cantonale competente."
+            },
+            {
+              "marke": null,
+              "text": "La giudice unica: Il cancelliere: Regula Schenker Senn Matthew Pydar Data di spedizione:"
             }
           ]
         }
@@ -154,8 +217,8 @@
       "dispositivOrders": [
         "Il procedimento di ricorso relativo alla modifica dei dati nel SIMIC viene disgiunto dal presente procedimento Dublino (F-4243/2026) e viene condotto con il numero di procedimento F-4218/2026.",
         "Il ricorso concernente la procedura F-4218/2026 viene respinto.",
-        "Le spese processuali, di fr. 750.- sono poste a carico del ricorrente.\nIl succitato importo dev'essere versato alla cassa del Tribunale entro un termine di 30 giorni dalla spedizione della presente sentenza.",
-        "Questa sentenza è comunicata al ricorrente, all'autorità inferiore ed all'autorità cantonale competente.\nLa giudice unica:\nIl cancelliere:\nRegula Schenker Senn\nMatthew Pydar\nData di spedizione:"
+        "Le spese processuali, di fr. 750.- sono poste a carico del ricorrente. Il succitato importo dev'essere versato alla cassa del Tribunale entro un termine di 30 giorni dalla spedizione della presente sentenza.",
+        "Questa sentenza è comunicata al ricorrente, all'autorità inferiore ed all'autorità cantonale competente."
       ],
       "zitierteNormen": [
         "Art. 105 LASI",
@@ -169,7 +232,9 @@
       ],
       "normKeys": [
         "ASYLG",
+        "BGG",
         "EMRK",
+        "VGG",
         "VWVG"
       ],
       "zitierteEntscheide": [
@@ -194,10 +259,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bvger.weblaw.ch/cache?id=b4693ff6-4126-410c-9540-e33a380e3307&guiLanguage=it",
-      "abgerufen": "2026-06-27",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "27b9cb0dd6d46ab605a664f1ce394041d39003938273b962eff6839632fb3e83",
-      "sha": "1f1b344a9338618e537d3ce2e4a58bee8b94fa4b6baf1532de335350f3932a28",
-      "ecli": "ECLI:CH:BVGER:2026:F-4218.2026"
+      "sha": "02d29eb9460a839307cc40bf5c4dbba8fa40b3f32b71fc35bf9ebf2dda5757f3",
+      "ecli": "ECLI:CH:BVGER:2026:F-4218.2026",
+      "gliederung": "ungegliedert"
     }
   ]
 }

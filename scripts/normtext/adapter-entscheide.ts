@@ -19,7 +19,7 @@ import { rubrumFeldPlausibel } from '../../src/lib/rechtsprechung/rubrum';
 import { teileSachverhalt } from '../../src/lib/rechtsprechung/sachverhalt';
 import { sha256EntscheidBloecke } from './sha-entscheide';
 import { normalisiereErwaegung } from './erwaegung-normalisieren';
-import { quelltreueAbschnitte } from './quelltreue';
+import { KEIN_LINK, quelltreueAbschnitte, zeigtAufEntscheid } from './quelltreue';
 import { RECHTSPRECHUNG_UA } from './clir-regeste';
 import { kantonsEntscheiddatum, kopfSeitenMitRueckfallMeldung, kopfZurueckhalten, type KopfHoleOpts } from './entscheid-kantonsdatum';
 import { ersetzeKonflatiertenAuszug } from './clir-auszug';
@@ -184,7 +184,10 @@ export { spracheAusBody };
  */
 export function teileDispositivInline(roh: string): EntscheidBlock[] | null {
   const s = String(roh).replace(/\s+/g, ' ').trim();
-  const re = /(?:^|(?<=[.!?]) )(\d{1,2})\.\s+(?!\d{4}\b)(?!(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)/g;
+  // Neue Ziffer nach Satzende; nach einer Ziffer, die nur aus einer Klammer besteht (GR «3. [Rechtsmittelbelehrung] 4. …»); vor
+  // «4. [Mitteilungen]», auch nach einem Satz ohne Punkt; nach verwaistem PDF-Strich (ZH «…kasse. \uF02D 6. …»). Nicht nach
+  // jeder Klammer: «KESB [Region] 2. Abteilung».
+  const re = /(?:^|(?<=[.!?]) |(?<=\d\. \[[^\]]*\]) | (?=\d{1,2}\. \[\p{Lu}[^\]]*\])|(?<=\. \uF02D) )(\d{1,2})\.\s+(?!\d{4}\b)(?!(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)/gu;
   const idx: { n: string; at: number; end: number }[] = [];
   for (let m; (m = re.exec(s));) idx.push({ n: m[1], at: m.index, end: re.lastIndex });
   if (idx.length < 2 || !idx.every((x, i) => Number(x.n) === i + 1)) return null;
@@ -248,7 +251,7 @@ export interface HoleOpts extends KopfHoleOpts {
   normKeyHint?: string | null;
   /** Sprachfilter; default 'de'. null = alle. */
   sprache?: string | null;
-  /** Meldung, wenn ein Urteil wegen der Quelltreue NICHT aufgenommen wird (quelltreue.ts). */
+  /** Meldung, wenn ein Urteil wegen der Quelltreue oder ohne Link auf den Entscheid NICHT aufgenommen wird (quelltreue.ts). */
   nichtQuelltreu?: (z: NichtQuelltreu) => void;
   /** Meldung, wenn die Seitenköpfe stehen bleiben mussten, weil ihre Entfernung nicht belegt war. */
   seitenBelassen?: (z: NichtQuelltreu) => void;
@@ -487,13 +490,20 @@ export async function holeEntscheidOCL(
   const sprache = (det.language ?? 'de') as EntscheidSprache;
   const wantSprache = opts.sprache === undefined ? 'de' : opts.sprache;
   if (wantSprache && sprache !== wantSprache) return null;
+  const meldungen = quelltreueMeldungen(opts);
+  // Gilt nicht für BGE: Der Leitentscheid läuft über `holeBgeLeitentscheid`, sein Volltext ist kein eigener Eintrag
+  // (fehlt ihm der Link, bleibt `azaUrteil.quelleUrl` leer).
+  if (!opts.volltextZu && !zeigtAufEntscheid(det.source_url)) {
+    meldungen.nichtQuelltreu?.({ decisionId: String(det.decision_id), court: String(det.court ?? ''), nummer: String(det.docket_number ?? ''), grund: KEIN_LINK });
+    return null;
+  }
   const seiten = await kopfSeitenMitRueckfallMeldung(det);
   if (kopfZurueckhalten(det, seiten, opts)) return null; // kantonal ohne eigenen Titel (nurMitAmtlichemKopf)
   // paragraph_excerpt_chars: OCL-Maximum ist 5000 (höher → HTTP 422 → kein Strukturtext).
   const str = await jget<OclStructure>(`${API}/structure/${decisionId}?paragraph_excerpt_chars=5000`);
   await fuelleGekappteErwaegungen(decisionId, str);
   // `?? {}`: fällt /structure aus, trägt der Volltext das Urteil allein (ungegliedert).
-  return mappeEntscheidOCL(det, str ?? {}, abgerufen, { ...opts, amtlicheKopfSeiten: seiten, ...quelltreueMeldungen(opts) });
+  return mappeEntscheidOCL(det, str ?? {}, abgerufen, { ...opts, amtlicheKopfSeiten: seiten, ...meldungen });
 }
 
 /** Enumeration via Atom-Feed (Frische): IDs aus dem <id>-Element (atomIds, ocl-abruf.ts). */
@@ -799,7 +809,8 @@ export async function holeBgeLeitentscheid(
       normKeys: [],
       // quelleUrl = bger.ch-Live-URL des unterliegenden Urteils = massgebliche Fassung
       // der Voll-Ansicht (Detail) und Quelle-Link der getrennten Übersichts-Karte (§5/§8).
-      azaUrteil: { aktenzeichen: azaAz!, key: azaKey!, quelleUrl: azaSnap.quelleUrl },
+      // Zeigt sie nicht auf das Urteil, fehlt sie — die Voll-Ansicht sagt das dann (EntscheidLeser `massgeblichFehlt`).
+      azaUrteil: { aktenzeichen: azaAz!, key: azaKey!, ...(zeigtAufEntscheid(azaSnap.quelleUrl) ? { quelleUrl: azaSnap.quelleUrl } : {}) },
       sha: azaSnap.sha,
     };
     // EINE normKeys-Ableitung für Nachzug und Remap (§5, QS-KORPUS 25.9.2026):

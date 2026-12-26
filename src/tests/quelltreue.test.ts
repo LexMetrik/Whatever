@@ -375,7 +375,7 @@ describe('Verlust-Abgleich als eigene Sicherung', () => {
 });
 
 describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => {
-  const det = (full_text: string): OclDecision => ({ decision_id: 'bger_1', court: 'bger', canton: 'CH', language: 'de', docket_number: '5A_1/2025', decision_date: '2025-01-10', full_text });
+  const det = (full_text: string): OclDecision => ({ decision_id: 'bger_1', court: 'bger', canton: 'CH', language: 'de', docket_number: '5A_1/2025', decision_date: '2025-01-10', source_url: 'https://search.bger.ch/x?highlight_docid=5A_1-2025', full_text });
   afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
   it('Snapshot trägt das Ergebnis; dispositivOrders nur aus dem angezeigten Dispositiv', () => {
     const q = 'Erwägungen:\n1. Die Beschwerde ist unbegründet und abzuweisen.' + ENDE;
@@ -394,9 +394,25 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     const log = `....${warn.mock.calls.map((c) => String(c[0])).join('\n')}\n`;
     expect(erkenneGuardBefunde(log).map((g) => g.zeile)).toEqual(['[quelltreue] nicht aufgenommen: bger 5A_1/2025 (bger_1) — nur Zusammenfassung in der Quelle']);
   });
+  it('ohne Link auf den Entscheid nicht aufgenommen (GR SR2 26 44, OCL-Antwort 26.12.2026); mit `dec=` schon', async () => {
+    const sr2 = (source_url?: string) => ({ decision_id: 'gr_gerichte_SR2 2026 44', court: 'gr_gerichte', canton: 'GR', language: 'de', docket_number: 'SR2 2026 44', decision_date: '2026-09-14', source_url, pdf_url: null, canonical_url: 'https://mcp.opencaselaw.ch/entscheid/gr_gerichte_SR2%202026%2044',
+      full_text: `Obergericht des Kantons Graubünden\nBeschluss vom 14. September 2026\nmitgeteilt am 15. September 2026\nReferenz\nSR2 26 44\nInstanz\nZweite strafrechtliche Kammer\nErwägungen\n1.\nAuf die Beschwerde ist einzutreten.${ENDE}` });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const hole = async (url?: string) => {
+      const gruende: string[] = [];
+      vi.stubGlobal('fetch', async (u: string) => new Response(JSON.stringify(u.includes('/decisions/') ? sr2(url) : {}), { status: 200 }));
+      const e = await holeEntscheidOCL('gr_gerichte_SR2 2026 44', '2026-12-26', { nurMitAmtlichemKopf: true, nichtQuelltreu: (z) => gruende.push(z.grund) });
+      return [e?.id ?? null, gruende];
+    };
+    const grund = 'kein Link auf den Entscheid bei der Amtsquelle';
+    expect(await hole('https://entscheidsuche.gr.ch/')).toEqual([null, [grund]]);
+    expect(await hole()).toEqual([null, [grund]]); // `canonical_url` (OpenCaseLaw) ist keine Amtsquelle
+    expect(erkenneGuardBefunde(warn.mock.calls.map((c) => String(c[0])).join('\n'))).toHaveLength(2);
+    expect(await hole('https://entscheidsuche.gr.ch/?dec=6100e327&index=OG&locale=de')).toEqual(['kanton/GR/gr_gerichte/SR2202644', []]);
+  });
   const BGE = 'Erwägungen\nBGE 149 III 12 S. 15\nAus den Erwägungen:\n3.\nDie Beschwerdeführer rügen Treu und Glauben.';
-  const holeBge = async (volltext: string) => {
-    const urteil = { ...det(volltext), decision_id: 'bger_5A_1_2022', docket_number: '5A_1/2022', decision_date: '2022-10-10' };
+  const holeBge = async (volltext: string, over: Partial<OclDecision> = {}) => {
+    const urteil = { ...det(volltext), ...over, decision_id: 'bger_5A_1_2022', docket_number: '5A_1/2022', decision_date: '2022-10-10' };
     const auszug = { decision_id: 'bge_149_III_12', court: 'bge', canton: 'CH', language: 'de', docket_number: '149 III 12', bge_reference: '149 III 12', decision_date: '2023-01-01', full_text: BGE } as OclDecision;
     vi.stubGlobal('fetch', async (u: string) => {
       const bge = u.includes('149');
@@ -412,6 +428,12 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     expect([s.azaUrteil?.aktenzeichen, s.gliederung, s.gliederungAuszug, log]).toEqual(['5A_1/2022', 'ungegliedert', 'am-volltext-geprueft', []]);
     aufAuszugZurueck(s);
     expect([s.gliederung, s.gliederungAuszug, s.azaUrteil, s.abschnitte[0].bloecke[0].marke]).toEqual(['am-volltext-geprueft', undefined, null, 'E. 3']);
+  });
+  it('BGE: die Link-Regel gilt für den Volltext nicht; ein Startseiten-Link wird aber nicht gezeigt', async () => {
+    const text = 'Erwägungen:\n1.\nDie Beschwerdeführer rügen Treu und Glauben. Sie dringen nicht durch.\nUnd weiter.' + ENDE;
+    const { s, log } = await holeBge(text, { source_url: 'https://www.bger.ch/' });
+    expect([s.azaUrteil, log]).toEqual([{ aktenzeichen: '5A_1/2022', key: 'bger_5A_1_2022' }, []]);
+    expect((await holeBge(text)).s.azaUrteil?.quelleUrl).toBe('https://search.bger.ch/x?highlight_docid=5A_1-2025');
   });
   it('BGE: fällt der Volltext durch, heisst die Meldung nicht «nicht aufgenommen» (N4)', async () => {
     const { s, log } = await holeBge('Nur eine Zusammenfassung.');
@@ -432,6 +454,15 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     expect([leer.zeilen, leer.ausfall]).toEqual([['[eidg] bvger: übersprungen — 20 IDs, aber 0 Details geholt'], 'bvger (0 Details)']);
     expect(fuehreAdditivZusammen([], [{ name: 'kantonale', angefordert: 5, geholt: 0, neu: [] }]).abbruch).toContain('Korpus unberührt');
   });
+  it('ganzes Gericht ohne Link auf den Entscheid ⇒ Ausfall (B1); einer unter guten nicht', () => {
+    const KEIN_LINK = 'kein Link auf den Entscheid bei der Amtsquelle';
+    const e = gerichtOhneErgebnis('kanton', 'gr_gerichte', 24, faelle(KEIN_LINK, 24));
+    expect(e.ausfall).toContain('AUSFALL');
+    expect(erkenneAusfaelle(e.zeilen.join('\n'))).toHaveLength(1);
+    // Einzelfall: Das Gericht liefert andere Urteile, `gerichtOhneErgebnis` wird nicht gefragt; im Log steht nur der Befund.
+    const zeile = `[quelltreue] nicht aufgenommen: gr_gerichte SR2 2026 44 (gr_gerichte_SR2 2026 44) — ${KEIN_LINK}\n[kanton] gr_gerichte: 23 de → 18 gewählt`;
+    expect([erkenneAusfaelle(zeile), kantonalAusfall(true, ['gr_gerichte'], zeile), erkenneGuardBefunde(zeile).length]).toEqual([[], [], 1]);
+  });
   it('SG-Woche nur mit Zusammenfassungen: kein Ausfall, aber mit Zahl und Aktenzeichen im Bericht', () => {
     const e = gerichtOhneErgebnis('kanton', 'sg_gerichte', 3, faelle('nur Zusammenfassung in der Quelle', 2), 1);
     const log = e.zeilen.join('\n');
@@ -448,5 +479,38 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     expect(generator.match(/if \(!ok\.length\) \{\n\s+const e = gerichtOhneErgebnis\(/g)).toHaveLength(2);
     expect(generator.match(/if \(e\.ausfall\) uebersprungen\.push\(e\.ausfall\); else geholt \+= nichtTreu\.length;/g)).toHaveLength(2);
     expect(generator.match(/nichtQuelltreu: \(z\) => nichtTreu\.push\(z\)/g)).toHaveLength(2);
+  });
+});
+
+describe('Seitenköpfe: Folge ab Seite 3, angeklebter Kopf; römische Teile im Dispositiv (Gegenprüfung #1520)', () => {
+  const text = (n: number) => `Der Text der Seite ${n} läuft ${'weiter und '.repeat(40)}endet hier`;
+  const seiten = (kopf: (n: number) => string, ns: number[]) => `Erwägungen:\n${text(0)}\n${ns.map((n) => `${kopf(n)}\n${text(n)}`).join('\n')}`;
+  const E = (r: ReturnType<typeof lauf>) => r.erw.map((b) => b.text).join(' ');
+
+  it('BPatGer O2023_013: Köpfe beginnen auf Seite 3 und tragen je das eigene Aktenzeichen', () => {
+    const r = lauf(seiten((n) => `O2023_013\nPage ${n}`, [3, 4, 5]) + ENDE, [], 'bpatger', 'O2023_013');
+    expect(r.entfernt).toEqual(['O2023_013', 'Page 3', 'O2023_013', 'Page 4', 'O2023_013', 'Page 5']);
+    expect(E(r)).not.toMatch(/Page|O2023/);
+  });
+  it('ohne eigenes Aktenzeichen an jeder Zahl, mit fremdem oder mit Lücke bleibt alles stehen', () => {
+    for (const [kopf, ns] of [[(n: number) => `Page ${n}`, [3, 4, 5]], [(n: number) => `O2016_009\nPage ${n}`, [3, 4, 5]], [(n: number) => `O2023_013\nPage ${n}`, [3, 5, 7]]] as [(n: number) => string, number[]][]) {
+      const r = lauf(seiten(kopf, ns) + ENDE, [], 'bpatger', 'O2023_013');
+      expect(r.entfernt).toEqual([]);
+      expect(E(r)).toContain('Page 5');
+    }
+  });
+  it('BStGer BV.2026.10: Kopf klebt am Zeilenende — die Folge läuft weiter, die Textzeile bleibt', () => {
+    const r = lauf(seiten((n) => (n === 3 ? 'EICKER/FRANK/ACHER-BV.2026.10-11\n\n3' : `BV.2026.10-11\n\n${n}`), [2, 3, 4, 5]) + ENDE, [], 'bstger', 'BV.2026.10');
+    expect(r.entfernt).toEqual(['BV.2026.10-11', '2', '3', 'BV.2026.10-11', '4', 'BV.2026.10-11', '5']);
+    expect(E(r)).toContain('EICKER/FRANK/ACHER-BV.2026.10-11');
+  });
+  it('BStGer SK.2025.57: Ziffern unter «I.» bleiben Ziffern, «II.» steht für sich', () => {
+    const r = lauf(`Erwägungen:\n${text(0)}.\nDer Einzelrichter erkennt:\nI.\n\n1.\nA. wird freigesprochen.\n2.\nDie Kosten trägt die Eidgenossenschaft.\nII.\n\nDieses Urteil wird mündlich eröffnet.`, []);
+    expect(r.disp.map((b) => [b.marke, b.text])).toEqual([[null, 'Der Einzelrichter erkennt:'], [null, 'I.'], ['1.', 'A. wird freigesprochen.'], ['2.', 'Die Kosten trägt die Eidgenossenschaft.'], [null, 'II.'], [null, 'Dieses Urteil wird mündlich eröffnet.']]);
+  });
+  it('römische Teile nur bei lückenloser Zählung ab «I.»', () => {
+    const disp = (a: string, b: string) => lauf(`Erwägungen:\n${text(0)}.\nDer Einzelrichter erkennt:\n${a}\n\n1.\nA. wird freigesprochen.\n2.\nKeine Kosten.\n${b}\n\n1.\nDie Klage wird abgewiesen.\n2.\nKeine Entschädigung.`, []).disp.map((x) => x.marke);
+    expect(disp('I.', 'II.')).toEqual([null, null, '1.', '2.', null, '1.', '2.']);
+    for (const [a, b] of [['I.', 'III.'], ['II.', 'III.'], ['V.', 'X.']]) expect(disp(a, b).every((m) => m === null)).toBe(true);
   });
 });

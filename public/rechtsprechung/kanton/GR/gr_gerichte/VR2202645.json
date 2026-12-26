@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-25",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "kanton/GR/gr_gerichte/VR2202645",
@@ -57,17 +57,12 @@
             {
               "marke": "E. 2.1",
               "tiefe": 2,
-              "text": "Gemäss Art. 38 Abs. 1 VRG sind Rechtsschriften in einer Amtssprache abzufassen und haben das Rechtsbegehren, den Sachverhalt und eine Begründung zu enthalten. Sie sind unter Beilage der verfügbaren Beweismittel und des angefochtenen Entscheids einzureichen. Weitere Beweismittel sind genau zu bezeichnen. Genügt eine Eingabe den gesetzlichen Erfordernissen nicht oder ist sie"
+              "text": "Gemäss Art. 38 Abs. 1 VRG sind Rechtsschriften in einer Amtssprache abzufassen und haben das Rechtsbegehren, den Sachverhalt und eine Begründung zu enthalten. Sie sind unter Beilage der verfügbaren Beweismittel und des angefochtenen Entscheids einzureichen. Weitere Beweismittel sind genau zu bezeichnen. Genügt eine Eingabe den gesetzlichen Erfordernissen nicht oder ist sie in unziemlicher Form abgefasst, unleserlich oder unnötig umfangreich, wird eine angemessene Frist zur Behebung des Mangels angesetzt mit der Androhung, dass auf die Eingabe sonst nicht eingetreten werde (Abs. 3). Gemäss Art. 6d Abs. 1 VRG können schriftliche Verfahrenshandlungen in Papierform oder nach den Vorgaben des Gesetzes über die Verwaltungsrechtspflege elektronisch erfolgen."
             },
             {
               "marke": "E. 2.2",
               "tiefe": 2,
               "text": "Im konkreten Fall forderte der Vorsitzende die Beschwerdeführerin mit prozessleitender Verfügung vom 25. August 2026 unter Androhung der Säumnisfolgen zur Einreichung der Eingaben per Post oder per elektronischem Rechtsverkehr gemäss Art. 6d f. VRG innert dem 7. September 2026 auf. Innerhalb der erwähnten Frist erfolgte keine Eingabe, welche der ausdrücklichen Aufforderung des Vorsitzenden entspricht. Somit ist auf die Eingaben vom 18. und 20. August 2026 gestützt auf Art. 38 Abs. 3 VRG nicht einzutreten."
-            },
-            {
-              "marke": "E. 3",
-              "tiefe": 1,
-              "text": "/ 5 in unziemlicher Form abgefasst, unleserlich oder unnötig umfangreich, wird eine angemessene Frist zur Behebung des Mangels angesetzt mit der Androhung, dass auf die Eingabe sonst nicht eingetreten werde (Abs. 3). Gemäss Art. 6d Abs. 1 VRG können schriftliche Verfahrenshandlungen in Papierform oder nach den Vorgaben des Gesetzes über die Verwaltungsrechtspflege elektronisch erfolgen."
             },
             {
               "marke": "E. 3.1",
@@ -83,17 +78,16 @@
               "marke": "E. 4",
               "tiefe": 1,
               "text": "Bei diesem Verfahrensausgang sind die Gerichtskosten gestützt auf Art. 73 Abs. 1 VRG von der Beschwerdeführerin zu tragen. Aufgrund des geringen Verfahrensaufwands für den Einzelrichter wird die Staatsgebühr auf CHF 200.00 festgesetzt. Es wird keine Entschädigung zugesprochen."
-            },
-            {
-              "marke": "E. 5",
-              "tiefe": 1,
-              "text": "/ 5 Es wird erkannt:"
             }
           ]
         },
         {
           "typ": "dispositiv",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Es wird erkannt:"
+            },
             {
               "marke": "1.",
               "text": "Auf die Eingaben vom 18. und 20. August 2026 wird nicht eingetreten."
@@ -108,14 +102,18 @@
             },
             {
               "marke": "4.",
-              "text": "[Rechtsmittelbelehrung] 5. [Mitteilung an:]"
+              "text": "[Rechtsmittelbelehrung]"
+            },
+            {
+              "marke": "5.",
+              "text": "[Mitteilung an:]"
             }
           ]
         }
       ],
       "dispositivOrders": [
         "Auf die Eingaben vom 18. und 20. August 2026 wird nicht eingetreten.",
-        "Die Gerichtskosten, bestehend aus\n–\neiner Staatsgebühr von\nCHF\n200.00\n–\nund den Kanzleiausgaben von\nCHF\n136.00\nTotal\nCHF\n336.00\ngehen zulasten von A._____.",
+        "Die Gerichtskosten, bestehend aus – einer Staatsgebühr von CHF 200.00 – und den Kanzleiausgaben von CHF 136.00 Total CHF 336.00 gehen zulasten von A._____.",
         "Es wird keine Entschädigung zugesprochen.",
         "[Rechtsmittelbelehrung]",
         "[Mitteilung an:]"
@@ -140,11 +138,12 @@
       "bestand": "snapshot",
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
-      "quelleUrl": "https://entscheidsuche.gr.ch/tribunavtplus/ServletDownload/VR2_2026_45_ea3b182beef59b8c349185d9526f43b08ca2264ab0e2c0acca19b59adcd609764f7990ea5ef36f36a0ea7b878b83a79c27405c2a461895820222429ca2c13f6dedc1bc0425c099a9488a18062b80f8de?path=ea3b182beef59b8c349185d9526f43b08ca2264ab0e2c0acca19b59adcd609764f7990ea5ef36f36a0ea7b878b83a79c27405c2a461895820222429ca2c13f6dedc1bc0425c099a9488a18062b80f8de&pathIsEncrypted=1&dossiernummer=VR2_2026_45",
-      "abgerufen": "2026-09-25",
+      "quelleUrl": "https://entscheidsuche.gr.ch/?dec=b2ca2516cdcc4423b15ec729cd04d131&index=OG&locale=de",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "2e45313f823196770fd81b3bea6979219708a34306726670e0ed884d87d4933f",
-      "sha": "998c06b5cf3e6f5c860c8ec279aafa7b1a329b9fcb9bff163b81368a513c7e84",
-      "ecli": "ECLI:CH:GRG:2026:VR2.2026.45"
+      "sha": "6d051001081d5a2b961fcfe7800932abcd380fea2e083952e9f9299cc5699492",
+      "ecli": "ECLI:CH:GRG:2026:VR2.2026.45",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

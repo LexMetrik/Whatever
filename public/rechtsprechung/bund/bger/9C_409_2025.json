@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/9C_409_2025",
@@ -29,8 +29,55 @@
       "regesteAmtlich": false,
       "abschnitte": [
         {
+          "typ": "sachverhalt",
+          "vollstaendig": true,
+          "bloecke": [
+            {
+              "marke": null,
+              "text": "Nach Einsicht in die Verfügung vom 14. Juli 2025, mit welcher das Verwaltungsgericht des Kantons Bern im Verfahren IV 200 2025 381 das Gesuch des A.________ um unentgeltliche Rechtspflege wegen Aussichtslosigkeit abwies und den Gesuchsteller unter Androhung des Nichteintretens für den Fall der Nichtbezahlung sowie unter Hinweis auf Art. 103 Abs. 1 BGG ersuchte, innerhalb der Nachfrist bis zum 28. Juli 2025 einen Kostenvorschuss in der Höhe von Fr. 800.- einzuzahlen, in die dagegen gerichtete Eingabe des A.________ vom 24. Juli 2025 (Poststempel) und das Gesuch um unentgeltliche Rechtspflege (Verfahren 9C_409/2025), in das sowohl von A.________ als auch vom Verwaltungsgericht eingereichte Urteil IV 200 2025 381 vom 29. Juli 2025, mit welchem dieses auf die Beschwerde nicht eintrat und die Verfahrenskosten von Fr. 200.- A.________ auferlegte, in die als \"Ergänzende Stellungnahme zum Verfahren 9C_409/2025 (Abweisung des Gesuchs um unentgeltliche Rechtspflege im Verfahren IV 200 2025 381) \" bezeichnete weitere Eingabe des A.________ vom 4. August 2025 (Poststempel),"
+            }
+          ]
+        },
+        {
+          "typ": "erwaegung",
+          "bloecke": [
+            {
+              "marke": null,
+              "text": "in Erwägung,"
+            },
+            {
+              "marke": null,
+              "text": "dass das Verwaltungsgericht mit Urteil vom 29. Juli 2025 auf die Beschwerde (einzig) mit der Begründung nicht eintrat, der Beschwerdeführer habe innerhalb der Nachfrist bis zum 28. Juli 2025 weder den Kostenvorschuss bezahlt noch die Beschwerde zurückgezogen,"
+            },
+            {
+              "marke": null,
+              "text": "dass mit Urteil vom 29. Juli 2025 das Gesuch um unentgeltliche Rechtspflege respektive das entsprechende Beschwerdeverfahren gegenstandslos geworden ist (vgl. Felix Uhlmann, in: Basler Kommentar, Bundesgerichtsgesetz, 3. Aufl. 2018, N. 28 zu Art. 93 BGG), hat doch der Beschwerdeführer die Möglichkeit, die Auferlegung der Verfahrenskosten innert Rechtsmittelfrist mit dem Endentscheid anzufechten (in analoger Anwendung von Art. 93 Abs. 3 BGG; vgl. Urteil 5A_776/2014 vom 14. Oktober 2014 E. 3.1),"
+            },
+            {
+              "marke": null,
+              "text": "dass im vorliegenden, lediglich die Verfügung vom 14. Juli 2025 betreffenden Verfahren offen zu bleiben hat, ob und allenfalls inwiefern das vorinstanzliche Vorgehen insgesamt zu Beanstandungen Anlass gibt,"
+            },
+            {
+              "marke": null,
+              "text": "dass sich auch Weiterungen zum mutmasslichen Prozessausgang erübrigen, da der nicht anwaltlich vertretene Beschwerdeführer keinen Anspruch auf Parteientschädigung hat und umständehalber auf die Erhebung von Gerichtskosten verzichtet wird (Art. 66 Abs. 1 Satz 2 BGG),"
+            },
+            {
+              "marke": null,
+              "text": "dass das Gesuch um unentgeltliche Rechtspflege im Verfahren vor Bundesgericht damit gegenstandslos geworden ist,"
+            },
+            {
+              "marke": null,
+              "text": "dass die Verfahrensabschreibung zufolge Gegenstandslosigkeit, Rückzugs oder Vergleichs in die Zuständigkeit der Instruktionsrichterin als Einzelrichterin fällt (Art. 32 Abs. 2 BGG),"
+            }
+          ]
+        },
+        {
           "typ": "dispositiv",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "verfügt die Einzelrichterin:"
+            },
             {
               "marke": "1.",
               "text": "Die Beschwerde wird als gegenstandslos abgeschrieben."
@@ -45,7 +92,23 @@
             },
             {
               "marke": null,
-              "text": "Luzern, 11. August 2025 Im Namen der III. öffentlich-rechtlichen Abteilung des Schweizerischen Bundesgerichts Die Einzelrichterin: Bollinger Der Gerichtsschreiber: Williner"
+              "text": "Luzern, 11. August 2025"
+            },
+            {
+              "marke": null,
+              "text": "Im Namen der III. öffentlich-rechtlichen Abteilung"
+            },
+            {
+              "marke": null,
+              "text": "des Schweizerischen Bundesgerichts"
+            },
+            {
+              "marke": null,
+              "text": "Die Einzelrichterin: Bollinger"
+            },
+            {
+              "marke": null,
+              "text": "Der Gerichtsschreiber: Williner"
             }
           ]
         }
@@ -53,7 +116,7 @@
       "dispositivOrders": [
         "Die Beschwerde wird als gegenstandslos abgeschrieben.",
         "Es werden keine Gerichtskosten erhoben.",
-        "Diese Verfügung wird den Parteien, dem Bundesamt für Sozialversicherungen und der IV-Stelle Bern schriftlich mitgeteilt.\nLuzern, 11. August 2025"
+        "Diese Verfügung wird den Parteien, dem Bundesamt für Sozialversicherungen und der IV-Stelle Bern schriftlich mitgeteilt."
       ],
       "zitierteNormen": [
         "Art. 103 Abs. 1 BGG",
@@ -73,10 +136,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://11-08-2025-9C_409-2025&lang=de&type=show_document",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "26bd1d39319e922aeb9aedbfe7aeebda61184359c06ac590794b719ed9672dcc",
-      "sha": "724b1cd57ee24aae5936aacf1bf8a3760ef4c2b3c345654842913c6ce7ad37a9",
-      "ecli": "ECLI:CH:BGER:2025:9C_409.2025"
+      "sha": "4a7619edc21664708fce9f53554107315cf643fe2c590eb181e2b6efc8faa16e",
+      "ecli": "ECLI:CH:BGER:2025:9C_409.2025",
+      "gliederung": "ungegliedert"
     }
   ]
 }

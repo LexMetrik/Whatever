@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/2C_128_2007",
@@ -30,23 +30,51 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
-              "marke": "A.",
-              "tiefe": 1,
-              "text": "Im Februar 2003 heiratete die ukrainische Staatsangehörige A.________ (geb. 1966) den Schweizer Bürger D.________. Darauf wurde ihr gestützt auf Art. 7 Abs. 1 des Bundesgesetzes vom 26. März 1931 über Aufenthalt und Niederlassung der Ausländer (ANAG; SR 142.20) eine Aufenthaltsbewilligung für den Kanton Basel-Landschaft erteilt. Im Rahmen des Familiennachzugs holte A.________ im Februar 2004 ihre Söhne B.________ (geb. 1993) und C.________ (geb. 1986) aus der Ukraine zu sich, welche ebenfalls eine Aufenthaltsbewilligung erhielten."
+              "marke": null,
+              "text": "A. Im Februar 2003 heiratete die ukrainische Staatsangehörige A.________ (geb. 1966) den Schweizer Bürger D.________. Darauf wurde ihr gestützt auf Art. 7 Abs. 1 des Bundesgesetzes vom 26. März 1931 über Aufenthalt und Niederlassung der Ausländer (ANAG; SR 142.20) eine Aufenthaltsbewilligung für den Kanton Basel-Landschaft erteilt. Im Rahmen des Familiennachzugs holte A.________ im Februar 2004 ihre Söhne B.________ (geb. 1993) und C.________ (geb. 1986) aus der Ukraine zu sich, welche ebenfalls eine Aufenthaltsbewilligung erhielten. B. Seit August 2006 leben die Eheleute getrennt. Am 20. September 2006 hat die Fremdenpolizeibehörde des Kantons Basel-Landschaft die Verlängerung der Aufenthaltsbewilligungen für A.________ und ihre Söhne dem Bundesamt für Migration zur Zustimmung nach Art. 18 Abs. 3 und 4 ANAG unterbreitet. Mit Verfügungen vom 6. November 2006 verweigerte dieses die beantragte Zustimmung; es ordnete gleichzeitig die Wegweisung der Betroffenen an unter Ansetzung einer Ausreisefrist bis zum 8. Februar 2007. Dagegen gelangten A.________ und ihre Söhne am 7. Dezember 2006 an den Beschwerdedienst des Eidgenössischen Justiz- und Polizeidepartments, wobei sie um unentgeltliche Prozessführung und Verbeiständung ersuchten."
             },
             {
-              "marke": "B.",
+              "marke": "C.",
               "tiefe": 1,
-              "text": "Seit August 2006 leben die Eheleute getrennt. Am 20. September 2006 hat die Fremdenpolizeibehörde des Kantons Basel-Landschaft die Verlängerung der Aufenthaltsbewilligungen für A.________ und ihre Söhne dem Bundesamt für Migration zur Zustimmung nach Art. 18 Abs. 3 und 4 ANAG unterbreitet. Mit Verfügungen vom 6. November 2006 verweigerte dieses die beantragte Zustimmung; es ordnete gleichzeitig die Wegweisung der Betroffenen an unter Ansetzung einer Aus"
+              "text": ""
+            },
+            {
+              "marke": "C.a",
+              "tiefe": 2,
+              "text": "Der Instruktionsrichter des ab dem 1. Januar 2007 an Stelle des Eidgenössischen Justiz- und Polizeidepartements zuständigen Bundesverwaltungsgerichts wies das erwähnte Gesuch um unentgeltliche Rechtspflege am 28. Februar 2007 ab mit der Begründung, die Beschwerde vom 7. Dezember 2006 erscheine aussichtslos. Im gleichen Entscheid setzte er A.________ und ihren Söhnen eine Frist bis zum 30. März 2007 an, um einen Gerichtskostenvorschuss von Fr. 700.-- einzuzahlen."
+            },
+            {
+              "marke": "C.b",
+              "tiefe": 2,
+              "text": "Hierauf haben A.________ und ihre Söhne mit Rechtsschrift vom 15. April (Postaufgabe 16. April) 2007 beim Bundesgericht Beschwerde eingereicht mit dem Antrag, den Entscheid des Bundesverwaltungsgerichts vom 28. Februar 2007 aufzuheben und ihnen unentgeltliche Rechtspflege für das Verfahren vor diesem Gericht zu gewähren (bundesgerichtliches Verfahren 2C_128/2007)."
+            },
+            {
+              "marke": "D.",
+              "tiefe": 1,
+              "text": ""
+            },
+            {
+              "marke": "D.a",
+              "tiefe": 2,
+              "text": "Das Bundesverwaltungsgericht trat mit Urteil vom 17. April 2007 auf die bei ihm hängige Beschwerde vom 7. Dezember 2006 nicht ein, da der mit Zwischenverfügung vom 28. Februar 2007 verlangte Kostenvorschuss nicht geleistet worden war. Es auferlegte A.________ und ihren Söhnen Verfahrenskosten von Fr. 300.--."
+            },
+            {
+              "marke": "D.b",
+              "tiefe": 2,
+              "text": "Mit Beschwerde vom 18. Mai 2007 ersuchen A.________ und ihre Söhne das Bundesgericht um Aufhebung des Urteils vom 17. April 2007; das Bundesverwaltungsgericht solle angewiesen werden, die Beschwerde vom 7. Dezember 2006 materiell zu behandeln (bundesgerichtliches Verfahren 2C_230/2007). E. Das Bundesamt für Migration und das Bundesverwaltungsgericht verzichten in beiden Verfahren auf eine Vernehmlassung. Letzteres weist nur darauf hin, dass es das Urteil vom 17. April 2007 in Unkenntnis des bundesgerichtlichen Verfahrens 2C_128/2007 getroffen habe."
             }
           ]
         },
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Das Bundesgericht zieht in Erwägung:"
+            },
             {
               "marke": "E. 1",
               "tiefe": 1,
@@ -92,6 +120,10 @@
         {
           "typ": "dispositiv",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
             {
               "marke": "1.",
               "text": "Die Verfahren 2C_128/2007 und 2C_230/2007 werden vereinigt."
@@ -153,10 +185,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=highlight_simple_query&page=32&from_date=12.10.2007&to_date=31.10.2007&sort=relevance&insertion_date=&top_subcollection_aza=all&query_words=&rank=317&azaclir=aza&highlight_docid=aza%3A%2F%2F17-10-2007-2C_128-2007&number_of_ranks=407",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "0c8d6fba48e266bee07e714ca3edd82e1e2ffcbee7392c876646af4ef5b6b35d",
-      "sha": "0019c54f27f8d0c459ab77e8fe4a0aedd87566825e4bb54dbf6036c374a51f21",
-      "ecli": "ECLI:CH:BGER:2007:2C_128.2007"
+      "sha": "ad79f09213671e7aa6768852ab24144e60b2146fafe696ffe4e9ec998417627c",
+      "ecli": "ECLI:CH:BGER:2007:2C_128.2007",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

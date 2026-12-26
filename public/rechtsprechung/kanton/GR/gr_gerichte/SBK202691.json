@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-25",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "kanton/GR/gr_gerichte/SBK202691",
@@ -52,7 +52,7 @@
             {
               "marke": "E. 2",
               "tiefe": 1,
-              "text": "Ausgangspunkt bildet der strafrechtliche Schutz des Amtsgeheimnisses, welcher in Art. 320 StGB geregelt ist. Demgemäss wird mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft, wer ein Geheimnis offenbart, das ihm in seiner Eigenschaft als Mitglied einer Behörde oder als Beamter anvertraut worden ist, oder das er in seiner amtlichen oder dienstlichen Stellung wahrgenommen hat. Die Verletzung des Amtsgeheimnisses ist auch nach Beendigung des amtlichen oder dienstlichen Verhältnisses strafbar (Ziff. 1). Der Täter ist nicht strafbar, wenn er das Geheimnis mit schriftlicher Einwilligung seiner vorgesetzten Behörde offenbart hat (Ziff. 2). Hinsichtlich des Begriffs der Beamtin beziehungsweise des Beamten nimmt Art. 320 StGB Bezug auf die Legaldefinition in Art. 110 Abs. 3 StGB, wonach als Beamte die Beamten und Angestellten einer öffentlichen Verwaltung und der"
+              "text": "Ausgangspunkt bildet der strafrechtliche Schutz des Amtsgeheimnisses, welcher in Art. 320 StGB geregelt ist. Demgemäss wird mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft, wer ein Geheimnis offenbart, das ihm in seiner Eigenschaft als Mitglied einer Behörde oder als Beamter anvertraut worden ist, oder das er in seiner amtlichen oder dienstlichen Stellung wahrgenommen hat. Die Verletzung des Amtsgeheimnisses ist auch nach Beendigung des amtlichen oder dienstlichen Verhältnisses strafbar (Ziff. 1). Der Täter ist nicht strafbar, wenn er das Geheimnis mit schriftlicher Einwilligung seiner vorgesetzten Behörde offenbart hat (Ziff. 2). Hinsichtlich des Begriffs der Beamtin beziehungsweise des Beamten nimmt Art. 320 StGB Bezug auf die Legaldefinition in Art. 110 Abs. 3 StGB, wonach als Beamte die Beamten und Angestellten einer öffentlichen Verwaltung und der Rechtspflege sowie die Personen, die provisorisch ein Amt bekleiden oder provisorisch bei einer öffentlichen Verwaltung oder der Rechtspflege angestellt sind oder vorübergehend amtliche Funktionen ausüben, gelten. Art. 9 EGzSchKG konkretisiert diese Bestimmung bezüglich der Schweigepflicht von Betreibungs- und Konkursbeamten. Demnach sind die Amtspersonen, ihre Angestellten und Hilfspersonen, die mit der ausseramtlichen Konkursverwaltung, der Sachwaltung oder der Liquidation beauftragten Personen, die Aufsichts- und Gerichtsbehörden sowie die Polizei verpflichtet, über alle in Ausübung ihres Amtes erlangten Kenntnisse und anvertrauten Geheimnisse Verschwiegenheit zu wahren, soweit nicht nach Bundesrecht ein Einsichtsrecht in Protokolle oder Register besteht oder sie durch ausdrückliche Vorschriften zur Anzeige oder Mitteilung an Behörden verpflichtet sind. Daraus ergibt sich, dass die Gesuchstellerin als Angestellte des Betreibungsamtes Viamala der Schweigepflicht untersteht und grundsätzlich jegliche Auskunft über Geheimnisse, die ihr in ihrer amtlichen Eigenschaft anvertraut worden sind oder die sie bei der Ausübung ihres Amtes wahrgenommen hat, verweigern muss. Eine Ausnahme besteht dann, wenn die vorgesetzte Behörde – vorliegend also das Obergericht – die Auskunftserteilung bewilligt (Art. 320 Ziff. 2 StGB) oder zu einer Aussage vor den Strafverfolgungsbehörden ermächtigt (Art. 170 Abs. 2 StPO)."
             },
             {
               "marke": "E. 3",
@@ -62,18 +62,22 @@
             {
               "marke": "E. 4",
               "tiefe": 1,
-              "text": "/ 5 Gesuchstellerin in Bezug auf die Einleitung und die Mitwirkung an einem allfälligen Strafverfahren gegen B._____ vom Amtsgeheimnis zu entbinden."
+              "text": "Vorliegend sind keine Umstände ersichtlich, welche das Interesse an der Wahrheitsfindung in einem Strafverfahren gegen B._____ aufzuwiegen vermöchten. Im Raum stehen Beleidigungen sowie Drohungen gegen Behörden und Beamte, welche A._____ betreffen. Nicht nur das private Interesse der Angestellten des Betreibungsamts Viamala, sondern auch das öffentliche Interesse an der Wahrheitsfindung ist als besonders gewichtig zu werten. Damit ist die Gesuchstellerin in Bezug auf die Einleitung und die Mitwirkung an einem allfälligen Strafverfahren gegen B._____ vom Amtsgeheimnis zu entbinden."
             },
             {
               "marke": "E. 5",
               "tiefe": 1,
-              "text": "/ 5 Es wird erkannt:"
+              "text": "In Fällen der Entbindung vom Amtsgeheimnis, welches ein Verfahren auf einseitigen Antrag darstellt, werden von den Beteiligten, unabhängig vom Verfahrensausgang, praxisgemäss keine Kosten erhoben. Die angefallenen Verfahrenskosten gehen daher zu Lasten des Kantons Graubünden."
             }
           ]
         },
         {
           "typ": "dispositiv",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Es wird erkannt:"
+            },
             {
               "marke": "1.",
               "text": "A._____ wird im Zusammenhang mit den von B._____ im Rahmen des Kontakts mit dem Betreibungs- und Konkursamt der Region Viamala mutmasslich begangenen Straftaten (Beschimpfungen, Drohungen etc.) gegenüber den Strafverfolgungsbehörden und Gerichten vom Amtsgeheimnis entbunden."
@@ -84,13 +88,17 @@
             },
             {
               "marke": "3.",
-              "text": "[Rechtsmittelbelehrung] 4. [Mitteilung an:]"
+              "text": "[Rechtsmittelbelehrung]"
+            },
+            {
+              "marke": "4.",
+              "text": "[Mitteilung an:]"
             }
           ]
         }
       ],
       "dispositivOrders": [
-        "A._____ wird im Zusammenhang mit den von B._____ im Rahmen des\nKontakts mit dem Betreibungs- und Konkursamt der Region Viamala\nmutmasslich begangenen Straftaten (Beschimpfungen, Drohungen etc.)\ngegenüber\nden\nStrafverfolgungsbehörden\nund\nGerichten\nvom\nAmtsgeheimnis entbunden.",
+        "A._____ wird im Zusammenhang mit den von B._____ im Rahmen des Kontakts mit dem Betreibungs- und Konkursamt der Region Viamala mutmasslich begangenen Straftaten (Beschimpfungen, Drohungen etc.) gegenüber den Strafverfolgungsbehörden und Gerichten vom Amtsgeheimnis entbunden.",
         "Es werden keine Kosten erhoben.",
         "[Rechtsmittelbelehrung]",
         "[Mitteilung an:]"
@@ -116,11 +124,12 @@
       "bestand": "snapshot",
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
-      "quelleUrl": "https://entscheidsuche.gr.ch/tribunavtplus/ServletDownload/SBK_2026_91_ea3b182beef59b8c349185d9526f43b08ca2264ab0e2c0acca19b59adcd60976afd76cf4d5fcb90706a76e04671fe8e5802f7e12b347a2b3430cdab29f1555dfedc1bc0425c099a9488a18062b80f8de?path=ea3b182beef59b8c349185d9526f43b08ca2264ab0e2c0acca19b59adcd60976afd76cf4d5fcb90706a76e04671fe8e5802f7e12b347a2b3430cdab29f1555dfedc1bc0425c099a9488a18062b80f8de&pathIsEncrypted=1&dossiernummer=SBK_2026_91",
-      "abgerufen": "2026-09-25",
+      "quelleUrl": "https://entscheidsuche.gr.ch/?dec=7ef16a70cbe042b0bad7f4bdf2b44d72&index=OG&locale=de",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "0fb393c66d40b84403f74a27d352c214a88bf9518083dabac914ae9eff7bf502",
-      "sha": "06286e835d17028d2d3b4693350ad541c844c2281781ef866098ad8e1b040310",
-      "ecli": "ECLI:CH:GRG:2026:SBK.2026.91"
+      "sha": "1c0936e018770a12028a7e0f19a782994c552f4f07cd0674b0e6784bca785d0e",
+      "ecli": "ECLI:CH:GRG:2026:SBK.2026.91",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }
