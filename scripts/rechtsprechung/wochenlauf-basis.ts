@@ -22,7 +22,7 @@
 //
 // Modus «prüfen» (direkt vor dem Push): dieselbe inPruefung-Frage noch einmal —
 // zwischen Laufstart und Push liegen bis zu zwei Stunden. Exit 3 = in Prüfung
-// (GITHUB_OUTPUT: verworfen, grund), jeder andere Exit ≠ 0 = Fehler von gh/git.
+// (GITHUB_OUTPUT: verworfen, grund), Exit 4 = PR nicht mehr offen, jeder andere Exit ≠ 0 = Fehler von gh/git.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -76,6 +76,9 @@ function main(): void {
   const pruefe = arg('--pruefe');
   if (pruefe) {
     const branch = arg('--branch') ?? '';
+    // Zuerst der Zustand: nach Landung oder Schliessung fehlt oft auch der Zweig.
+    const { state } = JSON.parse(gh('pr', 'view', pruefe, '--json', 'state')) as { state: string };
+    if (state !== 'OPEN') { console.log(`::warning::PR #${pruefe} ist nicht mehr offen (${state}) — nicht überschrieben.`); process.exit(4); }
     git('fetch', '-q', 'origin', branch, 'main');
     const grund = inPruefung(sammle(pruefe, branch));
     if (grund) { console.log(`::warning::PR #${pruefe} ist inzwischen in Prüfung (${grund}) — nicht überschrieben.`); ausgabe({ verworfen: 'true', grund }); process.exit(3); }
@@ -89,7 +92,7 @@ function main(): void {
   const offen = (JSON.parse(gh('pr', 'list', '--state', 'open', '--limit', '200', '--json', 'number,headRefName')) as Array<{ number: number; headRefName: string }>)
     .filter((p) => p.headRefName.startsWith(PR_PRAEFIX)).sort((a, b) => b.number - a.number);
   if (offen.length > 1) console.log(`::warning::${offen.length} offene Auto-PRs (${offen.map((p) => `#${p.number}`).join(', ')}) — es wird nur #${offen[0].number} fortgeführt.`);
-  let basis = { branch: `${PR_PRAEFIX}${datum}`, nr: '', lease: '', aussetzen: '', grund: '', vorwocheVerworfen: '', vorwoche: null as Vorwoche | null };
+  let basis = { branch: `${PR_PRAEFIX}${datum}`, nr: '', lease: '', aussetzen: '', grund: '', vorwocheVerworfen: '', vorwoche: null as Vorwoche | null, aeltere: offen.slice(1).map((p) => p.number) };
   if (offen.length) {
     const { number, headRefName: branch } = offen[0];
     git('fetch', '-q', 'origin', branch);

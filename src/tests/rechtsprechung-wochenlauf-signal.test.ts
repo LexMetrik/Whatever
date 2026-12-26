@@ -10,6 +10,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileS
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { BOT } from '../../scripts/rechtsprechung/wochenlauf-kern';
+import { baueBericht, type BerichtDaten } from '../../scripts/rechtsprechung/wochenlauf-bericht';
 import { baueMeldung, MARKE } from '../../scripts/rechtsprechung/wochenlauf-meldung';
 
 const yml = readFileSync('.github/workflows/rechtsprechung-wochenlauf.yml', 'utf8');
@@ -33,8 +34,10 @@ function fahre(name: string, env: Record<string, string>, npxExit = 0) {
   const bin = join(d, 'bin');
   mkdirSync(bin);
   const log = join(d, 'log');
-  attrappe(bin, 'git', `echo "git $*" >> "${log}"`);
-  attrappe(bin, 'gh', `echo "gh $*" >> "${log}"; [ "$1 $2" = "pr list" ] && echo 77; exit 0`);
+  // SCHEITERT: Befehlsanfang, der mit Exit 1 enden soll (z. B. «git push»).
+  const ende = '[ -n "$SCHEITERT" ] && [[ "${0##*/} $*" == "$SCHEITERT"* ]] && exit 1';
+  attrappe(bin, 'git', `echo "git $*" >> "${log}"; ${ende}; exit 0`);
+  attrappe(bin, 'gh', `echo "gh $*" >> "${log}"; ${ende}; [ "$1 $2" = "pr list" ] && echo 77; exit 0`);
   attrappe(bin, 'npx', `echo "npx $*" >> "${log}"; exit ${npxExit}`);
   writeFileSync(join(d, 'schritt.sh'), skript(schritt(name)));
   const r = spawnSync('bash', ['-e', join(d, 'schritt.sh')], {
@@ -64,6 +67,17 @@ describe('A · Wochen-PR in Prüfung ⇒ Lauf grün, aber gemeldet', () => {
     const env = { NR: '1315', GRUND: 'Label in-pruefung', DATUM: '2026-12-28', RUN_URL: 'https://x/1', VERWORFEN: '' };
     expect(fahre(MELDEN, env).befehle).toContain('--nr=1315 --datum=2026-12-28 --grund=Label in-pruefung --lauf=https://x/1\n');
     expect(fahre(MELDEN, { ...env, VERWORFEN: 'true' }).befehle).toContain('--lauf=https://x/1 --verworfen\n');
+  });
+  it('scheitert das Schreiben, wird der Schritt rot; kein Schritt des Workflows schluckt Rot', () => {
+    // Mutation: `|| true` am Bericht-Schritt oder `continue-on-error` an einem Schritt ⇒ rot.
+    expect(fahre(MELDEN, { NR: '1315', GRUND: 'g', DATUM: '2026-12-28', RUN_URL: 'u', VERWORFEN: '' }, 1).code).toBe(1);
+    expect(yml).not.toContain('continue-on-error');
+  });
+  it('Label-Datum nur, wenn das Label der Grund ist', () => {
+    // Mutation: Grund-Vergleich streichen ⇒ «Kommentar/Review … (Label seit …)».
+    const t = baueMeldung('', { nr: '1315', grund: 'Kommentar/Review von x', seit: '2026-12-25', verworfen: false, datum: '2026-12-28', lauf: 'u' });
+    expect(t).toContain('Grund: Kommentar/Review von x. Betroffene');
+    expect(t).not.toContain('Label');
   });
   it('Text: Grund, seit wann, Zahl der Läufe, was zu tun ist; Zeilen werden fortgeschrieben', () => {
     const m = { nr: '1315', grund: 'Label in-pruefung', seit: '2026-12-25', verworfen: false };
@@ -95,6 +109,18 @@ describe('B · Prüfung beginnt während des Laufs ⇒ rot, Ergebnis gesichert',
     expect(r.out).toMatch(/^::error .*liess sich nicht feststellen \(Exit 1/m);
     expect(r.out).not.toContain('kam während des Laufs in Prüfung');
     expect(r.befehle).not.toMatch(/git push|gh pr/);
+  });
+  it('Exit 4 = nicht mehr offen: rot mit eigener Meldung, kein Push', () => {
+    // Mutation: Zweig für Exit 4 auf `exit 0` ⇒ grün.
+    const r = fahre(PR, env, 4);
+    expect(r.code).toBe(1);
+    expect(r.out).toMatch(/^::error .*PR #1315 wurde während des Laufs gelandet oder geschlossen/m);
+    expect(r.befehle).toContain('git commit');
+    expect(r.befehle).not.toMatch(/git push|gh pr/);
+  });
+  it.each(['git push', 'gh pr edit'])('scheitert «%s», wird der Schritt rot', (SCHEITERT) => {
+    // Mutation: `|| true` hinter den Befehl ⇒ grün.
+    expect(fahre(PR, { ...env, SCHEITERT }, 0).code).toBe(1);
   });
   it('unberührter PR: wie bisher Push mit Lease und PR-Update', () => {
     const r = fahre(PR, env, 0);
@@ -142,20 +168,32 @@ describe('CLIs gegen ein Wegwerf-Repo', () => {
     kopfAlt = g(w, 'rev-parse', 'HEAD').trim();
     g(w, 'checkout', '-q', 'main'); stand('main-neu'); g(w, 'push', '-q', 'origin', 'main'); // Konflikt mit ALT
   });
-  function cli(datei: string, args: string[], pr: { labels?: string[]; ghKaputt?: boolean; kommentar?: string } = {}) {
+  // Antworten der GitHub-API in Kurzform; der echte --jq-Ausdruck läuft darüber.
+  const EREIGNISSE = [
+    { event: 'labeled', label: { name: 'in-pruefung' }, created_at: '2026-11-01T08:00:00Z' },
+    { event: 'unlabeled', label: { name: 'in-pruefung' }, created_at: '2026-11-02T08:00:00Z' },
+    { event: 'head_ref_force_pushed', created_at: '2026-11-03T08:00:00Z' },
+    { event: 'labeled', label: { name: 'in-pruefung' }, created_at: '2026-12-25T01:23:43Z' },
+    { event: 'labeled', label: { name: 'bug' }, created_at: '2026-12-26T08:00:00Z' },
+    { event: 'unlabeled', label: { name: 'in-pruefung' }, created_at: '2026-12-27T08:00:00Z' },
+  ];
+  const kommentar = (id: number, type: 'User' | 'Bot', body: string) => ({ id, body, user: { login: type === 'Bot' ? 'github-actions[bot]' : 'mensch', type } });
+  function cli(datei: string, args: string[], pr: { labels?: string[]; ghKaputt?: boolean; kommentare?: unknown[]; state?: string; weitere?: number[] } = {}) {
     const lauf = mkdtempSync(join(d, 'lauf-'));
     execFileSync('git', ['clone', '-q', join(d, 'origin.git'), lauf], { stdio: 'ignore' });
     const bin = mkdtempSync(join(d, 'bin-'));
-    writeFileSync(join(bin, 'liste'), JSON.stringify([{ number: 1315, headRefName: ALT }]));
-    writeFileSync(join(bin, 'pr'), JSON.stringify({ body: 'Gegenpruefung: ausstehend', isDraft: true, labels: (pr.labels ?? []).map((name) => ({ name })) }));
-    writeFileSync(join(bin, 'kommentar'), pr.kommentar ? `${JSON.stringify({ id: 9, body: pr.kommentar })}\n` : '');
+    writeFileSync(join(bin, 'liste'), JSON.stringify([...(pr.weitere ?? []).map((number) => ({ number, headRefName: `auto/rechtsprechung-alt-${number}` })), { number: 1315, headRefName: ALT }]));
+    writeFileSync(join(bin, 'pr'), JSON.stringify({ body: 'Gegenpruefung: ausstehend', isDraft: true, state: pr.state ?? 'OPEN', labels: (pr.labels ?? []).map((name) => ({ name })) }));
+    writeFileSync(join(bin, 'kommentare'), JSON.stringify(pr.kommentare ?? []));
+    writeFileSync(join(bin, 'ereignisse'), JSON.stringify(EREIGNISSE));
     attrappe(bin, 'gh', pr.ghKaputt ? 'exit 1' : `cd "${bin}"; echo "$*" >> gh.log
+for ((i=1; i<=$#; i++)); do if [ "\${!i}" = --jq ]; then j=$((i+1)); f="\${!j}"; fi; done
 case "$*" in
   "pr list"*) cat liste;;
   "pr view"*) cat pr;;
   *"-X "*) ;;
-  *1315/events*) echo 2026-12-25;;
-  *issues/1315/comments*tojson) cat kommentar;;
+  *1315/events*) jq -r "$f" ereignisse;;
+  *issues/1315/comments*) jq -r "$f" kommentare;;
 esac`);
     const env: NodeJS.ProcessEnv = { ...process.env, PATH: `${bin}:${process.env.PATH}`, GITHUB_OUTPUT: join(bin, 'output'), GIT_COMMITTER_NAME: BOT, GIT_COMMITTER_EMAIL: 'bot@example.invalid' };
     delete env.VITEST; // sonst startet main() nicht (Import-Schutz der CLI)
@@ -185,6 +223,25 @@ esac`);
     expect(cli(BASIS, args)).toMatchObject({ code: 0, output: '' });
     expect(cli(BASIS, args, { ghKaputt: true })).toMatchObject({ code: 1, output: '' });
   }, 60_000);
+  it('B: --pruefe endet mit 4, wenn der PR gelandet oder geschlossen ist, auch mit Label', () => {
+    // Mutation: Zustand nicht lesen (alter Stand) ⇒ Exit 0, der Lauf pushte auf den verwaisten Zweig.
+    const args = ['--pruefe=1315', `--branch=${ALT}`];
+    expect(cli(BASIS, args, { state: 'CLOSED' })).toMatchObject({ code: 4, output: '' });
+    expect(cli(BASIS, args, { state: 'MERGED', labels: ['in-pruefung'] })).toMatchObject({ code: 4, output: '' });
+  }, 60_000);
+  it('C-Nachlauf: ältere offene Wochen-PRs bleiben im Bericht genannt, solange sie offen sind', () => {
+    // Mutation: `aeltere` nicht füllen, nicht durchreichen oder nicht ausgeben ⇒ rot.
+    expect(JSON.parse(cli(BASIS, ['--datum=2026-12-28'], { weitere: [1200, 1100] }).basis).aeltere).toEqual([1200, 1100]);
+    expect(readFileSync('scripts/rechtsprechung/wochenlauf.ts', 'utf8')).toContain('aeltere: b.aeltere }');
+    const bericht = (aeltere: number[]) => baueBericht({
+      datum: '2026-12-28', modus: 'woche', baender: { vor: 151, lauf: 152 }, basis: { branch: 'b', nr: '1600', vorwocheVerworfen: null, aeltere },
+      quellen: [], nachbau: [], vergleich: { neu: [], entfernt: [], jeGericht: [] }, dieseWoche: { neu: 0, entfernt: 0 },
+      bs: { aktualisiert: [], takedown: [] }, bsVoll: null, guards: [], tore: [], stichprobe: [], budget: [], frische: [], unerwartet: [],
+      entscheid: { entscheid: 'pr', gruende: [] }, mergeSchutzSperrt: true, laufUrl: null,
+    } as unknown as BerichtDaten);
+    expect(bericht([1315])).toContain('**Noch offen, nicht fortgeführt:** #1315.');
+    expect(bericht([])).not.toContain('Noch offen');
+  }, 30_000);
   it('Meldung: erster Lauf legt den Kommentar an, der nächste schreibt denselben fort, gh-Fehler ist rot', () => {
     const M = 'wochenlauf-meldung.ts';
     const args = ['--nr=1315', '--datum=2026-12-28', '--grund=Label in-pruefung', '--lauf=https://x/1'];
@@ -192,7 +249,9 @@ esac`);
     expect(neu.code, neu.out).toBe(0);
     expect(neu.gh).toContain(`api -X POST repos/{owner}/{repo}/issues/1315/comments -f body=${MARKE}`);
     expect(neu.gh).toContain('(Label seit 2026-12-25). Betroffene Läufe bisher: 1.');
-    const fort = cli(M, args, { kommentar: `${MARKE}\n- 2026-12-21: ausgesetzt, nichts gerechnet · https://x/0` });
+    // Mutation: jq-Filter auf «User», ohne Marke oder auf «unlabeled» ⇒ falscher oder neuer Kommentar, falsches Datum.
+    const alt = `${MARKE}\n- 2026-12-21: ausgesetzt, nichts gerechnet · https://x/0`;
+    const fort = cli(M, args, { kommentare: [kommentar(7, 'User', alt), kommentar(8, 'Bot', 'anderer Bot-Text'), kommentar(9, 'Bot', alt)] });
     expect(fort.gh).toContain('api -X PATCH repos/{owner}/{repo}/issues/comments/9 -f body=');
     expect(fort.gh).toContain('Betroffene Läufe bisher: 2.');
     expect(fort.gh).not.toContain('POST');

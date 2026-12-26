@@ -113,9 +113,9 @@ async function main(): Promise<void> {
   mkdirSync(aus, { recursive: true });
   const D = `--datum=${datum}`;
   const basisDatei = join(aus, 'basis.json');
-  const b = existsSync(basisDatei) ? JSON.parse(readFileSync(basisDatei, 'utf8')) as { branch?: string; nr?: string; vorwocheVerworfen?: string; vorwoche?: Vorwoche | null } : {};
+  const b = existsSync(basisDatei) ? JSON.parse(readFileSync(basisDatei, 'utf8')) as { branch?: string; nr?: string; vorwocheVerworfen?: string; vorwoche?: Vorwoche | null; aeltere?: number[] } : {};
   const vorwoche = b.vorwoche ?? null;
-  const basis = { branch: b.branch || null, nr: b.vorwocheVerworfen ? null : b.nr || null, vorwocheVerworfen: b.vorwocheVerworfen || null };
+  const basis = { branch: b.branch || null, nr: b.vorwocheVerworfen ? null : b.nr || null, vorwocheVerworfen: b.vorwocheVerworfen || null, aeltere: b.aeltere };
   const vorherLauf = leseRegister();
   let vorherMain = vorherLauf;
   try { vorherMain = regAus(git('show', `origin/main:${REGISTER}`)); } catch { /* ohne origin/main (lokal): Basis = Laufstart */ }

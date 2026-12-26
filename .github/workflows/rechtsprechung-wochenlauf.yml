@@ -15,8 +15,8 @@
 # Rotes Tor, Quellen-Ausfall oder Fehltreffer ⇒ PR als ENTWURF, Befund im
 # Body, dazu ::warning:: und Summary-Kopf «ENTWURF — ROT».
 # Wochen-PR in Prüfung ⇒ nichts gerechnet, Lauf grün, Bericht als Kommentar am
-# PR. Beginnt die Prüfung während des Laufs oder scheitert der PR-Schritt ⇒
-# ROT, das Gerechnete liegt als Artefakt am Lauf (QS-KORPUS, 26.12.2026).
+# PR. Beginnt die Prüfung während des Laufs, ist der PR nicht mehr offen oder
+# scheitert der PR-Schritt ⇒ ROT, das Gerechnete liegt als Artefakt am Lauf (QS-KORPUS, 26.12.2026).
 name: Rechtsprechung-Wochenlauf
 
 on:
@@ -142,7 +142,8 @@ jobs:
           if [ -s "$AUS/pfade.nul" ]; then git --literal-pathspecs add -A --pathspec-from-file="$AUS/pfade.nul" --pathspec-file-nul; fi
           git commit -q -F "$AUS/commit.txt"
           # Direkt vor dem Push noch einmal prüfen: der Lauf dauert bis zu drei
-          # Stunden (A9). Nur Exit 3 heisst «in Prüfung», alles andere ist ein
+          # Stunden (A9). Nur Exit 3 heisst «in Prüfung», Exit 4 «nicht mehr
+          # offen» (gelandet, geschlossen), alles andere ist ein
           # Fehler der Prüfung selbst. Der Commit steht schon, damit der Schritt
           # «Ergebnis sichern» ihn mitnehmen kann.
           if [ -n "$NR" ]; then
@@ -151,6 +152,10 @@ jobs:
             if [ "$code" -eq 3 ]; then
               echo "**PR #${NR} inzwischen in Prüfung — nicht überschrieben, Ergebnis verworfen (Artefakt «wochenlauf-ergebnis»).**" >> "$GITHUB_STEP_SUMMARY"
               echo "::error title=Ergebnis des Wochenlaufs verworfen::PR #${NR} kam während des Laufs in Prüfung und wurde nicht überschrieben. Zu tun: PR #${NR} prüfen und landen oder schliessen, dann den Lauf neu starten. Das Gerechnete liegt als Artefakt «wochenlauf-ergebnis» an diesem Lauf."
+              exit 1
+            elif [ "$code" -eq 4 ]; then
+              echo "**PR #${NR} ist nicht mehr offen — nichts gepusht, Ergebnis verworfen (Artefakt «wochenlauf-ergebnis»).**" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error title=Ergebnis des Wochenlaufs verworfen::PR #${NR} wurde während des Laufs gelandet oder geschlossen. Nichts gepusht. Zu tun: Lauf neu starten. Das Gerechnete liegt als Artefakt «wochenlauf-ergebnis» an diesem Lauf."
               exit 1
             elif [ "$code" -ne 0 ]; then
               echo "**Prüfung von PR #${NR} vor dem Push gescheitert (Exit ${code}) — nicht überschrieben (Artefakt «wochenlauf-ergebnis»).**" >> "$GITHUB_STEP_SUMMARY"

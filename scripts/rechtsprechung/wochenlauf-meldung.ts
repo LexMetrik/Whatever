@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { LABEL_IN_PRUEFUNG } from './wochenlauf-kern';
 
 export const MARKE = '<!-- wochenlauf-blockiert -->';
-export interface Meldung { nr: string; datum: string; grund: string; lauf: string; verworfen: boolean; seit: string | null }
+export interface Meldung { nr: string; datum: string; grund: string; lauf: string; verworfen: boolean; /** letztes Setzen des Labels; genannt nur, wenn das Label der Grund ist */ seit: string | null }
 
 /** Neuer Kommentartext: Klartext-Kopf plus alle bisherigen Lauf-Zeilen plus diese. */
 export function baueMeldung(alt: string, m: Meldung): string {
@@ -22,7 +22,7 @@ export function baueMeldung(alt: string, m: Meldung): string {
     MARKE,
     `**Dieser PR hält den Nachzug der Urteile an.** Solange er offen und in Prüfung ist, kommen keine neuen Entscheide in die Sammlung.`,
     '',
-    `Grund: ${m.grund || 'in Prüfung'}${m.seit ? ` (Label seit ${m.seit})` : ''}. Betroffene Läufe bisher: ${zeilen.length}.`,
+    `Grund: ${m.grund || 'in Prüfung'}${m.seit && m.grund === `Label ${LABEL_IN_PRUEFUNG}` ? ` (Label seit ${m.seit})` : ''}. Betroffene Läufe bisher: ${zeilen.length}.`,
     '',
     `Zu tun: PR #${m.nr} prüfen und landen oder schliessen. Der nächste Lauf zieht dann wieder nach.`,
     '',

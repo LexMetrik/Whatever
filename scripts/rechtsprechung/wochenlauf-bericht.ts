@@ -16,7 +16,7 @@ export interface BerichtDaten {
   modus: Modus;
   baender: { vor: number; lauf: number };
   /** Aufbau-Basis: offener Auto-PR der Vorwoche (Branch/Nr.) oder main; verworfene Vorwoche mit Grund. */
-  basis: { branch: string | null; nr: string | null; vorwocheVerworfen: string | null };
+  basis: { branch: string | null; nr: string | null; vorwocheVerworfen: string | null; /** weitere offene Auto-PRs, nicht fortgeführt */ aeltere?: number[] };
   quellen: Schritt[];
   nachbau: Schritt[];
   /** PR gesamt gegen origin/main (trägt eine Vorwoche mit). */
@@ -83,6 +83,7 @@ export function baueBericht(d: BerichtDaten): string {
       : d.basis.vorwocheVerworfen
         ? `**Vorwoche nicht übernommen:** ${d.basis.vorwocheVerworfen}. Dieser PR baut auf main auf; Einträge, die nur im alten PR stehen, dort sichern, bevor er geschlossen wird.`
         : 'Baut auf main auf (kein offener Auto-PR).',
+    ...(d.basis.aeltere?.length ? ['', `**Noch offen, nicht fortgeführt:** ${d.basis.aeltere.map((n) => `#${n}`).join(', ')}. Einträge, die nur dort stehen, sichern, bevor der PR geschlossen wird.`] : []),
     '',
     '## Zahlen je Gericht (PR gesamt gegen main)',
     '',
