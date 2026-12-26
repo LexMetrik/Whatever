@@ -21,6 +21,13 @@ export type Gerichtstyp =
   | 'bundesgericht' | 'bundesverwaltungsgericht' | 'bundesstrafgericht'
   | 'bundespatentgericht' | 'kantonal';
 
+/**
+ * Kennzeichen «die Erwägungs-Gliederung wurde beim Abruf über OpenCaseLaw gegen den Volltext
+ * abgeglichen». Fehlt es bei `quelle: 'opencaselaw'` (heute überall), warnt die UI und bietet keine
+ * «E. n»-Fundstellen an (§8). Maschineller Abgleich, KEINE fachliche Abnahme (§7).
+ */
+export type Gliederungsstand = 'am-volltext-geprueft';
+
 /** Abschnitts-Achse folgt der amtlichen Gliederung (OCL /structure). */
 export type Abschnittstyp = 'regeste' | 'sachverhalt' | 'erwaegung' | 'dispositiv';
 
@@ -169,6 +176,8 @@ export interface EntscheidSnapshot {
   /** true nur beim amtlich publizierten BGE; sonst maschinelle Zusammenfassung. */
   regesteAmtlich: boolean;
   abschnitte: EntscheidAbschnitt[];  // sachverhalt / erwaegung / dispositiv
+  /** Volltext-Abgleich von `abschnitte` (nur OCL-Abrufe); fehlend = nie abgeglichen. */
+  gliederung?: Gliederungsstand;
   /**
    * Nur bei BGE mit aufgelöstem Volltext: der amtliche BGE-Sammlungstext (der
    * publizierte «Auszug aus dem Urteil»). `abschnitte` trägt dann das VOLLSTÄNDIGE
@@ -176,6 +185,8 @@ export interface EntscheidSnapshot {
    * UI bietet einen Umschalter zwischen beiden. null/leer ⇒ kein separater Auszug.
    */
   auszugAbschnitte?: EntscheidAbschnitt[];
+  /** Volltext-Abgleich von `auszugAbschnitte` — der Sammlungstext kommt über dieselbe OCL-Gliederung. */
+  gliederungAuszug?: Gliederungsstand;
   dispositivOrders: string[];
   /**
    * Nur gesetzt, wenn die amtliche QUELLE selbst (nicht nur eine aza-Auswahl)

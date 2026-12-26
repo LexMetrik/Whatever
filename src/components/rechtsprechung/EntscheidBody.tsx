@@ -1,8 +1,9 @@
 import { useState, type MouseEvent } from 'react';
 import type { EntscheidAbschnitt, EntscheidBlock } from '../../lib/rechtsprechung/typen';
-import { ABSCHNITT_TITEL, abschnittAnker, segmente, gruppiereErwaegungen } from '../../lib/rechtsprechung/abschnitte';
+import { ABSCHNITT_TITEL, abschnittAnker, segmente, gruppiereErwaegungen, GLIEDERUNG_UNGEPRUEFT, type Gliederungslage } from '../../lib/rechtsprechung/abschnitte';
 import { NormText } from '../NormText';
 import { zitatMitAusweis, heuteIso } from '../../lib/format';
+import { QuellLink } from '../ui/QuellLink';
 
 // EntscheidBody: amtliches BGer-Lesebild (Art. 112 BGG: Sachverhalt → Erwägungen →
 // Dispositiv, feste Reihenfolge als Invariante).
@@ -76,13 +77,18 @@ function BodyText({ text }: { text: string }) {
 // segmente/ankerFuer/gruppiereErwaegungen kommen aus abschnitte.ts — EINE
 // Wahrheit der Erwägungs-Ankerbildung, geteilt mit der Norm-Chip-Fundstellensuche.
 
-export function EntscheidBody({ abschnitte, zitierung, bgeReferenz, quarantaene }: {
+export function EntscheidBody({ abschnitte, zitierung, bgeReferenz, quarantaene, gliederung = null, amtlicheUrl }: {
   abschnitte: EntscheidAbschnitt[];
   zitierung: string;
   bgeReferenz: string | null;
   /** Siehe `EntscheidSnapshot.quarantaene` (typen.ts) — Format `<grund>:<fremdeFundstelle>`. */
   quarantaene?: string;
+  /** `gliederungslage(snap)`; null = Quelle mit eigener, amtlicher Gliederung (BS). */
+  gliederung?: Gliederungslage | null;
+  amtlicheUrl?: string;
 }) {
+  // «E. n» ist nur dann eine zitierbare Fundstelle, wenn die Nummer belegt ist (§8).
+  const zitierbar = gliederung !== 'ungeprueft';
   // Kopier-Bestätigung für Screenreader (aria-live): zählt mit hoch, damit auch das
   // wiederholte Kopieren derselben Fundstelle erneut angekündigt wird.
   const [kopiert, setKopiert] = useState<{ text: string; n: number }>({ text: '', n: 0 });
@@ -121,6 +127,7 @@ export function EntscheidBody({ abschnitte, zitierung, bgeReferenz, quarantaene 
     }
   }
   function Ziffer({ label, marke, anker, stark }: { label: string; marke: string; anker: string; stark: boolean }) {
+    if (!zitierbar) return <span className={`mb-1 inline-flex num font-semibold ${stark ? 'text-ink-900 text-base' : 'text-ink-700 text-body-s'}`}>{label}</span>;
     return (
       <a href={`#${anker}`} onClick={(e) => kopiere(e, pinCite(marke), anker)} title={`${pinCite(marke)} — Fundstelle kopieren`}
         className={`mb-1 inline-flex items-baseline no-underline num font-semibold ${stark ? 'text-ink-900 text-base' : 'text-ink-700 text-body-s'}`}>
@@ -222,6 +229,12 @@ export function EntscheidBody({ abschnitte, zitierung, bgeReferenz, quarantaene 
     return (
       <section id={abschnittAnker(a.typ)} className="scroll-mt-[7rem] space-y-3">
         <h2 className="lc-overline text-brass-700">{ABSCHNITT_TITEL[a.typ]}</h2>
+        {a.typ === hinweisVor && !zitierbar && (
+          <p className="lc-notice-warn text-body-s" data-gliederung={gliederung}>
+            {GLIEDERUNG_UNGEPRUEFT}
+            {amtlicheUrl && <>{' '}<QuellLink href={amtlicheUrl} /></>}
+          </p>
+        )}
         {a.typ === 'sachverhalt' && a.vollstaendig === false && (
           <p className="text-micro text-ink-500 -mt-1">Auszug — der vollständige Sachverhalt steht in der amtlichen Fassung (Link unten).</p>
         )}
@@ -256,6 +269,8 @@ export function EntscheidBody({ abschnitte, zitierung, bgeReferenz, quarantaene 
   const ohneStruktur = abschnitte.length <= 1 && alleBloecke.length === 1 && !alleBloecke.some((b) => b.marke);
   const hatErw = abschnitte.some((a) => a.typ === 'erwaegung');
   const hatDisp = abschnitte.some((a) => a.typ === 'dispositiv');
+  // Hinweis am Kopf der Erwägungen; ohne Erwägungen am ersten Abschnitt.
+  const hinweisVor = hatErw ? 'erwaegung' : sortiert[0].typ;
 
   return (
     <div className="rsp-prose space-y-9">
