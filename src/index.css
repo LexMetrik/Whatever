@@ -4555,9 +4555,12 @@
 
 /* (a) W2·24-R6/L1 · Die Lesespalte wird nicht gemalt, solange der Tieflink-
    Sprung einschwingt (`inhalt-hooks-tieflink.tsx`). `visibility`, nicht
-   `display`: der Platz bleibt, also selbst kein Sprung. */
-html[data-lr6-anker-warten] #lc-lesespalte,
-html[data-lr6-anker-warten] footer { visibility: hidden; }
+   `display`: der Platz bleibt, also selbst kein Sprung. Nur am Bildschirm:
+   Druck und PDF dürfen nie ohne Gesetzestext herauskommen (E3W-WACKLER). */
+@media screen {
+  html[data-lr6-anker-warten] #lc-lesespalte,
+  html[data-lr6-anker-warten] footer { visibility: hidden; }
+}
 
 /* (b) HIER STAND die Rubriken-Wahl (`data-fuss-aus`, W2·24-D35-F2/D40) —
    gestrichen mit S6 W1f (24.9.2026): die Funktionszeile, deren Rubriken sie
