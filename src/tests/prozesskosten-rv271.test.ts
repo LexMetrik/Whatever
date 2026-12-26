@@ -83,3 +83,35 @@ it('SZ: MwSt. nur bei pauschaler Zusprechung enthalten (§ 2 Abs. 2 GebT); VS oh
   for (const t of texte('SZ')) expect(t).toContain('sofern das Gericht sie pauschal zuspricht');
   for (const t of texte('VS')) expect(t).not.toContain('pauschal');
 });
+
+describe('Auflagen der Gegenprüfung: Die Hinweise sagen, worauf sie sich beziehen (Wortlaut gelesen am 26.12.2026)', () => {
+  const zug = (kanton: KantonCode, sw: number) => berechneInstanzenzug(kanton, sw, 'allgemein', 'summarisch', ALLE);
+  const karte = (kanton: KantonCode) => berechneProzesskosten({ kanton, streitwertCHF: 80_000, phase: 'entscheid', materie: 'allgemein', verfahren: 'summarisch' });
+  it('SG: welche Streitigkeiten vor das Handelsgericht und welche vor das Kantonsgericht gehören (Art. 11 Abs. 1, 12 lit. a EG-ZPO)', () => {
+    const vergleich = rahmenVermerke(vergleichAlleKantone(80_000, 'entscheid', 'allgemein', 'erstinstanz', 'summarisch')).join(' ');
+    for (const t of [zug('SG', 80_000).hinweise.join(' '), vergleich, karte('SG').gerichtskosten.quelle.hinweis]) {
+      expect(t).toContain('300–3000 (Art. 10 Ziff. 312). Dazu gehören Streitigkeiten nach Art. 5 Abs. 1 lit. a–d und h ZPO (geistiges Eigentum, Kartellrecht, Gebrauch einer Firma, unlauterer Wettbewerb bei über 30 000 Streitwert oder Klage des Bundes, Kollektivanlagen, Finanzmarktinfrastruktur und Finanzinstitute) sowie Streitigkeiten über Handelsgesellschaften und Genossenschaften (Art. 11 Abs. 1 EG-ZPO).');
+      expect(t).toContain('ist nicht das Handelsgericht zuständig (in Betracht kommen Streitigkeiten nach Art. 5 Abs. 1 lit. e, f und i ZPO: Kernenergiehaftpflicht, Klagen gegen den Bund über 30 000 Streitwert, Schutz von Wappen und Zeichen), entscheidet über den Rechtsschutz in klaren Fällen');
+    }
+  });
+  it('AR: Ansätze des Obergerichts sind über 50 000 erhöhbar (Art. 20 Abs. 1 Gebührenordnung)', () => {
+    expect(zug('AR', 200_000).einzigeInstanz).toContain('200–5000 für ein Urteil oder einen Vorentscheid (Art. 19 lit. a und b der Gebührenordnung), bei Streitwerten über 50 000 erhöhbar (Art. 20 Abs. 1); dafür steht keine Summe da.');
+  });
+  it.each<[KantonCode, string, string[], string[]]>([
+    ['SG', 'Kreisgericht', ['Handelsgericht'], ['Kantonsgericht, Rechtsschutz in klaren Fällen']],
+    ['AI', 'Bezirksgericht', [], ['Endentscheid']],
+  ])('%s: Jeder Satz zur Erhöhung nach Streitwert nennt seine Zeile oder Summe', (kanton, gericht, offen, erhoeht) => {
+    const summe = (titel: string) => `${kanton}, kantonale Gerichtskosten in der Summe «eine kantonale Instanz (${titel})»`;
+    const z = zug(kanton, 300_000);
+    const anfang = (teil: string) => z.hinweise.filter((h) => h.includes(teil)).map((h) => h.slice(0, h.indexOf(teil)));
+    expect(anfang(': Ob die Erhöhung nach Streitwert')).toEqual([`${kanton}, Gerichtskosten im summarischen Verfahren erster Instanz (${gericht}, 200–3000)`, ...offen.map((t) => `${summe(t)} (300–3000)`)]);
+    expect(anfang(': Die Obergrenze ist nach Streitwert erhöht')).toEqual([`${kanton}, Gerichtskosten im Rechtsmittelverfahren`, ...erhoeht.map(summe)]);
+    for (const t of [...offen, ...erhoeht]) expect(z.weitereSummen.map((s) => s.titel)).toContain(`eine kantonale Instanz (${t})`);
+    expect(prozesskostenBericht(karte(kanton), { instanzenzug: z }).warnungen).toEqual(expect.arrayContaining(z.hinweise.slice(3)));
+  });
+  it('SG: Der Zuschlag von 20 % steht auf der Karte einmal, mit Vorbehalt für das summarische Verfahren (Art. 15 und 16 HonO)', () => {
+    const h = karte('SG').parteientschaedigung.quelle.hinweis!;
+    expect(h.match(/20 %/g)).toHaveLength(1);
+    expect(h).toContain('Ob der Zuschlag nach Art. 15 auch im summarischen Verfahren gilt, sagt der Tarif nicht ausdrücklich; er ist nicht eingerechnet.');
+  });
+});
