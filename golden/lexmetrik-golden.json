@@ -8531,26 +8531,26 @@
   "posten": {
    "ergebnis": {
     "deterministisch": true,
-    "betragChf": 5500,
+    "betragChf": 6000,
     "schritte": [
-     "Fix CHF 0 + 1.1 % von CHF 500'000 = CHF 5'500"
+     "Fix CHF 0 + 1.2 % von CHF 500'000 = CHF 6'000"
     ]
    },
    "quelle": {
-    "erlassName": "Legge sulle tasse e gli emolumenti del registro fondiario (LTORF)",
+    "erlassName": "Legge sulle tariffe per le operazioni nel Registro fondiario (LTORF)",
     "erlassNr": "RL 216.200",
     "artikel": "Art. 11 cpv. 1",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "17.5.2024",
+    "stand": "1.1.2027",
     "verifiziert": "recherche",
-    "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12). Ab 1.1.2027 gelten 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
+    "hinweis": "Seit 1.1.2027 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281), bis 31.12.2026 11 ‰ und 13 ‰. Nach Wortlaut und Botschaft gilt der höhere Satz auf dem ganzen Wert; ein amtliches Rechenbeispiel fehlt. Ob für den Übergang die Anmeldung beim Grundbuch oder die Beurkundung massgebend ist, regelt das Gesetz nicht. Die Gebühr erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12)."
    }
   },
   "herkunft": "eigentum_kauf",
   "status": "ok",
   "hinweise": [
    "Grundbuchgebühr (Eintragung) nach kantonalem Tarif; Notariats-/Beurkundungsgebühr, Handänderungssteuer, Auslagen und MwSt. sind nicht enthalten.",
-   "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12). Ab 1.1.2027 gelten 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
+   "Seit 1.1.2027 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281), bis 31.12.2026 11 ‰ und 13 ‰. Nach Wortlaut und Botschaft gilt der höhere Satz auf dem ganzen Wert; ein amtliches Rechenbeispiel fehlt. Ob für den Übergang die Anmeldung beim Grundbuch oder die Beurkundung massgebend ist, regelt das Gesetz nicht. Die Gebühr erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12)."
   ]
  },
  "gb:eigentum_kauf:1_5mio:ZH": {
@@ -8647,9 +8647,9 @@
   "posten": {
    "ergebnis": {
     "deterministisch": true,
-    "betragChf": 1100,
+    "betragChf": 1200,
     "schritte": [
-     "Fix CHF 0 + 0.1375 % von CHF 800'000 = CHF 1'100"
+     "Fix CHF 0 + 0.15 % von CHF 800'000 = CHF 1'200"
     ]
    },
    "quelle": {
@@ -8657,16 +8657,16 @@
     "erlassNr": "216.200",
     "artikel": "LTORF Art. 11, Art. 12, Art. 18",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "17.5.2024",
+    "stand": "1.1.2027",
     "verifiziert": "recherche",
-    "hinweis": "Übergang auf einen einzigen Erben und Erbteilung: ein Achtel von 11 ‰ bzw. 13 ‰ auf dem ganzen Wert, also 1,375 ‰ bis CHF 2 Mio. und 1,625 ‰ darüber. Übersteigt der amtliche Schätzungswert CHF 20’000 nicht, kostet die Eintragung CHF 30 (Art. 18). Der Übergang auf eine Erbengemeinschaft kostet dagegen 5 ‰ (Art. 13); das ist hier nicht gerechnet. Ab 1.1.2027 steigen die Sätze nach Art. 11 auf 12 ‰ und 15 ‰, das Achtel also auf 1,5 ‰ bis CHF 2 Mio. und 1,875 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
+    "hinweis": "Übergang auf einen einzigen Erben und Erbteilung: ein Achtel von 12 ‰ bzw. 15 ‰, also 1,5 ‰ bis CHF 2 Mio. und 1,875 ‰ darüber (Art. 11 in der Fassung seit 1.1.2027, Änderung vom 9.6.2026, BU 2026, 281); bis 31.12.2026 waren es 1,375 ‰ und 1,625 ‰. Nach Wortlaut und Botschaft gilt der höhere Satz auf dem ganzen Wert; ein amtliches Rechenbeispiel fehlt. Ob für den Übergang die Anmeldung beim Grundbuch oder die Beurkundung massgebend ist, regelt das Gesetz nicht. Übersteigt der amtliche Schätzungswert CHF 20’000 nicht, kostet die Eintragung CHF 30 (Art. 18). Der Übergang auf eine Erbengemeinschaft kostet dagegen 5 ‰ (Art. 13); das ist hier nicht gerechnet."
    }
   },
   "herkunft": "eintragsart",
   "status": "ok",
   "hinweise": [
    "Grundbuchgebühr (Eintragung) nach kantonalem Tarif; Notariats-/Beurkundungsgebühr, Handänderungssteuer, Auslagen und MwSt. sind nicht enthalten.",
-   "Übergang auf einen einzigen Erben und Erbteilung: ein Achtel von 11 ‰ bzw. 13 ‰ auf dem ganzen Wert, also 1,375 ‰ bis CHF 2 Mio. und 1,625 ‰ darüber. Übersteigt der amtliche Schätzungswert CHF 20’000 nicht, kostet die Eintragung CHF 30 (Art. 18). Der Übergang auf eine Erbengemeinschaft kostet dagegen 5 ‰ (Art. 13); das ist hier nicht gerechnet. Ab 1.1.2027 steigen die Sätze nach Art. 11 auf 12 ‰ und 15 ‰, das Achtel also auf 1,5 ‰ bis CHF 2 Mio. und 1,875 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
+   "Übergang auf einen einzigen Erben und Erbteilung: ein Achtel von 12 ‰ bzw. 15 ‰, also 1,5 ‰ bis CHF 2 Mio. und 1,875 ‰ darüber (Art. 11 in der Fassung seit 1.1.2027, Änderung vom 9.6.2026, BU 2026, 281); bis 31.12.2026 waren es 1,375 ‰ und 1,625 ‰. Nach Wortlaut und Botschaft gilt der höhere Satz auf dem ganzen Wert; ein amtliches Rechenbeispiel fehlt. Ob für den Übergang die Anmeldung beim Grundbuch oder die Beurkundung massgebend ist, regelt das Gesetz nicht. Übersteigt der amtliche Schätzungswert CHF 20’000 nicht, kostet die Eintragung CHF 30 (Art. 18). Der Übergang auf eine Erbengemeinschaft kostet dagegen 5 ‰ (Art. 13); das ist hier nicht gerechnet."
   ]
  },
  "ng:kauf:800k:ZH": {
@@ -8800,28 +8800,28 @@
   "grundbuch": {
    "ergebnis": {
     "deterministisch": true,
-    "betragChf": 8800,
+    "betragChf": 9600,
     "schritte": [
-     "Fix CHF 0 + 1.1 % von CHF 800'000 = CHF 8'800"
+     "Fix CHF 0 + 1.2 % von CHF 800'000 = CHF 9'600"
     ]
    },
    "quelle": {
-    "erlassName": "Legge sulle tasse e gli emolumenti del registro fondiario (LTORF)",
+    "erlassName": "Legge sulle tariffe per le operazioni nel Registro fondiario (LTORF)",
     "erlassNr": "RL 216.200",
     "artikel": "Art. 11 cpv. 1",
     "quelleUrl": "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/181",
-    "stand": "17.5.2024",
+    "stand": "1.1.2027",
     "verifiziert": "recherche",
-    "hinweis": "11‰ (Wert < 2 Mio) / 13‰ (> 2 Mio) auf Gesamtwert; erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12). Ab 1.1.2027 gelten 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281); gerechnet ist das bis 31.12.2026 geltende Recht."
+    "hinweis": "Seit 1.1.2027 12 ‰ bis CHF 2 Mio. und 15 ‰ darüber (Änderung vom 9.6.2026, BU 2026, 281), bis 31.12.2026 11 ‰ und 13 ‰. Nach Wortlaut und Botschaft gilt der höhere Satz auf dem ganzen Wert; ein amtliches Rechenbeispiel fehlt. Ob für den Übergang die Anmeldung beim Grundbuch oder die Beurkundung massgebend ist, regelt das Gesetz nicht. Die Gebühr erfüllt zugleich die Handänderungs-Funktion (Reduktion 1/8 Ehegatten/Erbgang, Art. 12)."
    }
   },
   "gesamtGebuehren": {
-   "vonChf": 12075,
-   "bisChf": 12075
+   "vonChf": 12875,
+   "bisChf": 12875
   },
   "gesamtMitSteuer": {
-   "vonChf": 12075,
-   "bisChf": 12075
+   "vonChf": 12875,
+   "bisChf": 12875
   },
   "hinweise": [
    "Erwerbs-Nebenkosten beim Grundstückkauf: Beurkundung (Notariat) + Grundbucheintrag; optional Grundpfand (Schuldbrief) und Handänderungssteuer.",

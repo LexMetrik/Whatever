@@ -12,26 +12,11 @@ export type VerfallTermin = {
   rhythmus?: string;
 };
 
-export const VERFALL_STAND = "25.12.2026";
+export const VERFALL_STAND = "26.12.2026";
 export const VERFALL_QUELLE = "bibliothek/register/parameter-verfall.md";
 export const VERFALL_MANUELL_ANZAHL = 22;
 
 export const VERFALL_TERMINE: VerfallTermin[] = [
-  {
-    "label": "BE EAV (BSG 168.711, amtliche Anwälte): bis 31.12.2026 (Nachfolge 1.1.2027).",
-    "datum": "2026-12-31",
-    "quelle": "Freitext"
-  },
-  {
-    "label": "GR Honorarverordnung (HV, BR 310.250): bis 31.12.2026 (Nachfolge 1.1.2027).",
-    "datum": "2026-12-31",
-    "quelle": "Freitext"
-  },
-  {
-    "label": "TI LTORF (Legge sulle tasse e gli emolumenti del registro fondiario, RL 216.200 = `TI-ti-181`): geltende Fassung 17.5.2024 gilt bis 31.12.2026 (Nachfolge 1.1.2027, Änderung BU 2026, 281).",
-    "datum": "2026-12-31",
-    "quelle": "Freitext"
-  },
   {
     "label": "AHV/IV/EO Selbständige (Satz, sinkende Skala) + Bundes-Verzugszinsen",
     "datum": "2027-01-01",
@@ -569,14 +554,6 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "rhythmus": "einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7)"
   },
   {
-    "label": "TI LTORF (RL 216.200) Art. 11 cpv. 1 — Grundbuchgebühr Eigentum",
-    "datum": "2027-01-01",
-    "quelle": "Tabelle",
-    "fundstelle": "`src/data/tarif/notariat-grundbuch.ts` (`GRUNDBUCH.TI`, `HANDAENDERUNGSSTEUER.TI`), `src/data/tarif/grundbuch.ts` (`eigentum_erbgang.TI`: ein Achtel, Art. 12)",
-    "wert": "bis 31.12.2026 11 ‰ / 13 ‰; ab 1.1.2027 12 ‰ bis CHF 2 Mio., 15 ‰ darüber (Achtel 1,5 ‰ / 1,875 ‰; Änderung vom 9.6.2026, BU 2026, 281, https://www3.ti.ch/CAN/fu/2026/BU_028.pdf S. 3, Abruf 25.12.2026; nur Art. 11 cpv. 1 geändert)",
-    "rhythmus": "einmalig: Sätze, Stand und Hinweise umstellen"
-  },
-  {
     "label": "ZH-Betreibungskreis-Reorganisation (56 → 34 oder 18 Kreise)",
     "datum": "2027-01-01",
     "quelle": "Tabelle",
@@ -593,6 +570,11 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "rhythmus": "jährlich; Änderungen per 1. November (BS, BE, LU, ZH) und 1. Januar (NE, VD: eigene Zeile)"
   },
   {
+    "label": "GR Honorarverordnung (HV, BR 310.250), gespeicherter Gesetzestext: bis 15.1.2027 neu ziehen (Fassung 3629, in Kraft 1.1.2027).",
+    "datum": "2027-01-15",
+    "quelle": "Freitext"
+  },
+  {
     "label": "Künftige Fassung AsylV 3 (SR 142.314)",
     "datum": "2027-01-15",
     "quelle": "Tabelle",
@@ -607,6 +589,11 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "fundstelle": "`scripts/fedlex-cache.sh` (VEV)",
     "wert": "gepinnt 1.10.2026",
     "rhythmus": "einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7)"
+  },
+  {
+    "label": "TI LTORF (RL 216.200, `TI-ti-181`), gespeicherter Gesetzestext: bis 15.1.2027 neu ziehen (Art. 11 cpv. 1, BU 2026, 281, in Kraft 1.1.2027).",
+    "datum": "2027-01-15",
+    "quelle": "Freitext"
   },
   {
     "label": "Künftige Fassung MepV (SR 812.213)",

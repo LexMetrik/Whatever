@@ -45,8 +45,10 @@ describe('sammleTermine — gegen das echte Register', () => {
     expect(datumVon('Referenzzinssatz')).toBe('2027-03-01'); // Nächste Prüfung 1.3.2027
     expect(datumVon('Formularpflicht-Kantone')).toBe('2027-01-15'); // NE-Beschluss 2027
     expect(datumVon('Formularpflicht VD und NE')).toBe('2027-12-27'); // Jahresbeschlüsse 2028
-    expect(datumVon('GR Honorarverordnung')).toBe('2026-12-31');
-    expect(datumVon('BE EAV')).toBe('2026-12-31');
+    // Tarife per 1.1.2027 umgestellt; offen ist nur der Neuzug der gespeicherten Gesetzestexte.
+    expect(datumVon('GR Honorarverordnung')).toBe('2027-01-15');
+    expect(datumVon('TI LTORF')).toBe('2027-01-15');
+    expect(datumVon('BE EAV')).toBeUndefined();
   });
   it('trägt für Tabellen-Termine Fundstelle/Wert/Rhythmus', () => {
     const ref = termine.find((t) => t.label.includes('Referenzzinssatz'));

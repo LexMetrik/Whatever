@@ -55,7 +55,7 @@ describe('Notariat/Grundbuch — amtliche Stützstellen bei Kaufpreis CHF 1 Mio'
     expect(det(bei1Mio('GL').grundbuch)).toBe(3500);     // 3,5‰
     expect(det(bei1Mio('AG').grundbuch)).toBe(4000);     // 4‰
     expect(det(bei1Mio('SH').grundbuch)).toBe(6000);     // 6‰
-    expect(det(bei1Mio('TI').grundbuch)).toBe(11000);    // 11‰ auf Gesamtwert
+    expect(det(bei1Mio('TI').grundbuch)).toBe(12000);    // 12‰ auf Gesamtwert (ab 1.1.2027)
     expect(det(bei1Mio('OW').grundbuch)).toBe(1500);
     expect(det(bei1Mio('NW').grundbuch)).toBe(1000);
     expect(det(bei1Mio('NE').grundbuch)).toBe(1360);     // 1,5‰/0,8‰
@@ -363,7 +363,7 @@ describe('Handänderungssteuer — Rundung und Mindestbeträge', () => {
   });
   it('Kantone ohne Steuer: Das Total mit Steuer ist gleich den Gebühren', () => {
     const r = (kanton: KantonCode) => berechneNotariatGrundbuch({ kanton, kaufpreisCHF: 1_000_000, mitHandaenderungssteuer: true });
-    const soll = { ZH: 2000 /* 1000 + 1000 */, SZ: 963 /* 20 × 45 + 63 */, TI: 14_875 /* 1250 + 1000 + 875 + 750 + 11’000 */ } as const;
+    const soll = { ZH: 2000 /* 1000 + 1000 */, SZ: 963 /* 20 × 45 + 63 */, TI: 15_875 /* 1250 + 1000 + 875 + 750 + 12’000 */ } as const;
     for (const k of ['ZH', 'SZ', 'TI'] as const) {
       expect(r(k).gesamtGebuehren, k).toEqual({ vonChf: soll[k], bisChf: soll[k] });
       expect(r(k).gesamtMitSteuer, k).toEqual({ vonChf: soll[k], bisChf: soll[k] });

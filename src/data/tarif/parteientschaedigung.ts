@@ -330,12 +330,12 @@ export const PARTEIENTSCHAEDIGUNG: Record<KantonCode, KantonalerTarif> = {
   },
   GR: {
     kanton: 'GR', erlassName: 'Honorarverordnung (HV)', erlassNr: 'BR 310.250',
-    artikel: 'Art. 2/3', stand: '1.1.2011', kriterien: ['Ermessen der urteilenden Instanz', 'üblicher Stundenansatz (210–270 Fr., ab 1.1.2027 250–320 Fr.)', 'Angemessenheit und Erforderlichkeit des Aufwands', 'Interessenwertzuschlag nach Streitwert'],
+    artikel: 'Art. 2/3', stand: '1.1.2027', kriterien: ['Ermessen der urteilenden Instanz', 'üblicher Stundenansatz (250–320 Fr., vor dem 1.1.2027 210–270 Fr.)', 'Angemessenheit und Erforderlichkeit des Aufwands', 'Interessenwertzuschlag nach Streitwert'],
     kriterienNorm: 'Art. 2 i.V.m. Art. 3 HV',
     verifiziert: 'doppelt',
     quelleUrl: 'https://www.gr-lex.gr.ch/app/de/texts_of_law/310.250',
     hinweis: PE_HINWEIS.GR.v,
-    regel: { typ: 'formel_extern', hinweis: 'Nach Ermessen, ausgehend von der Honorarrechnung (Art. 2): üblich CHF 210–270 je Stunde, ab 1.1.2027 CHF 250–320 (Art. 3 Abs. 1), und Interessenwertzuschlag (Art. 3 Abs. 2); kein streitwertabhängiger Grundtarif.' },
+    regel: { typ: 'formel_extern', hinweis: 'Nach Ermessen, ausgehend von der Honorarrechnung (Art. 2): üblich CHF 250–320 je Stunde, vor dem 1.1.2027 CHF 210–270 (Art. 3 Abs. 1; für dann bereits hängige Verfahren offen), und Interessenwertzuschlag (Art. 3 Abs. 2); kein streitwertabhängiger Grundtarif.' },
   },
   AG: {
     kanton: 'AG', erlassName: 'Anwaltstarif (AnwT)', erlassNr: 'SAR 291.150',

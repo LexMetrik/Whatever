@@ -11,8 +11,8 @@ innerhalb von 45 Tagen liegt oder verstrichen ist, und schliesst ihn selbst, sob
 das Register nachgeführt ist. Er färbt nie rot; den neuen Wert prüft weiterhin eine
 Session (§7).
 
-Stand des Registers: 25.12.2026 (fortlaufend gepflegt — zuletzt inhaltlich
-ergänzt um Referenzzinssatz (BWO 1.12.2026) und Formularpflicht-Kantone (BWO
+Stand des Registers: 26.12.2026 (fortlaufend gepflegt — zuletzt inhaltlich
+ergänzt um die Tarife GR, BE, TI per 1.1.2027; davor Referenzzinssatz (BWO 1.12.2026) und Formularpflicht-Kantone (BWO
 16.9.2026, VD 2027); davor das Ablaufdatum des PAT `AUTOMERGE_TOKEN` (19.10.2027, Angabe David
 19.10.2026); davor die maschinelle Fassungsprüfung der kantonalen Tarif-Stammdaten
 (`check:tarif-drift`, W3-TARIF-STAND); davor die BWO-Publikation vom 1.9.2026 zum hypothekarischen
@@ -32,7 +32,6 @@ mitziehen, nicht nur beim jährlichen Audit).
 | MWST-Normalsatz (Prozesskosten-Cockpit, MwSt auf Parteientschädigung) | `src/data/tarif/typen.ts` (`MWST_NORMALSATZ_PROZENT`) | 8.1 % (seit 1.1.2024, Art. 25 I MWSTG) | bei Satzänderung — **zusammen mit der Mietvertrags-Kopie pflegen** | — |
 | Kantonale Tarif-Fassungen (954 Einträge: Gerichtskosten, Parteientschädigung, Schlichtung, Beurkundung, Grundbuch, Notariat) | `src/data/tarif/*.ts` (`stand` + `quelleUrl` je Eintrag) | **maschinell geprüft: `npm run check:tarif-drift`** (Netz-Tor, vergleicht die hinterlegte Fassung gegen `current_version` der Quelle). Erster Lauf 6.9.2026: 557 aktuell · **93 DRIFT in 34 Erlassen** · 304 unklar (Portale ohne Adapter) · 0 unerreichbar. NACHTRAG 6.9.2026 (W3-TARIF-NACHVERIFIKATION, Phase 2): alle DRIFT-Fälle nachverifiziert und nachgezogen — Lauf danach **aktuell 643 · DRIFT 0 · unklar 311 · unerreichbar 0**; Belegkette je Erlass in `kosten/tarif-drift-nachverifikation-2026-09-06.md`; das Tor hängt seither in `check:netz:kette` und läuft im Normen-Monitor mit | **maschinell** statt Handzeile; die Werte-Nachverifikation der DRIFT-Fälle bleibt fachliche Arbeit (§7) | **DRIFT 0** — der nächste Befund kommt maschinell aus dem Netz-Tor, kein Handtermin; offen bleiben die 311 «unklar»-Einträge (Portale ohne Adapter) |
 | TG Steuergesetz (RB 640.1) — Handänderungssteuersatz | `src/data/tarif/notariat-grundbuch.ts` (TG, § 140 Abs. 1: 1 %) | Geltende Fassung Version 2929, in Kraft seit 1.1.2025 und **ausdrücklich befristet bis 31.12.2028** (`https://www.rechtsbuch.tg.ch/app/de/texts_of_law/640.1`, Abruf 6.9.2026, Beleg: `kosten/tarif-drift-nachverifikation-2026-09-06.md`). Läuft die Befristung aus, ohne dass eine Folgefassung gilt, zeigt der Eintrag einen Satz ohne geltende Grundlage | **vor dem 31.12.2028** prüfen, ob eine Folgefassung publiziert ist; laufend maschinell über `check:tarif-drift` (meldet die neue Fassungs-Id, sobald TG sie führt) | **1.10.2028** |
-| TI LTORF (RL 216.200) Art. 11 cpv. 1 — Grundbuchgebühr Eigentum | `src/data/tarif/notariat-grundbuch.ts` (`GRUNDBUCH.TI`, `HANDAENDERUNGSSTEUER.TI`), `src/data/tarif/grundbuch.ts` (`eigentum_erbgang.TI`: ein Achtel, Art. 12) | bis 31.12.2026 11 ‰ / 13 ‰; ab 1.1.2027 **12 ‰ bis CHF 2 Mio., 15 ‰ darüber** (Achtel 1,5 ‰ / 1,875 ‰; Änderung vom 9.6.2026, BU 2026, 281, https://www3.ti.ch/CAN/fu/2026/BU_028.pdf S. 3, Abruf 25.12.2026; nur Art. 11 cpv. 1 geändert) | einmalig: Sätze, Stand und Hinweise umstellen | **1.1.2027** |
 | Kantonale Mindestlöhne | `src/lib/vorlagen/arbeitsvertrag.ts` (`AV_MINDESTLOEHNE`) | je Eintrag datiert | **jährlich** (Indexierung per 1.1.) | Jan. 2027 |
 | Formularpflicht-Kantone (Mietzins) | `src/lib/vorlagen/mietvertrag.ts` (`MV_FORMULARPFLICHT`) | BWO 16.9.2026 (https://www.bwo.admin.ch/de/formularpflicht, Abruf 25.12.2026); BE ganzes Kantonsgebiet (RRB 1195/2025 vom 12.11.2025, https://www.rrgr-service.apps.be.ch/api/rr/documents/document/fbcd19d26e114ec380ee8bede5b6b21e-332/14/RRB-12.11.2025-de.pdf; Leerwohnungsziffer 1.6.2026: 1.04 %) | jährlich; Änderungen per 1. November (BS, BE, LU, ZH) und 1. Januar (NE, VD: eigene Zeile) | **15.1.2027** (NE-Beschluss 2027, RSN 846.02), danach 1.11.2027 |
 | Formularpflicht VD und NE, Jahresbeschlüsse | `src/lib/vorlagen/mietvertrag.ts` (`MV_FORMULARPFLICHT_VD`, `MV_FORMULARPFLICHT`) | VD nur für das Kalenderjahr 2027: alle Bezirke (ALFOCL vom 16.12.2026, https://www.vd.ch/fileadmin/user_upload/accueil/fichiers_pdf/2026_d%C3%A9cembre_actus/Arr%C3%AAt%C3%A9_LFOCL_2027.pdf); 2026 ohne Aigle; NE für 2026 (Beschluss vom 10.12.2025, https://rsn.ne.ch/DATA/program/books/rsne/htm/846.02.htm) | jährlich; Beschluss jeweils Mitte Dezember, Wirkung 1. Januar | **27.12.2027** (Beschlüsse mit Wirkung 1.1.2028; fehlt einer, Mitte Januar 2028 erneut) |
@@ -257,15 +256,14 @@ Zwei Klassen, gefiltert über die SSoT `src/lib/normtext/aufhebungen.ts`
   unverändert korrekt. Verifiziert gegen die amtliche in-Kraft-Fassung
   (`gesetzessammlung.sg.ch/api/de/versions/3863/pdf_file`, pdfjs-Extraktion Art. 10/11,
   1.7.2026). Nächste periodische Prüfung: Juni 2027 (kein publizierter Sunset).
-- **GR Honorarverordnung (HV, BR 310.250): bis 31.12.2026** (Nachfolge 1.1.2027).
-- **BE EAV (BSG 168.711, amtliche Anwälte): bis 31.12.2026** (Nachfolge 1.1.2027).
-- **TI LTORF (Legge sulle tasse e gli emolumenti del registro fondiario, RL 216.200 = `TI-ti-181`): geltende Fassung 17.5.2024 gilt bis 31.12.2026** (Nachfolge 1.1.2027, Änderung BU 2026, 281).
-  Die Fassung vom 17.5.2024 (BU 2024, 131) ist bis dahin der `stand` des
-  Snapshots. Amtlicher Beleg: der Abschnitt «PROSSIME VARIAZIONI» der Erlass-Seite
-  `m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/181` (Abruf
-  29.8.2026), Änderungstext `www3.ti.ch/CAN/fu/2026/BU_028.pdf`. Massnahme am
-  Stichtag: `npm run normtext -- --datum=<ISO> --nur=kanton --kanton=TI`, danach
-  Register/Manifest nachziehen. **Nächste Prüfung: 1.1.2027.**
+- **GR Honorarverordnung (HV, BR 310.250), gespeicherter Gesetzestext: bis 15.1.2027** neu ziehen (Fassung 3629, in Kraft 1.1.2027).
+  `npm run normtext -- --datum=<ISO> --nur=kanton --kanton=GR --nur=GR-310.250`;
+  Kontrolle: Art. 3 Abs. 1 «250 und 320», Art. 5 Abs. 1 «240». Die Tarif-Angaben sind umgestellt.
+- **TI LTORF (RL 216.200, `TI-ti-181`), gespeicherter Gesetzestext: bis 15.1.2027** neu ziehen (Art. 11 cpv. 1, BU 2026, 281, in Kraft 1.1.2027).
+  Erst wenn `m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/181` die
+  Änderung eingearbeitet hat (am 26.12.2026 nur unter «PROSSIME VARIAZIONI»):
+  `npm run normtext -- --datum=<ISO> --nur=kanton --kanton=TI`, danach Register/Manifest;
+  Kontrolle: Art. 11 «12‰» und «15‰». Die Tarif-Angaben sind umgestellt.
 - Quelle: OrdoLex-API `current_version`-Metadaten (Doppelcheck 5.6.2026); TI aus
   dem Ankündigungs-Abschnitt der Erlass-Seite (29.8.2026).
 
