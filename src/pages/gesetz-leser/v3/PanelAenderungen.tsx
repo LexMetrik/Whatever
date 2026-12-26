@@ -1,7 +1,7 @@
 import { datumAnzeige } from '../../../components/rechtsprechung/format';
 import { fedlexLokalisiert, type Locale } from '../../../components/locale';
 import { AbrufFehler } from '../../../components/ui/AbrufFehler';
-import { revisionSchluessel, revisionTitel, type RevisionAnsicht } from '../../../lib/normtext/revisionen';
+import { bezugstag, revisionSchluessel, revisionTitel, type RevisionAnsicht } from '../../../lib/normtext/revisionen';
 import { IN_KRAFT_FUER_CH_LABEL } from '../../../lib/normtext/erlassKopfText';
 import type { ErlassAufhebung } from '../../../lib/normtext/aufhebungen';
 import type { BotschaftBezug } from '../../../lib/materialien/botschaften';
@@ -47,13 +47,16 @@ import type { Geladen } from './panelKontextLaden';
 //       am Kanton sagt der Leerzustand, dass Änderungsverläufe dort nicht
 //       erfasst sind, statt «keiner erfasst, oder nicht erreichbar».
 
-export function PanelAenderungen({ stand, quelleUrl, stichtag, ebene, aufhebung, botschaftNachKey, artikel, locale = 'de' }: {
+export function PanelAenderungen({ stand, quelleUrl, stichtag, heute, ebene, aufhebung, botschaftNachKey, artikel, locale = 'de' }: {
   stand: Geladen<RevisionAnsicht>;
   /** Amtliche Basis-URL des Erlasses — der ehrliche Ausweg im Fehlerfall (§8). */
   quelleUrl: string;
-  /** `currency.geprueftAm` des Erlasses (§2: nie die Uhr). `null` = keine
+  /** `currency.geprueftAm` des Erlasses («Stand geprüft am»). `null` = keine
    *  Zeitaussage, nur «noch nicht eingearbeitet». */
   stichtag: string | null;
+  /** Heutiger Tag (ISO), vom Aufrufer: was seit dem Abgleich in Kraft trat, heisst
+   *  nicht mehr «künftig» — dieselbe Grenze wie im Kopf (`bezugstag`). */
+  heute?: string;
   ebene?: 'bund' | 'kanton';
   /** Aufhebungs-Vermerk des Erlasses (`lib/normtext/aufhebungen`, SSoT). */
   aufhebung?: ErlassAufhebung;
@@ -157,7 +160,7 @@ export function PanelAenderungen({ stand, quelleUrl, stichtag, ebene, aufhebung,
   const hatSammelerlass = revisionen.some((r) => r.art === 'sammelerlass-marker');
   // ── S6 · Befund AE-1 (23.9.2026): KÜNFTIG ≠ IN KRAFT ──────────────────────
   // Klassifikation rein in `../zukunftsfassungen.aenderungZeitbezug` (§2/§3),
-  // Stichtag = `currency.geprueftAm` wie im Erlass-Kopf (§5). Künftige
+  // Stichtag = `bezugstag` wie im Erlass-Kopf (§5). Künftige
   // Änderungen stehen in einer EIGENEN Gruppe, nächstes Datum zuerst; die
   // übrigen bleiben in Sidecar-Reihenfolge (neu → alt).
   // AE-6: nach der Aufhebung Liegendes steht in einer eigenen Gruppe — und
@@ -167,7 +170,7 @@ export function PanelAenderungen({ stand, quelleUrl, stichtag, ebene, aufhebung,
   const alle: readonly RevisionZeile[] = revisionen;
   const nachAufhebung = alle.filter((r) => aufhebungsBezug(r, aufhebung) !== null);
   const zeilen = alle.filter((r) => aufhebungsBezug(r, aufhebung) === null)
-    .map((r) => ({ r, bezug: aenderungZeitbezug(r, stichtag) }));
+    .map((r) => ({ r, bezug: aenderungZeitbezug(r, bezugstag(stichtag, heute)) }));
   // AE-8: gestaffelt in Kraft gesetzte Erlasse (#1001, `etappen`) stehen mit
   // derselben AS-Fundstelle mehrfach da — markiert wird dann die Etappe, deren
   // Datum der Artikel-Shard nennt; findet sich keine, alle mit der Fundstelle.
@@ -231,7 +234,7 @@ export function PanelAenderungen({ stand, quelleUrl, stichtag, ebene, aufhebung,
               // nach dem Bezugstag liegt, «künftig». Bezugstag = `currency.geprueftAm`,
               // sonst das Abrufdatum des Verlaufs (datengetragen, §2) — die PATV hat keinen
               // currency-Eintrag (Generator legt bei angekündigter Aufhebung keinen an).
-              const satz = art === 'aufhebend' ? aufhebungsSatz(r.dateEntryInForce, stichtag ?? abgerufen) : null;
+              const satz = art === 'aufhebend' ? aufhebungsSatz(r.dateEntryInForce, bezugstag(stichtag ?? abgerufen, heute)) : null;
               const text = art === 'aufhebend' ? (satz?.label ?? '') : AUFHEBUNGS_TEXT[art];
               return (
                 <li key={revisionSchluessel(r)} data-v3-panel-aenderung data-v3-panel-aenderung-bezug="nach-aufhebung"

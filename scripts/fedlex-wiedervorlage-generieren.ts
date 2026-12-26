@@ -7,7 +7,8 @@
 //       bibliothek/register/parameter-verfall.md, bestehende 5-Spalten-Grammatik) —
 //       check:verfall liest sie offline mit, fällige Einträge werden automatisch rot;
 //   (b) als Sidecar public/normtext/currency.json ({erlassKey:{geprueftAm,
-//       naechsteFassungAb?}}) für die Reader-Chips (P1-d, «geltend geprüft am …»).
+//       naechsteFassungAb?}} bzw. {neuereFassungSeit} für überholte Erlasse) für den
+//       Erlass-Kopf (P1-d, «geltend geprüft am …»).
 //
 //   npm run gen:fedlex-wiedervorlage -- --datum=$(date +%F)   (Netz, manuell)
 //
@@ -18,8 +19,8 @@
 // §8-Ehrlichkeit: «geltend geprüft am» wird NUR für Erlasse geschrieben, deren
 // gepinnte Fassung == der geltenden Fedlex-Konsolidierung ist. Erlasse, die der
 // Lauf als ÜBERHOLT erkennt (P1-a-Rückstand), erhalten KEINEN geprüft-Chip —
-// eine falsche Freshness-Aussage wäre §8-widrig. Sie bleiben durch
-// check:fedlex-versionen (rot) sichtbar.
+// eine falsche Freshness-Aussage wäre §8-widrig. Sie tragen stattdessen
+// `neuereFassungSeit`: der Leser sagt, dass eine neuere Fassung gilt (26.12.2026).
 //
 // §0b Regel 5: reine erhebe()-Funktion (deterministisch, injizierbare fetchImpl)
 // getrennt vom Schreiben. §2: kein Date.now() in der Erhebung — --datum aus der Shell.
@@ -46,7 +47,10 @@ export type ErlassBasis = {
 export type WiedervorlageEintrag = {
   key: string; sr: string; kuerzel: string; gepinnt: string; naechste: string; // ISO
 };
-export type CurrencyEintrag = { geprueftAm: string; naechsteFassungAb?: string };
+/** Entweder geprüft-aktuell (`geprueftAm`) ODER überholt (`neuereFassungSeit`), nie beides. */
+export type CurrencyEintrag =
+  | { geprueftAm: string; naechsteFassungAb?: string }
+  | { neuereFassungSeit: string };
 export type UeberholtEintrag = { key: string; gepinnt: string; geltend: string };
 // G-AUFH-Follow-up (#259): ganz aufgehobener Erlass (jolux:dateNoLongerInForce
 // auf der ConsolidationAbstract). `aufgehobenSeit` = amtliches Aufhebungsdatum
@@ -191,8 +195,11 @@ SELECT ?abstract ?date ?noLonger WHERE {
     const istUeberholt = !!geltend && geltend > gepinnt && !(noLonger && noLonger <= datum);
     if (istUeberholt) {
       ueberholt.push({ key: e.key, gepinnt, geltend });
+      // Erste Fassung nach dem Pin, nicht die jüngste: seither ist unser Text überholt.
+      const seit = daten.find((d) => d > gepinnt)!;
+      currency[e.key] = { neuereFassungSeit: seit };
       if (ohneHtml(htmlProEli.get(eli) ?? [], gepinnt, datum)) {
-        ohneHtmlListe.push({ key: e.key, sr: e.sr!, kuerzel: e.kuerzel, gepinnt, geltend, seit: daten.find((d) => d > gepinnt)! });
+        ohneHtmlListe.push({ key: e.key, sr: e.sr!, kuerzel: e.kuerzel, gepinnt, geltend, seit });
       }
     }
     if (noLonger) {
@@ -433,8 +440,9 @@ async function main() {
 
   console.log(`gen:fedlex-wiedervorlage (Laufdatum ${datum}):`);
   console.log(`  ${wiedervorlage.length} künftige Fassungen → AUTO-Block in parameter-verfall.md`);
-  console.log(`  ${Object.keys(currency).length} Erlasse mit geprüft-Chip → public/normtext/currency.json`);
-  console.log(`  davon ${Object.values(currency).filter((c) => c.naechsteFassungAb).length} mit naechsteFassungAb`);
+  const geprueft = Object.values(currency).filter((c) => 'geprueftAm' in c);
+  console.log(`  ${geprueft.length} Erlasse mit geprüft-Chip → public/normtext/currency.json`);
+  console.log(`  davon ${geprueft.filter((c) => c.naechsteFassungAb).length} mit naechsteFassungAb`);
   if (aufhebungen.length > 0) {
     const offen = aufhebungen.filter((a) => !a.anerkannt);
     const nachgefuehrt = aufhebungen.filter((a) => a.anerkannt);
@@ -448,7 +456,7 @@ async function main() {
     }
   }
   if (ueberholt.length > 0) {
-    console.log(`  ⚠ ${ueberholt.length} ÜBERHOLT (kein geprüft-Chip; P1-a-Rückstand, check:fedlex-versionen rot):`);
+    console.log(`  ⚠ ${ueberholt.length} ÜBERHOLT (Leser zeigt «gilt eine neuere Fassung»; P1-a-Rückstand, check:fedlex-versionen rot):`);
     for (const u of ueberholt) console.log(`      ${u.key}: gepinnt ${u.gepinnt} < geltend ${u.geltend}`);
   }
   if (erhebung.ohneHtml.length > 0) {

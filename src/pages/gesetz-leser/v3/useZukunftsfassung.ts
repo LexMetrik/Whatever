@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { nichtKonsolidierteInkrafttreten, revisionenFuerNorm } from '../../../lib/normtext/revisionen';
+import { heuteIso } from '../../../lib/format';
 import type { CurrencyEintrag } from '../../../lib/normtext/browse';
 import type { BrowseErlass } from '../../../lib/normtext/browse-typen';
 import { zukunftsHinweis, type ZukunftsHinweis } from '../zukunftsfassungen';
@@ -53,5 +54,7 @@ export function useZukunftsfassung(
   }, [key]);
   if (!erlass) return null;
   const daten = stand && stand.key === key ? stand.daten : KEINE_INKRAFTTRETEN;
-  return zukunftsHinweis(erlass, currency, daten);
+  // «Heute» an der UI-Grenze (§2): ab dem Stichtag stimmt «nächste Fassung ab …» nicht
+  // mehr, auch wenn der nächste Wochenlauf noch aussteht.
+  return zukunftsHinweis(erlass, currency, daten, heuteIso(new Date()));
 }

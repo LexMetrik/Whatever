@@ -12,6 +12,9 @@
 
 import { kodiereSchluessel } from './dateiUrl';
 import { IST_SPA_RUECKFALL, ladeJson, pruefeFelder } from '../ladeJson';
+import type { CurrencyEintrag } from './browse';
+import type { BrowseErlass } from './browse-typen';
+import { datumCh, naechsteFassungSatz } from './erlassKopfText';
 
 const PRUEFER = pruefeFelder('normtext/revisionen/<Erlass>.json', { revisionen: 'array' });
 /** Für den Voll-/Stichprobenlauf gegen public/ (src/tests/ladeJson-public.test.ts). */
@@ -216,9 +219,12 @@ export function nichtKonsolidierteInkrafttreten(
  * die Aufhebungs-Regel unterdrückt).
  *
  * ─── Warum `stichtag` und nicht «heute» (§2) ────────────────────────────────
- * Kein `Date.now()`: der Kopf wird prerendert, eine Bauzeit-Gegenwart veraltete
- * still, und eine Client-Uhr machte dieselbe Seite je nach Gerät verschieden.
- * Massgeblich ist stattdessen ein DATENGETRAGENER Stichtag — `currency.geprueftAm`,
+ * DIESE Aussage («Fedlex hat … noch nicht eingearbeitet») setzt einen Abgleich mit
+ * Fedlex voraus, den eine Uhr nicht ersetzt. Seit 26.12.2026 zählt der heutige Tag
+ * nur für die Frage «gilt schon?» (`bezugstag`: Fassungs-Hinweis im Kopf, Reiter
+ * «Änderungen»); Rest-Risiko dort: ein Gerät mit vorgestellter Uhr nennt eine erst
+ * angekündigte Fassung bereits geltend.
+ * Massgeblich ist hier ein DATENGETRAGENER Stichtag — `currency.geprueftAm`,
  * der Tag des letzten maschinellen Abgleichs gegen den Fedlex-Konsolidierungs-
  * graphen. Was an diesem Tag belegt in Kraft und unkonsolidiert war, ist es
  * heute erst recht. Die Aussage ist damit konservativ: sie kann höchstens eine
@@ -236,6 +242,53 @@ export function fruehestesInKraft(
 ): string | null {
   if (!stichtag) return null;
   return inkrafttreten.find((d) => d <= stichtag) ?? null;
+}
+
+/**
+ * Bis zu welchem Tag «gilt bereits» feststeht: der spätere von `geprueftAm` und `heute`
+ * (ISO, von der Anzeige hereingereicht, §2). EINE Grenze für Kopf und Änderungszeilen (§5).
+ * Ohne Abgleich `null`: keine Zeitaussage.
+ */
+export function bezugstag(geprueftAm: string | null | undefined, heute = ''): string | null {
+  if (!geprueftAm) return null;
+  return heute > geprueftAm ? heute : geprueftAm;
+}
+
+/** Aussage zur Fassungslage eines Erlasses: `kuenftig` = angekündigt, `inzwischen` = gilt bereits. */
+export interface Fassungslage {
+  art: 'kuenftig' | 'inzwischen';
+  /** ISO-Datum der ersten Fassung nach der gezeigten: ab dann ist die Kopie überholt. */
+  ab: string;
+  satz: string;
+}
+
+/**
+ * EINE Ableitung für Leser-Kopf, Übersicht und prerenderte Seite (§5): gilt eine neuere
+ * Fassung als die gezeigte, oder ist erst eine angekündigt? `null` = nichts zu sagen.
+ *
+ *   `neuereFassungSeit`                → überholt (Befund des Generators)
+ *   `naechsteFassungAb <= Bezugstag`   → der Stichtag ist zwischen zwei Abgleichen verstrichen
+ *   `naechsteFassungAb >  Bezugstag`   → «nächste Fassung ab …»
+ *
+ * Bezugstag: `bezugstag()`. Nur die Anzeige im Browser reicht `heute` herein; die
+ * prerenderte Seite kennt allein `geprueftAm`.
+ */
+export function fassungslage(
+  erlass: Pick<BrowseErlass, 'stand' | 'aufgehoben'>,
+  currency: CurrencyEintrag | undefined,
+  heute = '',
+): Fassungslage | null {
+  const ab = currency?.neuereFassungSeit ?? currency?.naechsteFassungAb;
+  // Am ganz aufgehobenen Erlass ist die Aufhebung DIE Aussage (§8).
+  if (!currency || !ab || erlass.aufgehoben) return null;
+  // Unser Text ist schon auf diesem Stand (Register und Sidecar sind zwei Abrufe, einer
+  // kann älter sein): kein Hinweis auf eine Fassung, die hier bereits steht.
+  if (erlass.stand && ab <= erlass.stand) return null;
+  // ISO-Daten vergleichen lexikografisch = chronologisch (§2, keine Date-Arithmetik).
+  const gilt = !!currency.neuereFassungSeit || ab <= (bezugstag(currency.geprueftAm, heute) ?? '');
+  if (!gilt) return { art: 'kuenftig', ab, satz: naechsteFassungSatz(ab) };
+  const kopie = erlass.stand ? ` — hier steht die Kopie vom ${datumCh(erlass.stand)}` : '';
+  return { art: 'inzwischen', ab, satz: `seit ${datumCh(ab)} gilt eine neuere Fassung${kopie}` };
 }
 
 /** Locale-Titel eines Eintrags (DE Fallback). Rein. */

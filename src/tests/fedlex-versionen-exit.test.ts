@@ -160,6 +160,37 @@ describe('check:fedlex-versionen — Exit-Vorrang Drift vor Netz (Befund 1)', ()
     expect(await lauf({ ...basis, kanonischN: { 'cc/27/317_321_377': 3 } }, false, true)).toBe(1);
   });
 
+  it('Schalter macht aus «keine Aussage» kein Grün: Netzfehler ⇒ Exit 2', async () => {
+    expect(await lauf({ sparql: 'wirft' }, true, true)).toBe(2);
+    expect(await lauf({
+      geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB], kanonischN: { 'cc/27/317_321_377': 3 }, filestore: 'wirft',
+    }, true, true)).toBe(2);
+  });
+
+  // Die Aufruf-Zeile am Dateiende: der Schalter kommt aus den Argumenten, sonst gilt streng.
+  it.each([[[], false], [['--ohne-html-meldet'], true]] as const)('Skript-Aufruf mit %j ⇒ Schalter %s', async (args, gesetzt) => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    log.mockClear();
+    const argv = process.argv;
+    const exit = vi.spyOn(process, 'exit').mockImplementation((() => undefined) as never);
+    vi.stubEnv('VITEST', '');
+    vi.stubGlobal('fetch', stub({}));
+    try {
+      process.argv = ['node', 'fedlex-versionen-pruefen.ts', ...args];
+      vi.resetModules();
+      await import('../../scripts/fedlex-versionen-pruefen');
+      await vi.waitFor(() => expect(exit).toHaveBeenCalled());
+      const kopfzeile = log.mock.calls.flat().find((z) => String(z).startsWith('Fedlex-Versions-Monitoring'));
+      expect(kopfzeile).toBeDefined();
+      expect(String(kopfzeile).includes('; --ohne-html-meldet)')).toBe(gesetzt);
+    } finally {
+      process.argv = argv;
+      exit.mockRestore();
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('den Schalter setzt nur der Wochen-Bot (jeder seiner Aufrufe), nie Monitor oder Netz-Kette', () => {
     const lies = (p: string) => readFileSync(resolve(__dirname, '../..', p), 'utf8');
     const befehle = lies('.github/workflows/fedlex-frische.yml').split('\n')

@@ -1,6 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { useLocale } from '../../../components/locale';
 import { datumAnzeige } from '../../../components/rechtsprechung/format';
+import { heuteIso } from '../../../lib/format';
 import { aufhebungFuerRegister } from '../../../lib/normtext/aufhebungen';
 import { revisionFuerToken, type ArtikelRevision, type RevisionShard } from '../../../lib/verzahnung/artikel-revisionen';
 import type { ArtikelHistorie } from '../../../lib/normtext/historie-parse';
@@ -356,7 +357,7 @@ export function usePanelTafeln({ erlassKey, laden, quelleUrl, ebene, stichtag, a
               sichtbar, wie bei Materialien/Erläuterungen/Werkzeuge am Kanton. */}
           <ErlassTeil was="Änderungen"
             zahl={aenderungenAmKantonNichtErfasst || aenderungenLadefehler ? 0 : (revisionen.wert?.revisionen.length ?? null)} daten="aenderungen">
-            <PanelAenderungen stand={aenderungenLadefehler ? { ...revisionen, erneut: aenderungenErneut } : revisionen} quelleUrl={quelleUrl} stichtag={stichtag} ebene={ebene}
+            <PanelAenderungen stand={aenderungenLadefehler ? { ...revisionen, erneut: aenderungenErneut } : revisionen} quelleUrl={quelleUrl} stichtag={stichtag} heute={heuteIso(new Date())} ebene={ebene}
               aufhebung={aufhebung} botschaftNachKey={botschaftNachKey} artikel={artikel} locale={locale} />
           </ErlassTeil>
         </>
