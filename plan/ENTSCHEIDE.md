@@ -95,4 +95,5 @@ Datum | Entscheid | Grenze/Geltung | Quelle | Vault
 26.12. | Lesart KI, von David nicht geprüft: GR SR2 26 44 verlässt den Bestand: das Amtsportal führt es nicht | | #1520 | [[freigaben-und-grenzen]]
 26.12. | Lesart KI, von David nicht geprüft: Ohne Link auf den Entscheid bei der Amtsquelle kein Eintrag | ausserhalb der BGE; trifft es ein ganzes Gericht, Ausfall | #1520 | [[freigaben-und-grenzen]]
 26.12. | Lesart KI, von David nicht geprüft: Metadaten: 192 Abweichungen zur Quelle bleiben beim Bestand; geändert nur 37 belegt überholte Werte und sechs Sachgebiete | nicht einzeln beurteilt | #1520 | [[freigaben-und-grenzen]]
+26.12. | Lesart KI, von David nicht geprüft: Neue BGE nur mit Regeste de/fr/it; die Sperre von bger.ch wird nicht umgangen | Anfrage ans Gericht wartet auf David | #1522 | [[freigaben-und-grenzen]]
 o. D. | Quergurte Bugcheck, doppelt verifizieren | | WV:25 | [[weisungen-arbeitsweise]]
