@@ -10,6 +10,7 @@ import { useDialogFokus } from '../layout/useDialogFokus';
 import { GEBIET_LABEL } from '../../lib/normtext/register';
 import { referenzImTitel } from '../../pages/entscheidLeserRegeln';
 import { MASSGEBLICH_SATZ } from '../../lib/benennung';
+import type { Gliederungslage } from '../../lib/rechtsprechung/abschnitte';
 import type { KopfLabelKey, KopfModell } from '../../lib/rechtsprechung/kopf';
 import type { RichterRef } from '../../lib/rechtsprechung/register';
 import type { EntscheidSnapshot } from '../../lib/rechtsprechung/typen';
@@ -58,11 +59,12 @@ import type { EntscheidSnapshot } from '../../lib/rechtsprechung/typen';
 // Die FOKUS-FALLE bleibt in beiden Lagen — auch das wie der V3-Drawer, der
 // `useDialogFokus` im Pane unverändert benutzt: solange das Blatt die ganze
 // Pane deckt, ist ein Tab hinter das Blatt ein Fokus ins Unsichtbare.
-export function LesemodusOverlay({ ziel, snap, abschnitte, regesteText, massgeblicheUrl, massgeblichTitel, massgeblichFehlt, fsIdx, setFs, onClose, zeigeRubrum, kopf, kopfLabel, richterRefs }: {
+export function LesemodusOverlay({ ziel, snap, abschnitte, gliederung, regesteText, massgeblicheUrl, massgeblichTitel, massgeblichFehlt, fsIdx, setFs, onClose, zeigeRubrum, kopf, kopfLabel, richterRefs }: {
   /** Overlay-Schicht des Panes; `null` = Einzelansicht (Vollbild an `<body>`). */
   ziel: HTMLElement | null;
   snap: EntscheidSnapshot;
   abschnitte: EntscheidSnapshot['abschnitte'];
+  gliederung: Gliederungslage | null;
   // Bereits an der Ansicht ausgerichtet (null = im vollständigen Urteil keine Regeste oben);
   // kein Fassungs-Desync zwischen Hauptspalte und Lesemodus.
   regesteText: string | null;
@@ -216,7 +218,7 @@ export function LesemodusOverlay({ ziel, snap, abschnitte, regesteText, massgebl
         )}
 
         <div className="mt-9">
-          <EntscheidBody abschnitte={abschnitte} zitierung={snap.zitierung} bgeReferenz={snap.bgeReferenz} quarantaene={snap.quarantaene} />
+          <EntscheidBody abschnitte={abschnitte} zitierung={snap.zitierung} bgeReferenz={snap.bgeReferenz} quarantaene={snap.quarantaene} gliederung={gliederung} amtlicheUrl={massgeblicheUrl} />
         </div>
 
         <footer className="mt-12 border-t border-line pt-5 text-body-s text-ink-500">
