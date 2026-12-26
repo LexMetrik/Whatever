@@ -119,7 +119,7 @@ describe('RV-282: Geldminimum deckt alle zahlenden Kredite', () => {
 describe('Geldminimum hängt nur an den bezahlten Tagen, nicht an ihrer Verteilung auf die Kredite', () => {
   const f = (vertragsbeginn: string, verhinderungBeginn: string, verhinderungEnde: string, x: Partial<LohnfortzahlungInput> = {}) =>
     fall({ monatslohnBrutto: 6000, vertragsbeginn, verhinderungBeginn, verhinderungEnde, ...x });
-  const geld = (e: Ergebnis) => schritt(e, '7').match(/Geldminimum.*?: (.*?) Tage × CHF 200\.00 = ~CHF (\d+\.\d\d)/)!.slice(1);
+  const geld = (e: Ergebnis) => schritt(e, '7').match(/Geldminimum.*?: .*?([\d.]+) Tage × CHF 200\.00 = ~CHF (\d+\.\d\d)/)!.slice(1);
   it.each<[string, string, string, Partial<LohnfortzahlungInput>, string, string]>([
     ['2020-02-15', '2022-01-01', '2022-02-28', {}, '60', '12000.00'], // Januar und Februar
     ['2020-02-15', '2022-02-01', '2022-02-28', {}, '30', '6000.00'], // Februar
