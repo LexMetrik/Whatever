@@ -271,8 +271,9 @@ async function kantonKorpus(ausschluss: ReadonlySet<string> = new Set(), additiv
       continue;
     }
     const zurueck: Zurueckgehalten[] = [];
+    let nichtTreu = 0; // geholt, aber nicht quelltreu abbildbar (quelltreue.ts) — kein Quellen-Ausfall
     const snaps = await mapLimit(ids.slice(0, kantonPro * 4), 4, async (id) => {
-      const s = await holeEntscheidOCL(id, datum, { sprache: 'de', nurMitAmtlichemKopf: true, zurueckgehalten: (z) => zurueck.push(z) });
+      const s = await holeEntscheidOCL(id, datum, { sprache: 'de', nurMitAmtlichemKopf: true, zurueckgehalten: (z) => zurueck.push(z), nichtQuelltreu: () => { nichtTreu++; } });
       process.stdout.write(s ? '.' : 'x');
       return s;
     });
@@ -280,7 +281,8 @@ async function kantonKorpus(ausschluss: ReadonlySet<string> = new Set(), additiv
     const behalten = bestandStattZurueckgehalten(zurueck, bestand);
     if (zurueck.length) console.log(zurueckhalteZeile(court, zurueck, behalten.length));
     const ok = [...snaps.filter((s): s is EntscheidSnapshot => !!s), ...behalten];
-    if (!ok.length) {
+    geholt += nichtTreu;
+    if (!ok.length && !nichtTreu) {
       console.log(`[kanton] ${court}: übersprungen — ${ids.length} IDs, aber 0 Details geholt`);
       uebersprungen.push(`${court} (0 Details)`);
       continue;
@@ -329,14 +331,16 @@ async function eidgKorpus(ausschluss: ReadonlySet<string> = new Set()): Promise<
       continue;
     }
     const sachgebietHint = EIDG_SACHGEBIET[court] ?? null;
+    let nichtTreu = 0;
     const snaps = await mapLimit(ids.slice(0, eidgPro * 4), 4, async (id) => {
-      const s = await holeEntscheidOCL(id, datum, { sprache: null, sachgebietHint });
+      const s = await holeEntscheidOCL(id, datum, { sprache: null, sachgebietHint, nichtQuelltreu: () => { nichtTreu++; } });
       process.stdout.write(s ? (s.sprache === 'de' ? '.' : '·') : 'x');
       return s;
     });
     process.stdout.write('\n');
     const ok = snaps.filter((s): s is EntscheidSnapshot => !!s);
-    if (!ok.length) {
+    geholt += nichtTreu;
+    if (!ok.length && !nichtTreu) {
       console.log(`[eidg] ${court}: übersprungen — ${ids.length} IDs, aber 0 Details geholt`);
       uebersprungen.push(`${court} (0 Details)`);
       continue;

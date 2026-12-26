@@ -151,6 +151,7 @@ const GUARD_MUSTER: RegExp[] = [
   /alt-verworfen .*: [1-9]\d* Keys/, // [remap]: Keys aus dem Bestand entfernt
   /— verworfen \(A1\)/, //         [b1]: frisches Ergebnis verschlechtert das Datum
   /^\[kanton\] \S+: [1-9]\d* zurückgehalten/, // entscheide-additiv.ts zurueckhalteZeile: ohne eigenen Urteilskopf
+  /^\[quelltreue\] nicht aufgenommen:/, // adapter-entscheide.ts: Text nicht quelltreu abbildbar
 ];
 export interface GuardBefund { zeile: string; details: string[] }
 export function erkenneGuardBefunde(log: string): GuardBefund[] {

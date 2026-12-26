@@ -6,7 +6,7 @@
 // Headless-Browser, kein OCR. Recht: Urteilstext gemeinfrei (Art. 5 URG).
 
 import type {
-  EntscheidSnapshot, EntscheidAbschnitt, EntscheidBlock, EntscheidSprache, EntscheidRubrum,
+  EntscheidSnapshot, EntscheidAbschnitt, EntscheidBlock, EntscheidSprache, EntscheidRubrum, Gliederungsstand,
 } from '../../src/lib/rechtsprechung/typen';
 import type { Rechtsgebiet } from '../../src/lib/normtext/register-typen';
 import type { OclParagraph } from './adapter-typen';
@@ -19,6 +19,7 @@ import { rubrumFeldPlausibel } from '../../src/lib/rechtsprechung/rubrum';
 import { teileSachverhalt } from '../../src/lib/rechtsprechung/sachverhalt';
 import { sha256EntscheidBloecke } from './sha-entscheide';
 import { normalisiereErwaegung } from './erwaegung-normalisieren';
+import { quelltreueAbschnitte } from './quelltreue';
 import { RECHTSPRECHUNG_UA } from './clir-regeste';
 import { kantonsEntscheiddatum, kopfSeitenMitRueckfallMeldung, kopfZurueckhalten, type KopfHoleOpts } from './entscheid-kantonsdatum';
 import { ersetzeKonflatiertenAuszug } from './clir-auszug';
@@ -191,7 +192,7 @@ export function teileDispositivInline(roh: string): EntscheidBlock[] | null {
   for (let i = 0; i < idx.length; i++) {
     const txt = s.slice(idx[i].end, i + 1 < idx.length ? idx[i + 1].at : s.length).trim();
     if (i === idx.length - 1) {
-      const ms = /\b(Lausanne|Lugano|Luzern|Im Namen)\b/.exec(txt);
+      const ms = /(?<!\d{4} )\b(Lausanne|Lugano|Luzern|Im Namen)\b/.exec(txt); // nicht die Adresse «1000 Lausanne 14»
       if (ms && ms.index > 20) {
         bloecke.push({ marke: `${idx[i].n}.`, text: bereinigeFliesstext(txt.slice(0, ms.index).trim()) });
         bloecke.push({ marke: null, text: bereinigeFliesstext(txt.slice(ms.index).trim()) });
@@ -247,7 +248,10 @@ export interface HoleOpts extends KopfHoleOpts {
   normKeyHint?: string | null;
   /** Sprachfilter; default 'de'. null = alle. */
   sprache?: string | null;
+  /** Meldung, wenn ein Urteil wegen der Quelltreue NICHT aufgenommen wird (quelltreue.ts). */
+  nichtQuelltreu?: (z: NichtQuelltreu) => void;
 }
+export interface NichtQuelltreu { decisionId: string; court: string; nummer: string; grund: string }
 
 /**
  * Pure Mapping der OCL-Rohdaten (decision + structure) → EntscheidSnapshot.
@@ -275,8 +279,19 @@ export function mappeEntscheidOCL(
   const datumPortal = kantonsDatum?.quelle.startsWith('kopf-') && /^\d{4}-\d{2}-\d{2}$/.test(oclDatum) && oclDatum !== datumRoh ? oclDatum : null;
 
   // ── Abschnitte aus der amtlichen Gliederung (oder Fallback full_text) ──
-  const abschnitte: EntscheidAbschnitt[] = [];
-  if (str) {
+  // Mit Struktur UND Volltext entscheidet der Abgleich (quelltreue.ts); ohne eines von beiden
+    // bleibt die ungeprüfte Abbildung — ohne `gliederung`, die UI warnt dann (§8).
+  const istBge = String(det.court ?? '') === 'bge';
+  let abschnitte: EntscheidAbschnitt[] = [];
+  let gliederung: Gliederungsstand | undefined;
+  if (str && String(det.full_text ?? '').trim()) {
+    const q = quelltreueAbschnitte(det.full_text, Array.isArray(str.erwaegungen_paragraphs) ? str.erwaegungen_paragraphs : [], teileDispositiv, istBge);
+    if (q.abschnitte) ({ abschnitte, gliederung } = q);
+    else {
+      opts.nichtQuelltreu?.({ decisionId: String(det.decision_id), court: String(det.court ?? ''), nummer: String(det.docket_number ?? ''), grund: q.grund });
+      return null;
+    }
+  } else if (str) {
     // Sachverhalt: vollen Text aus full_text schneiden (Excerpt ist bei ~1000 Z. gekappt).
     const sv = extrahiereSachverhalt(det.full_text, str.sachverhalt_excerpt, str.sachverhalt_chars);
     // In Buchstaben-Abschnitte teilen (A.a/A.b …) — sicher, sequenzvalidiert; ohne
@@ -293,12 +308,11 @@ export function mappeEntscheidOCL(
     const ervBloecke = normalisiereErwaegung(paras, rohErw);
     if (ervBloecke.length) abschnitte.push({ typ: 'erwaegung', bloecke: ervBloecke });
 
-    // Dispositiv: nummeriert (standalone ODER inline); korruptes/überlanges Roh-Dispositiv weglassen.
+    // Dispositiv: nummeriert (standalone ODER inline), sonst als Fliesstext — nie weglassen (§8).
     if (typeof str.dispositiv === 'string' && str.dispositiv.trim()) {
       const disp = teileDispositiv(str.dispositiv);
       if (disp?.length) abschnitte.push({ typ: 'dispositiv', bloecke: disp });
-      else if (str.dispositiv.length <= 4000) abschnitte.push({ typ: 'dispositiv', bloecke: [{ marke: null, text: bereinigeFliesstext(str.dispositiv) }] });
-      // >4000 & nicht splitbar ⇒ kein Dispositiv-Abschnitt (UI weist es als nicht abgegrenzt aus).
+      else abschnitte.push({ typ: 'dispositiv', bloecke: [{ marke: null, text: bereinigeFliesstext(str.dispositiv) }] });
     }
   }
   // Fallback: keine Gliederung → ganzer Volltext als ein Erwägungs-Block (ehrlich markiert in der UI).
@@ -318,7 +332,6 @@ export function mappeEntscheidOCL(
   // Der Court 'bge' IST die amtliche Sammlung; bei anderen Courts trägt bge_reference
   // die Fundstelle. Maschinelle/kantonale Regesten sind NICHT amtlich (§8). Spike 26.6.:
   // bge-Records tragen KEIN bge_reference (Fundstelle steht in docket_number) → court prüfen.
-  const istBge = String(det.court ?? '') === 'bge';
   const regesteAmtlich = istBge || !!det.bge_reference;
 
   // ── zitierte Entscheide (OCL liefert JSON-STRING) ──
@@ -422,7 +435,9 @@ export function mappeEntscheidOCL(
     regeste,
     regesteAmtlich,
     abschnitte,
-    dispositivOrders: Array.isArray(str?.dispositiv_orders) ? str.dispositiv_orders.map(String) : [],
+    ...(gliederung ? { gliederung } : {}),
+    // Nur aus dem ANGEZEIGTEN Dispositiv — nie Text, den kein Leser sieht (§8).
+    dispositivOrders: abschnitte.filter((a) => a.typ === 'dispositiv').flatMap((a) => a.bloecke).filter((b) => b.marke).map((b) => b.text),
     // U-04: Phantom-Einträge «Art. N BGE» (Seitenvermerk im Normzitat) fallen heraus.
     zitierteNormen: Array.isArray(det.statutes) ? bereinigeZitierteNormen(det.statutes.map(String)) : [],
     // Wird direkt nach der Zusammensetzung gefüllt (braucht den fertigen Snapshot).
@@ -445,6 +460,12 @@ export function mappeEntscheidOCL(
   return snap;
 }
 
+/** Nie still (§8): jedes nicht aufgenommene Urteil steht mit Grund im Log und so im Wochenlauf-Bericht (GUARD_MUSTER). */
+const meldeNichtQuelltreu = (weiter?: HoleOpts['nichtQuelltreu']) => (z: NichtQuelltreu): void => {
+  console.warn(`\n[quelltreue] nicht aufgenommen: ${z.court} ${z.nummer} (${z.decisionId}) — ${z.grund}`);
+  weiter?.(z);
+};
+
 /** Holt einen Entscheid über OCL keyed-Lookups (Netz) und mappt ihn. */
 export async function holeEntscheidOCL(
   decisionId: string,
@@ -461,7 +482,8 @@ export async function holeEntscheidOCL(
   // paragraph_excerpt_chars: OCL-Maximum ist 5000 (höher → HTTP 422 → kein Strukturtext).
   const str = await jget<OclStructure>(`${API}/structure/${decisionId}?paragraph_excerpt_chars=5000`);
   await fuelleGekappteErwaegungen(decisionId, str);
-  return mappeEntscheidOCL(det, str, abgerufen, { ...opts, amtlicheKopfSeiten: seiten });
+  // `?? {}`: fällt /structure aus, trägt der Volltext das Urteil allein (ungegliedert).
+  return mappeEntscheidOCL(det, str ?? {}, abgerufen, { ...opts, amtlicheKopfSeiten: seiten, nichtQuelltreu: meldeNichtQuelltreu(opts.nichtQuelltreu) });
 }
 
 /** Enumeration via Atom-Feed (Frische): IDs aus dem <id>-Element (atomIds, ocl-abruf.ts). */
@@ -722,7 +744,7 @@ export async function holeBgeLeitentscheid(
     ],
     legalArea: det.legal_area,
   });
-  const basis = ersetzeKonflatiertenAuszug(mappeEntscheidOCL(det, str, abgerufen, { sachgebietHint: bgeHint ?? roemHint ?? undefined }), kopf.clirAuszug, spracheAusBody); // Konflations-Rückfall (clir-auszug.ts)
+  const basis = ersetzeKonflatiertenAuszug(mappeEntscheidOCL(det, str ?? {}, abgerufen, { sachgebietHint: bgeHint ?? roemHint ?? undefined, nichtQuelltreu: meldeNichtQuelltreu() }), kopf.clirAuszug, spracheAusBody); // Konflations-Rückfall (clir-auszug.ts)
   if (!basis) return null;
   basis.gerichtName = 'Bundesgericht';
 
