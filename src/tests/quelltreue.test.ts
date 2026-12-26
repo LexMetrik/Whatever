@@ -409,12 +409,10 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     expect(await hole()).toEqual([null, [grund]]); // `canonical_url` (OpenCaseLaw) ist keine Amtsquelle
     expect(erkenneGuardBefunde(warn.mock.calls.map((c) => String(c[0])).join('\n'))).toHaveLength(2);
     expect(await hole('https://entscheidsuche.gr.ch/?dec=6100e327&index=OG&locale=de')).toEqual(['kanton/GR/gr_gerichte/SR2202644', []]);
-    const e = gerichtOhneErgebnis('kanton', 'gr_gerichte', 1, [{ decisionId: 'x', court: 'gr_gerichte', nummer: 'SR2 2026 44', grund }]);
-    expect([e.ausfall, e.zeilen[0]]).toEqual([null, '[kanton] gr_gerichte: 0 aufgenommen — 1 von 1 sind nicht aufzunehmen']);
   });
   const BGE = 'Erwägungen\nBGE 149 III 12 S. 15\nAus den Erwägungen:\n3.\nDie Beschwerdeführer rügen Treu und Glauben.';
-  const holeBge = async (volltext: string) => {
-    const urteil = { ...det(volltext), decision_id: 'bger_5A_1_2022', docket_number: '5A_1/2022', decision_date: '2022-10-10' };
+  const holeBge = async (volltext: string, over: Partial<OclDecision> = {}) => {
+    const urteil = { ...det(volltext), ...over, decision_id: 'bger_5A_1_2022', docket_number: '5A_1/2022', decision_date: '2022-10-10' };
     const auszug = { decision_id: 'bge_149_III_12', court: 'bge', canton: 'CH', language: 'de', docket_number: '149 III 12', bge_reference: '149 III 12', decision_date: '2023-01-01', full_text: BGE } as OclDecision;
     vi.stubGlobal('fetch', async (u: string) => {
       const bge = u.includes('149');
@@ -430,6 +428,12 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     expect([s.azaUrteil?.aktenzeichen, s.gliederung, s.gliederungAuszug, log]).toEqual(['5A_1/2022', 'ungegliedert', 'am-volltext-geprueft', []]);
     aufAuszugZurueck(s);
     expect([s.gliederung, s.gliederungAuszug, s.azaUrteil, s.abschnitte[0].bloecke[0].marke]).toEqual(['am-volltext-geprueft', undefined, null, 'E. 3']);
+  });
+  it('BGE: die Link-Regel gilt für den Volltext nicht; ein Startseiten-Link wird aber nicht gezeigt', async () => {
+    const text = 'Erwägungen:\n1.\nDie Beschwerdeführer rügen Treu und Glauben. Sie dringen nicht durch.\nUnd weiter.' + ENDE;
+    const { s, log } = await holeBge(text, { source_url: 'https://www.bger.ch/' });
+    expect([s.azaUrteil, log]).toEqual([{ aktenzeichen: '5A_1/2022', key: 'bger_5A_1_2022' }, []]);
+    expect((await holeBge(text)).s.azaUrteil?.quelleUrl).toBe('https://search.bger.ch/x?highlight_docid=5A_1-2025');
   });
   it('BGE: fällt der Volltext durch, heisst die Meldung nicht «nicht aufgenommen» (N4)', async () => {
     const { s, log } = await holeBge('Nur eine Zusammenfassung.');
@@ -449,6 +453,15 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     const leer = gerichtOhneErgebnis('eidg', 'bvger', 20, []);
     expect([leer.zeilen, leer.ausfall]).toEqual([['[eidg] bvger: übersprungen — 20 IDs, aber 0 Details geholt'], 'bvger (0 Details)']);
     expect(fuehreAdditivZusammen([], [{ name: 'kantonale', angefordert: 5, geholt: 0, neu: [] }]).abbruch).toContain('Korpus unberührt');
+  });
+  it('ganzes Gericht ohne Link auf den Entscheid ⇒ Ausfall (B1); einer unter guten nicht', () => {
+    const KEIN_LINK = 'kein Link auf den Entscheid bei der Amtsquelle';
+    const e = gerichtOhneErgebnis('kanton', 'gr_gerichte', 24, faelle(KEIN_LINK, 24));
+    expect(e.ausfall).toContain('AUSFALL');
+    expect(erkenneAusfaelle(e.zeilen.join('\n'))).toHaveLength(1);
+    // Einzelfall: Das Gericht liefert andere Urteile, `gerichtOhneErgebnis` wird nicht gefragt; im Log steht nur der Befund.
+    const zeile = `[quelltreue] nicht aufgenommen: gr_gerichte SR2 2026 44 (gr_gerichte_SR2 2026 44) — ${KEIN_LINK}\n[kanton] gr_gerichte: 23 de → 18 gewählt`;
+    expect([erkenneAusfaelle(zeile), kantonalAusfall(true, ['gr_gerichte'], zeile), erkenneGuardBefunde(zeile).length]).toEqual([[], [], 1]);
   });
   it('SG-Woche nur mit Zusammenfassungen: kein Ausfall, aber mit Zahl und Aktenzeichen im Bericht', () => {
     const e = gerichtOhneErgebnis('kanton', 'sg_gerichte', 3, faelle('nur Zusammenfassung in der Quelle', 2), 1);
@@ -494,5 +507,10 @@ describe('Seitenköpfe: Folge ab Seite 3, angeklebter Kopf; römische Teile im D
   it('BStGer SK.2025.57: Ziffern unter «I.» bleiben Ziffern, «II.» steht für sich', () => {
     const r = lauf(`Erwägungen:\n${text(0)}.\nDer Einzelrichter erkennt:\nI.\n\n1.\nA. wird freigesprochen.\n2.\nDie Kosten trägt die Eidgenossenschaft.\nII.\n\nDieses Urteil wird mündlich eröffnet.`, []);
     expect(r.disp.map((b) => [b.marke, b.text])).toEqual([[null, 'Der Einzelrichter erkennt:'], [null, 'I.'], ['1.', 'A. wird freigesprochen.'], ['2.', 'Die Kosten trägt die Eidgenossenschaft.'], [null, 'II.'], [null, 'Dieses Urteil wird mündlich eröffnet.']]);
+  });
+  it('römische Teile nur bei lückenloser Zählung ab «I.»', () => {
+    const disp = (a: string, b: string) => lauf(`Erwägungen:\n${text(0)}.\nDer Einzelrichter erkennt:\n${a}\n\n1.\nA. wird freigesprochen.\n2.\nKeine Kosten.\n${b}\n\n1.\nDie Klage wird abgewiesen.\n2.\nKeine Entschädigung.`, []).disp.map((x) => x.marke);
+    expect(disp('I.', 'II.')).toEqual([null, null, '1.', '2.', null, '1.', '2.']);
+    for (const [a, b] of [['I.', 'III.'], ['II.', 'III.'], ['V.', 'X.']]) expect(disp(a, b).every((m) => m === null)).toBe(true);
   });
 });

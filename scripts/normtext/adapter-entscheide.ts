@@ -491,7 +491,8 @@ export async function holeEntscheidOCL(
   const wantSprache = opts.sprache === undefined ? 'de' : opts.sprache;
   if (wantSprache && sprache !== wantSprache) return null;
   const meldungen = quelltreueMeldungen(opts);
-  // Der Volltext zu einem BGE ist kein eigener Eintrag; dort trägt der Leitentscheid den Link.
+  // Gilt nicht für BGE: Der Leitentscheid läuft über `holeBgeLeitentscheid`, sein Volltext ist kein eigener Eintrag
+  // (fehlt ihm der Link, bleibt `azaUrteil.quelleUrl` leer).
   if (!opts.volltextZu && !zeigtAufEntscheid(det.source_url)) {
     meldungen.nichtQuelltreu?.({ decisionId: String(det.decision_id), court: String(det.court ?? ''), nummer: String(det.docket_number ?? ''), grund: KEIN_LINK });
     return null;
@@ -808,7 +809,8 @@ export async function holeBgeLeitentscheid(
       normKeys: [],
       // quelleUrl = bger.ch-Live-URL des unterliegenden Urteils = massgebliche Fassung
       // der Voll-Ansicht (Detail) und Quelle-Link der getrennten Übersichts-Karte (§5/§8).
-      azaUrteil: { aktenzeichen: azaAz!, key: azaKey!, quelleUrl: azaSnap.quelleUrl },
+      // Zeigt sie nicht auf das Urteil, fehlt sie — die Voll-Ansicht sagt das dann (EntscheidLeser `massgeblichFehlt`).
+      azaUrteil: { aktenzeichen: azaAz!, key: azaKey!, ...(zeigtAufEntscheid(azaSnap.quelleUrl) ? { quelleUrl: azaSnap.quelleUrl } : {}) },
       sha: azaSnap.sha,
     };
     // EINE normKeys-Ableitung für Nachzug und Remap (§5, QS-KORPUS 25.9.2026):

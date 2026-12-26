@@ -127,7 +127,7 @@ export interface EntscheidSnapshot {
    * null, wenn kein aza-Az. eindeutig auflösbar war (dann trägt der Body nur den
    * Sammlungs-Auszug; UI zeigt ehrlich «Auszug» + Live-Link, §8).
    */
-  azaUrteil?: { aktenzeichen: string; key: string; quelleUrl: string } | null;
+  azaUrteil?: { aktenzeichen: string; key: string; quelleUrl?: string } | null;
   zitierung: string;        // OCL citation_string_de
   /**
    * ECLI (European Case Law Identifier), deterministisch aus Gericht/Nummer/

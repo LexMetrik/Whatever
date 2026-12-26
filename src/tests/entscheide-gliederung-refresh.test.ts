@@ -61,6 +61,11 @@ describe('--gliederung-refresh', () => {
       await expect(gliederungRefresh([snap('kanton/ZH/a')], async () => f)).rejects.toThrow('ABBRUCH, nichts geändert');
     }
   });
+  it('ohne Link bei der Quelle: entfernt nur, wenn auch der Bestands-Link nicht auf den Entscheid zeigt; sonst Abbruch', async () => {
+    const f = async (): Promise<Frisch> => ({ snap: null, grund: 'kein Link auf den Entscheid bei der Amtsquelle' });
+    expect((await gliederungRefresh([snap('a', { quelleUrl: 'https://entscheidsuche.gr.ch/tribunavtplus/ServletDownload/SR2_2026_44' })], f)).entfernt).toHaveLength(1);
+    await expect(gliederungRefresh([snap('a', { quelleUrl: 'https://entscheidsuche.gr.ch/?dec=6100e327' })], f)).rejects.toThrow('ABBRUCH, nichts geändert');
+  });
   it('OCL-id der Bundesgerichte aus Gericht und Aktenzeichen', async () => {
     const id = (gericht: string, nummer: string) => oclId(snap('x', { gericht, nummer, kanton: 'CH' }));
     expect(await Promise.all([id('bger', '1B 278/2022'), id('bvger', 'E-530/2024'), id('bstger', 'RR.2025.198-199'), id('bpatger', 'O2023_002, O2023_008')]))
