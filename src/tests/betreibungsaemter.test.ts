@@ -16,7 +16,7 @@ describe('Betreibungsämter — Vollständigkeit & Integrität', () => {
       const e = BETREIBUNGSAEMTER[k];
       expect(e, k).toBeDefined();
       expect(e.quelle.length, k).toBeGreaterThan(5);
-      expect(e.stand, k).toBe('7.6.2026');
+      expect(e.stand, k).toBe(k === 'ZH' ? '26.12.2026' : '7.6.2026');
       expect(['einheitsamt', 'kreise', 'verzeichnis']).toContain(e.aufloesung.modus);
     }
   });
@@ -229,11 +229,31 @@ describe('Betreibungsämter — Gemeinde-Auflösung (Goldwerte aus den Prüf-Sti
     expect(Object.keys(soll).length).toBe(158);
     expect(ist).toEqual(soll);
   });
-  it('ZH: Adressen Zürich 1 (umgezogen) und Zürich 2 (Besuchsadresse mit Strassen-PLZ, nicht Postfach-PLZ 8027)', async () => {
-    // stadt-zuerich.ch, Seiten Betreibungsamt Zürich 1 und 2; Zürich 1 ebenso geo_det.php?amt_search=160 (abgerufen 26.12.2026)
+  it('ZH: «zuständig für» nennt nur Gemeinden des eigenen Amts, keine aufgehobenen (Hirzel, Kyburg …)', () => {
+    const REGIONEN = ['Bezirk Andelfingen', 'Dielsdorf-Nord', 'Embrachertal', 'Furttal', 'Region Hausen am Albis', 'Knonauer Amt Süd', 'Mittleres Tösstal', 'Pfannenstiel', 'Rafzerfeld', 'Seuzach-Region', 'Elgg-Region'];
+    const STADTKREIS = /^(Stadt (Zürich|Winterthur)|Kreis \d+|Kreis Oberwinterthur|Kreise Stadt\/Mattenbach\/Seen\/Töss|Kreise Wülflingen\/Veltheim)$/;
+    const soll = new Map(ZH_SOLL);
+    const a = BETREIBUNGSAEMTER.ZH.aufloesung;
+    const aemter = a.modus === 'kreise' ? a.aemter : [];
+    expect(aemter.length).toBe(54);
+    const fremd = aemter.flatMap((amt) => {
+      const gemeinden = soll.get(amt.name.replace(/^Betreibungs- und (Gemeinde|Stadt)ammannamt /, '')) ?? [];
+      const teile = (amt.zustaendigFuer ?? '(leer)')
+        .replace(/ u\.a\./g, '').replace(/a\.A\./g, 'am Albis').replace(/a\.S\./g, 'am See').replace(/a\.d\./g, 'an der').replace(/ ZH\b/g, '')
+        .split(/[,;:()]| sowie | bis | u\. /).map((x) => x.trim()).filter(Boolean);
+      // Kurzformen («Aeugst», «Wald») treffen den Anfang des amtlichen Namens bis zur Wortgrenze.
+      return teile
+        .filter((x) => !REGIONEN.includes(x) && !STADTKREIS.test(x) && !gemeinden.some((g) => g === x || g.startsWith(`${x} `)))
+        .map((x) => `${amt.name}: ${x}`);
+    });
+    expect(fremd).toEqual([]);
+  });
+  it('ZH: Adressen Zürich 1 (umgezogen), 2 und 5 (Besuchsadresse mit Strassen-PLZ, nicht Postfach-PLZ 8027/8031)', async () => {
+    // stadt-zuerich.ch, Seiten Betreibungsamt Zürich 1 und 2; Zürich 1 ebenso geo_det.php?amt_search=160;
+    // Zürich 5: Bundes-Adressregister «Fabrikstrasse 3 8005 Zürich» (api3.geo.admin.ch); abgerufen 26.12.2026
     const t = await betreibungsamtFuer('ZH', 'Zürich');
-    const adressen = t?.art === 'stadtkreise' ? t.aemter.slice(0, 2).map((a) => `${a.strasse}, ${a.plzOrt}`) : null;
-    expect(adressen).toEqual(['Werdmühleplatz 3 / Amtshaus V, 8001 Zürich', 'Ulmbergstrasse 1, 8002 Zürich']);
+    const adressen = t?.art === 'stadtkreise' ? [0, 1, 4].map((i) => t.aemter[i]).map((a) => `${a.strasse}, ${a.plzOrt}`) : null;
+    expect(adressen).toEqual(['Werdmühleplatz 3 / Amtshaus V, 8001 Zürich', 'Ulmbergstrasse 1, 8002 Zürich', 'Fabrikstrasse 3, 8005 Zürich']);
   });
   it('ZH-Städte lösen auf Stadtkreis-Ämter auf (Zürich 12, Winterthur 3)', async () => {
     const zh = await betreibungsamtFuer('ZH', 'Zürich');

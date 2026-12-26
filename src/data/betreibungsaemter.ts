@@ -116,7 +116,7 @@ export const BETREIBUNGSAEMTER: Record<Kanton, KantonBetreibungsaemter> = {
   //    adversarial stichproben-geprüft 7.6.2026; Gemeinde→Amt-Auflösung via
   //    betreibung/amtAufloesung.ts, Karten in betreibung/aemterKantone.json) ──
   ZH: {
-    stand: '7.6.2026', quelle: 'Betreibungsinspektorat ZH (geo_det.php-Detailseiten + Ämterliste, Adressen von den Detailseiten); nachgeführt 26.12.2026: Kreis Thalwil (RRB 687/2026), Zürich 1 und 2 (stadt-zuerich.ch)',
+    stand: '26.12.2026', quelle: 'Betreibungsinspektorat ZH (Amts-Detailseiten und Ämterliste); Adressen Zürich 1 und 2 nach stadt-zuerich.ch, Postleitzahl Zürich 5 nach Bundes-Adressregister (geo.admin.ch); Kreis Thalwil: RRB 687/2026',
     url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo.php',
     aufloesung: { modus: 'kreise', hinweis: '54 Kreis-Ämter nach § 1 EG SchKG (Stadt Zürich 12, Winterthur 3 Stadtkreis-Ämter); der Kreis Sihltal (Adliswil, Langnau am Albis) gehört seit 1.9.2026 zum Kreis Thalwil. Eine weitere Verringerung der Kreise wird geprüft, ist aber nicht beschlossen (Regierungsratsbeschluss 906/2026).', aemter: [
       { name: 'Betreibungs- und Stadtammannamt Affoltern am Albis', strasse: 'Obere Bahnhofstrasse 4', plzOrt: '8910 Affoltern a.A.', zustaendigFuer: 'Affoltern am Albis, Obfelden, Ottenbach', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=5' },
@@ -165,7 +165,7 @@ export const BETREIBUNGSAEMTER: Record<Kanton, KantonBetreibungsaemter> = {
       { name: 'Betreibungs- und Stadtammannamt Zürich 2', strasse: 'Ulmbergstrasse 1', plzOrt: '8002 Zürich', zustaendigFuer: 'Stadt Zürich, Kreis 2', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=161' },
       { name: 'Betreibungs- und Stadtammannamt Zürich 3', strasse: 'Sihlfeldstrasse 10', plzOrt: '8003 Zürich', zustaendigFuer: 'Stadt Zürich, Kreis 3', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=162' },
       { name: 'Betreibungs- und Stadtammannamt Zürich 4', strasse: 'Hohlstrasse 35', plzOrt: '8004 Zürich', zustaendigFuer: 'Stadt Zürich, Kreis 4', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=163' },
-      { name: 'Betreibungs- und Stadtammannamt Zürich 5', strasse: 'Fabrikstrasse 3', plzOrt: '8031 Zürich', zustaendigFuer: 'Stadt Zürich, Kreis 5', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=164' },
+      { name: 'Betreibungs- und Stadtammannamt Zürich 5', strasse: 'Fabrikstrasse 3', plzOrt: '8005 Zürich', zustaendigFuer: 'Stadt Zürich, Kreis 5', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=164' },
       { name: 'Betreibungs- und Stadtammannamt Zürich 6', strasse: 'Beckenhofstrasse 59', plzOrt: '8006 Zürich', zustaendigFuer: 'Stadt Zürich, Kreis 6', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=165' },
       { name: 'Betreibungs- und Stadtammannamt Zürich 7', strasse: 'Witikonerstrasse 15', plzOrt: '8032 Zürich', zustaendigFuer: 'Stadt Zürich, Kreis 7', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=166' },
       { name: 'Betreibungs- und Stadtammannamt Zürich 8', strasse: 'Höschgasse 45', plzOrt: '8008 Zürich', zustaendigFuer: 'Stadt Zürich, Kreis 8', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=167' },
