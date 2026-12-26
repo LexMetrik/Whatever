@@ -375,7 +375,7 @@ describe('Verlust-Abgleich als eigene Sicherung', () => {
 });
 
 describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => {
-  const det = (full_text: string): OclDecision => ({ decision_id: 'bger_1', court: 'bger', canton: 'CH', language: 'de', docket_number: '5A_1/2025', decision_date: '2025-01-10', full_text });
+  const det = (full_text: string): OclDecision => ({ decision_id: 'bger_1', court: 'bger', canton: 'CH', language: 'de', docket_number: '5A_1/2025', decision_date: '2025-01-10', source_url: 'https://search.bger.ch/x?highlight_docid=5A_1-2025', full_text });
   afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
   it('Snapshot trägt das Ergebnis; dispositivOrders nur aus dem angezeigten Dispositiv', () => {
     const q = 'Erwägungen:\n1. Die Beschwerde ist unbegründet und abzuweisen.' + ENDE;
@@ -393,6 +393,24 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     expect(gemeldet).toEqual(['5A_1/2025']);
     const log = `....${warn.mock.calls.map((c) => String(c[0])).join('\n')}\n`;
     expect(erkenneGuardBefunde(log).map((g) => g.zeile)).toEqual(['[quelltreue] nicht aufgenommen: bger 5A_1/2025 (bger_1) — nur Zusammenfassung in der Quelle']);
+  });
+  it('ohne Link auf den Entscheid nicht aufgenommen (GR SR2 26 44, OCL-Antwort 26.12.2026); mit `dec=` schon', async () => {
+    const sr2 = (source_url?: string) => ({ decision_id: 'gr_gerichte_SR2 2026 44', court: 'gr_gerichte', canton: 'GR', language: 'de', docket_number: 'SR2 2026 44', decision_date: '2026-09-14', source_url, pdf_url: null, canonical_url: 'https://mcp.opencaselaw.ch/entscheid/gr_gerichte_SR2%202026%2044',
+      full_text: `Obergericht des Kantons Graubünden\nBeschluss vom 14. September 2026\nmitgeteilt am 15. September 2026\nReferenz\nSR2 26 44\nInstanz\nZweite strafrechtliche Kammer\nErwägungen\n1.\nAuf die Beschwerde ist einzutreten.${ENDE}` });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const hole = async (url?: string) => {
+      const gruende: string[] = [];
+      vi.stubGlobal('fetch', async (u: string) => new Response(JSON.stringify(u.includes('/decisions/') ? sr2(url) : {}), { status: 200 }));
+      const e = await holeEntscheidOCL('gr_gerichte_SR2 2026 44', '2026-12-26', { nurMitAmtlichemKopf: true, nichtQuelltreu: (z) => gruende.push(z.grund) });
+      return [e?.id ?? null, gruende];
+    };
+    const grund = 'kein Link auf den Entscheid bei der Amtsquelle';
+    expect(await hole('https://entscheidsuche.gr.ch/')).toEqual([null, [grund]]);
+    expect(await hole()).toEqual([null, [grund]]); // `canonical_url` (OpenCaseLaw) ist keine Amtsquelle
+    expect(erkenneGuardBefunde(warn.mock.calls.map((c) => String(c[0])).join('\n'))).toHaveLength(2);
+    expect(await hole('https://entscheidsuche.gr.ch/?dec=6100e327&index=OG&locale=de')).toEqual(['kanton/GR/gr_gerichte/SR2202644', []]);
+    const e = gerichtOhneErgebnis('kanton', 'gr_gerichte', 1, [{ decisionId: 'x', court: 'gr_gerichte', nummer: 'SR2 2026 44', grund }]);
+    expect([e.ausfall, e.zeilen[0]]).toEqual([null, '[kanton] gr_gerichte: 0 aufgenommen — 1 von 1 sind nicht aufzunehmen']);
   });
   const BGE = 'Erwägungen\nBGE 149 III 12 S. 15\nAus den Erwägungen:\n3.\nDie Beschwerdeführer rügen Treu und Glauben.';
   const holeBge = async (volltext: string) => {

@@ -19,7 +19,7 @@ import { rubrumFeldPlausibel } from '../../src/lib/rechtsprechung/rubrum';
 import { teileSachverhalt } from '../../src/lib/rechtsprechung/sachverhalt';
 import { sha256EntscheidBloecke } from './sha-entscheide';
 import { normalisiereErwaegung } from './erwaegung-normalisieren';
-import { quelltreueAbschnitte } from './quelltreue';
+import { KEIN_LINK, quelltreueAbschnitte, zeigtAufEntscheid } from './quelltreue';
 import { RECHTSPRECHUNG_UA } from './clir-regeste';
 import { kantonsEntscheiddatum, kopfSeitenMitRueckfallMeldung, kopfZurueckhalten, type KopfHoleOpts } from './entscheid-kantonsdatum';
 import { ersetzeKonflatiertenAuszug } from './clir-auszug';
@@ -251,7 +251,7 @@ export interface HoleOpts extends KopfHoleOpts {
   normKeyHint?: string | null;
   /** Sprachfilter; default 'de'. null = alle. */
   sprache?: string | null;
-  /** Meldung, wenn ein Urteil wegen der Quelltreue NICHT aufgenommen wird (quelltreue.ts). */
+  /** Meldung, wenn ein Urteil wegen der Quelltreue oder ohne Link auf den Entscheid NICHT aufgenommen wird (quelltreue.ts). */
   nichtQuelltreu?: (z: NichtQuelltreu) => void;
   /** Meldung, wenn die Seitenköpfe stehen bleiben mussten, weil ihre Entfernung nicht belegt war. */
   seitenBelassen?: (z: NichtQuelltreu) => void;
@@ -490,13 +490,19 @@ export async function holeEntscheidOCL(
   const sprache = (det.language ?? 'de') as EntscheidSprache;
   const wantSprache = opts.sprache === undefined ? 'de' : opts.sprache;
   if (wantSprache && sprache !== wantSprache) return null;
+  const meldungen = quelltreueMeldungen(opts);
+  // Der Volltext zu einem BGE ist kein eigener Eintrag; dort trägt der Leitentscheid den Link.
+  if (!opts.volltextZu && !zeigtAufEntscheid(det.source_url)) {
+    meldungen.nichtQuelltreu?.({ decisionId: String(det.decision_id), court: String(det.court ?? ''), nummer: String(det.docket_number ?? ''), grund: KEIN_LINK });
+    return null;
+  }
   const seiten = await kopfSeitenMitRueckfallMeldung(det);
   if (kopfZurueckhalten(det, seiten, opts)) return null; // kantonal ohne eigenen Titel (nurMitAmtlichemKopf)
   // paragraph_excerpt_chars: OCL-Maximum ist 5000 (höher → HTTP 422 → kein Strukturtext).
   const str = await jget<OclStructure>(`${API}/structure/${decisionId}?paragraph_excerpt_chars=5000`);
   await fuelleGekappteErwaegungen(decisionId, str);
   // `?? {}`: fällt /structure aus, trägt der Volltext das Urteil allein (ungegliedert).
-  return mappeEntscheidOCL(det, str ?? {}, abgerufen, { ...opts, amtlicheKopfSeiten: seiten, ...quelltreueMeldungen(opts) });
+  return mappeEntscheidOCL(det, str ?? {}, abgerufen, { ...opts, amtlicheKopfSeiten: seiten, ...meldungen });
 }
 
 /** Enumeration via Atom-Feed (Frische): IDs aus dem <id>-Element (atomIds, ocl-abruf.ts). */

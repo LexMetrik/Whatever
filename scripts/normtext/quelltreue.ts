@@ -435,11 +435,19 @@ export type Quelltreu =
   | { abschnitte: EntscheidAbschnitt[]; gliederung: Gliederungsstand; befunde: string[]; entfernt: string[]; seitenBelassen?: string }
   | { abschnitte: null; grund: string };
 
-/** Gründe für Einträge, die bei der Quelle gar kein (einzelnes) Urteil sind: kein Ausfall (entscheide-additiv.ts). */
+/** Gründe der Nichtaufnahme, die kein Ausfall sind (entscheide-additiv.ts): bei der Quelle kein einzelnes Urteil, oder kein Link auf den Entscheid. */
 export const NUR_ZUSAMMENFASSUNG = 'nur Zusammenfassung in der Quelle'; // SG, Aargauer Anwaltskommission
 export const AGVE_AUSZUG = 'Auszug aus der Aargauer Sammlung (AGVE), kein einzelnes Urteil der Quelle';
 export const SAMMLUNGSSEITE = 'Sammlungsseite mit mehreren Fällen';
-export const KEIN_URTEIL: readonly string[] = [NUR_ZUSAMMENFASSUNG, AGVE_AUSZUG, SAMMLUNGSSEITE];
+/** Ohne Link kann der Leser den Text nicht an der Amtsquelle prüfen (§7/§8). Beurteilt wird nur die Form (`zeigtAufEntscheid`). */
+export const KEIN_LINK = 'kein Link auf den Entscheid bei der Amtsquelle';
+export const KEIN_AUSFALL: readonly string[] = [NUR_ZUSAMMENFASSUNG, AGVE_AUSZUG, SAMMLUNGSSEITE, KEIN_LINK];
+/** Kein Link auf die blosse Startseite eines Portals (GR SR2 26 44: «https://entscheidsuche.gr.ch/»); GR nennt den Entscheid in `dec=`. */
+export function zeigtAufEntscheid(url: unknown): boolean {
+  if (typeof url !== 'string' || !URL.canParse(url)) return false;
+  const { hostname, pathname, searchParams } = new URL(url);
+  return hostname === 'entscheidsuche.gr.ch' ? !!searchParams.get('dec') : pathname !== '/' || searchParams.size > 0;
+}
 /**
  * Aargauer Sammlung, nur `ag_gerichte`. SAMMLUNGSSEITE: ganze Buchseiten samt Nachbarfällen (AVV.2019.45, AVV.2018.54);
  * Beleg sind zwei Fallköpfe «Aus dem Entscheid des … (Nummer)» mit verschiedenen Nummern oder der Kolumnentitel «Jahr /

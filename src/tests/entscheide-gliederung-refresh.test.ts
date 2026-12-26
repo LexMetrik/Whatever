@@ -2,8 +2,9 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { brauchtRefresh, gliederungRefresh, gliederungRefreshLauf, oclId, SACHGEBIET_BELEGT, zeigtAufEntscheid, type Frisch } from '../../scripts/normtext/entscheide-gliederung-refresh';
+import { brauchtRefresh, gliederungRefresh, gliederungRefreshLauf, oclId, SACHGEBIET_BELEGT, type Frisch } from '../../scripts/normtext/entscheide-gliederung-refresh';
 import { bereinigeBestandSnapshot } from '../../scripts/normtext/entscheide-bestandsbereinigung';
+import { zeigtAufEntscheid } from '../../scripts/normtext/quelltreue';
 import { sha256EntscheidBloecke } from '../../scripts/normtext/sha-entscheide';
 import type { EntscheidSnapshot } from '../lib/rechtsprechung/typen';
 
@@ -82,6 +83,11 @@ describe('gliederungRefreshLauf mit --dazu', () => {
     await gliederungRefreshLauf('2026-12-26', datei('bvger_a\nzh_obergericht_b\n'), {});
     expect((netz.schreibe.mock.calls as unknown as [EntscheidSnapshot[]][])[0][0].map((s) => s.id)).toEqual(['bund/bvger/a', 'kanton/ZH/b']);
     expect(netz.hole.mock.calls.map((c) => c[2].nurMitAmtlichemKopf)).toEqual([false, true]);
+  });
+  it('kein Link auf den Entscheid ⇒ gemeldet, kein Abbruch', async () => {
+    netz.hole.mockImplementation(async (_id: string, _d: string, o: { nichtQuelltreu: (z: object) => void }) => { o.nichtQuelltreu({ grund: 'kein Link auf den Entscheid bei der Amtsquelle' }); return null; });
+    await gliederungRefreshLauf('2026-12-26', datei('gr_gerichte_SR2 2026 44'), {});
+    expect((netz.schreibe.mock.calls as unknown as [EntscheidSnapshot[]][])[0][0].map((s) => s.id)).toEqual(['bund/bvger/a']);
   });
   it('leere Datei oder Ausfall ⇒ Abbruch vor dem Schreiben', async () => {
     await expect(gliederungRefreshLauf('2026-12-26', datei('\n'), {})).rejects.toThrow('keine ids');

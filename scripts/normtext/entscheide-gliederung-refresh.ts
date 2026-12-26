@@ -5,10 +5,10 @@
 // `holeBgeLeitentscheid`) über denselben `holeEntscheidOCL` wie der Wochenlauf und übernimmt daraus Text,
 // Gliederung und was daraus abgeleitet ist. Identität und Metadaten bleiben, wie sie im Bestand stehen;
 // jede Abweichung der Quelle steht im Protokoll. Einträge, die bei der Quelle kein einzelnes Urteil sind
-// (`KEIN_URTEIL`), verlassen den Bestand. Alles andere, was sich nicht auflösen oder nicht quelltreu abbilden
+// oder keinen Link auf den Entscheid haben (`KEIN_AUSFALL`), verlassen den Bestand. Alles andere, was sich nicht auflösen oder nicht quelltreu abbilden
 // lässt, bricht den Lauf ab, bevor etwas geschrieben ist (fail-closed, wie --kopfdatum-refresh).
 // `--dazu` nimmt zusätzlich die genannten Urteile auf, nach den Aufnahmeregeln des additiven Laufs; fällt eines aus,
-// bricht der Lauf ebenfalls vor dem Schreiben ab (schon Vorhandenes wird nur gemeldet).
+// bricht der Lauf ebenfalls vor dem Schreiben ab (schon Vorhandenes und `KEIN_AUSFALL` werden nur gemeldet).
 
 import { existsSync, readFileSync } from 'node:fs';
 import type { EntscheidSnapshot } from '../../src/lib/rechtsprechung/typen';
@@ -18,7 +18,7 @@ import { holeEntscheidOCL, type NichtQuelltreu } from './adapter-entscheide';
 import { holeKantonDecisionOcl } from './entscheide-kopfdatum-refresh';
 import { normKeysVonSnapshot } from './entscheide-mapping';
 import { ladeBestandSnapshots, schreibeKorpus } from './entscheide-schreiben';
-import { KEIN_URTEIL } from './quelltreue';
+import { KEIN_AUSFALL, zeigtAufEntscheid } from './quelltreue';
 
 /** Ergebnis eines Abrufs: der frische Snapshot, der Grund der Nichtaufnahme oder keines von beiden (nicht geholt). */
 export interface Frisch { snap: EntscheidSnapshot | null; grund?: string }
@@ -36,13 +36,6 @@ export const brauchtRefresh = (s: EntscheidSnapshot): boolean => s.quelle === 'o
 const TEXTFELDER = ['abschnitte', 'gliederung', 'dispositivOrders', 'abgerufen', 'fassungsToken', 'sha'] as const;
 /** Nicht verglichen: aus Text und Metadaten abgeleitet bzw. vom Schreiber gesetzt. */
 const ABGELEITET = new Set<string>([...TEXTFELDER, 'normKeys', 'ecli']);
-
-/** Kein Link auf die blosse Startseite eines Portals (GR SR2 26 44: «https://entscheidsuche.gr.ch/»); GR nennt den Entscheid in `dec=`. */
-export function zeigtAufEntscheid(url: unknown): boolean {
-  if (typeof url !== 'string' || !URL.canParse(url)) return false;
-  const { hostname, pathname, searchParams } = new URL(url);
-  return hostname === 'entscheidsuche.gr.ch' ? !!searchParams.get('dec') : pathname !== '/' || searchParams.size > 0;
-}
 
 /**
  * Sachgebiet, am Urteilskopf geprüft (26.12.2026): alle Urteile, bei denen Bestand und Quelle abwichen, ausser ZH NE260004
@@ -72,7 +65,7 @@ export async function gliederungRefresh(basis: readonly EntscheidSnapshot[], hol
     if (!brauchtRefresh(alt)) { out.basis.push(alt); continue; }
     const { snap: neu, grund } = await hole(alt);
     if (!neu) {
-      if (grund && KEIN_URTEIL.includes(grund)) out.entfernt.push({ id: alt.id, nummer: alt.nummer, grund });
+      if (grund && KEIN_AUSFALL.includes(grund)) out.entfernt.push({ id: alt.id, nummer: alt.nummer, grund });
       else ungeloest.push(`${alt.id} (${grund ?? 'nicht geholt'})`);
       continue;
     }
@@ -129,6 +122,7 @@ export async function gliederungRefreshLauf(datum: string, dazuDatei: string | n
       sprache: kantonal ? 'de' : null, nurMitAmtlichemKopf: kantonal, sachgebietHint: court ? sachgebietHint[court] : null,
       nichtQuelltreu, zurueckgehalten: (z) => { grund = z.grund; },
     });
+    if (!neu && grund && KEIN_AUSFALL.includes(grund)) { console.log(`\n[gliederung-refresh] dazu, nicht aufgenommen: ${id} — ${grund}`); continue; }
     if (!neu) { ausfall.push(`${id} (${grund ?? 'nicht geholt'})`); continue; }
     if (da.has(neu.id)) { console.log(`\n[gliederung-refresh] dazu, schon im Bestand: ${id}`); continue; }
     da.add(neu.id);
