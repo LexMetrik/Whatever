@@ -209,6 +209,8 @@ describe('Paginierung: nur belegte Seitenzeilen fallen weg (S1)', () => {
     ['P5 einzelne «- 2 -»', 'Geschuldet sind folgende Posten:\n- 2 -\nStunden zu je Fr. 300.'],
     ['P6 zitierte Seite 2, 3, 4', 'Vgl. die Klageantwort,\nSeite 2\n, und die Replik,\nSeite 3\n, ferner die Duplik,\nSeite 4\nunten.'],
     ['P7 eigenes Aktenzeichen und nackte Zahl', 'Wie festgehalten (Urteil\nXY.2026.1\n2\nSeite) ist die Sache spruchreif.'],
+    ['Notenreihe mit nur einem langen Abstand', `Preis\n2 / 5\n${FERN}Qualität\n3 / 5\nTermine\n4 / 5\nReferenzen\n5 / 5\nerfüllt.`],
+    ['Reihe endet nicht bei N', `Preis\n2 / 9\n${FERN}Qualität\n3 / 9\nerfüllt.`],
     ['nackte Zahlen ohne eigenes Aktenzeichen', `Geschuldet sind Franken\n2\n${FERN}und Franken\n3\nZins.`],
   ])('%s bleibt stehen', (_f, e) => {
     const r = lauf(`Sachverhalt:\nA.\nKlage.\nErwägungen:\n1.\n${e}${ENDE}`, [['1', e]], 'zh_obergericht', 'XY.2026.1');
@@ -266,6 +268,16 @@ describe('Beschluss und Urteil in einem: nur zurück, wenn dazwischen Dispositiv
       expect(disp).toBe('Es wird erkannt: Die Berufung wird abgewiesen. Kostenlos.');
     }
   });
+  it.each([
+    ['Es wird verfügt:', 'Es wird sodann erkannt:'],
+    ['Das Einzelgericht verfügt:', 'Das Einzelgericht erkennt:'],
+  ])('Verfügung und Urteil in einem: «%s» … «%s» sind zusammen das Dispositiv', (a, b) => {
+    const e = 'Die Berufung ist unbegründet.';
+    const r = lauf(`Erwägungen:\n1.\n${e}\n${a}\n1. Das Gesuch wird abgewiesen.\n2. Mitteilung.\n${b}\n1. Die Berufung wird abgewiesen.\n2. Kostenlos.`, [['1', e]]);
+    expect([r.stand, teile(r)[0]]).toEqual(['am-volltext-geprueft', e]);
+    const disp = teile(r)[1];
+    expect([disp.startsWith(a), disp.indexOf('Das Gesuch wird abgewiesen.') < disp.indexOf(b), disp.endsWith('Kostenlos.')]).toEqual([true, true, true]);
+  });
   it('«Es wird beschlossen:» mit Fliesstext danach: offen, ob zitiert — ohne Gliederung, nichts verschoben', () => {
     const r = lauf(q('Es wird beschlossen:', FLIESS), []);
     expect([r.stand, r.befunde[0]]).toEqual(['ungegliedert', 'zwischen Beschluss und Urteil steht Fliesstext']);
@@ -277,19 +289,26 @@ describe('Beschluss und Urteil in einem: nur zurück, wenn dazwischen Dispositiv
 
 describe('Aargauer Sammlungsseiten (AGVE) werden nicht aufgenommen', () => {
   const FALL = (nr: string) => `Art. 12 BGFA\nAus dem Entscheid der Anwaltskommission vom 22. Juli 2020\n(${nr}), i.S. Aufsichtsanzeige\nAus den Erwägungen\n2.\nDie Anzeige ist begründet.\n`;
-  const grund = (q: string, az = 'AVV.2019.45') => lauf(q, [['2', 'Die Anzeige ist begründet.']], 'ag_gerichte', az).grund;
+  const grund = (q: string, az = 'AVV.2019.45', court = 'ag_gerichte') => lauf(q, [['2', 'Die Anzeige ist begründet.']], court, az).grund;
   const S = 'Sammlungsseite mit mehreren Fällen';
+  const A = 'Auszug aus der Aargauer Sammlung (AGVE), kein einzelnes Urteil der Quelle';
   it.each([
-    ['AVV.2019.45: Kolumnentitel zuoberst', `2020\n \nAnwaltsrecht\n525\n2'600.00 in monatlichen Raten zahlt.\n${FALL('AVV.2019.45')}`, undefined],
-    ['Kolumnentitel in einer Zeile', `2020 Anwaltsrecht 525\nzahlt.\n${FALL('AVV.2019.45')}`, undefined],
-    ['linke Seite: Seite, Titel, Jahr', `526\nAnwaltskommission\n2020\nzahlt.\n${FALL('AVV.2019.45')}`, undefined],
-    ['zwei Fallköpfe mit verschiedenen Nummern', `${FALL('AVV.2019.45')}${FALL('AVV.2020.54')}`, undefined],
-    ['AGVE 2019 17: Bandzeile', `Aargau Verwaltungsgericht 03.10.2019\nBaubewilligungsgebühr\nAGVE 2019 - Band 17\n${FALL('WBE.2018.1')}`, 'WBE.2018.1'],
-    ['AGVE 2019 30: Kennung', FALL('WBE.2018.1'), 'AGVE 2019 30'],
-  ])('%s', (_f, q, az) => { expect(grund(q, az)).toBe(S); });
+    ['AVV.2019.45: Kolumnentitel zuoberst', `2020\n \nAnwaltsrecht\n525\n2'600.00 in monatlichen Raten zahlt.\n${FALL('AVV.2019.45')}`, undefined, S],
+    ['Kolumnentitel in einer Zeile', `2020 Anwaltsrecht 525\nzahlt.\n${FALL('AVV.2019.45')}`, undefined, S],
+    ['linke Seite: Seite, Titel, Jahr', `526\nAnwaltskommission\n2020\nzahlt.\n${FALL('AVV.2019.45')}`, undefined, S],
+    ['zwei Fallköpfe mit verschiedenen Nummern', `${FALL('AVV.2019.45')}${FALL('AVV.2020.54')}`, undefined, S],
+    ['AGVE 2019 17: Bandzeile', `Aargau Verwaltungsgericht 03.10.2019\nBaubewilligungsgebühr\nAGVE 2019 - Band 17\n${FALL('WBE.2018.1')}`, 'WBE.2018.1', A],
+    ['AGVE 2019 30: Kennung', FALL('WBE.2018.1'), 'AGVE 2019 30', A],
+  ])('%s', (_f, q, az, soll) => { expect(grund(q, az)).toBe(soll); });
   it('eng: Tabelle «2019 / Einkommen / 30» im Text, ein Fallkopf und ein zitierter Entscheid genügen nicht', () => {
+    expect(grund(`3 Kammer für Zivilsachen 2020 bis 2024\n${FALL('AVV.2019.45')}`)).not.toBe(S);
     expect(grund(`Obergericht\n${FALL('AVV.2019.45')}2019\nEinkommen\n30\n2020\nEinkommen\n31`)).not.toBe(S);
     expect(grund(`Obergericht\nErwägungen:\n2.\nAus dem Entscheid des Bezirksgerichts vom 3. Mai\nfolgt nichts. Ebenso\nAus dem Urteil des Bundesgerichts\nvom 4. Juni.${ENDE}`)).not.toBe(S);
+  });
+  it('gilt nur für die Aargauer Gerichte: ein Zürcher Urteil mit zwei zitierten Urteilen und ein BGE-Auszug werden aufgenommen', () => {
+    const e = 'Aus dem Urteil des Bundesgerichts vom 3. Mai\n(5A_1/2020) folgt nichts.\nAus dem Urteil des Bundesgerichts vom 4. Juni\n(5A_2/2021) ebenso.';
+    expect(lauf(`Erwägungen:\n1.\n${e}${ENDE}`, [['1', e]], 'zh_obergericht', 'LF260001').stand).toBe('am-volltext-geprueft');
+    expect(lauf(`2020\nAnwaltsrecht\n525\nErwägungen\n1.\n${e}`, [['1', e]], 'bge', '149 III 12').stand).toBe('am-volltext-geprueft');
   });
 });
 
@@ -329,7 +348,8 @@ describe('Ohne Begründung, Titel, Marken, Vorspann (M1, M2, M4, N2, N3)', () =>
     expect(r.sv.replace(/\s+/g, ' ')).toBe(vor.replace(/\s+/g, ' '));
     // Beginnt der Text nicht mit Gegenstand oder Anträgen, verspricht der Titel es nicht; ein Antragswort genügt.
     const titel = (kopf: string) => lauf(`${kopf}\n${'Die Parteien stritten über den Vertrag und seine Folgen. '.repeat(8)}\nErwägungen:\n1.\nZulässig.${DP}`, []).svTitel;
-    expect([titel('Leitsatz der Sammlung'), titel('Rechtsbegehren:'), titel('Berufungsanträge')]).toEqual(['Text vor den Erwägungen', 'Gegenstand und Anträge', 'Gegenstand und Anträge']);
+    expect([titel('Leitsatz der Sammlung'), titel('Rechtsbegehren:'), titel('betreffend Forderung\nBerufungsanträge'), titel('betreffend Antrag auf Entlassung')])
+      .toEqual(['Text vor den Erwägungen', 'Gegenstand und Anträge', 'Gegenstand und Anträge', 'Text vor den Erwägungen']);
     // Dasselbe vor einem Sachverhalts-Titel, sobald es mehr als ein Rubrum ist.
     const lang = lauf(`Obergericht\nbetreffend Forderung\nAnträge\n${'Es sei die Klage gutzuheissen und Ersatz zu leisten. '.repeat(15)}\nSachverhalt:\nA. Vertrag.\nErwägungen:\n1.\nZulässig.${DP}`, []);
     expect(lang.sv).toMatch(/^betreffend Forderung.*Ersatz zu leisten\..*Sachverhalt: A\. Vertrag\.$/s);
@@ -417,9 +437,9 @@ describe('Adapter: Kennzeichen, dispositivOrders, Meldung im Wochenlauf', () => 
     const log = e.zeilen.join('\n');
     expect([e.ausfall, erkenneAusfaelle(log), kantonalAusfall(true, ['sg_gerichte'], log)]).toEqual([null, [], []]);
     expect(erkenneGuardBefunde(log).map((g) => g.zeile)).toEqual(['[quelltreue] sg_gerichte: alle 2 geholten Einträge sind in der Quelle kein einzelnes Urteil, nichts aufgenommen: B 2025/1 (nur Zusammenfassung in der Quelle), B 2025/2 (nur Zusammenfassung in der Quelle)']);
-    // Aargauer Sammlungsseiten zählen gleich.
-    const ag = gerichtOhneErgebnis('kanton', 'ag_gerichte', 2, [...faelle('Sammlungsseite mit mehreren Fällen', 1), ...faelle('nur Zusammenfassung in der Quelle', 1)]);
-    expect([ag.ausfall, ag.zeilen[1]]).toEqual([null, expect.stringContaining('B 2025/1 (Sammlungsseite mit mehreren Fällen)')]);
+    // Auszüge der Aargauer Sammlung zählen gleich.
+    const ag = gerichtOhneErgebnis('kanton', 'ag_gerichte', 3, [...faelle('Sammlungsseite mit mehreren Fällen', 1), ...faelle('nur Zusammenfassung in der Quelle', 1), ...faelle('Auszug aus der Aargauer Sammlung (AGVE), kein einzelnes Urteil der Quelle', 1)]);
+    expect([ag.ausfall, ag.zeilen[1]]).toEqual([null, expect.stringContaining('B 2025/1 (Sammlungsseite mit mehreren Fällen), ')]);
     // Blieb die Mehrheit der IDs ohne Antwort, ist die Quelle ausgefallen.
     expect(gerichtOhneErgebnis('kanton', 'sg_gerichte', 24, faelle('nur Zusammenfassung in der Quelle', 2)).ausfall).toContain('AUSFALL');
   });

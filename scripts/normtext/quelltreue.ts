@@ -143,9 +143,9 @@ const SCHLUSS = /^(?:(?:Im Namen|Au nom|In nome) |Rechtsmittelbelehrung|(?:Indic
 /** Beginn des Teils zwischen Parteien und Erwägungen (ZH, eidg. Gerichte). */
 const GEGENSTAND = /^(?:betreffend\b|Gegenstand\b|Objet\b|Oggetto\b)/i;
 export const TITEL_VORSPANN = 'Gegenstand und Anträge';
-/** Beginnt der Text nicht erkennbar mit Gegenstand oder Anträgen, sagt der Titel nur, wo er steht. */
+/** Ohne eigene Zeile «Rechtsbegehren», «Berufungsanträge» usw. sagt der Titel nur, wo der Text steht. */
 export const TITEL_NEUTRAL = 'Text vor den Erwägungen';
-const VORSPANN_WORT = new RegExp(`${GEGENSTAND.source}|^\\S{0,20}(?:begehren|antr[aä]ge?)\\b|^(?:Conclusions?|Conclusioni)\\b`, 'i');
+const ANTRAG = /^(?:\S+ ){0,3}\S{0,20}(?:begehren|antr[aä]ge?)\b[^.]{0,60}:?$|^(?:Conclusions?|Conclusioni)\b/i;
 
 interface Spanne { von: number; bis: number }
 interface Teile {
@@ -235,7 +235,7 @@ function formelBei(q: Quelle, i: number): Formel | null {
     const ziffer = /^(?:1\.|1$|1 |I\.|I$|A\.$|a\))/.test(folge);
     // Mit Doppelpunkt auch vor einem einzigen Spruch ohne Ziffer; ohne Doppelpunkt nur «Demnach …»/«Es wird …» vor Ziff. 1.
     if (t.endsWith(':') ? ziffer || /^\p{Lu}/u.test(folge) : ziffer && k < 2) {
-      return { von: i, bis, art: k === 1 ? 'passiv' : kern(t.replace(new RegExp(VERB, 'gi'), '')), beschluss: /beschl(?:ossen|iesst)|ordonne/i.test(t) };
+      return { von: i, bis, art: k === 1 ? 'passiv' : kern(t.replace(new RegExp(VERB, 'gi'), '')), beschluss: /beschl(?:ossen|iesst)|verfügt|ordonne/i.test(t) };
     }
   }
   return null;
@@ -282,7 +282,7 @@ function teile(q: Quelle, sammlung: boolean): Teile {
   let k = formeln.length - 1;
   const letzteFormel = formeln[k];
   // Beschluss und Urteil in einem («Es wird beschlossen: 1.–3. … Es wird erkannt: 1.–9.»): Die frühere Formel ist ein
-  // Beschluss derselben Instanz, und dazwischen steht nichts als dessen Dispositiv. Steht Fliesstext dazwischen, ist offen,
+  // Beschluss oder eine Verfügung derselben Instanz, und dazwischen steht nichts als dessen Dispositiv. Steht Fliesstext dazwischen, ist offen,
   // ob die Formel zitiert ist: Sie bleibt in den Erwägungen, ohne Gliederung.
   while (k > 0 && formeln[k - 1].beschluss && formeln[k - 1].art === formeln[k].art && e && !nummernLaufenWeiter(q, e.bis, formeln[k - 1].von, formeln[k - 1].bis, formeln[k].von)) {
     if (hatFliesstext(q, formeln[k - 1].bis, formeln[k].von)) { t.befunde.push('zwischen Beschluss und Urteil steht Fliesstext'); break; }
@@ -427,19 +427,23 @@ export type Quelltreu =
 
 /** Gründe für Einträge, die bei der Quelle gar kein (einzelnes) Urteil sind: kein Ausfall (entscheide-additiv.ts). */
 export const NUR_ZUSAMMENFASSUNG = 'nur Zusammenfassung in der Quelle'; // SG, Aargauer Anwaltskommission
-export const SAMMLUNGSSEITE = 'Sammlungsseite mit mehreren Fällen'; // AG: Seiten der AGVE samt Nachbarfällen
+export const AGVE_AUSZUG = 'Auszug aus der Aargauer Sammlung (AGVE), kein einzelnes Urteil der Quelle';
+export const SAMMLUNGSSEITE = 'Sammlungsseite mit mehreren Fällen';
+export const KEIN_URTEIL: readonly string[] = [NUR_ZUSAMMENFASSUNG, AGVE_AUSZUG, SAMMLUNGSSEITE];
 /**
- * Seitenauszug der Aargauer Sammlung (AGVE): Er beginnt mitten im vorangehenden und endet im nächsten Fall (AVV.2019.45).
- * Beleg: Kennung bzw. Bandzeile «AGVE 2019 …», Kolumnentitel «Jahr / Rechtsgebiet / Seite» als allererster Text, oder
- * zwei Fallköpfe «Aus dem Entscheid des … (Nummer)» mit verschiedenen Nummern. Kolumnentitel allein im Text zählen
- * nicht: «2019 / Einkommen / 30» steht auch in Tabellen.
+ * Aargauer Sammlung, nur `ag_gerichte`. SAMMLUNGSSEITE: ganze Buchseiten samt Nachbarfällen (AVV.2019.45, AVV.2018.54);
+ * Beleg sind zwei Fallköpfe «Aus dem Entscheid des … (Nummer)» mit verschiedenen Nummern oder der Kolumnentitel «Jahr /
+ * Rechtsgebiet / Seite» als allererster Text (im Text zählt er nicht: «2019 / Einkommen / 30» steht auch in Tabellen).
+ * AGVE_AUSZUG: Kennung bzw. Bandzeile «AGVE 2019 …»; ein einzelner Fall, aber Leitsatz und Auszug statt des Urteils.
  */
-function istSammlungsseite(q: Quelle, docket: string): boolean {
-  const z = q.zeilen.filter(Boolean);
-  if (/^AGVE \d{4} \d+$/.test(docket) || z.slice(0, 8).some((x) => /^AGVE \d{4} - Band \d+$/.test(x))) return true;
-  if (/^(?:(?:19|20)\d{2} \p{Lu}[^\d]{3,80} \d{1,3}|\d{1,3} \p{Lu}[^\d]{3,80} (?:19|20)\d{2})(?: |$)/u.test(z.slice(0, 3).join(' ')) && z.slice(0, 3).some((x) => /^(?:19|20)\d{2}(?: \p{Lu}[^\d]+ \d{1,3})?$/u.test(x))) return true;
+function sammlungsGrund(volltext: string, docket: string): string | null {
+  const z = new Quelle(volltext, docket, false).zeilen.filter(Boolean);
   const nummern = z.flatMap((x, i) => (/^Aus dem (?:Entscheid|Urteil) de[sr] /.test(x) ? [/\(([^()]*\d{4}[^()]*)\)/.exec(z.slice(i, i + 3).join(' '))?.[1] ?? ''] : [])).filter(Boolean);
-  return new Set(nummern).size > 1;
+  if (new Set(nummern).size > 1) return SAMMLUNGSSEITE;
+  if (/^AGVE \d{4} \d+$/.test(docket) || z.slice(0, 8).some((x) => /^AGVE \d{4} - Band \d+$/.test(x))) return AGVE_AUSZUG;
+  const kopf = z.slice(0, 3);
+  return /^(?:(?:19|20)\d{2} \p{Lu}[^\d]{3,80} \d{1,3}|\d{1,3} \p{Lu}[^\d]{3,80} (?:19|20)\d{2})(?: |$)/u.test(kopf.join(' '))
+    && kopf.some((x) => /^(?:19|20)\d{2}(?: \p{Lu}[^\d]+ \d{1,3})?$/u.test(x)) ? SAMMLUNGSSEITE : null;
 }
 /**
  * «Nur Zusammenfassung», eng und positiv belegt: Portalkopf der Kurzfassung (die ersten drei Zeilen «Ort Gericht Datum Nummer» auf DE/FR/IT,
@@ -457,14 +461,13 @@ function baue(
   q: Quelle, paras: readonly OclParagraph[], teileDispositiv: (roh: string) => EntscheidBlock[] | null, ref: string, gliedern: boolean, docket: string,
 ): Quelltreu {
   const sammlung = !!ref;
-  if (!sammlung && istSammlungsseite(q, docket)) return { abschnitte: null, grund: SAMMLUNGSSEITE };
   const t = teile(q, sammlung);
   if (!t.erwaegungen && !t.ohneBegruendung) {
     const zusammenfassung = !t.dispositiv && istZusammenfassung(q, docket, paras);
     return { abschnitte: null, grund: zusammenfassung ? NUR_ZUSAMMENFASSUNG : 'kein Erwägungsteil erkannt und nicht als Entscheid ohne Begründung belegt' };
   }
   const abschnitte: EntscheidAbschnitt[] = [];
-  if (t.vorspann) abschnitte.push({ typ: 'sachverhalt', titel: VORSPANN_WORT.test(q.zeilen[q.text(t.vorspann.von, 1)]) ? TITEL_VORSPANN : TITEL_NEUTRAL, vollstaendig: true, bloecke: ohneMarken(q.spanne(t.vorspann)) });
+  if (t.vorspann) abschnitte.push({ typ: 'sachverhalt', titel: q.spanne(t.vorspann).some((z) => !GEGENSTAND.test(z) && ANTRAG.test(z)) ? TITEL_VORSPANN : TITEL_NEUTRAL, vollstaendig: true, bloecke: ohneMarken(q.spanne(t.vorspann)) });
   if (t.sachverhalt) {
     const flach = ohneMarken(q.spanne(t.sachverhalt)).map((b) => (ref ? { ...b, text: ohneKolumnentitel(b.text, ref).replace(/\s{2,}/g, ' ').trim() } : b)).filter((b) => b.text);
     const geteilt = teileSachverhalt(flach.map((b) => b.text).join('\n\n'));
@@ -515,6 +518,8 @@ export function quelltreueAbschnitte(
   const volltext = String(det.full_text ?? '');
   const docket = String(det.docket_number ?? '');
   const ref = det.court === 'bge' ? docket.replace(/^(?:BGE|ATF|DTF)\s+/i, '') : '';
+  const auszug = det.court === 'ag_gerichte' ? sammlungsGrund(volltext, docket) : null;
+  if (auszug) return { abschnitte: null, grund: auszug };
   const erster = baue(new Quelle(volltext, docket, true), paras, teileDispositiv, ref, true, docket);
   if (erster.abschnitte || !erster.grund.startsWith('Verlust')) return erster;
   const zweiter = baue(new Quelle(volltext, docket, false), paras, teileDispositiv, ref, false, docket);
