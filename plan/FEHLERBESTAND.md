@@ -43,18 +43,18 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 
 | Bereich | R | N | S | Zeilen |
 |---|---:|---:|---:|---:|
-| 1 Bundestext und Bundesmaterialien | 87 | 5 | 0 | 92 |
+| 1 Bundestext und Bundesmaterialien | 87 | 7 | 0 | 94 |
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 71 | 38 | 0 | 109 |
+| 5 Rechner und Vorlagen | 72 | 39 | 0 | 111 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **215** | **131** | **37** | **383** |
+| **gesamt** | **216** | **134** | **37** | **387** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
-## 1 · Bundestext und Bundesmaterialien (92 Zeilen)
+## 1 · Bundestext und Bundesmaterialien (94 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -150,6 +150,8 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | B-93 | N | Lädt die ESTV eine gepflegte KS-Fassung unter neuem Dateinamen neu hoch, entsteht ein zweites Dokument; bei 5a mit gleichem Dokumentdatum färbt das Dubletten-Tor den ganzen Nachzug rot | adapter-estv-ks.ts, check-materialien.ts (§2.6) | ja (nicht ausgelöst) | – | GP #1486 25.12.2026 |
 | B-94 | N | Eine KS-Datei ohne Jahr im Namen wird nicht als Kreisschreiben erkannt und landet als eigenes Dokument ohne Nummer (Schlüssel ESTV-KS-DBST-…), auch neben dem gepflegten Eintrag; so auch auf main | adapter-estv-ks.ts | ja (nicht ausgelöst) | – | GP #1486 25.12.2026 |
 | B-95 | R | Tabulator-Marke «[tab]» steht statt der Ziffer im Gesetzestext: ZPO Art. 250 lit. c Ziff. 15; insgesamt 49 Stellen in 22 Bundes-Dateien (gezählt 25.12.2026, IRSG Art. 109 siehe B-63) | public/normtext/bund/ZPO.json; `grep -oF "[tab]"` | ja | – | Hinweis Filed 13.11.2026 |
+| B-96 | N | Materialien-Nachzug führt die Bezüge-Zähler nicht nach: `materialien:kaskade` hat kein `gen:bezuege-zaehler`, Positivliste und `git add` des Bots kennen `public/normtext/struktur` nicht, die Bot-Tore fahren `check:bezuege-zaehler` nicht; jeder Nachzug mit geänderter Materialien-Zahl je Artikel wird in der CI rot (#1505, von Hand nachgeführt). Dazu: `ci.yml`-Dispatch auf den Bot-Zweig scheitert mit HTTP 403 | scripts/materialien/kaskade-run.ts (GLIEDER), nachzug.ts, nachzug-stufen.sh | ja | – | Gegenprüfung #1505, 26.12.2026 |
+| B-97 | N | Drift-Erkennung ESTV-MWST sieht Neupublikationen ohne ToC-Wechsel meist nicht (Stand-Probe prüft je Dokument eine Ziffer): am 25.12.2026 46 Proben ohne Befund, obwohl 19 Dokumente neuere Ziffern trugen; entdeckt nur, weil BI-24 den Vollabruf auslöste. Abhilfe muss die Grenze vom 6.10.2026 wahren (kein zusätzlicher Vollcrawl) | scripts/materialien/estv-mwst-stand-probe.ts | ja | – | Gegenprüfung #1505, 26.12.2026 |
 
 ## 2 · Kantonstext (25 Zeilen)
 
@@ -226,7 +228,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (109 Zeilen)
+## 5 · Rechner und Vorlagen (111 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -327,12 +329,14 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-267 | N | ZPO-Fristenrechner ohne Vorlage für Art. 51, 148, 260, 260b, 270 Abs. 3 und 350 ZPO | zpoPresets.ts (kein Treffer) | ja | – | Hinweis Filed 13.11.2026 |
 | RV-257 | N | KTG-Checkliste nimmt unmögliche Zahlen an (Taggeld 9999 %, Karenzfrist −5 Tage) und meldet «Kriterien erfüllt»; über den Link auch Zahl statt ja/nein und Leistungsdauer 1e999 (rechnerPermalinks.ts:154) | lohnfortzahlung.ts, ktgIndikation; lohnfortzahlungEingaben.ts prüft sie nicht | ja | – | Nebenfund RV-184, 25.12.2026 |
 | RV-268 | N | PDF des Reiters Lohnfortzahlung druckt «Kriterien erfüllt», führt unter den Eingaben aber nur «KTG gleichwertig: Ja», nicht die Checklisten-Werte | LohnfortzahlungForm.tsx:93-103 | ja (aus dem Code gelesen) | – | GP #1500 25.12.2026 |
-| RV-271 | R | Instanzenzug «eine kantonale Instanz» und Kantonsvergleich rechnen im summarischen Verfahren bei SG, AR, AI mit dem Rahmen der unteren Instanz (200–3000 / 30–1500 / 200–3000 statt 300–5000 / 30–2000 / 300–5000 Endentscheid) und nennen den Einzelrichter-Rahmen nicht (nur allgemeiner Satz «eigener Tarif») | src/lib/prozesskosten.ts (einzigeInstanzBefund, berechneInstanzenzug) | ja | – | Gegenprüfung #1502, 25.12.2026 |
+| RV-272 | R | Instanzenzug «eine kantonale Instanz», ordentliches Verfahren: SG, AR, AI mit Gebühr der unteren Instanz (SG 500–6000 statt 800–8000, Art. 10 Ziff. 221 GKV; Handelsgericht 1000–15 000) und ohne Honorarzuschlag von 20 % (SG Art. 15 HonO, AI Art. 12 AnwHV); nur allgemeiner Satz «eigenen Tarif» | src/lib/prozesskosten.ts (einzigeInstanzBefund); verwandt RV-260 | ja | – | Bau RV-271, 25.12.2026 |
 | RV-277 | N | PDF-Eingaben unvollständig: «Kombiniert» ohne Probezeit, «Kündigung» ohne nicht bezogene Tage nach Art. 329g OR | KombinierteAnsicht.tsx, KuendigungSperrForm.tsx (`eingaben`) | ja | – | Nebenfund RV-243, 25.12.2026 |
-| RV-282 | R | Lohnfortzahlung mit Monatslohn: Das Geldminimum nennt nur den ersten Kredit, auch wenn mehrere Dienstjahre zahlen (BS, 6000, Eintritt 1.1.2020, krank 1.12.2020–31.12.2022: 4200 statt 28 200), und bei früher beendeter Verhinderung das ganze Budget statt den Lohn der bezahlten Tage (krank 1.6.–10.6.2025: 12 000 statt 2000) | lohnfortzahlung.ts, Schritt 7; ebenso das ganze Budget bei schon bezogenen Tagen und bei früherem Ende des Arbeitsverhältnisses | ja | – | Nebenfund RV-278; zwei Behebungsversuche in #1503 verworfen (Gegenprüfung 26.12.2026) |
+| RV-282 | R | Lohnfortzahlung mit Monatslohn: Das Geldminimum nennt nur den ersten Kredit, auch wenn mehrere Dienstjahre zahlen (BS, 6000, Eintritt 1.1.2020, krank 1.12.2020–31.12.2022: 4200 statt 28 200), und bei früher beendeter Verhinderung das ganze Budget statt den Lohn der bezahlten Tage (Eintritt 1.1.2024, krank 1.6.–10.6.2025: 12 000 statt 2000); bei Unfall oder Dienst der volle Lohn über die ganze Skala-Dauer, obwohl das Ergebnis höchstens die Karenztage bzw. die Differenz zu 80 % nennt (Art. 324b OR; Eintritt 1.1.2020, Unfall 1.6.–30.9.2025: 18 000) | lohnfortzahlung.ts, Schritt 7; ebenso das ganze Budget bei schon bezogenen Tagen und bei früherem Ende des Arbeitsverhältnisses | ja | – | Nebenfund RV-278; zwei Behebungsversuche in #1503 verworfen (Gegenprüfung 26.12.2026) |
 | RV-283 | N | Lohnfortzahlung ohne Ende der Verhinderung: Endet der Kredit vor dem Jahrestag, steht der neue Anspruch bei Fortdauer nur unter «Annahmen» (zugeklappt), in der Kopie gar nicht | lohnfortzahlung.ts, Schritt 6b; ErgebnisAnzeige.tsx, `ergebnisAlsText` | ja | – | Nebenfund RV-281, 25.12.2026 |
-| RV-284 | R | Lohnfortzahlung, «Kein Anspruch» bzw. «Kein … Anspruch mehr» bei Unfall: Im selben Ergebnissatz steht «Arbeitgeber trägt 80 % des Lohns für die 2 Karenztage», obwohl das Arbeitsverhältnis vor Beginn der Verhinderung endete | lohnfortzahlung.ts, `koordHinweis` im Ergebnis-Text; Eintritt 1.1.2020, Unfall ab 1.6.2025, Vertragsende 15.5.2025, BS | ja | – | Gegenprüfung #1503, 26.12.2026 |
+| RV-284 | R | Lohnfortzahlung, «Kein Anspruch» bzw. «Kein … Anspruch mehr» bei Unfall, Dienst oder Schwangerschaft: Im selben Ergebnissatz steht eine Zahlungspflicht («Arbeitgeber trägt 80 % des Lohns für die 2 Karenztage», «schuldet er die Differenz zu 80 %», «Lohnfortzahlung im gleichen Umfang»), obwohl das Arbeitsverhältnis vor Beginn der Verhinderung endete | lohnfortzahlung.ts, `koordHinweis` im Ergebnis-Text; Eintritt 1.1.2020, Unfall ab 1.6.2025, Vertragsende 15.5.2025, BS | ja | – | Gegenprüfung #1503, 26.12.2026 |
 | RV-285 | R | Lohnfortzahlung bei Teil-Arbeitsunfähigkeit: Die gestreckte Skala-Dauer wird ohne Hinweis auf ganze Monate oder Wochen gerundet; letzter bezahlter Tag und Geldminimum passen nicht zusammen (kürzere Dauer: weniger Tage bezahlt als das Budget; längere: mehr) | `skaliereSkalaDauer`, datumsUtils.ts; BE 2. DJ 80 %: 1 ÷ 0,8 = 1 Monat, gezeigt 6000 bei Lohnausfall 4800; BS 3. DJ 80 %: 2 ÷ 0,8 = 3 Monate, gezeigt 12 000 bei 14 400 | ja | – | Bau und Gegenprüfung #1503, 26.12.2026 |
+| RV-286 | R | Der Absatz «Für die Rechtsschrift» trägt den Hinweis «Bekannter Fehler» nicht, weder sichtbar noch im kopierten Text; bei der Lohnfortzahlung enthält er die von RV-285 und RV-284 betroffenen Sätze | BegruendungSlot.tsx, BegruendungAbsatz.tsx (alle Werkzeuge mit Absatz) | ja | – | Bau und Gegenprüfung #1503, 26.12.2026 |
+| RV-287 | N | SchKG-Rechner, Hinweis Arrestprosekution: Stillstand während des Einspracheverfahrens mit «Art. 278 Abs. 5» zitiert statt Art. 279 Abs. 5 Ziff. 1 SchKG | schkgPresets.ts, `arrestprosekution` | ja | – | Nebenfund 25.12.2026 |
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | RV-215 | N | Rechtsmittel gegen Endentscheide: Ab 10 000 oder ohne Vermögensinteresse steht nur die Berufung offen (Art. 308, 309 ZPO), darunter nur die Beschwerde; der gemeinsame Rahmen enthält beide und ist zu weit, im Vermerk offengelegt | NW 3 Mio: 300–70 000 statt 40 000–70 000; auch BS, BL, OW, SZ, GR, BE, SG, VS | ja | – | Bau PR B, 25.12.2026 |
 | RV-217 | N | Handelsgericht: Die Verfahrensart ist ausgeblendet; summarische Entscheide der Präsidentin oder des Präsidenten (SG 300–3000, Art. 10 Ziff. 312 GKV) nennt nur der Tarifhinweis | prozesskosten.ts; SG 1 Mio: 1000–90 000 | ja | – | Gegenprüfung #1495, 25.12.2026 |

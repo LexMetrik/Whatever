@@ -85,7 +85,7 @@ Kürzel = Zweig-Präfix und Trailer `Roadmap:`.
    (7) → prozesskosten (4) → Vorlagen (RV-06, RV-30, RV-31, RV-47, RV-74, RV-77); je Werkzeug
    Warnhinweis entfernen (Zeile in `src/lib/bekannteFehler.ts`, #1364). RL-43 berührt `historie-parse.ts`/`revisionen-extrakt.ts` ⇒ seriell zu Spur A.
    *Ort:* FB Bereich 5; `fahrplaene/FAHRPLAN-RECHTSLOGIK.md` §4 (W-01…W-22).
-   *Stand 25.12.:* Alle Rechner-Teile der Reihenfolge gelandet, `BEKANNTE_FEHLER` leer (#1500); die Prüfung der leeren Liste fand fünf stille Fälle: Prozesskosten behoben (#1502, Rest RV-271), Kündigung und Sperrfristen in #1503; es fehlen die Vorlagen RV-06 (drei Vorlagen), RV-30, RV-31, RV-47, RV-74.
+   *Stand 25.12.:* Alle Rechner-Teile der Reihenfolge gelandet, `BEKANNTE_FEHLER` leer (#1500); die Prüfung der leeren Liste fand fünf stille Fälle: Prozesskosten behoben (#1502, #1504; offen RV-272), Kündigung und Sperrfristen in #1503; es fehlen die Vorlagen RV-06 (drei Vorlagen), RV-30, RV-31, RV-47, RV-74.
    Gelandet: notariat-grundbuch #1496 (offen RV-100…102, 261); Fristen #1465, #1489, #1483 (RV-49 VD-Hinweis wartet auf
    David, RV-64, 104, 117, 235); prozesskosten #1470, #1478, #1485, #1487, #1495 (RV-120 ab 1.1.2027, RV-132, 215, 217, 245,
    260); Kündigung/Miete #1476 (RV-240…243); Verjährung #1491 (RV-84 Abnahme David); Gewährleistung #1488; Erbteilung #1490;

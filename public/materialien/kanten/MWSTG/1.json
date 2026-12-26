@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-18",
+  "erzeugt": "2026-12-25",
   "erlass": "MWSTG",
   "kanten": [
     {
@@ -82,18 +82,6 @@
       "dok": "ESTV-MWST-BRANCHEN-INFO-01",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2018-06-11",
-      "fundstellen": [
-        {
-          "z": "Ziff. 5",
-          "url": "&componentId=1008647"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-01",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
       "stand": "2019-04-10",
       "fundstellen": [
         {
@@ -143,7 +131,7 @@
       "artikel": "11",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2018-06-11",
+      "stand": "2026-10-22",
       "fundstellen": [
         {
           "z": "Ziff. 5",
@@ -187,6 +175,19 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-01",
+      "artikel": "21",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-10-22",
+      "fundstellen": [
+        {
+          "z": "Ziff. 5",
+          "url": "&componentId=1008647"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-01",
       "artikel": "22",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
@@ -203,7 +204,7 @@
       "artikel": "22",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2018-06-11",
+      "stand": "2026-10-22",
       "fundstellen": [
         {
           "z": "Ziff. 5",
@@ -631,7 +632,16 @@
         {
           "z": "Teil I · Ziff. 3.2.7",
           "url": "&componentId=1301049"
-        },
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-03",
+      "artikel": "19",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-28",
+      "fundstellen": [
         {
           "z": "Teil I · Ziff. 7.1",
           "url": "&componentId=1001717"
@@ -1065,10 +1075,6 @@
         {
           "z": "Ziff. 13.2",
           "url": "&componentId=1704876"
-        },
-        {
-          "z": "Ziff. 13.3",
-          "url": "&componentId=1704881"
         }
       ]
     },
@@ -1148,6 +1154,19 @@
         {
           "z": "Ziff. 3.2",
           "url": "&componentId=1002319"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-05",
+      "artikel": "21",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-10-21",
+      "fundstellen": [
+        {
+          "z": "Ziff. 13.3",
+          "url": "&componentId=1704881"
         }
       ]
     },
@@ -1234,7 +1253,7 @@
       "artikel": "31",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2024-05-23",
+      "stand": "2026-09-14",
       "fundstellen": [
         {
           "z": "Ziff. 2",
@@ -1290,15 +1309,11 @@
       "artikel": "38",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2024-05-23",
+      "stand": "2025-10-31",
       "fundstellen": [
         {
-          "z": "Ziff. 2",
-          "url": "&componentId=1002284"
-        },
-        {
-          "z": "Ziff. 2.1",
-          "url": "&componentId=1002289"
+          "z": "Ziff. 3.2",
+          "url": "&componentId=1002319"
         }
       ]
     },
@@ -1307,11 +1322,15 @@
       "artikel": "38",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2025-10-31",
+      "stand": "2026-09-14",
       "fundstellen": [
         {
-          "z": "Ziff. 3.2",
-          "url": "&componentId=1002319"
+          "z": "Ziff. 2",
+          "url": "&componentId=1002284"
+        },
+        {
+          "z": "Ziff. 2.1",
+          "url": "&componentId=1002289"
         }
       ]
     },
@@ -6314,14 +6333,6 @@
         {
           "z": "Ziff. 10.4",
           "url": "&componentId=1042433"
-        },
-        {
-          "z": "Ziff. 9.8",
-          "url": "&componentId=1042388"
-        },
-        {
-          "z": "Ziff. 9.9",
-          "url": "&componentId=1042393"
         }
       ]
     },
@@ -6681,6 +6692,23 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-17",
+      "artikel": "21",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-28",
+      "fundstellen": [
+        {
+          "z": "Ziff. 9.8",
+          "url": "&componentId=1042388"
+        },
+        {
+          "z": "Ziff. 9.9",
+          "url": "&componentId=1042393"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-17",
       "artikel": "22",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
@@ -6976,6 +7004,23 @@
         {
           "z": "Ziff. 9.7",
           "url": "&componentId=1042383"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-17",
+      "artikel": "3",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-28",
+      "fundstellen": [
+        {
+          "z": "Ziff. 9.8",
+          "url": "&componentId=1042388"
+        },
+        {
+          "z": "Ziff. 9.9",
+          "url": "&componentId=1042393"
         }
       ]
     },
@@ -7342,6 +7387,23 @@
         {
           "z": "Ziff. 10.2",
           "url": "&componentId=1042423"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-17",
+      "artikel": "8",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-28",
+      "fundstellen": [
+        {
+          "z": "Ziff. 9.8",
+          "url": "&componentId=1042388"
+        },
+        {
+          "z": "Ziff. 9.9",
+          "url": "&componentId=1042393"
         }
       ]
     },
@@ -8958,10 +9020,6 @@
         {
           "z": "Ziff. 2.2",
           "url": "&componentId=1020350"
-        },
-        {
-          "z": "Ziff. 3",
-          "url": "&componentId=1020365"
         }
       ]
     },
@@ -8974,10 +9032,6 @@
         {
           "z": "Ziff. 2.2.1",
           "url": "&componentId=1020355"
-        },
-        {
-          "z": "Ziff. 3.1",
-          "url": "&componentId=1020370"
         }
       ]
     },
@@ -9018,18 +9072,6 @@
         {
           "z": "Ziff. 4.6",
           "url": "&componentId=1020448"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-20",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2018-06-11",
-      "fundstellen": [
-        {
-          "z": "Ziff. 3.3",
-          "url": "&componentId=1020380"
         }
       ]
     },
@@ -9312,6 +9354,23 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-20",
+      "artikel": "21",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-11-27",
+      "fundstellen": [
+        {
+          "z": "Ziff. 3",
+          "url": "&componentId=1020365"
+        },
+        {
+          "z": "Ziff. 3.1",
+          "url": "&componentId=1020370"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-20",
       "artikel": "22",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
@@ -9350,6 +9409,27 @@
         {
           "z": "Ziff. 4.11",
           "url": "&componentId=1020548"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-20",
+      "artikel": "29",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-11-27",
+      "fundstellen": [
+        {
+          "z": "Ziff. 3",
+          "url": "&componentId=1020365"
+        },
+        {
+          "z": "Ziff. 3.1",
+          "url": "&componentId=1020370"
+        },
+        {
+          "z": "Ziff. 3.3",
+          "url": "&componentId=1020380"
         }
       ]
     },
@@ -9507,10 +9587,6 @@
         {
           "z": "Ziff. 1.1",
           "url": "&componentId=1000656"
-        },
-        {
-          "z": "Ziff. 1.10",
-          "url": "&componentId=1000696"
         },
         {
           "z": "Ziff. 1.3",
@@ -9792,7 +9868,20 @@
       "artikel": "28",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-05-09",
+      "stand": "2026-09-17",
+      "fundstellen": [
+        {
+          "z": "Ziff. 1.10",
+          "url": "&componentId=1000696"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-21",
+      "artikel": "29",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-17",
       "fundstellen": [
         {
           "z": "Ziff. 1.10",
@@ -9821,12 +9910,21 @@
       "stand": "2023-05-09",
       "fundstellen": [
         {
-          "z": "Ziff. 1.10",
-          "url": "&componentId=1000696"
-        },
-        {
           "z": "Ziff. 11.2",
           "url": "&componentId=1003187"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-21",
+      "artikel": "30",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-17",
+      "fundstellen": [
+        {
+          "z": "Ziff. 1.10",
+          "url": "&componentId=1000696"
         }
       ]
     },
@@ -9849,10 +9947,6 @@
       "konfidenz": "regex-hoch",
       "stand": "2013-07-11",
       "fundstellen": [
-        {
-          "z": "Ziff. 1.2",
-          "url": "&componentId=1020305"
-        },
         {
           "z": "Ziff. 2",
           "url": "&componentId=1022314"
@@ -9892,10 +9986,6 @@
         {
           "z": "Ziff. 1.5",
           "url": "&componentId=1020330"
-        },
-        {
-          "z": "Ziff. 8.2",
-          "url": "&componentId=1026546"
         }
       ]
     },
@@ -9993,10 +10083,6 @@
       "konfidenz": "regex-hoch",
       "stand": "2020-07-27",
       "fundstellen": [
-        {
-          "z": "Ziff. 1.3",
-          "url": "&componentId=1020310"
-        },
         {
           "z": "Ziff. 3",
           "url": "&componentId=1022964"
@@ -10104,6 +10190,19 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-22",
+      "artikel": "18",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-12-14",
+      "fundstellen": [
+        {
+          "z": "Ziff. 1.3",
+          "url": "&componentId=1020310"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-22",
       "artikel": "19",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
@@ -10151,10 +10250,10 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-22",
-      "artikel": "22",
+      "artikel": "21",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2013-07-11",
+      "stand": "2026-12-14",
       "fundstellen": [
         {
           "z": "Ziff. 1.2",
@@ -10181,10 +10280,23 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-22",
+      "artikel": "22",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-12-14",
+      "fundstellen": [
+        {
+          "z": "Ziff. 1.2",
+          "url": "&componentId=1020305"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-22",
       "artikel": "24_a",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2018-05-22",
+      "stand": "2026-09-21",
       "fundstellen": [
         {
           "z": "Ziff. 8.8.3",
@@ -10210,7 +10322,7 @@
       "artikel": "28_a",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2018-05-22",
+      "stand": "2026-09-21",
       "fundstellen": [
         {
           "z": "Ziff. 8.8.3",
@@ -10249,6 +10361,19 @@
         {
           "z": "Ziff. 8.1",
           "url": "&componentId=1026516"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-22",
+      "artikel": "3",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-12-14",
+      "fundstellen": [
+        {
+          "z": "Ziff. 8.2",
+          "url": "&componentId=1026546"
         }
       ]
     },
@@ -10328,16 +10453,8 @@
           "url": "&componentId=1012076"
         },
         {
-          "z": "Ziff. 3.1.2",
-          "url": "&componentId=1012131"
-        },
-        {
           "z": "Ziff. 7",
           "url": "&componentId=1012196"
-        },
-        {
-          "z": "Ziff. 7.5",
-          "url": "&componentId=1012261"
         },
         {
           "z": "Ziff. 8.1",
@@ -10362,18 +10479,6 @@
         {
           "z": "Ziff. 8.2.4",
           "url": "&componentId=1012391"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2014-11-27",
-      "fundstellen": [
-        {
-          "z": "Ziff. 7.5.1",
-          "url": "&componentId=1012266"
         }
       ]
     },
@@ -10412,16 +10517,8 @@
           "url": "&componentId=1012486"
         },
         {
-          "z": "Ziff. 7.6.4",
-          "url": "&componentId=1012296"
-        },
-        {
           "z": "Ziff. 8",
           "url": "&componentId=1012326"
-        },
-        {
-          "z": "Ziff. 8.3",
-          "url": "&componentId=1012411"
         }
       ]
     },
@@ -10431,10 +10528,6 @@
       "konfidenz": "regex-hoch",
       "stand": "2016-11-22",
       "fundstellen": [
-        {
-          "z": "Ziff. 10.1",
-          "url": "&componentId=1012436"
-        },
         {
           "z": "Ziff. 7.2",
           "url": "&componentId=1012206"
@@ -10476,10 +10569,6 @@
       "stand": "2018-05-22",
       "fundstellen": [
         {
-          "z": "Ziff. 10",
-          "url": "&componentId=1012431"
-        },
-        {
           "z": "Ziff. 8.2.5",
           "url": "&componentId=1012406"
         }
@@ -10506,18 +10595,6 @@
         {
           "z": "Ziff. 3.3",
           "url": "&componentId=1012156"
-        },
-        {
-          "z": "Ziff. 3.4",
-          "url": "&componentId=1012161"
-        },
-        {
-          "z": "Ziff. 7.6",
-          "url": "&componentId=1012276"
-        },
-        {
-          "z": "Ziff. 7.6.1",
-          "url": "&componentId=1012281"
         }
       ]
     },
@@ -10588,12 +10665,47 @@
       "stand": "2025-10-31",
       "fundstellen": [
         {
-          "z": "Ziff. 3.1.3",
-          "url": "&componentId=1012136"
-        },
-        {
           "z": "Ziff. 4",
           "url": "&componentId=1012166"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "18",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-17",
+      "fundstellen": [
+        {
+          "z": "Ziff. 3.4",
+          "url": "&componentId=1012161"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "18",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-10-26",
+      "fundstellen": [
+        {
+          "z": "Ziff. 3.1.3",
+          "url": "&componentId=1012136"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "18",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-10-28",
+      "fundstellen": [
+        {
+          "z": "Ziff. 8.3",
+          "url": "&componentId=1012411"
         }
       ]
     },
@@ -10602,7 +10714,7 @@
       "artikel": "19",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2015-06-17",
+      "stand": "2026-12-10",
       "fundstellen": [
         {
           "z": "Ziff. 7.6.4",
@@ -10615,7 +10727,7 @@
       "artikel": "2",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-11-15",
+      "stand": "2026-12-10",
       "fundstellen": [
         {
           "z": "Ziff. 7.6",
@@ -10632,37 +10744,28 @@
       "artikel": "20",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2013-09-06",
-      "fundstellen": [
-        {
-          "z": "Ziff. 7.5",
-          "url": "&componentId=1012261"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
-      "artikel": "20",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2014-11-27",
-      "fundstellen": [
-        {
-          "z": "Ziff. 7.5.1",
-          "url": "&componentId=1012266"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
-      "artikel": "20",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
       "stand": "2016-11-22",
       "fundstellen": [
         {
           "z": "Ziff. 7.5.2",
           "url": "&componentId=1012271"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "20",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-28",
+      "fundstellen": [
+        {
+          "z": "Ziff. 7.5",
+          "url": "&componentId=1012261"
+        },
+        {
+          "z": "Ziff. 7.5.1",
+          "url": "&componentId=1012266"
         }
       ]
     },
@@ -10728,14 +10831,44 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-23",
-      "artikel": "22",
+      "artikel": "21",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2015-06-17",
+      "stand": "2026-09-17",
       "fundstellen": [
         {
-          "z": "Ziff. 10.5",
-          "url": "&componentId=1012486"
+          "z": "Ziff. 3.4",
+          "url": "&componentId=1012161"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "21",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-12-10",
+      "fundstellen": [
+        {
+          "z": "Ziff. 7.6.4",
+          "url": "&componentId=1012296"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "21",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-12-17",
+      "fundstellen": [
+        {
+          "z": "Ziff. 10",
+          "url": "&componentId=1012431"
+        },
+        {
+          "z": "Ziff. 10.1",
+          "url": "&componentId=1012436"
         }
       ]
     },
@@ -10744,11 +10877,11 @@
       "artikel": "22",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-11-15",
+      "stand": "2015-06-17",
       "fundstellen": [
         {
-          "z": "Ziff. 3.4",
-          "url": "&componentId=1012161"
+          "z": "Ziff. 10.5",
+          "url": "&componentId=1012486"
         }
       ]
     },
@@ -10784,6 +10917,66 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "22",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-17",
+      "fundstellen": [
+        {
+          "z": "Ziff. 3.4",
+          "url": "&componentId=1012161"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "23",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-28",
+      "fundstellen": [
+        {
+          "z": "Ziff. 7.5",
+          "url": "&componentId=1012261"
+        },
+        {
+          "z": "Ziff. 7.5.1",
+          "url": "&componentId=1012266"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "24",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-10-26",
+      "fundstellen": [
+        {
+          "z": "Ziff. 3.1.2",
+          "url": "&componentId=1012131"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "24",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-12-10",
+      "fundstellen": [
+        {
+          "z": "Ziff. 7.6",
+          "url": "&componentId=1012276"
+        },
+        {
+          "z": "Ziff. 7.6.1",
+          "url": "&componentId=1012281"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
       "artikel": "24_a",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
@@ -10800,7 +10993,7 @@
       "artikel": "26",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2025-10-31",
+      "stand": "2026-10-26",
       "fundstellen": [
         {
           "z": "Ziff. 3.1.3",
@@ -10813,7 +11006,7 @@
       "artikel": "27",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-11-15",
+      "stand": "2026-12-10",
       "fundstellen": [
         {
           "z": "Ziff. 7.6",
@@ -10843,7 +11036,7 @@
       "artikel": "28",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2025-10-31",
+      "stand": "2026-10-26",
       "fundstellen": [
         {
           "z": "Ziff. 3.1.3",
@@ -10909,6 +11102,32 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "29",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-17",
+      "fundstellen": [
+        {
+          "z": "Ziff. 3.4",
+          "url": "&componentId=1012161"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "29",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-12-10",
+      "fundstellen": [
+        {
+          "z": "Ziff. 7.6.4",
+          "url": "&componentId=1012296"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
       "artikel": "3",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
@@ -10951,11 +11170,19 @@
       "artikel": "33",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2015-06-17",
+      "stand": "2025-10-31",
       "fundstellen": [
         {
-          "z": "Ziff. 8.3",
-          "url": "&componentId=1012411"
+          "z": "Ziff. 4",
+          "url": "&componentId=1012166"
+        },
+        {
+          "z": "Ziff. 4.1",
+          "url": "&componentId=1012171"
+        },
+        {
+          "z": "Ziff. 8.2.3.2.3",
+          "url": "&componentId=1012386"
         }
       ]
     },
@@ -10964,7 +11191,7 @@
       "artikel": "33",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2023-11-15",
+      "stand": "2026-09-17",
       "fundstellen": [
         {
           "z": "Ziff. 3.4",
@@ -10977,23 +11204,24 @@
       "artikel": "33",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2025-10-31",
+      "stand": "2026-10-26",
       "fundstellen": [
         {
           "z": "Ziff. 3.1.3",
           "url": "&componentId=1012136"
-        },
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-23",
+      "artikel": "33",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-10-28",
+      "fundstellen": [
         {
-          "z": "Ziff. 4",
-          "url": "&componentId=1012166"
-        },
-        {
-          "z": "Ziff. 4.1",
-          "url": "&componentId=1012171"
-        },
-        {
-          "z": "Ziff. 8.2.3.2.3",
-          "url": "&componentId=1012386"
+          "z": "Ziff. 8.3",
+          "url": "&componentId=1012411"
         }
       ]
     },
@@ -11091,18 +11319,6 @@
       "dok": "ESTV-MWST-BRANCHEN-INFO-24",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2015-07-21",
-      "fundstellen": [
-        {
-          "z": "Ziff. 16",
-          "url": "&componentId=1019101"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-24",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
       "stand": "2018-04-10",
       "fundstellen": [
         {
@@ -11120,18 +11336,6 @@
         {
           "z": "Ziff. 9.3",
           "url": "&componentId=1018814"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-24",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2018-05-22",
-      "fundstellen": [
-        {
-          "z": "Ziff. 4",
-          "url": "&componentId=1018720"
         }
       ]
     },
@@ -11286,6 +11490,23 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-24",
+      "artikel": "10",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-11-12",
+      "fundstellen": [
+        {
+          "z": "Ziff. 9.14.2",
+          "url": "&componentId=1872166"
+        },
+        {
+          "z": "Ziff. 9.14.3",
+          "url": "&componentId=1872172"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-24",
       "artikel": "107",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
@@ -11435,14 +11656,35 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-24",
-      "artikel": "22",
+      "artikel": "21",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2013-07-24",
+      "stand": "2026-09-28",
       "fundstellen": [
         {
-          "z": "Ziff. 17",
-          "url": "&componentId=1019106"
+          "z": "Ziff. 16",
+          "url": "&componentId=1019101"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-24",
+      "artikel": "21",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-11-12",
+      "fundstellen": [
+        {
+          "z": "Ziff. 9.14",
+          "url": "&componentId=1872156"
+        },
+        {
+          "z": "Ziff. 9.14.1",
+          "url": "&componentId=1872161"
+        },
+        {
+          "z": "Ziff. 9.14.3",
+          "url": "&componentId=1872172"
         }
       ]
     },
@@ -11451,11 +11693,11 @@
       "artikel": "22",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2018-05-22",
+      "stand": "2013-07-24",
       "fundstellen": [
         {
-          "z": "Ziff. 4",
-          "url": "&componentId=1018720"
+          "z": "Ziff. 17",
+          "url": "&componentId=1019106"
         }
       ]
     },
@@ -11495,10 +11737,23 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-24",
+      "artikel": "22",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-11-12",
+      "fundstellen": [
+        {
+          "z": "Ziff. 4",
+          "url": "&componentId=1018720"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-24",
       "artikel": "26",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2013-07-24",
+      "stand": "2026-11-12",
       "fundstellen": [
         {
           "z": "Ziff. 11.3.4",
@@ -11559,6 +11814,19 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-24",
+      "artikel": "29",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-11-12",
+      "fundstellen": [
+        {
+          "z": "Ziff. 4",
+          "url": "&componentId=1018720"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-24",
       "artikel": "3",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
@@ -11584,6 +11852,19 @@
         {
           "z": "Ziff. 12.1",
           "url": "&componentId=1019039"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-24",
+      "artikel": "3",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-09-28",
+      "fundstellen": [
+        {
+          "z": "Ziff. 16",
+          "url": "&componentId=1019101"
         }
       ]
     },
@@ -11697,10 +11978,49 @@
     },
     {
       "dok": "ESTV-MWST-BRANCHEN-INFO-24",
+      "artikel": "40",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-11-12",
+      "fundstellen": [
+        {
+          "z": "Ziff. 4",
+          "url": "&componentId=1018720"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-24",
+      "artikel": "45",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-11-12",
+      "fundstellen": [
+        {
+          "z": "Ziff. 9.14.2",
+          "url": "&componentId=1872166"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-24",
       "artikel": "52",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2018-05-22",
+      "stand": "2026-11-12",
+      "fundstellen": [
+        {
+          "z": "Ziff. 4",
+          "url": "&componentId=1018720"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-24",
+      "artikel": "63",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-11-12",
       "fundstellen": [
         {
           "z": "Ziff. 4",
@@ -11774,6 +12094,23 @@
         {
           "z": "Ziff. 19.1.1.2",
           "url": "&componentId=1851539"
+        }
+      ]
+    },
+    {
+      "dok": "ESTV-MWST-BRANCHEN-INFO-24",
+      "artikel": "8",
+      "quelle": "amtlich",
+      "konfidenz": "regex-hoch",
+      "stand": "2026-11-12",
+      "fundstellen": [
+        {
+          "z": "Ziff. 9.14.2",
+          "url": "&componentId=1872166"
+        },
+        {
+          "z": "Ziff. 9.14.3",
+          "url": "&componentId=1872172"
         }
       ]
     },
@@ -12519,7 +12856,7 @@
       "artikel": "18",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2025-01-28",
+      "stand": "2026-09-17",
       "fundstellen": [
         {
           "z": "Ziff. 4.4",
@@ -12865,7 +13202,7 @@
       "artikel": "28_a",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2025-01-28",
+      "stand": "2026-09-17",
       "fundstellen": [
         {
           "z": "Ziff. 2.2.2",
@@ -12975,7 +13312,7 @@
       "artikel": "51",
       "quelle": "amtlich",
       "konfidenz": "regex-hoch",
-      "stand": "2025-01-28",
+      "stand": "2026-09-17",
       "fundstellen": [
         {
           "z": "Ziff. 4.4",
@@ -13010,335 +13347,6 @@
         {
           "z": "Ziff. 4.1",
           "url": "&componentId=1784868"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-27",
-      "artikel": "63",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2026-01-30",
-      "fundstellen": [
-        {
-          "z": "Ziff. 4.2",
-          "url": "&componentId=1784878"
-        },
-        {
-          "z": "Ziff. 4.2.1",
-          "url": "&componentId=1784889"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-27",
-      "artikel": "67",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2025-01-28",
-      "fundstellen": [
-        {
-          "z": "Ziff. 3.3",
-          "url": "&componentId=1784852"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-27",
-      "artikel": "7",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2025-01-28",
-      "fundstellen": [
-        {
-          "z": "Ziff. 2",
-          "url": "&componentId=1738131"
-        },
-        {
-          "z": "Ziff. 2.1",
-          "url": "&componentId=1784751"
-        },
-        {
-          "z": "Ziff. 4",
-          "url": "&componentId=1784616"
-        },
-        {
-          "z": "Ziff. 4.1",
-          "url": "&componentId=1784868"
-        },
-        {
-          "z": "Ziff. 4.3",
-          "url": "&componentId=1784883"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-27",
-      "artikel": "7",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2026-01-30",
-      "fundstellen": [
-        {
-          "z": "Ziff. 2.1.1",
-          "url": "&componentId=1784756"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-27",
-      "artikel": "73",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2025-01-28",
-      "fundstellen": [
-        {
-          "z": "Ziff. 1",
-          "url": "&componentId=1150275"
-        },
-        {
-          "z": "Ziff. 1.1",
-          "url": "&componentId=1784659"
-        },
-        {
-          "z": "Ziff. 3.5",
-          "url": "&componentId=1784863"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-27",
-      "artikel": "78",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2025-01-28",
-      "fundstellen": [
-        {
-          "z": "Ziff. 3.4",
-          "url": "&componentId=1784857"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-27",
-      "artikel": "79_a",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2025-01-28",
-      "fundstellen": [
-        {
-          "z": "Ziff. 5",
-          "url": "&componentId=1784622"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-27",
-      "artikel": "79_a",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2026-01-30",
-      "fundstellen": [
-        {
-          "z": "Einleitende Erläuterungen zur vorliegenden MWST-Branchen-Info",
-          "url": "&componentId=1784604"
-        },
-        {
-          "z": "Ziff. 4.2",
-          "url": "&componentId=1784878"
-        },
-        {
-          "z": "Ziff. 4.2.1",
-          "url": "&componentId=1784889"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-BRANCHEN-INFO-27",
-      "artikel": "81",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2025-01-28",
-      "fundstellen": [
-        {
-          "z": "Ziff. 2.3.2",
-          "url": "&componentId=1784810"
-        },
-        {
-          "z": "Ziff. 3.4",
-          "url": "&componentId=1784857"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-INFO-01",
-      "quelle": "kuratiert",
-      "konfidenz": "regex-niedrig",
-      "stand": "2025-11-26",
-      "fundstellen": []
-    },
-    {
-      "dok": "ESTV-MWST-INFO-02",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2018-01-03",
-      "fundstellen": [
-        {
-          "z": "Teil A · Ziff. 2.1.2",
-          "url": "&componentId=1010284"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-INFO-02",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2018-01-12",
-      "fundstellen": [
-        {
-          "z": "Teil A · Ziff. 1.1",
-          "url": "&componentId=1010261"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-INFO-02",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2018-12-14",
-      "fundstellen": [
-        {
-          "z": "Teil A",
-          "url": "&componentId=1010181"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-INFO-02",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2020-11-23",
-      "fundstellen": [
-        {
-          "z": "Teil B",
-          "url": "&componentId=1010201"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-INFO-02",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2021-05-20",
-      "fundstellen": [
-        {
-          "z": "Teil A · Ziff. 4",
-          "url": "&componentId=1010294"
-        },
-        {
-          "z": "Teil A · Ziff. 4.1",
-          "url": "&componentId=1056068"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-INFO-02",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2022-11-25",
-      "fundstellen": [
-        {
-          "z": "Teil A · Ziff. 2.1",
-          "url": "&componentId=1067545"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-INFO-02",
-      "artikel": "10",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2025-01-14",
-      "fundstellen": [
-        {
-          "z": "Teil A · Ziff. 2",
-          "url": "&componentId=1010274"
-        },
-        {
-          "z": "Teil A · Ziff. 5.2.2.2",
-          "url": "&componentId=1269080"
-        },
-        {
-          "z": "Teil A · Ziff. 6.2",
-          "url": "&componentId=1010339"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-INFO-02",
-      "artikel": "10",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2025-07-28",
-      "fundstellen": [
-        {
-          "z": "Einleitende Erläuterungen zur vorliegenden MWST-Info",
-          "url": "&componentId=1010175"
-        },
-        {
-          "z": "Teil A · Ziff. 2.2",
-          "url": "&componentId=1010349"
-        },
-        {
-          "z": "Teil A · Ziff. 5.2.2",
-          "url": "&componentId=1269070"
-        },
-        {
-          "z": "Teil A · Ziff. 5.2.2.1",
-          "url": "&componentId=1269075"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-INFO-02",
-      "artikel": "10",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2025-12-05",
-      "fundstellen": [
-        {
-          "z": "Teil A · Ziff. 1.2",
-          "url": "&componentId=1010269"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-INFO-02",
-      "artikel": "10",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2026-05-11",
-      "fundstellen": [
-        {
-          "z": "Teil A · Ziff. 1",
-          "url": "&componentId=1010249"
-        }
-      ]
-    },
-    {
-      "dok": "ESTV-MWST-INFO-02",
-      "artikel": "11",
-      "quelle": "amtlich",
-      "konfidenz": "regex-hoch",
-      "stand": "2018-12-14",
-      "fundstellen": [
-        {
-          "z": "Teil A · Ziff. 7",
-          "url": "&componentId=1061207"
-        },
-        {
-          "z": "Teil A · Ziff. 7.1",
-          "url": "&componentId=1319098"
         }
       ]
     }
