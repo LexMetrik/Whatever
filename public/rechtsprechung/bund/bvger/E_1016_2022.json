@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-25",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bvger/E_1016_2022",
@@ -30,17 +30,26 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
-              "marke": "A.",
-              "tiefe": 1,
-              "text": "A._______ (également ci-après le recourant ou l'intéressé), ressortissant sri-lankais, a déposé une demande d'asile en Suisse, le 24 août 2021."
+              "marke": null,
+              "text": "A. A._______ (également ci-après le recourant ou l'intéressé), ressortissant sri-lankais, a déposé une demande d'asile en Suisse, le 24 août 2021."
             },
             {
               "marke": "B.",
               "tiefe": 1,
-              "text": "B.a L'intéressé a été entendu le 1er septembre 2021 (audition sommaire), le 3 septembre 2021 (entretien Dublin) et le 20 septembre 2021 (audition sur les motifs d'asile). Il ressort notamment de ses auditions que l'intéressé, d'ethnie tamoule, est né à B._______ (Province du Nord). A cause de la guerre, sa famille et lui seraient partis vivre quelque temps dans le Vanni. En 2009, un des deux frères de l'intéressé aurait été arrêté par des militaires sur son lieu de travail. Il aurait disparu depuis. La même année, l'intéressé, ses parents et le reste de sa fratrie auraient été emmenés depuis C._______ dans le camp pour personnes déplacées de D._______, où ils auraient vécu pendant environ une année, avant d'être renvoyés dans leur village d'origine. Une semaine après leur retour, l'intéressé aurait été interrogé par des agents du Criminal"
+              "text": ""
+            },
+            {
+              "marke": "B.a",
+              "tiefe": 2,
+              "text": "L'intéressé a été entendu le 1er septembre 2021 (audition sommaire), le 3 septembre 2021 (entretien Dublin) et le 20 septembre 2021 (audition sur les motifs d'asile). Il ressort notamment de ses auditions que l'intéressé, d'ethnie tamoule, est né à B._______ (Province du Nord). A cause de la guerre, sa famille et lui seraient partis vivre quelque temps dans le Vanni. En 2009, un des deux frères de l'intéressé aurait été arrêté par des militaires sur son lieu de travail. Il aurait disparu depuis. La même année, l'intéressé, ses parents et le reste de sa fratrie auraient été emmenés depuis C._______ dans le camp pour personnes déplacées de D._______, où ils auraient vécu pendant environ une année, avant d'être renvoyés dans leur village d'origine. Une semaine après leur retour, l'intéressé aurait été interrogé par des agents du Criminal Investigation Department (ci-après: CID). A cette occasion, il aurait été battu et questionné au sujet de son séjour dans le Vanni ainsi que des prétendus liens entretenus par sa famille, en particulier par son frère, avec le mouvement des Liberation Tigers of Tamil Eelam (ci-après: LTTE). Libéré le même jour, il aurait été astreint à une obligation de se présenter mensuellement auprès des autorités pour signer un registre. Lorsqu'il manquait à cette obligation, parce que son entretien chez son psychologue avait lieu le même jour, des agents du CID venaient le chercher à son domicile, puis le soumettaient à un interrogatoire, parfois dans des conditions difficiles. A ces occasions, des questions au sujet de ses activités durant son séjour dans le Vanni ainsi que des liens entretenus par son frère avec les LTTE lui étaient posées. Les agents du CID faisaient également pression sur lui afin qu'il dissuade sa mère de rechercher son frère disparu. En 2012 l'intéressé se serait fait établir un passeport et aurait pris contact avec un passeur en vue de s'expatrier. Il aurait toutefois dû renoncer à son projet faute de moyens financiers. Il serait ensuite parti vivre discrètement chez un ami à E._______ jusqu'en 2014. A son retour au domicile familial, il aurait appris que durant son absence, des membres du CID l'avaient régulièrement recherché au domicile familial. A une date indéterminée en 2014 ou 2015, il aurait été interpellé alors qu'il travaillait aux champs avec son père, puis interrogé au sujet de ses absences et du non-respect de son obligation de signer. En 2018, il aurait à nouveau été arrêté et soumis, durant trois jours, à un interrogatoire particulièrement éprouvant au cours duquel les agents du CID l'auraient interrogé au sujet de son frère disparu. Il lui aurait également ordonné que sa mère, qui avait dénoncé la disparition de son fils aîné auprès de la Commission des droits de l'homme et prenait part à des manifestations, mette fin à ses activités. Lors d'une arrestation en février 2021, il aurait une nouvelle fois été sommé de \"dire la vérité\". Epuisé par cet acharnement contre lui et craignant pour sa sécurité, il aurait quitté son domicile pour se réfugier chez sa tante. Durant son absence, des membres des CID auraient menacé ses parents de le tuer s'ils venaient à le retrouver. Ils auraient également menacé le recourant de mort par téléphone. Craignant pour sa vie, ses parents auraient vendu leur terrain et contacté un passeur pour organiser son départ du pays. Le (...) 2021, il aurait quitté le Sri Lanka à l'aide d'un passeur et muni d'un faux passeport. Il aurait pris l'avion jusqu'en Turquie, puis rejoint la Suisse par la voie terrestre, le 24 août suivant. Interrogé sur son état de santé, l'intéressé a indiqué avoir de la peine à dormir et avoir bénéficié d'un suivi psychologique régulier au Sri Lanka, entre 2007 et 2009, après avoir été témoin durant la guerre d'un accident violent ayant touché des membres de sa famille."
+            },
+            {
+              "marke": "B.b",
+              "tiefe": 2,
+              "text": "A l'appui de sa demande d'asile, il a déposé, sous forme de copies, un acte de naissance, une carte d'identité temporaire, des documents concernant la disparition de son frère (deux plaintes datées de 2010 et 2017 ou 2019 [difficilement lisible] déposées auprès de la Commission des droits de l'homme du Sri Lanka, deux documents confirmant la réception de ces plaintes ainsi que deux lettres des 6 avril 2017, écrites par un responsable de la commune et la mère de l'intéressé. Il a également produit plusieurs documents médicaux en lien avec son suivi psychothérapeutique au Sri Lanka en 2009. C. Par décisions incidentes du 23 septembre 2021, le SEM a ordonné le passage en procédure étendue de l'intéressé et l'a attribué au canton de F._______. D. Sur demande du SEM, l'intéressé a produit un rapport médical du 17 décembre 2021, duquel il ressortait qu'il bénéficiait d'un suivi psychothérapeutique hebdomadaire, accompagné d'un traitement médicamenteux, en raison d'un épisode dépressif moyen et d'un état de stress post-traumatique. E. Par décision du 28 janvier 2022, notifiée trois jours plus tard, le SEM, considérant que les déclarations de l'intéressé ne satisfaisaient ni aux exigences de vraisemblance de l'art. 7 LAsi ni aux conditions énoncées à l'art. 3 LAsi, a rejeté sa demande d'asile, lui a dénié la qualité de réfugié, a prononcé son renvoi de Suisse et a ordonné l'exécution de cette mesure. Le SEM a en substance retenu que, compte tenu de son profil, le comportement des autorités sri-lankaises à son égard ainsi que les circonstances dans lesquelles il aurait fait l'objet de recherches n'apparaissaient pas plausibles. Il a relevé que ni l'intéressé ni aucun membre de sa famille n'avait entretenu de liens avec les LTTE. Le seul fait d'avoir vécu dans le Vanni durant la guerre ne permettait pas d'expliquer l'acharnement des autorités pendant une période de douze ans. F. Par acte du 2 mars 2022, l'intéressé a interjeté recours contre la décision précitée auprès du Tribunal administratif fédéral (ci-après: le Tribunal). Il a conclu à son annulation et, à titre principal, à la reconnaissance de la qualité de réfugié ainsi qu'à l'octroi de l'asile, à titre subsidiaire, au prononcé d'une admission provisoire ou, à titre plus subsidiaire encore, au renvoi de la cause au SEM pour instruction complémentaire. A titre incident, il a sollicité la dispense du versement d'une avance et des frais de procédure. Il a contesté les éléments d'invraisemblance relevés par le SEM et fait valoir qu'il avait dissimulé à cette autorité le fait que son oncle maternel était un membre actif des LTTE, circonstance qu'il n'avait pas osé révéler auparavant. A l'appui de son recours, il a déposé une capture d'écran d'une carte comportant la photographie d'un homme en tenue militaire accompagné d'un texte (non traduit) en langue étrangère, une attestation d'aide financière délivrée le 25 février 2022 et deux rapports de septembre 2020 de l'Organisation suisse d'aide aux réfugiés (ci-après: OSAR) portant sur l'accès aux traitements de réhabilitation pour victimes de la torture et les traitements psychiatriques et psychothérapeutiques dans le Nord du Sri Lanka. G. Par décision incidente du 9 mars 2022, la juge en charge de l'instruction a autorisé le recourant à attendre en Suisse l'issue de la procédure, renoncé à percevoir une avance de frais et indiqué qu'il serait statué sur la demande d'assistance judiciaire partielle ultérieurement. H. Invité à actualiser sa situation médicale et financière, l'intéressé a déposé, par courriers des 24, 30 mars et 4 mai 2026, une attestation d'aide financière, établie le 20 mars 2026, un contrat de travail du 7 janvier 2025, plusieurs fiches de salaire ainsi qu'un complément de rapport médical du 27 avril 2026. Il a encore indiqué ne plus dépendre de l'aide sociale. I. Les autres faits et arguments de la cause seront examinés, pour autant que besoin, dans les considérants en droit."
             }
           ]
         },
@@ -273,6 +282,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Par ces motifs, le Tribunal administratif fédéral prononce:"
+            },
+            {
               "marke": "1.",
               "text": "Le recours est rejeté."
             },
@@ -286,7 +299,11 @@
             },
             {
               "marke": "4.",
-              "text": "Le présent arrêt est adressé au recourant, au SEM et à l'autorité cantonale. La présidente du collège: La greffière: Camilla Mariéthoz Wyssen Miléna Follonier Expédition:"
+              "text": "Le présent arrêt est adressé au recourant, au SEM et à l'autorité cantonale."
+            },
+            {
+              "marke": null,
+              "text": "La présidente du collège: La greffière: Camilla Mariéthoz Wyssen Miléna Follonier Expédition:"
             }
           ]
         }
@@ -295,7 +312,7 @@
         "Le recours est rejeté.",
         "La demande d'assistance judiciaire partielle est rejetée.",
         "Les frais de procédure, d'un montant de 750 francs, sont mis à la charge du recourant. Ce montant doit être versé sur le compte du Tribunal dans les 30 jours dès l'expédition du présent arrêt.",
-        "Le présent arrêt est adressé au recourant, au SEM et à l'autorité cantonale.\nLa présidente du collège :"
+        "Le présent arrêt est adressé au recourant, au SEM et à l'autorité cantonale."
       ],
       "zitierteNormen": [
         "Art. 105 LASI",
@@ -331,10 +348,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bvger.weblaw.ch/cache?id=b7276ee0-58ab-4f0e-8a0e-13f3d3559bca&guiLanguage=fr",
-      "abgerufen": "2026-09-25",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "037cb61327a873e71bdc416f7e3a0cc4a3a8d341097c9f777fdb3a69cffb9bbd",
-      "sha": "73fc72c6a0524bc0ef1551eddae3b2c1340f9fe86b2682462cb60bc62d7bd341",
-      "ecli": "ECLI:CH:BVGER:2026:E-1016.2022"
+      "sha": "2a2d5a9bb09265bb49714117992ebddf096e364d3c3d721bd4bc9b7ecb544595",
+      "ecli": "ECLI:CH:BVGER:2026:E-1016.2022",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

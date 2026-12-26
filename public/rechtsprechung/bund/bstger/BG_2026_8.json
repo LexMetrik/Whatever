@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-28",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bstger/BG_2026_8",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": "A.",
@@ -40,7 +40,122 @@
             {
               "marke": "B.",
               "tiefe": 1,
-              "text": "Im Aargauer Verfahren erschien am 19. Februar 2024 B. am Schalter des Stützpunkts Z. um Anzeige gegen A. zu erstatten. B. wurde angewiesen, sich am darauffolgenden Tag zwecks Erhebung des Sachverhalts noch"
+              "text": "Im Aargauer Verfahren erschien am 19. Februar 2024 B. am Schalter des Stützpunkts Z. um Anzeige gegen A. zu erstatten. B. wurde angewiesen, sich am darauffolgenden Tag zwecks Erhebung des Sachverhalts nochmals auf dem Stützpunkt Z. einzufinden (Akten ST.2024.2070, Dossier 5 Straftatendossier, nicht paginiert). Am 20. Februar 2024 erschien B. auf dem Stützpunkt Z. und machte Aussagen zum Sachverhalt (Akten ST.2024.2070, Dossier 5 Straftatendossier, nicht paginiert). Am 2. Mai 2024 wurde A. von der Kantonspolizei Aargau einvernommen, wobei er keine Aussage zur Sache machte (Akten ST.2024.2070, Dossier 6 Einvernahmen, nicht paginiert). Gleichentags ersuchte die Kantonspolizei Aargau die StA AG, zwecks «Eruierung des Geldflusses und Überführung der Täterschaft» die Bank C. zu verpflichten, sämtliche Daten zum Inhaber und zu den Transaktionen eines Bankkontos zu verpflichten (Akten ST.2024.2070, Dossier 4 Zwangsmassnahmen, nicht paginiert). Am 8. Mai 2024 forderte die StA AG die Bank C. auf, der StA AG respektive der Kantonspolizei Aargau Kontounterlagen und Kontoauszüge des betreffenden Bankkontos für den Zeitraum vom 29. Dezember 2017 und 28. Februar 2019 herauszugeben (Akten ST.2024.2070, Dossier 4 Zwangsmassnahmen, nicht paginiert). Am 29. Mai 2024 gab die Bank C. der Kantonspolizei Aargau Bankunterlagen heraus (Akten ST.2024.2070, Dossier 4 Zwangsmassnahmen, nicht paginiert). Am 7. August 2024 wurde A. von der Kantonspolizei Aargau erneut einvernommen, wobei er keine Aussage zur Sache machte (Akten ST.2024.2070, Dossier 6 Einvernahmen, nicht paginiert). Am 14. August 2024 rapportierte die Kantonspolizei Aargau an die StA AG (Akten ST.2024.2070, Dossier 5 Straftatendossier, nicht paginiert). Am 19. August 2024 ging der Rapport bei der StA AG ein (Akten ST.2024.2070, Dossier 5 Straftatendossier, nicht paginiert)."
+            },
+            {
+              "marke": "C.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 21. August 2024 ersuchte die StA AG die StA ZG um Übernahme des Aargauer Verfahrens. Zur Begründung führte sie namentlich an, im Aargauer Verfahren sei davon auszugehen, dass der Tatort am Wohnort von A. und somit in Y./ZG liege (Akten 1A 2024 1511, pag. 7/1). Am 30. September 2024 lehnte die StA ZG die Übernahme des Aargauer Verfahrens ab und ersuchte um Übernahme des Zuger Verfahrens. Zur Begründung führte sie namentlich an, A. habe im fraglichen Zeitraum keinen Wohnsitz im Kanton Zug gehabt. A. habe sich rund drei Jahre nach der vorliegend relevanten letzten Zahlung bei der Gemeinde X./ZG angemeldet. Zugezogen sei er gemäss Angaben der Einwohnerbehörden von Dubai, Vereinigte Arabische Emirate. Zuvor habe er Wohnsitz in W./LU gehabt, wie sich aus den Akten der StA AG ergebe (Akten 1A 2024 1511, pag. 7/2 und 7/3 f.)."
+            },
+            {
+              "marke": "D.",
+              "tiefe": 1,
+              "text": "Am 2. Oktober 2024 erkundigte sich die StA AG bei den Einwohnerbehörden betreffend An-/Abmeldungen von A. (Akten ST.2024.2070, Dossier 2 Beschuldigte Personen, nicht paginiert)."
+            },
+            {
+              "marke": "E.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 3. Oktober 2024 ersuchte die StA AG die Oberstaatsanwaltschaft des Kantons Luzern (nachfolgend «OStA LU») um Übernahme des Aargauer Verfahrens. Zur Begründung führte sie namentlich an, dass A. im Kanton Luzern gehandelt haben dürfte (Akten ST.2024.2070, Dossier 1 Allgemeine und verfahrensleitende Akten, nicht paginiert). Mit Schreiben vom 4. Oktober 2024 teilte die StA AG der StA ZG mit, eine Übernahme des Zuger Verfahrens abzulehnen und eine Gerichtsstandsanfrage an die Staatsanwaltschaft des Kantons Luzern gerichtet zu haben (Akten 1A 2024 1511, pag. 7/6)."
+            },
+            {
+              "marke": "F.",
+              "tiefe": 1,
+              "text": "Am 23. Oktober 2024 ersuchte die StA ZG die OStA LU um Übernahme des Zuger Verfahrens (Akten 1A 2024 1511, pag. 7/8 ff.). Gleichentags teilte die StA ZG der StA AG mit, sie habe ebenfalls eine Gerichtsstandsanfrage an die Staatsanwaltschaft des Kantons Luzern gestellt, damit die Zuständigkeit beider Verfahren gemeinsam geprüft werden könne (Akten 1A 2024 1511, pag. 7/7)."
+            },
+            {
+              "marke": "G.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 18. Dezember 2024 lehnte die Staatsanwaltschaft 2 Emmen des Kantons Luzern (nachfolgend «StA 2 LU») die Gerichtsstandsanfrage der StA AG vom 3. Oktober 2024 ab. Zur Begründung führte sie namentlich an, bei Annahme einer Veruntreuung sei der Orte der Entreicherung bzw. Schädigung als Erfolgsort zu betrachten. Der Wohnsitz des Geschädigten sei in V./AG und somit im Zuständigkeitsbereich der StA AG. Bei Annahme eines Betrugs sei unklar, wo die täuschenden Handlungen von A. stattgefunden haben sollen (Akten ST.2024.2070, Dossier 1 Allgemeine und verfahrensleitende Akten, nicht paginiert). Mit Schreiben vom 19. Dezember 2024 lehnte die StA 2 LU auch die Gerichtsstandsanfrage der StA ZG vom 23. Oktober 2024 ab (Akten 1A 2024 1511, pag. 7/13)."
+            },
+            {
+              "marke": "H.",
+              "tiefe": 1,
+              "text": "Am 23. Dezember 2024 ersuchte die StA ZG die StA AG erneut um Übernahme des Zuger Verfahrens. Zur Begründung führte sie namentlich an, A. würden mehrere Straftaten mit gleicher Strafdrohung an verschiedenen Orten zur Last gelegt, wobei die StA AG zuerst Verfahrenshandlungen gegen A. vorgenommen habe (Akten 1A 2024 1511, pag. 7/14 f.)."
+            },
+            {
+              "marke": "I.",
+              "tiefe": 1,
+              "text": "Am 7. Januar 2025 beauftragte die StA AG die Kantonspolizei Aargau, B. zwecks «Klärung des Gerichtsstands» zu befragen (Akten ST.2024.2070, Dossier 1 Allgemeine und verfahrensleitende Akten, nicht paginiert)."
+            },
+            {
+              "marke": "J.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 15. Januar 2025 teilte die StA AG der StA ZG mit, die Gerichtsstandsanfrage der StA ZG vom 23. Dezember 2024 abzulehnen. Sie habe die Kantonspolizei Aargau beauftragt, eine erstmalige Befragung des Geschädigten im Aargauer Verfahren durchzuführen. Im Aargauer Verfahren sei der Ausführungs- bzw. Handlungsort nicht geklärt, weswegen das Verfahren noch nicht zur endgültigen Entscheidung des Gerichtsstands reif sei. Solange nicht geklärt sei, ob die StA AG für das Aargauer Verfahren tatsächlich zuständig sei, könne keine Übernahme des Zuger Verfahrens erfolgen (Akten 1A 2024 1511, pag. 7/17)."
+            },
+            {
+              "marke": "K.",
+              "tiefe": 1,
+              "text": "Am 11. März 2025 teilte die StA ZG der StA AG mit, ihre einstweilige Ablehnung der Gerichtsstandsanfrage zur Kenntnis genommen zu haben, und ersuchte um Mitteilung des aktuellen Stands der Gerichtsstandsabklärungen (Akten 1A 2024 1511, pag. 7/20)."
+            },
+            {
+              "marke": "L.",
+              "tiefe": 1,
+              "text": "Am 13. März 2025 wurde B. von der Kantonspolizei Aargau einvernommen (Akten ST.2024.2070, Dossier 6 Einvernahmen, nicht paginiert)."
+            },
+            {
+              "marke": "M.",
+              "tiefe": 1,
+              "text": "Am 17. März 2025 teilte die StA AG der StA ZG mit, die Einvernahme von B. habe noch nicht stattgefunden. Alsbald dies erfolgt sei und die für die Bestimmung des Gerichtsstands im Weiteren notwendigen Informationen vorlägen, würde sie informiert (Akten 1A 2024 1511, pag. 7/21)."
+            },
+            {
+              "marke": "N.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 1. April 2025 ersuchte die StA AG die OStA LU erneut, das Aargauer Verfahren zu übernehmen. Zur Begründung führte sie namentlich an, bei Annahme einer Veruntreuung ergebe sich aus den Akten, dass A. über den Tatzeitraum kontinuierlich hohe Bargeldbeträge, insbesondere innert kurzer Zeit nach den Zahlungseingängen von B., an einem Bancomaten in W./LU abgehoben habe. Bei Annahme eines Betrugs ergebe sich aus den Akten, dass sich A. während mehrerer stattgefundener Gespräche mit B. im Kanton Luzern aufgehalten habe. Am 8. Mai 2025 lehnte die StA 2 LU die Gerichtsstandsanfrage ab. Zur Begründung führte sie namentlich an, aus den Akten ergebe sich, dass die Treffen an diversen Orten in verschiedenen Kantonen stattgefunden hätten. Damit bestünden bezüglich der relevanten Täuschungshandlungen mehrere Handlungsorte, unter anderem auch in U./AG, welches sich im Zuständigkeitsbereich der StA AG befinde. Nachdem die Untersuchung in Z./AG angehoben worden sei und zudem mit einem Handlungsort (U./AG) ein Anknüpfungspunkt im Zuständigkeitsgebiet der StA AG bestehe, erachte sie die StA AG für die vorliegende Strafuntersuchung zuständig (Akten ST.2024.2070, Dossier 1 Allgemeine und verfahrensleitende Akten, nicht paginiert)."
+            },
+            {
+              "marke": "O.",
+              "tiefe": 1,
+              "text": "Am 25. Juni 2025 ersuchte die StA AG die StA 2 LU erneut und abschliessend zur Übernahme des Strafverfahrens. Zur Begründung führte sie namentlich an, bei Annahme einer Veruntreuung ergebe sich aus den Akten, dass sich das deliktsrelevante Geld auf dem Konto von A. bei der Bank C. befunden habe. Zudem habe A. im Tatzeitraum Wohnort im Kanton Luzern gehabt und mehrfach Bargeld an Bankomaten im Kanton Luzern abgehoben. Entsprechend müsse davon ausgegangen werden, dass A. im Kanton Luzern auf sein Privatkonto bei der Bank C. zugegriffen und über die Gelder verfügt habe. Bei Annahme eines Betrugs ergebe sich aus den Akten, dass die Treffen, anlässlich welchen es zu den Täuschungshandlungen gekommen sei, immer im Kanton Luzern stattgefunden hätten. Mit Schreiben vom 9. Juli 2025 lehnte die StA 2 LU die Gerichtsstandsanfrage ab und ersuchte die StA AG, den abschliessenden Meinungsaustausch zu initiieren (Akten ST.2024.2070, Dossier 1 Allgemeine und verfahrensleitende Akten, nicht paginiert)."
+            },
+            {
+              "marke": "P.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 24. Juli 2025 ersuchte die StA AG die StA LU, Akten einer früheren Anzeige gegen A. zur Einsichtnahme zur Verfügung zu stellen (Akten ST.2024.2070, Dossier 1 Allgemeine und verfahrensleitende Akten, nicht paginiert). Am 28. Juli 2025 stellte die StA 2 LU der StA AG die gewünschten Akten zur Einsichtnahme zur Verfügung (Akten ST.2024.2070, Dossier Beizugsakten StA LU, nicht paginiert)."
+            },
+            {
+              "marke": "Q.",
+              "tiefe": 1,
+              "text": "Am 4. August 2025 kündigte die StA AG der Verteidigung von A. und B. den bevorstehenden Abschluss der Untersuchung an und stellte den Erlass einer Einstellungsverfügung in Aussicht. Gleichzeitig setzte sie eine Frist, Beweisanträge zu stellen (Akten ST.2024.2070, Dossier 10 Verfahrensabschluss durch STA, nicht paginiert)."
+            },
+            {
+              "marke": "R.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 6. August 2025 liess A. bei der StA AG ein Entschädigungsbegehren stellen (Akten ST.2024.2070, Dossier 3 Übrige Verfahrensparteien und Beteiligte, inkl. Anwaltsakten, nicht paginiert)."
+            },
+            {
+              "marke": "S.",
+              "tiefe": 1,
+              "text": "Am 8. August 2025 erkundigte sich die StA ZG telefonisch bei der StA AG nach dem aktuellen Stand der Gerichtsstandsabklärungen (Akten ST.2024.2070, Dossier 1 Allgemeine und verfahrensleitende Akten, nicht paginiert)."
+            },
+            {
+              "marke": "T.",
+              "tiefe": 1,
+              "text": "Am 19. August 2025 ersuchte die Leitende Oberstaatsanwältin des Kantons Zug die Oberstaatsanwaltschaft des Kantons Aargau (nachfolgend «OStA AG»), den Gerichtsstand anzuerkennen (Akten 1A 2024 1511, pag. 7/23 ff.)."
+            },
+            {
+              "marke": "U.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 10. Oktober 2025 lehnte die OStA AG die Anerkennung der Zuständigkeit ab (Akten 1A 2024 1511, pag. 7/26 ff.)."
+            },
+            {
+              "marke": "V.",
+              "tiefe": 1,
+              "text": "Am 21. Oktober 2025 ersuchte die Leitende Oberstaatsanwältin des Kantons Zug die OStA LU, den Gerichtsstand anzuerkennen (Akten 1A 2024 1511, pag. 7/33 ff.)."
+            },
+            {
+              "marke": "W.",
+              "tiefe": 1,
+              "text": "Mit Schreiben vom 5. Februar 2026 lehnte die OStA LU die Anerkennung der Zuständigkeit ab (Akten 1A 2024 1511, pag. 7/37 f.)."
+            },
+            {
+              "marke": "X.",
+              "tiefe": 1,
+              "text": "Mit Gesuch vom 13. Februar 2026 an die Beschwerdekammer des Bundesstrafgerichts beantragt die Leitende Oberstaatsanwältin des Kantons Zug, den Strafverfolgungsbehörden des Kantons Aargau, eventualiter denjenigen des Kantons Luzern, das Recht und die Pflicht zu übertragen, das Strafverfahren gegen A. zu führen, unter Kostenfolgen zulasten der StA AG (act. 1)."
+            },
+            {
+              "marke": "Y.",
+              "tiefe": 1,
+              "text": "Die OStA AG beantragt mit Gesuchsantwort vom 24. Februar 2026, es seien die Behörden des Kantons Zug, eventuell diejenigen des Kantons Luzern, zur gesamthaften Verfolgung und Beurteilung von A. berechtigt und verpflichtet zu erklären (act. 3). Die OStA LU beantragt mit Gesuchsantwort vom 27. Februar 2026, die Strafbehörden des Kantons Aargau für berechtigt und verpflichtet zu erklären, die A. zur Last gelegten Straftaten zu verfolgen und zu beurteilen (act. 4). Mit Schreiben vom 3. März 2026 übermittelte die Beschwerdekammer die Gesuchsantworten den Parteien zur Kenntnisnahme (act. 5). Auf die Ausführungen der Parteien und die eingereichten Akten wird, soweit erforderlich, in den nachfolgenden Erwägungen Bezug genommen."
             }
           ]
         },
@@ -48,9 +163,13 @@
           "typ": "erwaegung",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Die Beschwerdekammer zieht in Erwägung:"
+            },
+            {
               "marke": "E. 1.1",
               "tiefe": 2,
-              "text": "Die Strafbehörden prüfen ihre Zuständigkeit von Amtes wegen und leiten einen Fall wenn nötig der zuständigen Stelle weiter (Art. 39 Abs. 1 StPO). Erscheinen mehrere Strafbehörden als örtlich zuständig, so informieren sich die beteiligten Staatsanwaltschaften unverzüglich über die wesentlichen Elemente des Falles und bemühen sich um eine möglichst rasche Einigung (Art. 39 Abs. 2 StPO). Können sich die Strafverfolgungsbehörden verschiedener Kantone über den\n\nBG.2026.8\n\n8 Gerichtsstand nicht einigen, so unterbreitet die Staatsanwaltschaft des Kantons, der zuerst mit der Sache befasst war, die Frage unverzüglich, in jedem Fall vor der Anklageerhebung, der Beschwerdekammer des Bundesstrafgerichts zum Entscheid (Art. 40 Abs. 2 StPO i.V.m. Art. 37 Abs. 1 StBOG). Hinsichtlich der Frist, innerhalb welcher die ersuchende Behörde ihr Gesuch einzureichen hat, ist im Normalfall die Frist von zehn Tagen gemäss Art. 396 Abs. 1 StPO analog anzuwenden (vgl. hierzu TPF 2019 62 E. 1; 2011 94 E. 2.2). Die Behörden, welche berechtigt sind, ihren Kanton im Meinungsaustausch und im Verfahren vor der Beschwerdekammer zu vertreten, bestimmen sich nach dem jeweiligen kantonalen Recht (Art. 14 Abs. 4 StPO)."
+              "text": "Die Strafbehörden prüfen ihre Zuständigkeit von Amtes wegen und leiten einen Fall wenn nötig der zuständigen Stelle weiter (Art. 39 Abs. 1 StPO). Erscheinen mehrere Strafbehörden als örtlich zuständig, so informieren sich die beteiligten Staatsanwaltschaften unverzüglich über die wesentlichen Elemente des Falles und bemühen sich um eine möglichst rasche Einigung (Art. 39 Abs. 2 StPO). Können sich die Strafverfolgungsbehörden verschiedener Kantone über den Gerichtsstand nicht einigen, so unterbreitet die Staatsanwaltschaft des Kantons, der zuerst mit der Sache befasst war, die Frage unverzüglich, in jedem Fall vor der Anklageerhebung, der Beschwerdekammer des Bundesstrafgerichts zum Entscheid (Art. 40 Abs. 2 StPO i.V.m. Art. 37 Abs. 1 StBOG). Hinsichtlich der Frist, innerhalb welcher die ersuchende Behörde ihr Gesuch einzureichen hat, ist im Normalfall die Frist von zehn Tagen gemäss Art. 396 Abs. 1 StPO analog anzuwenden (vgl. hierzu TPF 2019 62 E. 1; 2011 94 E. 2.2). Die Behörden, welche berechtigt sind, ihren Kanton im Meinungsaustausch und im Verfahren vor der Beschwerdekammer zu vertreten, bestimmen sich nach dem jeweiligen kantonalen Recht (Art. 14 Abs. 4 StPO)."
             },
             {
               "marke": "E. 1.2",
@@ -65,7 +184,7 @@
             {
               "marke": "E. 3.1",
               "tiefe": 2,
-              "text": "Die Beschwerdekammer kann (wie die beteiligten Staatsanwaltschaften untereinander auch) einen andern als den in den Art. 31–37 StPO vorgesehenen Gerichtsstand festlegen, wenn der Schwerpunkt der deliktischen Tätigkeit oder die persönlichen Verhältnisse der beschuldigten Person es erfordern oder andere triftige Gründe vorliegen (Art. 40 Abs. 3 StPO). Ein solches Abweichen vom gesetzlichen Gerichtsstand soll indes die Ausnahme bleiben. Die Überlegungen, welche den gesetzlichen Gerichtsstand als unzweckmässig erscheinen lassen, müssen sich gebieterisch aufdrängen; die Anforderungen, um vom gesetzlichen Gerichtsstand abzuweichen, sind entsprechend hoch anzusetzen. Überdies kann ein Kanton entgegen dem gesetzlichen Gerichtsstand nur für zuständig erklärt werden resp. sich selber als zuständig erklären, wenn dort tatsächlich ein örtlicher Anknüpfungspunkt besteht (TPF 2019 82 E. 2.3; 2018 38 E. 3.1; 2012 66 E. 3.1; 2011 178 E. 3.1).\n\nBG.2026.8\n\n9"
+              "text": "Die Beschwerdekammer kann (wie die beteiligten Staatsanwaltschaften untereinander auch) einen andern als den in den Art. 31–37 StPO vorgesehenen Gerichtsstand festlegen, wenn der Schwerpunkt der deliktischen Tätigkeit oder die persönlichen Verhältnisse der beschuldigten Person es erfordern oder andere triftige Gründe vorliegen (Art. 40 Abs. 3 StPO). Ein solches Abweichen vom gesetzlichen Gerichtsstand soll indes die Ausnahme bleiben. Die Überlegungen, welche den gesetzlichen Gerichtsstand als unzweckmässig erscheinen lassen, müssen sich gebieterisch aufdrängen; die Anforderungen, um vom gesetzlichen Gerichtsstand abzuweichen, sind entsprechend hoch anzusetzen. Überdies kann ein Kanton entgegen dem gesetzlichen Gerichtsstand nur für zuständig erklärt werden resp. sich selber als zuständig erklären, wenn dort tatsächlich ein örtlicher Anknüpfungspunkt besteht (TPF 2019 82 E. 2.3; 2018 38 E. 3.1; 2012 66 E. 3.1; 2011 178 E. 3.1)."
             },
             {
               "marke": "E. 3.2",
@@ -75,12 +194,12 @@
             {
               "marke": "E. 3.3",
               "tiefe": 2,
-              "text": "Vorliegend kündigte die StA AG während des Meinungsaustauschs am 4. August 2025 den bevorstehenden Abschluss der Untersuchung gemäss Art. 318 Abs. 1 StPO an. Die OStA AG selbst führt aus, die Kantone Zug und Luzern stellten sich auf den an sich zutreffenden Standpunkt, eine Verfahrensabschlussmitteilung müsse als Einlassung und konkludente Anerkennung der Zuständigkeit gewertet werden. Ausserdem lässt die Verfahrensführung der StA AG keine zielgerichtete Bestimmung der Zuständigkeit am Anfang des Verfahrens erkennen. So beauftragte die StA AG die Kantonspolizei Aargau erst am 7. Januar 2025, den Anzeigeerstatter zwecks Klärung des Gerichtsstands zu befragen. Noch am 15. Januar 2025 war sie der Auffassung, der Ausführungs- bzw. Handlungsort sei nicht geklärt. Demgegenüber stellte sie im Laufe mehrere Monate zahlreiche\n\nBG.2026.8\n\n10 Gerichtsstandsanfragen, mit welchen sie ihre Zuständigkeit bestritt. Schliesslich fällt auf, dass die StA AG am 8. Mai 2024 Zwangsmassnahmen anordnete und spätestens damit die Untersuchung eröffnete (vgl. Art. 309 Abs. 1 lit. b StPO). Im Strafregisterauszug betreffend A. wird als Eröffnungsdatum 3. Mai 2024 angegeben. Eintragen liess die StA AG die Strafuntersuchung aber offenbar erst später, denn in den Zuger Akten findet sich ein Strafregisterauszug betreffend A. vom 20. August 2024, in welchem das Aargauer Verfahren noch nicht aufgeführt ist (Akten 1A 2024 1511, pag. 13/1). Ein Austausch der Staatsanwaltschaften zum Gerichtsstand ist nur möglich, wenn überhaupt bekannt ist, dass andere Strafbehörden ebenfalls gegen dieselben Beschuldigten ermitteln. Die Staatsanwaltschaften informieren sich hauptsächlich via das Strafregister-Informationssystem VOSTRA über die hängigen Strafverfahren. Dem VOSTRA kommt danach im staatsanwaltschaftlichen Meinungsaustausch eine zentrale Rolle zu. Entsprechend sind die Strafbehörden verpflichtet, Daten zu ihren Strafverfahren innert 10 Arbeitstagen einzutragen (vgl. Art. 34 Abs. 1 der Verordnung vom 19. Oktober 2022 über das Strafregister-Informationssystem VOSTRA [Strafregisterverordnung, StReV; SR 331]; Beschlüsse des Bundesstrafgerichts BG.2025.34 vom 17. September 2025 E. 3.4; BG.2025.37 vom 1. September 2025 E. 3.2; BG.2025.24 vom 10. Juni 2025 E. 4.2; BG.2024.54 vom 29. Oktober 2024 E. 2.3; BG.2024.20 vom 30. Juli 2024 E. 3.5.1; BG.2023.35 vom 27. Juni 2024 E. 5.4 f.). Dabei kann es nicht darauf ankommen, ob eine formelle Eröffnungsverfügung erlassen wurde oder – wie vorliegend – nicht (vgl. dazu Strafregister-Informationssystem VOSTRA Anwendungsempfehlungen der Schweizerischen Staatsanwaltschaftskonferenz SSK vom 1. Mai 2023, Ziff. 2.2; BAUMGARTNER, Die Zuständigkeit im Strafverfahren, 2014, S. 459 f.). Mit der verspäteten Eintragung ins VOSTRA setzt sich die StA AG dem Verdacht aus, dass sie die Übernahme anderer Verfahren vermeiden wollte (vgl. SCHWERI/BÄNZIGER, Interkantonale Gerichtsstandsbestimmung in Strafsachen, 2. Aufl. 2004, N. 560).\n\nInsgesamt liegt eine konkludente Anerkennung des Gerichtsstands durch den Kanton Aargau vor. Das Vorbringen der OStA AG, dass es dafür an einem örtlichen Anknüpfungspunkt mangle, ist nicht nachvollziehbar. Der Wohnsitz einer geschädigten Person kann als örtlicher Anknüpfungspunkt gelten (vgl. zuletzt u.a. Beschlüsse des Bundesstrafgerichts BG.2026.33 vom 22. Juni 2026 E. 4.2; BG.2025.84 vom 2. März 2026 E. 4.4 in fine; BG.2025.65 vom 19. Dezember 2025 E. 2.4; BG.2024.6 vom 29. Februar 2024 E. 2.2). B. wohnt in V./AG."
+              "text": "Vorliegend kündigte die StA AG während des Meinungsaustauschs am 4. August 2025 den bevorstehenden Abschluss der Untersuchung gemäss Art. 318 Abs. 1 StPO an. Die OStA AG selbst führt aus, die Kantone Zug und Luzern stellten sich auf den an sich zutreffenden Standpunkt, eine Verfahrensabschlussmitteilung müsse als Einlassung und konkludente Anerkennung der Zuständigkeit gewertet werden. Ausserdem lässt die Verfahrensführung der StA AG keine zielgerichtete Bestimmung der Zuständigkeit am Anfang des Verfahrens erkennen. So beauftragte die StA AG die Kantonspolizei Aargau erst am 7. Januar 2025, den Anzeigeerstatter zwecks Klärung des Gerichtsstands zu befragen. Noch am 15. Januar 2025 war sie der Auffassung, der Ausführungs- bzw. Handlungsort sei nicht geklärt. Demgegenüber stellte sie im Laufe mehrere Monate zahlreiche Gerichtsstandsanfragen, mit welchen sie ihre Zuständigkeit bestritt. Schliesslich fällt auf, dass die StA AG am 8. Mai 2024 Zwangsmassnahmen anordnete und spätestens damit die Untersuchung eröffnete (vgl. Art. 309 Abs. 1 lit. b StPO). Im Strafregisterauszug betreffend A. wird als Eröffnungsdatum 3. Mai 2024 angegeben. Eintragen liess die StA AG die Strafuntersuchung aber offenbar erst später, denn in den Zuger Akten findet sich ein Strafregisterauszug betreffend A. vom 20. August 2024, in welchem das Aargauer Verfahren noch nicht aufgeführt ist (Akten 1A 2024 1511, pag. 13/1). Ein Austausch der Staatsanwaltschaften zum Gerichtsstand ist nur möglich, wenn überhaupt bekannt ist, dass andere Strafbehörden ebenfalls gegen dieselben Beschuldigten ermitteln. Die Staatsanwaltschaften informieren sich hauptsächlich via das Strafregister-Informationssystem VOSTRA über die hängigen Strafverfahren. Dem VOSTRA kommt danach im staatsanwaltschaftlichen Meinungsaustausch eine zentrale Rolle zu. Entsprechend sind die Strafbehörden verpflichtet, Daten zu ihren Strafverfahren innert 10 Arbeitstagen einzutragen (vgl. Art. 34 Abs. 1 der Verordnung vom 19. Oktober 2022 über das Strafregister-Informationssystem VOSTRA [Strafregisterverordnung, StReV; SR 331]; Beschlüsse des Bundesstrafgerichts BG.2025.34 vom 17. September 2025 E. 3.4; BG.2025.37 vom 1. September 2025 E. 3.2; BG.2025.24 vom 10. Juni 2025 E. 4.2; BG.2024.54 vom 29. Oktober 2024 E. 2.3; BG.2024.20 vom 30. Juli 2024 E. 3.5.1; BG.2023.35 vom 27. Juni 2024 E. 5.4 f.). Dabei kann es nicht darauf ankommen, ob eine formelle Eröffnungsverfügung erlassen wurde oder – wie vorliegend – nicht (vgl. dazu Strafregister-Informationssystem VOSTRA Anwendungsempfehlungen der Schweizerischen Staatsanwaltschaftskonferenz SSK vom 1. Mai 2023, Ziff. 2.2; BAUMGARTNER, Die Zuständigkeit im Strafverfahren, 2014, S. 459 f.). Mit der verspäteten Eintragung ins VOSTRA setzt sich die StA AG dem Verdacht aus, dass sie die Übernahme anderer Verfahren vermeiden wollte (vgl. SCHWERI/BÄNZIGER, Interkantonale Gerichtsstandsbestimmung in Strafsachen, 2. Aufl. 2004, N. 560).\n\nInsgesamt liegt eine konkludente Anerkennung des Gerichtsstands durch den Kanton Aargau vor. Das Vorbringen der OStA AG, dass es dafür an einem örtlichen Anknüpfungspunkt mangle, ist nicht nachvollziehbar. Der Wohnsitz einer geschädigten Person kann als örtlicher Anknüpfungspunkt gelten (vgl. zuletzt u.a. Beschlüsse des Bundesstrafgerichts BG.2026.33 vom 22. Juni 2026 E. 4.2; BG.2025.84 vom 2. März 2026 E. 4.4 in fine; BG.2025.65 vom 19. Dezember 2025 E. 2.4; BG.2024.6 vom 29. Februar 2024 E. 2.2). B. wohnt in V./AG."
             },
             {
               "marke": "E. 3.4",
               "tiefe": 2,
-              "text": "Hat ein Kanton den Gerichtsstand – ausdrücklich oder konkludent – anerkannt, ist seine Zuständigkeit grundsätzlich unwiderruflich begründet. Die nachträgliche Änderung eines von einem Kanton ausdrücklich oder konkludent anerkannten Gerichtsstands ist nur noch aus triftigen Gründen zulässig; sie muss die Ausnahme bilden und sich wegen veränderter Verhältnisse aufdrängen, sei es im Interesse der Prozessökonomie, sei es zur Wahrung anderer, neu ins Gewicht\n\nBG.2026.8\n\n11 fallender Interessen (vgl. zuletzt u.a. Beschlüsse des Bundesstrafgerichts BG.2026.33 vom 22. Juni 2026 E. 4.3; BG.2025.84 vom 2. März 2026 E. 5; BG.2025.75 vom 14. Januar 2026 E. 3.1; BG.2025.35 vom 2. September 2025 E. 4). Der vom Kanton Aargau vorgebrachte Umstand, die OStA LU habe im Rahmen des vorangegangenen obligatorischen Meinungsaustauschs mit einer Antwortdauer von 3½ Monaten sehr viel Zeit verstreichen lassen (act. 3 S. 1), rechtfertigt eine nachträgliche Änderung des vom Kanton Aargau konkludent anerkannten Gerichtsstands nicht."
+              "text": "Hat ein Kanton den Gerichtsstand – ausdrücklich oder konkludent – anerkannt, ist seine Zuständigkeit grundsätzlich unwiderruflich begründet. Die nachträgliche Änderung eines von einem Kanton ausdrücklich oder konkludent anerkannten Gerichtsstands ist nur noch aus triftigen Gründen zulässig; sie muss die Ausnahme bilden und sich wegen veränderter Verhältnisse aufdrängen, sei es im Interesse der Prozessökonomie, sei es zur Wahrung anderer, neu ins Gewicht fallender Interessen (vgl. zuletzt u.a. Beschlüsse des Bundesstrafgerichts BG.2026.33 vom 22. Juni 2026 E. 4.3; BG.2025.84 vom 2. März 2026 E. 5; BG.2025.75 vom 14. Januar 2026 E. 3.1; BG.2025.35 vom 2. September 2025 E. 4). Der vom Kanton Aargau vorgebrachte Umstand, die OStA LU habe im Rahmen des vorangegangenen obligatorischen Meinungsaustauschs mit einer Antwortdauer von 3½ Monaten sehr viel Zeit verstreichen lassen (act. 3 S. 1), rechtfertigt eine nachträgliche Änderung des vom Kanton Aargau konkludent anerkannten Gerichtsstands nicht."
             },
             {
               "marke": "E. 4",
@@ -90,7 +209,7 @@
             {
               "marke": "E. 5",
               "tiefe": 1,
-              "text": "Bei interkantonalen Gerichtsstandskonflikten ist in der Regel keine Gerichtsgebühr zu erheben (TPF 2023 130 E. 5.1). Ausnahmsweise können einem Kanton Kosten auferlegt werden, namentlich wenn der Gesuchsteller bei Anwendung der von der Beschwerdekammer aufgestellten Grundsätze hätte erkennen können und müssen, dass sein Gesuch aussichtslos war (SCHWERI/BÄNZIGER, a.a.O., N. 651 mit Hinweis auf BGE 87 IV 144 und 86 IV 194 E. 3). Vorliegend muss der Antrag des Kantons Aargau als aussichtslos bezeichnet werden, weshalb es sich rechtfertigt, dem Kanton Aargau für das vorliegende Verfahren die (übliche) Gerichtsgebühr von Fr. 2'000.– aufzuerlegen (vgl. Art. 73 StBOG i.V.m. Art. 5 und 8 Abs. 2 BStKR).\n\nBG.2026.8\n\n12"
+              "text": "Bei interkantonalen Gerichtsstandskonflikten ist in der Regel keine Gerichtsgebühr zu erheben (TPF 2023 130 E. 5.1). Ausnahmsweise können einem Kanton Kosten auferlegt werden, namentlich wenn der Gesuchsteller bei Anwendung der von der Beschwerdekammer aufgestellten Grundsätze hätte erkennen können und müssen, dass sein Gesuch aussichtslos war (SCHWERI/BÄNZIGER, a.a.O., N. 651 mit Hinweis auf BGE 87 IV 144 und 86 IV 194 E. 3). Vorliegend muss der Antrag des Kantons Aargau als aussichtslos bezeichnet werden, weshalb es sich rechtfertigt, dem Kanton Aargau für das vorliegende Verfahren die (übliche) Gerichtsgebühr von Fr. 2'000.– aufzuerlegen (vgl. Art. 73 StBOG i.V.m. Art. 5 und 8 Abs. 2 BStKR)."
             }
           ]
         },
@@ -98,23 +217,51 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt die Beschwerdekammer:"
+            },
+            {
               "marke": "1.",
               "text": "Die Strafbehörden des Kantons Aargau sind berechtigt und verpflichtet, die A. zur Last gelegten Straftaten zu verfolgen und zu beurteilen."
             },
             {
               "marke": "2.",
-              "text": "Die Gerichtsgebühr von Fr. 2'000.– wird dem Kanton Aargau, Oberstaatsanwalt- schaft, auferlegt. Bellinzona, 7. August 2026"
+              "text": "Die Gerichtsgebühr von Fr. 2'000.– wird dem Kanton Aargau, Oberstaatsanwaltschaft, auferlegt."
             },
             {
               "marke": null,
-              "text": "Im Namen der Beschwerdekammer des Bundesstrafgerichts Der Präsident: Der Gerichtsschreiber: Zustellung an - Staatsanwaltschaft des Kantons Zug - Oberstaatsanwaltschaft des Kantons Aargau - Oberstaatsanwaltschaft des Kantons Luzern Rechtsmittelbelehrung Gegen diesen Entscheid ist kein ordentliches Rechtsmittel gegeben."
+              "text": "Bellinzona, 7. August 2026"
+            },
+            {
+              "marke": null,
+              "text": "Im Namen der Beschwerdekammer des Bundesstrafgerichts"
+            },
+            {
+              "marke": null,
+              "text": "Der Präsident:"
+            },
+            {
+              "marke": null,
+              "text": "Der Gerichtsschreiber:"
+            },
+            {
+              "marke": null,
+              "text": "Zustellung an"
+            },
+            {
+              "marke": null,
+              "text": "- Staatsanwaltschaft des Kantons Zug - Oberstaatsanwaltschaft des Kantons Aargau - Oberstaatsanwaltschaft des Kantons Luzern"
+            },
+            {
+              "marke": null,
+              "text": "Rechtsmittelbelehrung Gegen diesen Entscheid ist kein ordentliches Rechtsmittel gegeben."
             }
           ]
         }
       ],
       "dispositivOrders": [
-        "Die Strafbehörden des Kantons Aargau sind berechtigt und verpflichtet, die A. zur\nLast gelegten Straftaten zu verfolgen und zu beurteilen.",
-        "Die Gerichtsgebühr von Fr. 2'000.– wird dem Kanton Aargau, Oberstaatsanwalt-\nschaft, auferlegt."
+        "Die Strafbehörden des Kantons Aargau sind berechtigt und verpflichtet, die A. zur Last gelegten Straftaten zu verfolgen und zu beurteilen.",
+        "Die Gerichtsgebühr von Fr. 2'000.– wird dem Kanton Aargau, Oberstaatsanwaltschaft, auferlegt."
       ],
       "zitierteNormen": [
         "Art. 138 STGB",
@@ -153,10 +300,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bstger.weblaw.ch/api/getDocumentContent/c963331b-a2be-39ab-ae81-fa1d04fefaf9",
-      "abgerufen": "2026-09-28",
-      "fassungsToken": "8afa2b7aed6e972696928a58b94893caf933e12a893a8ed1ae2bd8ba8e061fd8",
-      "sha": "6eebbe144a9458d750594416e8a44742e18f0f11c9fbe02daf6171566be63bce",
-      "ecli": "ECLI:CH:BSTGER:2026:BG.2026.8"
+      "abgerufen": "2026-12-26",
+      "fassungsToken": "2de0c4a21ac630cc196581a927a3b4a43f43544e4bfb6eb8ac83e8524272166a",
+      "sha": "397e62f918877a920b073af1dfb037ef6c10b7836f81de52fc79fd4607acc1a4",
+      "ecli": "ECLI:CH:BSTGER:2026:BG.2026.8",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

@@ -1,20 +1,21 @@
 {
-"erzeugt":"2026-10-04",
+"erzeugt":"2026-12-26",
 "erlass":"HZUE",
 "erlassEbene":"bund",
 "dokumente":{
-"bs_appellationsgericht_DGZ.2025.8":{"zitierung":"Appellationsgericht BS DGZ.2025.8 vom 07.05.2026","regesteKurz":"Gesuch um internationale Zustellhilfe vom 19. September 2025","datum":"2026-05-07","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_appellationsgericht","status":"kantonal"}}
+"bs_appellationsgericht_DGZ.2025.8":{"zitierung":"Appellationsgericht BS DGZ.2025.8 vom 07.05.2026","regesteKurz":"Gesuch um internationale Zustellhilfe vom 19. September 2025","datum":"2026-05-07","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_appellationsgericht","status":"kantonal"}},
+"zh_obergericht_RZ260008":{"zitierung":"Obergericht ZH RZ260008 vom 08.07.2026","regesteKurz":null,"datum":"2026-07-08","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"ZH","gericht":"zh_obergericht","status":"kantonal"}}
 },
 "proArtikel":{
 "1":[{"key":"bs_appellationsgericht_DGZ.2025.8","gewicht":null}],
 "4":[{"key":"bs_appellationsgericht_DGZ.2025.8","gewicht":null}],
-"5":[{"key":"bs_appellationsgericht_DGZ.2025.8","gewicht":null}],
+"5":[{"key":"zh_obergericht_RZ260008","gewicht":null},{"key":"bs_appellationsgericht_DGZ.2025.8","gewicht":null}],
 "13":[{"key":"bs_appellationsgericht_DGZ.2025.8","gewicht":null}]
 },
 "gesamtProArtikel":{
 "1":{"kantonal":1},
 "4":{"kantonal":1},
-"5":{"kantonal":1},
+"5":{"kantonal":2},
 "13":{"kantonal":1}
 }
 }

@@ -1,0 +1,93 @@
+{
+  "erzeugt": "2026-12-26",
+  "eintraege": [
+    {
+      "id": "kanton/ZH/zh_obergericht/NH260004",
+      "gericht": "zh_obergericht",
+      "gerichtName": "Obergericht ZH",
+      "gerichtstyp": "kantonal",
+      "kanton": "ZH",
+      "abteilung": "II. Zivilkammer",
+      "nummer": "NH260004",
+      "bgeReferenz": null,
+      "zitierung": "Obergericht ZH NH260004 vom 18.09.2026",
+      "datum": "2026-09-18",
+      "sprache": "de",
+      "leitcharakter": "routine",
+      "sachgebiet": "oeffentlich",
+      "legalArea": null,
+      "rubrum": null,
+      "regeste": null,
+      "regesteAmtlich": false,
+      "abschnitte": [
+        {
+          "typ": "dispositiv",
+          "bloecke": [
+            {
+              "marke": null,
+              "text": "Es wird beschlossen:"
+            },
+            {
+              "marke": "1.",
+              "text": "Das Rückführungsverfahren wird als durch Rückzug erledigt abgeschrieben."
+            },
+            {
+              "marke": "2.",
+              "text": "Die Gerichtsgebühr wird auf Fr. 1'860.– festgesetzt (Entscheidgebühr von Fr. 1'500.– und Kosten für die Übersetzung von Fr. 360.–). Verzichten die Parteien auf eine Begründung, wird die Entscheidgebühr auf zwei Drittel ermässigt."
+            },
+            {
+              "marke": "3.",
+              "text": "Rechtsanwältin Dr. iur. Z._____ wird für ihre Bemühungen und Barauslagen als Kindesvertreterin aus der Gerichtskasse mit Fr. 1'439.90 entschädigt."
+            },
+            {
+              "marke": "4.",
+              "text": "Die Kosten dieses Verfahrens (Gerichtsgebühr und Entschädigung der Kindsvertretung) werden den Parteien je zur Hälfte auferlegt."
+            },
+            {
+              "marke": "5.",
+              "text": "Es werden keine Parteientschädigungen zugesprochen."
+            },
+            {
+              "marke": "6.",
+              "text": "Schriftliche Mitteilung an die Parteien, an den Kläger unter Beilage von act. 59, an die Beklagte unter Beilage von act. 57, 58/42-48 und 59, an die Kindsvertreterin unter Beilage von act. 57 und 58/42-48, an die Obergerichtskasse, an die Kantonspolizei Zürich, an die eidgenössische Zentralstelle für internationale Kindesentführungen in Bern, an das kantonale Amt für Jugend und Berufsberatung (AJB), je gegen Empfangsschein."
+            },
+            {
+              "marke": "7.",
+              "text": "Dieser Entscheid erwächst in Rechtskraft, wenn nicht innert 10 Tagen ab der Zustellung von einer Partei schriftlich beim Obergericht des Kantons Zürich, II. Zivilkammer, Postfach, 8021 Zürich, eine Begründung verlangt wird (Art. 318 Abs. 2 ZPO i.V.m. Art. 239 ZPO). Wird eine Begründung verlangt, so läuft den Parteien die Frist zur Erklärung eines Rechtsmittels ab Zustellung des begründeten Entscheides. Wird keine Begründung verlangt, so gilt dies als Verzicht auf die Anfechtung des Entscheides mit Beschwerde an das Bundesgericht. Obergericht des Kantons Zürich II. Zivilkammer"
+            },
+            {
+              "marke": null,
+              "text": "Die Gerichtsschreiberin: MLaw E. Duft versandt am:"
+            }
+          ]
+        }
+      ],
+      "gliederung": "ohne-begruendung",
+      "dispositivOrders": [
+        "Das Rückführungsverfahren wird als durch Rückzug erledigt abgeschrieben.",
+        "Die Gerichtsgebühr wird auf Fr. 1'860.– festgesetzt (Entscheidgebühr von Fr. 1'500.– und Kosten für die Übersetzung von Fr. 360.–). Verzichten die Parteien auf eine Begründung, wird die Entscheidgebühr auf zwei Drittel ermässigt.",
+        "Rechtsanwältin Dr. iur. Z._____ wird für ihre Bemühungen und Barauslagen als Kindesvertreterin aus der Gerichtskasse mit Fr. 1'439.90 entschädigt.",
+        "Die Kosten dieses Verfahrens (Gerichtsgebühr und Entschädigung der Kindsvertretung) werden den Parteien je zur Hälfte auferlegt.",
+        "Es werden keine Parteientschädigungen zugesprochen.",
+        "Schriftliche Mitteilung an die Parteien, an den Kläger unter Beilage von act. 59, an die Beklagte unter Beilage von act. 57, 58/42-48 und 59, an die Kindsvertreterin unter Beilage von act. 57 und 58/42-48, an die Obergerichtskasse, an die Kantonspolizei Zürich, an die eidgenössische Zentralstelle für internationale Kindesentführungen in Bern, an das kantonale Amt für Jugend und Berufsberatung (AJB), je gegen Empfangsschein.",
+        "Dieser Entscheid erwächst in Rechtskraft, wenn nicht innert 10 Tagen ab der Zustellung von einer Partei schriftlich beim Obergericht des Kantons Zürich, II. Zivilkammer, Postfach, 8021 Zürich, eine Begründung verlangt wird (Art. 318 Abs. 2 ZPO i.V.m. Art. 239 ZPO). Wird eine Begründung verlangt, so läuft den Parteien die Frist zur Erklärung eines Rechtsmittels ab Zustellung des begründeten Entscheides. Wird keine Begründung verlangt, so gilt dies als Verzicht auf die Anfechtung des Entscheides mit Beschwerde an das Bundesgericht. Obergericht des Kantons Zürich II. Zivilkammer"
+      ],
+      "zitierteNormen": [
+        "Art. 239 ZPO",
+        "Art. 318 Abs. 2 ZPO"
+      ],
+      "normKeys": [
+        "ZPO"
+      ],
+      "zitierteEntscheide": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.gerichte-zh.ch/entscheide/entscheide-drucken.html?tx_frpentscheidsammlungextended_pi3[entscheidDrucken]=42292",
+      "abgerufen": "2026-12-26",
+      "fassungsToken": "30632faa017d1af194aa1a37b7be356d189c9f30e608b40fa6cb63557f4713e6",
+      "sha": "6a38a82a11a657b75890c2db7d19c8848e561af0fe118f21b05de52596368f02",
+      "ecli": "ECLI:CH:ZHO:2026:NH260004"
+    }
+  ]
+}

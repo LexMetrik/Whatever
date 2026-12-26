@@ -1,0 +1,69 @@
+{
+  "erzeugt": "2026-12-26",
+  "eintraege": [
+    {
+      "id": "kanton/GR/gr_gerichte/ZR12026155",
+      "gericht": "gr_gerichte",
+      "gerichtName": "Obergericht GR",
+      "gerichtstyp": "kantonal",
+      "kanton": "GR",
+      "abteilung": "ZR1",
+      "nummer": "ZR1 26 155",
+      "bgeReferenz": null,
+      "zitierung": "Obergericht GR ZR1 26 155 vom 06.10.2026",
+      "datum": "2026-10-06",
+      "sprache": "de",
+      "leitcharakter": "routine",
+      "sachgebiet": "oeffentlich",
+      "legalArea": null,
+      "rubrum": null,
+      "regeste": null,
+      "regesteAmtlich": false,
+      "abschnitte": [
+        {
+          "typ": "dispositiv",
+          "bloecke": [
+            {
+              "marke": null,
+              "text": "Es wird erkannt:"
+            },
+            {
+              "marke": "1.",
+              "text": "Die Beschwerde gegen die fürsorgerische Unterbringung wird gutgeheissen und die fürsorgerische Unterbringung wird aufgehoben."
+            },
+            {
+              "marke": "2.",
+              "text": "Die Kosten des Beschwerdeverfahrens von CHF 2'640.00 (Gerichtskosten von CHF 1'500.00 und Gutachterkosten von CHF 1'140.00) gehen zu Lasten des Kantons Graubünden."
+            },
+            {
+              "marke": "3.",
+              "text": "[Rechtsmittelbelehrung]"
+            },
+            {
+              "marke": "4.",
+              "text": "[Mitteilung an:]"
+            }
+          ]
+        }
+      ],
+      "gliederung": "ohne-begruendung",
+      "dispositivOrders": [
+        "Die Beschwerde gegen die fürsorgerische Unterbringung wird gutgeheissen und die fürsorgerische Unterbringung wird aufgehoben.",
+        "Die Kosten des Beschwerdeverfahrens von CHF 2'640.00 (Gerichtskosten von CHF 1'500.00 und Gutachterkosten von CHF 1'140.00) gehen zu Lasten des Kantons Graubünden.",
+        "[Rechtsmittelbelehrung]",
+        "[Mitteilung an:]"
+      ],
+      "zitierteNormen": [],
+      "normKeys": [],
+      "zitierteEntscheide": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://entscheidsuche.gr.ch/?dec=ad69fb7d9ef94cba9329b9d91049a558&index=OG&locale=de",
+      "abgerufen": "2026-12-26",
+      "fassungsToken": "21bf5912961f7a00bec7cb53e5dbb793032fd82c2a58e7426a6485851ad13732",
+      "sha": "191d5397eb45a4e9a979e7c76b5e4e5389a6ac189abc5da2b9e56d17b9e3fa1e",
+      "ecli": "ECLI:CH:GRG:2026:ZR1.2026.155"
+    }
+  ]
+}

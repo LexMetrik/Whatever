@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-27",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bvger/F_4158_2026",
@@ -7,7 +7,7 @@
       "gerichtName": "Bundesverwaltungsgericht",
       "gerichtstyp": "bundesverwaltungsgericht",
       "kanton": "CH",
-      "abteilung": "Abteilung V (Asylrecht)",
+      "abteilung": "Abteilung VI (Ausländer- und Bürgerrecht)",
       "nummer": "F-4158/2026",
       "bgeReferenz": null,
       "zitierung": "BVGer F-4158/2026 vom 17. Juni 2026",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": null,
@@ -49,13 +49,17 @@
             {
               "marke": "B.b",
               "tiefe": 2,
-              "text": "Die griechischen Behörden stimmten am 15. März 2026 der Rückübernahme der Beschwerdeführerin und ihrer Tochter zu (gestützt auf die Richtlinie 2008/115/EG des Europäischen Parlaments und des Rates vom 16. Dezember 2008 über gemeinsame Normen und Verfahren in den Mitgliedstaaten zur Rückführung illegal aufhältiger Drittstaatsangehöriger [nachfolgend: EU-Rückführungsrichtlinie] sowie auf das bilaterale Abkommen vom 28. August 2006 zwischen dem Schweizerischen Bundesrat und der Regierung der Hellenischen Republik über die Rückübernahme von Personen mit irregulärem Aufenthalt [SR 0.142.113.729]). Sie teilten gleichzeitig mit, die Beschwerdeführerin 1 und ihre Tochter hätten am 9. Dezember 2025 den Flüchtli"
+              "text": "Die griechischen Behörden stimmten am 15. März 2026 der Rückübernahme der Beschwerdeführerin und ihrer Tochter zu (gestützt auf die Richtlinie 2008/115/EG des Europäischen Parlaments und des Rates vom 16. Dezember 2008 über gemeinsame Normen und Verfahren in den Mitgliedstaaten zur Rückführung illegal aufhältiger Drittstaatsangehöriger [nachfolgend: EU-Rückführungsrichtlinie] sowie auf das bilaterale Abkommen vom 28. August 2006 zwischen dem Schweizerischen Bundesrat und der Regierung der Hellenischen Republik über die Rückübernahme von Personen mit irregulärem Aufenthalt [SR 0.142.113.729]). Sie teilten gleichzeitig mit, die Beschwerdeführerin 1 und ihre Tochter hätten am 9. Dezember 2025 den Flüchtlingsstatus erhalten und ihre Aufenthaltsbewilligungen seien bis zum (...) 2028 gültig. Am 16. April 2026 führte die Vorinstanz mit der Beschwerdeführerin 1 ein Gespräch zu einer möglichen Rückführung in einen sicheren Drittstaat. Dabei erhielt sie Gelegenheit, sich unter anderem zum beabsichtigten Nichteintretensentscheid, zum Aufenthalt in Griechenland und zu einer allfälligen Wegweisung dorthin zu äussern. Sie gab dabei im Wesentlichen an, ihre Tochter leide an (...) und sei auf Medikamente angewiesen. Nachdem sie den positiven Entscheid erhalten habe, habe man ihr keine Medikamente mehr zur Verfügung gestellt und gesagt, sie müsse diese selbst kaufen. Ihre Tochter habe sehr gelitten, da sie nur einmal pro Tag Essen erhalten hätten. Mit dem Geld, welches sie auf der Olivenplantage verdient habe, habe sie entweder (...) oder Lebensmittel kaufen können, aber nicht beides. Die äthiopische Community habe sie ausgeschlossen. Da niemand etwas mit ihr zu tun habe wollen, habe sie keine Arbeit gefunden. Gesundheitlich beschäftigten sie viele Dinge. Sie könne kaum schlafen und leide an einer Nervenerkrankung. Die Rechtsvertretung stellte einen Antrag auf vollständige Abklärung des medizinischen Zustandes der Tochter und des psychischen Zustandes der Beschwerdeführerin 1. C. Am 1. Mai 2026 machte die zugewiesene Rechtsvertretung schriftlich Ergänzungen zum Sachverhalt (Biografie der Beschwerdeführerin 1) und beantragte, dass vor einer allfälligen Wegweisung nach Griechenland konkrete Zusicherungen betreffend Sicherstellung der medizinischen Versorgung, angemessene Unterkunft sowie Unterstützung und Zugang zu Schuldbildung einzuholen seien. Am 4. Juni 2026 nahm sie Stellung zum Entscheidentwurf der Vorinstanz. D. Mit Verfügung vom 4. Juni 2026 (eröffnet tags darauf) trat das SEM auf die Asylgesuche der Beschwerdeführerinnen nicht ein, wies sie aus der Schweiz weg und ordnete den Vollzug an. E. Mit Rechtsmitteleingabe vom 12. Juni 2026 liess die Beschwerdeführerin 1 durch die zugewiesene Rechtsvertretung Beschwerde beim Bundesverwaltungsgericht erheben. Sie beantragte, die Verfügung des SEM sei in den Dispositivziffern 3 und 4 aufzuheben und das SEM sei anzuweisen sie in der Schweiz vorläufig aufzunehmen. Eventualiter sei die Verfügung vollständig aufzuheben und zur Neubeurteilung an die Vorinstanz zurückzuweisen. Es sei ihr die unentgeltliche Prozessführung zu gewähren und auf die Erhebung eines Kostenvorschusses zu verzichten."
             }
           ]
         },
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Das Bundesverwaltungsgericht zieht in Erwägung:"
+            },
             {
               "marke": "E. 1.1",
               "tiefe": 2,
@@ -172,6 +176,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesverwaltungsgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird abgewiesen."
             },
@@ -185,7 +193,11 @@
             },
             {
               "marke": "4.",
-              "text": "Dieses Urteil geht an die Beschwerdeführerinnen, die Vorinstanz und die kantonale Migrationsbehörde. Die Einzelrichterin: Die Gerichtsschreiberin: Regula Schenker Senn Evelyn Heiniger Versand:"
+              "text": "Dieses Urteil geht an die Beschwerdeführerinnen, die Vorinstanz und die kantonale Migrationsbehörde."
+            },
+            {
+              "marke": null,
+              "text": "Die Einzelrichterin: Die Gerichtsschreiberin: Regula Schenker Senn Evelyn Heiniger Versand:"
             }
           ]
         }
@@ -193,8 +205,8 @@
       "dispositivOrders": [
         "Die Beschwerde wird abgewiesen.",
         "Das Gesuch um unentgeltliche Prozessführung wird abgewiesen.",
-        "Die Verfahrenskosten von Fr. 1'000.- werden der Beschwerdeführerin 1 auferlegt.\nDieser Betrag ist innert 30 Tagen nach Versand des vorliegenden Urteils zu Gunsten der Gerichtskasse zu überweisen.",
-        "Dieses Urteil geht an die Beschwerdeführerinnen, die Vorinstanz und die kantonale Migrationsbehörde.\nDie Einzelrichterin:\nDie Gerichtsschreiberin:\nRegula Schenker Senn\nEvelyn Heiniger\nVersand:"
+        "Die Verfahrenskosten von Fr. 1'000.- werden der Beschwerdeführerin 1 auferlegt. Dieser Betrag ist innert 30 Tagen nach Versand des vorliegenden Urteils zu Gunsten der Gerichtskasse zu überweisen.",
+        "Dieses Urteil geht an die Beschwerdeführerinnen, die Vorinstanz und die kantonale Migrationsbehörde."
       ],
       "zitierteNormen": [
         "Art. 105 ASYLG",
@@ -226,10 +238,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bvger.weblaw.ch/cache?id=1eb188e2-0aac-44c9-98ea-9b2629e0bd45&guiLanguage=de",
-      "abgerufen": "2026-06-27",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "f9ccab185ba0e7dd75714ec32146ccefc77d3d1ceb7e2467f3f88b5da352e8ef",
-      "sha": "16d8d11bd2c41c836579a1dcc85c1ed84ae366d18f4981f1fd005e00dd60e00f",
-      "ecli": "ECLI:CH:BVGER:2026:F-4158.2026"
+      "sha": "f6e6ea7a4c9a48d9cb1a8f77a9c6b2234146b197e70d8ffed6b9a64acdb47031",
+      "ecli": "ECLI:CH:BVGER:2026:F-4158.2026",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

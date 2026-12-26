@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/7B_702_2025",
@@ -7,7 +7,7 @@
       "gerichtName": "Bundesgericht",
       "gerichtstyp": "bundesgericht",
       "kanton": "CH",
-      "abteilung": "I. Strafrechtliche Abteilung",
+      "abteilung": "II. Strafrechtliche Abteilung",
       "nummer": "7B_702/2025",
       "bgeReferenz": null,
       "zitierung": "BGer 7B_702/2025 vom 15. August 2025",
@@ -103,12 +103,16 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird abgewiesen."
             },
             {
               "marke": "2.",
-              "text": "Das Gesuch um unentgeltliche Rechtspflege wird gutgeheissen. 2.1. Es werden keine Gerichtskosten erhoben. 2.2. Rechtsanwalt Erich Moser wird als unentgeltlicher Rechtsvertreter ernannt und für das bundesgerichtliche Verfahren aus der Bundesgerichtskasse mit Fr. 1'500.-- entschädigt."
+              "text": "Das Gesuch um unentgeltliche Rechtspflege wird gutgeheissen.\n\n2.1. Es werden keine Gerichtskosten erhoben.\n\n2.2. Rechtsanwalt Erich Moser wird als unentgeltlicher Rechtsvertreter ernannt und für das bundesgerichtliche Verfahren aus der Bundesgerichtskasse mit Fr. 1'500.-- entschädigt."
             },
             {
               "marke": "3.",
@@ -116,14 +120,30 @@
             },
             {
               "marke": null,
-              "text": "Lausanne, 15. August 2025 Im Namen der II. strafrechtlichen Abteilung des Schweizerischen Bundesgerichts Der Präsident: Abrecht Die Gerichtsschreiberin: Kern"
+              "text": "Lausanne, 15. August 2025"
+            },
+            {
+              "marke": null,
+              "text": "Im Namen der II. strafrechtlichen Abteilung"
+            },
+            {
+              "marke": null,
+              "text": "des Schweizerischen Bundesgerichts"
+            },
+            {
+              "marke": null,
+              "text": "Der Präsident: Abrecht"
+            },
+            {
+              "marke": null,
+              "text": "Die Gerichtsschreiberin: Kern"
             }
           ]
         }
       ],
       "dispositivOrders": [
         "Die Beschwerde wird abgewiesen.",
-        "Das Gesuch um unentgeltliche Rechtspflege wird gutgeheissen.\n2.1.\nEs werden keine Gerichtskosten erhoben.\n2.2.\nRechtsanwalt Erich Moser wird als unentgeltlicher Rechtsvertreter ernannt und für das bundesgerichtliche Verfahren aus der Bundesgerichtskasse mit Fr. 1'500.-- entschädigt.",
+        "Das Gesuch um unentgeltliche Rechtspflege wird gutgeheissen.\n\n2.1. Es werden keine Gerichtskosten erhoben.\n\n2.2. Rechtsanwalt Erich Moser wird als unentgeltlicher Rechtsvertreter ernannt und für das bundesgerichtliche Verfahren aus der Bundesgerichtskasse mit Fr. 1'500.-- entschädigt.",
         "Dieses Urteil wird dem Beschwerdeführer, der Generalstaatsanwaltschaft des Kantons Thurgau und dem Obergericht des Kantons Thurgau schriftlich mitgeteilt."
       ],
       "zitierteNormen": [
@@ -155,10 +175,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://15-08-2025-7B_702-2025&lang=de&type=show_document",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "2396a00ea664c69d7a5aff0d910300dd80e0bcc3c362a0303b424634ddf3d507",
-      "sha": "c55c47b45fc9fbfdd82f84893bc30633fce0ca8e7f2ff15e063389afab107f64",
-      "ecli": "ECLI:CH:BGER:2025:7B_702.2025"
+      "sha": "2aef505ecbbda7a216c944b9054d41f46a6afa2f698726b4682feef5a2920a9e",
+      "ecli": "ECLI:CH:BGER:2025:7B_702.2025",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

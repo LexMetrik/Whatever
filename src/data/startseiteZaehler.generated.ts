@@ -176,18 +176,18 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
     "LugÜ",
     "HZÜ"
   ],
-  "rechtsprechungVolltext": 5482,
+  "rechtsprechungVolltext": 5555,
   "rechtsprechungVollurteilVerweise": 1333,
   "rechtsprechungSachgebiete": [
     {
       "id": "privat",
       "label": "Privatrecht",
-      "anzahl": 1095
+      "anzahl": 1107
     },
     {
       "id": "straf",
       "label": "Strafrecht",
-      "anzahl": 1501
+      "anzahl": 1515
     },
     {
       "id": "prozess",
@@ -197,7 +197,7 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
     {
       "id": "oeffentlich",
       "label": "Öffentliches Recht",
-      "anzahl": 1460
+      "anzahl": 1491
     },
     {
       "id": "steuern",
@@ -207,7 +207,7 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
     {
       "id": "sozialversicherung",
       "label": "Sozialversicherung",
-      "anzahl": 1209
+      "anzahl": 1225
     }
   ],
   "rechtsprechungLeitentscheide": 1340,
@@ -279,9 +279,9 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
   "rechner": 23,
   "vorlagen": 26,
   "standGesetze": "2026-12-24",
-  "standRechtsprechung": "2026-10-04",
+  "standRechtsprechung": "2026-12-26",
   "standMaterialien": "2026-12-25",
   "juengsterGesetzStand": "2026-12-18",
-  "juengsterEntscheid": "2026-10-01",
+  "juengsterEntscheid": "2026-10-30",
   "juengsteMaterialie": "2026-12-25"
 };

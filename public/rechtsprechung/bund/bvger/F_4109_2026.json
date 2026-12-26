@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-27",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bvger/F_4109_2026",
@@ -7,7 +7,7 @@
       "gerichtName": "Bundesverwaltungsgericht",
       "gerichtstyp": "bundesverwaltungsgericht",
       "kanton": "CH",
-      "abteilung": "Abteilung V (Asylrecht)",
+      "abteilung": "Abteilung VI (Ausländer- und Bürgerrecht)",
       "nummer": "F-4109/2026",
       "bgeReferenz": null,
       "zitierung": "BVGer F-4109/2026 vom 16. Juni 2026",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": "A.",
@@ -45,13 +45,37 @@
             {
               "marke": "C.",
               "tiefe": 1,
-              "text": "Am 1. Juni 2026 ersuchte das SEM die deutschen Behörden um die Übernahme des Beschwerdeführers im Sinne von Art. 18 Abs. 1 Bst. b der Verordnung (EU) Nr. 604/2013 des Europäischen Parlaments und des Rates vom 26. Juni 2013 zur Festlegung der Kriterien und Verfahren zur Bestimmung des Mitgliedstaats, der für die Prüfung eines von einem Drittstaatsangehörigen oder Staatenlosen"
+              "text": "Am 1. Juni 2026 ersuchte das SEM die deutschen Behörden um die Übernahme des Beschwerdeführers im Sinne von Art. 18 Abs. 1 Bst. b der Verordnung (EU) Nr. 604/2013 des Europäischen Parlaments und des Rates vom 26. Juni 2013 zur Festlegung der Kriterien und Verfahren zur Bestimmung des Mitgliedstaats, der für die Prüfung eines von einem Drittstaatsangehörigen oder Staatenlosen in einem Mitgliedstaat gestellten Antrags auf internationalen Schutz zuständig ist (nachfolgend: Dublin-III-VO). Die deutschen Behörden hiessen am 2. Juni 2026 das Ersuchen gestützt auf Art. 12 Abs. 1 Dublin-III-VO gut."
+            },
+            {
+              "marke": "D.",
+              "tiefe": 1,
+              "text": "Mit Verfügung vom 5. Juni 2026 (eröffnet am gleichen Tag) trat das SEM in Anwendung von Art. 31a Abs. 1 Bst. b AsylG (SR 142.31) auf das Asylgesuch des Beschwerdeführers nicht ein und verfügte seine Wegweisung nach Deutschland. Gleichzeitig verfügte die Vorinstanz den Vollzug der Wegweisung und stellte fest, einer allfälligen Beschwerde gegen den Entscheid komme keine aufschiebende Wirkung zu."
+            },
+            {
+              "marke": "E.",
+              "tiefe": 1,
+              "text": "Am 5. Juni 2026 teilte die bisherige Rechtsvertretung mit, dass sie auf das Mandat des Beschwerdeführers verzichte."
+            },
+            {
+              "marke": "F.",
+              "tiefe": 1,
+              "text": "Mit seiner am 10. Juni 2026 eingereichten Rechtsmitteleingabe an das Bundesverwaltungsgericht (im Folgenden: Gericht oder BVGer) erhob der Beschwerdeführer Beschwerde und beantragte, die Verfügung der Vorinstanz sei aufzuheben und auf sein Asylgesuch sei einzutreten. Zudem sei die Flüchtlingseigenschaft anzuerkennen und ihm sei Asyl zu gewähren. Weiter sei festzustellen, dass der Vollzug der Wegweisung unzulässig, unzumutbar und unmöglich sei, weshalb die vorläufige Aufnahme anzuordnen sei. In prozessrechtlicher Hinsicht sei ihm die unentgeltliche Prozessführung zu gewähren, auf die Erhebung eines Kostenvorschusses sei zu verzichten und ein amtlicher Rechtsbeistand sei einzusetzen. Im Übrigen sei die aufschiebende Wirkung wiederherzustellen."
+            },
+            {
+              "marke": "G.",
+              "tiefe": 1,
+              "text": "Am 11. Juni 2026 verfügte der unterzeichnende Instruktionsrichter einen superprovisorischen Vollzugsstopp."
             }
           ]
         },
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Das Bundesverwaltungsgericht zieht in Erwägung:"
+            },
             {
               "marke": "E. 1.1",
               "tiefe": 2,
@@ -108,6 +132,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesverwaltungsgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird abgewiesen, soweit darauf eingetreten wird."
             },
@@ -121,7 +149,11 @@
             },
             {
               "marke": "4.",
-              "text": "Dieses Urteil geht an den Beschwerdeführer, das SEM und die kantonale Migrationsbehörde Der Einzelrichter: Der Gerichtsschreiber: Gregor Chatton Matthew Pydar Versand:"
+              "text": "Dieses Urteil geht an den Beschwerdeführer, das SEM und die kantonale Migrationsbehörde"
+            },
+            {
+              "marke": null,
+              "text": "Der Einzelrichter: Der Gerichtsschreiber: Gregor Chatton Matthew Pydar Versand:"
             }
           ]
         }
@@ -130,7 +162,7 @@
         "Die Beschwerde wird abgewiesen, soweit darauf eingetreten wird.",
         "Das Gesuch um Gewährung der unentgeltlichen Prozessführung und der unentgeltlichen Rechtsverbeiständung wird abgewiesen.",
         "Die Verfahrenskosten von Fr. 750.- werden dem Beschwerdeführer auferlegt. Dieser Betrag ist innert 30 Tagen ab Versand des Urteils zugunsten der Gerichtskasse zu überweisen.",
-        "Dieses Urteil geht an den Beschwerdeführer, das SEM und die kantonale Migrationsbehörde\nDer Einzelrichter:\nDer Gerichtsschreiber:\nGregor Chatton\nMatthew Pydar\nVersand:"
+        "Dieses Urteil geht an den Beschwerdeführer, das SEM und die kantonale Migrationsbehörde"
       ],
       "zitierteNormen": [
         "Art. 105 ASYLG",
@@ -159,10 +191,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bvger.weblaw.ch/cache?id=9e5e3779-ed71-41f5-9b74-980a1b235daa&guiLanguage=de",
-      "abgerufen": "2026-06-27",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "9296e44902cc5730781e2b7d75b7263abb621613d83b63c34e46fe793cc32848",
-      "sha": "30f7185751924aceb2ea971590c04b5cd2c5390511169e41330285afdf769095",
-      "ecli": "ECLI:CH:BVGER:2026:F-4109.2026"
+      "sha": "10dbda924566c07271f502605f508e65c0aae8db3902a243d0d7db962b741d8e",
+      "ecli": "ECLI:CH:BVGER:2026:F-4109.2026",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

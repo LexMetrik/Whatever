@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-25",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "kanton/BE/be_verwaltungsgericht/2002026656",
@@ -21,31 +21,72 @@
       "regesteAmtlich": false,
       "abschnitte": [
         {
+          "typ": "erwaegung",
+          "bloecke": [
+            {
+              "marke": null,
+              "text": "Der Einzelrichter zieht in Erwägung:"
+            },
+            {
+              "marke": null,
+              "text": " Mit Klage vom 27. August 2026 beantragen die A.________ AG (Klägerin 1) und C.________ (Klägerin 2), die Helsana Zusatzversicherungen AG habe der Klägerin 1 Krankentaggelder von Fr. 4'777.30 nebst Zins zu 5 % seit 7. Februar 2025 und der Klägerin 2 Krankentaggelder von Fr. 10'221.20 nebst Zins zu 5 % seit 15. April 2025 zu bezahlen."
+            },
+            {
+              "marke": null,
+              "text": " Das Verwaltungsgericht ist zuständig zur Beurteilung von Beschwerden gegen Verfügungen und Entscheide, die sich auf öffentliches Recht, insbesondere aus dem Bereich des Sozialversicherungsrechts, stützen (Art. 56 ff. des Bundesgesetzes vom 6. Oktober 2000 über den Allgemeinen Teil des Sozialversicherungsrechts [ATSG; SR 830.1] i.V.m. Art. 74 ff. des kantonalen Gesetzes vom 23. Mai 1989 über die Verwaltungsrechtspflege [VRPG; BSG 155.21] und Art. 54 Abs. 1 des kantonalen Gesetzes vom 11. Juni 2009 über die Organisation der Gerichtsbehörden und der Staatsanwaltschaft [GSOG; BSG 161.1])."
+            },
+            {
+              "marke": null,
+              "text": " Die von den Klägerinnen geltend gemachte Forderung bezieht sich auf eine Kollektiv-Krankentaggeldversicherung der Beklagten nach den Bestimmungen des Bundesgesetzes vom 2. April 1908 über den Versicherungsvertrag (Versicherungsvertragsgesetz, VVG; SR 221.229.1). In der Folge liegt kein anfechtbarer Einspracheentscheid eines Krankenversicherers vor und fehlt es mithin an einem tauglichen Anfechtungsobjekt im Sinne von Art. 56 ATSG. Auf die Eingabe vom 27. August 2026 ist daher nicht einzutreten."
+            },
+            {
+              "marke": null,
+              "text": " Eine aus dem VVG herrührende Streitigkeit ist zivilrechtlicher Natur. Der Kanton Bern hat von der Möglichkeit gemäss Art. 7 der Schweizerischen Zivilprozessordnung vom 19. Dezember 2008 (Zivilprozessordnung, ZPO; SR 272) keinen Gebrauch gemacht und für die Behandlung von Streitigkeiten aus Zusatzversicherungen zur sozialen Krankenversicherung die Zivilgerichtsbarkeit für zuständig erklärt (vgl. Art. 37 Abs. 1 des kantonalen Gesetzes vom 6. Juni 2000 betreffend die Einführung der Bundesgesetze über die Kranken-, die Unfall- und die Militärversicherung [EG KUMV; BSG 842.11]). Das Verwaltungsgericht ist einzig zur Beurteilung von Streitigkeiten aus der obligatorischen Krankenpflegeversicherung sowie der freiwilligen Taggeldversicherung gemäss dem Bundesgesetz vom 18. März 1994 über die Krankenversicherung (KVG; SR 832.10) zuständig. Damit entfällt auch die sachliche Zuständigkeit des angerufenen Gerichts. Den Klägerinnen bleibt es unbenommen, in gleicher Sache den zivilprozessualen Rechtsweg zu beschreiten (betreffend Rechtshängigkeit vgl. Art. 63 ZPO)."
+            },
+            {
+              "marke": null,
+              "text": " Bei dieser Ausgangslage erübrigt sich die Durchführung eines Schriftenwechsels."
+            },
+            {
+              "marke": null,
+              "text": " Für diesen kostenlosen Entscheid ist der Einzelrichter zuständig (Art. 57 Abs. 1 GSOG). Parteientschädigungen sind nicht zuzusprechen."
+            }
+          ]
+        },
+        {
           "typ": "dispositiv",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Demnach entscheidet der Einzelrichter:"
+            },
             {
               "marke": "1.",
               "text": "Auf die Klage vom 27. August 2026 wird nicht eingetreten."
             },
             {
               "marke": "2.",
-              "text": "Es werden weder Verfahrenskosten erhoben noch werden Parteien- tschädigungen zugesprochen."
+              "text": "Es werden weder Verfahrenskosten erhoben noch werden Parteientschädigungen zugesprochen."
             },
             {
               "marke": "3.",
-              "text": "Zu eröffnen (R): - Rechtsanwältin B.________ z.H. der Klägerin 1 - Rechtsanwalt D.________ z.H. der Klägerin 2 - Helsana Zusatzversicherungen AG - Bundesamt für Gesundheit Der Einzelrichter: Die Gerichtsschreiberin: Urteil des Verwaltungsgerichts des Kantons Bern vom 31. August 2026, KV 200 2026 656 - 4 - Rechtsmittelbelehrung Gegen dieses Urteil kann innert 30 Tagen seit Zustellung der schriftlichen Begrün- dung beim Bundesgericht, Schweizerhofquai 6, 6004"
+              "text": "Zu eröffnen (R): - Rechtsanwältin B.________ z.H. der Klägerin 1 - Rechtsanwalt D.________ z.H. der Klägerin 2 - Helsana Zusatzversicherungen AG - Bundesamt für Gesundheit"
             },
             {
               "marke": null,
-              "text": "Luzern, Beschwerde in öf- fentlich-rechtlichen Angelegenheiten gemäss Art. 39 ff., 82 ff. und 90 ff. des Bun- desgesetzes vom 17. Juni 2005 über das Bundesgericht (BGG; SR 173.110) ge- führt werden."
+              "text": "Der Einzelrichter: Die Gerichtsschreiberin:"
+            },
+            {
+              "marke": null,
+              "text": "Rechtsmittelbelehrung Gegen dieses Urteil kann innert 30 Tagen seit Zustellung der schriftlichen Begründung beim Bundesgericht, Schweizerhofquai 6, 6004 Luzern, Beschwerde in öffentlich-rechtlichen Angelegenheiten gemäss Art. 39 ff., 82 ff. und 90 ff. des Bundesgesetzes vom 17. Juni 2005 über das Bundesgericht (BGG; SR 173.110) geführt werden."
             }
           ]
         }
       ],
       "dispositivOrders": [
         "Auf die Klage vom 27. August 2026 wird nicht eingetreten.",
-        "Es werden weder Verfahrenskosten erhoben noch werden Parteien-\ntschädigungen zugesprochen.",
-        "Zu eröffnen (R):\n-\nRechtsanwältin B.________ z.H. der Klägerin 1\n-\nRechtsanwalt D.________ z.H. der Klägerin 2\n-\nHelsana Zusatzversicherungen AG\n-\nBundesamt für Gesundheit\nDer Einzelrichter:\nDie Gerichtsschreiberin:\n\nUrteil des Verwaltungsgerichts des Kantons Bern vom 31. August 2026, KV 200 2026 656\n- 4 -\nRechtsmittelbelehrung\nGegen dieses Urteil kann innert 30 Tagen seit Zustellung der schriftlichen Begrün-\ndung beim Bundesgericht, Schweizerhofquai 6, 6004 Luzern, Beschwerde in öf-\nfentlich-rechtlichen Angelegenheiten gemäss Art. 39 ff., 82 ff. und 90 ff. des Bun-\ndesgesetzes vom 17. Juni 2005 über das Bundesgericht (BGG; SR 173.110) ge-\nführt werden."
+        "Es werden weder Verfahrenskosten erhoben noch werden Parteientschädigungen zugesprochen.",
+        "Zu eröffnen (R): - Rechtsanwältin B.________ z.H. der Klägerin 1 - Rechtsanwalt D.________ z.H. der Klägerin 2 - Helsana Zusatzversicherungen AG - Bundesamt für Gesundheit"
       ],
       "zitierteNormen": [
         "Art. 56 ATSG",
@@ -61,10 +102,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2026_656_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2bfb58a087c909af8828e98224f7f76fe2d9bcb307a4aee03942e8f05dee0f89ff5a9ba5c195ac2ba47413a47630dde11?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2bfb58a087c909af8828e98224f7f76fe2d9bcb307a4aee03942e8f05dee0f89ff5a9ba5c195ac2ba47413a47630dde11&pathIsEncrypted=1&dossiernummer=200_2026_656",
-      "abgerufen": "2026-09-25",
-      "fassungsToken": "4b3fe91af69f47c66aa5d9d663664a611f8295ca8defd02eca4025c8bd179d11",
-      "sha": "9105c06798aa4343a745d10c8cc2df7055dd0027889c700c4124a4c12abf2227",
-      "ecli": "ECLI:CH:BEV:2026:200.2026.656"
+      "abgerufen": "2026-12-26",
+      "fassungsToken": "c62f862b43c71cfb5856fe90285eeaee0bff911a0c67db74f21147de6e8762d0",
+      "sha": "a7a9154b1aa56f9c5683360d19254e3979f877bf24e5b55560eb6c88cf7652dc",
+      "ecli": "ECLI:CH:BEV:2026:200.2026.656",
+      "gliederung": "ungegliedert"
     }
   ]
 }

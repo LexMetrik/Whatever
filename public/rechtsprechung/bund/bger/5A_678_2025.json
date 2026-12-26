@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/5A_678_2025",
@@ -80,6 +80,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Auf die Beschwerde wird nicht eingetreten."
             },
@@ -97,7 +101,23 @@
             },
             {
               "marke": null,
-              "text": "Lausanne, 11. Juni 2026\n\nIm Namen der II. zivilrechtlichen Abteilung\n\ndes Schweizerischen Bundesgerichts\n\nDer Präsident: Bovey\n\nDer Gerichtsschreiber: Buss"
+              "text": "Lausanne, 11. Juni 2026"
+            },
+            {
+              "marke": null,
+              "text": "Im Namen der II. zivilrechtlichen Abteilung"
+            },
+            {
+              "marke": null,
+              "text": "des Schweizerischen Bundesgerichts"
+            },
+            {
+              "marke": null,
+              "text": "Der Präsident: Bovey"
+            },
+            {
+              "marke": null,
+              "text": "Der Gerichtsschreiber: Buss"
             }
           ]
         }
@@ -136,10 +156,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://11-06-2026-5A_678-2025&lang=de&type=show_document",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "f0b7b9d93c25e5996e2bd10a8eda0be12cc4ea390d73331ac0b6499787bfbbda",
-      "sha": "09e5e0c9d16ef52d81cc5bd71ba977ac3e85c08a31cbea3fdefbf59992c68643",
-      "ecli": "ECLI:CH:BGER:2026:5A_678.2025"
+      "sha": "86c773857e28e7a7ebfe107b708c17ab04fde8c3af38621bc0790038f6e61ea9",
+      "ecli": "ECLI:CH:BGER:2026:5A_678.2025",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

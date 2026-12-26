@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/2D_26_2010",
@@ -62,6 +62,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt der Präsident:"
+            },
+            {
               "marke": "1.",
               "text": "Auf die Beschwerde wird nicht eingetreten."
             },
@@ -75,7 +79,11 @@
             },
             {
               "marke": null,
-              "text": "Luzern, Verwaltungsrechtliche Abteilung, schriftlich mitgeteilt. Lausanne, 13. Mai 2010 Im Namen der II. öffentlich-rechtlichen Abteilung des Schweizerischen Bundesgerichts Der Präsident: Der Gerichtsschreiber: Zünd Feller"
+              "text": "Luzern, Verwaltungsrechtliche Abteilung, schriftlich mitgeteilt."
+            },
+            {
+              "marke": null,
+              "text": "Lausanne, 13. Mai 2010 Im Namen der II. öffentlich-rechtlichen Abteilung des Schweizerischen Bundesgerichts Der Präsident: Der Gerichtsschreiber: Zünd Feller"
             }
           ]
         }
@@ -83,7 +91,7 @@
       "dispositivOrders": [
         "Auf die Beschwerde wird nicht eingetreten.",
         "Die Gerichtskosten von Fr. 1'000.-- werden dem Beschwerdeführer auferlegt.",
-        "Dieses Urteil wird den Verfahrensbeteiligten und dem Verwaltungsgericht des Kantons Luzern, Verwaltungsrechtliche Abteilung, schriftlich mitgeteilt."
+        "Dieses Urteil wird den Verfahrensbeteiligten und dem Verwaltungsgericht des Kantons"
       ],
       "zitierteNormen": [
         "Art. 108 Abs. 1 BGG",
@@ -105,10 +113,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=highlight_simple_query&page=30&from_date=09.05.2010&to_date=28.05.2010&sort=relevance&insertion_date=&top_subcollection_aza=all&query_words=&rank=291&azaclir=aza&highlight_docid=aza%3A%2F%2F13-05-2010-2D_26-2010&number_of_ranks=371",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "c9de3f9a866c1e4264356e6095be192b66315e315d8ff8ed4779062d2e5dc247",
-      "sha": "e0a3fdbb9de7ddd4f68f5302d263670bed8b1d7c25b0be900c680e0d13a2b7c9",
-      "ecli": "ECLI:CH:BGER:2010:2D_26.2010"
+      "sha": "ec28cf6221698a73c6c236691f0fe05b9695f061d640959da5cd72e3fb296278",
+      "ecli": "ECLI:CH:BGER:2010:2D_26.2010",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

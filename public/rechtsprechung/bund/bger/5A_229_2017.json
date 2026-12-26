@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/5A_229_2017",
@@ -133,6 +133,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird abgewiesen."
             },
@@ -177,10 +181,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=highlight_simple_query&page=1&from_date=13.11.2017&to_date=13.11.2017&sort=relevance&insertion_date=&top_subcollection_aza=all&query_words=&rank=3&azaclir=aza&highlight_docid=aza%3A%2F%2F13-11-2017-5A_229-2017&number_of_ranks=35",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "1d86d2e4a9d4837278f374e8749dab9b11057bf8e540454119758a1e6d3e8da7",
-      "sha": "467c708d20e5058ef7febca7766aa4e6091643f4eb861ce5ecf2eb8498bb128f",
-      "ecli": "ECLI:CH:BGER:2017:5A_229.2017"
+      "sha": "0c2851d2355a96ddfd1d38f6b1dd2ac8c5a7f1584fe35a98c4f0ef4950feaf89",
+      "ecli": "ECLI:CH:BGER:2017:5A_229.2017",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/2C_246_2022",
@@ -148,6 +148,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird abgewiesen, soweit darauf eingetreten wird."
             },
@@ -191,10 +195,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=highlight_simple_query&page=4&from_date=29.01.2023&to_date=01.02.2023&sort=relevance&insertion_date=&top_subcollection_aza=all&query_words=&rank=40&azaclir=aza&highlight_docid=aza%3A%2F%2F31-01-2023-2C_246-2022&number_of_ranks=78",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "41e0df7f99e6104d5046d9dcb45da7ec9151803afaade4325bca4f64eef242f1",
-      "sha": "ba51008d939cf452d25b588192873a2293825094ffca496ce07ef20bc7c8ffec",
-      "ecli": "ECLI:CH:BGER:2023:2C_246.2022"
+      "sha": "3b7d2e8bbd9b0f18cbf221050e6a480e866f5189c347862b3a0e590e69080838",
+      "ecli": "ECLI:CH:BGER:2023:2C_246.2022",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

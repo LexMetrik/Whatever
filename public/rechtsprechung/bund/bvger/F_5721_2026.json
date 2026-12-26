@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-25",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bvger/F_5721_2026",
@@ -30,7 +30,7 @@
       "abschnitte": [
         {
           "typ": "sachverhalt",
-          "vollstaendig": false,
+          "vollstaendig": true,
           "bloecke": [
             {
               "marke": "A.",
@@ -45,13 +45,92 @@
             {
               "marke": "A.b",
               "tiefe": 2,
-              "text": "Mit Verfügungen vom 30. Juli 2025 verhängte die Vorinstanz gegenüber dem Beschwerdeführer 1 und der Beschwerdeführerin 2 jeweils ein dreijähriges Einreiseverbot (gültig ab 7. August 2025 bis 6. August 2028) für das Gebiet der Schweiz und des Fürstentums Liechtenstein und ordnete die Ausschreibung zur Einreiseverweigerung im Schengener Informationssystem (SIS) an, weil sie illegal in die Schweiz ein"
+              "text": "Mit Verfügungen vom 30. Juli 2025 verhängte die Vorinstanz gegenüber dem Beschwerdeführer 1 und der Beschwerdeführerin 2 jeweils ein dreijähriges Einreiseverbot (gültig ab 7. August 2025 bis 6. August 2028) für das Gebiet der Schweiz und des Fürstentums Liechtenstein und ordnete die Ausschreibung zur Einreiseverweigerung im Schengener Informationssystem (SIS) an, weil sie illegal in die Schweiz eingereist und nach erfolgter Wegweisung nicht innerhalb der angesetzten Frist ausgereist waren. Die Verfügungen sind jeweils in Rechtskraft erwachsen."
+            },
+            {
+              "marke": "A.c",
+              "tiefe": 2,
+              "text": "Die Beschwerdeführenden verweigerten am 7. August 2025 zum ersten und am 4. September 2025 zum zweiten Mal die Teilnahme an einem organisierten Rückkehrflug."
+            },
+            {
+              "marke": "A.d",
+              "tiefe": 2,
+              "text": "Die Beschwerdeführenden reichten am 17. September 2025 ein erstes Wiedererwägungsgesuch ein, worauf die Vorinstanz mit Verfügung vom 9. Oktober 2025 mangels Leistung eines Kostenvorschusses nicht eintrat."
+            },
+            {
+              "marke": "A.e",
+              "tiefe": 2,
+              "text": "Mit Schreiben vom 14. November 2025 ersuchten die Beschwerdeführenden sinngemäss erneut um Wiedererwägung des ablehnenden Asylentscheides. Die Vorinstanz wies das Gesuch mit Verfügung vom 19. Januar 2026 ab."
+            },
+            {
+              "marke": "A.f",
+              "tiefe": 2,
+              "text": "Am 23. Februar 2026 reichten die Beschwerdeführenden ein drittes Wiedererwägungsgesuch ein. Die Vorinstanz wies dieses mit Verfügung vom 25. Februar 2026 ab."
+            },
+            {
+              "marke": "A.g",
+              "tiefe": 2,
+              "text": "Am 24. Februar 2026 wurden die Beschwerdeführenden nach Rumänien überstellt. Sie reisten in Folge am 4. März 2026 erneut in die Schweiz ein."
+            },
+            {
+              "marke": "A.h",
+              "tiefe": 2,
+              "text": "Die Beschwerdeführenden erhoben am 31. März 2026 Beschwerde gegen die Verfügung der Vorinstanz vom 25. Februar 2026. Mit Urteil F-2320/2026 vom 2. September 2026 trat das Bundesverwaltungsgericht mangels Leistung eines Kostenvorschusses auf die Beschwerde nicht ein."
+            },
+            {
+              "marke": "B.",
+              "tiefe": 1,
+              "text": ""
+            },
+            {
+              "marke": "B.a",
+              "tiefe": 2,
+              "text": "Das Migrationsamt des Kantons D._______ teilte dem SEM am 1. Juli 2026 mit, dass sich die Beschwerdeführenden ohne Aufenthaltsregelung in der Schweiz aufhielten. Gleichzeitig wurde das SEM aufgefordert, die Durchführung eines Zuständigkeitsverfahrens gestützt auf die AMM-VO zu prüfen."
+            },
+            {
+              "marke": "B.b",
+              "tiefe": 2,
+              "text": "Im Rahmen der Befragungen vom 29. Juni 2026 und 20. Juli 2026 wurde den Beschwerdeführenden das rechtliche Gehör zur Zuständigkeit Rumäniens zur Durchführung ihres Asyl- und Wegweisungsverfahrens gemäss AMM-VO sowie zur Wegweisung nach Rumänien gemäss Art. 64a Abs. 1 AIG gewährt."
+            },
+            {
+              "marke": "B.c",
+              "tiefe": 2,
+              "text": "Das SEM übermittelte Rumänien am 6. Juli 2026 eine Wiederaufnahmemitteilung gemäss Art. 41 Abs. 1 AMM-VO, wobei Rumänien den Eingang der Mitteilung am 17. Juli 2026 gemäss Art. 41 Abs. 3 AMM-VO bestätigte."
+            },
+            {
+              "marke": "B.d",
+              "tiefe": 2,
+              "text": "Mit Verfügung vom 5. August 2026 (eröffnet 13. August 2026) wies die Vorinstanz die Beschwerdeführenden in den zuständigen Mitgliedstaat Rumänien weg und forderte sie unter Androhung von Zwangsmitteln im Unterlassungsfall auf, die Schweiz spätestens am Tag nach Ablauf der Beschwerdefrist zu verlassen. Mit dem Vollzug der Wegweisung beauftragte die Vorinstanz den Kanton D._______. Gleichzeitig stellte fest, dass eine allfällige Beschwerde gegen diese Verfügung keine aufschiebende Wirkung habe."
+            },
+            {
+              "marke": "C.",
+              "tiefe": 1,
+              "text": ""
+            },
+            {
+              "marke": "C.a",
+              "tiefe": 2,
+              "text": "Gegen die vorinstanzliche Wegweisungsverfügung erhoben die Beschwerdeführenden am 18. August 2026 Beschwerde beim Bundesverwaltungsgericht und beantragten die Aufhebung der Wegweisungsverfügung (Rechtsbegehren 1). Es sei festzustellen, dass ihre erneute Überstellung nach Rumänien unzulässig sei und nicht vollzogen werden dürfe (Rechtsbegehren 2). Das SEM sei anzuweisen, von der Ermessensklausel Gebrauch zu machen, die Zuständigkeit für die Prüfung ihrer Asylgesuche zu übernehmen und auf die Asylgesuche einzutreten (Rechtsbegehren 3). Eventualiter sei das SEM anzuweisen, vor einer allfälligen Überstellung nach Rumänien individuelle und ausreichende Zusicherungen der rumänischen Behörden einzuholen, wonach ihnen eine ihrer besonderen Schutzbedürftigkeit und dem Kindeswohl entsprechende Unterbringung sowie der tatsächliche Zugang zur erforderlichen medizinischen und psychiatrischen Versorgung gewährleistet würden (Rechtsbegehren 4). In verfahrensrechtlicher Hinsicht beantragten sie, auf die Erhebung eines Kostenvorschusses sei zu verzichten und ihnen sei die unentgeltliche Prozessführung zu gewähren (Rechtsbegehren 5). Des Weiteren sei der Beschwerde die aufschiebende Wirkung zu gewähren und der Vollzug der Wegweisung nach Rumänien sei für die Dauer des Beschwerdeverfahrens auszusetzen (Rechtsbegehren 6). Dies unter Kosten- und Entschädigungsfolgen zulasten der Vorinstanz (Rechtsbegehren 7)."
+            },
+            {
+              "marke": "C.b",
+              "tiefe": 2,
+              "text": "Am 19. August 2026 setzte der Instruktionsrichter den Vollzug der Überstellung gestützt auf Art. 56 VwVG einstweilen aus."
+            },
+            {
+              "marke": "C.c",
+              "tiefe": 2,
+              "text": "Seit dem 28. August 2026 sind mehrere Unterstützungsschreiben zugunsten der Beschwerdeführenden bei Gericht eingegangen."
             }
           ]
         },
         {
           "typ": "erwaegung",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Das Bundesverwaltungsgericht zieht in Erwägung:"
+            },
             {
               "marke": "E. 1.1",
               "tiefe": 2,
@@ -189,14 +268,24 @@
           "bloecke": [
             {
               "marke": null,
-              "text": "1.Die Beschwerde wird abgewiesen, soweit darauf eingetreten wird. 2. Das Gesuch um Gewährung der unentgeltlichen Prozessführung wird abgewiesen. 3.Die Verfahrenskosten von Fr. 1'000.- werden den Beschwerdeführenden auferlegt. Dieser Betrag ist innert 30 Tagen ab Versand des Urteils zugunsten der Gerichtskasse zu überweisen. 4.Dieses Urteil geht an die Beschwerdeführenden, das SEM und die kantonale Migrationsbehörde. Der vorsitzende Richter: Die Gerichtsschreiberin: Yannick Antoniazza-Hafner Sandra Hutter Versand:"
+              "text": "Demnach erkennt das Bundesverwaltungsgericht:"
+            },
+            {
+              "marke": null,
+              "text": "1.Die Beschwerde wird abgewiesen, soweit darauf eingetreten wird."
+            },
+            {
+              "marke": null,
+              "text": "2. Das Gesuch um Gewährung der unentgeltlichen Prozessführung wird abgewiesen. 3.Die Verfahrenskosten von Fr. 1'000.- werden den Beschwerdeführenden auferlegt. Dieser Betrag ist innert 30 Tagen ab Versand des Urteils zugunsten der Gerichtskasse zu überweisen. 4.Dieses Urteil geht an die Beschwerdeführenden, das SEM und die kantonale Migrationsbehörde."
+            },
+            {
+              "marke": null,
+              "text": "Der vorsitzende Richter: Die Gerichtsschreiberin: Yannick Antoniazza-Hafner Sandra Hutter Versand:"
             }
           ]
         }
       ],
-      "dispositivOrders": [
-        "Das Gesuch um Gewährung der unentgeltlichen Prozessführung wird abgewiesen.\n3.Die Verfahrenskosten von Fr. 1'000.- werden den Beschwerdeführenden auferlegt. Dieser Betrag ist innert 30 Tagen ab Versand des Urteils zugunsten der Gerichtskasse zu überweisen.\n4.Dieses Urteil geht an die Beschwerdeführenden, das SEM und die kantonale Migrationsbehörde.\nDer vorsitzende Richter:\nDie Gerichtsschreiberin:\nYannick Antoniazza-Hafner\nSandra Hutter\nVersand:"
-      ],
+      "dispositivOrders": [],
       "zitierteNormen": [
         "Art. 111c Abs. 1 ASYLG",
         "Art. 111c Abs. 2 ASYLG",
@@ -233,10 +322,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://bvger.weblaw.ch/cache?id=3358f29e-b39f-4bbd-a486-962a67138b98&guiLanguage=de",
-      "abgerufen": "2026-09-25",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "27831f0f278c04d8d47febdb52d591bff9a9d6c998b67fcd4f3a9f73f033733d",
-      "sha": "071088066039ba940db58eb01eb63a6f4a011bb0b3674135976e01fc25c95701",
-      "ecli": "ECLI:CH:BVGER:2026:F-5721.2026"
+      "sha": "213e327cd91c32d00fd7732eb213e9490e8ac0b1b35e8977f684797dabaec4af",
+      "ecli": "ECLI:CH:BVGER:2026:F-5721.2026",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

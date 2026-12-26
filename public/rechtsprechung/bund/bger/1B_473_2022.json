@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/1B_473_2022",
@@ -108,6 +108,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird gutgeheissen. Der Entscheid des Zwangsmassnahmengerichts des Kantons Basel-Landschaft vom 22. September 2022 wird aufgehoben und die Sache zur Neubeurteilung im Sinne der Erwägungen an die Vorinstanz zurückgewiesen."
             },
@@ -155,10 +159,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=highlight_simple_query&page=6&from_date=11.04.2023&to_date=14.04.2023&sort=relevance&insertion_date=&top_subcollection_aza=all&query_words=&rank=54&azaclir=aza&highlight_docid=aza%3A%2F%2F12-04-2023-1B_473-2022&number_of_ranks=91",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "0458a0199ab7e555128d3a942eeceea691173cabfd82b2598e4e026732751fde",
-      "sha": "1327c67d8fe31e7437d137cafe6cfb17e686dc8428093a83ddc1fb9f2a15ce6b",
-      "ecli": "ECLI:CH:BGER:2023:1B_473.2022"
+      "sha": "0081aa44ec524685dd9ee9f78f0064ce9a5bf773204a790eb798379c8d98ff7c",
+      "ecli": "ECLI:CH:BGER:2023:1B_473.2022",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

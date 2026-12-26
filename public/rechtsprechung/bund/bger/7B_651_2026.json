@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/7B_651_2026",
@@ -7,7 +7,7 @@
       "gerichtName": "Bundesgericht",
       "gerichtstyp": "bundesgericht",
       "kanton": "CH",
-      "abteilung": "I. Strafrechtliche Abteilung",
+      "abteilung": "II. Strafrechtliche Abteilung",
       "nummer": "7B_651/2026",
       "bgeReferenz": null,
       "zitierung": "BGer 7B_651/2026 vom 16. Juni 2026",
@@ -115,6 +115,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Die Beschwerde wird gutgeheissen. Die Verfügung der Verfahrensleitung des Obergerichts des Kantons Aargau vom 4. Mai 2026 wird aufgehoben, soweit darin das Haftentlassungsgesuch abgewiesen und dem Beschwerdeführer Kosten auferlegt werden."
             },
@@ -136,7 +140,23 @@
             },
             {
               "marke": null,
-              "text": "Lausanne, 16. Juni 2026\n\nIm Namen der II. strafrechtlichen Abteilung\n\ndes Schweizerischen Bundesgerichts\n\nDer Präsident: Abrecht\n\nDer Gerichtsschreiber: Lenz"
+              "text": "Lausanne, 16. Juni 2026"
+            },
+            {
+              "marke": null,
+              "text": "Im Namen der II. strafrechtlichen Abteilung"
+            },
+            {
+              "marke": null,
+              "text": "des Schweizerischen Bundesgerichts"
+            },
+            {
+              "marke": null,
+              "text": "Der Präsident: Abrecht"
+            },
+            {
+              "marke": null,
+              "text": "Der Gerichtsschreiber: Lenz"
             }
           ]
         }
@@ -183,10 +203,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://16-06-2026-7B_651-2026&lang=de&type=show_document",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "55000e1f1ea0f8a7a5712f7c4d64b5f729314812938a93350ec01cbca2bebf6b",
-      "sha": "a4118758b0c46d8131916db9416de1d0a2ca2711c5f47163ed20e3166ad315e9",
-      "ecli": "ECLI:CH:BGER:2026:7B_651.2026"
+      "sha": "b810ebcc0c9bda1e8480fd98ce16aebb3f527f87c4771f9c3e124dc2025d7587",
+      "ecli": "ECLI:CH:BGER:2026:7B_651.2026",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

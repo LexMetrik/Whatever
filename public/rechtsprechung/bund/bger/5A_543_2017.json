@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/5A_543_2017",
@@ -75,7 +75,7 @@
             {
               "marke": "E. 2.2",
               "tiefe": 2,
-              "text": "Gemäss Art. 72 Abs. 1 SchKG geschieht die Zustellung des Zahlungsbefehls durch den Betreibungsbeamten, einen Angestellten des Amtes oder die Post. Im Anfechtungsfall trägt in erster Linie das Betreibungsamt die Beweislast für die ordnungsgemässe Zustellung von Betreibungsurkunden. Dazu dient namentlich die gemäss Art. 72 Abs. 2 SchKG vorgeschriebene Bescheinigung des Überbringers, an welchem Tag und an wen die Zustellung erfolgt ist. Die Bescheinigung auf dem Zahlungsbefehl fällt dabei in den Anwendungsbereich von Art. 8 Abs. 2 SchKG und stellt rechtlich eine öffentliche Urkunde im Sinne von Art. 9 ZGB dar (vgl. BGE 120 III 117 E. 2 S. 118; 117 III 10 E. 5c S. 13; Urteile 5A_487/2009 vom 12. Oktober 2009 E. 3.1; 5A_29/2009 vom 18. März 2009 E. 4; AMONN/WALTHER, Grundriss des Schuldbetreibungs- und Konkursrechts, 9. Aufl. 2013, § 4 Rz. 13). Als solche kommt ihr - formell korrektes Zustandekommen vorausgesetzt (vgl. dazu ROGER GRONER, Beweisrecht, Beweise und Beweisverfahren im Zivil- und Strafrecht, 2011, S. 207 mit Hinweis auf BGE 120 III 117) - solange volle Beweiskraft zu, als der Nachweis ihrer inhaltlichen Unrichtigkeit nicht erbracht werden kann (BGE 84 III 13 S. 15; 26 I 239 S. 240; AMONN/WALTHER, a.a.O.). Insofern statuiert das Gesetz eine Vermutung, welche nur durch den Beweis des Gegenteils im Sinne eines Hauptbeweises umgestossen werden kann (Art. 8 Abs. 2 SchKG und Art. 9 Abs. 1 ZGB; DENISE WEINGART, in: Kommentar zum Bundesgesetz über Schuldbetreibung und Konkurs, Kren Kostkiewicz/Vock [Hrsg.], 4. Aufl. 2017, N. 18 zu Art. 8 SchKG). Dieser Nachweis ist an keine besondere Form gebunden und kann somit mit sämtlichen Beweismitteln geführt werden (vgl. Art. 9 Abs. 2 ZGB). Es gilt der Grundsatz der freien Beweiswürdigung (vgl. zum Ganzen Urteil 5A_418/2017 vom 31. Januar 2018 E. 3.2 mit Hinweisen)."
+              "text": "Gemäss Art. 72 Abs. 1 SchKG geschieht die Zustellung des Zahlungsbefehls durch den Betreibungsbeamten, einen Angestellten des Amtes oder die Post. Im Anfechtungsfall trägt in erster Linie das Betreibungsamt die Beweislast für die ordnungsgemässe Zustellung von Betreibungsurkunden. Dazu dient namentlich die gemäss Art. 72 Abs. 2 SchKG vorgeschriebene Bescheinigung des Überbringers, an welchem Tag und an wen die Zustellung erfolgt ist. Die Bescheinigung auf dem Zahlungsbefehl fällt dabei in den Anwendungsbereich von Art. 8 Abs. 2 SchKG und stellt rechtlich eine öffentliche Urkunde im Sinne von Art. 9 ZGB dar (vgl. BGE 120 III 117 E. 2 S. 118; 117 III 10 E. 5c S. 13; Urteile 5A_487/2009 vom 12. Oktober 2009 E. 3.1; 5A_29/2009 vom 18. März 2009 E. 4; AMONN/WALTHER, Grundriss des Schuldbetreibungs- und Konkursrechts, 9. Aufl. 2013, § 4 Rz. 13). Als solche kommt ihr - formell korrektes Zustandekommen vorausgesetzt (vgl. dazu ROGER GRONER, Beweisrecht, Beweise und Beweisverfahren im Zivil- und Strafrecht, 2011, S. 207 mit Hinweis auf BGE 120 III 117) - solange volle Beweiskraft zu, als der Nachweis ihrer inhaltlichen Unrichtigkeit nicht erbracht werden kann (BGE 84 III 13 S. 15;\n\n26 I 239 S. 240; AMONN/WALTHER, a.a.O.). Insofern statuiert das Gesetz eine Vermutung, welche nur durch den Beweis des Gegenteils im Sinne eines Hauptbeweises umgestossen werden kann (Art. 8 Abs. 2 SchKG und Art. 9 Abs. 1 ZGB; DENISE WEINGART, in: Kommentar zum Bundesgesetz über Schuldbetreibung und Konkurs, Kren Kostkiewicz/Vock [Hrsg.], 4. Aufl. 2017, N. 18 zu Art. 8 SchKG). Dieser Nachweis ist an keine besondere Form gebunden und kann somit mit sämtlichen Beweismitteln geführt werden (vgl. Art. 9 Abs. 2 ZGB). Es gilt der Grundsatz der freien Beweiswürdigung (vgl. zum Ganzen Urteil 5A_418/2017 vom 31. Januar 2018 E. 3.2 mit Hinweisen)."
             },
             {
               "marke": "E. 2.3",
@@ -97,6 +97,10 @@
         {
           "typ": "dispositiv",
           "bloecke": [
+            {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
             {
               "marke": "1.",
               "text": "Die Beschwerde wird abgewiesen, soweit darauf einzutreten ist."
@@ -146,10 +150,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=highlight_simple_query&page=2&from_date=06.02.2018&to_date=06.02.2018&sort=relevance&insertion_date=&top_subcollection_aza=all&query_words=&rank=15&azaclir=aza&highlight_docid=aza%3A%2F%2F06-02-2018-5A_543-2017&number_of_ranks=34",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "9cd0678d5f8a8e48612ec4cf3dcde1e4de344fb702bf862839feded9f1d0c6d4",
-      "sha": "7427dee9133a38367aa26dea5f59c6abc95eefe5c2a7b58ab700618e4834d0bc",
-      "ecli": "ECLI:CH:BGER:2018:5A_543.2017"
+      "sha": "5fa57d57038a858448911ab4e2545f9a3d5099e6aed27079c9cf284c4f0ffe62",
+      "ecli": "ECLI:CH:BGER:2018:5A_543.2017",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

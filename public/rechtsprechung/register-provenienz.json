@@ -1,20 +1,224 @@
 {
-  "erzeugt": "2026-10-04",
+  "erzeugt": "2026-12-26",
   "eintraege": {
+    "bvger_F_7864_2026": {
+      "fassungsToken": "a6f3b03eeaca307db9c1737585c74fb6f3238a1ae146a003dc094dad4f28ab92"
+    },
+    "gr_gerichte_ZR12026165": {
+      "fassungsToken": "c464b9a5c69cc27a46b7c13dd7891bd0402e2fd2969acc05185ae1fb5ac38d8a"
+    },
+    "gr_gerichte_ZR12026170": {
+      "fassungsToken": "2808205ced39d822bfeaf17eb9379656b23c8354814644b249ad1d86e3b47e38"
+    },
+    "bvger_E_5313_2022": {
+      "fassungsToken": "f17673bb2e389d6e476c890f2f41c81b0896faecc8adfbd6f062a4d200b371bc"
+    },
+    "bvger_E_6442_2026": {
+      "fassungsToken": "4d9a55b0c2ff60ef1fe83ee673cf631e2b7b9a5cbc30e448da3f31ecfbb0f2de"
+    },
+    "bvger_A_3356_2026": {
+      "fassungsToken": "19d6a47ec2d013fb6a50b62554cd34789e7e12490e172c0056c1cf7e92aa37c1"
+    },
+    "bvger_A_3811_2026": {
+      "fassungsToken": "5e63e7863d0a7227218dcf4c6da0424230c9c409b22779a46761ebe5542836cc"
+    },
+    "gr_gerichte_ZR12026142": {
+      "fassungsToken": "e5c2614fa69f3bde12b0ad197180ce2cf0aa76aaebebf35a371be0d7ac344a97"
+    },
+    "gr_gerichte_SV1202641": {
+      "fassungsToken": "fd5fae28a9bb33231bb5dda06ff4a5373d28e712e1e3a070e933689a385a3357"
+    },
+    "gr_gerichte_ZR12026167": {
+      "fassungsToken": "7b32318d2b81ba08cc1bde09b7ddefd3c24407cb3942ea51c3364c224352a4fe"
+    },
+    "gr_gerichte_VR3202663": {
+      "fassungsToken": "bafd24c9643e34ad19319321f130c949a8572471f92f898e368de0d23a7fdc23"
+    },
+    "bvger_C_4806_2026": {
+      "fassungsToken": "0ab3202cc2cb73ed23cac7ff66d4223fc3a8dca2514bbbbad488cf5dabcac977"
+    },
+    "bvger_E_5533_2025": {
+      "fassungsToken": "f8ba5a8074c803ea1debbc29ad1618fa301bc2db1681c198ebed95cb37694d62"
+    },
+    "bvger_E_7454_2026": {
+      "fassungsToken": "77e3f5ab7d47dfe4f4e6506fda7f63ea66b503aa7d201a8dd538d6ecea8d69d5"
+    },
+    "bpatger_O2024_008": {
+      "fassungsToken": "e3f88830e11d32dd1a9add73f35b598377651d0397be54f5bff55f2551fcae1b"
+    },
+    "bvger_C_3212_2026": {
+      "fassungsToken": "52bd4382458b786be16a20de4a1394deb0d5dc931a46bb7e42dfebfaa2230c78"
+    },
+    "bvger_D_7327_2026": {
+      "fassungsToken": "01ca75c4444a2fb56b5deebb5fa416930ec1c2f70caf3a19d64a1b3bb6cc5993"
+    },
+    "gr_gerichte_ZR12026127": {
+      "fassungsToken": "7c8f9d4ced8706145da9529bcf22f33eddddc4c066d54244eba17c192cdbb25f"
+    },
+    "bvger_A_1238_2026": {
+      "fassungsToken": "b0af0912338cddd693318787d16ce186b054fe26666c28bf56c7bd0580660284"
+    },
+    "bvger_A_6499_2025": {
+      "fassungsToken": "91268b22f867f8edd89728621340cf9d4560e00a29fecfc3fbdffd6b20d1785c"
+    },
+    "bvger_E_4570_2026": {
+      "fassungsToken": "f7ee2fed35edbfbb0a87c290830c11c365bac6cc911081111dc225e0aa626cd5"
+    },
+    "bvger_F_6599_2026": {
+      "fassungsToken": "2359ede0c44a8fe33cad25ec6c56dc8d0b97fae5e7b8417a0b12eb663309dd02"
+    },
+    "bvger_F_7333_2026": {
+      "fassungsToken": "02b412c2757b6e9504ef6617043f313553078ae96170bf45e509bcb27d37274e"
+    },
+    "be_verwaltungsgericht_2002024496": {
+      "fassungsToken": "6ce2d9458ac54b675ff6eeae2353511af19bba30e8423703bdb900db0fb5cd98"
+    },
+    "bstger_BG_2026_80": {
+      "fassungsToken": "9a860ecb8b00abb5398be695774ae455b9dca98d35c63930a3dbf7473d095bab"
+    },
+    "bstger_RH_2026_11": {
+      "fassungsToken": "439d673f5a6414c1952efa1bdf3a40323e64df05c928d7e060e984f2b167714c"
+    },
+    "bstger_RR_2026_106": {
+      "fassungsToken": "3e6aeb560dd67f06bc91cfa7735dd50592010f56b3e644dfb870b32a2941bd0a"
+    },
+    "be_verwaltungsgericht_2002026289": {
+      "fassungsToken": "a9989fa1a2a307a6c3c68b7ecc1841614ff87cc8498030415fe048ad007d117e"
+    },
+    "be_verwaltungsgericht_2002026369": {
+      "fassungsToken": "286e8d5b96b20101c7c68378d3d8bcfc31dfa5ef0937d8c7693c48dcfb48c3f1"
+    },
+    "gr_gerichte_SBK202657": {
+      "fassungsToken": "e287d165c529985bb1bc3971074a24c70c15bcdd68361d5f71a1076fafc9dfc1"
+    },
+    "gr_gerichte_SV2202652": {
+      "fassungsToken": "5bda555f6955af84d2f55cc112531a5f536b9b257f5f964a12617114e14f5fee"
+    },
+    "bstger_BB_2026_57": {
+      "fassungsToken": "9a7863bb8810a1629e887b480f7eefe6b039423cc5cd446e4ac18220284710f3"
+    },
+    "bstger_BE_2025_23": {
+      "fassungsToken": "99991d3d13c480d5c7891b820b2d26d4d55cd87e8d62f2d310a2f20fdf4fcb5b"
+    },
+    "bstger_BG_2026_76": {
+      "fassungsToken": "c8300cbb8441de4e58966884698ac67215f9ac3f8e124cebfb0c9c52f07ca13c"
+    },
+    "bstger_BG_2026_79": {
+      "fassungsToken": "6b615b926de5f0eca6908dc92aa37db22a62b3b7a60f48b5a936a86365b43051"
+    },
+    "be_verwaltungsgericht_2002024798": {
+      "fassungsToken": "3527c1007332540fb086dd4c3a62bb98b822b7c8aca2d9bf107647e2253279e8"
+    },
+    "be_verwaltungsgericht_2002025672": {
+      "fassungsToken": "4846d8d5f3c29a38022fc0ba1770f735fa93e484f82b4c0a1e1af06e4c5f3204"
+    },
+    "be_verwaltungsgericht_2002025673": {
+      "fassungsToken": "67e728815bee49b548fc824ff50dd3c62f0407124b53ae8253e6241848400c81"
+    },
+    "be_verwaltungsgericht_2002026572": {
+      "fassungsToken": "0bfe23cf90cc988b95e8d3e1a2c4bc58eb8808fee2db5d043a811726026f0efe"
+    },
+    "gr_gerichte_ZR2202545": {
+      "fassungsToken": "ae85542e8317d535aeed96e2cb2b780c1d414af11cb500ce30fc174d0d87a1eb"
+    },
+    "be_verwaltungsgericht_2002025687": {
+      "fassungsToken": "54d27e942baa1c0c1cd60862ffc849bf18dc3b0b9f5fce995d98742545fffa33"
+    },
+    "gr_gerichte_SBK2026101": {
+      "fassungsToken": "54820111323fe15ac18ccd33d1a81ec88528e73cee3b81a0d5920cc97b5dee51"
+    },
+    "gr_gerichte_SBK202686": {
+      "fassungsToken": "184ec41763640ae283593381bb2732faac4a8a60d4c867014fe9a0b87cfdf019"
+    },
+    "gr_gerichte_VR320266": {
+      "fassungsToken": "9b234f8a66dec594fe4958fa492e0af07d25b84704cf9d1835f4612414cdbe89"
+    },
+    "bstger_BE_2026_26": {
+      "fassungsToken": "a25b30355e48699043ee34a458586400f16ab613befcab1c58b9f9d4355bcb88"
+    },
+    "be_verwaltungsgericht_2002025261": {
+      "fassungsToken": "467bb5b2c10c6daadaaa8b63d65e854099e7c1cb9a6ae9fbdb49a4b10fc4df00"
+    },
+    "be_verwaltungsgericht_100202665": {
+      "fassungsToken": "a241ce9054556696ca56cce327040f550f5237a9a332838524d6d2a138b32e65"
+    },
+    "be_verwaltungsgericht_2002025173": {
+      "fassungsToken": "56e508df37aac378bd7159f7ebb3fa7e6b8372374c5ded7d6bd690d3b6b4961d"
+    },
+    "be_verwaltungsgericht_200202529": {
+      "fassungsToken": "afeb41a897463767dca64d162c1dedd6c60d8525b97199596e9bafbc78e7a857"
+    },
+    "gr_gerichte_SR2202641": {
+      "fassungsToken": "539ee9e8bcb8b40d0ece60235b5223f74275878452359c14f864266675b5f2cb"
+    },
+    "gr_gerichte_SV2202636": {
+      "fassungsToken": "ee23ad662c270ccd0e78daf0118af565d2a7f82d470d8cf17a52f0b99a1fd6be"
+    },
+    "gr_gerichte_VR1202645": {
+      "fassungsToken": "e60919269cdcc10ccf44ef773902b4ea745fe6ce35050c9f5ca39f50807cb328"
+    },
+    "gr_gerichte_ZR12026155": {
+      "fassungsToken": "21bf5912961f7a00bec7cb53e5dbb793032fd82c2a58e7426a6485851ad13732"
+    },
+    "gr_gerichte_SR2202669": {
+      "fassungsToken": "6e1bd36bd913855ac4e52dec672b2587f4f2b87db22d4f10f3d2fd7640d7efd2"
+    },
     "bs_appellationsgericht_AUS.2026.85": {
       "fassungsToken": "2026-10-02"
+    },
+    "bstger_SK_2025_11": {
+      "fassungsToken": "11c9493e22cb9d40c18307a151ed9a34596723e548df54e9caacb2d63c314050"
     },
     "bs_appellationsgericht_AUS.2026.80": {
       "fassungsToken": "2026-10-03"
     },
+    "bstger_BV_2026_12": {
+      "fassungsToken": "7313ef37cc9f2ec2a25aa85b71f86ba8bd9534b164ce0b6c8c46cb1aa332d67a"
+    },
+    "be_verwaltungsgericht_2002025853": {
+      "fassungsToken": "4b5d878f8223120c42af7196e301eb856cb97e971ec92d2f468b628d8b32a397"
+    },
+    "be_verwaltungsgericht_2002026762": {
+      "fassungsToken": "9291d3a9274ef433863c7f00ee0c565d0b2e762957f055f6b7f63699cea6b44b"
+    },
+    "be_verwaltungsgericht_2002025520": {
+      "fassungsToken": "480fcf1fa6e00554ca988ed83e859a4dc6819e5555ce3978c124098cbcf46d77"
+    },
+    "be_verwaltungsgericht_2002025573": {
+      "fassungsToken": "a871eaa2b1a34bf0affc03c4814cb20930cf158143e1e7cc7bdb0fa309afda28"
+    },
+    "be_verwaltungsgericht_2002026682": {
+      "fassungsToken": "71fd88d050d1d8fc8a394f4b6de683cc600e7bee0eb53344040080f35b8ad51a"
+    },
+    "bstger_BB_2026_89": {
+      "fassungsToken": "65bee0a02e11ebc8d9037e1f3338efabf80b6d278c78e88fd7b08edba265776e"
+    },
+    "bstger_BG_2026_67": {
+      "fassungsToken": "be77a0bcc71a19c243a9b34cb2b5501846392e088c392014c4f7a806a059fc73"
+    },
+    "be_verwaltungsgericht_2002025186": {
+      "fassungsToken": "ca3466d197d1ddf48249df079fd23c336178b16fdba23590d723905a315bc8d5"
+    },
+    "bstger_RR_2026_114": {
+      "fassungsToken": "0f1d18f62a01e49f0bd9b5c34cf9f51958808b795e516c534d12e82b8a016b95"
+    },
+    "bstger_BE_2026_18": {
+      "fassungsToken": "2663bee1fa643495ec3d4adf161989ce63df9dd73ccfad9a7167eb250f21fad2"
+    },
+    "bstger_BG_2026_74": {
+      "fassungsToken": "980863f8b6269f99820af5c5aeab48bcc34b6ba396aef52b4f03642fb0cb2850"
+    },
     "gr_gerichte_SBK202616": {
-      "fassungsToken": "f67e545cdf49a5a8623ca3699209398ecf6379e33f17a0fa85b076e78f69ac2c"
+      "fassungsToken": "4e974747aa28c75959c8e97d387bc3ef39e90d9da4f8a049030cf7ce7e465931"
     },
     "gr_gerichte_SBK202688": {
       "fassungsToken": "328898e4450fd98822e6bfc053f1f062d41dee8e898c97ba7788963a78ed144d"
     },
     "gr_gerichte_SBK202691": {
       "fassungsToken": "0fb393c66d40b84403f74a27d352c214a88bf9518083dabac914ae9eff7bf502"
+    },
+    "zh_obergericht_NH260004": {
+      "fassungsToken": "30632faa017d1af194aa1a37b7be356d189c9f30e608b40fa6cb63557f4713e6"
     },
     "bs_appellationsgericht_AUS.2026.77": {
       "fassungsToken": "2026-09-23"
@@ -38,7 +242,10 @@
       "fassungsToken": "4b152fb0ba9b4222d8a85d5de7f2d21cea7062823531185958125a4fb8e26d46"
     },
     "gr_gerichte_VR1202564": {
-      "fassungsToken": "182ce081bcd99b88f39eaec39f9ff54d545b9210fea054df7ad65ae0f8398d3c"
+      "fassungsToken": "42d9e8d808b1f819a1132ea2445dfffa617f22ed840b15e4671eb9494670e273"
+    },
+    "zh_obergericht_PA260007": {
+      "fassungsToken": "63661fcfec5ce954a3e0cdca924926d0e7b7a6eee9bc77e59ca54cc23c6d0ce7"
     },
     "bvger_D_6406_2026": {
       "fassungsToken": "7c8819396267be501e4bc3afd23a137e8e706ee9973b47970491bcc8a9ca6e05"
@@ -53,7 +260,7 @@
       "fassungsToken": "45076a8a3ecf0c393f92f580ecefd87e59d550d940b3283ce98b14776ffe82d0"
     },
     "gr_gerichte_ZR12026112": {
-      "fassungsToken": "c208f349401e53a8e5fafe165bf36dacd22ce4b02f6674a6bd796082f27f4db3"
+      "fassungsToken": "483c7af8c387e8cfba5927452b4c32ead15cec1cd286e169d83a5cf31a8010ba"
     },
     "bvger_A_8756_2025": {
       "fassungsToken": "95a57680636c10c05d3dbec07643d81e0b5432cf8ea508ebec4ca9409ff7a8c2"
@@ -71,7 +278,7 @@
       "fassungsToken": "47ccb0b21c80670d439d5369a9d9e2644ad66cbd05179ec9707a32de315eb2e0"
     },
     "gr_gerichte_SR2202644": {
-      "fassungsToken": "33e2f576b15edc4094597c0f55a817eff2f0212ec94b86aacebb20ed411ad213"
+      "fassungsToken": "979f243cbdcf8bc25b5509459e4f5bb385107fe32e333c487ee6734b63a9dfcb"
     },
     "gr_gerichte_VR2202645": {
       "fassungsToken": "2e45313f823196770fd81b3bea6979219708a34306726670e0ed884d87d4933f"
@@ -80,13 +287,13 @@
       "fassungsToken": "2026-09-22"
     },
     "gr_gerichte_SBK202610": {
-      "fassungsToken": "af11e883f7a2e361d2189d2e629f693ab662a25a4627c7be2d1684e2e115144f"
+      "fassungsToken": "de48b41b47466b4bfd7672b4e18d12d60789d5262fd7c93f9131cfc5e38f0a6a"
     },
     "gr_gerichte_SV2202618": {
-      "fassungsToken": "ddbf02a3d8710ff9dc18e9f50bb0bad263dad3ce4f343c421085cf7b4a155b81"
+      "fassungsToken": "5ba37c640dc52ac0ba24eebfec6fb050631aef22aeca26ac012d673712efcfd4"
     },
     "gr_gerichte_VR1202631": {
-      "fassungsToken": "0833f3fb435e8236d2369c6d4830fabc5a72aeacbe06c4642fd4fb01367d0bd2"
+      "fassungsToken": "b2fde4d45587ed492f1da88d11441247adf3f580d137361b752ec6d3351e99b0"
     },
     "bs_appellationsgericht_AUS.2026.76": {
       "fassungsToken": "2026-09-22"
@@ -95,13 +302,13 @@
       "fassungsToken": "4087a782d8e9e4110f23c8c0ef23decb9cd8d6d2c6e49124289534c4f66f1fb9"
     },
     "gr_gerichte_SBK202681": {
-      "fassungsToken": "de45feb1f08815edd53eb090a58a3bfc18b9b7a1bfa6d87308494d185dc947ed"
+      "fassungsToken": "5fdcb556c061d36025aae6a4a298a6d761ded27082458b49ec5f000a986de1de"
     },
     "gr_gerichte_VR2202639": {
-      "fassungsToken": "a94740ba34bbde52af63c9f07eba7936c10205a9bd330f59cd328f7758c28f2e"
+      "fassungsToken": "4f3b58bc58e088df10af6f9970836843ef6e537bd946ce0012ebdfb1cc35b5f5"
     },
     "bstger_SN_2026_4": {
-      "fassungsToken": "9d34c742f92d514f2dc44b98a741eb986ff7adcf3ac87c020265b4959b26a90b"
+      "fassungsToken": "a615286e754e85eb73514f33756c69103cb9a5846b00dbeb54424b70a0fff47d"
     },
     "bs_appellationsgericht_AUS.2026.73": {
       "fassungsToken": "2026-09-23"
@@ -110,121 +317,169 @@
       "fassungsToken": "2026-09-05"
     },
     "bstger_RR_2026_97": {
-      "fassungsToken": "feab7f37f7685cf7816b2cc5fc4403f54619106b026eff220cf1a34aa80ea14c"
+      "fassungsToken": "00c8af601ac1dbf91b9755c47e6d7347f159b8aaacc89e2c97107518165a0f7b"
+    },
+    "zh_obergericht_PQ260060": {
+      "fassungsToken": "a4d07925df0e9600078042cb930fe7b67f1c67cac83bea83ac2362da3a5b433a"
     },
     "bs_appellationsgericht_AUS.2026.75": {
       "fassungsToken": "2026-09-22"
     },
     "be_verwaltungsgericht_2002026243": {
-      "fassungsToken": "49daed19b94e4da84bdf610957a7a6e66a892db289e0cdc34476592fcbbcc47d"
+      "fassungsToken": "b1bea4dc96f0bb20dc3a974ea80b1ccd039979e2d868ec2d7497d9a4bfc75f15"
     },
     "bstger_BG_2026_44": {
-      "fassungsToken": "5063f05fd06a00b4201835a1075d95d792c28626c139f27d672e506496d0f4a2"
+      "fassungsToken": "2a900353da3a0385ac68d32a6d7d703958d9368b813815766ca0c9f89fc98999"
     },
     "bstger_BG_2026_62": {
-      "fassungsToken": "dd8442d94ae43de085c35bc962f2e8482a6beda6385e18678aa36140431f051c"
+      "fassungsToken": "9c33976bf6f35527ac1fbab5e6967c7dd5c5c7cc2d23ccc707a3bd3e9c6bf87b"
     },
     "bstger_BH_2026_4": {
-      "fassungsToken": "30f2322bea5ecfa4021c68e70101aabf571d5f192f4c7babecbb85994acc52b7"
+      "fassungsToken": "1bc9151152e620b1fa12184d73fd0ca33061945e4f1c3fc28bba0b9a45998767"
     },
     "be_verwaltungsgericht_2002026656": {
-      "fassungsToken": "4b3fe91af69f47c66aa5d9d663664a611f8295ca8defd02eca4025c8bd179d11"
+      "fassungsToken": "c62f862b43c71cfb5856fe90285eeaee0bff911a0c67db74f21147de6e8762d0"
     },
     "bstger_RR_2026_110": {
       "fassungsToken": "f0468619e4ffb59202ff581b657dc2a9a24f70367630ef1e524362c6efbe353b"
     },
     "bstger_SK_2026_22": {
-      "fassungsToken": "414023df51b4b5146300e39bb8c710e39b9f75d0a14b112c164942586db80e94"
+      "fassungsToken": "5afb5a33aa86f822caa1d40eb7015034d0465bb0faa32070341bdafa3563dc72"
     },
     "bs_appellationsgericht_VD.2025.201": {
       "fassungsToken": "2026-09-26"
     },
     "be_verwaltungsgericht_2002026218": {
-      "fassungsToken": "a62bd44e70b726655f159f682d676f9176273f33aad51c8ca96ae4154d0be8e4"
+      "fassungsToken": "ec7405e114c369d1cf05ce0bb8ef7f6ed0a74f58e28520b0d2bb5b6697e04a62"
+    },
+    "zh_obergericht_LB260022": {
+      "fassungsToken": "43b276ffef50c80a5529559ee3af0b71993ee3d459d38eb3e847b71fd7b29693"
+    },
+    "zh_obergericht_PP260016": {
+      "fassungsToken": "ca7403bea918be5fa643523eef73637bd7f2d9c82d83cb88bc50cca22472860c"
+    },
+    "zh_obergericht_PQ260079": {
+      "fassungsToken": "648f60d77e910a8b83751d73b612e937c1ca7cd325954a51d2584ff0ad35f679"
+    },
+    "zh_obergericht_PS260335": {
+      "fassungsToken": "30d8684e038abbdca8be5e24abf0e98a655dcc66606639d0dddeed6b2a45af97"
     },
     "be_verwaltungsgericht_2002026259": {
-      "fassungsToken": "ca4d0013b7c73ec68c18dbc093443ca60c49475d00e3cf0eea265c28caa98a58"
+      "fassungsToken": "8b730330a57fd844a821ffe3f37bc0a2727285377b0a0df06c9273579d697fc0"
+    },
+    "zh_obergericht_PS260168": {
+      "fassungsToken": "9726bb4d643157e1ce816045dc4c225b04f3aa32635d48e0de35ee493c360fc1"
     },
     "be_verwaltungsgericht_2002025401": {
-      "fassungsToken": "269303ebb13cd4d29831b80378b63af2f99cf01e2c3f3f806812b7530d834bb3"
+      "fassungsToken": "dbe7bdbbe68aa1aec06b6afa0f676e052ade52f97683d2c6654ded0ee845cad1"
+    },
+    "zh_obergericht_LF260089": {
+      "fassungsToken": "7c49ecf7ae32c303d7597b34926b994867dca63fab6cdf3da78242481666edcf"
+    },
+    "zh_obergericht_PS260266": {
+      "fassungsToken": "d4e030c01e86ee3ae7f6f10a463af6793ae1f105530c55c1822ec3fde4952c7a"
     },
     "bstger_RR_2025_198": {
-      "fassungsToken": "b8bcd760b6c12d870d9ca57fae54742893a92e7f5a64549af334ac9e0a322d00"
+      "fassungsToken": "579d04f7a8c7e84c6d49b4c22b9eca5abd9aae5f04c77ca0f9f6b7e2a6f433b0"
+    },
+    "zh_obergericht_PA260006": {
+      "fassungsToken": "48c3508f497c62cee2b370f031697f8eaf71433796e9db8c87c5e5ad3b18cbc8"
+    },
+    "zh_obergericht_PF260041": {
+      "fassungsToken": "c94e5c236c30b6d5aed777071d53faeeb255cd9e446c53fb8630cf8d278e490b"
+    },
+    "zh_obergericht_PS250362": {
+      "fassungsToken": "41cdb46eb502aac45c555661efe05aeea0c496e9f82ed3b07d8835b6a19c39c0"
+    },
+    "zh_obergericht_PS250363": {
+      "fassungsToken": "019c7966955647a5726dc1785426063ad7c285ad0bc1b3a37be05321b2e629bb"
+    },
+    "zh_obergericht_PS260166": {
+      "fassungsToken": "adbc98ec7ac93ea0f7eb7f7ea776b804a8e3efc6a48fd362eb38542f7f6e7b4d"
     },
     "be_verwaltungsgericht_200202668": {
-      "fassungsToken": "389629200561af32f819106334166a7dd7509de92069f0a80e023d331af4b77f"
+      "fassungsToken": "8c04306aa262696be0d620dd49bf0283cc5a344db866fe3531c6f9eb85e843f2"
+    },
+    "zh_obergericht_PP260018": {
+      "fassungsToken": "79253aeced89a09b83fa1262f93ecb9f7f1e8f64cd9ddf1b805cac0d7fcca026"
+    },
+    "zh_obergericht_PS260238": {
+      "fassungsToken": "05ff25d71834a7a2f2b2d4911cbef2ac3dddcf30a1102084c2344f98ded09109"
+    },
+    "zh_obergericht_PS260283": {
+      "fassungsToken": "ed983cfd1d96801921a2a32c57a0af2cd9a56e3d331846180906fcd5b75bffa3"
     },
     "be_verwaltungsgericht_2002026454": {
-      "fassungsToken": "84a69b4292d30a30b203b2da5791f5af2e0869adc0d0f09888b79dc57e5d8f9d"
+      "fassungsToken": "2ac8d3d268e9a5b15c8ef9caf206a2370dcded5ceee08d4832232adaccbb29af"
     },
     "be_verwaltungsgericht_200202694": {
-      "fassungsToken": "1d487fcdc5a4e9a11c6b44f818f32a64db510f205ee2e8dc6678b1bcb7c608a0"
+      "fassungsToken": "1d5645bf3d5d5185f9b96201ba657fd3af8e46f42ca1c12202260a85fae0d323"
     },
     "be_verwaltungsgericht_2002026478": {
-      "fassungsToken": "0d8c4217439b715316cfef584a3ad2fe2ea73997934b406934f83378e2309649"
+      "fassungsToken": "083ccba37f823e83d6d0d4a05a40ddb66b3bfeaf0ae0e39794502dbe07e1a4a9"
     },
     "bstger_BV_2026_10": {
-      "fassungsToken": "8d70634ff5b679db85a7ad45848444bec8a00c96d064ed2586015b1af6a158d9"
+      "fassungsToken": "313c0998f9fe725c3c88cf87377dc7533c0d37844978cf25178089308a93950d"
     },
     "bs_appellationsgericht_AUS.2026.70": {
       "fassungsToken": "2026-09-22"
     },
     "be_verwaltungsgericht_1002025363": {
-      "fassungsToken": "4a23821cd04e21b590f5f7e410b7acb72fb7500844bcfd51c90b8ac3d303a955"
+      "fassungsToken": "002e37bcf2c4ad4723e45d6ea2cae7320133470bc748ba36b8f7a079accb5498"
     },
     "be_verwaltungsgericht_2002022398": {
-      "fassungsToken": "87fe3f6d645039fa5dfe99991fb35ba18c47e8357e5df8c14d67e6e9f9a549e2"
+      "fassungsToken": "abdf53656d011ad7d756a72a55762a6ba2947c8cfbfa27f15af6a100a12f9a0f"
     },
     "be_verwaltungsgericht_2002025688": {
-      "fassungsToken": "b32f5a8c800d72b31a6efd20ec4499bf8a1912392d34a61c8044d983eaf365b1"
+      "fassungsToken": "7588c25430fd2af6c4e4d23c7037eda6ae2b317483187634f5677112e86c9433"
     },
     "be_verwaltungsgericht_2002025701": {
-      "fassungsToken": "f4be91a136bbec999f51e14bea14630b27917b5294674e79994e8f816788abbb"
+      "fassungsToken": "77c962e57eb29791b3e0c8f9c1249526f835aa7abeafc667eeead124bf3a2493"
     },
     "be_verwaltungsgericht_2002024608": {
-      "fassungsToken": "cf35fbadfdfcbcec922428be995fc16186ca03df9cca33c12596f06336506479"
+      "fassungsToken": "e1fc6231e817e3a38c01d54e9e466fa00541cc41f159964769b549b79c111a94"
     },
     "bs_zivilgericht_K3.2025.24": {
       "fassungsToken": "2026-09-09"
     },
     "be_verwaltungsgericht_2002025653": {
-      "fassungsToken": "b7cbbd522a68457ad5121c54136cd26cbd603a06f862ee5ded270505af4ac484"
+      "fassungsToken": "fecd436bb89926ac232dfdd1d1f165bcb04d319ea2d0728cc32cb8552ab523ca"
     },
     "be_verwaltungsgericht_2002025685": {
-      "fassungsToken": "b8c81a4fff5c135c942dbbb3688bfb1b955a6d22e946a80555b2e161757c44e0"
+      "fassungsToken": "8cfaf63e225efaad1c8b0f8393e9915507c134b3c241764e253b1204ed9cf14d"
     },
     "be_verwaltungsgericht_200202622": {
-      "fassungsToken": "8a147512c25eb25392f011cf41d1ae60b7b54bc52c91cba993d45f0dc710d1b0"
+      "fassungsToken": "85d967f82a95cab2e1b12a6928495534c28a7bd4cb52fcb6fb5873bf29af7ad7"
     },
     "bstger_BB_2026_87": {
-      "fassungsToken": "825f318bc7051228aa5d9a9751856259ec3545a800bef21501c86f7f3614d36e"
+      "fassungsToken": "d1a2817b4582bf9e6063e171404bb313b72d622fb2c80813d5ea710d6d1ab70d"
     },
     "bs_appellationsgericht_AUS.2026.67": {
       "fassungsToken": "2026-09-22"
     },
     "be_verwaltungsgericht_2002026590": {
-      "fassungsToken": "242b27e5d1d4fb9cf752e8ac5526add82a67ba294b721d7e56fa521bfb57320d"
+      "fassungsToken": "026131918a5e44e5a522a71d1fe01926f36279fc6452a725f75b6294613ef60c"
     },
     "bs_appellationsgericht_AUS.2026.68": {
       "fassungsToken": "2026-08-15"
     },
     "bstger_BG_2026_46": {
-      "fassungsToken": "ae8f00413b0ef7d61164a4d4da4ba238f3fcd67064fda83b8f1f772447c02ab8"
+      "fassungsToken": "4adbc577e5ab981b810ef1a75e7d4f158b48c2797f4543ed5ee0e9443640729e"
     },
     "bstger_BE_2026_15": {
-      "fassungsToken": "a5c59dfdcb56d660e26ab4eeb115e3956118ef03584a5c5f54d451abb53cd6ca"
+      "fassungsToken": "3f166c6e5a4d6146b2fa7788b3ca3810341d86dd048a26457ea3cd32fc7731c7"
     },
     "bstger_RR_2026_68": {
-      "fassungsToken": "3ab61b9798497c9364073da7f4e072f731084db501df138b2b8c743c9888ae73"
+      "fassungsToken": "5f8fb14bea4dc82f2b656094e3f86672a634c82d8922044bea5a11f7db97e82e"
     },
     "bs_appellationsgericht_AUS.2026.66": {
       "fassungsToken": "2026-09-22"
     },
     "bstger_BG_2026_8": {
-      "fassungsToken": "8afa2b7aed6e972696928a58b94893caf933e12a893a8ed1ae2bd8ba8e061fd8"
+      "fassungsToken": "2de0c4a21ac630cc196581a927a3b4a43f43544e4bfb6eb8ac83e8524272166a"
     },
     "zh_obergericht_PS260265": {
-      "fassungsToken": "a25d8fb5ba0fe2ebadf0c50b25741962a655c7f8df1da573c9710aa7389d18ba"
+      "fassungsToken": "bdb9827f0420754de0bd703e845c9e6f114dacc25fab668246d1131d95d7ed6d"
     },
     "bs_appellationsgericht_VD.2025.73": {
       "fassungsToken": "2026-09-30"
@@ -236,16 +491,16 @@
       "fassungsToken": "2026-09-09"
     },
     "zh_obergericht_RT260100": {
-      "fassungsToken": "418b596414b7b4849fe2de553c88dc5d48c7fcaf4d6de8d20c9a52edb159f50f"
+      "fassungsToken": "1d6aceb25875d9597f243da7ea4de77c5a89b6a2f13809af039afbdc0a43fc4b"
     },
     "zh_obergericht_PQ260064": {
-      "fassungsToken": "c126a4d8a91cc956400983910cd463804f64f2a355dfe5a1ff7c69e161c18b4a"
+      "fassungsToken": "ab7f30aa125107e2f9e5b377d20a4f84ffbe976f0bdcef2408d71b83acc770b0"
     },
     "zh_obergericht_PF260036": {
-      "fassungsToken": "076db8241ec92daff7614eecfded7ae03e0d88268afca6d0d0a4d83fce4013f6"
+      "fassungsToken": "23b9957e166a2e87ad272471e053423f93aaa54882f9a2ce64772b19b2cef0a6"
     },
     "zh_obergericht_PS260142": {
-      "fassungsToken": "e86e94c6e7b6a622365f5eb90a0f6398628a8ed39ce13f27b09e5f3bc5fb44ff"
+      "fassungsToken": "c3f0ddcde80ef590d68dd50308acfb26875e01e2e6d1e025dc7147c2a1592931"
     },
     "bs_appellationsgericht_AUS.2026.59": {
       "fassungsToken": "2026-07-30"
@@ -260,31 +515,34 @@
       "fassungsToken": "2026-08-20"
     },
     "zh_obergericht_PS260264": {
-      "fassungsToken": "6828d9f2b361d8cf5a74392df2e8cf5e0b8db0aa706ac713e1bf54315e6de642"
+      "fassungsToken": "98c27338ff5cfbca06a1960b96e7fbf1756f85dac5248ee58ad753c50b5d8d60"
     },
     "zh_obergericht_RU260030": {
-      "fassungsToken": "55919f61673b17abf61b567f5943e7560c9c909702d31570e77ece71831a1ca0"
+      "fassungsToken": "183175508f06ac203d7bc6b5760fc7986304130fe9f1e46bf4b79142697aba8f"
     },
     "bs_appellationsgericht_AUS.2026.60": {
       "fassungsToken": "2026-07-24"
     },
     "zh_obergericht_PS260072": {
-      "fassungsToken": "2edbc2de0a74e5e919ca139ff2153ec7182195d0d9b39ba22ffdd4477ac6998b"
+      "fassungsToken": "f26e93cb6772b555bef57b0d7fc715e3884af4911d0cc8926060cd68bf505e59"
+    },
+    "bpatger_S2026_003": {
+      "fassungsToken": "456c0aed1f1dd63e8d68717b3ccadd08bfc915797ff255f66dcd6a025d83d469"
     },
     "bpatger_S2025_003": {
-      "fassungsToken": "48e0eb31b008167f7ee3ccc53295d82d5c896f70a4deff0b7b2b1c7aa8b501e5"
+      "fassungsToken": "5a1e87cec7ebeec2b966a1f85dbb2df41281469177e1aa90c0676541b9a611f8"
     },
     "zh_obergericht_PS260195": {
-      "fassungsToken": "8d48bf717e09079c8b9d849a0e27453fd688d9a6ee209a59e1621c6ba4d91c9e"
+      "fassungsToken": "f58d15bd98b4450b2509b3f14bf1b0ba0a66d4ba1b05c5c85f93be2daeefb9f9"
     },
     "zh_obergericht_PS260245": {
-      "fassungsToken": "bd7d66522fb6974b0d02d7acb690f62c2cffb2ce85fb639795998e509a8349c4"
+      "fassungsToken": "06aa0b6b7505b8f97b8caa4a0aff52c9ef9e2235b27ca43b4f47c34bb7080e18"
     },
     "zh_obergericht_PQ260061": {
-      "fassungsToken": "45fe7e37b6606bf11f454d0625e6696678afd46c4d641103c0a53ec2d20ba7e8"
+      "fassungsToken": "1f1f4965ef629b8385125ac205aed5cb014e023d92541e1d247072b1ed88347e"
     },
     "zh_obergericht_PS260270": {
-      "fassungsToken": "38bbfc9ca5e4582dcc31c40572ce57ed27381fe3adab3b4a0adc11a06faaeacb"
+      "fassungsToken": "56d590358a393b63ca95b2b03a3ffaa28d6bf54bd2fb90dabee3ed56b54e6522"
     },
     "bs_appellationsgericht_AUS.2026.54": {
       "fassungsToken": "2026-07-10"
@@ -293,19 +551,19 @@
       "fassungsToken": "2026-08-05"
     },
     "zh_obergericht_RZ260008": {
-      "fassungsToken": "4681abf6bd1edbbda0fe48756884fcb6c6ab37ce4059dce4f24283215bdb43d7"
+      "fassungsToken": "8c94033c6d5d33e6af2798c033aa598c5060caa198df5390746718219a302e7a"
     },
     "bs_appellationsgericht_AUS.2026.55": {
       "fassungsToken": "2026-07-11"
     },
     "zh_obergericht_PF260026": {
-      "fassungsToken": "f4879c7faa6f8a90e8fc89d10f07a77a3f7916fd15ec6ff9b3ee7016979ae652"
+      "fassungsToken": "782ac5a3f87f2a4cc47fba46394c1c7228d50b3c6d0a0dd71577019dff04114e"
     },
     "zh_obergericht_NE260004": {
-      "fassungsToken": "23df116370bba8c348372b5e7780dcacfbdb82aee142ec4d037ecab5a2fd2bbe"
+      "fassungsToken": "3b4a30becbb1b9e9a089af0325db696760d5f30fa7cf51acd023899d2c7585f0"
     },
     "zh_obergericht_PQ260063": {
-      "fassungsToken": "2a06b3c7083298a017c294bf836e980d90ea7e068d2a698489940b050a7b1523"
+      "fassungsToken": "2533314c02ddebece80cf544fa1ba3bd3faf02ba2ab0a901e2d75c080ce60035"
     },
     "bs_appellationsgericht_AUS.2026.52": {
       "fassungsToken": "2026-07-04"
@@ -314,10 +572,10 @@
       "fassungsToken": "2026-07-10"
     },
     "zh_obergericht_PS260212": {
-      "fassungsToken": "a93236136e187d3804768482dfb70130e929c18a82dcd2e382eb91e820259f73"
+      "fassungsToken": "a8024ad69c21976b3bc3bf7c7669d51f0e3534b36b2db250b522d0da9dc8cbeb"
     },
     "zh_obergericht_RT260121": {
-      "fassungsToken": "dbeff71be3a8707662d8688749185c55ec9a45a8f412bb96f5cac2d593429075"
+      "fassungsToken": "be4784a8542915b8b916f27e850195d54d566cb97205371546359ebb9730d587"
     },
     "bs_appellationsgericht_BES.2026.15": {
       "fassungsToken": "2026-07-10"
@@ -383,7 +641,7 @@
       "fassungsToken": "f0b7b9d93c25e5996e2bd10a8eda0be12cc4ea390d73331ac0b6499787bfbbda"
     },
     "bstger_CR_2026_5": {
-      "fassungsToken": "96ef779959b42e8cdfdd6f7e45ed459fdca8dc894e8fe6defce88e4c2b520fcc"
+      "fassungsToken": "1d07e0682b72eec66e1471d3790ec6a17e44c3da6ba91ee5750a67b266cce641"
     },
     "bs_appellationsgericht_VD.2025.145": {
       "fassungsToken": "2026-06-29"
@@ -392,10 +650,10 @@
       "fassungsToken": "2aa9a4b720f50fcc3bec410080849baab5977293a16168bfd6fb64853e2d4a1a"
     },
     "gr_gerichte_SR2202589": {
-      "fassungsToken": "e4d3ef82805ffa78ab811aac97038c84333a9885a5ec0ba90289c039b15bac86"
+      "fassungsToken": "4a069a8d5cc73c6b2ff221f2d523b47c18ca0c4793be2c8d898f4a7d4911ccfa"
     },
     "bstger_CR_2026_4": {
-      "fassungsToken": "0720b0ff3d8837b2df7d9abadb9cd6adcec0b1c460d0e4d5300f3f260ec975a0"
+      "fassungsToken": "817c9455d060d471d255a81b11c668e02a47bcfd64013ac7bca7d00466b470c3"
     },
     "bs_appellationsgericht_AUS.2026.49": {
       "fassungsToken": "2026-06-11"
@@ -437,7 +695,7 @@
       "fassungsToken": "2026-08-21"
     },
     "be_verwaltungsgericht_2002024417": {
-      "fassungsToken": "1cd71635305ec58cd67187963f173783f6a391e3b7e8c04445eb96be556945fe"
+      "fassungsToken": "f3252cf9c9b609b92b169a8e60f1f497502a0998d0bf4e7fc17feec3160d4c9f"
     },
     "bs_sozialversicherungsgericht_AH.2024.9": {
       "fassungsToken": "2026-07-25"
@@ -476,16 +734,16 @@
       "fassungsToken": "2026-10-02"
     },
     "be_verwaltungsgericht_2002026230": {
-      "fassungsToken": "8e095b5feceb14d27ad971dcf2e60230ce346daddbf01c47825a79507a6ae73c"
+      "fassungsToken": "ef65833893c641fc88c353f213d61ff32b8f2a6922dfd1d1220817e97aec8636"
     },
     "bstger_SK_2025_57": {
-      "fassungsToken": "3a1e1aa1cb9e7652137014b5b1c4d46cda9857528003087ef77f6e75462fb70d"
+      "fassungsToken": "f08bd76f9f22c7d410872fc2fb9159c854f035edafbe73eb6bae734f254a269c"
     },
     "bs_appellationsgericht_ZB.2024.42-79679": {
       "fassungsToken": "2026-09-26"
     },
     "bstger_RR_2026_46": {
-      "fassungsToken": "d153257271c7fe0216e12887c8fbd7704eb5c91626e5fb6f11ecb37ddfb12bd6"
+      "fassungsToken": "2e3de9917614567e0be8952c659273161eae8846a42107e525c33a6cc8f94a2c"
     },
     "bs_appellationsgericht_AUS.2026.42": {
       "fassungsToken": "2026-05-27"
@@ -494,7 +752,7 @@
       "fassungsToken": "2026-09-11"
     },
     "bstger_BB_2026_50": {
-      "fassungsToken": "2f624c9a51483686bbdf29320c63923b1ce775a16bb4441f94977785a66675ed"
+      "fassungsToken": "85b9d49127f06321a6b1b3626af519791ac66b75ccaedd497aa7e311a1849ffd"
     },
     "bs_appellationsgericht_BEZ.2025.34": {
       "fassungsToken": "2026-09-19"
@@ -515,10 +773,10 @@
       "fassungsToken": "2026-09-11"
     },
     "be_verwaltungsgericht_2002025599": {
-      "fassungsToken": "605713b41ca552023732ee2cf950c97aeb295448f14b0732a0cc1abdbeb4fae8"
+      "fassungsToken": "29667770e8571e1c521d9fa07eb44e9cfca12d3c91d341a3d4b47e7f6bbc509f"
     },
     "be_verwaltungsgericht_200202620": {
-      "fassungsToken": "d0e7af2f67ae4ac8b3455be93c97946fbe63a73e19d1b57e71ad7d1f3ec97b69"
+      "fassungsToken": "ccde6fc3829a72d1ca89e1bd80ddbeb0ba9ba65fa213fe4e9b1e7119512375f6"
     },
     "bs_appellationsgericht_AUS.2026.38": {
       "fassungsToken": "2026-05-27"
@@ -530,7 +788,7 @@
       "fassungsToken": "2026-06-20"
     },
     "zh_obergericht_UE240310": {
-      "fassungsToken": "6a84fbe723a976faba86aeeeb45999553467ad791974fd285ad043314563c50e"
+      "fassungsToken": "8af2a482669e713773d344a7494d7fc2a2cc3fce630b37e410cadebbdda9e1eb"
     },
     "bs_appellationsgericht_BEZ.2026.31": {
       "fassungsToken": "2026-09-04"
@@ -545,7 +803,7 @@
       "fassungsToken": "2026-09-18"
     },
     "be_verwaltungsgericht_2002025648": {
-      "fassungsToken": "22a62a4f0a158837cc385a195fdbf9b3a2a448e1dd9f5d6a40c71969ce8a253b"
+      "fassungsToken": "36090cf7c1d83d5e8e20fc9b644b83e0ef9d19135b2dc2b03ef4040a1ec89971"
     },
     "bs_appellationsgericht_AUS.2026.41": {
       "fassungsToken": "2026-09-08"
@@ -566,7 +824,7 @@
       "fassungsToken": "2026-05-14"
     },
     "be_verwaltungsgericht_200202645": {
-      "fassungsToken": "74f041d9fba6852994627dc234b436d02b240009cdf2a2e464e7a6adeed94e22"
+      "fassungsToken": "ebd8843951c9534646d315caec2b7765c0a1925f0b399be9d5460dec23ac8e17"
     },
     "bs_appellationsgericht_VD.2025.172": {
       "fassungsToken": "2026-07-29"
@@ -587,7 +845,7 @@
       "fassungsToken": "2026-08-28"
     },
     "gr_gerichte_SV120269": {
-      "fassungsToken": "5371e14760cf7da2f335f1055976200d2215eae6f0f1a9381fe4be61f0871a34"
+      "fassungsToken": "97e34649a3a296c64c857de16659a98237a844f83f69e69fa562130a0bebc874"
     },
     "bs_appellationsgericht_BES.2026.6": {
       "fassungsToken": "2026-09-23"
@@ -641,10 +899,10 @@
       "fassungsToken": "2026-10-02"
     },
     "gr_gerichte_ZR12024196": {
-      "fassungsToken": "13f1e7260f92e170c9a0ab54cc4c430906c7ed765513f69b99a40f32af1c0556"
+      "fassungsToken": "091b7e9f53c0d76287b0a0aed26b52c2c7937c40d87c20387c82f9c690e6bec9"
     },
     "zh_obergericht_PS260110": {
-      "fassungsToken": "0c708b08cfd945b1212e3272e44f46b6ef9a7401dacfffbe8c3f331fa0fd68e6"
+      "fassungsToken": "1a033408d7ba118430ea698f7cdb3cccfd60a1b67deef0e947cd818f17083e1c"
     },
     "bs_appellationsgericht_BEZ.2026.10": {
       "fassungsToken": "2026-08-22"
@@ -653,19 +911,19 @@
       "fassungsToken": "2026-08-28"
     },
     "bpatger_O2024_007": {
-      "fassungsToken": "60de306a0cdeec06a2123da3385b7c9de5be4fd734915b14653ebed568a40966"
+      "fassungsToken": "5645497850af22922d659f254f6301a9dc4df47305acd180c2545d7232cbdc96"
     },
     "zh_obergericht_PC260005": {
-      "fassungsToken": "4534028a5b178f2b07212fa50d7ceeda72cac832383bea3f937517e86f1c381e"
+      "fassungsToken": "09b820ee822e6ddd759f19d6ad7fb189b68de5d53f40a1ea59ab930593b24c8e"
     },
     "zh_obergericht_PS260151": {
-      "fassungsToken": "842b5c54e62138bba0ea1ffbb58608783bb3b313dd1492e12eb5d8e1a72aeca7"
+      "fassungsToken": "4c42ca4a614cc308c009e989598aaf914d91bf0406f4ad064aa2a26f116d9bb5"
     },
     "bs_appellationsgericht_VD.2025.8": {
       "fassungsToken": "2026-07-08"
     },
     "zh_obergericht_RB260017": {
-      "fassungsToken": "975596761d67cd305e179dca7447aa8af4b99ac3c36642111bf9219ff3e6ed11"
+      "fassungsToken": "1b1d0587e9371bb8bc8b8db3284d83ea5f231b5798f5705d8a378abd071136b2"
     },
     "bs_sozialversicherungsgericht_IV.2025.20": {
       "fassungsToken": "2026-09-19"
@@ -695,10 +953,10 @@
       "fassungsToken": "2026-07-09"
     },
     "zh_obergericht_RE260005": {
-      "fassungsToken": "93ec6a54bf7ca8198ac0822e11cc34dbe75e96bd4b92e71a99c8d167022de769"
+      "fassungsToken": "2701f8d8aa1528a84692bf929475461d3c90bce4decb9946279303a5bafb2450"
     },
     "gr_gerichte_ZR1202620": {
-      "fassungsToken": "a3ccc1a2257d6aa0c8530d211f52bff81250884e7c04cd7b18eab1876e079925"
+      "fassungsToken": "f23717a26e87ba9ca766b465a1a249ce20133587f463c6b7b050895e0ea5d7fe"
     },
     "bs_appellationsgericht_AUS.2026.30": {
       "fassungsToken": "2026-04-24"
@@ -1382,7 +1640,7 @@
       "fassungsToken": "2026-07-07"
     },
     "bpatger_O2025_005": {
-      "fassungsToken": "fedb98594b53865d5fe0a1938734c10f117926a4d371caad54207e0fdb4fc7b6"
+      "fassungsToken": "f55c2afe7f99262ae78882c5098e5cd061f2935dd2a66ea424deaf33b4be156a"
     },
     "bs_appellationsgericht_AUS.2026.3": {
       "fassungsToken": "2026-01-23"
@@ -1742,7 +2000,7 @@
       "fassungsToken": "2026-08-08"
     },
     "bpatger_S2023_011": {
-      "fassungsToken": "62bc49f3b7b1a74c8977257a43b1d54b68cbda5f7151e155ab4bd5a955db4538"
+      "fassungsToken": "9f49704437231c5ef983574ab8780a7012c701ac5378602280b99ac80aaf924f"
     },
     "bs_appellationsgericht_SB.2024.69": {
       "fassungsToken": "2026-06-27"
@@ -1781,7 +2039,7 @@
       "fassungsToken": "2026-09-24"
     },
     "ag_gerichte_HOR_2024_19": {
-      "fassungsToken": "8c5dd7043deaef09d04c7442356c75a9e32e478dc64f05d014e5c15e595dae13"
+      "fassungsToken": "dc67d63862dac266cf9d91ea11e7bdb75ff7fdc5a451479da5120ebe89d54774"
     },
     "bs_appellationsgericht_AUS.2025.132": {
       "fassungsToken": "2025-12-04"
@@ -2190,9 +2448,6 @@
     },
     "bge_152_III_230__voll": {
       "fassungsToken": "1a52518954c11b03ec567b1b71d297874adbc2059c01772e57cca29156d3e7df"
-    },
-    "sg_gerichte_UV2025_14": {
-      "fassungsToken": "056ccd8c9e87da83814cc78d670e5930e12e779295b4aecda44130f512529b76"
     },
     "bs_appellationsgericht_BEZ.2025.60": {
       "fassungsToken": "2026-07-11"
@@ -2612,7 +2867,7 @@
       "fassungsToken": "4216367fd467a52bf8f4607af0b6cc697cc4317f68b2cc070b8295ddc28ba6e0"
     },
     "ag_gerichte_VBE_2024_584": {
-      "fassungsToken": "cd6801037f7d10926b55ad219742fd98e2a3ddc37a20096a3ce580ca319f0878"
+      "fassungsToken": "1ad781abaf75d718d3b8c1aa9e1524c7479e1211155fc9f6d2cac287ca27fe39"
     },
     "bs_appellationsgericht_BEZ.2025.54": {
       "fassungsToken": "2026-02-28"
@@ -2696,10 +2951,10 @@
       "fassungsToken": "9f80f820b26e063ec7c907afb072f04f9270a2a755fe8c440cd8171e68eccebe"
     },
     "ag_gerichte_ZSU_2025_181": {
-      "fassungsToken": "3e4ce79349500a7b0b242878f09d932a207aaaea3918bb5addfee3b649726344"
+      "fassungsToken": "b9c5019a69bb8c9e6d58716615b4568d1ed0af5a899abf09baad08e3718adbcb"
     },
     "ag_gerichte_SST_2024_213": {
-      "fassungsToken": "7c83d44f4c33e1a7391056dc991e0ad47bd348ab7a19b4a0c183392bc1ea2fe5"
+      "fassungsToken": "22087e33c0aa23b45f0bd65d070cff0d005a128382cda1f519d06986c1adf1f1"
     },
     "bs_appellationsgericht_AUS.2025.102": {
       "fassungsToken": "2025-09-05"
@@ -2830,9 +3085,6 @@
     "bs_appellationsgericht_SB.2024.110": {
       "fassungsToken": "2026-09-08"
     },
-    "sg_gerichte_B2025_70": {
-      "fassungsToken": "bb8df6d6b3ab345228d6d57d4685e25d0f99b04cd4115604e90b166a742edbfd"
-    },
     "bs_appellationsgericht_AUS.2025.96": {
       "fassungsToken": "2025-09-04"
     },
@@ -2842,11 +3094,8 @@
     "bs_appellationsgericht_KE.2025.7": {
       "fassungsToken": "2026-04-29"
     },
-    "sg_gerichte_B2024_150": {
-      "fassungsToken": "f818aef95372b51f47583d48cc6cce562e580f645cc1315724a6f8e8f3dd9fd0"
-    },
     "ag_gerichte_XBE_2025_10": {
-      "fassungsToken": "cf32d23c284d4acaff1baecec9f7b6d408e24f4b2ec8912dcb6021071e6fba32"
+      "fassungsToken": "14d6054483bbbee0b81c2ae2b795468afa47db9ac5079f72666d05c8a13e3dce"
     },
     "bge_152_III_103": {
       "fassungsToken": "f11b7b891a638fe462aef47e3b8a0bd6e16d1b6aad9426550aad04f2d2b637e9"
@@ -2864,7 +3113,7 @@
       "fassungsToken": "31a2ba35636e6cc8afdad9b0334d24079716d72d2aa1a6344ee5089319cee824"
     },
     "ag_gerichte_ZOR_2024_64": {
-      "fassungsToken": "8b2eba92d3e75fb60304482702a461ab7b917e09730227b35ab4e225fa3cf1b2"
+      "fassungsToken": "647e99fac390c514bf5fe0ac6b1abc86474875bc39e55351e967475f4189216d"
     },
     "bs_sozialversicherungsgericht_IV.2025.31": {
       "fassungsToken": "2025-12-30"
@@ -2954,7 +3203,7 @@
       "fassungsToken": "7b304c5c6bb00c8038dafe0ad91ebe1ce7665219b077d26d16ec25e5676caac6"
     },
     "bpatger_O2024_002": {
-      "fassungsToken": "097f8ef9f64e9d55c16450f2f152e29a4dfed03d306deeabaf59afc0f5278021"
+      "fassungsToken": "59fa3ed41ab5ce1db69270093e2397a0e9f14e14ff015d87c3431dacb5006dab"
     },
     "bs_appellationsgericht_BES.2024.47": {
       "fassungsToken": "2026-06-06"
@@ -3083,7 +3332,7 @@
       "fassungsToken": "224b4921935f69af43dc5cc0b0e6b59214b1ddd7fa65e813a1c0a239628e6b66"
     },
     "sg_gerichte_BV2024_21": {
-      "fassungsToken": "f56d05be74ca45dc512de38d09e0d7c5a213450405aadb76e9f9fce248d851f8"
+      "fassungsToken": "142fed3190ca0397b8e64b250c62655cd7e8be80cd2e63c32e43e70fb86cf1ba"
     },
     "bge_151_IV_297": {
       "fassungsToken": "21f12ccba76fe1422c3b4792bb59880c513ff0a786562756c15f3cb2b0ee7473"
@@ -3239,7 +3488,7 @@
       "fassungsToken": "e63a39f1f84bcf037333a2cee802964b012bf6aef48cc8efebc438592fbc1ae5"
     },
     "bpatger_S2024_005_S2024_006_S2024_007": {
-      "fassungsToken": "7a30a3631daff4c595dc26d52e0593f83f2c1da574dc66f25e0a6e4dc407a919"
+      "fassungsToken": "de9851e8e45ddfd3492629232443fafb2ea1632c66c7ef36b87f9c24c1290e60"
     },
     "bs_appellationsgericht_BEZ.2025.51": {
       "fassungsToken": "2026-02-28"
@@ -3282,9 +3531,6 @@
     },
     "bs_appellationsgericht_BEZ.2025.30": {
       "fassungsToken": "2026-02-28"
-    },
-    "sg_gerichte_B2025_59": {
-      "fassungsToken": "1f0ec474e63d09221a65e1af3492c6400bb725f966f42f1a62a563a46e435253"
     },
     "bs_appellationsgericht_BES.2025.45": {
       "fassungsToken": "2025-12-02"
@@ -3545,13 +3791,13 @@
       "fassungsToken": "2025-12-05"
     },
     "bpatger_O2023_017": {
-      "fassungsToken": "59d67aff51a46fbef7f2ed23ff1429e0ed72951b43532dc45e04e52dda47735f"
+      "fassungsToken": "1dab8823f74174e2e802b9bc29ceacbe96ceb0b7c4e1f1b426a96a9115ce2b71"
     },
     "bpatger_S2024_008": {
-      "fassungsToken": "a79584ca2c1e8eab4f4103eebe261b147a6b6343f645d79d4c5b56b74b1c511c"
+      "fassungsToken": "bbaeaccddb814eb6dd317754fccb9ac8167fa8bbe47c4b8ae45d0d5238bfff01"
     },
     "bpatger_S2025_001": {
-      "fassungsToken": "50e923931cf663eec3776b60d518553e42e9d70007b4e0aef6976284ebdcfa4e"
+      "fassungsToken": "b221370ce5402717f46b1d9fa654c2fefa5c4e49b0faacf37b470a713dde2923"
     },
     "bs_appellationsgericht_BEZ.2025.33": {
       "fassungsToken": "2025-10-16"
@@ -3704,7 +3950,7 @@
       "fassungsToken": "2025-12-04"
     },
     "bpatger_O2023_002_O2023_008": {
-      "fassungsToken": "539518b751ae7d8e0be86d179cbdc8f96efaa16dd9193f97f08d80b28e5828e4"
+      "fassungsToken": "02a47f27245bb2b24fca4822ef762ffe763806fd6eed3beabf148f9fa999d87a"
     },
     "bge_151_V_326": {
       "fassungsToken": "802107447d1b7c6ccb6595b859270afb53a2647f9971eebb04ada7bc99bc1cd4"
@@ -3752,7 +3998,7 @@
       "fassungsToken": "2025-09-18"
     },
     "bpatger_O2023_010": {
-      "fassungsToken": "c5a5e6498bc22f55d7475fb249f1580844ad7934957e5bbf9d54c131ff49f4dd"
+      "fassungsToken": "f4c428300985027da5f3b2739f8d63f4d987899bc5835d9a9296a8252d367eee"
     },
     "bs_appellationsgericht_AUS.2025.53": {
       "fassungsToken": "2025-05-23"
@@ -3959,7 +4205,7 @@
       "fassungsToken": "2026-06-06"
     },
     "ag_gerichte_XBE_2025_3": {
-      "fassungsToken": "cc8cf9c3841c9645fc444f14b04a57c31da150c0d11eafe20a492dd5ff5acebc"
+      "fassungsToken": "6b6a305ddeb3e58ef4f493402d546da19a80eba11f35aa66fa4fce8d773ad2eb"
     },
     "bge_151_II_873": {
       "fassungsToken": "319d38cc8e7ca4284b2d118c98ef2bcdd102fcfab2cdad9ba43550a4841ed520"
@@ -4076,7 +4322,7 @@
       "fassungsToken": "2026-08-19"
     },
     "bpatger_O2023_013": {
-      "fassungsToken": "77d82f638b1c35de7e3d0af3f73b13910a7e315c5cbcae0f28c28673567216cd"
+      "fassungsToken": "0545e59521ece88a5fc0942f7e504ea7d611d46b6cc3fd08f4c5cfca440dbcdd"
     },
     "bge_151_V_296": {
       "fassungsToken": "51c8891fe14b031092f5b6df858ef1668c3af92c538e4cfa5372e1d6e4a2603f"
@@ -4283,7 +4529,7 @@
       "fassungsToken": "2025-08-19"
     },
     "ag_gerichte_VBE_2024_460": {
-      "fassungsToken": "42f18f2f72bb9b7a1f7ebfcbc6c9daa8a9baae1b80e15f95bbda889cef2773e8"
+      "fassungsToken": "b2266b96b077694e4cbe723c150ed6c6ca581267b67e8931e72ca02ff360a548"
     },
     "bge_151_IV_322": {
       "fassungsToken": "7e65bf1bc14524f731affe30a687d2213756eef2c5ced5381750284e110345b4"
@@ -4558,9 +4804,6 @@
     "bge_152_III_7__voll": {
       "fassungsToken": "49c1bdcebcb06ca2620be7d267980fb8b5b214e4af3ad7f20a75decb3175d512"
     },
-    "sg_gerichte_B2024_185_B2024_186": {
-      "fassungsToken": "fd16e661dc18a0435626d3ef782b9082ee37689e9fc68f000a58a5aea51ffd0e"
-    },
     "bs_appellationsgericht_DGS.2025.3": {
       "fassungsToken": "2025-07-22"
     },
@@ -4584,9 +4827,6 @@
     },
     "bs_appellationsgericht_BES.2023.48": {
       "fassungsToken": "2025-06-17"
-    },
-    "sg_gerichte_B2024_161": {
-      "fassungsToken": "ff25148e4c3f1e617eaf2fc2977b86a608a92de85155aab5aaf9668d9bf8968f"
     },
     "bge_151_II_625": {
       "fassungsToken": "3b2123ca42a3e4339c06ed0642916afe26a2cfde4aa19ca8576bdbeba83235d5"
@@ -4748,7 +4988,7 @@
       "fassungsToken": "1416025688b7adefbd6c452c54f232e92b0056127067998a946c775d7e1031a7"
     },
     "ag_gerichte_VBE_2024_399": {
-      "fassungsToken": "0b845fae8f62a7e02ce43e9fbbdd99b9928a373addaef46afd3d40a89d6f1f2e"
+      "fassungsToken": "56c25409466da0b6cd18f62d4c0018d104d8c84327fbe186f40160c34799ed04"
     },
     "bs_appellationsgericht_BES.2024.65": {
       "fassungsToken": "2025-04-29"
@@ -4880,7 +5120,7 @@
       "fassungsToken": "2025-09-04"
     },
     "bpatger_O2023_012": {
-      "fassungsToken": "079bfd4f7160aaf0b6e418931e44725e0a95ad5a493e8a02814706260f5c4832"
+      "fassungsToken": "1ba344c53410dcf3518ae10255acdd4b2e0dbc25e32910f19c5cd6e43303f7f8"
     },
     "bs_appellationsgericht_BES.2024.118": {
       "fassungsToken": "2025-07-17"
@@ -4905,9 +5145,6 @@
     },
     "bs_appellationsgericht_VD.2024.112": {
       "fassungsToken": "2025-08-28"
-    },
-    "sg_gerichte_B2024_164": {
-      "fassungsToken": "7827ac374cd6d8755d633fb2dc66e96df3d430010e21123d724eb8002501e3ef"
     },
     "bge_151_III_212": {
       "fassungsToken": "3d1e5d2b519f8b7430dae0dc36ae787471c93c11ff8b697a7885ba0deaae9022"
@@ -4992,9 +5229,6 @@
     },
     "bs_appellationsgericht_AUS.2025.14": {
       "fassungsToken": "2025-02-13"
-    },
-    "sg_gerichte_B2024_58_B2024_59": {
-      "fassungsToken": "21b63f4ca126259e053bf491a98863f7f927cb9b0d51e239f55de59dc628b6c4"
     },
     "bge_151_III_377": {
       "fassungsToken": "2f1b40a4fc9767a0e03325e8cf89e705a3f2d23d773d56a832f1daac9ce85f28"
@@ -5216,7 +5450,7 @@
       "fassungsToken": "2025-08-14"
     },
     "bpatger_O2023_007": {
-      "fassungsToken": "ec94c81ba2e49f86e413637c4c21c9411e05766c5a1154cdaf7a1e76c27564a9"
+      "fassungsToken": "5e1130bd33b3d967630cff04b015b1dc37c8a1718832a93ca31fb3eeac3084b6"
     },
     "bge_151_III_297": {
       "fassungsToken": "4bc44a2a9be1674c9204a0dda1d832cff6e911f21f42deccfb1b0f67574e9d6f"
@@ -5309,10 +5543,7 @@
       "fassungsToken": "2025-12-25"
     },
     "ag_gerichte_SBE_2024_32": {
-      "fassungsToken": "1b84f4b925718e6f40d4c28a1f765a5c7a1802629778dd2d63df7e561148b4b3"
-    },
-    "sg_gerichte_B2023_225": {
-      "fassungsToken": "3d2fcda5eaae2d3127e85eb7eaa0aa3c236ebb4fd54f4e7848cf48799c3eca17"
+      "fassungsToken": "1adad1428fa509d90c05b1121b132e01ff8a11723bb159899d49eba480e0758b"
     },
     "bge_151_V_24": {
       "fassungsToken": "6ff78699280405f26ac8da007347c6c2ecba311bde9157d08a80f96dd213cb2f"
@@ -5465,7 +5696,7 @@
       "fassungsToken": "2025-01-23"
     },
     "bpatger_S2024_001": {
-      "fassungsToken": "455e2bba5da64aabd18e381580d4e6d453146451691e358a7699c4a8561d2577"
+      "fassungsToken": "50c12a973d4ae0a10902e865b6bea41c6f215c25c9696ea2a6748ca15a8131ba"
     },
     "bs_appellationsgericht_BES.2024.60": {
       "fassungsToken": "2025-06-26"
@@ -5974,9 +6205,6 @@
     "bs_appellationsgericht_VD.2024.160": {
       "fassungsToken": "2025-09-06"
     },
-    "sg_gerichte_B2023_186": {
-      "fassungsToken": "8c31ca293a8e0640b58ba6a293798fcbc80eba8814d8f460da8f6b00339b8549"
-    },
     "bge_151_III_153": {
       "fassungsToken": "6f5454a302b35048d3ec75090932bbaadc524d3d3449aeec5b65c665e693dd75"
     },
@@ -6102,9 +6330,6 @@
     },
     "bs_appellationsgericht_VD.2022.210": {
       "fassungsToken": "2025-09-06"
-    },
-    "sg_gerichte_B2024_86_B2024_87": {
-      "fassungsToken": "94eb120fe4fa2ea4238260e88f027a43ff31ef985624aafa5d1fb17810a8ce6b"
     },
     "bs_appellationsgericht_AUS.2024.64": {
       "fassungsToken": "2024-11-09"
@@ -6285,9 +6510,6 @@
     },
     "bs_appellationsgericht_VD.2023.165": {
       "fassungsToken": "2025-09-24"
-    },
-    "sg_gerichte_B2024_120": {
-      "fassungsToken": "591b2d4a8d3cafddaf38706a98d6181e75352a4321e8e777bcca9b4696ca338f"
     },
     "bge_151_V_66": {
       "fassungsToken": "43e525fcb0b9c693e2aa595ed6c5b1961e4d14e1025ae88e83ac0a6f6fc6ef62"
@@ -6776,7 +6998,7 @@
       "fassungsToken": "2024-09-18"
     },
     "bpatger_O2022_011": {
-      "fassungsToken": "e7d961cb5d8e5a70d457786fbea97dfe485f7e1e82fcf4cd705e4ca67831234a"
+      "fassungsToken": "1d1ef75f5042b73f7c79e64f3cc74425d6f01f1742863ec3e7fe5ea023543c73"
     },
     "bge_151_I_165": {
       "fassungsToken": "c6ff17af36037e73eff84d49e138049ecdca6712f44bbf4fb1bd6f20b57fbdf0"
@@ -7352,7 +7574,7 @@
       "fassungsToken": "2025-03-25"
     },
     "bpatger_S2024_003": {
-      "fassungsToken": "6764701edea230ff762e22183acc10ae491e3af87e36f95a08a8e7e8c6bf5532"
+      "fassungsToken": "d9f0aa3578f56dc5d95246574bc58952a3c5ad3ca44433f99926983178e474ee"
     },
     "bge_150_IV_409": {
       "fassungsToken": "189485a062acbdcf9027e018de17b533972fcb17d493ca569d8ac9c4d01adba3"
@@ -7835,7 +8057,7 @@
       "fassungsToken": "2025-02-27"
     },
     "bpatger_S2024_002": {
-      "fassungsToken": "015fd6c186957a122f5ed78be92f50f3aa4740e824bf2277f25a842b499eb3d8"
+      "fassungsToken": "35d5acc5095b43b57b1a91799d1ea07c1724eb9b38a6c0ff7349d58c177024a0"
     },
     "bs_appellationsgericht_BES.2024.30": {
       "fassungsToken": "2025-02-12"
@@ -7857,9 +8079,6 @@
     },
     "bs_appellationsgericht_SB.2023.4": {
       "fassungsToken": "2025-04-09"
-    },
-    "sg_gerichte_I_1_2023_157_158": {
-      "fassungsToken": "7b7256bd019cc35318fe3ec3640693e5d6dcd5b0c9f5f605d9a54c4a52e8055a"
     },
     "bge_150_V_281": {
       "fassungsToken": "f691982adb911ac8392c362fc0a9757f0ec988c9a8295645e07738659b25d2b0"
@@ -8378,7 +8597,7 @@
       "fassungsToken": "2025-03-25"
     },
     "bpatger_O2022_006": {
-      "fassungsToken": "490e5e1f5a66ac8c4244c90cbd42b90c2de872e2011b95f8c8e86b4e87e3ec4c"
+      "fassungsToken": "ad91d02cbfed5de2b0b7c3803767c2b59b89c2385b2f51f56045a21d1e388d5a"
     },
     "bs_appellationsgericht_VD.2023.9": {
       "fassungsToken": "2025-02-21"
@@ -8930,7 +9149,7 @@
       "fassungsToken": "2024-09-27"
     },
     "bpatger_O2022_007": {
-      "fassungsToken": "59657672c9e3e055501e3abab1999723b0801443e992818ebb3046da4269f4bd"
+      "fassungsToken": "c796096bb2fa36e9537b8d380bc648c27fd735626b778c0c23ccecbe5cb9e8f9"
     },
     "bs_appellationsgericht_BES.2023.146": {
       "fassungsToken": "2025-01-25"

@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-06-26",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "bund/bger/2C_291_2023",
@@ -158,6 +158,10 @@
           "typ": "dispositiv",
           "bloecke": [
             {
+              "marke": null,
+              "text": "Demnach erkennt das Bundesgericht:"
+            },
+            {
               "marke": "1.",
               "text": "Auf die Beschwerde in öffentlich-rechtlichen Angelegenheiten wird nicht eingetreten."
             },
@@ -207,10 +211,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/aza/http/index.php?lang=de&type=highlight_simple_query&page=3&from_date=07.05.2024&to_date=10.05.2024&sort=relevance&insertion_date=&top_subcollection_aza=all&query_words=&rank=28&azaclir=aza&highlight_docid=aza%3A%2F%2F08-05-2024-2C_291-2023&number_of_ranks=79",
-      "abgerufen": "2026-06-26",
+      "abgerufen": "2026-12-26",
       "fassungsToken": "bf49b8a564d24e4d79e20b5315bde4baada0e7d491b6ce61533f02b43429b839",
-      "sha": "287007780082c7c89b0bafb9cbb6a94e053976642b6c4808c45bbe00c9e17e0e",
-      "ecli": "ECLI:CH:BGER:2024:2C_291.2023"
+      "sha": "3198b7c8be27d88d5b0280897d3ce8d0fab39368d716a53ec9a64cf5a925323f",
+      "ecli": "ECLI:CH:BGER:2024:2C_291.2023",
+      "gliederung": "am-volltext-geprueft"
     }
   ]
 }

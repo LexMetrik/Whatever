@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-28",
+  "erzeugt": "2026-12-26",
   "eintraege": [
     {
       "id": "kanton/BE/be_verwaltungsgericht/2002026590",
@@ -24,24 +24,78 @@
           "typ": "erwaegung",
           "bloecke": [
             {
-              "marke": "E. 1",
-              "tiefe": 1,
+              "marke": null,
+              "text": "Der Einzelrichter zieht in Erwägung:"
+            },
+            {
+              "marke": null,
+              "text": " Die Stv. Regierungsstatthalterin des Verwaltungskreises Biel/Bienne (Vorinstanz) wies mit Entscheid vom 21. Juli 2026 die Beschwerde von A.________ (Beschwerdeführende) gegen die Verfügung der B.________ (Beschwerdegegnerin), vom 27. März 2026 betreffend das Sozialhilfebudget ab April 2026 (Akten der Vorinstanz [act. II], durchsichtiges Faszikel \"Beilagen Beschwerdegegnerin\", Beilage 13; vgl. auch Beilage 3) ab, soweit sie darauf eintrat."
+            },
+            {
+              "marke": null,
+              "text": " Hiergegen erhoben A.________ mit Eingabe vom 31. Juli 2026 (Postaufgabe 3. August 2026) Beschwerde. Mit E-Mail vom 16. August 2026 reichten sie weitere Unterlagen ein, unter Hinweis, dass keine weiteren Anträge damit verbunden würden."
+            },
+            {
+              "marke": null,
+              "text": " Der Entscheid in der Sache ist ebenso wie das Verfahren grundsätzlich auf den Streitgegenstand begrenzt. Dieser bezeichnet im Beschwerdeverfahren den Umfang, in dem das mit der angefochtenen Verfügung geregelte Rechtsverhältnis umstritten ist. Zur Bestimmung des Streitgegenstands ist somit von der angefochtenen Verfügung bzw. vom angefochtenen Entscheid, dem sog. Anfechtungsobjekt, auszugehen. Dieses gibt den Rahmen des Streitgegenstands vor; er kann grundsätzlich nicht über das hinausgehen, was die Vorinstanz geregelt hat. Innerhalb des vorgegebenen Rahmens bezeichnen die Parteien in ihren Rechtsmitteleingaben den Streitgegenstand (BVR 2017 S. 514 E. 1.2, 2011 S. 391 E. 2.1; RUTH HERZOG, in: HERZOG/DAUM [Hrsg.], Kommentar zum bernischen VRPG, 2. Aufl. 2020, Art. 72 N. 12). Einzig möglicher Streitgegenstand ist vorliegend der Sozialhilfeanspruch ab April 2026 (vgl. angefochtener Entscheid [act. II 45 ff.] E. 1.6; betreffend Darlehen [vgl. separate Eingabe vom 31. Juli 2026] fehlte es bereits im vorinstanzlichen Verfahren an einem aktuellen Rechtsschutzinteresse [vgl. angefochtener Entscheid {act. II 45 ff.} E. 5.4 f.])."
+            },
+            {
+              "marke": null,
+              "text": " Die Beschwerdeführenden hielten in der Beschwerde (S. 1) ausdrücklich fest, dass sich ihre Beschwerde nicht gegen die einzelnen Berechnungspositionen bzw. die Budgetberechnung ab April 2026 richtet. Entsprechend wurde eine andere Berechnung des Sozialhilfeanspruchs bzw. einzelner Budgetpositionen weder explizit noch sinngemäss geltend gemacht (vgl. Beschwerde S. 15 f.). Vielmehr erschöpfen sich ihre Ausführungen in einer umfangreichen Darstellung der als schwierig empfundenen persönlichen Umstände, verbunden mit dem wiederholt geäusserten Wunsch nach einer \"Gesamtwürdigung\" aller relevanten Umstände (vgl. etwa Beschwerde S. 11 und S. 15), ohne jedoch geltend zu machen, dass eine derartige \"Gesamtwürdigung\" zu einem anderen bzw. höheren Sozialhilfeanspruch ab April 2026 führen würde. Damit wird der einzig mögliche Streitgegenstand (Sozialhilfebudget ab April 2026) nicht beanstandet. Es fehlt daher an einem schutzwürdigen Interesse, weshalb auf die Beschwerde offensichtlich nicht einzutreten ist."
+            },
+            {
+              "marke": null,
+              "text": " Selbst wenn jedoch auf die Beschwerde teilweise eingetreten werden könnte, wäre sie offensichtlich abzuweisen, da die Vorinstanz sämtliche Budgetpositionen einlässlich begründete sowie in Kenntnis der persönlichen Umstände der Beschwerdeführenden abhandelte, mithin die von ihnen verlangte gesamthafte (rechtliche) Würdigung vornahm."
+            },
+            {
+              "marke": null,
+              "text": " Unter den gegebenen Umständen erübrigt sich die Durchführung eines Schriftenwechsels (Art. 83 i.V.m. Art. 69 Abs. 1 des Gesetzes vom 23. Mai 1989 über die Verwaltungsrechtspflege [VRPG; BSG 155.21])."
+            },
+            {
+              "marke": null,
+              "text": " Gemäss Art. 102 VRPG i.V.m. Art. 53 des Gesetzes vom 11. Juni 2001 über die öffentliche Sozialhilfe (Sozialhilfegesetz, SHG; BSG 860.1) werden in Verfahren vor den Sozialdiensten und den Beschwerdeinstanzen vorbehältlich – hier nicht vorliegender – mutwilliger oder leichtfertiger Prozessführung keine Verfahrenskosten erhoben."
+            },
+            {
+              "marke": null,
+              "text": " Eine Parteientschädigung ist nicht zuzusprechen."
+            },
+            {
+              "marke": null,
+              "text": " Für diesen Entscheid ist der Einzelrichter zuständig (Art. 57 Abs. 1 des kantonalen Gesetzes vom 11. Juni 2009 über die Organisation der Gerichtsbehörden und der Staatsanwaltschaft [GSOG; BSG 161.1])."
+            }
+          ]
+        },
+        {
+          "typ": "dispositiv",
+          "bloecke": [
+            {
+              "marke": null,
+              "text": "Demnach entscheidet der Einzelrichter:"
+            },
+            {
+              "marke": "1.",
               "text": "Auf die Beschwerde wird nicht eingetreten."
             },
             {
-              "marke": "E. 2",
-              "tiefe": 1,
+              "marke": "2.",
               "text": "Es werden weder Verfahrenskosten erhoben noch wird eine Parteientschädigung zugesprochen."
             },
             {
-              "marke": "E. 3",
-              "tiefe": 1,
-              "text": "Zu eröffnen (R): - A.________ - B.________ (mit E-Mail vom 16. August 2026 samt Beilagen) - Regierungsstatthalterin des Verwaltungskreises Biel/Bienne (mit E- Mail vom 16. August 2026 samt Beilagen) Der Einzelrichter: Die Gerichtsschreiberin: Rechtsmittelbelehrung Gegen dieses Urteil kann innert 30 Tagen seit Zustellung der schriftlichen Begründung beim Bundesgericht, Schweizerhofquai 6, 6004 Luzern, Beschwerde in öffentlich-rechtlichen Angelegenheiten gemäss Art. 39 ff., 82 ff. und 90 ff. des Bundesgesetzes vom 17. Juni 2005 über das Bundesgericht (BGG; SR 173.110) geführt werden."
+              "marke": "3.",
+              "text": "Zu eröffnen (R): - A.________ - B.________ (mit E-Mail vom 16. August 2026 samt Beilagen) - Regierungsstatthalterin des Verwaltungskreises Biel/Bienne (mit E- Mail vom 16. August 2026 samt Beilagen)"
+            },
+            {
+              "marke": null,
+              "text": "Der Einzelrichter: Die Gerichtsschreiberin: Rechtsmittelbelehrung Gegen dieses Urteil kann innert 30 Tagen seit Zustellung der schriftlichen Begründung beim Bundesgericht, Schweizerhofquai 6, 6004 Luzern, Beschwerde in öffentlich-rechtlichen Angelegenheiten gemäss Art. 39 ff., 82 ff. und 90 ff. des Bundesgesetzes vom 17. Juni 2005 über das Bundesgericht (BGG; SR 173.110) geführt werden."
             }
           ]
         }
       ],
-      "dispositivOrders": [],
+      "dispositivOrders": [
+        "Auf die Beschwerde wird nicht eingetreten.",
+        "Es werden weder Verfahrenskosten erhoben noch wird eine Parteientschädigung zugesprochen.",
+        "Zu eröffnen (R): - A.________ - B.________ (mit E-Mail vom 16. August 2026 samt Beilagen) - Regierungsstatthalterin des Verwaltungskreises Biel/Bienne (mit E- Mail vom 16. August 2026 samt Beilagen)"
+      ],
       "zitierteNormen": [
         "Art. 102 VRPG"
       ],
@@ -51,10 +105,11 @@
       "kuratierung": "maschinell",
       "quelle": "opencaselaw",
       "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2026_590_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad24efc88730477e749b586be3339ce10b8420cd975348732905560805809f657b06c0aee68fbcf054ed84a176ab064c296?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad24efc88730477e749b586be3339ce10b8420cd975348732905560805809f657b06c0aee68fbcf054ed84a176ab064c296&pathIsEncrypted=1&dossiernummer=200_2026_590",
-      "abgerufen": "2026-09-28",
-      "fassungsToken": "242b27e5d1d4fb9cf752e8ac5526add82a67ba294b721d7e56fa521bfb57320d",
-      "sha": "79b79b6e825e01922638284a1d6c972dbe97e3356840a206719529afe6883952",
-      "ecli": "ECLI:CH:BEV:2026:200.2026.590"
+      "abgerufen": "2026-12-26",
+      "fassungsToken": "026131918a5e44e5a522a71d1fe01926f36279fc6452a725f75b6294613ef60c",
+      "sha": "f7cdb3dd16268866f2e310026a318ce96978cd1720d2ff2858283da456fbb748",
+      "ecli": "ECLI:CH:BEV:2026:200.2026.590",
+      "gliederung": "ungegliedert"
     }
   ]
 }
