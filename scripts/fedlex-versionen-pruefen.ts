@@ -42,7 +42,8 @@
 //          nachführen, Anker/Wortlaute neu verifizieren (§7), Quellen-Register
 //          nachführen.
 //          Eigener Zustand OHNE HTML (nicht rot, 26.12.2026): neuere geltende Konsolidierung,
-//          aber KEINE davon als HTML ausgeliefert — neu pinnen ist dann unmöglich. Gemeldet
+//          aber KEINE davon als HTML ausgeliefert — neu pinnen ist dann unmöglich (mit
+//          angekündigter Aufhebung bleibt es rot). Gemeldet
 //          über Handschritt-Zettel + Verfallsregister; sobald HTML vorliegt, wieder ÜBERHOLT.
 // Exit 0 → alle Pins aktuell; künftige Fassungen/Aufhebungen nur als HINWEIS;
 //          anerkannte Aufhebungen als ehrliches OK «bewusst historisch».
@@ -335,7 +336,10 @@ export function bewerte(
   const kuenftig = daten.filter((d) => d > heute);
   const neuesteGeltende = geltend[geltend.length - 1] ?? '(keine)';
 
-  if (neuesteGeltende > pin.kons && ohneHtml(html, pin.kons, heute)) {
+  // Bei angekündigter Ganz-Aufhebung NICHT nachsichtig: dort ist Warten auf HTML nicht das
+  // Mittel (womöglich kommt keines mehr), sondern ein Entscheid von Hand ⇒ bleibt ÜBERHOLT.
+  const fehltHtml = neuesteGeltende > pin.kons && ohneHtml(html, pin.kons, heute);
+  if (fehltHtml && !noLonger) {
     return {
       art: 'OHNE HTML',
       text: `OHNE HTML  ${pin.name}: gepinnt ${pin.kons}, Fedlex führt ${neuesteGeltende} als geltend, liefert sie aber noch nicht als HTML → neu pinnen, sobald sie vorliegt${vermerk}`,
@@ -344,7 +348,7 @@ export function bewerte(
   if (neuesteGeltende > pin.kons) {
     return {
       art: 'ÜBERHOLT',
-      text: `ÜBERHOLT   ${pin.name}: gepinnt ${pin.kons}, geltend ist ${neuesteGeltende} → neu pinnen + §7-Verifikation!${vermerk}`,
+      text: `ÜBERHOLT   ${pin.name}: gepinnt ${pin.kons}, geltend ist ${neuesteGeltende} → neu pinnen + §7-Verifikation!${fehltHtml ? ` (noch ohne HTML; Aufhebung per ${noLonger} angekündigt → von Hand entscheiden)` : ''}${vermerk}`,
     };
   }
   // G-AUFH: künftige Ganz-Aufhebung ⇒ WARN-Vorwarnung mit Datum (blockiert nicht).

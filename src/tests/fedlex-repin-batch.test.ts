@@ -57,14 +57,15 @@ describe('erhebeRepin — geltende Fassung ohne HTML (Fall 15.1.2027)', () => {
   });
   // [eli, Konsolidierung, html-Dateiendung | null = Fedlex liefert kein HTML]
   const GRAPH: [string, string, string | null][] = [
-    ['cc/2020/552', '2026-07-01', '-2'], ['cc/2020/552', '2027-01-15', '-3'],
+    ['cc/2020/552', '2026-07-01', '-2'], ['cc/2020/552', '2026-12-01', '-4'], ['cc/2020/552', '2027-01-15', '-3'],
     ['cc/2018/493', '2026-10-01', '-1'], ['cc/2018/493', '2027-01-15', null],
     ['cc/2007/759', '2026-10-01', '-1'], ['cc/2007/759', '2027-01-01', ''], ['cc/2007/759', '2027-01-15', null],
   ];
-  const stub = (async (_u: unknown, init?: RequestInit) => {
+  const stub = (aufhebung?: { eli: string; ab: string }) => (async (_u: unknown, init?: RequestInit) => {
     const html = decodeURIComponent(String(init?.body)).includes('isExemplifiedBy');
     const bindings = GRAPH.filter(([, , n]) => !html || n !== null).map(([eli, d, n]) => ({
       abstract: { value: `https://fedlex.data.admin.ch/eli/${eli}` }, date: { value: d },
+      ...(!html && eli === aufhebung?.eli ? { noLonger: { value: aufhebung.ab } } : {}),
       ...(html ? { file: { value: `https://x.test/${eli}/${d}-de-html${n}.html` } } : {}),
     }));
     return new Response(JSON.stringify({ results: { bindings } }), { headers: { 'content-type': 'application/json' } });
@@ -77,11 +78,17 @@ describe('erhebeRepin — geltende Fassung ohne HTML (Fall 15.1.2027)', () => {
   const erlasse = [erlass('MEPV', 'cc/2020/552', '20260701'), erlass('VEV', 'cc/2018/493', '20261001'), erlass('VZAE', 'cc/2007/759', '20261001')];
 
   it('hebt die auflösbaren (auch auf eine Zwischenfassung) und meldet die übrigen', async () => {
-    const r = await erhebeRepin(erlasse, pins, '2027-01-18', stub);
+    const r = await erhebeRepin(erlasse, pins, '2027-01-18', stub());
     expect(r.ziele.map((z) => [z.name, z.neuKons, z.neuN])).toEqual([['mepv', '2027-01-15', 3], ['vzae', '2027-01-01', 0]]);
     expect(r.ungeloest.map((z) => [z.name, z.altKons, z.neuKons, z.ohneHtml])).toEqual([
       ['vev', '2026-10-01', '2027-01-15', true], ['vzae', '2027-01-01', '2027-01-15', true],
     ]);
+  });
+  it('angekündigte Aufhebung nimmt den Erlass nicht aus der Meldung; eine wirksame schon', async () => {
+    const namen = async (ab: string) =>
+      (await erhebeRepin(erlasse, pins, '2027-01-18', stub({ eli: 'cc/2018/493', ab }))).ungeloest.map((z) => z.name);
+    expect(await namen('2028-01-01')).toContain('vev');
+    expect(await namen('2027-01-01')).not.toContain('vev');
   });
 });
 
@@ -91,7 +98,7 @@ describe('fedlex-frische.yml — Handschritt-Zettel', () => {
   const block = schritt.slice(schritt.indexOf('run: |\n') + 7).replace(/^ {10}/gm, '');
 
   /** Fährt den run-Block gegen ein Ersatz-`gh`; `nr` = offener Zettel (leer = keiner). */
-  function zettel(log: string | null, nr = ''): { status: number | null; gh: string } {
+  function zettel(log: string | null, nr = ''): { status: number | null; gh: string; aus: string } {
     const dir = mkdtempSync(join(tmpdir(), 'ff-zettel-'));
     if (log !== null) writeFileSync(join(dir, 'repin.log'), log);
     writeFileSync(join(dir, 'gh'), '#!/usr/bin/env bash\necho "gh $*" >> gh.log\n[ "$1" = api ] && printf %s "$NR"\nexit 0\n');
@@ -100,9 +107,9 @@ describe('fedlex-frische.yml — Handschritt-Zettel', () => {
     const r = spawnSync('bash', ['-e', '-c', block], {
       cwd: dir, encoding: 'utf8', env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, NR: nr, RUN_URL: 'https://x.test', GITHUB_REPOSITORY: 'o/r' },
     });
-    return { status: r.status, gh: readFileSync(join(dir, 'gh.log'), 'utf8') };
+    return { status: r.status, aus: r.stdout, gh: readFileSync(join(dir, 'gh.log'), 'utf8') };
   }
-  const LOG = '  ✎ mepv: a → b\n  ⚠ vev: Fedlex führt …\n  ⚠ asylv3: Fedlex führt …\n';
+  const LOG = 'fedlex-repin-batch (Laufdatum 2027-01-18):\n  ✎ mepv: a → b\n  ⚠ vev: Fedlex führt …\n  ⚠ asylv3: Fedlex führt …\n';
 
   it('läuft auch nach einem gescheiterten Schritt', () => {
     expect(schritt).toMatch(/if: \$\{\{ !cancelled\(\) \}\}/);
@@ -113,7 +120,19 @@ describe('fedlex-frische.yml — Handschritt-Zettel', () => {
     expect(neu.gh).toMatch(/gh issue create .*[\s\S]*- vev: [\s\S]*- asylv3: /);
     expect(neu.gh).not.toContain('mepv');
     expect(zettel(LOG, '77').gh).toMatch(/gh issue edit 77 --body [\s\S]*- vev: /);
-    for (const leer of ['  ✎ mepv: a → b\n', null]) expect(zettel(leer)).toEqual({ status: 0, gh: '' });
+    const ohneFall = LOG.replace(/^.*⚠.*\n/gm, '');
+    const leer = zettel(ohneFall);
+    expect(leer.status).toBe(0);
+    expect(leer.gh).not.toMatch(/gh issue/);
+    expect(zettel(ohneFall, '77').gh).toMatch(/gh issue edit 77 --body .*kein Handschritt-Fall mehr/);
+  });
+  it('Protokoll fehlt oder bricht vor der Erhebung ab ⇒ rot mit Meldung, keine Entwarnung', () => {
+    for (const log of [null, 'FEHLER: Fedlex-SPARQL nicht erreichbar\n']) {
+      const r = zettel(log);
+      expect(r.status).toBe(1);
+      expect(r.aus).toContain('Protokoll des Batch-Re-Pins fehlt');
+      expect(r.aus).not.toContain('Kein Handschritt-Fall');
+    }
   });
 });
 

@@ -490,9 +490,16 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          pins=$(grep '⚠' repin.log | sed 's/^ *⚠ */- /') || { echo "Kein Handschritt-Fall."; exit 0; }
+          # Fehlt das Protokoll oder die Kopfzeile des Batch-Laufs, ist nichts erhoben — keine Entwarnung.
+          grep -q '^fedlex-repin-batch (Laufdatum' repin.log || { echo "::error::Protokoll des Batch-Re-Pins fehlt oder ist unvollständig — keine Aussage über Handschritt-Fälle."; exit 1; }
+          pins=$(grep '⚠' repin.log | sed 's/^ *⚠ */- /') || pins=
           offen=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=alarm:fedlex-repin&state=open&creator=github-actions%5Bbot%5D" -q '[.[]|select(.pull_request|not)][0].number // empty') || { echo "::warning::Zettel-Suche gescheitert — Anlage ohne Fund"; offen=; }
-          rumpf=$(printf '%s\n' "Diese Bundes-Erlasse sind überholt, liessen sich aber NICHT automatisch auf die geltende Fassung heben (Stand $(date -u +%F)):" "" "$pins" "" "Fehlt nur das HTML bei Fedlex, versucht es der nächste Wochenlauf erneut; bis dahin zeigt LexMetrik dort die ältere Fassung. Bei «manuell prüfen»: §7-Handschritt, html-N via SPARQL isExemplifiedBy klären, dann fedlex:repin-batch. Details im Lauf-Log: ${RUN_URL}")
+          if [ -z "$pins" ]; then
+            echo "Kein Handschritt-Fall."
+            [ -z "$offen" ] || gh issue edit "$offen" --body "Stand $(date -u +%F): kein Handschritt-Fall mehr, der Zettel kann geschlossen werden. Lauf: ${RUN_URL}"
+            exit 0
+          fi
+          rumpf=$(printf '%s\n' "Diese Bundes-Erlasse sind überholt, liessen sich aber NICHT automatisch auf die geltende Fassung heben (Stand $(date -u +%F)):" "" "$pins" "" "Fehlt nur das HTML bei Fedlex, versucht es der nächste Wochenlauf erneut; bis dahin zeigt LexMetrik dort die ältere Fassung. Bei «manuell prüfen»: §7-Handschritt, html-N via SPARQL isExemplifiedBy klären, dann fedlex:repin-batch. Ist der Lauf rot, sind auch seine übrigen Re-Pins nicht gelandet: ${RUN_URL}")
           if [ -n "$offen" ]; then gh issue edit "$offen" --body "$rumpf"; exit 0; fi
           for l in "--label alarm:fedlex-repin" ""; do gh issue create $l --title "🟠 Fedlex-Re-Pin Handschritt fällig ($(date -u +%F))" --body "$rumpf" && exit 0; done
           exit 1

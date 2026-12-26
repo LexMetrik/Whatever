@@ -27,7 +27,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sparqlBatch, type FetchImpl } from './fedlex-sparql.ts';
-import { lesePinsVoll } from './fedlex-pins.ts';
+import { lesePinsVoll, type PinVoll } from './fedlex-pins.ts';
 import { loeseHtmlManifeste, ohneHtml, type HtmlStand } from './fedlex-manifest.ts';
 import { anerkannteAufhebungNachEli } from '../src/lib/normtext/aufhebungen.ts';
 
@@ -77,7 +77,10 @@ export type AufhebungEintrag = {
 // zweite Ausschluss-Dimension neben istUeberholt.
 export type NichtKanonischEintrag = { key: string; gepinntN: number; kanonischN: number };
 /** Überholt, aber Fedlex liefert die geltende Fassung noch nicht als HTML (Re-Pin unmöglich). */
-export type OhneHtmlEintrag = { key: string; sr: string; kuerzel: string; gepinnt: string; geltend: string };
+export type OhneHtmlEintrag = { key: string; sr: string; kuerzel: string; gepinnt: string; geltend: string;
+  /** Inkrafttreten der ersten Fassung nach dem Pin: seither ist unser Text überholt. */
+  seit: string;
+};
 export type Erhebung = {
   wiedervorlage: WiedervorlageEintrag[];
   currency: Record<string, CurrencyEintrag>;
@@ -182,6 +185,16 @@ SELECT ?abstract ?date ?noLonger WHERE {
     // in beiden Fällen sichtbar (§8: nicht wegglätten, nicht stillschweigend
     // entfernen). Der geprüft-Chip bleibt in beiden Fällen aus.
     const noLonger = noLongerProEli.get(eli) ?? null;
+    // Überholt VOR dem Aufhebungs-Zweig: bis zum Aufhebungstag gilt der Erlass, eine neuere
+    // Fassung ist also fällig (sonst fehlte er im Re-Pin, im Zettel und im Register).
+    const geltend = daten.filter((d) => d <= datum).at(-1);
+    const istUeberholt = !!geltend && geltend > gepinnt && !(noLonger && noLonger <= datum);
+    if (istUeberholt) {
+      ueberholt.push({ key: e.key, gepinnt, geltend });
+      if (ohneHtml(htmlProEli.get(eli) ?? [], gepinnt, datum)) {
+        ohneHtmlListe.push({ key: e.key, sr: e.sr!, kuerzel: e.kuerzel, gepinnt, geltend, seit: daten.find((d) => d > gepinnt)! });
+      }
+    }
     if (noLonger) {
       const kuenftig = noLonger > datum;
       // Identische Bedingung wie im Tor (fedlex-versionen-pruefen.ts): eine
@@ -200,10 +213,7 @@ SELECT ?abstract ?date ?noLonger WHERE {
       continue;
     }
     if (daten.length === 0) { ohneDaten.push(e.key); continue; }
-    const geltendListe = daten.filter((d) => d <= datum);
-    const geltend = geltendListe[geltendListe.length - 1];
     const naechste = daten.find((d) => d > datum); // sortiert asc → früheste künftige
-    const istUeberholt = !!geltend && geltend > gepinnt;
 
     // Kanonik als ZWEITE Ausschluss-Dimension (Gegenprüfung #414, Befund 4):
     // aktuelles Datum, aber nicht-kanonische Manifestation ⇒ die gepinnte
@@ -214,10 +224,6 @@ SELECT ?abstract ?date ?noLonger WHERE {
       nichtKanonisch.push({ key: e.key, ...kanonikBefund });
     }
 
-    if (istUeberholt) ueberholt.push({ key: e.key, gepinnt, geltend: geltend! });
-    if (istUeberholt && ohneHtml(htmlProEli.get(eli) ?? [], gepinnt, datum)) {
-      ohneHtmlListe.push({ key: e.key, sr: e.sr!, kuerzel: e.kuerzel, gepinnt, geltend: geltend! });
-    }
     if (naechste) wiedervorlage.push({ key: e.key, sr: e.sr!, kuerzel: e.kuerzel, gepinnt, naechste });
     // §8: geprüft-Chip nur für aktuelle (nicht überholte) UND kanonisch
     // gepinnte Erlasse.
@@ -259,7 +265,7 @@ export function baueAutoBlock(
     '| Erlass (überholt, ohne HTML) | Fundstelle | Aktuell gepinnt | Rhythmus | Nächste Prüfung |',
     '|---|---|---|---|---|',
     ...ohneHtmlListe.map((e) =>
-      `| Fassung ohne HTML: ${e.kuerzel} (SR ${e.sr}) | \`scripts/fedlex-cache.sh\` (${e.key}) | gepinnt ${deDatum(e.gepinnt)}; Fedlex führt die Fassung ${deDatum(e.geltend)} als geltend, liefert sie aber noch nicht als HTML (geprüft ${deDatum(datum)}) | wöchentlich — re-pinnen, sobald HTML vorliegt (§7) | ${deDatum(inSiebenTagen(datum))} |`,
+      `| Fassung ohne HTML: ${e.kuerzel} (SR ${e.sr}) | \`scripts/fedlex-cache.sh\` (${e.key}) | gepinnt ${deDatum(e.gepinnt)}; Fedlex führt die Fassung ${deDatum(e.geltend)} als geltend, liefert sie aber noch nicht als HTML (geprüft ${deDatum(datum)}); unser Text ist seit ${deDatum(e.seit)} überholt | wöchentlich — re-pinnen, sobald HTML vorliegt (§7) | ${deDatum(inSiebenTagen(datum))} |`,
     ),
   ];
   // Aufhebungs-Sektion: eine bereits erfolgte Aufhebung trägt in der letzten
@@ -349,6 +355,49 @@ export function currencyJson(currency: Record<string, CurrencyEintrag>): string 
   return JSON.stringify(sortiert, null, 2) + '\n';
 }
 
+/**
+ * Netz-Teil des Laufs: Kanonik + html-Stände auflösen, erheben, AUTO-Block bauen. `main()`
+ * schreibt nur noch — so ist die Verdrahtung «ohne HTML → Register-Zeile» testbar.
+ */
+export async function erhebeLauf(
+  erlasse: ErlassBasis[], vollPins: PinVoll[], datum: string, fetchImpl: FetchImpl,
+): Promise<{ erhebung: Erhebung; block: string }> {
+  // ─── Kanonik-Dimension (Gegenprüfung #414, Befund 4) ───────────────────────
+  // DIESELBE Quelle wie der Kanonik-Arbiter in check:fedlex-versionen:
+  // lesePinsVoll() (SSoT = scripts/fedlex-cache.sh) + loeseHtmlManifeste()
+  // (isExemplifiedBy). Keine dritte Ableitung (§5). Der Join läuft über den
+  // Abstract-ELI, weil die beiden Schlüsselräume verschieden schreiben
+  // (register.json «ZGB» vs. cache.sh «zgb»); über den ELI decken sich beide
+  // Mengen exakt (227/227, gemessen 3.8.2026).
+  //
+  // Scheitert die Auflösung, wird NICHT weitergemacht: ohne Kanonik-Wissen
+  // würden wieder Frische-Chips für womöglich nicht-kanonische Pins geschrieben
+  // — genau der Zustand, den dieser Nachzug beseitigt. Lieber kein Sidecar als
+  // ein zu optimistisches (§8).
+  const htmlProEli = new Map<string, HtmlStand[]>();
+  const nichtKanonischeElis = new Map<string, { gepinntN: number; kanonischN: number }>();
+  let manifeste: Awaited<ReturnType<typeof loeseHtmlManifeste>>;
+  try {
+    manifeste = await loeseHtmlManifeste(vollPins, fetchImpl);
+  } catch (e) {
+    throw new Error(
+      `Kanonik-Auflösung (isExemplifiedBy) nicht möglich (${e instanceof Error ? e.message : e}).\n` +
+        'Ohne sie liesse sich nicht entscheiden, welche Erlasse einen Frische-Chip verdienen — Abbruch statt Rateschluss.',
+    );
+  }
+  for (const p of vollPins) {
+    const b = manifeste.get(p.name);
+    if (b) htmlProEli.set(p.eli, b.html);
+    // n === null ⇒ keine html-Manifestation via isExemplifiedBy auflösbar;
+    // dann trägt die Inhalts-Sonde in cache.sh die Verifikation (gleiche
+    // Auslassung wie im Tor, fedlex-versionen-pruefen.ts:259).
+    if (!b || b.n === null) continue;
+    if (b.n !== p.n) nichtKanonischeElis.set(p.eli, { gepinntN: p.n, kanonischN: b.n });
+  }
+  const erhebung = await erhebe(erlasse, datum, fetchImpl, nichtKanonischeElis, htmlProEli);
+  return { erhebung, block: baueAutoBlock(erhebung.wiedervorlage, datum, erhebung.aufhebungen, erhebung.ohneHtml) };
+}
+
 // ─── CLI ─────────────────────────────────────────────────────────────────────
 
 function heute(): string {
@@ -365,47 +414,12 @@ async function main() {
   }
   const erlasse = (JSON.parse(readFileSync(REGISTER_JSON, 'utf8')) as { erlasse: ErlassBasis[] }).erlasse;
 
-  // ─── Kanonik-Dimension (Gegenprüfung #414, Befund 4) ───────────────────────
-  // DIESELBE Quelle wie der Kanonik-Arbiter in check:fedlex-versionen:
-  // lesePinsVoll() (SSoT = scripts/fedlex-cache.sh) + loeseHtmlManifeste()
-  // (isExemplifiedBy). Keine dritte Ableitung (§5). Der Join läuft über den
-  // Abstract-ELI, weil die beiden Schlüsselräume verschieden schreiben
-  // (register.json «ZGB» vs. cache.sh «zgb»); über den ELI decken sich beide
-  // Mengen exakt (227/227, gemessen 3.8.2026).
-  //
-  // Scheitert die Auflösung, wird NICHT weitergemacht: ohne Kanonik-Wissen
-  // würden wieder Frische-Chips für womöglich nicht-kanonische Pins geschrieben
-  // — genau der Zustand, den dieser Nachzug beseitigt. Lieber kein Sidecar als
-  // ein zu optimistisches (§8).
-  let nichtKanonischeElis: Map<string, { gepinntN: number; kanonischN: number }>;
-  const htmlProEli = new Map<string, HtmlStand[]>();
-  try {
-    const vollPins = lesePinsVoll();
-    const manifeste = await loeseHtmlManifeste(vollPins);
-    nichtKanonischeElis = new Map();
-    for (const p of vollPins) {
-      const b = manifeste.get(p.name);
-      if (b) htmlProEli.set(p.eli, b.html);
-      // n === null ⇒ keine html-Manifestation via isExemplifiedBy auflösbar;
-      // dann trägt die Inhalts-Sonde in cache.sh die Verifikation (gleiche
-      // Auslassung wie im Tor, fedlex-versionen-pruefen.ts:259).
-      if (!b || b.n === null) continue;
-      if (b.n !== p.n) nichtKanonischeElis.set(p.eli, { gepinntN: p.n, kanonischN: b.n });
-    }
-  } catch (e) {
-    console.error(
-      `FEHLER: Kanonik-Auflösung (isExemplifiedBy) nicht möglich (${e instanceof Error ? e.message : e}).\n` +
-        'Ohne sie liesse sich nicht entscheiden, welche Erlasse einen Frische-Chip verdienen — Abbruch statt Rateschluss.',
-    );
-    process.exit(2);
-    return;
-  }
-
   let erhebung: Erhebung;
+  let block: string;
   try {
-    erhebung = await erhebe(erlasse, datum, fetch, nichtKanonischeElis, htmlProEli);
+    ({ erhebung, block } = await erhebeLauf(erlasse, lesePinsVoll(), datum, fetch));
   } catch (e) {
-    console.error(`FEHLER: Fedlex-SPARQL nicht erreichbar (${e instanceof Error ? e.message : e}).`);
+    console.error(`FEHLER: Fedlex-Erhebung gescheitert: ${e instanceof Error ? e.message : e}`);
     process.exit(2);
     return;
   }
@@ -413,7 +427,7 @@ async function main() {
   const { wiedervorlage, currency, ueberholt, aufhebungen, nichtKanonisch, ohneDaten } = erhebung;
 
   const md = readFileSync(VERFALL_MD, 'utf8');
-  writeFileSync(VERFALL_MD, schreibeVerfallMd(md, baueAutoBlock(wiedervorlage, datum, aufhebungen, erhebung.ohneHtml)), 'utf8');
+  writeFileSync(VERFALL_MD, schreibeVerfallMd(md, block), 'utf8');
   writeFileSync(CURRENCY_JSON, currencyJson(currency), 'utf8');
 
   console.log(`gen:fedlex-wiedervorlage (Laufdatum ${datum}):`);

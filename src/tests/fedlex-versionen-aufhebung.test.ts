@@ -104,6 +104,11 @@ describe('bewerte — OHNE HTML ist eng definiert (§6.7)', () => {
     expect(art([])).toBe('ÜBERHOLT');
     expect(art(['2026-10-01'], '2027-01-01')).toBe('AUFGEHOBEN');
   });
+  it('angekündigte Aufhebung + neuere Fassung ohne HTML ⇒ ÜBERHOLT (rot), Aufhebung genannt', () => {
+    const v = bewerte(pin, daten, '2028-01-01', '2027-01-18', undefined, [{ kons: '2026-10-01', file: 'x' }]);
+    expect(v.art).toBe('ÜBERHOLT');
+    expect(v.text).toContain('Aufhebung per 2028-01-01 angekündigt');
+  });
 });
 
 describe('bewerte — bestehende Grün-Semantik unverändert (byte-genau)', () => {
