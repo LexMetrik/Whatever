@@ -224,10 +224,21 @@ describe('E4-B01 Nachzug · Strahl = Liste bei gespeicherter Kantonwahl', () => 
     });
   }
 
-  it('OR + ZH schneidet nichts (ZH fehlt in OR) — gleich viel wie ohne Kantonwahl', () => {
-    const s = shard('OR');
-    const mit = histogrammAusShard(s, BEDIENBARE_KLASSEN, ['ZH']);
+  // Festes Beispiel statt lebender Shard: der Fall «Kanton fehlt im Erlass» gilt nur, solange
+  // kein Urteil dieses Kantons den Erlass zitiert — am OR ist das seit dem Zürcher Zuwachs vorbei.
+  it('ein Kanton ohne Kante im Erlass schneidet nichts — gleich viel wie ohne Kantonwahl', () => {
+    const kopf = (kanton: string, status: BezugStatus, datum: string) => ({
+      zitierung: '', regesteKurz: null, datum,
+      facetten: { quelltyp: 'entscheid' as const, ebene: kanton === 'CH' ? 'bund' as const : 'kanton' as const, kanton, gericht: 'x', status },
+    });
+    const s: BezugsShard = {
+      erzeugt: '2026-01-01', erlass: 'X', erlassEbene: 'bund',
+      dokumente: { a: kopf('CH', 'bge', '2020-05-05'), b: kopf('BE', 'kantonal', '2021-06-06') },
+      proArtikel: { '1': [{ key: 'a', gewicht: 1 }, { key: 'b', gewicht: null }], '2': [{ key: 'b', gewicht: null }] },
+      gesamtProArtikel: {},
+    };
     const ohne = histogrammAusShard(s, BEDIENBARE_KLASSEN, []);
-    expect(mit).toEqual(ohne);
+    expect(ohne.balken).toEqual([{ jahr: 2020, anzahl: 1 }, { jahr: 2021, anzahl: 2 }]);
+    expect(histogrammAusShard(s, BEDIENBARE_KLASSEN, ['ZH'])).toEqual(ohne);
   });
 });
