@@ -43,7 +43,8 @@ describe('sammleTermine — gegen das echte Register', () => {
   });
   it('erfasst die weiteren datierten Verfälle aus «Pflege & Termine»', () => {
     expect(datumVon('Referenzzinssatz')).toBe('2027-03-01'); // Nächste Prüfung 1.3.2027
-    expect(datumVon('Formularpflicht-Kantone')).toBe('2027-01-15'); // NE-Beschluss 2027
+    expect(datumVon('Formularpflicht-Kantone')).toBe('2027-11-01'); // NE-Beschluss 2027 erledigt; nächste Änderung per 1.11.
+    expect(datumVon('Kantonale Mindestlöhne')).toBe('2027-03-01'); // nach der AVEG-Abstimmung vom 28.2.2027
     expect(datumVon('Formularpflicht VD und NE')).toBe('2027-12-27'); // Jahresbeschlüsse 2028
     // Tarife per 1.1.2027 umgestellt; offen ist nur der Neuzug der gespeicherten Gesetzestexte.
     expect(datumVon('GR Honorarverordnung')).toBe('2027-01-15');
