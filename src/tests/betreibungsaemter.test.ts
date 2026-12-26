@@ -248,15 +248,30 @@ describe('Betreibungsämter — Gemeinde-Auflösung (Goldwerte aus den Prüf-Sti
     });
     expect(fremd).toEqual([]);
   });
-  it('ZH: Adressen Zürich 1 (umgezogen), 2 und 5 (Besuchsadresse mit Strassen-PLZ; Postfach 8027/8031 als Hinweis)', async () => {
+  it('ZH: Adressen Zürich 1 (umgezogen), 2 und 5 (Besuchsadresse mit Strassen-PLZ, nicht Postfach-PLZ 8027/8031)', async () => {
     // stadt-zuerich.ch, Seiten Betreibungsamt Zürich 1 und 2; Zürich 1 ebenso geo_det.php?amt_search=160;
     // Zürich 5: Bundes-Adressregister «Fabrikstrasse 3 8005 Zürich» (api3.geo.admin.ch); abgerufen 26.12.2026
     const t = await betreibungsamtFuer('ZH', 'Zürich');
     const adressen = t?.art === 'stadtkreise' ? [0, 1, 4].map((i) => t.aemter[i]).map((a) => `${a.strasse}, ${a.plzOrt}`) : null;
     expect(adressen).toEqual(['Werdmühleplatz 3 / Amtshaus V, 8001 Zürich', 'Ulmbergstrasse 1, 8002 Zürich', 'Fabrikstrasse 3, 8005 Zürich']);
-    // «Postadresse: Postfach 8027 Zürich» bzw. «Postfach 8031 Zürich» auf den Seiten der Stadt
-    const hinweise = t?.art === 'stadtkreise' ? [1, 4].map((i) => t.aemter[i].hinweis) : null;
-    expect(hinweise).toEqual(['Postadresse: Postfach, 8027 Zürich', 'Postadresse: Postfach, 8031 Zürich']);
+  });
+  it('ZH: genau die Ämter mit Postfach unter anderer PLZ tragen den Postadress-Hinweis', () => {
+    // «Briefadresse» aller 54 Detailseiten (betreibungsinspektorat-zh.ch, geo_det.php), abgerufen 26.12.2026;
+    // Zürich 2, 3, 5, 6 und 8 gleich auf stadt-zuerich.ch, Zürich 1 dort ohne Postadresse. Winterthur-Stadt bewusst
+    // ohne Hinweis: Detailseite «Neustadtgasse 17, 8403», Stadt Winterthur 8400, beide ohne Postfach.
+    const SOLL = {
+      'Zürich 1': 'Postadresse: Postfach, 8021 Zürich',
+      'Zürich 2': 'Postadresse: Postfach, 8027 Zürich',
+      'Zürich 3': 'Postadresse: Postfach, 8036 Zürich',
+      'Zürich 5': 'Postadresse: Postfach, 8031 Zürich',
+      'Zürich 6': 'Postadresse: Postfach, 8042 Zürich',
+      'Zürich 8': 'Postadresse: Postfach, 8034 Zürich',
+    };
+    const a = BETREIBUNGSAEMTER.ZH.aufloesung;
+    const aemter = a.modus === 'kreise' ? a.aemter : [];
+    const ist = aemter.filter((x) => /Postadresse|Postfach/.test(x.hinweis ?? ''))
+      .map((x) => [x.name.replace(/^Betreibungs- und (Gemeinde|Stadt)ammannamt /, ''), x.hinweis]);
+    expect(Object.fromEntries(ist)).toEqual(SOLL);
   });
   it('ZH-Städte lösen auf Stadtkreis-Ämter auf (Zürich 12, Winterthur 3)', async () => {
     const zh = await betreibungsamtFuer('ZH', 'Zürich');
