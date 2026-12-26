@@ -36,12 +36,12 @@ import { fassungslage, type Fassungslage } from '../../lib/normtext/revisionen';
 // «Snapshot» ist unser Bau-Vokabular, nicht die Sprache des Lesers. Der
 // Erlass-Kopf sagt darüber bereits «Kopie vom <Datum>»; dieser Satz benutzt
 // dasselbe Wort, damit der Leser nicht zwei Namen für eine Sache lernt (§5).
-// Art, Datum und Satz stammen aus `lib/normtext/revisionen.fassungslage` — derselbe
-// String, den der prerenderte SEO-Kopf setzt (`lib/seo-detail.ts`, §5).
+// Art, Datum und Satz stammen aus `lib/normtext/revisionen.fassungslage` (§5).
 export interface ZukunftsHinweis extends Fassungslage {
   /** Zahl der WEITEREN künftigen Inkrafttreten nach `ab` (0 = keine). */
   weitere: number;
-  /** Amtlicher Link auf die datierte Fedlex-Manifestation — `null` heisst
+  /** Amtlicher Link: angekündigt → datierte Fedlex-Manifestation, überholt →
+   *  geltende Fassung — `null` heisst
    *  «kein Link», nie «irgendein Link» (§8). */
   link: string | null;
 }
@@ -115,7 +115,10 @@ export function zukunftsHinweis(
   // Änderungserlasse). Deduplizierung darum über die Menge der Daten.
   const weitere = new Set(kuenftigeInkrafttreten.filter((d) => d > lage.ab)).size;
 
-  return { ...lage, weitere, link: fassungsLink(erlass.quelleUrl, lage.ab) };
+  // Überholt: auf die GELTENDE Fassung (undatierte Adresse) — nach `lage.ab` kann bereits
+  // eine weitere in Kraft sein. Künftig: auf genau die angekündigte.
+  const link = lage.art === 'inzwischen' ? erlass.quelleUrl || null : fassungsLink(erlass.quelleUrl, lage.ab);
+  return { ...lage, weitere, link };
 }
 
 // ═══ W2·29-WERKBANK-LESER S6 · Befund AE-1 (23.9.2026) · ZEITBEZUG EINER ÄNDERUNG ═══
@@ -128,7 +131,7 @@ export function zukunftsHinweis(
 // umfasst künftige Änderungen. Gemessen 23.9.2026 mit Stichtag 2026-09-21:
 // 109 markierte Zeilen, davon 105 künftig und 4 tatsächlich geltend.
 //
-// Der Stichtag ist `currency.geprueftAm` (§2/§5; der Kopf nimmt zusätzlich «heute») und
+// Der Stichtag ist DERSELBE wie oben im Kopf (`lib/normtext/revisionen.bezugstag`, §5) und
 // dieselbe Grenze: `d <= stichtag` = am Stichtag in Kraft (Grenzfall
 // Inkrafttreten = Stichtag gilt als in Kraft, wie `ab <= stichtag` →
 // 'inzwischen'). Ohne Stichtag wird «in Kraft» nie behauptet ('unbestimmt').

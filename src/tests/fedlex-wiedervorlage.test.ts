@@ -61,7 +61,7 @@ describe('erhebe()', () => {
     // AAA: aktuell + künftig 2026-10-01
     expect(r.currency.AAA).toEqual({ geprueftAm: '2026-07-04', naechsteFassungAb: '2026-10-01' });
     expect(r.wiedervorlage.find((w) => w.key === 'AAA')?.naechste).toBe('2026-10-01');
-    // BBB: überholt → KEIN geprüft-Chip, dafür das Datum der geltenden Fassung (§8, 26.12.2026)
+    // BBB: überholt → KEIN geprüft-Chip, dafür das Datum der ersten neueren Fassung (§8, 26.12.2026)
     expect(r.currency.BBB).toEqual({ neuereFassungSeit: '2026-07-01' });
     expect(r.ueberholt).toContainEqual({ key: 'BBB', gepinnt: '2024-01-01', geltend: '2026-07-01' });
     // CCC: aktuell, keine künftige → geprüft ohne naechsteFassungAb, nicht in Wiedervorlage
@@ -320,6 +320,14 @@ describe('Fassung ohne HTML (26.12.2026): sichtbar im Register statt verschwunde
     expect(termine).toHaveLength(1);
     expect(termine[0]).toMatchObject({ label: 'Fassung ohne HTML: VEV (SR 142.204)', datum: '2027-01-25' });
     expect(termine[0].wert).toContain('Fedlex führt die Fassung 15.1.2027 als geltend, liefert sie aber noch nicht als HTML (geprüft 18.1.2027); unser Text ist seit 15.1.2027 überholt');
+  });
+
+  it('zwei neuere Fassungen (VZAE): der Leser erfährt die ERSTE, gleich wie das Register', async () => {
+    const vzae = erlass({ key: 'VZAE', sr: '142.201', kuerzel: 'VZAE', quelleUrl: 'https://www.fedlex.admin.ch/eli/cc/2007/759/de', fassungsToken: '20261001' });
+    const zwei = fakeFetch(['2026-10-01', '2027-01-01', '2027-01-15'].map((date) => ({ eli: 'cc/2007/759', date })));
+    const r = await erhebe([vzae], '2027-01-18', zwei, new Map(), new Map([['cc/2007/759', [stand('2026-10-01')]]]));
+    expect(r.currency).toEqual({ VZAE: { neuereFassungSeit: '2027-01-01' } });
+    expect(r.ohneHtml[0]).toMatchObject({ seit: '2027-01-01', geltend: '2027-01-15' });
   });
 
   // Der ganze Weg, den main() schreibt: Pins → html-Abfrage → Erhebung → AUTO-Block.

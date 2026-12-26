@@ -84,7 +84,8 @@ export interface CurrencyEintrag {
   geprueftAm?: string;
   /** Falls Fedlex eine künftige Konsolidierung angekündigt hat (ISO). */
   naechsteFassungAb?: string;
-  /** Überholt: Datum der geltenden Fedlex-Fassung, die neuer ist als unser Text (ISO). */
+  /** Überholt: Datum der ERSTEN geltenden Fedlex-Fassung nach unserem Text (ISO) —
+   *  seither ist die Kopie überholt; inzwischen kann eine noch jüngere gelten. */
   neuereFassungSeit?: string;
 }
 export type CurrencyMap = Record<string, CurrencyEintrag>;

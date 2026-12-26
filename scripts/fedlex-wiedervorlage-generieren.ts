@@ -195,9 +195,11 @@ SELECT ?abstract ?date ?noLonger WHERE {
     const istUeberholt = !!geltend && geltend > gepinnt && !(noLonger && noLonger <= datum);
     if (istUeberholt) {
       ueberholt.push({ key: e.key, gepinnt, geltend });
-      currency[e.key] = { neuereFassungSeit: geltend };
+      // Erste Fassung nach dem Pin, nicht die jüngste: seither ist unser Text überholt.
+      const seit = daten.find((d) => d > gepinnt)!;
+      currency[e.key] = { neuereFassungSeit: seit };
       if (ohneHtml(htmlProEli.get(eli) ?? [], gepinnt, datum)) {
-        ohneHtmlListe.push({ key: e.key, sr: e.sr!, kuerzel: e.kuerzel, gepinnt, geltend, seit: daten.find((d) => d > gepinnt)! });
+        ohneHtmlListe.push({ key: e.key, sr: e.sr!, kuerzel: e.kuerzel, gepinnt, geltend, seit });
       }
     }
     if (noLonger) {

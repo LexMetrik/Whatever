@@ -16,7 +16,7 @@ import { renderToString } from 'react-dom/server';
 import { aenderungZeitbezug } from '../pages/gesetz-leser/zukunftsfassungen';
 import { PanelAenderungen } from '../pages/gesetz-leser/v3/PanelAenderungen';
 import { RevisionenGruppe } from '../components/kontext/RevisionenGruppe';
-import type { RevisionBezug } from '../lib/normtext/revisionen';
+import { fassungslage, type RevisionBezug } from '../lib/normtext/revisionen';
 
 const STICHTAG = '2026-09-21';
 
@@ -61,10 +61,10 @@ describe('aenderungZeitbezug — reine Klassifikation (§2, Stichtag aus den Dat
   });
 });
 
-function panel(revisionen: RevisionBezug[], stichtag: string | null) {
+function panel(revisionen: RevisionBezug[], stichtag: string | null, heute?: string) {
   return renderToString(
     <PanelAenderungen stand={{ fertig: true, wert: { revisionen, reichweite: null } }}
-      quelleUrl="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de" stichtag={stichtag} />,
+      quelleUrl="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de" stichtag={stichtag} heute={heute} />,
   );
 }
 
@@ -85,6 +85,21 @@ describe('PanelAenderungen (Reiter «Änderungen») — Befund AE-1', () => {
     const html = panel([OFFEN, NORMAL], STICHTAG);
     expect(html).toContain('in Kraft seit 01.07.2026, im hier gezeigten Text noch nicht eingearbeitet');
     expect(html).not.toContain('data-v3-panel-aenderungen-kuenftig');
+  });
+  it('Stichtag seit dem Abgleich verstrichen: Reiter und Kopf sagen dasselbe', () => {
+    const c = { geprueftAm: STICHTAG, naechsteFassungAb: '2027-07-01' };
+    const kopf = (heute: string) => fassungslage({ stand: '2026-01-01' }, c, heute)!.art;
+    const spaeter = rev({ dateEntryInForce: '2029-01-01', nichtKonsolidiert: true, roFundstelle: 'AS 2026 500' });
+    const vorher = panel([KUENFTIG, spaeter], STICHTAG, '2027-06-30');
+    expect(kopf('2027-06-30')).toBe('kuenftig');
+    expect(vorher).toContain('tritt am 01.07.2027 in Kraft');
+    const nachher = panel([KUENFTIG, spaeter], STICHTAG, '2027-07-01');
+    expect(kopf('2027-07-01')).toBe('inzwischen');
+    expect(nachher).toContain('in Kraft seit 01.07.2027, im hier gezeigten Text noch nicht eingearbeitet');
+    expect(nachher).not.toContain('tritt am 01.07.2027 in Kraft');
+    // Die spätere bleibt künftig, und «Stand geprüft am» bleibt der Tag des Abgleichs.
+    expect(nachher).toContain('tritt am 01.01.2029 in Kraft');
+    expect(nachher).toContain('Stand geprüft am <!-- -->21.09.2026');
   });
   it('ohne Stichtag keine Behauptung «in Kraft»', () => {
     const html = panel([KUENFTIG], null);

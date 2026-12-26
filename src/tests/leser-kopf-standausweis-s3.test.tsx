@@ -83,14 +83,17 @@ describe('S3/F5 — Standausweis: eine Quelle, zwei Orte', () => {
     expect(standausweisSatz(GEPRUEFT)).not.toMatch(/verifiziert|gegengeprüft|garantiert|aktuell\b/);
   });
 
-  it('auch die künftige Fassung kommt aus derselben Quelle', () => {
+  it('künftige Fassung: Kopf «nächste Fassung ab», prerenderte Seite ohne Tagesdatum datumsneutral', () => {
     const datei: NormSnapshotDatei = JSON.parse(readFileSync(join(PUB, 'normtext', or.datei!), 'utf8'));
     // Datum hinter dem echten OR-Stand: auf eine schon gezeigte Fassung weist der Kopf nicht hin.
     const c: CurrencyEintrag = { geprueftAm: GEPRUEFT, naechsteFassungAb: '2099-10-01' };
     const satz = naechsteFassungSatz('2099-10-01');
     expect(satz).toBe('nächste Fassung ab 01.10.2099');
     expect(kopf({ currency: c })).toContain(satz);
-    expect(erlassVolltextHtml(or, datei, c)).toContain(satz);
+    // Die statische Seite wird am Stichtag nicht neu gebaut: sie sagt nur, was bei der Prüfung feststand.
+    const seo = erlassVolltextHtml({ ...or, stand: '2026-10-01' }, datei, c);
+    expect(seo).toContain('geprüft am 14.08.2026 (maschinell) · bei dieser Prüfung angekündigt: Fassung ab 01.10.2099 — hier steht die Kopie vom 01.10.2026</p>');
+    expect(seo).not.toContain('nächste Fassung');
   });
 
   it('überholt: Kopf und prerenderte Seite sagen es im selben Satz, ohne Prüfdatum und ohne «nächste Fassung»', () => {
@@ -108,7 +111,10 @@ describe('S3/F5 — Standausweis: eine Quelle, zwei Orte', () => {
       }
     }
     const ui = kopf({ erlass, currency: faelle[0] });
-    expect(ui).toContain('/20990115/de"'); // Link auf die geltende Fassung
+    // Der Satz selbst führt auf die geltende Fassung, im Kopf wie in der prerenderten Seite.
+    for (const html of [ui, erlassVolltextHtml(erlass, datei, faelle[0])]) {
+      expect(html).toMatch(new RegExp(`<a href="${or.quelleUrl}"[^>]*>${satz}`));
+    }
     expect(ui).not.toContain('geprüft am');
     // «(+N weitere)» nur am künftigen Hinweis.
     const zukunft = { art: 'inzwischen', ab: '2099-01-15', satz, weitere: 2, link: null } as const;

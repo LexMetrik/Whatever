@@ -23,6 +23,7 @@ import { istLeerMarke } from './listenMarke';
 import { AMTLICHE_FASSUNG, AMTLICHE_FASSUNG_AUFGEHOBEN, AMTLICHE_FASSUNG_NOMEN, MASSGEBLICH_SATZ } from './benennung';
 import {
   aufgehobenSeitSatz,
+  datumCh,
   GELTUNG_UNGEPRUEFT_SATZ,
   nachfolgerHinweis,
   STAND_UNBEKANNT,
@@ -355,7 +356,13 @@ export function erlassVolltextHtml(
         ? ` · ${esc(GELTUNG_UNGEPRUEFT_SATZ)}`
         : '';
   const lage = fassungslage(e, currency);
-  const fassung = lage ? ` · ${esc(lage.satz)}` : '';
+  // Diese Seite kennt kein Tagesdatum: «nächste Fassung ab …» würde am Stichtag falsch und
+  // bliebe es bis zum nächsten Deploy. Darum hier, was bei der Prüfung feststand (§8).
+  const fassung = !lage ? ''
+    : lage.art === 'inzwischen'
+      ? ` · <a href="${esc(e.quelleUrl)}" rel="nofollow noopener" target="_blank">${esc(lage.satz)}</a>`
+      : ` · bei dieser Prüfung angekündigt: Fassung ab ${esc(datumCh(lage.ab))}`
+        + (e.stand ? ` — hier steht die Kopie vom ${esc(datumCh(e.stand))}` : '');
   const standSegment = e.stand ? `Stand ${esc(e.stand)}` : esc(STAND_UNBEKANNT);
   // Gegenprüfung PR #823/W2·18 (12.9.2026): der Live-Link hiess bis hierher
   // IMMER «amtliche Fassung (geltend)» — auch am GANZ aufgehobenen Erlass

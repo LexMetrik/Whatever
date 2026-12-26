@@ -18,9 +18,10 @@
  * einer H1 (Herleitung samt zwei Fehlversuchen in `leser-kopf-cls-s3.e2e.ts`).
  * Ohne diesen Scope träfe der Satz auch die Übersichtsbox der Seitenleiste.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from '@playwright/test';
+import { blattFuerArtikel, blattReiter } from './helpers/fassungsRubrik';
 
 const PUB = join(process.cwd(), 'public', 'normtext');
 type Eintrag = { geprueftAm?: string; naechsteFassungAb?: string };
@@ -32,6 +33,16 @@ const erlasse = (JSON.parse(readFileSync(join(PUB, 'register.json'), 'utf8')) as
 
 const MIT = erlasse
   .filter((e) => currency[e.key]?.naechsteFassungAb)
+  .sort((a, b) => a.key.localeCompare(b.key))[0];
+// Dazu eine Änderungszeile mit genau diesem Datum (Reiter «Änderungen»).
+const MIT_ZEILE = erlasse
+  .filter((e) => {
+    const ab = currency[e.key]?.naechsteFassungAb;
+    const datei = join(PUB, 'revisionen', `${e.key}.json`);
+    return !!ab && existsSync(datei)
+      && (JSON.parse(readFileSync(datei, 'utf8')) as { revisionen: { dateEntryInForce: string }[] }).revisionen
+        .some((r) => r.dateEntryInForce === ab);
+  })
   .sort((a, b) => a.key.localeCompare(b.key))[0];
 const OHNE = erlasse
   .filter((e) => currency[e.key]?.geprueftAm && !currency[e.key].naechsteFassungAb)
@@ -62,12 +73,22 @@ test('Erlass MIT künftiger Fassung: Hinweis im Kopf, verlinkt auf die datierte 
 });
 
 test('Stichtag erreicht, Abgleich steht noch aus: «seit … gilt eine neuere Fassung» statt «nächste Fassung ab»', async ({ page }) => {
-  const ab = currency[MIT.key].naechsteFassungAb!;
+  expect(MIT_ZEILE, 'kein Bundeserlass mit Änderungszeile am Tag der nächsten Fassung').toBeTruthy();
+  const ab = currency[MIT_ZEILE.key].naechsteFassungAb!;
   await page.clock.setFixedTime(new Date(`${ab}T12:00:00`));
-  await page.goto(`/gesetze/bund/${MIT.key}`);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`/gesetze/bund/${MIT_ZEILE.key}`);
   const kopf = page.locator('header:has(h1)');
   await expect(kopf.getByRole('link', { name: `seit ${DATUM_CH(ab)} gilt eine neuere Fassung` })).toBeVisible({ timeout: 20_000 });
   await expect(kopf.getByText(/nächste Fassung ab/)).toHaveCount(0);
+
+  // Der Reiter «Änderungen» derselben Seite sagt dasselbe (nicht «tritt am … in Kraft»).
+  await blattFuerArtikel(page.locator('[id^="art-"]').first(), 20_000);
+  await blattReiter(page, 'aenderungen');
+  await page.locator('[data-v3-blatt-erlassteil="aenderungen"] > button').click();
+  const reiter = page.locator('[data-v3-panel-reiter-inhalt="aenderungen"]');
+  await expect(reiter.getByText(`in Kraft seit ${DATUM_CH(ab)}, im hier gezeigten Text noch nicht eingearbeitet`).first()).toBeVisible({ timeout: 20_000 });
+  await expect(reiter.getByText(`tritt am ${DATUM_CH(ab)} in Kraft`)).toHaveCount(0);
 });
 
 test('Erlass OHNE künftige Fassung: kein Hinweis, kein leeres Element', async ({ page }) => {

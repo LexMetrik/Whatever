@@ -219,9 +219,12 @@ export function nichtKonsolidierteInkrafttreten(
  * die Aufhebungs-Regel unterdrückt).
  *
  * ─── Warum `stichtag` und nicht «heute» (§2) ────────────────────────────────
- * Kein `Date.now()`: der Kopf wird prerendert, eine Bauzeit-Gegenwart veraltete
- * still, und eine Client-Uhr machte dieselbe Seite je nach Gerät verschieden.
- * Massgeblich ist stattdessen ein DATENGETRAGENER Stichtag — `currency.geprueftAm`,
+ * DIESE Aussage («Fedlex hat … noch nicht eingearbeitet») setzt einen Abgleich mit
+ * Fedlex voraus, den eine Uhr nicht ersetzt. Seit 26.12.2026 zählt der heutige Tag
+ * nur für die Frage «gilt schon?» (`bezugstag`: Fassungs-Hinweis im Kopf, Reiter
+ * «Änderungen»); Rest-Risiko dort: ein Gerät mit vorgestellter Uhr nennt eine erst
+ * angekündigte Fassung bereits geltend.
+ * Massgeblich ist hier ein DATENGETRAGENER Stichtag — `currency.geprueftAm`,
  * der Tag des letzten maschinellen Abgleichs gegen den Fedlex-Konsolidierungs-
  * graphen. Was an diesem Tag belegt in Kraft und unkonsolidiert war, ist es
  * heute erst recht. Die Aussage ist damit konservativ: sie kann höchstens eine
@@ -241,10 +244,20 @@ export function fruehestesInKraft(
   return inkrafttreten.find((d) => d <= stichtag) ?? null;
 }
 
+/**
+ * Bis zu welchem Tag «gilt bereits» feststeht: der spätere von `geprueftAm` und `heute`
+ * (ISO, von der Anzeige hereingereicht, §2). EINE Grenze für Kopf und Änderungszeilen (§5).
+ * Ohne Abgleich `null`: keine Zeitaussage.
+ */
+export function bezugstag(geprueftAm: string | null | undefined, heute = ''): string | null {
+  if (!geprueftAm) return null;
+  return heute > geprueftAm ? heute : geprueftAm;
+}
+
 /** Aussage zur Fassungslage eines Erlasses: `kuenftig` = angekündigt, `inzwischen` = gilt bereits. */
 export interface Fassungslage {
   art: 'kuenftig' | 'inzwischen';
-  /** ISO-Datum der künftigen bzw. der neueren geltenden Fassung. */
+  /** ISO-Datum der ersten Fassung nach der gezeigten: ab dann ist die Kopie überholt. */
   ab: string;
   satz: string;
 }
@@ -257,8 +270,8 @@ export interface Fassungslage {
  *   `naechsteFassungAb <= Bezugstag`   → der Stichtag ist zwischen zwei Abgleichen verstrichen
  *   `naechsteFassungAb >  Bezugstag`   → «nächste Fassung ab …»
  *
- * Bezugstag = der spätere von `geprueftAm` und `heute`. `heute` ist Eingabe (§2): nur die
- * Anzeige im Browser reicht es herein; die prerenderte Seite kennt allein `geprueftAm`.
+ * Bezugstag: `bezugstag()`. Nur die Anzeige im Browser reicht `heute` herein; die
+ * prerenderte Seite kennt allein `geprueftAm`.
  */
 export function fassungslage(
   erlass: Pick<BrowseErlass, 'stand' | 'aufgehoben'>,
@@ -272,7 +285,7 @@ export function fassungslage(
   // kann älter sein): kein Hinweis auf eine Fassung, die hier bereits steht.
   if (erlass.stand && ab <= erlass.stand) return null;
   // ISO-Daten vergleichen lexikografisch = chronologisch (§2, keine Date-Arithmetik).
-  const gilt = !!currency.neuereFassungSeit || ab <= (currency.geprueftAm ?? '') || ab <= heute;
+  const gilt = !!currency.neuereFassungSeit || ab <= (bezugstag(currency.geprueftAm, heute) ?? '');
   if (!gilt) return { art: 'kuenftig', ab, satz: naechsteFassungSatz(ab) };
   const kopie = erlass.stand ? ` — hier steht die Kopie vom ${datumCh(erlass.stand)}` : '';
   return { art: 'inzwischen', ab, satz: `seit ${datumCh(ab)} gilt eine neuere Fassung${kopie}` };
