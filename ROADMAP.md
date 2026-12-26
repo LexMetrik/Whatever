@@ -65,12 +65,16 @@ deutscher Fassung, ~2150 (David 7.10.).
 E0, vor JETZT. `check:verfall` läuft nicht in der PR-Prüfung; ein verfallener Termin färbt lokal `npm run check` und
 den Bot-Lauf vom 4.1. rot (Normen-Monitor: nur Warnung). Darum alles bis und mit 1.1. vor dem 4.1. nachführen.
 
-- **bis 31.12.** (rot ab 1.1.): GR Honorarverordnung (FB RV-120), BE EAV, TI LTORF — Nachfolgefassungen vorher klären, landen ab 1.1.
+- **bis 31.12.** (rot ab 1.1.): GR Honorarverordnung (FB RV-120), BE EAV, TI LTORF — Nachfolgefassungen vorher klären, landen ab 1.1.; gebaut und geprüft: Entwurf #1509.
 - **1.1.** (nie vorher landen: künftiges Recht; rot ab 2.1.): 59 Pins mit neuer Fassung; Aufhebung PatV/VGV, Nachfolger cc/2026/291, cc/2026/358, V-08;
   TI Grundbuchgebühr 12/15 ‰ statt 11/13 ‰ (BU 2026, 281); Mindestlöhne, Handelsregister-Gebühren, Emissionsabgabe,
-  Zeile «Fedlex-Re-Pins terminiert», AHV/IV/EO Selbständige samt Verzugszinsen, ZH-Betreibungskreise, Betreibungsämter
+  Zeile «Fedlex-Re-Pins terminiert», AHV/IV/EO Selbständige samt Verzugszinsen (alles ausser den Fedlex-Zeilen im Entwurf #1509)
+- **1.1. Gemeindefusionen:** 8 Mutationen (BE Clairval; LU Greppen → Weggis; VD La Vallée de Joux, Mathod-Suscévaz,
+  Curtilles → Lucens, Saint-Oyens/Saubraz → Gimel; VS Unnergoms, Baltschieder/Eggerberg → Visp), ein PR, erst mit den
+  amtlichen Verzeichnissen vom 1.1.; `gen:plz` vorher nicht fahren (FB S-48)
 - **4.1. 04:43 UTC:** Bot-Lauf; bis dahin müssen die neuen Fassungen gelandet sein
-- **15.1.:** asylv3/vev, Formularpflicht Mietzins
+- **15.1.:** asylv3/vev, vzae, Formularpflicht Mietzins; vorher den Wochen-Abgleich entschärfen: eine Fassung ohne
+  HTML blockiert sonst alle Re-Pins (`scripts/fedlex-*`)
 
 *Ort:* `bibliothek/register/parameter-verfall.md`, Skill korpus-werkstatt.
 
