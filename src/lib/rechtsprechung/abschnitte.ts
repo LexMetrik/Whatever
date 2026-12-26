@@ -40,7 +40,7 @@ export function gliederungslage(snap: Pick<EntscheidSnapshot, 'quelle' | 'gliede
 /** Hinweis-Wortlaut je Lage — EINE Quelle für Leser und prerenderte Seite (§5). */
 export const GLIEDERUNG_HINWEIS: Record<Exclude<Gliederungslage, 'am-volltext-geprueft'>, string> = {
   ungeprueft: 'Gliederung maschinell übernommen und noch nicht am Volltext geprüft — Nummern und Abschnitte können vom amtlichen Urteil abweichen. Massgeblich ist das amtliche Urteil.',
-  ungegliedert: 'Strukturierte Gliederung der Erwägungen nicht verfügbar — der Text wird unverändert und ohne Erwägungsnummern als Fundstelle wiedergegeben.',
+  ungegliedert: 'Strukturierte Gliederung der Erwägungen nicht verfügbar — der Text wird unverändert wiedergegeben, die Nummern stehen nur im Text.',
   'ohne-begruendung': 'Dieser Entscheid ist ohne schriftliche Begründung ergangen — wiedergegeben ist nur das Dispositiv.',
 };
 
