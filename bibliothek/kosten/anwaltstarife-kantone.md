@@ -35,8 +35,8 @@ Frühere Summary-Angabe «UR 180/h» war falsch.
 
 ### Terminierte Nachfolgefassungen (→ Parameter-Verfallsregister)
 - **SG GKV 941.12: in Vollzug nur bis 30.6.2026** — Nachfolge ab 1.7.2026!
-- **GR HV 310.250 (Anwaltstarif)**: neue Fassung seit 1.1.2027.
-- **BE EAV 168.711**: neue Fassung seit 1.1.2027.
+- **GR HV 310.250 (Anwaltstarif): bis 31.12.2026** — Nachfolge ab 1.1.2027. Nachtrag 26.12.2026: AGS 2026-004.
+- **BE EAV 168.711: bis 31.12.2026** — Nachfolge ab 1.1.2027. Nachtrag 26.12.2026: BAG 26-019.
 - Stand-Updates ohne Betragsänderung: AI GGV geltend 1.1.2024 (nicht 2014);
   TG VGG geltend 1.1.2022 (nicht 2011); BE VKD neu Stand 1.5.2026
   (Art. 35 unverändert); GL Kosten-VO 1.1.2026.
@@ -83,7 +83,7 @@ Methodischer Hinweis: Die meisten Kantone (außer ZH, BE) publizieren über die 
 - **Art. 9 Zuschlag** bis 75% bei besonders zeit-/arbeitsintensiven Verfahren; **Art. 10** Reisezuschlag Fr. 300/Tag; summarisch 30–60% (Art. 5 Abs. 3 / Art. 7).
 - **Stundenansatz amtliche Anwälte:** EAV Art. 1 Abs. 1: «**210 Franken**» (seit 1.1.2027, BAG 26-019; vorher 200).
 
-**URL:** PKV: https://www.belex.sites.be.ch/app/de/texts_of_law/168.811 (PDF: https://www.belex.sites.be.ch/api/de/versions/151/pdf_file) — EAV: https://www.belex.sites.be.ch/app/de/texts_of_law/168.711 — Abruf 5.6.2026.
+**URL:** PKV: https://www.belex.sites.be.ch/app/de/texts_of_law/168.811 (PDF: https://www.belex.sites.be.ch/api/de/versions/151/pdf_file) — EAV: https://www.belex.sites.be.ch/app/de/texts_of_law/168.711 — Abruf 5.6.2026. Nachtrag 26.12.2026 (Abruf): EAV-Ansatz 210 Franken, BAG 26-019, https://www.belex.sites.be.ch/api/de/change_documents/file_dictionaries/5025/pdf_file; bis 31.12.2026: 200 Franken.
 
 **Bemerkungen:** Aktuelle konsolidierte Fassung (Stand 1.1.2012) bestätigt unveränderte Frankenbeträge; Art. 4 PKV sieht periodische Teuerungsanpassung vor — keine spätere Anpassung im konsolidierten Text ersichtlich. Der PKV-Tarif nennt keinen Stundenansatz für die ordentliche Parteientschädigung (reine Streitwert-Bandbreite); der Stundenansatz CHF 210 (EAV, BAG 26-019) gilt nur für die staatliche Entschädigung amtlicher Mandate.
 
@@ -379,7 +379,7 @@ Alle Frankenbeträge wörtlich aus den amtlichen Volltext-PDF extrahiert; keine 
 
 - **Unentgeltliche Vertretung / amtliche Verteidigung (Art. 5):** **240 Franken pro Stunde** (seit 1.1.2027, AGS 2026-004; vorher 200) zzgl. Barauslagen und MwSt; keine Zuschläge. Rechtspraktikanten: 75 % (Art. 6).
 
-**Link:** https://www.gr-lex.gr.ch/app/de/texts_of_law/310.250 (Abruf 5.6.2026)
+**Link:** https://www.gr-lex.gr.ch/app/de/texts_of_law/310.250 (Abruf 5.6.2026). Nachtrag 26.12.2026 (Abruf): Ansätze 250–320 und 240 Franken, AGS 2026-004, https://www.gr-lex.gr.ch/api/de/change_documents/file_dictionaries/37643/pdf_file; bis 31.12.2026: 210–270 und 200 Franken.
 
 ---
 

@@ -284,6 +284,7 @@ describe('Grundbuch — geltende Fassungen', () => {
   it('TI Erbgang: bis 20’000 fest 30, darüber 1,5 ‰, über 2 Mio 1,875 ‰; Stockwerkeigentum mindestens 500', () => {
     expect(g('eigentum_erbgang', 'TI', 20_000)).toBe(30);
     expect(g('eigentum_erbgang', 'TI', 20_001)).toBe(30);           // 30.0015
+    expect(g('eigentum_erbgang', 'TI', 25_000)).toBe(37.5);         // sichert die Grenze 20’000
     expect(g('eigentum_erbgang', 'TI', 2_000_000)).toBe(3000);
     expect(g('eigentum_erbgang', 'TI', 2_000_001)).toBe(3750);      // 3750.001875
     expect(g('stockwerkeigentum', 'TI', 1_000_000)).toBe(500);
