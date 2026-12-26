@@ -1,14 +1,14 @@
 {
-  "erzeugt": "2026-09-18",
+  "erzeugt": "2026-12-25",
   "erlass": "DSG",
   "dokumente": {
     "EDOEB-LEITFADEN-UNTERSUCHUNG-VERSTOESSEN-GEGEN-DATENSCHUTZVORSCHRIFTEN-DURCH-ANALYSE-ART": {
       "urlBasis": "https://www.edoeb.admin.ch/dam/de/sd-web/MP2HWv4wQCsu/20241029_Analyse%20Art.%2049_DE.pdf",
       "stand": "2024-10-01"
     },
-    "EDOEB-LEITFADEN-WAHLEN-ABSTIMMUNGEN-VERSION-2022": {
-      "urlBasis": "https://www.edoeb.admin.ch/dam/de/sd-web/BtrvC0iBh6aw/Leitfaden%20Wahlen%20und%20Abstimmungen_Version%202022_DE.pdf",
-      "stand": "2022-12-15"
+    "EDOEB-LEITFADEN-WAHLEN-ABSTIMMUNGEN-21-DEZEMBER-2026": {
+      "urlBasis": "https://www.edoeb.admin.ch/dam/de/sd-web/OoGMr4F9OgUO/Leitfaden%20Wahlen%20Abstimmungen%20vom%2021.%20Dezember%202026%20DE.pdf",
+      "stand": "2026-12-21"
     },
     "EDOEB-MERKBLATT-ANMELDEFORMULARE-MIETWOHNUNGEN": {
       "urlBasis": "https://www.edoeb.admin.ch/dam/de/sd-web/F7ojQw99LBH-/Merkblatt%20zu%20Anmeldeformularen%20f%C3%BCr%20Mietwohnungen%20DE_20250715.pdf",
@@ -48,10 +48,10 @@
       "fundstellen": []
     },
     {
-      "dok": "EDOEB-LEITFADEN-WAHLEN-ABSTIMMUNGEN-VERSION-2022",
+      "dok": "EDOEB-LEITFADEN-WAHLEN-ABSTIMMUNGEN-21-DEZEMBER-2026",
       "quelle": "kuratiert",
       "konfidenz": "regex-niedrig",
-      "stand": "2022-12-15",
+      "stand": "2026-12-21",
       "fundstellen": []
     },
     {

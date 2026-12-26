@@ -43,18 +43,18 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 
 | Bereich | R | N | S | Zeilen |
 |---|---:|---:|---:|---:|
-| 1 Bundestext und Bundesmaterialien | 87 | 5 | 0 | 92 |
+| 1 Bundestext und Bundesmaterialien | 87 | 7 | 0 | 94 |
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
 | 5 Rechner und Vorlagen | 72 | 37 | 0 | 109 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **216** | **130** | **37** | **383** |
+| **gesamt** | **216** | **132** | **37** | **385** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
-## 1 · Bundestext und Bundesmaterialien (92 Zeilen)
+## 1 · Bundestext und Bundesmaterialien (94 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -150,6 +150,8 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | B-93 | N | Lädt die ESTV eine gepflegte KS-Fassung unter neuem Dateinamen neu hoch, entsteht ein zweites Dokument; bei 5a mit gleichem Dokumentdatum färbt das Dubletten-Tor den ganzen Nachzug rot | adapter-estv-ks.ts, check-materialien.ts (§2.6) | ja (nicht ausgelöst) | – | GP #1486 25.12.2026 |
 | B-94 | N | Eine KS-Datei ohne Jahr im Namen wird nicht als Kreisschreiben erkannt und landet als eigenes Dokument ohne Nummer (Schlüssel ESTV-KS-DBST-…), auch neben dem gepflegten Eintrag; so auch auf main | adapter-estv-ks.ts | ja (nicht ausgelöst) | – | GP #1486 25.12.2026 |
 | B-95 | R | Tabulator-Marke «[tab]» steht statt der Ziffer im Gesetzestext: ZPO Art. 250 lit. c Ziff. 15; insgesamt 49 Stellen in 22 Bundes-Dateien (gezählt 25.12.2026, IRSG Art. 109 siehe B-63) | public/normtext/bund/ZPO.json; `grep -oF "[tab]"` | ja | – | Hinweis Filed 13.11.2026 |
+| B-96 | N | Materialien-Nachzug führt die Bezüge-Zähler nicht nach: `materialien:kaskade` hat kein `gen:bezuege-zaehler`, Positivliste und `git add` des Bots kennen `public/normtext/struktur` nicht, die Bot-Tore fahren `check:bezuege-zaehler` nicht; jeder Nachzug mit geänderter Materialien-Zahl je Artikel wird in der CI rot (#1505, von Hand nachgeführt). Dazu: `ci.yml`-Dispatch auf den Bot-Zweig scheitert mit HTTP 403 | scripts/materialien/kaskade-run.ts (GLIEDER), nachzug.ts, nachzug-stufen.sh | ja | – | Gegenprüfung #1505, 26.12.2026 |
+| B-97 | N | Drift-Erkennung ESTV-MWST sieht Neupublikationen ohne ToC-Wechsel meist nicht (Stand-Probe prüft je Dokument eine Ziffer): am 25.12.2026 46 Proben ohne Befund, obwohl 19 Dokumente neuere Ziffern trugen; entdeckt nur, weil BI-24 den Vollabruf auslöste. Abhilfe muss die Grenze vom 6.10.2026 wahren (kein zusätzlicher Vollcrawl) | scripts/materialien/estv-mwst-stand-probe.ts | ja | – | Gegenprüfung #1505, 26.12.2026 |
 
 ## 2 · Kantonstext (25 Zeilen)
 
