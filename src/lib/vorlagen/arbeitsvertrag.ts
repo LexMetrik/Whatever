@@ -25,13 +25,14 @@ import { KTG_GLEICHWERTIGKEIT } from '../lohnfortzahlung';
 // KEINE Blocker-Grösse (GAV-/Branchenvorbehalte), nur Warnung + Verifikationspflicht.
 // Kantonal, Stand 1.1.2027 (Abruf 26.12.2026):
 // GE https://www.ge.ch/document/communique-hebdomadaire-du-conseil-etat-du-7-octobre-2026
-//    (22.83 = 24.73 × 12/13, gerechnet; amtlich beziffert ist die Basis nur bis 2026)
+//    (22.83 Basis bei 13. ML: OCIRT, Exemples d'application du salaire minimum genevois 2027, S. 3,
+//    https://www.ge.ch/document/25381/telecharger)
 // BS https://www.bs.ch/medienmitteilungen/wsu/2026-kantonaler-mindestlohn-steigt-2027-auf-2250-franken-pro-stunde
 // NE https://www.ne.ch/sites/default/files/2026-11/M%C3%A9mento%20sur%20le%20salaire%20minimum%20cantonal%202027.pdf
 // JU Ordonnance RSJU 822.411 Art. 5 (21.40 seit 1.7.2024, keine automatische Indexierung)
 // TI LSM-Übergangsnorm (BU 22/2026) und Dekret vom 7.10.2026 (https://www3.ti.ch/CAN/fu/2026/BU_034.pdf)
 export const AV_MINDESTLOEHNE: { kanton: string; chfProStunde: number; stand: string; hinweis?: string }[] = [
-  { kanton: 'GE', chfProStunde: 24.73, stand: '1.1.2027', hinweis: 'rechnerisch 22.83 Basis bei Anspruch auf 13. ML' },
+  { kanton: 'GE', chfProStunde: 24.73, stand: '1.1.2027', hinweis: '22.83 Basis bei Anspruch auf 13. ML' },
   { kanton: 'BS', chfProStunde: 22.50, stand: '1.1.2027' },
   { kanton: 'NE', chfProStunde: 21.52, stand: '1.1.2027', hinweis: '19.86 Basis bei 13. ML; Landwirtschaft tiefer' },
   { kanton: 'JU', chfProStunde: 21.40, stand: '1.1.2027', hinweis: 'unverändert seit 1.7.2024' },

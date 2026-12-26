@@ -244,6 +244,17 @@ describe('Arbeitsvertrag – Vertiefungs-Gutachten 5.6.2026', () => {
     expect(offen).not.toMatch(/angefochten|aufgehoben|Schlussabstimmung/);
     expect(offen).toMatch(/Volksabstimmung am 28\.2\.2027 – am 1\.1\.2027 NICHT in Kraft/);
   });
+
+  it('AT-21d Hinweistexte je Kanton und Offenlegungen zu GE, Zürich und Luzern', () => {
+    expect(AV_MINDESTLOEHNE.map((m) => m.hinweis)).toEqual([
+      '22.83 Basis bei Anspruch auf 13. ML', undefined, '19.86 Basis bei 13. ML; Landwirtschaft tiefer',
+      'unverändert seit 1.7.2024', 'branchengestaffelt bis 21.00 (NOGA)',
+    ]);
+    const offen = AV_OFFENE_VERIFIKATIONEN.join('\n');
+    expect(offen).toContain('der Beschluss für 2027 war beim Abruf noch nicht in der Gesetzessammlung.');
+    expect(offen).toContain('ob er für 2027 an die Teuerung angepasst wurde, ist nicht bestätigt.');
+    expect(offen).toContain('die kommunale Mindestlöhne untersagt (Motion 419); Stand offen.');
+  });
 });
 
   it('AT-22 Review-Regressionen: Max-3-Schranke auch im befristeten Probezeit-Pfad; kein Karenz-Leak ohne KV', () => {

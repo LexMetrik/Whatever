@@ -664,7 +664,7 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "datum": "2028-01-01",
     "quelle": "Tabelle",
     "fundstelle": "nur Dossiers (`gesellschaftsgruendung.md` Teil 5; `recherche/INDEX.md`-Nachträge) — nicht verdrahtet",
-    "wert": "10,0 % / sinkende Skala 10 300 bis unter 61 500 (AHVV Art. 21, AS 2026 542, Stand 1.1.2027); EFD-Verzugszins 4,0 % (SR 631.014, ab 2026)",
+    "wert": "10,0 % / sinkende Skala 10 300 bis unter 61 500 (AHVV Art. 21, AS 2026 541; Grenzen: AS 2026 542 Art. 1; Stand 1.1.2027); EFD-Verzugszins 4,0 % (SR 631.014, ab 2026)",
     "rhythmus": "jährlich + vor Verdrahtung"
   },
   {
