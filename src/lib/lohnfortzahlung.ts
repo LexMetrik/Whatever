@@ -1,5 +1,5 @@
 // Dossier: bibliothek/recherche/arbeitsrecht-rechner.md
-import { parseISO, addDays, addMonths, differenceInCalendarDays, differenceInMonths, isBefore, isAfter } from 'date-fns';
+import { parseISO, addDays, addMonths, isBefore, isAfter } from 'date-fns';
 import type { LohnfortzahlungInput, Berechnungsergebnis, Normverweis, SkalaDauer, KtgKriterien } from '../types/legal';
 import {
   berechneDienstjahr,
@@ -42,15 +42,6 @@ function skalaDauerTage(d: SkalaDauer): number {
   }
 }
 
-/** Zusammenhängend bezahlter Zeitraum im Mass des Geldminimums: ganze Monate ab seinem Beginn (je 30 Tage), Resttage einzeln. */
-function monateUndTage({ von, bis }: Zeitraum): { monate: number; resttage: number } {
-  const danach = addDays(bis, 1);
-  let monate = differenceInMonths(danach, von);
-  // Monatsende: 30.12. bis 27.2. sind zwei Monate wie bei der Skala-Dauer (addMonths), differenceInMonths zählt dort einen.
-  if (!isAfter(addMonths(von, monate + 1), danach)) monate++;
-  return { monate, resttage: differenceInCalendarDays(danach, addMonths(von, monate)) };
-}
-
 // Gleichwertigkeits-Mindestschwellen einer KTG-Lösung (Art. 324a Abs. 4 OR /
 // BGE 135 III 640): geteilte SSoT für die Logik-Vergleiche in lohnfortzahlung
 // UND vorlagen/arbeitsvertrag (§5; Bug-Audit 19.6.2026 — vorher in beiden als
@@ -85,16 +76,13 @@ function ktgIndikation(k: KtgKriterien): { ok: boolean; befunde: string[]; fehle
 export type LohnfortzahlungErgebnis = Berechnungsergebnis & { zeitraumVonISO?: string; letzterTagISO?: string; mitUnterbruch?: true };
 
 type Zeitraum = { von: Date; bis: Date };
-/** Kredit eines Dienstjahrs. `basis`: Dauer nach Skala (voller Lohn); `dauer`: bei Teil-AUF gestreckt; `ende`: rechnerisches Ende;
- *  `bis`: letzter bezahlter Tag, liegt für einen leeren Kredit vor `von`. */
-type Kredit = Zeitraum & { dienstjahr: number; basis: SkalaDauer; dauer: SkalaDauer; ende: Date };
+/** Kredit eines Dienstjahrs. `ende`: rechnerisches Ende; `bis`: letzter bezahlter Tag, liegt für einen leeren Kredit vor `von`. */
+type Kredit = Zeitraum & { dienstjahr: number; dauer: SkalaDauer; ende: Date };
 type Lesart = LohnfortzahlungErgebnis & {
   /** Ergebnis als Folgesatz für den Hinweis; fehlt, wo das Dienstjahr keine Rolle spielt. */
   folge?: string;
   /** Bezahlte Tage und Dauer des gezeigten Kredits: Daran misst sich, ob die offene Frage etwas ändert. */
   vergleich?: string;
-  /** Geldminimum in Franken, wie im Rechenweg gezeigt; nur mit Monatslohn. */
-  betrag?: string;
 };
 
 /** Bezahlte Tage der Kredite, anschliessende zusammengefasst. */
@@ -117,22 +105,19 @@ const aufzaehlung = (teile: string[]): string => teile.length < 2 ? teile.join('
 type Zaehlung = 'bestand' | 'ab28Februar' | 'ab1Maerz';
 
 export function berechneLohnfortzahlung(input: LohnfortzahlungInput): LohnfortzahlungErgebnis {
-  const { folge, vergleich, betrag, ...ergebnis } = rechneLohnfortzahlung(input, 'bestand');
+  const { folge, vergleich, ...ergebnis } = rechneLohnfortzahlung(input, 'bestand');
   if (!folge) return ergebnis; // hängt nicht vom Dienstjahr ab (z. B. KTG-Regime)
 
   // §8, RV-276: Ändert die offene Frage das Ergebnis, steht das Gegenergebnis dabei. Das gerechnete bleibt.
   // Verglichen werden alle bezahlten Tage, nicht nur der letzte: Ist der alte Kredit vor dem Jahrestag aufgebraucht,
   // hängt allein am 28.2. ein Lohntag. Wechselt nur die Zuordnung eines ohnehin bezahlten 28.2., gibt es keinen Hinweis.
-  // Der Franken-Betrag hängt nur an den bezahlten Tagen. Bei gleichen Tagen weicht er nur ab, wo nach einer der
-  // Zählungen ein Kredit allein zahlt und seine Skala-Dauer ausschöpft (Schritt 7); auch das wird gemeldet.
   const vb = parseISO(input.vertragsbeginn);
   const vhb = parseISO(input.verhinderungBeginn);
   const maerzGerechnet = !input.verhinderungEnde && dienstjahrAm(vb, vhb) !== dienstjahrAm(vb, vhb, true);
   const alt = rechneLohnfortzahlung(input, maerzGerechnet ? 'ab28Februar' : 'ab1Maerz');
-  if (!alt.folge || (alt.vergleich === vergleich && alt.betrag === betrag)) return ergebnis;
-  const mitBetrag = (l: Lesart) => l.folge! + (alt.betrag === betrag ? '' : `, Geldminimum ~CHF ${l.betrag}`);
+  if (!alt.folge || alt.vergleich === vergleich) return ergebnis;
   const frage = jahrestagFrage({
-    was: 'Arbeitsverhinderung', normen: 'Art. 324a Abs. 2 OR', ab1Maerz: maerzGerechnet, gerechnet: mitBetrag({ ...ergebnis, folge, betrag }), anders: mitBetrag(alt),
+    was: 'Arbeitsverhinderung', normen: 'Art. 324a Abs. 2 OR', ab1Maerz: maerzGerechnet, gerechnet: folge, anders: alt.folge,
   });
   return { ...ergebnis, warnungen: [...ergebnis.warnungen, frage], offeneRechtsfragen: [frage] };
 }
@@ -394,7 +379,6 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
 
   let erstesEnde = letzterTagLohnfortzahlung(anspruchsBeginn, effektiveDauer);
   let ersterKreditErschoepft = false;
-  let restTageErsterKredit: number | null = null; // nur bei früheren Absenzen im selben Dienstjahr
 
   rechenweg.push({
     beschreibung: 'Schritt 6 – Letzter bezahlter Tag, 1. Kredit (Lohn ab erstem Tag inkl.)',
@@ -415,7 +399,6 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
   if (bereitsBezogen > 0) {
     const kreditTage = skalaDauerTage(effektiveDauer);
     const restTage = Math.max(0, kreditTage - bereitsBezogen);
-    restTageErsterKredit = restTage;
     ersterKreditErschoepft = restTage === 0;
     erstesEnde = restTage > 0
       ? letzterTagLohnfortzahlung(anspruchsBeginn, { typ: 'tage', anzahl: restTage })
@@ -443,7 +426,7 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
   // «vaut pour chaque année de service», dort für eine Verhinderung über zwei Dienstjahre (beide entscheidsuche.ch,
   // abgerufen 25.12.2026). Vorher fehlte ab dem zweiten Jahrestag jeder weitere Kredit ohne Hinweis.
 
-  const kredite: Kredit[] = [{ dienstjahr, basis: basisdauer, dauer: effektiveDauer, von: anspruchsBeginn, ende: erstesEnde, bis: erstesEnde }];
+  const kredite: Kredit[] = [{ dienstjahr, dauer: effektiveDauer, von: anspruchsBeginn, ende: erstesEnde, bis: erstesEnde }];
   const ve = verhinderungEnde ? parseISO(verhinderungEnde) : null;
   const avEnde = input.arbeitsverhaeltnisEnde ? parseISO(input.arbeitsverhaeltnisEnde) : null;
   const neuerKredit = (dj: number, von: Date): Kredit | null => {
@@ -454,7 +437,7 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
     }
     const dauer = arbeitsunfaehigkeitProzent < 100 ? skaliereSkalaDauer(basis, arbeitsunfaehigkeitProzent) : basis;
     const ende = letzterTagLohnfortzahlung(von, dauer);
-    return { dienstjahr: dj, basis, dauer, von, ende, bis: ende };
+    return { dienstjahr: dj, dauer, von, ende, bis: ende };
   };
   // Beleggrenzen der Skala gelten für die Dauer jedes genannten Kredits, nicht nur des ersten (RV-280).
   const skalaVorbehalt = (dj: number) => {
@@ -549,7 +532,6 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
   // neuer Kredit beginnt (Rechtsprechung wie oben). Der gezeigte letzte Tag bleibt; reicht der laufende Kredit nahtlos an
   // den Jahrestag, steht der bedingte neue Anspruch im Ergebnis selbst, sonst genügt die Annahme (Lohnlücke dazwischen).
   let beiFortdauer = '';
-  let fortdauerAb: Date | null = null;
   if (!ve) {
     // Eintritt 29.2., Beginn am 28.2.: gerechnet ist das alte Dienstjahr, das neue beginnt also am 1.3. (siehe `Zaehlung`).
     const maerz = zaehlung === 'ab1Maerz' || !isAfter(jahrestagAm(vb, dienstjahr), vhb);
@@ -561,7 +543,6 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
       const nahtlos = !isBefore(addDays(letzterTag, 1), jahrestag);
       const neuer = nahtlos ? neuerKredit(dienstjahr + 1, jahrestag) : null;
       if (neuer && isAfter(gekapptAufAv(neuer), letzterTag)) {
-        fortdauerAb = jahrestag;
         const neuesEnde = gekapptAufAv(neuer);
         const dauerText = formatSkalaDauer(neuer.dauer);
         const andererTag = jahrestagAm(vb, dienstjahr, !maerz);
@@ -601,7 +582,6 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
 
   // ─── Schritt 7 (optional): Lohnbasis / Geldminimum CHF (§2.3, §2.7) ──
 
-  let betrag: string | undefined;
   if (monatslohnBrutto != null && monatslohnBrutto > 0) {
     // RL-25b (rechtslogik-rest-04): Der 13. Monatslohn ist Lohnbestandteil
     // (Art. 324a Abs. 1 OR «den darauf entfallenden Lohn», Lohnausfallprinzip);
@@ -609,49 +589,15 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
     const mitDreizehntem = input.dreizehnterMonatslohn === true;
     const monatsbasis = mitDreizehntem ? (monatslohnBrutto * 13) / 12 : monatslohnBrutto;
     const tagesansatz = monatsbasis / 30;
-    const chf = (tage: number) => (tage * tagesansatz).toFixed(2);
-    const tageText = (tage: number) => String(Math.round(tage * 100) / 100);
-    // RV-282 (25.12.2026): Der Betrag deckt alle bezahlten Tage. Gezählt wird je zusammenhängendem Zeitraum, nicht je Kredit:
-    // Fällt der Jahrestag mitten in einen Monat, ergäbe die Summe der Teile sonst nicht den Monatslohn.
-    // Zahlt in einem Zeitraum nur ein Kredit, gilt höchstens dessen Skala-Dauer, und genau sie, wenn er ganz läuft.
-    const auf = arbeitsunfaehigkeitProzent / 100;
-    const posten = bezahlt.map((z) => {
-      const zahlende = kredite.filter((k) => !isBefore(k.bis, k.von) && !isBefore(k.von, z.von) && !isAfter(k.bis, z.bis));
-      const allein = zahlende.length === 1 ? zahlende[0] : null;
-      const { monate, resttage } = monateUndTage(z);
-      const gezaehlt = (monate * 30 + resttage) * auf;
-      const voll = allein ? skalaDauerTage(allein.basis) : Infinity;
-      const ganz = allein != null && !isBefore(allein.bis, allein.ende) && !(allein === kredite[0] && restTageErsterKredit != null);
-      const tage = ganz ? voll : Math.min(voll, gezaehlt);
-      const zaehlung30 = [monate > 0 ? `${monate} ${monate === 1 ? 'Monat' : 'Monate'}` : '', resttage > 0 ? `${resttage} ${resttage === 1 ? 'Tag' : 'Tage'}` : ''].filter(Boolean).join(' und ');
-      return {
-        ganz, tage,
-        text: `${formatDatum(z.von)} bis ${formatDatum(z.bis)}: ` + (ganz
-          ? `ganze Skala-Dauer ${formatSkalaDauer(allein.basis)} ≈ ${voll} Tage`
-          : `${zaehlung30}${monate > 0 ? ` = ${monate * 30 + resttage} Tage` : ''}${auf < 1 ? ` zu ${arbeitsunfaehigkeitProzent} % = ${tageText(gezaehlt)} Tage` : ''}` +
-            (tage < gezaehlt ? `, höchstens die Skala-Dauer ${formatSkalaDauer(allein!.basis)} ≈ ${voll} Tage` : '')) +
-          ` = ~CHF ${chf(tage)}`,
-      };
-    });
-    const summe = posten.reduce((s, p) => s + p.tage, 0);
-    betrag = chf(summe);
-    const vollErster = skalaDauerTage(basisdauer);
-    const geldminimum = !mehrereKredite && posten[0]?.ganz
-      ? `Geldminimum (primär geschuldet): Skala-Dauer ${formatSkalaDauer(basisdauer)} ≈ ${summe} Tage × CHF ${tagesansatz.toFixed(2)} = ~CHF ${betrag} voller Lohn. `
-      : (mehrereKredite ? '' : `Skala-Dauer ${formatSkalaDauer(basisdauer)} ≈ ${vollErster} Tage = ~CHF ${chf(vollErster)} voller Lohn, davon geschuldet ${tageText(summe)} Tage = ~CHF ${betrag}. `) +
-        (posten.length > 0 ? `Bezahlt ${posten.map((p) => p.text).join('; ')}. ` : '') +
-        `Geldminimum (primär geschuldet)${mehrereKredite ? ' zusammen' : ''}: ${tageText(summe)} Tage × CHF ${tagesansatz.toFixed(2)} = ~CHF ${betrag}. ` +
-        (posten.some((p) => !p.ganz)
-          ? 'Gezählt sind die bezahlten Tage je zusammenhängendem Zeitraum, auch über einen Jahrestag hinweg (ganzer Monat ab dessen Beginn = 30 Tage, Resttage einzeln). '
-          : '');
+    const lohnkreditTage = skalaDauerTage(basisdauer);
+    const lohnkreditCHF = lohnkreditTage * tagesansatz;
     rechenweg.push({
       beschreibung: 'Schritt 7 – Lohnbasis und Geldminimum (orientierend, Lohnausfallprinzip)',
       zwischenergebnis:
         `Monatslohn brutto CHF ${monatslohnBrutto.toFixed(2)}` +
         (mitDreizehntem ? ` inkl. 13. Monatslohn anteilig (× 13/12 = CHF ${monatsbasis.toFixed(2)})` : '') +
         ` → Tagesansatz ~CHF ${tagesansatz.toFixed(2)} (Monat = 30 Tage). ` +
-        geldminimum +
-        (fortdauerAb ? `Ein neuer Anspruch bei Fortdauer über den ${formatDatum(addDays(fortdauerAb, -1))} hinaus ist nicht enthalten. ` : '') +
+        `Geldminimum (primär geschuldet): Skala-Dauer ${formatSkalaDauer(basisdauer)} ≈ ${lohnkreditTage} Tage × CHF ${tagesansatz.toFixed(2)} = ~CHF ${lohnkreditCHF.toFixed(2)} voller Lohn. ` +
         `Die Kalenderdauer ist die abgeleitete Hilfsgrösse. Massgebend ist der Lohn, den der Arbeitnehmer erhalten hätte ` +
         `(Grundlohn, 13. Monatslohn anteilig, regelmässige Zulagen; variable Bestandteile = Durchschnitt; echte Spesen nicht). Bei schwankendem Lohn 12-Monats-Durchschnitt.`,
       normen: [N_324a_1],
@@ -769,7 +715,6 @@ function rechneLohnfortzahlung(input: LohnfortzahlungInput, zaehlung: Zaehlung):
     // Nur bei Unterbruch gesetzt; auch, wenn der erste Kredit aufgebraucht ist und erst der nächste zahlt.
     ...(!kontingentAufgebraucht && (bezahlt.length > 1 || (bezahlt.length === 1 && isAfter(bezahlt[0].von, anspruchsBeginn))) ? { mitUnterbruch: true as const } : {}),
     folge,
-    betrag,
     vergleich: kontingentAufgebraucht
       ? 'kein Lohn'
       : [formatSkalaDauer(effektiveDauer), ...bezahlt.map(({ von, bis }) => `${formatISO(von)}/${formatISO(bis)}`)].join(' '),

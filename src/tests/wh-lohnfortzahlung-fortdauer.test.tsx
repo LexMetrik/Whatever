@@ -1,4 +1,4 @@
-// Lohnfortzahlung: Fortdauer ohne Enddatum, Skala-Vorbehalt je Dienstjahr, Geldminimum aller Kredite (RV-280, RV-281, RV-282).
+// Lohnfortzahlung: Fortdauer ohne Enddatum, Skala-Vorbehalt je Dienstjahr (RV-280, RV-281); Geldminimum wie bisher.
 // Norm: Art. 324a Abs. 1 und 2 OR, Fedlex SR 220, Stand 1.10.2026. Neuer Kredit je Dienstjahr: BGer 4P.87/2002 vom
 // 20.6.2002 E. 3; 4A_215/2011 vom 2.11.2011 E. 4.2 (entscheidsuche.ch, abgerufen 25.12.2026).
 import { describe, it, expect } from 'vitest';
@@ -91,71 +91,10 @@ describe('RV-280: Vorbehalt zur Skala für jedes genannte Dienstjahr', () => {
   });
 });
 
-describe('RV-282: Geldminimum deckt alle zahlenden Kredite', () => {
-  const geld = (x: Partial<LohnfortzahlungInput>) => schritt(fall({ monatslohnBrutto: 6000, ...x }), '7');
-  it('zwei Kredite: drei lückenlos bezahlte Monate = 18000, auch im PDF', () => {
-    const x = { monatslohnBrutto: 6000, verhinderungEnde: '2026-06-01' };
-    expect(geld(x)).toContain('Bezahlt 01.12.2025 bis 28.02.2026: 3 Monate = 90 Tage = ~CHF 18000.00. Geldminimum (primär geschuldet) zusammen: 90 Tage × CHF 200.00 = ~CHF 18000.00.');
-    expect(pdf(fall(x)).replace(/['’\s]/g, '')).toContain('90Tage×CHF200.00=~CHF18000.00');
-  });
-  it('drei Kredite: 4200 + 12000 + 12000 = 28200', () => {
-    expect(geld({ vertragsbeginn: '2020-01-01', verhinderungBeginn: '2020-12-01', verhinderungEnde: '2022-12-31' })).toContain('zusammen: 141 Tage × CHF 200.00 = ~CHF 28200.00');
-  });
-  it('50 %: halber Dezember 3000 + vier halbe Monate 12000 = 15000', () => {
-    expect(geld({ arbeitsunfaehigkeitProzent: 50, verhinderungEnde: '2026-06-01' })).toContain('zusammen: 75 Tage × CHF 200.00 = ~CHF 15000.00');
-  });
-  it('ein Kredit, früher beendet oder teils bezogen: nur die bezahlten Tage sind geschuldet', () => {
-    expect(geld({ verhinderungEnde: '2025-12-10' })).toContain('davon geschuldet 10 Tage = ~CHF 2000.00');
-    expect(geld({ verhinderungBeginn: '2025-06-01', bereitsBezogeneTageImDienstjahr: 40 })).toContain('davon geschuldet 20 Tage = ~CHF 4000.00');
-    expect(geld({ verhinderungBeginn: '2025-06-01', bereitsBezogeneTageImDienstjahr: 60 })).toContain('Geldminimum (primär geschuldet): 0 Tage × CHF 200.00 = ~CHF 0.00');
-  });
-  it('ein voller Kredit: Satz unverändert; ohne Ende der Vermerk zum neuen Anspruch nur am Jahrestag', () => {
-    const satz = 'Geldminimum (primär geschuldet): Skala-Dauer 2 Monate ≈ 60 Tage × CHF 200.00 = ~CHF 12000.00 voller Lohn. ';
-    expect(geld({ verhinderungBeginn: '2025-06-01' })).toContain(satz + 'Die Kalenderdauer');
-    expect(geld({})).toContain(satz + 'Ein neuer Anspruch bei Fortdauer über den 31.12.2025 hinaus ist nicht enthalten.');
-  });
-});
-
-describe('Geldminimum hängt nur an den bezahlten Tagen, nicht an ihrer Verteilung auf die Kredite', () => {
-  const f = (vertragsbeginn: string, verhinderungBeginn: string, verhinderungEnde: string, x: Partial<LohnfortzahlungInput> = {}) =>
-    fall({ monatslohnBrutto: 6000, vertragsbeginn, verhinderungBeginn, verhinderungEnde, ...x });
-  const geld = (e: Ergebnis) => schritt(e, '7').match(/Geldminimum.*?: .*?([\d.]+) Tage × CHF 200\.00 = ~CHF (\d+\.\d\d)/)!.slice(1);
-  it.each<[string, string, string, Partial<LohnfortzahlungInput>, string, string]>([
-    ['2020-02-15', '2022-01-01', '2022-02-28', {}, '60', '12000.00'], // Januar und Februar
-    ['2020-02-15', '2022-02-01', '2022-02-28', {}, '30', '6000.00'], // Februar
-    ['2020-07-15', '2022-07-01', '2022-08-31', {}, '60', '12000.00'], // Juli und August
-    ['2020-02-15', '2022-01-01', '2022-02-28', { arbeitsunfaehigkeitProzent: 50 }, '30', '6000.00'],
-    ['2020-02-15', '2022-02-01', '2022-02-28', { kanton: 'ZH' }, '30', '6000.00'],
-  ])('ganze Kalendermonate, Jahrestag mittendrin (Eintritt %s, krank %s bis %s)', (vb, von, bis, x, tage, chf) => {
-    expect(geld(f(vb, von, bis, x))).toEqual([tage, chf]);
-  });
-  it('Lücke zwischen zwei Krediten: jeder zusammenhängende Zeitraum für sich', () => {
-    // 20.1.–30.4.2022: 3 Monate + 11 Tage = 101; Lücke; 1.–10.3.2023: 10 Tage.
-    const e = f('2020-03-01', '2022-01-20', '2023-03-10');
-    expect(e.mitUnterbruch).toBe(true);
-    expect(geld(e)).toEqual(['111', '22200.00']);
-    expect(schritt(e, '7')).toContain('Bezahlt 20.01.2022 bis 30.04.2022: 3 Monate und 11 Tage = 101 Tage = ~CHF 20200.00; 01.03.2023 bis 10.03.2023: 10 Tage = ~CHF 2000.00.');
-  });
-  it('zahlt nur ein Kredit, ist seine Skala-Dauer die Obergrenze', () => {
-    // 70 %: 2 Monate werden gerundet 3. Einen Tag vor deren Ende wären es 90 Tage zu 70 % = 63, das Budget ist 60.
-    for (const bis of ['2025-08-30', '2025-08-31']) expect(geld(f('2024-01-01', '2025-06-01', bis, { arbeitsunfaehigkeitProzent: 70 })), bis).toEqual(['60', '12000.00']);
-    expect(geld(f('2024-01-01', '2025-06-01', '2025-07-31', { arbeitsunfaehigkeitProzent: 70 }))).toEqual(['42', '8400.00']);
-  });
-  it('Eintritt am 29.2.: gleiche bezahlte Tage, gleicher Betrag, kein Hinweis', () => {
-    for (const [bis, tage, chf] of [['2022-03-15', '45', '9000.00'], ['2022-04-15', '75', '15000.00']]) {
-      for (const vb of ['2020-02-28', '2020-02-29', '2020-03-01']) {
-        const e = f(vb, '2022-02-01', bis);
-        expect(geld(e), vb).toEqual([tage, chf]);
-        expect(e.offeneRechtsfragen).toBeUndefined();
-      }
-    }
-  });
-  it('Eintritt am 29.2.: weicht der Betrag ab, nennt der Hinweis beide', () => {
-    // 70 %: Ab 28.2. ist es ein ganzer Kredit (Budget 60 Tage), ab 1.3. ein Tag und ein abgebrochener Kredit (90 Tage zu 70 % = 63).
-    const e = f('2020-02-29', '2022-02-28', '2022-05-27', { arbeitsunfaehigkeitProzent: 70 });
-    expect(geld(e)).toEqual(['60', '12000.00']);
-    expect(e.offeneRechtsfragen![0]).toMatch(/Geldminimum ~CHF 12000\.00\. Beginnt es erst am 1\. März, .*Geldminimum ~CHF 12600\.00\.$/);
-    // Andere Tage, anderer Betrag: 28.2. ist ein Lohntag mehr oder weniger.
-    expect(f('2020-02-29', '2021-01-01', '2021-03-15').offeneRechtsfragen![0]).toMatch(/Geldminimum ~CHF \d+\.\d\d\. Beginnt es .*01\.03\.2021 bis 15\.03\.2021, Geldminimum ~CHF 7200\.00\.$/);
+// DEKLARIERT (26.12.2026): Die neue Betragsrechnung ist zurückgenommen (RV-282, RV-285 offen); der Betrag gilt wieder wie auf main.
+describe('Geldminimum: voller Einzelkredit', () => {
+  it('Skala-Dauer × Tagesansatz, Wortlaut wie auf main c804f7a30', () => {
+    expect(schritt(fall({ monatslohnBrutto: 6000, verhinderungBeginn: '2025-06-01' }), '7')).toContain(
+      'Monatslohn brutto CHF 6000.00 → Tagesansatz ~CHF 200.00 (Monat = 30 Tage). Geldminimum (primär geschuldet): Skala-Dauer 2 Monate ≈ 60 Tage × CHF 200.00 = ~CHF 12000.00 voller Lohn. Die Kalenderdauer ist die abgeleitete Hilfsgrösse.');
   });
 });
