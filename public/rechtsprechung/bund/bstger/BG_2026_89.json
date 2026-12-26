@@ -1,0 +1,212 @@
+{
+  "erzeugt": "2026-12-26",
+  "eintraege": [
+    {
+      "id": "bund/bstger/BG_2026_89",
+      "gericht": "bstger",
+      "gerichtName": "Bundesstrafgericht",
+      "gerichtstyp": "bundesstrafgericht",
+      "kanton": "CH",
+      "abteilung": "BG",
+      "nummer": "BG.2026.89",
+      "bgeReferenz": null,
+      "zitierung": "BStGer BG.2026.89 vom 2. Dezember 2026",
+      "datum": "2026-12-02",
+      "sprache": "de",
+      "leitcharakter": "routine",
+      "sachgebiet": "oeffentlich",
+      "legalArea": "public",
+      "rubrum": {
+        "besetzung": "Bundesstrafrichter Patrick Robert-Nicoud, Vorsitz, Stefan Heimgartner und Felix Ulrich, Gerichtsschreiberin Inga Leonova",
+        "parteien": "Kanton Zürich, Oberstaatsanwaltschaft, Gesuchsteller gegen Kanton Bern, Generalstaatsanwaltschaft, Gesuchsgegner",
+        "gegenstand": null,
+        "vorinstanz": null
+      },
+      "regeste": {
+        "text": "Gerichtsstandskonflikt (Art. 40 Abs. 2 StPO)",
+        "quelle": "opencaselaw"
+      },
+      "regesteAmtlich": false,
+      "abschnitte": [
+        {
+          "typ": "sachverhalt",
+          "vollstaendig": true,
+          "bloecke": [
+            {
+              "marke": "A.",
+              "tiefe": 1,
+              "text": "Ein Fahnder der Kantonspolizei Zürich (nachfolgend «Kapo ZH») beobachtete am 14. Juli 2026 einen Taschendiebstahl in einer A.-Filiale in Z./ZH, woraufhin die bulgarischen Staatsangehörigen B., C. und D. kontrolliert und verhaftet wurden. Gestützt auf das Rücklieferungsgesuch des Migrationsamtes des Kantons Zürich wurden die Beschuldigten am 15. Juli 2026 aus der Haft entlassen (Verfahrensakten ZH, Dossier 1, Urk. 7/10, 8/8 und 9/8)."
+            },
+            {
+              "marke": "B.",
+              "tiefe": 1,
+              "text": "Am 16. Juli 2026 ersuchte die Staatsanwaltschaft Zürich-Limmat (nachfolgend «StA Zürich-Limmat») die Generalstaatsanwaltschaft des Kantons Bern (nachfolgend «GStA BE») um Übernahme des im Kanton Zürich gegen B., D. und C. wegen mehrfachen Diebstahls eröffneten Verfahrens. Ihr Gesuch begründete die StA Zürich-Limmat damit, dass die Staatsanwaltschaft Berner Jura Seeland (nachfolgend «StA Berner Jura Seeland») gegen B. seit dem 9. Januar 2025 eine Strafuntersuchung wegen gewerbs- und bandenmässigen Diebstahls sowie wegen gewerbsmässigen betrügerischen Missbrauchs einer Datenverarbeitungsanlage führe. B. sei zwischenzeitlich der StA Berner Jura Seeland zugeführt worden, da diese ihn zur Verhaftung ausgeschrieben habe. Da von Mittäterschaft auszugehen sei, sei der Kanton Bern auch für die Verfolgung der Beschuldigten D. und C. zuständig. Es seien keine DNA-Profile verfügt worden, da vorliegend keine solche Spuren genommen worden seien. Allgemein würden im Kanton Zürich in solchen Fällen auf den gestohlenen Sachen keine DNA-Spuren abgenommen (Verfahrensakten ZH, Dossier 1, Urk. 13)."
+            },
+            {
+              "marke": "C.",
+              "tiefe": 1,
+              "text": "Die GStA BE lehnte das Gesuch der StA Zürich-Limmat am 20. Juli 2026 mit dem Einwand ab, das Verfahren in Bezug auf B. sei noch nicht gerichtsstandsreif und die Ausführungen zu den DNA-Profilen seien «irritierend». Den Akten könne entnommen werden, dass die Kapo ZH zu allen drei Beschuldigten einen Antrag auf DNA-Profilerstellung gestellt habe, wobei auf den Formularen keine Ablehnung seitens der Staatsanwaltschaft ersichtlich sei. Vor dem Hintergrund der geständigen Beschuldigten sei es nachvollziehbar, dass auf den gestohlenen Kreditkarten, die der Geschädigten inzwischen zurückgegeben worden seien, keine Spuren entnommen worden seien. Jedoch erscheine eine Auswertung der DNA-Pro-file hinsichtlich des den Beschuldigten gemachten Vorwurfs der bandenmässigen Diebstahlsbegehung sowie den zahlreichen Vorstrafen von B. als unerlässlich. Zudem habe die Kapo ZH zutreffend festgehalten, dass die DNA-Profilerstellung erforderlich sei, da es sich bei den Beschuldigten um Kriminaltouristen handle und mit einer DNA-Auswertung bereits verübte und künftige Delikte geklärt werden könnten. Die Klärung, ob die Beschuldigten durch allfällige «DNA-Hits» mit bereits früher begangenen Delikten in Verbindung gebracht werden könnten, sei für die Bestimmung des Gerichtsstandes zwingend notwendig. In Bezug auf D. und C. könne bereits festgehalten werden, dass eine Trennung der Verfahren angezeigt sei. Während D. und C. nicht inhaftiert seien, befinde sich B. im Kanton Bern in Untersuchungshaft. Mit Blick auf das Beschleunigungsgebot in Haftsachen erscheine die Übernahme des Verfahrens gegen D. und C. nicht sachgerecht (Verfahrensakten ZH, Dossier 1, Urk. 15)."
+            },
+            {
+              "marke": "D.",
+              "tiefe": 1,
+              "text": "Im Sinne eines abschliessenden Meinungsaustausches ersuchte die Oberstaatsanwaltschaft des Kantons Zürich (nachfolgend «OStA ZH») mit Schreiben vom 8. Oktober 2026 die GStA BE um Prüfung des Gerichtsstandes und machte geltend, dass der Sachverhalt, der den beiden Diebstählen zugrunde liege, genügend geklärt sei, sodass der Gerichtsstand bestimmt werden könne. Eine DNA-Profilerstellung könne keinen weiteren Nutzen bringen, zumal keine Tatortspuren zum Vergleich vorliegen würden. Es sei nicht ersichtlich, weshalb die StA Zürich-Limmat eine DNA-Profilerstellung anordnen und damit weitere Untersuchungshandlungen vornehmen sollte, obschon die Zuständigkeit eindeutig beim Kanton Bern liege. Dies werde Sache der Berner Behörden sein. Ein Rechtfertigungsgrund für eine Verfahrenstrennung sei nicht gegeben. Im vorliegenden Verfahren liege weder eine grosse Zahl von Mittätern vor noch sei von einer dauernden Unerreichbarkeit der nicht inhaftierten Mitbeschuldigten auszugehen. Sie hätten eine Zustelladresse in Bulgarien angegeben, wobei eine direkte Zustellung nach Bulgarien per Post möglich sei. Zudem sei nicht ersichtlich, inwiefern eine gemeinsame Beurteilung der drei Mitbeschuldigten zu einer unnötigen Verzögerung führen sollte (act. 1.1)."
+            },
+            {
+              "marke": "E.",
+              "tiefe": 1,
+              "text": "In der Folge übernahm die GStA BE das Verfahren gegen B. mit Verfügung vom 20. Oktober 2026. Zugleich lehnte sie die Übernahme des Verfahrens gegen die Mitbeschuldigten D. und C. ab und machte geltend, die Ausgangslage sei im vorliegenden Fall wie diejenige im Beschluss des Bundesstrafgerichts BG.2022.29 vom 21. November 2022. Die beiden Beschuldigten seien bulgarische Staatsangehörige, würden in der Schweiz über keinen Wohnsitz verfügen und seien unbekannten Aufenthalts. Daher sei von einer länger dauernden Unerreichbarkeit auszugehen, die insbesondere eine Befragung der Beschuldigten zu den Vorfällen massiv erschwere und einen zeitnahen Abschluss des Verfahrens verunmögliche. Hingegen befinde sich B. seit mehreren Monaten in Untersuchungshaft und das Verfahren stehe kurz vor Anklage im abgekürzten Verfahren, was die Verfahrenstrennung rechtfertige (act. 1.2)."
+            },
+            {
+              "marke": "F.",
+              "tiefe": 1,
+              "text": "Daraufhin gelangte die OStA ZH mit Gesuch vom 29. Oktober 2026 an die Beschwerdekammer des Bundesstrafgerichts. Sie beantragt, es seien die Behörden des Kantons Bern für berechtigt und verpflichtet zu erklären, die den Beschuldigten zur Last gelegten Straftaten zu verfolgen und zu beurteilen (act. 1)."
+            },
+            {
+              "marke": "G.",
+              "tiefe": 1,
+              "text": "Der Stv. Generalstaatsanwalt des Kantons Bern liess sich mit Eingabe vom 11. November 2026 vernehmen, worin er sinngemäss die Abweisung des Gesuchs beantragt (act. 3). Auf die Ausführungen der Parteien und die eingereichten Akten wird, soweit erforderlich, in den folgenden Erwägungen Bezug genommen."
+            }
+          ]
+        },
+        {
+          "typ": "erwaegung",
+          "bloecke": [
+            {
+              "marke": null,
+              "text": "Die Beschwerdekammer zieht in Erwägung:"
+            },
+            {
+              "marke": "E. 1",
+              "tiefe": 1,
+              "text": "Die Eintretensvoraussetzungen (durchgeführter Meinungsaustausch zwischen den involvierten Kantonen und zuständigen Behörden, Frist und Form; vgl. z.B. Beschluss des Bundesstrafgerichts BG.2014.7 vom 21. März 2014 E. 1) sind vorliegend erfüllt."
+            },
+            {
+              "marke": "E. 2.1",
+              "tiefe": 2,
+              "text": "Für die Verfolgung und Beurteilung einer Straftat sind die Behörden des Ortes zuständig, an dem die Tat verübt worden ist (Art. 31 Abs. 1 und 2 StPO). Der Ausführungsort befindet sich dort, wo der Täter gehandelt hat (BGE 86 IV 222 E. 1; TPF 2022 154 E. 3.2 m.w.H.). Hat eine beschuldigte Person mehrere Straftaten an verschiedenen Orten verübt, so sind für die Verfolgung und Beurteilung sämtlicher Taten die Behörden des Ortes zuständig, an dem die mit der schwersten Strafe bedrohte Tat begangen worden ist. Bei gleicher Strafdrohung sind die Behörden des Ortes zuständig, an dem zuerst Verfolgungshandlungen vorgenommen worden sind (Art. 34 Abs. 1 StPO)."
+            },
+            {
+              "marke": "E. 2.2.1",
+              "tiefe": 3,
+              "text": "Ist eine Straftat von mehreren Mittäterinnen oder Mittätern verübt worden, so sind die Behörden des Ortes zuständig, an dem zuerst Verfolgungshandlungen vorgenommen worden sind (Art. 33 Abs. 2 StPO). Hat eine beschuldigte Person mehrere Straftaten an verschiedenen Orten verübt, so sind für die Verfolgung und Beurteilung sämtlicher Taten die Behörden des Ortes zuständig, an dem die mit der schwersten Strafe bedrohte Tat begangen worden ist. Bei gleicher Strafdrohung sind die Behörden des Ortes zuständig, an dem zuerst Verfolgungshandlungen vorgenommen worden sind (Art. 34 Abs. 1 StPO). Begehen mehrere Beschuldigte zusammen in verschiedenen Kantonen mehrere Delikte, so sind Art. 33 Abs. 2 und Art. 34 Abs. 1 StPO so miteinander zu kombinieren, dass in der Regel alle Mitwirkenden an dem Orte verfolgt werden, wo von einem Mittäter die mit der schwersten Strafe bedrohte Tat verübt worden ist. Bei gleich schweren Strafdrohungen bestimmt sich der Gerichtsstand für alle Beteiligten nach dem Ort, wo zuerst Verfolgungshandlungen vorgenommen worden sind (TPF 2022 146 E. 2.1 m.w.H.)."
+            },
+            {
+              "marke": "E. 2.2.2",
+              "tiefe": 3,
+              "text": "Art. 29 StPO regelt den Grundsatz der Verfahrenseinheit. Danach werden Straftaten unter anderem gemeinsam verfolgt und beurteilt, wenn Mittäterschaft oder Teilnahme vorliegt (Abs. 1 lit. b). Der Grundsatz der Verfahrenseinheit bezweckt die Verhinderung sich widersprechender Urteile, sei dies bei der Sachverhaltsfeststellung, der rechtlichen Würdigung oder der Strafzumessung. Er gewährleistet insofern das Gleichbehandlungs- und Fairnessgebot (Art. 8 BV, Art. 3 Abs. 2 lit. c StPO). Überdies dient er der Prozessökonomie (vgl. BGE 138 IV 29 E. 3.2 m.w.H.). Eine Verfahrenstrennung ist gemäss Art. 30 StPO nur bei Vorliegen sachlicher Gründe zulässig und muss die Ausnahme bleiben. Die sachlichen Gründe müssen objektiv sein. Getrennte Verfahren sollen vor allem der Verfahrensbeschleunigung dienen bzw. eine unnötige Verzögerung vermeiden helfen. Als sachlicher Trennungsgrund gilt etwa die länger dauernde Unerreichbarkeit einzelner Mitbeschuldigter oder die bevorstehende Verjährung einzelner Straftaten (vgl. BGE 138 IV 214 E. 3.2).\n\nArt. 33 StPO soll als gerichtsstandmässige Entsprechung zu Art. 29 StPO sicherstellen, dass die an einer Straftat Beteiligten durch dieselbe Behörde in einem Verfahren verfolgt und beurteilt werden können (BGE 138 IV 29 E. 3.2; siehe u.a. auch die Beschlüsse des Bundesstrafgerichts BG.2022.42 vom 27. März 2023 E. 3.2; BG.2019.25 vom 17. Juni 2019 E. 3.1). Die Abtrennung des Verfahrens ist unter dem Gesichtspunkt des Anspruchs auf ein faires Verfahren (Art. 29 Abs. 1 BV, Art. 6 Abs. 1 EMRK) namentlich bei mutmasslichen Mittätern und Teilnehmern besonders problematisch, wenn der Umfang und die Art der Beteiligung wechselseitig bestritten ist und somit die Gefahr besteht, dass der eine Mitbeschuldigte die Verantwortung dem andern zuweisen will. Belasten sich die Mittäter und Teilnehmer gegenseitig und ist unklar, welcher Beschuldigte welchen Tatbeitrag geleistet hat, besteht bei getrennten Verfahren die Gefahr sich widersprechender Entscheide, sei es in Bezug auf die Sachverhaltsfeststellung, die rechtliche Würdigung oder die Strafzumessung. Auch wirft die Verfahrenstrennung aus weiteren Gründen Fragen auf. Da gemäss der bundesgerichtlichen Rechtsprechung bei Einvernahmen in separat geführten Verfahren kein Anspruch auf Teilnahme besteht, geht die getrennte Verfahrensführung mit einer massiven Beschränkung der Teilnahmerechte einher. Der separat Beschuldigte hat in den abgetrennten Verfahren zudem nicht denselben Anspruch auf Akteneinsicht wie eine Partei (Art. 101 Abs. 1 StPO; Urteil des Bundesgerichts 7B_9/2021 vom 11. September 2023 E. 10.3 m.w.H.).\n\nWird vom gesetzlichen Gerichtsstand abgewichen, kann entweder ein einziger Gerichtsstand geschaffen werden, der sich mit dem gesetzlich vorgesehenen nicht deckt, oder das Verfahren kann getrennt und es können – entgegen dem Grundsatz der Einheit des Gerichtsstandes – verschiedene Gerichtsstände begründet werden. Die Trennung kann entweder nach den Beschuldigten (ratione personae) oder nach den Delikten (ratione delicti) erfolgen."
+            },
+            {
+              "marke": "E. 2.3.1",
+              "tiefe": 3,
+              "text": "Unter den Parteien ist grundsätzlich unbestritten, dass der Diebstahl vom 14. Juli 2026 in Z./ZH von den drei Beschuldigten in mittäterschaftlicher Begehung erfolgt ist. Aktenkundig ist, dass gegen B. in Bern seit dem 9. Januar 2025 ein Strafverfahren u.a. wegen gewerbs- und bandenmässigen Diebstahls geführt wird (supra Sachverhalt Lit. B). Damit ist grundsätzlich gestützt auf Art. 33 Abs. 2 und Art. 34 Abs. 1 StPO der Kanton Bern zur Verfolgung des von den Beschuldigten in Z./ZH mutmasslich begangenen Diebstahls zuständig. Der Gesuchsgegner anerkannte entsprechend auch ausdrücklich seine Zuständigkeit betreffend den Beschuldigten B. Mit Bezug auf die Beschuldigte D. und C. lehnte er jedoch eine Verfahrensübernahme ab und erachtet eine Verfahrenstrennung nach den Beschuldigten als angezeigt."
+            },
+            {
+              "marke": "E. 2.3.2",
+              "tiefe": 3,
+              "text": "D. und C. sind gemäss den Angaben der Parteien unbekannten Aufenthalts. Gemäss Akten haben D. und C. ihre Heimatadresse in Bulgarien. Sollten sich die bulgarischen Staatsangehörige D. und C. tatsächlich in Bulgarien aufhalten, wäre eine Auslieferung aufgrund des Prinzips der Nichtauslieferung eigener Staatsangehöriger wohl unwahrscheinlich, weshalb von einer länger dauernden Unerreichbarkeit auszugehen wäre. B. hingegen befindet sich im Kanton Bern in Untersuchungshaft und ist daher für die Strafverfolgungsbehörden greifbar. Das Prinzip der Verfahrenseinheit bei Mittätern hat den Zweck, alle gemeinsam verfolgen zu können, um insbesondere sich widersprechende Urteile zu vermeiden (vgl. supra E. 2.2.2). Im vorliegenden Fall ist jedoch davon auszugehen, dass eine gemeinsame Verfolgung der drei Beschuldigten angesichts der tatsächlichen und rechtlichen Umstände in absehbarer Zeit nicht möglich ist. Da insbesondere in Haftfällen der Verfahrensbeschleunigung grosse Bedeutung zukommt, muss das Verfahren gegen B. zügig geführt werden. Die Einhaltung des Beschleunigungsgebotes stellt gemäss bundesgerichtlicher Rechtsprechung einen sachlichen Grund im Sinne von Art. 30 StPO dar (BGE 138 IV 214 E. 3.2; Urteile des Bundesgerichts 1B_672/2021 vom 30. Dezember 2021 E. 3.6; 1B_428/2018 vom 7. November 2018 E. 3.2; 6B_353/ 2017 vom 24. November 2017 E. 3.2 f.; 1B_150/2017 vom 4. Oktober 2017 E. 3.3; je mit Hinweisen). Angesichts des Umstandes, dass D. und C. unbekannten Aufenthalts sind, während B. inhaftiert ist und das gegen ihn im Kanton Bern geführte Strafverfahren kurz vor Anklage im abgekürzten Verfahren steht, erweist sich eine Trennung des Verfahrens gegen D. und C. von denjenigen gegen B. betreffend den am 14. Juli 2026 in Z./ZH verübten Diebstahl als gerechtfertigt."
+            },
+            {
+              "marke": "E. 2.4",
+              "tiefe": 2,
+              "text": "Nach dem Gesagten liegen sachliche Gründe vor, die für eine Trennung des gegen D., C. und B. geführten Verfahrens sprechen. Damit ist das Gesuch abzuweisen und es sind die Strafverfolgungsbehörden des Kantons Zürich für berechtigt und verpflichtet zu erklären, die D. und C. zur Last gelegten Straftaten zu verfolgen und zu beurteilen."
+            },
+            {
+              "marke": "E. 3",
+              "tiefe": 1,
+              "text": "Praxisgemäss ist bei interkantonalen Gerichtsstandskonflikten i.d.R. keine Gerichtsgebühr zu erheben (TPF 2023 130 E. 5.1; vgl. schon BGE 87 IV 145)."
+            }
+          ]
+        },
+        {
+          "typ": "dispositiv",
+          "bloecke": [
+            {
+              "marke": null,
+              "text": "Demnach erkennt die Beschwerdekammer:"
+            },
+            {
+              "marke": "1.",
+              "text": "Die Strafverfolgungsbehörden des Kantons Zürich sind berechtigt und verpflichtet, die D. und C. zur Last gelegten Straftaten zu verfolgen und zu beurteilen."
+            },
+            {
+              "marke": "2.",
+              "text": "Es wird keine Gerichtsgebühr erhoben."
+            },
+            {
+              "marke": null,
+              "text": "Bellinzona, 2. Dezember 2026"
+            },
+            {
+              "marke": null,
+              "text": "Im Namen der Beschwerdekammer des Bundesstrafgerichts"
+            },
+            {
+              "marke": null,
+              "text": "Der Präsident:"
+            },
+            {
+              "marke": null,
+              "text": "Die Gerichtsschreiberin:"
+            },
+            {
+              "marke": null,
+              "text": "Zustellung an"
+            },
+            {
+              "marke": null,
+              "text": "- Oberstaatsanwaltschaft des Kantons Zürich - Generalstaatsanwaltschaft des Kantons Bern"
+            },
+            {
+              "marke": null,
+              "text": "Rechtsmittelbelehrung Gegen diesen Entscheid ist kein ordentliches Rechtsmittel gegeben."
+            }
+          ]
+        }
+      ],
+      "gliederung": "am-volltext-geprueft",
+      "dispositivOrders": [
+        "Die Strafverfolgungsbehörden des Kantons Zürich sind berechtigt und verpflichtet, die D. und C. zur Last gelegten Straftaten zu verfolgen und zu beurteilen.",
+        "Es wird keine Gerichtsgebühr erhoben."
+      ],
+      "zitierteNormen": [
+        "Art. 34 Abs. 1 STPO",
+        "Art. 29 STPO",
+        "Art. 30 STPO",
+        "Art. 40 Abs. 2 STPO",
+        "Art. 101 Abs. 1 STPO",
+        "Art. 29 Abs. 1 BV",
+        "Art. 3 Abs. 2 STPO",
+        "Art. 33 Abs. 2 STPO"
+      ],
+      "normKeys": [
+        "BV",
+        "EMRK",
+        "STPO"
+      ],
+      "zitierteEntscheide": [
+        "1B_150/2017",
+        "1B_428/2018",
+        "1B_672/2021",
+        "7B_9/2021",
+        "BG.2014.7",
+        "BG.2019.25",
+        "BG.2022.29",
+        "BG.2022.42",
+        "BG.2026.89",
+        "BGE 138 IV 214",
+        "BGE 138 IV 29",
+        "BGE 86 IV 222",
+        "BGE 87 IV 145"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://bstger.weblaw.ch/api/getDocumentContent/1022a434-6e65-38af-b2f7-36f41ee442b7",
+      "abgerufen": "2026-12-26",
+      "fassungsToken": "ef8fbf731d593045ba6510dd9b03e8c7fa71f25de81cb08854482e5681b01e41",
+      "sha": "4b1ef4004faa2f0f826cb29895e18c85cccf7544ca193c4745cfc64c729089a0",
+      "ecli": "ECLI:CH:BSTGER:2026:BG.2026.89"
+    }
+  ]
+}

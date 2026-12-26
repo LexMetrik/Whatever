@@ -12,6 +12,7 @@
 "bge_150_V_363":{"zitierung":"BGE 150 V 363","regesteKurz":"Art. 123 Abs. 2 lit. a BGG; Revisionsgrund (Gutachten der Gutachterstelle PMEDA Polydisziplinäre Medizinische Abklärungen, Zürich). Der von der Eidgenössischen Kommission für Qualitätssicherung in der medizinischen Begutachtung (EKQMB)…","datum":"2024-06-19","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bge","status":"bge"}},
 "bge_150_V_57":{"zitierung":"BGE 150 V 57","regesteKurz":"Art. 1 Covid-19-Verordnung Erwerbsausfall (in Kraft vom 17. März 2020 bis 31. Dezember 2022) in Verbindung mit Art. 25 Abs. 1 Satz 2 ATSG; Art. 24 Covid-19-SBüG (in der bis 31. Dezember 2022 in Kraft gewesenen Fassung); Erlass der…","datum":"2023-12-21","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bge","status":"bge"}},
 "bge_151_V_368":{"zitierung":"BGE 151 V 368","regesteKurz":"Art. 31 Abs. 1 AVIG; Art. 46 AVIV; Kurzarbeitsentschädigung; normale Arbeitszeit und flexibles Arbeitszeitsystem; Auslegung eines Arbeitsvertrags. Zusammenfassung der Rechtsprechung zur Gleitzeitarbeit (E. 5.2). Die Auslegung des…","datum":"2025-06-18","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bge","status":"bge"}},
+"bge_152_V_217":{"zitierung":"BGE 152 V 217","regesteKurz":"Art. 44 ATSG in der ab 1. Januar 2022 geltenden Fassung; Anordnung eines medizinischen Gutachtens. Bei Uneinigkeit über die Anordnung eines Gutachtens hat der Versicherungsträger unter neuem Recht weiterhin eine anfechtbare…","datum":"2026-07-10","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bge","status":"bge"}},
 "bs_sozialversicherungsgericht_AL.2021.27":{"zitierung":"Sozialversicherungsgericht BS AL.2021.27 vom 03.02.2022","regesteKurz":"AVIG Einspracheentscheid vom 3. September 2021 Rückerstattung Kurzarbeitsentschädigung","datum":"2022-02-03","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_sozialversicherungsgericht","status":"kantonal"}},
 "bs_sozialversicherungsgericht_AL.2022.18":{"zitierung":"Sozialversicherungsgericht BS AL.2022.18 vom 16.02.2023","regesteKurz":"Beschwerde abgewiesen. Rückforderung der ausgerichteten KAE rechtmässig (Bundesgerichtsurteil 8C_413/2023 vom…","datum":"2023-02-16","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_sozialversicherungsgericht","status":"kantonal"}},
 "bs_sozialversicherungsgericht_AL.2022.19":{"zitierung":"Sozialversicherungsgericht BS AL.2022.19 vom 18.01.2023","regesteKurz":"Erlass einer Rückforderung von Kurzarbeitsentschädigung (KAE); Prüfung des guten Glaubens beim Bezug der KAE.…","datum":"2023-01-18","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_sozialversicherungsgericht","status":"kantonal"}},
@@ -50,8 +51,11 @@
 "10":[{"key":"be_verwaltungsgericht_2002026230","gewicht":null},{"key":"bs_sozialversicherungsgericht_EL.2025.5","gewicht":null},{"key":"bs_sozialversicherungsgericht_UV.2025.8","gewicht":null},{"key":"bs_sozialversicherungsgericht_AL.2024.17","gewicht":null}],
 "11":[{"key":"bs_sozialversicherungsgericht_KV.2025.4","gewicht":null}],
 "12":[{"key":"bge_149_V_91__voll","gewicht":0,"erwaegungen":["E. 5.1"]},{"key":"bs_sozialversicherungsgericht_AL.2024.4","gewicht":null},{"key":"bs_sozialversicherungsgericht_EL.2023.1","gewicht":null},{"key":"bs_sozialversicherungsgericht_EL.2022.2","gewicht":null}],
-"7j":[{"key":"bge_150_V_363","gewicht":0},{"key":"bs_sozialversicherungsgericht_UV.2024.32","gewicht":null},{"key":"bs_sozialversicherungsgericht_IV.2024.13","gewicht":null},{"key":"bs_sozialversicherungsgericht_UV.2023.1","gewicht":null},{"key":"bs_sozialversicherungsgericht_IV.2023.3","gewicht":null},{"key":"bs_sozialversicherungsgericht_UV.2022.7","gewicht":null}],
-"7m":[{"key":"bs_sozialversicherungsgericht_UV.2021.19","gewicht":null}],
+"7j":[{"key":"bge_152_V_217","gewicht":0},{"key":"bge_150_V_363","gewicht":0},{"key":"bs_sozialversicherungsgericht_UV.2024.32","gewicht":null},{"key":"bs_sozialversicherungsgericht_IV.2024.13","gewicht":null},{"key":"bs_sozialversicherungsgericht_UV.2023.1","gewicht":null},{"key":"bs_sozialversicherungsgericht_IV.2023.3","gewicht":null},{"key":"bs_sozialversicherungsgericht_UV.2022.7","gewicht":null}],
+"7k":[{"key":"bge_152_V_217","gewicht":0}],
+"7m":[{"key":"bge_152_V_217","gewicht":0},{"key":"bs_sozialversicherungsgericht_UV.2021.19","gewicht":null}],
+"7n":[{"key":"bge_152_V_217","gewicht":0}],
+"7o":[{"key":"bge_152_V_217","gewicht":0}],
 "7p":[{"key":"bge_150_V_363","gewicht":0}]
 },
 "gesamtProArtikel":{
@@ -64,8 +68,11 @@
 "10":{"kantonal":4},
 "11":{"kantonal":1},
 "12":{"bger":1,"kantonal":3},
-"7j":{"bge":1,"kantonal":5},
-"7m":{"kantonal":1},
+"7j":{"bge":2,"kantonal":5},
+"7k":{"bge":1},
+"7m":{"bge":1,"kantonal":1},
+"7n":{"bge":1},
+"7o":{"bge":1},
 "7p":{"bge":1}
 }
 }

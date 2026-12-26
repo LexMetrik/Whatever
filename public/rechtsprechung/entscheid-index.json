@@ -2,6 +2,356 @@
   "erzeugt": "2026-12-26",
   "entscheide": [
     {
+      "key": "bvger_C_5697_2025",
+      "nummer": "C-5697/2025",
+      "bgeReferenz": null,
+      "datum": "2026-12-15",
+      "zitierung": "BVGer C-5697/2025 vom 15. Dezember 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/C_5697_2025.json",
+      "richter": [
+        {
+          "s": "gehring-caroline",
+          "r": "vorsitz"
+        },
+        {
+          "s": "lacour-adrien",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_D_1355_2026",
+      "nummer": "D-1355/2026",
+      "bgeReferenz": null,
+      "datum": "2026-12-15",
+      "zitierung": "BVGer D-1355/2026 vom 15. Dezember 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/D_1355_2026.json",
+      "richter": [
+        {
+          "s": "rittener-vincent",
+          "r": "vorsitz"
+        },
+        {
+          "s": "felley-yanick",
+          "r": "mitglied"
+        },
+        {
+          "s": "perez-perucchi-hugo",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_E_3328_2026",
+      "nummer": "E-3328/2026",
+      "bgeReferenz": null,
+      "datum": "2026-12-15",
+      "zitierung": "BVGer E-3328/2026 vom 15. Dezember 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/E_3328_2026.json",
+      "richter": [
+        {
+          "s": "balmelli-barbara",
+          "r": "vorsitz"
+        },
+        {
+          "s": "borla-manuel",
+          "r": "mitglied"
+        },
+        {
+          "s": "berglas-alexander",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_F_8765_2026",
+      "nummer": "F-8765/2026",
+      "bgeReferenz": null,
+      "datum": "2026-12-15",
+      "zitierung": "BVGer F-8765/2026 vom 15. Dezember 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/F_8765_2026.json",
+      "richter": [
+        {
+          "s": "schenker-senn-regula",
+          "r": "vorsitz"
+        },
+        {
+          "s": "antoniazza-hafner-yannick",
+          "r": "mitglied"
+        },
+        {
+          "s": "heiniger-evelyn",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_A_6019_2023",
+      "nummer": "A-6019/2023",
+      "bgeReferenz": null,
+      "datum": "2026-12-14",
+      "zitierung": "BVGer A-6019/2023 vom 14. Dezember 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bvger/A_6019_2023.json",
+      "richter": [
+        {
+          "s": "theubet-julien",
+          "r": "vorsitz"
+        },
+        {
+          "s": "widmer-iris",
+          "r": "mitglied"
+        },
+        {
+          "s": "mutombo-keita",
+          "r": "mitglied"
+        },
+        {
+          "s": "bahmanyar-amytis",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "gr_gerichte_VR3202590",
+      "nummer": "VR3 25 90",
+      "bgeReferenz": null,
+      "datum": "2026-12-14",
+      "zitierung": "Obergericht GR VR3 25 90 vom 14.12.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/VR3202590.json"
+    },
+    {
+      "key": "gr_gerichte_SV2202679",
+      "nummer": "SV2 26 79",
+      "bgeReferenz": null,
+      "datum": "2026-12-11",
+      "zitierung": "Obergericht GR SV2 26 79 vom 11.12.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SV2202679.json"
+    },
+    {
+      "key": "gr_gerichte_SV2202524",
+      "nummer": "SV2 25 24",
+      "bgeReferenz": null,
+      "datum": "2026-12-10",
+      "zitierung": "Obergericht GR SV2 25 24 vom 10.12.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SV2202524.json"
+    },
+    {
+      "key": "gr_gerichte_SR2202532",
+      "nummer": "SR2 25 32",
+      "bgeReferenz": null,
+      "datum": "2026-12-08",
+      "zitierung": "Obergericht GR SR2 25 32 vom 08.12.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SR2202532.json"
+    },
+    {
+      "key": "gr_gerichte_SV1202682",
+      "nummer": "SV1 26 82",
+      "bgeReferenz": null,
+      "datum": "2026-12-08",
+      "zitierung": "Obergericht GR SV1 26 82 vom 08.12.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SV1202682.json"
+    },
+    {
+      "key": "gr_gerichte_SV2202626",
+      "nummer": "SV2 26 26",
+      "bgeReferenz": null,
+      "datum": "2026-12-08",
+      "zitierung": "Obergericht GR SV2 26 26 vom 08.12.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/GR/gr_gerichte/SV2202626.json"
+    },
+    {
+      "key": "bstger_BG_2026_89",
+      "nummer": "BG.2026.89",
+      "bgeReferenz": null,
+      "datum": "2026-12-02",
+      "zitierung": "BStGer BG.2026.89 vom 2. Dezember 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BG_2026_89.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "ulrich-felix",
+          "r": "mitglied"
+        },
+        {
+          "s": "leonova-inga",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_BG_2026_94",
+      "nummer": "BG.2026.94",
+      "bgeReferenz": null,
+      "datum": "2026-12-01",
+      "zitierung": "BStGer BG.2026.94 vom 1. Dezember 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BG_2026_94.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "forni-miriam",
+          "r": "mitglied"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "hiltbrunner-nathalie",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_CN_2026_1",
+      "nummer": "CN.2026.1",
+      "bgeReferenz": null,
+      "datum": "2026-12-01",
+      "zitierung": "BStGer CN.2026.1 vom 1. Dezember 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/CN_2026_1.json",
+      "richter": [
+        {
+          "s": "thormann-olivier",
+          "r": "vorsitz"
+        },
+        {
+          "s": "blum-andrea",
+          "r": "mitglied"
+        },
+        {
+          "s": "stump-wendt-brigitte",
+          "r": "mitglied"
+        },
+        {
+          "s": "aschwanden-franz",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "be_verwaltungsgericht_2002024824",
+      "nummer": "200 2024 824",
+      "bgeReferenz": null,
+      "datum": "2026-12-01",
+      "zitierung": "Verwaltungsgericht BE 200 2024 824 vom 01.12.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002024824.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026689",
+      "nummer": "200 2026 689",
+      "bgeReferenz": null,
+      "datum": "2026-12-01",
+      "zitierung": "Verwaltungsgericht BE 200 2026 689 vom 01.12.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026689.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_20020269",
+      "nummer": "200 2026 9",
+      "bgeReferenz": null,
+      "datum": "2026-12-01",
+      "zitierung": "Verwaltungsgericht BE 200 2026 9 vom 01.12.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/20020269.json"
+    },
+    {
+      "key": "bstger_BB_2025_4",
+      "nummer": "BB.2025.4",
+      "bgeReferenz": null,
+      "datum": "2026-11-30",
+      "zitierung": "BStGer BB.2025.4 vom 30. November 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BB_2025_4.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "garre-roy",
+          "r": "mitglied"
+        },
+        {
+          "s": "ulrich-felix",
+          "r": "mitglied"
+        },
+        {
+          "s": "blattler-grivet-fojaja-chantal",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026317",
+      "nummer": "200 2026 317",
+      "bgeReferenz": null,
+      "datum": "2026-11-30",
+      "zitierung": "Verwaltungsgericht BE 200 2026 317 vom 30.11.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026317.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026602",
+      "nummer": "200 2026 602",
+      "bgeReferenz": null,
+      "datum": "2026-11-30",
+      "zitierung": "Verwaltungsgericht BE 200 2026 602 vom 30.11.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026602.json"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026391",
+      "nummer": "200 2026 391",
+      "bgeReferenz": null,
+      "datum": "2026-11-27",
+      "zitierung": "Verwaltungsgericht BE 200 2026 391 vom 27.11.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026391.json"
+    },
+    {
+      "key": "bstger_BB_2026_127",
+      "nummer": "BB.2026.127-128",
+      "bgeReferenz": null,
+      "datum": "2026-11-26",
+      "zitierung": "BStGer BB.2026.127-128 vom 26. November 2026",
+      "leitcharakter": "routine",
+      "datei": "bund/bstger/BB_2026_127.json",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "fontana-joelle",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
       "key": "bvger_F_7864_2026",
       "nummer": "F-7864/2026",
       "bgeReferenz": null,
@@ -888,6 +1238,15 @@
       ]
     },
     {
+      "key": "zh_obergericht_PA260009",
+      "nummer": "PA260009",
+      "bgeReferenz": null,
+      "datum": "2026-10-01",
+      "zitierung": "Obergericht ZH PA260009 vom 01.10.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PA260009.json"
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.80",
       "nummer": "AUS.2026.80",
       "bgeReferenz": null,
@@ -1119,6 +1478,24 @@
       ]
     },
     {
+      "key": "zh_obergericht_PC260025",
+      "nummer": "PC260025",
+      "bgeReferenz": null,
+      "datum": "2026-09-23",
+      "zitierung": "Obergericht ZH PC260025 vom 23.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PC260025.json"
+    },
+    {
+      "key": "zh_obergericht_RA260007",
+      "nummer": "RA260007",
+      "bgeReferenz": null,
+      "datum": "2026-09-22",
+      "zitierung": "Obergericht ZH RA260007 vom 22.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/RA260007.json"
+    },
+    {
       "key": "gr_gerichte_SBK202616",
       "nummer": "SBK 26 16",
       "bgeReferenz": null,
@@ -1153,6 +1530,15 @@
       "zitierung": "Obergericht ZH NH260004 vom 18.09.2026",
       "leitcharakter": "routine",
       "datei": "kanton/ZH/zh_obergericht/NH260004.json"
+    },
+    {
+      "key": "zh_obergericht_PS260087",
+      "nummer": "PS260087",
+      "bgeReferenz": null,
+      "datum": "2026-09-18",
+      "zitierung": "Obergericht ZH PS260087 vom 18.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PS260087.json"
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.77",
@@ -1573,6 +1959,24 @@
       "zitierung": "Obergericht GR VR2 26 45 vom 14.09.2026",
       "leitcharakter": "routine",
       "datei": "kanton/GR/gr_gerichte/VR2202645.json"
+    },
+    {
+      "key": "zh_obergericht_PS260112",
+      "nummer": "PS260112",
+      "bgeReferenz": null,
+      "datum": "2026-09-14",
+      "zitierung": "Obergericht ZH PS260112 vom 14.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PS260112.json"
+    },
+    {
+      "key": "zh_obergericht_PQ260072",
+      "nummer": "PQ260072",
+      "bgeReferenz": null,
+      "datum": "2026-09-11",
+      "zitierung": "Obergericht ZH PQ260072 vom 11.09.2026",
+      "leitcharakter": "routine",
+      "datei": "kanton/ZH/zh_obergericht/PQ260072.json"
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.78",
@@ -2644,6 +3048,55 @@
       ]
     },
     {
+      "key": "bge_152_V_259",
+      "nummer": "152 V 259",
+      "bgeReferenz": "152 V 259",
+      "datum": "2026-07-23",
+      "zitierung": "BGE 152 V 259",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_259.json",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "dormann",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_259__voll",
+      "nummer": "9C_250/2025",
+      "bgeReferenz": null,
+      "datum": "2026-07-23",
+      "zitierung": "BGer 9C_250/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_259",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 259"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.58",
       "nummer": "AUS.2026.58",
       "bgeReferenz": null,
@@ -2772,6 +3225,55 @@
       "zitierung": "Obergericht ZH PS260245 vom 15.07.2026",
       "leitcharakter": "routine",
       "datei": "kanton/ZH/zh_obergericht/PS260245.json"
+    },
+    {
+      "key": "bge_152_V_217",
+      "nummer": "152 V 217",
+      "bgeReferenz": "152 V 217",
+      "datum": "2026-07-10",
+      "zitierung": "BGE 152 V 217",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_217.json",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "berger-gotz",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_217__voll",
+      "nummer": "8C_445/2025",
+      "bgeReferenz": null,
+      "datum": "2026-07-10",
+      "zitierung": "BGer 8C_445/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_217",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 217"
+      }
     },
     {
       "key": "zh_obergericht_PQ260061",
@@ -2977,6 +3479,153 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_I_241",
+      "nummer": "152 I 241",
+      "bgeReferenz": "152 I 241",
+      "datum": "2026-06-25",
+      "zitierung": "BGE 152 I 241",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_I_241.json",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "kradolfer",
+          "r": "mitglied"
+        },
+        {
+          "s": "meyer",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_241__voll",
+      "nummer": "2C_256/2025",
+      "bgeReferenz": null,
+      "datum": "2026-06-25",
+      "zitierung": "BGer 2C_256/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_I_241",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 241"
+      }
+    },
+    {
+      "key": "bge_152_V_238",
+      "nummer": "152 V 238",
+      "bgeReferenz": "152 V 238",
+      "datum": "2026-06-24",
+      "zitierung": "BGE 152 V 238",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_238.json",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "aliu",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_238__voll",
+      "nummer": "8C_118/2026",
+      "bgeReferenz": null,
+      "datum": "2026-06-24",
+      "zitierung": "BGer 8C_118/2026",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_238",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 238"
+      }
+    },
+    {
+      "key": "bge_152_V_246",
+      "nummer": "152 V 246",
+      "bgeReferenz": "152 V 246",
+      "datum": "2026-06-24",
+      "zitierung": "BGE 152 V 246",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_246.json",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "perrenoud",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_246__voll",
+      "nummer": "9C_438/2024",
+      "bgeReferenz": null,
+      "datum": "2026-06-24",
+      "zitierung": "BGer 9C_438/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_246",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 246"
+      }
     },
     {
       "key": "bs_appellationsgericht_BES.2026.9",
@@ -3634,6 +4283,55 @@
       ]
     },
     {
+      "key": "bge_152_V_230",
+      "nummer": "152 V 230",
+      "bgeReferenz": "152 V 230",
+      "datum": "2026-06-05",
+      "zitierung": "BGE 152 V 230",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_230.json",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "walther",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_230__voll",
+      "nummer": "8C_283/2025",
+      "bgeReferenz": null,
+      "datum": "2026-06-05",
+      "zitierung": "BGer 8C_283/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_230",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 230"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.48",
       "nummer": "AUS.2026.48",
       "bgeReferenz": null,
@@ -3858,6 +4556,55 @@
       "zitierung": "Sozialversicherungsgericht BS BV.2026.5 vom 28.05.2026",
       "leitcharakter": "routine",
       "datei": "kanton/BS/bs_sozialversicherungsgericht/BV.2026.5.json"
+    },
+    {
+      "key": "bge_152_V_162",
+      "nummer": "152 V 162",
+      "bgeReferenz": "152 V 162",
+      "datum": "2026-05-28",
+      "zitierung": "BGE 152 V 162",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_162.json",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "ourny",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_162__voll",
+      "nummer": "8C_672/2025",
+      "bgeReferenz": null,
+      "datum": "2026-05-28",
+      "zitierung": "BGer 8C_672/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_162",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 162"
+      }
     },
     {
       "key": "bs_sozialversicherungsgericht_IV.2025.55",
@@ -4506,6 +5253,55 @@
       ]
     },
     {
+      "key": "bge_152_I_253",
+      "nummer": "152 I 253",
+      "bgeReferenz": "152 I 253",
+      "datum": "2026-05-12",
+      "zitierung": "BGE 152 I 253",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_I_253.json",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "kradolfer",
+          "r": "mitglied"
+        },
+        {
+          "s": "quinto",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_253__voll",
+      "nummer": "2C_28/2025",
+      "bgeReferenz": null,
+      "datum": "2026-05-12",
+      "zitierung": "BGer 2C_28/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_I_253",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 253"
+      }
+    },
+    {
       "key": "be_verwaltungsgericht_2002025648",
       "nummer": "200 2025 648",
       "bgeReferenz": null,
@@ -4741,6 +5537,29 @@
       ]
     },
     {
+      "key": "bge_152_V_200",
+      "nummer": "152 V 200",
+      "bgeReferenz": "152 V 200",
+      "datum": "2026-05-07",
+      "zitierung": "BGE 152 V 200",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_200.json"
+    },
+    {
+      "key": "bge_152_V_200__voll",
+      "nummer": "8C_667/2025",
+      "bgeReferenz": null,
+      "datum": "2026-05-07",
+      "zitierung": "BGer 8C_667/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_200",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 200"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_BES.2025.117",
       "nummer": "BES.2025.117",
       "bgeReferenz": null,
@@ -4834,6 +5653,104 @@
       ]
     },
     {
+      "key": "bge_152_I_200",
+      "nummer": "152 I 200",
+      "bgeReferenz": "152 I 200",
+      "datum": "2026-05-04",
+      "zitierung": "BGE 152 I 200",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_I_200.json",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "kradolfer",
+          "r": "mitglied"
+        },
+        {
+          "s": "zollinger",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_200__voll",
+      "nummer": "2C_735/2025",
+      "bgeReferenz": null,
+      "datum": "2026-05-04",
+      "zitierung": "BGer 2C_735/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_I_200",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 200"
+      }
+    },
+    {
+      "key": "bge_152_III_398",
+      "nummer": "152 III 398",
+      "bgeReferenz": "152 III 398",
+      "datum": "2026-05-04",
+      "zitierung": "BGE 152 III 398",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_398.json",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "levante",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_398__voll",
+      "nummer": "5A_53/2026",
+      "bgeReferenz": null,
+      "datum": "2026-05-04",
+      "zitierung": "BGer 5A_53/2026",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_398",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 398"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.36",
       "nummer": "AUS.2026.36",
       "bgeReferenz": null,
@@ -4901,6 +5818,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_V_210",
+      "nummer": "152 V 210",
+      "bgeReferenz": "152 V 210",
+      "datum": "2026-04-30",
+      "zitierung": "BGE 152 V 210",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_210.json",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "walther",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_210__voll",
+      "nummer": "8C_503/2024",
+      "bgeReferenz": null,
+      "datum": "2026-04-30",
+      "zitierung": "BGer 8C_503/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_210",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 210"
+      }
     },
     {
       "key": "bs_sozialversicherungsgericht_AH.2025.11",
@@ -5209,6 +6175,55 @@
       ]
     },
     {
+      "key": "bge_152_V_167",
+      "nummer": "152 V 167",
+      "bgeReferenz": "152 V 167",
+      "datum": "2026-04-27",
+      "zitierung": "BGE 152 V 167",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_167.json",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "aliu",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_167__voll",
+      "nummer": "8C_444/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-27",
+      "zitierung": "BGer 8C_444/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_167",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 167"
+      }
+    },
+    {
       "key": "gr_gerichte_ZR12024196",
       "nummer": "ZR1 24 196",
       "bgeReferenz": null,
@@ -5308,6 +6323,104 @@
       "datei": "kanton/ZH/zh_obergericht/PS260151.json"
     },
     {
+      "key": "bge_152_II_486",
+      "nummer": "152 II 486",
+      "bgeReferenz": "152 II 486",
+      "datum": "2026-04-23",
+      "zitierung": "BGE 152 II 486",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_II_486.json",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "schorno",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_486__voll",
+      "nummer": "9C_503/2024",
+      "bgeReferenz": null,
+      "datum": "2026-04-23",
+      "zitierung": "BGer 9C_503/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_II_486",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 486"
+      }
+    },
+    {
+      "key": "bge_152_III_367",
+      "nummer": "152 III 367",
+      "bgeReferenz": "152 III 367",
+      "datum": "2026-04-23",
+      "zitierung": "BGE 152 III 367",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_367.json",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "mockli",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_367__voll",
+      "nummer": "5A_684/2024",
+      "bgeReferenz": null,
+      "datum": "2026-04-23",
+      "zitierung": "BGer 5A_684/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_367",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 367"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_VD.2025.8",
       "nummer": "VD.2025.8",
       "bgeReferenz": null,
@@ -5369,6 +6482,145 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_II_586",
+      "nummer": "152 II 586",
+      "bgeReferenz": "152 II 586",
+      "datum": "2026-04-22",
+      "zitierung": "BGE 152 II 586",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_II_586.json",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "dambeck",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_586__voll",
+      "nummer": "1C_97/2026",
+      "bgeReferenz": null,
+      "datum": "2026-04-22",
+      "zitierung": "BGer 1C_97/2026",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_II_586",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 586"
+      }
+    },
+    {
+      "key": "bge_152_III_335",
+      "nummer": "152 III 335",
+      "bgeReferenz": "152 III 335",
+      "datum": "2026-04-22",
+      "zitierung": "BGE 152 III 335",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_335.json",
+      "richter": [
+        {
+          "s": "hurni",
+          "r": "vorsitz"
+        },
+        {
+          "s": "kiss",
+          "r": "mitglied"
+        },
+        {
+          "s": "denys",
+          "r": "mitglied"
+        },
+        {
+          "s": "ruedi",
+          "r": "mitglied"
+        },
+        {
+          "s": "may-canellas",
+          "r": "mitglied"
+        },
+        {
+          "s": "sauberli",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_335__voll",
+      "nummer": "4A_604/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-22",
+      "zitierung": "BGer 4A_604/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_335",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 335"
+      }
+    },
+    {
+      "key": "bge_152_III_389",
+      "nummer": "152 III 389",
+      "bgeReferenz": "152 III 389",
+      "datum": "2026-04-22",
+      "zitierung": "BGE 152 III 389",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_389.json",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "monn",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_389__voll",
+      "nummer": "5A_418/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-22",
+      "zitierung": "BGer 5A_418/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_389",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 389"
+      }
     },
     {
       "key": "bs_appellationsgericht_DGS.2026.15",
@@ -5444,6 +6696,55 @@
       ]
     },
     {
+      "key": "bge_152_I_219",
+      "nummer": "152 I 219",
+      "bgeReferenz": "152 I 219",
+      "datum": "2026-04-21",
+      "zitierung": "BGE 152 I 219",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_I_219.json",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "bisaz",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_219__voll",
+      "nummer": "1C_563/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-21",
+      "zitierung": "BGer 1C_563/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_I_219",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 219"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.34",
       "nummer": "AUS.2026.34",
       "bgeReferenz": null,
@@ -5484,6 +6785,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_III_381",
+      "nummer": "152 III 381",
+      "bgeReferenz": "152 III 381",
+      "datum": "2026-04-20",
+      "zitierung": "BGE 152 III 381",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_381.json",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "baumann",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_381__voll",
+      "nummer": "5A_1127/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-20",
+      "zitierung": "BGer 5A_1127/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_381",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 381"
+      }
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.32",
@@ -5542,6 +6892,55 @@
       "zitierung": "Obergericht ZH RE260005 vom 17.04.2026",
       "leitcharakter": "routine",
       "datei": "kanton/ZH/zh_obergericht/RE260005.json"
+    },
+    {
+      "key": "bge_152_I_193",
+      "nummer": "152 I 193",
+      "bgeReferenz": "152 I 193",
+      "datum": "2026-04-17",
+      "zitierung": "BGE 152 I 193",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_I_193.json",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "rouiller",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_193__voll",
+      "nummer": "1C_506/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-17",
+      "zitierung": "BGer 1C_506/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_I_193",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 193"
+      }
     },
     {
       "key": "gr_gerichte_ZR1202620",
@@ -5983,6 +7382,55 @@
       ]
     },
     {
+      "key": "bge_152_V_193",
+      "nummer": "152 V 193",
+      "bgeReferenz": "152 V 193",
+      "datum": "2026-04-08",
+      "zitierung": "BGE 152 V 193",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_193.json",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "barman-ionta",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_193__voll",
+      "nummer": "8C_137/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-08",
+      "zitierung": "BGer 8C_137/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_193",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 193"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_DGS.2026.4",
       "nummer": "DGS.2026.4",
       "bgeReferenz": null,
@@ -6174,6 +7622,153 @@
       ]
     },
     {
+      "key": "bge_152_II_535",
+      "nummer": "152 II 535",
+      "bgeReferenz": "152 II 535",
+      "datum": "2026-04-01",
+      "zitierung": "BGE 152 II 535",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_II_535.json",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "poffet",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_535__voll",
+      "nummer": "1C_500/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-01",
+      "zitierung": "BGer 1C_500/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_II_535",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 535"
+      }
+    },
+    {
+      "key": "bge_152_II_575",
+      "nummer": "152 II 575",
+      "bgeReferenz": "152 II 575",
+      "datum": "2026-04-01",
+      "zitierung": "BGE 152 II 575",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_II_575.json",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "parmelin",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_575__voll",
+      "nummer": "1C_158/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-01",
+      "zitierung": "BGer 1C_158/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_II_575",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 575"
+      }
+    },
+    {
+      "key": "bge_152_III_302",
+      "nummer": "152 III 302",
+      "bgeReferenz": "152 III 302",
+      "datum": "2026-04-01",
+      "zitierung": "BGE 152 III 302",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_302.json",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "arndt",
+          "r": "mitglied"
+        },
+        {
+          "s": "sieber",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_302__voll",
+      "nummer": "5A_356/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-01",
+      "zitierung": "BGer 5A_356/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_302",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 302"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.25",
       "nummer": "AUS.2026.25",
       "bgeReferenz": null,
@@ -6275,6 +7870,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_II_558",
+      "nummer": "152 II 558",
+      "bgeReferenz": "152 II 558",
+      "datum": "2026-03-31",
+      "zitierung": "BGE 152 II 558",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_II_558.json",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "poffet",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_558__voll",
+      "nummer": "1C_438/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-31",
+      "zitierung": "BGer 1C_438/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_II_558",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 558"
+      }
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.26",
@@ -6414,6 +8058,55 @@
       ]
     },
     {
+      "key": "bge_152_III_347",
+      "nummer": "152 III 347",
+      "bgeReferenz": "152 III 347",
+      "datum": "2026-03-27",
+      "zitierung": "BGE 152 III 347",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_347.json",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "levante",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_347__voll",
+      "nummer": "5A_989/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-27",
+      "zitierung": "BGer 5A_989/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_347",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 347"
+      }
+    },
+    {
       "key": "bs_sozialversicherungsgericht_IV.2025.109",
       "nummer": "IV.2025.109",
       "bgeReferenz": null,
@@ -6514,6 +8207,55 @@
       ]
     },
     {
+      "key": "bge_152_II_518",
+      "nummer": "152 II 518",
+      "bgeReferenz": "152 II 518",
+      "datum": "2026-03-26",
+      "zitierung": "BGE 152 II 518",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_II_518.json",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "vuadens",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_518__voll",
+      "nummer": "9C_205/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-26",
+      "zitierung": "BGer 9C_205/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_II_518",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 518"
+      }
+    },
+    {
       "key": "bs_sozialversicherungsgericht_IV.2025.64",
       "nummer": "IV.2025.64",
       "bgeReferenz": null,
@@ -6612,6 +8354,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_IV_303",
+      "nummer": "152 IV 303",
+      "bgeReferenz": "152 IV 303",
+      "datum": "2026-03-25",
+      "zitierung": "BGE 152 IV 303",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_IV_303.json",
+      "richter": [
+        {
+          "s": "muschietti",
+          "r": "vorsitz"
+        },
+        {
+          "s": "ruedi",
+          "r": "mitglied"
+        },
+        {
+          "s": "von-felten",
+          "r": "mitglied"
+        },
+        {
+          "s": "guidon",
+          "r": "mitglied"
+        },
+        {
+          "s": "glassey",
+          "r": "mitglied"
+        },
+        {
+          "s": "matt",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_IV_303__voll",
+      "nummer": "6B_942/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-25",
+      "zitierung": "BGer 6B_942/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_IV_303",
+        "ansicht": "voll",
+        "bgeReferenz": "152 IV 303"
+      }
     },
     {
       "key": "bs_appellationsgericht_VD.2025.208",
@@ -7194,6 +8985,55 @@
       ]
     },
     {
+      "key": "bge_152_V_184",
+      "nummer": "152 V 184",
+      "bgeReferenz": "152 V 184",
+      "datum": "2026-03-18",
+      "zitierung": "BGE 152 V 184",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_184.json",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "fleischanderl",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_184__voll",
+      "nummer": "9C_212/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-18",
+      "zitierung": "BGer 9C_212/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_184",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 184"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.22",
       "nummer": "AUS.2026.22",
       "bgeReferenz": null,
@@ -7247,6 +9087,55 @@
       ]
     },
     {
+      "key": "bge_152_III_342",
+      "nummer": "152 III 342",
+      "bgeReferenz": "152 III 342",
+      "datum": "2026-03-16",
+      "zitierung": "BGE 152 III 342",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_342.json",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "sieber",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_342__voll",
+      "nummer": "5A_373/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-16",
+      "zitierung": "BGer 5A_373/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_342",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 342"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.21",
       "nummer": "AUS.2026.21",
       "bgeReferenz": null,
@@ -7287,6 +9176,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_III_297",
+      "nummer": "152 III 297",
+      "bgeReferenz": "152 III 297",
+      "datum": "2026-03-13",
+      "zitierung": "BGE 152 III 297",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_297.json",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "monn",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_297__voll",
+      "nummer": "5A_405/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-13",
+      "zitierung": "BGer 5A_405/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_297",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 297"
+      }
     },
     {
       "key": "bs_sozialversicherungsgericht_AH.2025.5",
@@ -7441,6 +9379,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_II_563",
+      "nummer": "152 II 563",
+      "bgeReferenz": "152 II 563",
+      "datum": "2026-03-12",
+      "zitierung": "BGE 152 II 563",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_II_563.json",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "berger",
+          "r": "mitglied"
+        },
+        {
+          "s": "plattner",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_563__voll",
+      "nummer": "2C_403/2024",
+      "bgeReferenz": null,
+      "datum": "2026-03-12",
+      "zitierung": "BGer 2C_403/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_II_563",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 563"
+      }
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.17",
@@ -7700,6 +9687,55 @@
       ]
     },
     {
+      "key": "bge_152_V_176",
+      "nummer": "152 V 176",
+      "bgeReferenz": "152 V 176",
+      "datum": "2026-03-09",
+      "zitierung": "BGE 152 V 176",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_V_176.json",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "keel-baumann",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_176__voll",
+      "nummer": "9C_199/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-09",
+      "zitierung": "BGer 9C_199/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_V_176",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 176"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.14",
       "nummer": "AUS.2026.14",
       "bgeReferenz": null,
@@ -7922,6 +9958,55 @@
       ]
     },
     {
+      "key": "bge_152_III_393",
+      "nummer": "152 III 393",
+      "bgeReferenz": "152 III 393",
+      "datum": "2026-03-03",
+      "zitierung": "BGE 152 III 393",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_393.json",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "buss",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_393__voll",
+      "nummer": "5A_988/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-03",
+      "zitierung": "BGer 5A_988/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_393",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 393"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_KE.2025.52",
       "nummer": "KE.2025.52",
       "bgeReferenz": null,
@@ -7966,6 +10051,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_IV_281",
+      "nummer": "152 IV 281",
+      "bgeReferenz": "152 IV 281",
+      "datum": "2026-03-02",
+      "zitierung": "BGE 152 IV 281",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_IV_281.json",
+      "richter": [
+        {
+          "s": "abrecht",
+          "r": "vorsitz"
+        },
+        {
+          "s": "van-de-graaf",
+          "r": "mitglied"
+        },
+        {
+          "s": "koch",
+          "r": "mitglied"
+        },
+        {
+          "s": "kolz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hofmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "schurtenberger",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_IV_281__voll",
+      "nummer": "7B_206/2024",
+      "bgeReferenz": null,
+      "datum": "2026-03-02",
+      "zitierung": "BGer 7B_206/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_IV_281",
+        "ansicht": "voll",
+        "bgeReferenz": "152 IV 281"
+      }
     },
     {
       "key": "bs_appellationsgericht_VD.2025.205",
@@ -8417,6 +10551,55 @@
       ]
     },
     {
+      "key": "bge_152_II_545",
+      "nummer": "152 II 545",
+      "bgeReferenz": "152 II 545",
+      "datum": "2026-02-24",
+      "zitierung": "BGE 152 II 545",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_II_545.json",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "alvarez",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_545__voll",
+      "nummer": "1C_436/2024",
+      "bgeReferenz": null,
+      "datum": "2026-02-24",
+      "zitierung": "BGer 1C_436/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_II_545",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 545"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_BEZ.2026.13",
       "nummer": "BEZ.2026.13",
       "bgeReferenz": null,
@@ -8669,6 +10852,55 @@
       ]
     },
     {
+      "key": "bge_152_I_275",
+      "nummer": "152 I 275",
+      "bgeReferenz": "152 I 275",
+      "datum": "2026-02-13",
+      "zitierung": "BGE 152 I 275",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_I_275.json",
+      "richter": [
+        {
+          "s": "muschietti",
+          "r": "vorsitz"
+        },
+        {
+          "s": "denys",
+          "r": "mitglied"
+        },
+        {
+          "s": "van-de-graaf",
+          "r": "mitglied"
+        },
+        {
+          "s": "von-felten",
+          "r": "mitglied"
+        },
+        {
+          "s": "wohlhauser",
+          "r": "mitglied"
+        },
+        {
+          "s": "andres",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_275__voll",
+      "nummer": "6B_7/2024",
+      "bgeReferenz": null,
+      "datum": "2026-02-13",
+      "zitierung": "BGer 6B_7/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_I_275",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 275"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_ZB.2025.6",
       "nummer": "ZB.2025.6",
       "bgeReferenz": null,
@@ -8702,6 +10934,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_IV_285",
+      "nummer": "152 IV 285",
+      "bgeReferenz": "152 IV 285",
+      "datum": "2026-02-12",
+      "zitierung": "BGE 152 IV 285",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_IV_285.json",
+      "richter": [
+        {
+          "s": "abrecht",
+          "r": "vorsitz"
+        },
+        {
+          "s": "van-de-graaf",
+          "r": "mitglied"
+        },
+        {
+          "s": "koch",
+          "r": "mitglied"
+        },
+        {
+          "s": "kolz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hofmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "kropf",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_IV_285__voll",
+      "nummer": "7B_612/2025",
+      "bgeReferenz": null,
+      "datum": "2026-02-12",
+      "zitierung": "BGer 7B_612/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_IV_285",
+        "ansicht": "voll",
+        "bgeReferenz": "152 IV 285"
+      }
     },
     {
       "key": "bs_sozialversicherungsgericht_IV.2025.116",
@@ -9285,6 +11566,55 @@
       ]
     },
     {
+      "key": "bge_152_IV_266",
+      "nummer": "152 IV 266",
+      "bgeReferenz": "152 IV 266",
+      "datum": "2026-02-06",
+      "zitierung": "BGE 152 IV 266",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_IV_266.json",
+      "richter": [
+        {
+          "s": "muschietti",
+          "r": "vorsitz"
+        },
+        {
+          "s": "von-felten",
+          "r": "mitglied"
+        },
+        {
+          "s": "wohlhauser",
+          "r": "mitglied"
+        },
+        {
+          "s": "guidon",
+          "r": "mitglied"
+        },
+        {
+          "s": "glassey",
+          "r": "mitglied"
+        },
+        {
+          "s": "klinke",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_IV_266__voll",
+      "nummer": "6B_913/2024",
+      "bgeReferenz": null,
+      "datum": "2026-02-06",
+      "zitierung": "BGer 6B_913/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_IV_266",
+        "ansicht": "voll",
+        "bgeReferenz": "152 IV 266"
+      }
+    },
+    {
       "key": "bs_sozialversicherungsgericht_IV.2025.79",
       "nummer": "IV.2025.79",
       "bgeReferenz": null,
@@ -9420,6 +11750,55 @@
       ]
     },
     {
+      "key": "bge_152_II_473",
+      "nummer": "152 II 473",
+      "bgeReferenz": "152 II 473",
+      "datum": "2026-02-05",
+      "zitierung": "BGE 152 II 473",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_II_473.json",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "kradolfer",
+          "r": "mitglied"
+        },
+        {
+          "s": "kaufmann",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_473__voll",
+      "nummer": "2C_437/2024",
+      "bgeReferenz": null,
+      "datum": "2026-02-05",
+      "zitierung": "BGer 2C_437/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_II_473",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 473"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_ZS.2025.7",
       "nummer": "ZS.2025.7",
       "bgeReferenz": null,
@@ -9540,6 +11919,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_IV_276",
+      "nummer": "152 IV 276",
+      "bgeReferenz": "152 IV 276",
+      "datum": "2026-02-04",
+      "zitierung": "BGE 152 IV 276",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_IV_276.json",
+      "richter": [
+        {
+          "s": "muschietti",
+          "r": "vorsitz"
+        },
+        {
+          "s": "von-felten",
+          "r": "mitglied"
+        },
+        {
+          "s": "wohlhauser",
+          "r": "mitglied"
+        },
+        {
+          "s": "guidon",
+          "r": "mitglied"
+        },
+        {
+          "s": "glassey",
+          "r": "mitglied"
+        },
+        {
+          "s": "thalmann",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_IV_276__voll",
+      "nummer": "6B_541/2025",
+      "bgeReferenz": null,
+      "datum": "2026-02-04",
+      "zitierung": "BGer 6B_541/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_IV_276",
+        "ansicht": "voll",
+        "bgeReferenz": "152 IV 276"
+      }
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.7",
@@ -9679,6 +12107,55 @@
       ]
     },
     {
+      "key": "bge_152_III_361",
+      "nummer": "152 III 361",
+      "bgeReferenz": "152 III 361",
+      "datum": "2026-02-02",
+      "zitierung": "BGE 152 III 361",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_361.json",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "feinberg",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_361__voll",
+      "nummer": "5A_24/2024",
+      "bgeReferenz": null,
+      "datum": "2026-02-02",
+      "zitierung": "BGer 5A_24/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_361",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 361"
+      }
+    },
+    {
       "key": "bs_sozialversicherungsgericht_BV.2025.15",
       "nummer": "BV.2025.15",
       "bgeReferenz": null,
@@ -9686,6 +12163,55 @@
       "zitierung": "Sozialversicherungsgericht BS BV.2025.15 vom 30.01.2026",
       "leitcharakter": "routine",
       "datei": "kanton/BS/bs_sozialversicherungsgericht/BV.2025.15.json"
+    },
+    {
+      "key": "bge_152_III_319",
+      "nummer": "152 III 319",
+      "bgeReferenz": "152 III 319",
+      "datum": "2026-01-30",
+      "zitierung": "BGE 152 III 319",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_319.json",
+      "richter": [
+        {
+          "s": "hurni",
+          "r": "vorsitz"
+        },
+        {
+          "s": "kiss",
+          "r": "mitglied"
+        },
+        {
+          "s": "denys",
+          "r": "mitglied"
+        },
+        {
+          "s": "ruedi",
+          "r": "mitglied"
+        },
+        {
+          "s": "may-canellas",
+          "r": "mitglied"
+        },
+        {
+          "s": "botteron",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_319__voll",
+      "nummer": "4A_648/2024",
+      "bgeReferenz": null,
+      "datum": "2026-01-30",
+      "zitierung": "BGer 4A_648/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_319",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 319"
+      }
     },
     {
       "key": "bge_152_V_2",
@@ -9817,6 +12343,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_II_501",
+      "nummer": "152 II 501",
+      "bgeReferenz": "152 II 501",
+      "datum": "2026-01-29",
+      "zitierung": "BGE 152 II 501",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_II_501.json",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "vuadens",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_501__voll",
+      "nummer": "9C_156/2025",
+      "bgeReferenz": null,
+      "datum": "2026-01-29",
+      "zitierung": "BGer 9C_156/2025",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_II_501",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 501"
+      }
     },
     {
       "key": "bs_appellationsgericht_ZB.2025.17",
@@ -10931,6 +13506,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_III_310",
+      "nummer": "152 III 310",
+      "bgeReferenz": "152 III 310",
+      "datum": "2026-01-15",
+      "zitierung": "BGE 152 III 310",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_III_310.json",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "mockli",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_310__voll",
+      "nummer": "5A_422/2024",
+      "bgeReferenz": null,
+      "datum": "2026-01-15",
+      "zitierung": "BGer 5A_422/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_III_310",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 310"
+      }
     },
     {
       "key": "bs_appellationsgericht_SB.2025.16",
@@ -16081,6 +18705,55 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_I_178",
+      "nummer": "152 I 178",
+      "bgeReferenz": "152 I 178",
+      "datum": "2025-11-06",
+      "zitierung": "BGE 152 I 178",
+      "leitcharakter": "leitentscheid",
+      "datei": "bund/bge/152_I_178.json",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "kradolfer",
+          "r": "mitglied"
+        },
+        {
+          "s": "braun",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_178__voll",
+      "nummer": "2C_630/2024",
+      "bgeReferenz": null,
+      "datum": "2025-11-06",
+      "zitierung": "BGer 2C_630/2024",
+      "leitcharakter": "routine",
+      "datei": null,
+      "verweis": {
+        "zielKey": "bge_152_I_178",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 178"
+      }
     },
     {
       "key": "bge_152_III_71",

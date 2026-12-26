@@ -239,6 +239,18 @@
         "gewicht": 0
       }
     ],
+    "36": [
+      {
+        "key": "bge_152_III_393",
+        "zitierung": "BGE 152 III 393",
+        "regesteKurz": "Art. 29a BV; Art. 174 SchKG; Art. 192 SchKG i.V.m. Art. 725b Abs. 3 OR; Art. 36 FINMAG; Vertretungsbefugnis entmachteter Organe zur Anfechtung der Konkurseröffnung über eine Gesellschaft bei Einsetzung eines…",
+        "datum": "2026-03-03",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
     "37": [
       {
         "key": "bge_152_II_375",
@@ -315,6 +327,18 @@
         "datum": "2020-01-31",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
+    "54": [
+      {
+        "key": "bge_152_III_393__voll",
+        "zitierung": "Urteil 5A_988/2025 (nicht publ. in BGE 152 III 393)",
+        "regesteKurz": null,
+        "datum": "2026-03-03",
+        "leitcharakter": "routine",
+        "gericht": "bger",
         "kanton": "CH",
         "gewicht": 0
       }

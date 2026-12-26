@@ -15,6 +15,18 @@
         "gewicht": 0
       }
     ],
+    "5": [
+      {
+        "key": "bge_152_III_398",
+        "zitierung": "BGE 152 III 398",
+        "regesteKurz": "Art. 293a und 298 Abs. 2 SchKG; Nachlassstundung; Unternehmensverkauf während der provisorischen Stundung. Der Gesellschafter einer GmbH kann gegen den Entscheid des Nachlassgerichts, mit welchem die GmbH als Nachlassschuldnerin zur…",
+        "datum": "2026-05-04",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
     "8": [
       {
         "key": "bge_146_III_14__voll",
@@ -147,6 +159,26 @@
         "gewicht": 1
       },
       {
+        "key": "bge_152_III_389",
+        "zitierung": "BGE 152 III 389",
+        "regesteKurz": "Art. 17 ff., 144 und 149 SchKG; Zulässigkeit der betreibungsrechtlichen Beschwerde. Dass das Betreibungsamt schon vor Ablauf der Beschwerdefrist (Art. 17 Abs. 2 SchKG) den Pfändungserlös verteilt (Art. 144 SchKG) und den Verlustschein…",
+        "datum": "2026-04-22",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_III_347",
+        "zitierung": "BGE 152 III 347",
+        "regesteKurz": "Art. 1 lit. c, Art. 145 Abs. 2 lit. b und Abs. 4, Art. 251 ZPO; Art. 56 Abs. 2, Art. 171 und 174 SchKG; Konkurseröffnung und Weiterziehung; Summarverfahren in Angelegenheiten des SchKG; Stillstand der Fristen. Für die Regelung des…",
+        "datum": "2026-03-27",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_151_II_673",
         "zitierung": "BGE 151 II 673",
         "regesteKurz": "Art. 127 Abs. 3 BV; Art. 147 DBG; Art. 51 StHG; formelle Anforderungen an Revisionsgesuche; interkantonale Doppelbesteuerung; nachträgliche Aufhebung oder Änderung von Veranlagungsentscheiden; Revision oder Wiedererwägung. Ersucht eine…",
@@ -171,26 +203,6 @@
         "zitierung": "BGE 149 III 124",
         "regesteKurz": "Art. 17, 274 und 275 SchKG; Art. 170 DBG; federführendes Betreibungsamt (Lead-Amt); Steuerarrest. Die Bestimmung des federführenden Betreibungsamtes (Lead-Amtes) erfolgt durch das Arrestgericht oder das Steueramt als Arrestbehörde und…",
         "datum": "2023-01-09",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_147_III_358",
-        "zitierung": "BGE 147 III 358",
-        "regesteKurz": "Art. 68, Art. 80 Abs. 2 Ziff. 2, Art. 149 SchKG; Betreibungskosten im Verlustschein. Für ausgewiesene Kosten im Verlustschein einer öffentlich-rechtlichen Forderung kann definitive Rechtsöffnung erteilt werden (E. 2 und 3). Regeste Art.…",
-        "datum": "2021-04-30",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_147_III_365",
-        "zitierung": "BGE 147 III 365",
-        "regesteKurz": "Art. 166 Abs. 1 IPRG; Art. 250 SchKG; Anerkennung des ausländischen Konkursdekretes; Kollokationsklage der schweizerischen Hilfskonkursmasse. Grundsätze betreffend die Anerkennung des ausländischen Konkursdekretes und die Befugnisse der…",
-        "datum": "2021-03-30",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -281,12 +293,24 @@
         "gewicht": 0
       },
       {
-        "key": "bge_152_III_92__voll",
-        "zitierung": "Urteil 5A_94/2025 (nicht publ. in BGE 152 III 92)",
+        "key": "bge_152_III_389__voll",
+        "zitierung": "Urteil 5A_418/2025 (nicht publ. in BGE 152 III 389)",
         "regesteKurz": null,
-        "datum": "2025-11-25",
+        "datum": "2026-04-22",
         "leitcharakter": "routine",
         "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
+    "21": [
+      {
+        "key": "bge_152_III_389",
+        "zitierung": "BGE 152 III 389",
+        "regesteKurz": "Art. 17 ff., 144 und 149 SchKG; Zulässigkeit der betreibungsrechtlichen Beschwerde. Dass das Betreibungsamt schon vor Ablauf der Beschwerdefrist (Art. 17 Abs. 2 SchKG) den Pfändungserlös verteilt (Art. 144 SchKG) und den Verlustschein…",
+        "datum": "2026-04-22",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
       }
@@ -396,7 +420,17 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 1
+        "gewicht": 2
+      },
+      {
+        "key": "bge_152_III_347",
+        "zitierung": "BGE 152 III 347",
+        "regesteKurz": "Art. 1 lit. c, Art. 145 Abs. 2 lit. b und Abs. 4, Art. 251 ZPO; Art. 56 Abs. 2, Art. 171 und 174 SchKG; Konkurseröffnung und Weiterziehung; Summarverfahren in Angelegenheiten des SchKG; Stillstand der Fristen. Für die Regelung des…",
+        "datum": "2026-03-27",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
       },
       {
         "key": "bge_150_III_367",
@@ -467,6 +501,18 @@
         "zitierung": "BGE 150 III 223",
         "regesteKurz": "Art. 1, Art. 2, Art. 9 Abs. 1 lit. a, Art. 10 bis , Art. 13 Abs. 1, Art. 14, Art. 15 Abs. 1, Art. 16 Abs. 1 und Abs. 3, Art. 20, Art. 24 GebV SchKG; Art. 16, Art. 34, Art. 72 Abs. 1, Art. 90, Art. 112, Art. 114, Art. 115 Abs. 1 SchKG;…",
         "datum": "2024-03-20",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
+    "36": [
+      {
+        "key": "bge_152_III_389",
+        "zitierung": "BGE 152 III 389",
+        "regesteKurz": "Art. 17 ff., 144 und 149 SchKG; Zulässigkeit der betreibungsrechtlichen Beschwerde. Dass das Betreibungsamt schon vor Ablauf der Beschwerdefrist (Art. 17 Abs. 2 SchKG) den Pfändungserlös verteilt (Art. 144 SchKG) und den Verlustschein…",
+        "datum": "2026-04-22",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -797,20 +843,30 @@
     ],
     "56": [
       {
-        "key": "bge_150_III_400",
-        "zitierung": "BGE 150 III 400",
-        "regesteKurz": "Art. 83 Abs. 2 SchKG; Art. 239 Abs. 2 und Art. 325 Abs. 1 ZPO; Fristbeginn für die Erhebung der Aberkennungsklage. Die 20-tägige Frist für die Erhebung der Aberkennungsklage beginnt ab Eröffnung des Dispositivs des erstinstanzlichen…",
-        "datum": "2024-06-25",
+        "key": "bge_149_III_179",
+        "zitierung": "BGE 149 III 179",
+        "regesteKurz": "Art. 31, 56 ff., 63, 250 Abs. 2 SchKG; Art. 145 Abs. 1 und 4 ZPO; Frist zur Erhebung einer Kollokationsklage im Konkurs. Für die Erhebung einer Kollokationsklage im Konkurs (Art. 250 SchKG) gelten die Gerichtsferien gemäss Art. 145 Abs. 1…",
+        "datum": "2022-12-07",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_III_347",
+        "zitierung": "BGE 152 III 347",
+        "regesteKurz": "Art. 1 lit. c, Art. 145 Abs. 2 lit. b und Abs. 4, Art. 251 ZPO; Art. 56 Abs. 2, Art. 171 und 174 SchKG; Konkurseröffnung und Weiterziehung; Summarverfahren in Angelegenheiten des SchKG; Stillstand der Fristen. Für die Regelung des…",
+        "datum": "2026-03-27",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
       },
       {
-        "key": "bge_149_III_179",
-        "zitierung": "BGE 149 III 179",
-        "regesteKurz": "Art. 31, 56 ff., 63, 250 Abs. 2 SchKG; Art. 145 Abs. 1 und 4 ZPO; Frist zur Erhebung einer Kollokationsklage im Konkurs. Für die Erhebung einer Kollokationsklage im Konkurs (Art. 250 SchKG) gelten die Gerichtsferien gemäss Art. 145 Abs. 1…",
-        "datum": "2022-12-07",
+        "key": "bge_150_III_400",
+        "zitierung": "BGE 150 III 400",
+        "regesteKurz": "Art. 83 Abs. 2 SchKG; Art. 239 Abs. 2 und Art. 325 Abs. 1 ZPO; Fristbeginn für die Erhebung der Aberkennungsklage. Die 20-tägige Frist für die Erhebung der Aberkennungsklage beginnt ab Eröffnung des Dispositivs des erstinstanzlichen…",
+        "datum": "2024-06-25",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -837,6 +893,18 @@
         "gewicht": 0
       }
     ],
+    "57": [
+      {
+        "key": "bge_152_III_347",
+        "zitierung": "BGE 152 III 347",
+        "regesteKurz": "Art. 1 lit. c, Art. 145 Abs. 2 lit. b und Abs. 4, Art. 251 ZPO; Art. 56 Abs. 2, Art. 171 und 174 SchKG; Konkurseröffnung und Weiterziehung; Summarverfahren in Angelegenheiten des SchKG; Stillstand der Fristen. Für die Regelung des…",
+        "datum": "2026-03-27",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
     "59": [
       {
         "key": "bge_146_III_106",
@@ -853,6 +921,18 @@
         "zitierung": "BGE 149 III 34",
         "regesteKurz": "Art. 39 Abs. 2 LugÜ; Art. 49 und 52 SchKG; Exequatur- und Arrestbegehren, unverteilte Erbschaft; Betreibungsort des Arrestes. Prüfung und Kognition mit Bezug auf den Arrestort als Ort gemäss Art. 39 Abs. 2 LugÜ, wo die Zwangsvollstreckung…",
         "datum": "2022-10-31",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
+    "61": [
+      {
+        "key": "bge_152_III_347",
+        "zitierung": "BGE 152 III 347",
+        "regesteKurz": "Art. 1 lit. c, Art. 145 Abs. 2 lit. b und Abs. 4, Art. 251 ZPO; Art. 56 Abs. 2, Art. 171 und 174 SchKG; Konkurseröffnung und Weiterziehung; Summarverfahren in Angelegenheiten des SchKG; Stillstand der Fristen. Für die Regelung des…",
+        "datum": "2026-03-27",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -883,20 +963,30 @@
     ],
     "63": [
       {
-        "key": "bge_150_III_400",
-        "zitierung": "BGE 150 III 400",
-        "regesteKurz": "Art. 83 Abs. 2 SchKG; Art. 239 Abs. 2 und Art. 325 Abs. 1 ZPO; Fristbeginn für die Erhebung der Aberkennungsklage. Die 20-tägige Frist für die Erhebung der Aberkennungsklage beginnt ab Eröffnung des Dispositivs des erstinstanzlichen…",
-        "datum": "2024-06-25",
+        "key": "bge_149_III_179",
+        "zitierung": "BGE 149 III 179",
+        "regesteKurz": "Art. 31, 56 ff., 63, 250 Abs. 2 SchKG; Art. 145 Abs. 1 und 4 ZPO; Frist zur Erhebung einer Kollokationsklage im Konkurs. Für die Erhebung einer Kollokationsklage im Konkurs (Art. 250 SchKG) gelten die Gerichtsferien gemäss Art. 145 Abs. 1…",
+        "datum": "2022-12-07",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_III_347",
+        "zitierung": "BGE 152 III 347",
+        "regesteKurz": "Art. 1 lit. c, Art. 145 Abs. 2 lit. b und Abs. 4, Art. 251 ZPO; Art. 56 Abs. 2, Art. 171 und 174 SchKG; Konkurseröffnung und Weiterziehung; Summarverfahren in Angelegenheiten des SchKG; Stillstand der Fristen. Für die Regelung des…",
+        "datum": "2026-03-27",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
       },
       {
-        "key": "bge_149_III_179",
-        "zitierung": "BGE 149 III 179",
-        "regesteKurz": "Art. 31, 56 ff., 63, 250 Abs. 2 SchKG; Art. 145 Abs. 1 und 4 ZPO; Frist zur Erhebung einer Kollokationsklage im Konkurs. Für die Erhebung einer Kollokationsklage im Konkurs (Art. 250 SchKG) gelten die Gerichtsferien gemäss Art. 145 Abs. 1…",
-        "datum": "2022-12-07",
+        "key": "bge_150_III_400",
+        "zitierung": "BGE 150 III 400",
+        "regesteKurz": "Art. 83 Abs. 2 SchKG; Art. 239 Abs. 2 und Art. 325 Abs. 1 ZPO; Fristbeginn für die Erhebung der Aberkennungsklage. Die 20-tägige Frist für die Erhebung der Aberkennungsklage beginnt ab Eröffnung des Dispositivs des erstinstanzlichen…",
+        "datum": "2024-06-25",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -948,6 +1038,16 @@
       }
     ],
     "66": [
+      {
+        "key": "bge_152_III_389__voll",
+        "zitierung": "Urteil 5A_418/2025 (nicht publ. in BGE 152 III 389)",
+        "regesteKurz": null,
+        "datum": "2026-04-22",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_150_III_268__voll",
         "zitierung": "Urteil 5A_751/2023 (nicht publ. in BGE 150 III 268)",
@@ -1597,6 +1697,16 @@
         "gewicht": 1
       },
       {
+        "key": "bge_152_IV_266",
+        "zitierung": "BGE 152 IV 266",
+        "regesteKurz": "Art. 169 StGB; Art. 152 SchKG; Art. 806 ZGB; Art. 92 VZG; Verfügung über mit Beschlag belegte Vermögenswerte; auf Mietzinsforderungen ausgedehnte Betreibung auf Grundpfandverwertung; reduzierte Verwaltung. Die Liste der Konstellationen der…",
+        "datum": "2026-02-06",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_150_III_400",
         "zitierung": "BGE 150 III 400",
         "regesteKurz": "Art. 83 Abs. 2 SchKG; Art. 239 Abs. 2 und Art. 325 Abs. 1 ZPO; Fristbeginn für die Erhebung der Aberkennungsklage. Die 20-tägige Frist für die Erhebung der Aberkennungsklage beginnt ab Eröffnung des Dispositivs des erstinstanzlichen…",
@@ -1631,16 +1741,6 @@
         "zitierung": "BGE 149 III 179",
         "regesteKurz": "Art. 31, 56 ff., 63, 250 Abs. 2 SchKG; Art. 145 Abs. 1 und 4 ZPO; Frist zur Erhebung einer Kollokationsklage im Konkurs. Für die Erhebung einer Kollokationsklage im Konkurs (Art. 250 SchKG) gelten die Gerichtsferien gemäss Art. 145 Abs. 1…",
         "datum": "2022-12-07",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_149_III_210",
-        "zitierung": "BGE 149 III 210",
-        "regesteKurz": "Art. 68 und 80 f. SchKG; Betreibung für mit definitivem Rechtsöffnungsentscheid zugesprochene Kosten und Parteientschädigung; Rechtsöffnungstitel; Einwendung des Schuldners. Der Rechtsöffnungsentscheid, welcher dem Gläubiger Kosten und…",
-        "datum": "2022-11-24",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -1743,6 +1843,16 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 1
+      },
+      {
+        "key": "bge_152_IV_266",
+        "zitierung": "BGE 152 IV 266",
+        "regesteKurz": "Art. 169 StGB; Art. 152 SchKG; Art. 806 ZGB; Art. 92 VZG; Verfügung über mit Beschlag belegte Vermögenswerte; auf Mietzinsforderungen ausgedehnte Betreibung auf Grundpfandverwertung; reduzierte Verwaltung. Die Liste der Konstellationen der…",
+        "datum": "2026-02-06",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
       },
       {
         "key": "bge_152_III_92",
@@ -2071,6 +2181,18 @@
         "zitierung": "BGE 146 III 426",
         "regesteKurz": "Art. 156 Abs. 2 SchKG. Herabsetzung gepfändeter Eigentümer- oder Inhabertitel in der Verwertung? Art. 156 Abs. 2 SchKG ist auf gepfändete Eigentümer- oder Inhabertitel nicht anwendbar, und zwar auch nicht analog (E. 3). Regeste Art. 156…",
         "datum": "2020-09-14",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
+    "96": [
+      {
+        "key": "bge_152_IV_266",
+        "zitierung": "BGE 152 IV 266",
+        "regesteKurz": "Art. 169 StGB; Art. 152 SchKG; Art. 806 ZGB; Art. 92 VZG; Verfügung über mit Beschlag belegte Vermögenswerte; auf Mietzinsforderungen ausgedehnte Betreibung auf Grundpfandverwertung; reduzierte Verwaltung. Die Liste der Konstellationen der…",
+        "datum": "2026-02-06",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -2415,7 +2537,29 @@
         "gewicht": 0
       }
     ],
+    "144": [
+      {
+        "key": "bge_152_III_389",
+        "zitierung": "BGE 152 III 389",
+        "regesteKurz": "Art. 17 ff., 144 und 149 SchKG; Zulässigkeit der betreibungsrechtlichen Beschwerde. Dass das Betreibungsamt schon vor Ablauf der Beschwerdefrist (Art. 17 Abs. 2 SchKG) den Pfändungserlös verteilt (Art. 144 SchKG) und den Verlustschein…",
+        "datum": "2026-04-22",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
     "149": [
+      {
+        "key": "bge_152_III_389",
+        "zitierung": "BGE 152 III 389",
+        "regesteKurz": "Art. 17 ff., 144 und 149 SchKG; Zulässigkeit der betreibungsrechtlichen Beschwerde. Dass das Betreibungsamt schon vor Ablauf der Beschwerdefrist (Art. 17 Abs. 2 SchKG) den Pfändungserlös verteilt (Art. 144 SchKG) und den Verlustschein…",
+        "datum": "2026-04-22",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_150_III_223",
         "zitierung": "BGE 150 III 223",
@@ -2448,6 +2592,16 @@
       }
     ],
     "151": [
+      {
+        "key": "bge_152_IV_266",
+        "zitierung": "BGE 152 IV 266",
+        "regesteKurz": "Art. 169 StGB; Art. 152 SchKG; Art. 806 ZGB; Art. 92 VZG; Verfügung über mit Beschlag belegte Vermögenswerte; auf Mietzinsforderungen ausgedehnte Betreibung auf Grundpfandverwertung; reduzierte Verwaltung. Die Liste der Konstellationen der…",
+        "datum": "2026-02-06",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_151_III_405",
         "zitierung": "BGE 151 III 405",
@@ -2485,6 +2639,18 @@
         "datum": "2024-12-18",
         "leitcharakter": "routine",
         "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
+    "152": [
+      {
+        "key": "bge_152_IV_266",
+        "zitierung": "BGE 152 IV 266",
+        "regesteKurz": "Art. 169 StGB; Art. 152 SchKG; Art. 806 ZGB; Art. 92 VZG; Verfügung über mit Beschlag belegte Vermögenswerte; auf Mietzinsforderungen ausgedehnte Betreibung auf Grundpfandverwertung; reduzierte Verwaltung. Die Liste der Konstellationen der…",
+        "datum": "2026-02-06",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
       }
@@ -2603,6 +2769,16 @@
     ],
     "166": [
       {
+        "key": "bge_152_III_347",
+        "zitierung": "BGE 152 III 347",
+        "regesteKurz": "Art. 1 lit. c, Art. 145 Abs. 2 lit. b und Abs. 4, Art. 251 ZPO; Art. 56 Abs. 2, Art. 171 und 174 SchKG; Konkurseröffnung und Weiterziehung; Summarverfahren in Angelegenheiten des SchKG; Stillstand der Fristen. Für die Regelung des…",
+        "datum": "2026-03-27",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_152_III_106",
         "zitierung": "BGE 152 III 106",
         "regesteKurz": "Art. 166 ff. SchKG; Art. 731b Abs. 1 bis Ziff. 3 OR; Art. 103 Abs. 2 lit. a BGG; Konkurseröffnung nach SchKG; Auflösung der Gesellschaft wegen Organmangels und Anordnung der Liquidation nach den Vorschriften über den Konkurs. Das…",
@@ -2624,6 +2800,16 @@
       }
     ],
     "171": [
+      {
+        "key": "bge_152_III_347",
+        "zitierung": "BGE 152 III 347",
+        "regesteKurz": "Art. 1 lit. c, Art. 145 Abs. 2 lit. b und Abs. 4, Art. 251 ZPO; Art. 56 Abs. 2, Art. 171 und 174 SchKG; Konkurseröffnung und Weiterziehung; Summarverfahren in Angelegenheiten des SchKG; Stillstand der Fristen. Für die Regelung des…",
+        "datum": "2026-03-27",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_152_III_106",
         "zitierung": "BGE 152 III 106",
@@ -2649,6 +2835,36 @@
     ],
     "174": [
       {
+        "key": "bge_150_III_315",
+        "zitierung": "BGE 150 III 315",
+        "regesteKurz": "Art. 192 SchKG i.V.m. Art. 725b Abs. 3 und Art. 729c OR; Konkurseröffnung über eine Aktiengesellschaft ohne vorgängige Betreibung; ersatzweise Überschuldungsanzeige durch die Revisionsstelle; Überschuldung; Rangrücktritt. Ohne…",
+        "datum": "2024-07-03",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_III_347",
+        "zitierung": "BGE 152 III 347",
+        "regesteKurz": "Art. 1 lit. c, Art. 145 Abs. 2 lit. b und Abs. 4, Art. 251 ZPO; Art. 56 Abs. 2, Art. 171 und 174 SchKG; Konkurseröffnung und Weiterziehung; Summarverfahren in Angelegenheiten des SchKG; Stillstand der Fristen. Für die Regelung des…",
+        "datum": "2026-03-27",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_III_393",
+        "zitierung": "BGE 152 III 393",
+        "regesteKurz": "Art. 29a BV; Art. 174 SchKG; Art. 192 SchKG i.V.m. Art. 725b Abs. 3 OR; Art. 36 FINMAG; Vertretungsbefugnis entmachteter Organe zur Anfechtung der Konkurseröffnung über eine Gesellschaft bei Einsetzung eines…",
+        "datum": "2026-03-03",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_152_III_106",
         "zitierung": "BGE 152 III 106",
         "regesteKurz": "Art. 166 ff. SchKG; Art. 731b Abs. 1 bis Ziff. 3 OR; Art. 103 Abs. 2 lit. a BGG; Konkurseröffnung nach SchKG; Auflösung der Gesellschaft wegen Organmangels und Anordnung der Liquidation nach den Vorschriften über den Konkurs. Das…",
@@ -2663,16 +2879,6 @@
         "zitierung": "BGE 151 III 574",
         "regesteKurz": "Art. 174 SchKG; Tilgung der Kosten des Konkursgerichts innert der zehntägigen Frist zur Weiterziehung des Konkurserkenntnisses; Erfordernis der Glaubhaftmachung der Zahlungsfähigkeit. Hat der Schuldner die Kosten des Konkursgerichts erst…",
         "datum": "2025-08-11",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_150_III_315",
-        "zitierung": "BGE 150 III 315",
-        "regesteKurz": "Art. 192 SchKG i.V.m. Art. 725b Abs. 3 und Art. 729c OR; Konkurseröffnung über eine Aktiengesellschaft ohne vorgängige Betreibung; ersatzweise Überschuldungsanzeige durch die Revisionsstelle; Überschuldung; Rangrücktritt. Ohne…",
-        "datum": "2024-07-03",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -2763,6 +2969,16 @@
         "zitierung": "BGE 150 III 315",
         "regesteKurz": "Art. 192 SchKG i.V.m. Art. 725b Abs. 3 und Art. 729c OR; Konkurseröffnung über eine Aktiengesellschaft ohne vorgängige Betreibung; ersatzweise Überschuldungsanzeige durch die Revisionsstelle; Überschuldung; Rangrücktritt. Ohne…",
         "datum": "2024-07-03",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_III_393",
+        "zitierung": "BGE 152 III 393",
+        "regesteKurz": "Art. 29a BV; Art. 174 SchKG; Art. 192 SchKG i.V.m. Art. 725b Abs. 3 OR; Art. 36 FINMAG; Vertretungsbefugnis entmachteter Organe zur Anfechtung der Konkurseröffnung über eine Gesellschaft bei Einsetzung eines…",
+        "datum": "2026-03-03",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -2907,6 +3123,18 @@
         "datum": "2022-09-01",
         "leitcharakter": "routine",
         "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
+    "204": [
+      {
+        "key": "bge_152_IV_266",
+        "zitierung": "BGE 152 IV 266",
+        "regesteKurz": "Art. 169 StGB; Art. 152 SchKG; Art. 806 ZGB; Art. 92 VZG; Verfügung über mit Beschlag belegte Vermögenswerte; auf Mietzinsforderungen ausgedehnte Betreibung auf Grundpfandverwertung; reduzierte Verwaltung. Die Liste der Konstellationen der…",
+        "datum": "2026-02-06",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
       }
@@ -3217,6 +3445,16 @@
         "zitierung": "BGE 147 III 226",
         "regesteKurz": "Art. 293a, Art. 294 Abs. 3, Art. 298 Abs. 2 SchKG; Nachlassstundung; Unternehmensverkauf während der provisorischen Stundung. Frage der Nichtigkeit der provisorischen Stundung. Wird die definitive Stundung von der Beschwerdeinstanz…",
         "datum": "2021-03-18",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_III_398",
+        "zitierung": "BGE 152 III 398",
+        "regesteKurz": "Art. 293a und 298 Abs. 2 SchKG; Nachlassstundung; Unternehmensverkauf während der provisorischen Stundung. Der Gesellschafter einer GmbH kann gegen den Entscheid des Nachlassgerichts, mit welchem die GmbH als Nachlassschuldnerin zur…",
+        "datum": "2026-05-04",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -4080,6 +4318,28 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_III_398",
+        "zitierung": "BGE 152 III 398",
+        "regesteKurz": "Art. 293a und 298 Abs. 2 SchKG; Nachlassstundung; Unternehmensverkauf während der provisorischen Stundung. Der Gesellschafter einer GmbH kann gegen den Entscheid des Nachlassgerichts, mit welchem die GmbH als Nachlassschuldnerin zur…",
+        "datum": "2026-05-04",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
+    "305": [
+      {
+        "key": "bge_152_III_398",
+        "zitierung": "BGE 152 III 398",
+        "regesteKurz": "Art. 293a und 298 Abs. 2 SchKG; Nachlassstundung; Unternehmensverkauf während der provisorischen Stundung. Der Gesellschafter einer GmbH kann gegen den Entscheid des Nachlassgerichts, mit welchem die GmbH als Nachlassschuldnerin zur…",
+        "datum": "2026-05-04",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
         "gewicht": 0
       }
     ],
@@ -4191,6 +4451,16 @@
     ],
     "173b": [
       {
+        "key": "bge_152_III_393",
+        "zitierung": "BGE 152 III 393",
+        "regesteKurz": "Art. 29a BV; Art. 174 SchKG; Art. 192 SchKG i.V.m. Art. 725b Abs. 3 OR; Art. 36 FINMAG; Vertretungsbefugnis entmachteter Organe zur Anfechtung der Konkurseröffnung über eine Gesellschaft bei Einsetzung eines…",
+        "datum": "2026-03-03",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_148_IV_170",
         "zitierung": "BGE 148 IV 170",
         "regesteKurz": "a Art. 115 Abs. 1 StPO; Begriff des Geschädigten. Geschädigtenstellung bei Vermögensdelikten (E. 3.3.1 und 3.3.2), Konkursdelikten (E. 3.4.1) und Urkundendelikten (E. 3.5.1; je Bestätigung der Rechtsprechung). Regeste b Art. 163-167 StGB;…",
@@ -4202,6 +4472,16 @@
       }
     ],
     "20a": [
+      {
+        "key": "bge_152_III_389",
+        "zitierung": "BGE 152 III 389",
+        "regesteKurz": "Art. 17 ff., 144 und 149 SchKG; Zulässigkeit der betreibungsrechtlichen Beschwerde. Dass das Betreibungsamt schon vor Ablauf der Beschwerdefrist (Art. 17 Abs. 2 SchKG) den Pfändungserlös verteilt (Art. 144 SchKG) und den Verlustschein…",
+        "datum": "2026-04-22",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_150_I_195",
         "zitierung": "BGE 150 I 195",
@@ -4306,7 +4586,17 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 2
+        "gewicht": 3
+      },
+      {
+        "key": "bge_152_III_398",
+        "zitierung": "BGE 152 III 398",
+        "regesteKurz": "Art. 293a und 298 Abs. 2 SchKG; Nachlassstundung; Unternehmensverkauf während der provisorischen Stundung. Der Gesellschafter einer GmbH kann gegen den Entscheid des Nachlassgerichts, mit welchem die GmbH als Nachlassschuldnerin zur…",
+        "datum": "2026-05-04",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
       },
       {
         "key": "bge_150_III_137",
@@ -4429,6 +4719,18 @@
         "datum": "2024-04-29",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
+    "32a": [
+      {
+        "key": "bge_152_II_518__voll",
+        "zitierung": "Urteil 9C_205/2025 (nicht publ. in BGE 152 II 518)",
+        "regesteKurz": null,
+        "datum": "2026-03-26",
+        "leitcharakter": "routine",
+        "gericht": "bger",
         "kanton": "CH",
         "gewicht": 0
       }

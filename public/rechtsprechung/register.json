@@ -2,6 +2,754 @@
   "erzeugt": "2026-12-26",
   "entscheide": [
     {
+      "key": "bvger_C_5697_2025",
+      "gericht": "bvger",
+      "gerichtName": "Bundesverwaltungsgericht",
+      "gerichtstyp": "bundesverwaltungsgericht",
+      "kanton": "CH",
+      "nummer": "C-5697/2025",
+      "bgeReferenz": null,
+      "datum": "2026-12-15",
+      "zitierung": "BVGer C-5697/2025 vom 15. Dezember 2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": true,
+      "regesteKurz": "Affiliation obligatoire à l'institution supplétive",
+      "sachgebiet": "oeffentlich",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "VGG",
+        "VGKE",
+        "VWVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bvger/C_5697_2025.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://bvger.weblaw.ch/cache?id=dd62b20a-b489-448d-80ac-16a8c239256c&guiLanguage=fr",
+      "richter": [
+        {
+          "s": "gehring-caroline",
+          "r": "vorsitz"
+        },
+        {
+          "s": "lacour-adrien",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_D_1355_2026",
+      "gericht": "bvger",
+      "gerichtName": "Bundesverwaltungsgericht",
+      "gerichtstyp": "bundesverwaltungsgericht",
+      "kanton": "CH",
+      "nummer": "D-1355/2026",
+      "bgeReferenz": null,
+      "datum": "2026-12-15",
+      "zitierung": "BVGer D-1355/2026 vom 15. Dezember 2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": true,
+      "regesteKurz": "Asile et renvoi (procédure accélérée)",
+      "sachgebiet": "oeffentlich",
+      "sprache": "fr",
+      "normKeys": [
+        "AIG",
+        "ASYLG",
+        "BGG",
+        "VGG",
+        "VWVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bvger/D_1355_2026.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://bvger.weblaw.ch/cache?id=5c315d76-3303-4f0a-a7da-a3f6a9e879d3&guiLanguage=fr",
+      "richter": [
+        {
+          "s": "rittener-vincent",
+          "r": "vorsitz"
+        },
+        {
+          "s": "felley-yanick",
+          "r": "mitglied"
+        },
+        {
+          "s": "perez-perucchi-hugo",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_E_3328_2026",
+      "gericht": "bvger",
+      "gerichtName": "Bundesverwaltungsgericht",
+      "gerichtstyp": "bundesverwaltungsgericht",
+      "kanton": "CH",
+      "nummer": "E-3328/2026",
+      "bgeReferenz": null,
+      "datum": "2026-12-15",
+      "zitierung": "BVGer E-3328/2026 vom 15. Dezember 2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": true,
+      "regesteKurz": "Asyl und Wegweisung",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "AIG",
+        "ASYLG",
+        "BGG",
+        "BV",
+        "EMRK",
+        "GFK",
+        "VGG",
+        "VWVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bvger/E_3328_2026.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://bvger.weblaw.ch/cache?id=76ea9e53-abb8-4a35-b12c-6468e9cdc88a&guiLanguage=de",
+      "richter": [
+        {
+          "s": "balmelli-barbara",
+          "r": "vorsitz"
+        },
+        {
+          "s": "borla-manuel",
+          "r": "mitglied"
+        },
+        {
+          "s": "berglas-alexander",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_F_8765_2026",
+      "gericht": "bvger",
+      "gerichtName": "Bundesverwaltungsgericht",
+      "gerichtstyp": "bundesverwaltungsgericht",
+      "kanton": "CH",
+      "nummer": "F-8765/2026",
+      "bgeReferenz": null,
+      "datum": "2026-12-15",
+      "zitierung": "BVGer F-8765/2026 vom 15. Dezember 2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": true,
+      "regesteKurz": "Nichteintreten auf Asylgesuch und Wegweisung (Dublin-Verfahren - Art. 31a Abs. 1 Bst. b AsylG)",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "ASYLG",
+        "BGG",
+        "EMRK",
+        "VGG",
+        "VWVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bvger/F_8765_2026.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://bvger.weblaw.ch/cache?id=51c29ce8-548b-431e-a053-98bd3f35cecd&guiLanguage=de",
+      "richter": [
+        {
+          "s": "schenker-senn-regula",
+          "r": "vorsitz"
+        },
+        {
+          "s": "antoniazza-hafner-yannick",
+          "r": "mitglied"
+        },
+        {
+          "s": "heiniger-evelyn",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bvger_A_6019_2023",
+      "gericht": "bvger",
+      "gerichtName": "Bundesverwaltungsgericht",
+      "gerichtstyp": "bundesverwaltungsgericht",
+      "kanton": "CH",
+      "nummer": "A-6019/2023",
+      "bgeReferenz": null,
+      "datum": "2026-12-14",
+      "zitierung": "BVGer A-6019/2023 vom 14. Dezember 2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": true,
+      "regesteKurz": "Impôt anticipé",
+      "sachgebiet": "oeffentlich",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "VGG",
+        "VGKE",
+        "VSTG",
+        "VWVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bvger/A_6019_2023.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://bvger.weblaw.ch/cache?id=26f5d35d-3afd-4a4d-b0ea-85ff4bca0289&guiLanguage=fr",
+      "richter": [
+        {
+          "s": "theubet-julien",
+          "r": "vorsitz"
+        },
+        {
+          "s": "widmer-iris",
+          "r": "mitglied"
+        },
+        {
+          "s": "mutombo-keita",
+          "r": "mitglied"
+        },
+        {
+          "s": "bahmanyar-amytis",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "gr_gerichte_VR3202590",
+      "gericht": "gr_gerichte",
+      "gerichtName": "Obergericht GR",
+      "gerichtstyp": "kantonal",
+      "kanton": "GR",
+      "nummer": "VR3 25 90",
+      "bgeReferenz": null,
+      "datum": "2026-12-14",
+      "zitierung": "Obergericht GR VR3 25 90 vom 14.12.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BV",
+        "LSV",
+        "RPG",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/GR/gr_gerichte/VR3202590.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://entscheidsuche.gr.ch/?dec=633ab10684c94ceabb87263143477da6&index=OG&locale=de"
+    },
+    {
+      "key": "gr_gerichte_SV2202679",
+      "gericht": "gr_gerichte",
+      "gerichtName": "Obergericht GR",
+      "gerichtstyp": "kantonal",
+      "kanton": "GR",
+      "nummer": "SV2 26 79",
+      "bgeReferenz": null,
+      "datum": "2026-12-11",
+      "zitierung": "Obergericht GR SV2 26 79 vom 11.12.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "ATSG",
+        "AVIG",
+        "AVIV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/GR/gr_gerichte/SV2202679.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://entscheidsuche.gr.ch/?dec=618dc3086a804fd38081dbbdb26f3b1f&index=OG&locale=de"
+    },
+    {
+      "key": "gr_gerichte_SV2202524",
+      "gericht": "gr_gerichte",
+      "gerichtName": "Obergericht GR",
+      "gerichtstyp": "kantonal",
+      "kanton": "GR",
+      "nummer": "SV2 25 24",
+      "bgeReferenz": null,
+      "datum": "2026-12-10",
+      "zitierung": "Obergericht GR SV2 25 24 vom 10.12.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "BVG",
+        "OR",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/GR/gr_gerichte/SV2202524.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://entscheidsuche.gr.ch/?dec=c9ba406802ea4363a8b7417517f71a91&index=OG&locale=de"
+    },
+    {
+      "key": "gr_gerichte_SR2202532",
+      "gericht": "gr_gerichte",
+      "gerichtName": "Obergericht GR",
+      "gerichtstyp": "kantonal",
+      "kanton": "GR",
+      "nummer": "SR2 25 32",
+      "bgeReferenz": null,
+      "datum": "2026-12-08",
+      "zitierung": "Obergericht GR SR2 25 32 vom 08.12.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BV",
+        "EMRK",
+        "FZA",
+        "STGB",
+        "STPO",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/GR/gr_gerichte/SR2202532.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://entscheidsuche.gr.ch/?dec=a7cc40cfd4b44becb893ef08953bd373&index=OG&locale=de"
+    },
+    {
+      "key": "gr_gerichte_SV1202682",
+      "gericht": "gr_gerichte",
+      "gerichtName": "Obergericht GR",
+      "gerichtstyp": "kantonal",
+      "kanton": "GR",
+      "nummer": "SV1 26 82",
+      "bgeReferenz": null,
+      "datum": "2026-12-08",
+      "zitierung": "Obergericht GR SV1 26 82 vom 08.12.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "ATSG",
+        "KVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/GR/gr_gerichte/SV1202682.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://entscheidsuche.gr.ch/?dec=9d06690d518b4df4a272f6986ac0d1bf&index=OG&locale=de"
+    },
+    {
+      "key": "gr_gerichte_SV2202626",
+      "gericht": "gr_gerichte",
+      "gerichtName": "Obergericht GR",
+      "gerichtstyp": "kantonal",
+      "kanton": "GR",
+      "nummer": "SV2 26 26",
+      "bgeReferenz": null,
+      "datum": "2026-12-08",
+      "zitierung": "Obergericht GR SV2 26 26 vom 08.12.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "AHVG",
+        "AHVV",
+        "ATSG",
+        "BV",
+        "OR",
+        "VWVG",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/GR/gr_gerichte/SV2202626.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://entscheidsuche.gr.ch/?dec=d7394d2206fd4a18ad6482a8e19cf8bc&index=OG&locale=de"
+    },
+    {
+      "key": "bstger_BG_2026_89",
+      "gericht": "bstger",
+      "gerichtName": "Bundesstrafgericht",
+      "gerichtstyp": "bundesstrafgericht",
+      "kanton": "CH",
+      "nummer": "BG.2026.89",
+      "bgeReferenz": null,
+      "datum": "2026-12-02",
+      "zitierung": "BStGer BG.2026.89 vom 2. Dezember 2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": true,
+      "regesteKurz": "Gerichtsstandskonflikt (Art. 40 Abs. 2 StPO)",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BV",
+        "EMRK",
+        "STPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bstger/BG_2026_89.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://bstger.weblaw.ch/api/getDocumentContent/1022a434-6e65-38af-b2f7-36f41ee442b7",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "ulrich-felix",
+          "r": "mitglied"
+        },
+        {
+          "s": "leonova-inga",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_BG_2026_94",
+      "gericht": "bstger",
+      "gerichtName": "Bundesstrafgericht",
+      "gerichtstyp": "bundesstrafgericht",
+      "kanton": "CH",
+      "nummer": "BG.2026.94",
+      "bgeReferenz": null,
+      "datum": "2026-12-01",
+      "zitierung": "BStGer BG.2026.94 vom 1. Dezember 2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": true,
+      "regesteKurz": "Anfechtung des Gerichtsstands (Art. 41 Abs. 2 StPO); aufschiebende Wirkung (Art. 387 StPO)",
+      "sachgebiet": "straf",
+      "sprache": "de",
+      "normKeys": [
+        "STBOG",
+        "STPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bstger/BG_2026_94.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://bstger.weblaw.ch/api/getDocumentContent/10931fbe-7e0f-312a-851f-2dc66af437cf",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "forni-miriam",
+          "r": "mitglied"
+        },
+        {
+          "s": "heimgartner-stefan",
+          "r": "mitglied"
+        },
+        {
+          "s": "hiltbrunner-nathalie",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bstger_CN_2026_1",
+      "gericht": "bstger",
+      "gerichtName": "Bundesstrafgericht",
+      "gerichtstyp": "bundesstrafgericht",
+      "kanton": "CH",
+      "nummer": "CN.2026.1",
+      "bgeReferenz": null,
+      "datum": "2026-12-01",
+      "zitierung": "BStGer CN.2026.1 vom 1. Dezember 2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": true,
+      "regesteKurz": "Verlängerung der Sicherheitshaft im Berufungsverfahren CA.2025.3",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "EMRK",
+        "STBOG",
+        "STGB",
+        "STPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bstger/CN_2026_1.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://bstger.weblaw.ch/api/getDocumentContent/a5843334-0edf-343a-9ef8-4e4fcbe4a094",
+      "richter": [
+        {
+          "s": "thormann-olivier",
+          "r": "vorsitz"
+        },
+        {
+          "s": "blum-andrea",
+          "r": "mitglied"
+        },
+        {
+          "s": "stump-wendt-brigitte",
+          "r": "mitglied"
+        },
+        {
+          "s": "aschwanden-franz",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "be_verwaltungsgericht_2002024824",
+      "gericht": "be_verwaltungsgericht",
+      "gerichtName": "Verwaltungsgericht BE",
+      "gerichtstyp": "kantonal",
+      "kanton": "BE",
+      "nummer": "200 2024 824",
+      "bgeReferenz": null,
+      "datum": "2026-12-01",
+      "zitierung": "Verwaltungsgericht BE 200 2024 824 vom 01.12.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "ATSG",
+        "IVG",
+        "IVV",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002024824.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2024_824_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2f6e9d775f47de6837fcfda02b8c77c4ff036c95b9536a2cf5739dafc2316ac793f8b18d4521cc04ee137defccc7331a7?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2f6e9d775f47de6837fcfda02b8c77c4ff036c95b9536a2cf5739dafc2316ac793f8b18d4521cc04ee137defccc7331a7&pathIsEncrypted=1&dossiernummer=200_2024_824"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026689",
+      "gericht": "be_verwaltungsgericht",
+      "gerichtName": "Verwaltungsgericht BE",
+      "gerichtstyp": "kantonal",
+      "kanton": "BE",
+      "nummer": "200 2026 689",
+      "bgeReferenz": null,
+      "datum": "2026-12-01",
+      "zitierung": "Verwaltungsgericht BE 200 2026 689 vom 01.12.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "ATSG",
+        "FAMZG",
+        "FAMZV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026689.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2026_689_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad20232f6b66416279dec27a421a723a60c48347856c39ea75d688a52f018ffbf322d0f3f4f17969475a3d96d01b690423e?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad20232f6b66416279dec27a421a723a60c48347856c39ea75d688a52f018ffbf322d0f3f4f17969475a3d96d01b690423e&pathIsEncrypted=1&dossiernummer=200_2026_689"
+    },
+    {
+      "key": "be_verwaltungsgericht_20020269",
+      "gericht": "be_verwaltungsgericht",
+      "gerichtName": "Verwaltungsgericht BE",
+      "gerichtstyp": "kantonal",
+      "kanton": "BE",
+      "nummer": "200 2026 9",
+      "bgeReferenz": null,
+      "datum": "2026-12-01",
+      "zitierung": "Verwaltungsgericht BE 200 2026 9 vom 01.12.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "ATSG",
+        "KLV",
+        "KVG",
+        "KVV",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/BE/be_verwaltungsgericht/20020269.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2026_9_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2953c149fd527eb25935882d2c3b2882b15ebe697a13faad526ff5de520de4211e296f3a1b6da70e8386b25d7b29d2f92?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2953c149fd527eb25935882d2c3b2882b15ebe697a13faad526ff5de520de4211e296f3a1b6da70e8386b25d7b29d2f92&pathIsEncrypted=1&dossiernummer=200_2026_9"
+    },
+    {
+      "key": "bstger_BB_2025_4",
+      "gericht": "bstger",
+      "gerichtName": "Bundesstrafgericht",
+      "gerichtstyp": "bundesstrafgericht",
+      "kanton": "CH",
+      "nummer": "BB.2025.4",
+      "bgeReferenz": null,
+      "datum": "2026-11-30",
+      "zitierung": "BStGer BB.2025.4 vom 30. November 2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": true,
+      "regesteKurz": "Kostentragungspflicht und Entschädigung der beschuldigten Personen bei Einstellung des Verfahrens (Art. 426 Abs. 2 StPO; Art. 429 ff. StPO); amtliche Verteidigung im Beschwerdeverfahren (Art. 132 Abs. 1 lit. b StPO)",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BV",
+        "EMRK",
+        "STBOG",
+        "STGB",
+        "STPO",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bstger/BB_2025_4.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://bstger.weblaw.ch/api/getDocumentContent/056480f9-d968-3596-b45e-b0017dd9bfb2",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "garre-roy",
+          "r": "mitglied"
+        },
+        {
+          "s": "ulrich-felix",
+          "r": "mitglied"
+        },
+        {
+          "s": "blattler-grivet-fojaja-chantal",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026317",
+      "gericht": "be_verwaltungsgericht",
+      "gerichtName": "Verwaltungsgericht BE",
+      "gerichtstyp": "kantonal",
+      "kanton": "BE",
+      "nummer": "200 2026 317",
+      "bgeReferenz": null,
+      "datum": "2026-11-30",
+      "zitierung": "Verwaltungsgericht BE 200 2026 317 vom 30.11.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "ATSG",
+        "IVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026317.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2026_317_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2fce080d2d6941c8f294fc7a53047581d43560ac876e1f0f9fc6975a5df90d875b6f45b2ecf3f0160bac597a2fc9dee19?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2fce080d2d6941c8f294fc7a53047581d43560ac876e1f0f9fc6975a5df90d875b6f45b2ecf3f0160bac597a2fc9dee19&pathIsEncrypted=1&dossiernummer=200_2026_317"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026602",
+      "gericht": "be_verwaltungsgericht",
+      "gerichtName": "Verwaltungsgericht BE",
+      "gerichtstyp": "kantonal",
+      "kanton": "BE",
+      "nummer": "200 2026 602",
+      "bgeReferenz": null,
+      "datum": "2026-11-30",
+      "zitierung": "Verwaltungsgericht BE 200 2026 602 vom 30.11.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "KLV",
+        "KVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026602.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2026_602_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2a3c0724d041bcd747bf297bb9a593ebd7703d492747df2335ba585e53667a2091e6cd42c8a0165c495f325802c05965b?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad2a3c0724d041bcd747bf297bb9a593ebd7703d492747df2335ba585e53667a2091e6cd42c8a0165c495f325802c05965b&pathIsEncrypted=1&dossiernummer=200_2026_602"
+    },
+    {
+      "key": "be_verwaltungsgericht_2002026391",
+      "gericht": "be_verwaltungsgericht",
+      "gerichtName": "Verwaltungsgericht BE",
+      "gerichtstyp": "kantonal",
+      "kanton": "BE",
+      "nummer": "200 2026 391",
+      "bgeReferenz": null,
+      "datum": "2026-11-27",
+      "zitierung": "Verwaltungsgericht BE 200 2026 391 vom 27.11.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "ATSG",
+        "IVG",
+        "IVV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/BE/be_verwaltungsgericht/2002026391.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.vg-urteile.apps.be.ch/tribunapublikation/tribunavtplus/ServletDownload/200_2026_391_1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad245071dcce56c319baa96ff56632ceaae6d75421cf3ec0dec79889494aaadd362b43428ab1ff314661483f5f1ad5229fb?path=1135a87fe828ea5c36ac883cc48cd62c9aece1cd4f76dda28e1f3d8ce0d6f5f916b78087c64293a8e261373f3af02ad245071dcce56c319baa96ff56632ceaae6d75421cf3ec0dec79889494aaadd362b43428ab1ff314661483f5f1ad5229fb&pathIsEncrypted=1&dossiernummer=200_2026_391"
+    },
+    {
+      "key": "bstger_BB_2026_127",
+      "gericht": "bstger",
+      "gerichtName": "Bundesstrafgericht",
+      "gerichtstyp": "bundesstrafgericht",
+      "kanton": "CH",
+      "nummer": "BB.2026.127-128",
+      "bgeReferenz": null,
+      "datum": "2026-11-26",
+      "zitierung": "BStGer BB.2026.127-128 vom 26. November 2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": true,
+      "regesteKurz": "Récusation du Ministère public de la Confédération (art. 59 al. 1 let. b en lien avec l'art. 56 CPP)",
+      "sachgebiet": "straf",
+      "sprache": "fr",
+      "normKeys": [
+        "STBOG",
+        "STPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bstger/BB_2026_127.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://bstger.weblaw.ch/api/getDocumentContent/b6a4a059-77e8-3f9e-b7f5-3a0df355c665",
+      "richter": [
+        {
+          "s": "robert-nicoud-patrick",
+          "r": "vorsitz"
+        },
+        {
+          "s": "fontana-joelle",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
       "key": "bvger_F_7864_2026",
       "gericht": "bvger",
       "gerichtName": "Bundesverwaltungsgericht",
@@ -1879,6 +2627,32 @@
       ]
     },
     {
+      "key": "zh_obergericht_PA260009",
+      "gericht": "zh_obergericht",
+      "gerichtName": "Obergericht ZH",
+      "gerichtstyp": "kantonal",
+      "kanton": "ZH",
+      "nummer": "PA260009",
+      "bgeReferenz": null,
+      "datum": "2026-10-01",
+      "zitierung": "Obergericht ZH PA260009 vom 01.10.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "ZGB",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/ZH/zh_obergericht/PA260009.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.gerichte-zh.ch/entscheide/entscheide-drucken.html?tx_frpentscheidsammlungextended_pi3[entscheidDrucken]=42366"
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.80",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -2326,6 +3100,57 @@
       ]
     },
     {
+      "key": "zh_obergericht_PC260025",
+      "gericht": "zh_obergericht",
+      "gerichtName": "Obergericht ZH",
+      "gerichtstyp": "kantonal",
+      "kanton": "ZH",
+      "nummer": "PC260025",
+      "bgeReferenz": null,
+      "datum": "2026-09-23",
+      "zitierung": "Obergericht ZH PC260025 vom 23.09.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/ZH/zh_obergericht/PC260025.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.gerichte-zh.ch/entscheide/entscheide-drucken.html?tx_frpentscheidsammlungextended_pi3[entscheidDrucken]=42445"
+    },
+    {
+      "key": "zh_obergericht_RA260007",
+      "gericht": "zh_obergericht",
+      "gerichtName": "Obergericht ZH",
+      "gerichtstyp": "kantonal",
+      "kanton": "ZH",
+      "nummer": "RA260007",
+      "bgeReferenz": null,
+      "datum": "2026-09-22",
+      "zitierung": "Obergericht ZH RA260007 vom 22.09.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "OR",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/ZH/zh_obergericht/RA260007.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.gerichte-zh.ch/entscheide/entscheide-drucken.html?tx_frpentscheidsammlungextended_pi3[entscheidDrucken]=42360"
+    },
+    {
       "key": "gr_gerichte_SBK202616",
       "gericht": "gr_gerichte",
       "gerichtName": "Obergericht GR",
@@ -2423,6 +3248,33 @@
       "datei": "kanton/ZH/zh_obergericht/NH260004.json",
       "quelle": "opencaselaw",
       "quelleUrl": "https://www.gerichte-zh.ch/entscheide/entscheide-drucken.html?tx_frpentscheidsammlungextended_pi3[entscheidDrucken]=42292"
+    },
+    {
+      "key": "zh_obergericht_PS260087",
+      "gericht": "zh_obergericht",
+      "gerichtName": "Obergericht ZH",
+      "gerichtstyp": "kantonal",
+      "kanton": "ZH",
+      "nummer": "PS260087",
+      "bgeReferenz": null,
+      "datum": "2026-09-18",
+      "zitierung": "Obergericht ZH PS260087 vom 18.09.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "GEBV_SCHKG",
+        "SCHKG",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/ZH/zh_obergericht/PS260087.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.gerichte-zh.ch/entscheide/entscheide-drucken.html?tx_frpentscheidsammlungextended_pi3[entscheidDrucken]=42444"
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.77",
@@ -3220,6 +4072,59 @@
       "datei": "kanton/GR/gr_gerichte/VR2202645.json",
       "quelle": "opencaselaw",
       "quelleUrl": "https://entscheidsuche.gr.ch/?dec=b2ca2516cdcc4423b15ec729cd04d131&index=OG&locale=de"
+    },
+    {
+      "key": "zh_obergericht_PS260112",
+      "gericht": "zh_obergericht",
+      "gerichtName": "Obergericht ZH",
+      "gerichtstyp": "kantonal",
+      "kanton": "ZH",
+      "nummer": "PS260112",
+      "bgeReferenz": null,
+      "datum": "2026-09-14",
+      "zitierung": "Obergericht ZH PS260112 vom 14.09.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "GEBV_SCHKG",
+        "SCHKG",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/ZH/zh_obergericht/PS260112.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.gerichte-zh.ch/entscheide/entscheide-drucken.html?tx_frpentscheidsammlungextended_pi3[entscheidDrucken]=42359"
+    },
+    {
+      "key": "zh_obergericht_PQ260072",
+      "gericht": "zh_obergericht",
+      "gerichtName": "Obergericht ZH",
+      "gerichtstyp": "kantonal",
+      "kanton": "ZH",
+      "nummer": "PQ260072",
+      "bgeReferenz": null,
+      "datum": "2026-09-11",
+      "zitierung": "Obergericht ZH PQ260072 vom 11.09.2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "ZGB",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "kanton/ZH/zh_obergericht/PQ260072.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://www.gerichte-zh.ch/entscheide/entscheide-drucken.html?tx_frpentscheidsammlungextended_pi3[entscheidDrucken]=42365"
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.78",
@@ -5578,6 +6483,89 @@
       ]
     },
     {
+      "key": "bge_152_V_259",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 259",
+      "bgeReferenz": "152 V 259",
+      "datum": "2026-07-23",
+      "zitierung": "BGE 152 V 259",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 66 Abs. 3 KVG; Zuständigkeit des Bundesrates. Art. 66 Abs. 3 KVG ist - entgegen dessen klarem Wortlaut - nicht so zu verstehen, dass der Bundesrat den konkreten Anteil eines Kantons am Bundesbeitrag zur Prämienverbilligung in einem…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "BGERR",
+        "BGG",
+        "BV",
+        "KVG",
+        "KVV",
+        "RVOG",
+        "VWVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_259.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-259%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "dormann",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_259__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "9C_250/2025",
+      "bgeReferenz": null,
+      "datum": "2026-07-23",
+      "zitierung": "BGer 9C_250/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://23-07-2026-9C_250-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_259",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 259"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.58",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -5881,6 +6869,89 @@
       "datei": "kanton/ZH/zh_obergericht/PS260245.json",
       "quelle": "opencaselaw",
       "quelleUrl": "https://www.gerichte-zh.ch/entscheide/entscheide-drucken.html?tx_frpentscheidsammlungextended_pi3[entscheidDrucken]=41759"
+    },
+    {
+      "key": "bge_152_V_217",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 217",
+      "bgeReferenz": "152 V 217",
+      "datum": "2026-07-10",
+      "zitierung": "BGE 152 V 217",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 44 ATSG in der ab 1. Januar 2022 geltenden Fassung; Anordnung eines medizinischen Gutachtens. Bei Uneinigkeit über die Anordnung eines Gutachtens hat der Versicherungsträger unter neuem Recht weiterhin eine anfechtbare…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "ATSG",
+        "ATSV",
+        "BGG",
+        "BV",
+        "EMRK",
+        "IVG",
+        "VWVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_217.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-217%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "berger-gotz",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_217__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "8C_445/2025",
+      "bgeReferenz": null,
+      "datum": "2026-07-10",
+      "zitierung": "BGer 8C_445/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://10-07-2026-8C_445-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_217",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 217"
+      }
     },
     {
       "key": "zh_obergericht_PQ260061",
@@ -6341,6 +7412,248 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_I_241",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 I 241",
+      "bgeReferenz": "152 I 241",
+      "datum": "2026-06-25",
+      "zitierung": "BGE 152 I 241",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 9 und 49 BV; Art. 1, 2, 7 ff., 12 Abs. 2 und Art. 17 AVEG; Art. 23 und 25 LIRT/GE; Art. 30 Abs. 2 lit. f LAPr/GE; Bezugnahme auf einen nicht allgemeinverbindlich erklärten Gesamtarbeitsvertrag (GAV) zur Bestimmung der sog. \"Usages…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "OR"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_I_241.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-I-241%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "kradolfer",
+          "r": "mitglied"
+        },
+        {
+          "s": "meyer",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_241__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "2C_256/2025",
+      "bgeReferenz": null,
+      "datum": "2026-06-25",
+      "zitierung": "BGer 2C_256/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://25-06-2026-2C_256-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_I_241",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 241"
+      }
+    },
+    {
+      "key": "bge_152_V_238",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 238",
+      "bgeReferenz": "152 V 238",
+      "datum": "2026-06-24",
+      "zitierung": "BGE 152 V 238",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 9 Abs. 2 ELG i.V.m. Art. 7 Abs. 1 lit. b ELV; Zuständigkeit für die Berechnung und Festsetzung des Ergänzungsleistungsanspruchs eines Kindes mit Anspruch auf eine Invaliden-Kinderrente. Lebt ein Kind mit Anspruch auf eine…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "ELG",
+        "ELV",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_238.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-238%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "aliu",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_238__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "8C_118/2026",
+      "bgeReferenz": null,
+      "datum": "2026-06-24",
+      "zitierung": "BGer 8C_118/2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://24-06-2026-8C_118-2026&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_238",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 238"
+      }
+    },
+    {
+      "key": "bge_152_V_246",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 246",
+      "bgeReferenz": "152 V 246",
+      "datum": "2026-06-24",
+      "zitierung": "BGE 152 V 246",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 25 Abs. 2 lit. a, Art. 32 und 33 Abs. 1 KVG; Art. 33 lit. a KVV; Ziff. 3 Anhang 1 KLV; Geschlechtsdysphorie; Gewinnung und Kryokonservierung von Spermien. Die Kryokonservierung von Spermien bei Geschlechtsdysphorie stellt keine…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "fr",
+      "normKeys": [
+        "ATSG",
+        "BGG",
+        "BV",
+        "EMRK",
+        "KLV",
+        "KVG",
+        "KVV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_246.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-246%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "perrenoud",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_246__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "9C_438/2024",
+      "bgeReferenz": null,
+      "datum": "2026-06-24",
+      "zitierung": "BGer 9C_438/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://24-06-2026-9C_438-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_246",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 246"
+      }
     },
     {
       "key": "bs_appellationsgericht_BES.2026.9",
@@ -7540,6 +8853,86 @@
       ]
     },
     {
+      "key": "bge_152_V_230",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 230",
+      "bgeReferenz": "152 V 230",
+      "datum": "2026-06-05",
+      "zitierung": "BGE 152 V 230",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 42 quater ff. IVG; Assistenzbeitrag. Während der Anspruchsabklärung vor der Anstellung einer Assistenzperson im Sinne von Art. 42 quinquies IVG von Familienangehörigen erbrachte Hilfeleistungen sind nicht durch den Assistenzbeitrag zu…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "ATSG",
+        "BGG",
+        "IVG",
+        "IVV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_230.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-230%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "walther",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_230__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "8C_283/2025",
+      "bgeReferenz": null,
+      "datum": "2026-06-05",
+      "zitierung": "BGer 8C_283/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://05-06-2026-8C_283-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_230",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 230"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.48",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -7974,6 +9367,90 @@
       "datei": "kanton/BS/bs_sozialversicherungsgericht/BV.2026.5.json",
       "quelle": "gerichte-bs",
       "quelleUrl": "https://rechtsprechung.gerichte.bs.ch/cgi-bin/nph-omniscgi.exe?OmnisPlatform=WINDOWS&WebServerUrl=rechtsprechung.gerichte.bs.ch&WebServerScript=%2Fcgi-bin%2Fnph-omniscgi.exe&OmnisLibrary=JURISWEB&OmnisClass=rtFindinfoWebHtmlService&OmnisServer=JURISWEB%2C7000&Schema=BS_FI_WEB&Parametername=WEB&cSprache=DE&Aufruf=getMarkupDocument&nF30_KEY=79695&Template=search_result_document.html"
+    },
+    {
+      "key": "bge_152_V_162",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 162",
+      "bgeReferenz": "152 V 162",
+      "datum": "2026-05-28",
+      "zitierung": "BGE 152 V 162",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 37 VGG; Art. 3 lit. d bis und Art. 21a VwVG; Art. 55 ATSG; Zulässigkeit der elektronischen Beschwerde an das BVGer im invalidenversicherungsrechtlichen Verfahren. Die Verfahrensregeln des ATSG, insbesondere Art. 55 und 56 ff., finden…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "fr",
+      "normKeys": [
+        "ATSG",
+        "BGG",
+        "BV",
+        "IVG",
+        "OR",
+        "VGG",
+        "VWVG",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_162.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-162%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "ourny",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_162__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "8C_672/2025",
+      "bgeReferenz": null,
+      "datum": "2026-05-28",
+      "zitierung": "BGer 8C_672/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://28-05-2026-8C_672-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_162",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 162"
+      }
     },
     {
       "key": "bs_sozialversicherungsgericht_IV.2025.55",
@@ -9139,6 +10616,84 @@
       ]
     },
     {
+      "key": "bge_152_I_253",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 I 253",
+      "bgeReferenz": "152 I 253",
+      "datum": "2026-05-12",
+      "zitierung": "BGE 152 I 253",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 41 Abs. 1 lit. d und Abs. 3, Art. 50 Abs. 1 BV; Art. 1 Abs. 4, Art. 19, 85 Abs. 1, Art. 97 Abs. 1 und Art. 111 KV/ZH; Art. 82 lit. b, Art. 87, 89 Abs. 2 lit. c BGG; Verletzung der Gemeindeautonomie bei Aufhebung einer kommunalen…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_I_253.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-I-253%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "kradolfer",
+          "r": "mitglied"
+        },
+        {
+          "s": "quinto",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_253__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "2C_28/2025",
+      "bgeReferenz": null,
+      "datum": "2026-05-12",
+      "zitierung": "BGer 2C_28/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://12-05-2026-2C_28-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_I_253",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 253"
+      }
+    },
+    {
       "key": "be_verwaltungsgericht_2002025648",
       "gericht": "be_verwaltungsgericht",
       "gerichtName": "Verwaltungsgericht BE",
@@ -9574,6 +11129,61 @@
       ]
     },
     {
+      "key": "bge_152_V_200",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 200",
+      "bgeReferenz": "152 V 200",
+      "datum": "2026-05-07",
+      "zitierung": "BGE 152 V 200",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 19 Abs. 1 FamZG; Art. 16 lit. b FamZV; Anspruch nichterwerbstätiger Personen auf Familienzulagen; Auslegung. Art. 16 lit. b FamZV kann keine Anwendung finden, weil damit der Kreis der nichterwerbstätigen Personen mit Anspruch auf…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "it",
+      "normKeys": [
+        "AHVG",
+        "BGG",
+        "BV",
+        "FAMZG",
+        "FAMZV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_200.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-200%3Ade&lang=de&zoom=&type=show_document"
+    },
+    {
+      "key": "bge_152_V_200__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "8C_667/2025",
+      "bgeReferenz": null,
+      "datum": "2026-05-07",
+      "zitierung": "BGer 8C_667/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "it",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://07-05-2026-8C_667-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_200",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 200"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_BES.2025.117",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -9751,6 +11361,167 @@
       ]
     },
     {
+      "key": "bge_152_I_200",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 I 200",
+      "bgeReferenz": "152 I 200",
+      "datum": "2026-05-04",
+      "zitierung": "BGE 152 I 200",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 49 Abs. 1 BV; Art. 83 lit. f Ziff. 1, Art. 86 Abs. 1 und 2, Art. 120 BGG; Art. 52 Abs. 2 IVöB; Beschwerden gegen Beschaffungen der oberen kantonalen Gerichtsbehörden; Vorrang des Bundesrechts; Vorinstanzen des Bundesgerichts;…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "DBG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_I_200.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-I-200%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "kradolfer",
+          "r": "mitglied"
+        },
+        {
+          "s": "zollinger",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_200__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "2C_735/2025",
+      "bgeReferenz": null,
+      "datum": "2026-05-04",
+      "zitierung": "BGer 2C_735/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://04-05-2026-2C_735-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_I_200",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 200"
+      }
+    },
+    {
+      "key": "bge_152_III_398",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 398",
+      "bgeReferenz": "152 III 398",
+      "datum": "2026-05-04",
+      "zitierung": "BGE 152 III 398",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 293a und 298 Abs. 2 SchKG; Nachlassstundung; Unternehmensverkauf während der provisorischen Stundung. Der Gesellschafter einer GmbH kann gegen den Entscheid des Nachlassgerichts, mit welchem die GmbH als Nachlassschuldnerin zur…",
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "EMRK",
+        "OR",
+        "SCHKG",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_398.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-398%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "levante",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_398__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "5A_53/2026",
+      "bgeReferenz": null,
+      "datum": "2026-05-04",
+      "zitierung": "BGer 5A_53/2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://04-05-2026-5A_53-2026&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_398",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 398"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.36",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -9864,6 +11635,86 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_V_210",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 210",
+      "bgeReferenz": "152 V 210",
+      "datum": "2026-04-30",
+      "zitierung": "BGE 152 V 210",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 17 Abs. 1 ATSG; Rentenrevision. Wurde im Rahmen einer Rentenprüfung der gutachterlich-medizinischen Einschätzung im strukturierten Beweisverfahren nach BGE 141 V 281 die rechtliche Massgeblichkeit abgesprochen, kann der versicherten…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "ATSG",
+        "BGG",
+        "BV",
+        "IVV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_210.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-210%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "walther",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_210__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "8C_503/2024",
+      "bgeReferenz": null,
+      "datum": "2026-04-30",
+      "zitierung": "BGer 8C_503/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://30-04-2026-8C_503-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_210",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 210"
+      }
     },
     {
       "key": "bs_sozialversicherungsgericht_AH.2025.11",
@@ -10380,6 +12231,87 @@
       ]
     },
     {
+      "key": "bge_152_V_167",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 167",
+      "bgeReferenz": "152 V 167",
+      "datum": "2026-04-27",
+      "zitierung": "BGE 152 V 167",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 42 quater ff. IVG; Art. 39c und 39g IVV; Assistenzbeitrag. Die aufgrund des BGE 148 V 408 durch das Bundesamt für Sozialversicherungen (BSV) vorgenommenen Anpassungen in Rz. 4035 und 4036 des Kreisschreibens über den Assistenzbeitrag…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "ATSG",
+        "BGG",
+        "BV",
+        "IVG",
+        "IVV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_167.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-167%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "aliu",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_167__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "8C_444/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-27",
+      "zitierung": "BGer 8C_444/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://27-04-2026-8C_444-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_167",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 167"
+      }
+    },
+    {
       "key": "gr_gerichte_ZR12024196",
       "gericht": "gr_gerichte",
       "gerichtName": "Obergericht GR",
@@ -10599,6 +12531,169 @@
       "quelleUrl": "https://www.gerichte-zh.ch/entscheide/entscheide-drucken.html?tx_frpentscheidsammlungextended_pi3[entscheidDrucken]=40551"
     },
     {
+      "key": "bge_152_II_486",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 II 486",
+      "bgeReferenz": "152 II 486",
+      "datum": "2026-04-23",
+      "zitierung": "BGE 152 II 486",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 10 Abs. 1 ter , Art. 29 Abs. 2 und 3 MWSTG; Art. 37 VGG; Art. 12 und 13 VwVG; Auslegung des Begriffs der Beteiligung; Untersuchungsgrundsatz und Mitwirkungspflicht im Verfahren vor Bundesverwaltungsgericht. Die Auslegung von Art. 29…",
+      "sachgebiet": "steuern",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "DBG",
+        "MWSTG",
+        "OR",
+        "VGG",
+        "VWVG",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_II_486.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-II-486%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "schorno",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_486__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "9C_503/2024",
+      "bgeReferenz": null,
+      "datum": "2026-04-23",
+      "zitierung": "BGer 9C_503/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "steuern",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://23-04-2026-9C_503-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_II_486",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 486"
+      }
+    },
+    {
+      "key": "bge_152_III_367",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 367",
+      "bgeReferenz": "152 III 367",
+      "datum": "2026-04-23",
+      "zitierung": "BGE 152 III 367",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "a Art. 125 Abs. 1 und 2 ZGB; Begriff der lebensprägenden Ehe. Bestätigung der neueren bundesgerichtlichen Definition der lebensprägenden Ehe. Die Ehedauer hat für die Frage der Lebensprägung keine vorrangige Bedeutung. Vielmehr kommt es…",
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_367.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-367%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "mockli",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_367__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "5A_684/2024",
+      "bgeReferenz": null,
+      "datum": "2026-04-23",
+      "zitierung": "BGer 5A_684/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://23-04-2026-5A_684-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_367",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 367"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_VD.2025.8",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -10710,6 +12805,237 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_II_586",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 II 586",
+      "bgeReferenz": "152 II 586",
+      "datum": "2026-04-22",
+      "zitierung": "BGE 152 II 586",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 83 lit. d Ziff. 1 BGG; Nichteintreten auf die Beschwerde in öffentlich-rechtlichen Angelegenheiten infolge fehlenden Koordinationsbedarfs zwischen dem Asyl- und dem Auslieferungsverfahren vor Bundesgericht. Gegen asylrechtliche…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "ASYLG",
+        "BGG",
+        "EMRK",
+        "VWVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_II_586.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-II-586%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "dambeck",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_586__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "1C_97/2026",
+      "bgeReferenz": null,
+      "datum": "2026-04-22",
+      "zitierung": "BGer 1C_97/2026",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://22-04-2026-1C_97-2026&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_II_586",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 586"
+      }
+    },
+    {
+      "key": "bge_152_III_335",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 335",
+      "bgeReferenz": "152 III 335",
+      "datum": "2026-04-22",
+      "zitierung": "BGE 152 III 335",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 30 Abs. 1 BV; Art. 47 und 49 ZPO; Ausstandsgesuch gegen sämtliche Mitglieder eines Gerichts. Pauschale Ausstandsgesuche gegen sämtliche Mitglieder eines Gerichts, einer Abteilung oder eines Spruchkörpers sind grundsätzlich unzulässig…",
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "EMRK",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_335.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-335%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "hurni",
+          "r": "vorsitz"
+        },
+        {
+          "s": "kiss",
+          "r": "mitglied"
+        },
+        {
+          "s": "denys",
+          "r": "mitglied"
+        },
+        {
+          "s": "ruedi",
+          "r": "mitglied"
+        },
+        {
+          "s": "may-canellas",
+          "r": "mitglied"
+        },
+        {
+          "s": "sauberli",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_335__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "4A_604/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-22",
+      "zitierung": "BGer 4A_604/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://22-04-2026-4A_604-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_335",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 335"
+      }
+    },
+    {
+      "key": "bge_152_III_389",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 389",
+      "bgeReferenz": "152 III 389",
+      "datum": "2026-04-22",
+      "zitierung": "BGE 152 III 389",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 17 ff., 144 und 149 SchKG; Zulässigkeit der betreibungsrechtlichen Beschwerde. Dass das Betreibungsamt schon vor Ablauf der Beschwerdefrist (Art. 17 Abs. 2 SchKG) den Pfändungserlös verteilt (Art. 144 SchKG) und den Verlustschein…",
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "SCHKG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_389.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-389%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "monn",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_389__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "5A_418/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-22",
+      "zitierung": "BGer 5A_418/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://22-04-2026-5A_418-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_389",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 389"
+      }
     },
     {
       "key": "bs_appellationsgericht_DGS.2026.15",
@@ -10833,6 +13159,87 @@
       ]
     },
     {
+      "key": "bge_152_I_219",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 I 219",
+      "bgeReferenz": "152 I 219",
+      "datum": "2026-04-21",
+      "zitierung": "BGE 152 I 219",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "a Art. 34 BV; Art. 76b-k und 77 Abs. 2 BPR; eidg. Volksabstimmung vom 28. September 2025 zum Bundesgesetz vom 20. Dezember 2024 über den elektronischen Identitätsnachweis und andere elektronische Nachweise (E-ID-Gesetz, BGEID); Zuwendungen…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BPR",
+        "BV",
+        "EMRK",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_I_219.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-I-219%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "bisaz",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_219__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "1C_563/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-21",
+      "zitierung": "BGer 1C_563/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://21-04-2026-1C_563-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_I_219",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 219"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.34",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -10908,6 +13315,87 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_III_381",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 381",
+      "bgeReferenz": "152 III 381",
+      "datum": "2026-04-20",
+      "zitierung": "BGE 152 III 381",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 314b Abs. 1 ZGB; Abgrenzung zwischen fürsorgerischer Unterbringung und freiwilligem Eintritt eines Kindes in eine Einrichtung. Ein freiwilliger Eintritt in eine Einrichtung geht einer fürsorgerischen Unterbringung vor, soweit dadurch…",
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "EMRK",
+        "ZGB",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_381.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-381%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "baumann",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_381__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "5A_1127/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-20",
+      "zitierung": "BGer 5A_1127/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://20-04-2026-5A_1127-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_381",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 381"
+      }
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.32",
@@ -11030,6 +13518,86 @@
       "datei": "kanton/ZH/zh_obergericht/RE260005.json",
       "quelle": "opencaselaw",
       "quelleUrl": "https://www.gerichte-zh.ch/entscheide/entscheide-drucken.html?tx_frpentscheidsammlungextended_pi3[entscheidDrucken]=40845"
+    },
+    {
+      "key": "bge_152_I_193",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 I 193",
+      "bgeReferenz": "152 I 193",
+      "datum": "2026-04-17",
+      "zitierung": "BGE 152 I 193",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 29 Abs. 1 und Art. 29a BV; Art. 6 EMRK; überspitzter Formalismus; Wiederherstellung der Frist zur Leistung eines Kostenvorschusses. Die mit der Überweisung des Kostenvorschusses beauftragte Bank ist Hilfsperson der Partei. Allfällige…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "EMRK",
+        "VWVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_I_193.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-I-193%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "rouiller",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_193__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "1C_506/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-17",
+      "zitierung": "BGer 1C_506/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://17-04-2026-1C_506-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_I_193",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 193"
+      }
     },
     {
       "key": "gr_gerichte_ZR1202620",
@@ -11801,6 +14369,86 @@
       ]
     },
     {
+      "key": "bge_152_V_193",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 193",
+      "bgeReferenz": "152 V 193",
+      "datum": "2026-04-08",
+      "zitierung": "BGE 152 V 193",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 20 Abs. 2 und 3 UVG; Art. 32 Abs. 1 UVV; Komplementärrente; Festsetzung der Komplementärrente beim erstmaligen Zusammentreffen mit einer Invalidenrente. Wird mit der Rente der Invalidenversicherung nicht nur die Erwerbsunfähigkeit in…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "fr",
+      "normKeys": [
+        "ATSG",
+        "BGG",
+        "UVG",
+        "UVV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_193.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-193%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "viscione",
+          "r": "vorsitz"
+        },
+        {
+          "s": "maillard",
+          "r": "mitglied"
+        },
+        {
+          "s": "heine",
+          "r": "mitglied"
+        },
+        {
+          "s": "scherrer-reber",
+          "r": "mitglied"
+        },
+        {
+          "s": "metral",
+          "r": "mitglied"
+        },
+        {
+          "s": "barman-ionta",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_193__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "8C_137/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-08",
+      "zitierung": "BGer 8C_137/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://08-04-2026-8C_137-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_193",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 193"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_DGS.2026.4",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -12136,6 +14784,248 @@
       ]
     },
     {
+      "key": "bge_152_II_535",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 II 535",
+      "bgeReferenz": "152 II 535",
+      "datum": "2026-04-01",
+      "zitierung": "BGE 152 II 535",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 89 Abs. 1 und 2 lit. c BGG; Beschwerdelegitimation einer Gemeinde bzw. einer kommunalen Baubehörde. Eine Gemeinde ist grundsätzlich nicht legitimiert, gegen die Verweigerung einer Baubewilligung Beschwerde beim Bundesgericht zu…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "RPG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_II_535.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-II-535%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "poffet",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_535__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "1C_500/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-01",
+      "zitierung": "BGer 1C_500/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://01-04-2026-1C_500-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_II_535",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 535"
+      }
+    },
+    {
+      "key": "bge_152_II_575",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 II 575",
+      "bgeReferenz": "152 II 575",
+      "datum": "2026-04-01",
+      "zitierung": "BGE 152 II 575",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 41c Abs. 1 lit. a und a bis sowie Abs. 2 GSchV; Erstellung von Photovoltaikmodulen auf einer Stützmauer innerhalb der Bauzone im Gewässerraum. Die streitigen Photovoltaikmodule können nicht nach Art. 41c Abs. 1 lit. a GSchV bewilligt…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "GSCHG",
+        "GSCHV",
+        "NHG",
+        "RPG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_II_575.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-II-575%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "parmelin",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_575__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "1C_158/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-01",
+      "zitierung": "BGer 1C_158/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://01-04-2026-1C_158-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_II_575",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 575"
+      }
+    },
+    {
+      "key": "bge_152_III_302",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 302",
+      "bgeReferenz": "152 III 302",
+      "datum": "2026-04-01",
+      "zitierung": "BGE 152 III 302",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 125 ZGB; nachehelicher Unterhalt; Frage der Lebensprägung bei einer Altersehe. Für die Festlegung des gebührenden Unterhalts (Art. 125 Abs. 1 ZGB) nimmt die Rechtsprechung zum Ausgangspunkt, ob die Ehe lebensprägend war oder nicht (E.…",
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "IPRG",
+        "ZGB",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_302.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-302%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "arndt",
+          "r": "mitglied"
+        },
+        {
+          "s": "sieber",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_302__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "5A_356/2025",
+      "bgeReferenz": null,
+      "datum": "2026-04-01",
+      "zitierung": "BGer 5A_356/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://01-04-2026-5A_356-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_302",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 302"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.25",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -12321,6 +15211,87 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_II_558",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 II 558",
+      "bgeReferenz": "152 II 558",
+      "datum": "2026-03-31",
+      "zitierung": "BGE 152 II 558",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 24 Abs. 1 und Art. 24 bis Abs. 3 RPG; Anwendung neuen, für die Bauherrschaft günstigeren Bundesrechts im Beschwerdeverfahren vor dem Bundesgericht. Ist das neue Recht für die Bauherrschaft günstiger, gilt - mangels anderslautender…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "RPG",
+        "RPV",
+        "USG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_II_558.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-II-558%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "poffet",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_558__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "1C_438/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-31",
+      "zitierung": "BGer 1C_438/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://31-03-2026-1C_438-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_II_558",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 558"
+      }
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.26",
@@ -12560,6 +15531,85 @@
       ]
     },
     {
+      "key": "bge_152_III_347",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 347",
+      "bgeReferenz": "152 III 347",
+      "datum": "2026-03-27",
+      "zitierung": "BGE 152 III 347",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 1 lit. c, Art. 145 Abs. 2 lit. b und Abs. 4, Art. 251 ZPO; Art. 56 Abs. 2, Art. 171 und 174 SchKG; Konkurseröffnung und Weiterziehung; Summarverfahren in Angelegenheiten des SchKG; Stillstand der Fristen. Für die Regelung des…",
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "SCHKG",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_347.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-347%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "levante",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_347__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "5A_989/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-27",
+      "zitierung": "BGer 5A_989/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://27-03-2026-5A_989-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_347",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 347"
+      }
+    },
+    {
       "key": "bs_sozialversicherungsgericht_IV.2025.109",
       "gericht": "bs_sozialversicherungsgericht",
       "gerichtName": "Sozialversicherungsgericht BS",
@@ -12730,6 +15780,89 @@
       ]
     },
     {
+      "key": "bge_152_II_518",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 II 518",
+      "bgeReferenz": "152 II 518",
+      "datum": "2026-03-26",
+      "zitierung": "BGE 152 II 518",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 56 lit. g DBG; Art. 23 Abs. 1 lit. f StHG; Art. 32a Abs. 3 USG; Steuerbefreiung; öffentlicher Zweck; Abfallverbrennungsanlage; erforderliche Rückstellungen. Zusammenfassung der Rechtsprechung zur Definition des öffentlichen Zwecks (E.…",
+      "sachgebiet": "steuern",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "DBG",
+        "SCHKG",
+        "STHG",
+        "USG",
+        "VVEA"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_II_518.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-II-518%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "vuadens",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_518__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "9C_205/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-26",
+      "zitierung": "BGer 9C_205/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "steuern",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://26-03-2026-9C_205-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_II_518",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 518"
+      }
+    },
+    {
       "key": "bs_sozialversicherungsgericht_IV.2025.64",
       "gericht": "bs_sozialversicherungsgericht",
       "gerichtName": "Sozialversicherungsgericht BS",
@@ -12897,6 +16030,84 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_IV_303",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 IV 303",
+      "bgeReferenz": "152 IV 303",
+      "datum": "2026-03-25",
+      "zitierung": "BGE 152 IV 303",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 19 Abs. 2 lit. a BetmG; Gefährdung der Gesundheit vieler Menschen; Grenzwerte nach der Gerichtspraxis; Zusammenfassung und Bestätigung der Rechtsprechung. Das Bundesgericht hält an seiner bereits in BGE 109 IV 143 etablierten und in…",
+      "sachgebiet": "straf",
+      "sprache": "de",
+      "normKeys": [
+        "BETMG",
+        "BGG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_IV_303.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-IV-303%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "muschietti",
+          "r": "vorsitz"
+        },
+        {
+          "s": "ruedi",
+          "r": "mitglied"
+        },
+        {
+          "s": "von-felten",
+          "r": "mitglied"
+        },
+        {
+          "s": "guidon",
+          "r": "mitglied"
+        },
+        {
+          "s": "glassey",
+          "r": "mitglied"
+        },
+        {
+          "s": "matt",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_IV_303__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "6B_942/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-25",
+      "zitierung": "BGer 6B_942/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "straf",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://25-03-2026-6B_942-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_IV_303",
+        "ansicht": "voll",
+        "bgeReferenz": "152 IV 303"
+      }
     },
     {
       "key": "bs_appellationsgericht_VD.2025.208",
@@ -13886,6 +17097,86 @@
       ]
     },
     {
+      "key": "bge_152_V_184",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 184",
+      "bgeReferenz": "152 V 184",
+      "datum": "2026-03-18",
+      "zitierung": "BGE 152 V 184",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 32 KVG; Art. 64a, 65b, 65c, 65d und 65e KVV; Art. 34d, 34f und 34g KLV (sämtliche Bestimmungen in den vorliegend anwendbaren, bis Ende 2023 gültig gewesenen Fassungen); dreijährliche Überprüfung der Aufnahmebedingungen eines…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "KLV",
+        "KVG",
+        "KVV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_184.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-184%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "fleischanderl",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_184__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "9C_212/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-18",
+      "zitierung": "BGer 9C_212/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://18-03-2026-9C_212-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_184",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 184"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.22",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -13990,6 +17281,87 @@
       ]
     },
     {
+      "key": "bge_152_III_342",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 342",
+      "bgeReferenz": "152 III 342",
+      "datum": "2026-03-16",
+      "zitierung": "BGE 152 III 342",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 296 Abs. 1 und 3 ZPO; Tragweite des Untersuchungs- und des Offizialgrundsatzes bei Rückweisung einer Angelegenheit durch das Bundesgericht. Sowohl der Untersuchungs- als auch der Offizialgrundsatz (Art. 296 Abs. 1 und 3 ZPO) wirken…",
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "EMRK",
+        "ZGB",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_342.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-342%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "sieber",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_342__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "5A_373/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-16",
+      "zitierung": "BGer 5A_373/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://16-03-2026-5A_373-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_342",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 342"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.21",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -14063,6 +17435,87 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_III_297",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 297",
+      "bgeReferenz": "152 III 297",
+      "datum": "2026-03-13",
+      "zitierung": "BGE 152 III 297",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 28 ZGB; Gerichtsberichterstattung; für die Beurteilung des Wahrheitsgehalts massgeblicher Zeitpunkt. Ob eine Berichterstattung über eine Verdächtigung oder ein laufendes Strafverfahren als wahr oder als unwahr zu gelten hat, ist nach…",
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "OR",
+        "STGB",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_297.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-297%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "monn",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_297__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "5A_405/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-13",
+      "zitierung": "BGer 5A_405/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://13-03-2026-5A_405-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_297",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 297"
+      }
     },
     {
       "key": "bs_sozialversicherungsgericht_AH.2025.5",
@@ -14324,6 +17777,90 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_II_563",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 II 563",
+      "bgeReferenz": "152 II 563",
+      "datum": "2026-03-12",
+      "zitierung": "BGE 152 II 563",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 27 BV; Art. 31 Abs. 1 und Art. 33 Abs. 3 FMG; Art. 18 Abs. 1 und 2 sowie Art. 39 Abs. 3 FAV; Art. 19 Abs. 7 THG; Art. 30 der Verordnung (EG) Nr. 765/2008 des Europäischen Parlaments und des Rates vom 9. Juli 2008 über die Vorschriften…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "FAV",
+        "FMG",
+        "THG",
+        "VGG",
+        "VGKE",
+        "VWVG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_II_563.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-II-563%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "berger",
+          "r": "mitglied"
+        },
+        {
+          "s": "plattner",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_563__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "2C_403/2024",
+      "bgeReferenz": null,
+      "datum": "2026-03-12",
+      "zitierung": "BGer 2C_403/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://12-03-2026-2C_403-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_II_563",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 563"
+      }
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.17",
@@ -14771,6 +18308,86 @@
       ]
     },
     {
+      "key": "bge_152_V_176",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 V 176",
+      "bgeReferenz": "152 V 176",
+      "datum": "2026-03-09",
+      "zitierung": "BGE 152 V 176",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 23 lit. a BVG; Art. 26 Abs. 1 IVV in der bis 31. Dezember 2021 gültig gewesenen Fassung; Unterbrechung des zeitlichen Zusammenhanges. Die Rechtsprechung, wonach für die Unterbrechung des zeitlichen Zusammenhanges in einer…",
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "BVG",
+        "IVV"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_V_176.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-V-176%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "keel-baumann",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_V_176__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "9C_199/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-09",
+      "zitierung": "BGer 9C_199/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "sozialversicherung",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://09-03-2026-9C_199-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_V_176",
+        "ansicht": "voll",
+        "bgeReferenz": "152 V 176"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_AUS.2026.14",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -15156,6 +18773,89 @@
       ]
     },
     {
+      "key": "bge_152_III_393",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 393",
+      "bgeReferenz": "152 III 393",
+      "datum": "2026-03-03",
+      "zitierung": "BGE 152 III 393",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 29a BV; Art. 174 SchKG; Art. 192 SchKG i.V.m. Art. 725b Abs. 3 OR; Art. 36 FINMAG; Vertretungsbefugnis entmachteter Organe zur Anfechtung der Konkurseröffnung über eine Gesellschaft bei Einsetzung eines…",
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "FINMAG",
+        "OR",
+        "SCHKG",
+        "VWVG",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_393.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-393%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "buss",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_393__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "5A_988/2025",
+      "bgeReferenz": null,
+      "datum": "2026-03-03",
+      "zitierung": "BGer 5A_988/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://03-03-2026-5A_988-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_393",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 393"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_KE.2025.52",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -15233,6 +18933,86 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_IV_281",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 IV 281",
+      "bgeReferenz": "152 IV 281",
+      "datum": "2026-03-02",
+      "zitierung": "BGE 152 IV 281",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 248 f., 416 ff. und 428 StPO; Kostenfolgen des Entsiegelungsverfahrens. Die Kostenfolgen des Entsiegelungsverfahrens richten sich mangels entsprechender spezifischer Bestimmungen nach den allgemeinen Regeln gemäss Art. 416-436 StPO.…",
+      "sachgebiet": "prozess",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "STGB",
+        "STPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_IV_281.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-IV-281%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "abrecht",
+          "r": "vorsitz"
+        },
+        {
+          "s": "van-de-graaf",
+          "r": "mitglied"
+        },
+        {
+          "s": "koch",
+          "r": "mitglied"
+        },
+        {
+          "s": "kolz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hofmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "schurtenberger",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_IV_281__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "7B_206/2024",
+      "bgeReferenz": null,
+      "datum": "2026-03-02",
+      "zitierung": "BGer 7B_206/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "prozess",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://02-03-2026-7B_206-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_IV_281",
+        "ansicht": "voll",
+        "bgeReferenz": "152 IV 281"
+      }
     },
     {
       "key": "bs_appellationsgericht_VD.2025.205",
@@ -15979,6 +19759,85 @@
       ]
     },
     {
+      "key": "bge_152_II_545",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 II 545",
+      "bgeReferenz": "152 II 545",
+      "datum": "2026-02-24",
+      "zitierung": "BGE 152 II 545",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 18a Abs. 1, Art. 18a Abs. 2 lit. b und Art. 18a Abs. 4 RPG; Abweichung von der Bewilligungsfreiheit für Solaranlagen in durch kantonales Recht festgelegten Schutzzonen; Nichtanwendung des materiellen Vorrangs der Solarenergie in…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "RPG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_II_545.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-II-545%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "haag",
+          "r": "vorsitz"
+        },
+        {
+          "s": "chaix",
+          "r": "mitglied"
+        },
+        {
+          "s": "kneubuhler",
+          "r": "mitglied"
+        },
+        {
+          "s": "muller",
+          "r": "mitglied"
+        },
+        {
+          "s": "merz",
+          "r": "mitglied"
+        },
+        {
+          "s": "alvarez",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_545__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "1C_436/2024",
+      "bgeReferenz": null,
+      "datum": "2026-02-24",
+      "zitierung": "BGer 1C_436/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://24-02-2026-1C_436-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_II_545",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 545"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_BEZ.2026.13",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -16420,6 +20279,87 @@
       ]
     },
     {
+      "key": "bge_152_I_275",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 I 275",
+      "bgeReferenz": "152 I 275",
+      "datum": "2026-02-13",
+      "zitierung": "BGE 152 I 275",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 8 EMRK; Art. 67 Abs. 3 lit. c (in der bis zum 24. Juni 2024 geltenden Fassung) und Art. 67a Abs. 5 StGB; lebenslängliches Tätigkeitsverbot aufgrund einer Verurteilung wegen Schändung eines minderjährigen Opfers; Tätigkeiten mit…",
+      "sachgebiet": "straf",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "EMRK",
+        "STGB",
+        "STPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_I_275.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-I-275%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "muschietti",
+          "r": "vorsitz"
+        },
+        {
+          "s": "denys",
+          "r": "mitglied"
+        },
+        {
+          "s": "van-de-graaf",
+          "r": "mitglied"
+        },
+        {
+          "s": "von-felten",
+          "r": "mitglied"
+        },
+        {
+          "s": "wohlhauser",
+          "r": "mitglied"
+        },
+        {
+          "s": "andres",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_275__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "6B_7/2024",
+      "bgeReferenz": null,
+      "datum": "2026-02-13",
+      "zitierung": "BGer 6B_7/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "straf",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://13-02-2026-6B_7-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_I_275",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 275"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_ZB.2025.6",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -16473,6 +20413,86 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_IV_285",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 IV 285",
+      "bgeReferenz": "152 IV 285",
+      "datum": "2026-02-12",
+      "zitierung": "BGE 152 IV 285",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 277, 280, 281 StPO; Art. 30, 67a, 80d bis IRSG; Gesuch um internationale Rechtshilfe in Strafsachen; Voraussetzungen für die Erteilung einer nachträglichen Genehmigung zur Verwertung von im Rahmen von geheimen technischen…",
+      "sachgebiet": "prozess",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "IRSG",
+        "STGB",
+        "STPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_IV_285.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-IV-285%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "abrecht",
+          "r": "vorsitz"
+        },
+        {
+          "s": "van-de-graaf",
+          "r": "mitglied"
+        },
+        {
+          "s": "koch",
+          "r": "mitglied"
+        },
+        {
+          "s": "kolz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hofmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "kropf",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_IV_285__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "7B_612/2025",
+      "bgeReferenz": null,
+      "datum": "2026-02-12",
+      "zitierung": "BGer 7B_612/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "prozess",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://12-02-2026-7B_612-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_IV_285",
+        "ansicht": "voll",
+        "bgeReferenz": "152 IV 285"
+      }
     },
     {
       "key": "bs_sozialversicherungsgericht_IV.2025.116",
@@ -17477,6 +21497,90 @@
       ]
     },
     {
+      "key": "bge_152_IV_266",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 IV 266",
+      "bgeReferenz": "152 IV 266",
+      "datum": "2026-02-06",
+      "zitierung": "BGE 152 IV 266",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 169 StGB; Art. 152 SchKG; Art. 806 ZGB; Art. 92 VZG; Verfügung über mit Beschlag belegte Vermögenswerte; auf Mietzinsforderungen ausgedehnte Betreibung auf Grundpfandverwertung; reduzierte Verwaltung. Die Liste der Konstellationen der…",
+      "sachgebiet": "straf",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "EMRK",
+        "SCHKG",
+        "STGB",
+        "STPO",
+        "VZG",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_IV_266.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-IV-266%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "muschietti",
+          "r": "vorsitz"
+        },
+        {
+          "s": "von-felten",
+          "r": "mitglied"
+        },
+        {
+          "s": "wohlhauser",
+          "r": "mitglied"
+        },
+        {
+          "s": "guidon",
+          "r": "mitglied"
+        },
+        {
+          "s": "glassey",
+          "r": "mitglied"
+        },
+        {
+          "s": "klinke",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_IV_266__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "6B_913/2024",
+      "bgeReferenz": null,
+      "datum": "2026-02-06",
+      "zitierung": "BGer 6B_913/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "straf",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://06-02-2026-6B_913-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_IV_266",
+        "ansicht": "voll",
+        "bgeReferenz": "152 IV 266"
+      }
+    },
+    {
       "key": "bs_sozialversicherungsgericht_IV.2025.79",
       "gericht": "bs_sozialversicherungsgericht",
       "gerichtName": "Sozialversicherungsgericht BS",
@@ -17703,6 +21807,86 @@
       ]
     },
     {
+      "key": "bge_152_II_473",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 II 473",
+      "bgeReferenz": "152 II 473",
+      "datum": "2026-02-05",
+      "zitierung": "BGE 152 II 473",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 1, 3, 7 lit. b und Art. 9 Abs. 2 BewG; Art. 8 lit. a BewV; Bewilligungspflichtigkeit der Übertragung einer Ferienwohnung auf einen Trust. Kognition des Bundesgerichts (E. 2). Streitgegenstand, rechtliche Ausgangslage nach dem BewG…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BEWG",
+        "BEWV",
+        "BGG",
+        "IPRG"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_II_473.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-II-473%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "kradolfer",
+          "r": "mitglied"
+        },
+        {
+          "s": "kaufmann",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_473__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "2C_437/2024",
+      "bgeReferenz": null,
+      "datum": "2026-02-05",
+      "zitierung": "BGer 2C_437/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://05-02-2026-2C_437-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_II_473",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 473"
+      }
+    },
+    {
       "key": "bs_appellationsgericht_ZS.2025.7",
       "gericht": "bs_appellationsgericht",
       "gerichtName": "Appellationsgericht BS",
@@ -17905,6 +22089,88 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_IV_276",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 IV 276",
+      "bgeReferenz": "152 IV 276",
+      "datum": "2026-02-04",
+      "zitierung": "BGE 152 IV 276",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 123 Abs. 2, Art. 126 Abs. 2 lit. b, Art. 331 Abs. 2 StPO; Folgen der Nichteinhaltung der von der Verfahrensleitung angesetzten Frist zur Bezifferung und Begründung der Zivilklage durch die Privatklägerschaft. Grammatikalische,…",
+      "sachgebiet": "straf",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "EMRK",
+        "OR",
+        "STGB",
+        "STPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_IV_276.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-IV-276%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "muschietti",
+          "r": "vorsitz"
+        },
+        {
+          "s": "von-felten",
+          "r": "mitglied"
+        },
+        {
+          "s": "wohlhauser",
+          "r": "mitglied"
+        },
+        {
+          "s": "guidon",
+          "r": "mitglied"
+        },
+        {
+          "s": "glassey",
+          "r": "mitglied"
+        },
+        {
+          "s": "thalmann",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_IV_276__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "6B_541/2025",
+      "bgeReferenz": null,
+      "datum": "2026-02-04",
+      "zitierung": "BGer 6B_541/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "straf",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://04-02-2026-6B_541-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_IV_276",
+        "ansicht": "voll",
+        "bgeReferenz": "152 IV 276"
+      }
     },
     {
       "key": "bs_appellationsgericht_AUS.2026.7",
@@ -18145,6 +22411,85 @@
       ]
     },
     {
+      "key": "bge_152_III_361",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 361",
+      "bgeReferenz": "152 III 361",
+      "datum": "2026-02-02",
+      "zitierung": "BGE 152 III 361",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 124b Abs. 2 ZGB; Ausnahme von der hälftigen Teilung der Vorsorgeguthaben. Eine Trennung, selbst wenn sie gemessen am effektiven Zusammenleben von langer Dauer ist, begründet für sich genommen und vorbehältlich einer besonderen,…",
+      "sachgebiet": "privat",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_361.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-361%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "feinberg",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_361__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "5A_24/2024",
+      "bgeReferenz": null,
+      "datum": "2026-02-02",
+      "zitierung": "BGer 5A_24/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://02-02-2026-5A_24-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_361",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 361"
+      }
+    },
+    {
       "key": "bs_sozialversicherungsgericht_BV.2025.15",
       "gericht": "bs_sozialversicherungsgericht",
       "gerichtName": "Sozialversicherungsgericht BS",
@@ -18169,6 +22514,90 @@
       "datei": "kanton/BS/bs_sozialversicherungsgericht/BV.2025.15.json",
       "quelle": "gerichte-bs",
       "quelleUrl": "https://rechtsprechung.gerichte.bs.ch/cgi-bin/nph-omniscgi.exe?OmnisPlatform=WINDOWS&WebServerUrl=rechtsprechung.gerichte.bs.ch&WebServerScript=%2Fcgi-bin%2Fnph-omniscgi.exe&OmnisLibrary=JURISWEB&OmnisClass=rtFindinfoWebHtmlService&OmnisServer=JURISWEB%2C7000&Schema=BS_FI_WEB&Parametername=WEB&cSprache=DE&Aufruf=getMarkupDocument&nF30_KEY=79356&Template=search_result_document.html"
+    },
+    {
+      "key": "bge_152_III_319",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 319",
+      "bgeReferenz": "152 III 319",
+      "datum": "2026-01-30",
+      "zitierung": "BGE 152 III 319",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "a Art. 60 OR; Art. 6 EMRK. Im vorliegenden Fall ist der Beginn der Verjährungsfrist mit Art. 6 EMRK vereinbar (E. 5). Regeste b Art. 60 Abs. 2 OR; Art. 122 StGB. Eine dauerhafte Schädigung eines Embryos oder eines lebend geborenen Fötus…",
+      "sachgebiet": "privat",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "EMRK",
+        "OR",
+        "PRHG",
+        "STGB",
+        "STPO",
+        "ZGB",
+        "ZPO"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_319.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-319%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "hurni",
+          "r": "vorsitz"
+        },
+        {
+          "s": "kiss",
+          "r": "mitglied"
+        },
+        {
+          "s": "denys",
+          "r": "mitglied"
+        },
+        {
+          "s": "ruedi",
+          "r": "mitglied"
+        },
+        {
+          "s": "may-canellas",
+          "r": "mitglied"
+        },
+        {
+          "s": "botteron",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_319__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "4A_648/2024",
+      "bgeReferenz": null,
+      "datum": "2026-01-30",
+      "zitierung": "BGer 4A_648/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://30-01-2026-4A_648-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_III_319",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 319"
+      }
     },
     {
       "key": "bge_152_V_2",
@@ -18403,6 +22832,88 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_II_501",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 II 501",
+      "bgeReferenz": "152 II 501",
+      "datum": "2026-01-29",
+      "zitierung": "BGE 152 II 501",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 33 Abs. 3 DBG; Art. 9 Abs. 2 lit. m StHG; Abzugsfähigkeit der Kinderbetreuungskosten; Begriff der Drittbetreuung. Auslegung des Begriffs der Drittbetreuung im Sinne von Art. 33 Abs. 3 DBG (E. 6). Dieser Begriff muss mit Hilfe mehrerer…",
+      "sachgebiet": "steuern",
+      "sprache": "fr",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "DBG",
+        "PAVO",
+        "STHG",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_II_501.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-II-501%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "moser-szeless",
+          "r": "vorsitz"
+        },
+        {
+          "s": "stadelmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "parrino",
+          "r": "mitglied"
+        },
+        {
+          "s": "beusch",
+          "r": "mitglied"
+        },
+        {
+          "s": "bollinger",
+          "r": "mitglied"
+        },
+        {
+          "s": "vuadens",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_II_501__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "9C_156/2025",
+      "bgeReferenz": null,
+      "datum": "2026-01-29",
+      "zitierung": "BGer 9C_156/2025",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "steuern",
+      "sprache": "fr",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://29-01-2026-9C_156-2025&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_II_501",
+        "ansicht": "voll",
+        "bgeReferenz": "152 II 501"
+      }
     },
     {
       "key": "bs_appellationsgericht_ZB.2025.17",
@@ -20278,6 +24789,86 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_III_310",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 III 310",
+      "bgeReferenz": "152 III 310",
+      "datum": "2026-01-15",
+      "zitierung": "BGE 152 III 310",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Sondernutzungsrecht an einem Balkon; Figur der natürlichen Publizität bei Dienstbarkeiten. Wesen des Sondernutzungsrechtes beim Stockwerkeigentum (E. 4). Das Sondernutzungsrecht an einem Balkon wird durch den Begründungsakt einer…",
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "GBV",
+        "STGB",
+        "ZGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_III_310.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-III-310%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "bovey",
+          "r": "vorsitz"
+        },
+        {
+          "s": "herrmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "hartmann",
+          "r": "mitglied"
+        },
+        {
+          "s": "de-rossa",
+          "r": "mitglied"
+        },
+        {
+          "s": "josi",
+          "r": "mitglied"
+        },
+        {
+          "s": "mockli",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_III_310__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "5A_422/2024",
+      "bgeReferenz": null,
+      "datum": "2026-01-15",
+      "zitierung": "BGer 5A_422/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "privat",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/cgi-bin/JumpCGI?id=15.01.2026_5A_422/2024",
+      "verweis": {
+        "zielKey": "bge_152_III_310",
+        "ansicht": "voll",
+        "bgeReferenz": "152 III 310"
+      }
     },
     {
       "key": "bs_appellationsgericht_SB.2025.16",
@@ -29006,6 +33597,85 @@
           "r": "gerichtsschreiber"
         }
       ]
+    },
+    {
+      "key": "bge_152_I_178",
+      "gericht": "bge",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "152 I 178",
+      "bgeReferenz": "152 I 178",
+      "datum": "2025-11-06",
+      "zitierung": "BGE 152 I 178",
+      "leitcharakter": "leitentscheid",
+      "regesteVorhanden": true,
+      "regesteKurz": "Art. 36 Abs. 1 lit. b, Art. 37 und 38 Abs. 1 MedBG; Art. 27 und 36 Abs. 3 BV; Entzug der Bewilligung eines Arztes zur Berufsausübung in eigener fachlicher Verantwortung wegen sexuellen Handlungen mit Patientinnen. Verfahrensgegenstand (E.…",
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [
+        "BGG",
+        "BV",
+        "STGB"
+      ],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": "bund/bge/152_I_178.json",
+      "quelle": "opencaselaw",
+      "quelleUrl": "https://search.bger.ch/ext/eurospider/live/de/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F152-I-178%3Ade&lang=de&zoom=&type=show_document",
+      "richter": [
+        {
+          "s": "aubry-girardin",
+          "r": "vorsitz"
+        },
+        {
+          "s": "donzallaz",
+          "r": "mitglied"
+        },
+        {
+          "s": "hanni",
+          "r": "mitglied"
+        },
+        {
+          "s": "ryter",
+          "r": "mitglied"
+        },
+        {
+          "s": "kradolfer",
+          "r": "mitglied"
+        },
+        {
+          "s": "braun",
+          "r": "gerichtsschreiber"
+        }
+      ]
+    },
+    {
+      "key": "bge_152_I_178__voll",
+      "gericht": "bger",
+      "gerichtName": "Bundesgericht",
+      "gerichtstyp": "bundesgericht",
+      "kanton": "CH",
+      "nummer": "2C_630/2024",
+      "bgeReferenz": null,
+      "datum": "2025-11-06",
+      "zitierung": "BGer 2C_630/2024",
+      "leitcharakter": "routine",
+      "regesteVorhanden": false,
+      "regesteKurz": null,
+      "sachgebiet": "oeffentlich",
+      "sprache": "de",
+      "normKeys": [],
+      "bestand": "snapshot",
+      "kuratierung": "maschinell",
+      "datei": null,
+      "quelle": "opencaselaw",
+      "quelleUrl": "http://relevancy.bger.ch/php/aza/http/index.php?highlight_docid=aza://06-11-2025-2C_630-2024&lang=de&type=show_document",
+      "verweis": {
+        "zielKey": "bge_152_I_178",
+        "ansicht": "voll",
+        "bgeReferenz": "152 I 178"
+      }
     },
     {
       "key": "bge_152_III_71",

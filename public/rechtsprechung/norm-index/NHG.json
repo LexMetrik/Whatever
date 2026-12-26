@@ -327,6 +327,16 @@
         "gewicht": 0
       },
       {
+        "key": "bge_152_II_575__voll",
+        "zitierung": "Urteil 1C_158/2025 (nicht publ. in BGE 152 II 575)",
+        "regesteKurz": null,
+        "datum": "2026-04-01",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_152_II_196__voll",
         "zitierung": "Urteil 2C_68/2024 (nicht publ. in BGE 152 II 196)",
         "regesteKurz": null,
@@ -341,16 +351,6 @@
         "zitierung": "Urteil 1C_573/2018 (nicht publ. in BGE 148 II 36)",
         "regesteKurz": null,
         "datum": "2021-11-24",
-        "leitcharakter": "routine",
-        "gericht": "bger",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_148_II_198__voll",
-        "zitierung": "Urteil 1C_453/2020 (nicht publ. in BGE 148 II 198)",
-        "regesteKurz": null,
-        "datum": "2021-09-21",
         "leitcharakter": "routine",
         "gericht": "bger",
         "kanton": "CH",
@@ -541,6 +541,16 @@
         "datum": "2022-03-17",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_II_575__voll",
+        "zitierung": "Urteil 1C_158/2025 (nicht publ. in BGE 152 II 575)",
+        "regesteKurz": null,
+        "datum": "2026-04-01",
+        "leitcharakter": "routine",
+        "gericht": "bger",
         "kanton": "CH",
         "gewicht": 0
       }

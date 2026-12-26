@@ -129,6 +129,16 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
+      },
+      {
+        "key": "bge_152_V_238__voll",
+        "zitierung": "Urteil 8C_118/2026 (nicht publ. in BGE 152 V 238)",
+        "regesteKurz": null,
+        "datum": "2026-06-24",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
       }
     ],
     "7": [
@@ -165,6 +175,26 @@
         "gewicht": 1
       },
       {
+        "key": "bge_152_V_99__voll",
+        "zitierung": "Urteil 8C_217/2025 (nicht publ. in BGE 152 V 99)",
+        "regesteKurz": null,
+        "datum": "2026-02-24",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_V_238",
+        "zitierung": "BGE 152 V 238",
+        "regesteKurz": "Art. 9 Abs. 2 ELG i.V.m. Art. 7 Abs. 1 lit. b ELV; Zuständigkeit für die Berechnung und Festsetzung des Ergänzungsleistungsanspruchs eines Kindes mit Anspruch auf eine Invaliden-Kinderrente. Lebt ein Kind mit Anspruch auf eine…",
+        "datum": "2026-06-24",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_151_V_24",
         "zitierung": "BGE 151 V 24",
         "regesteKurz": "Art. 11 Abs. 1 lit. g ELG (in der bis 31. Dezember 2020 gültig gewesenen Fassung); Vermögensverzicht vor der Eheschliessung. Ein durch den verstorbenen Ehegatten vor der Eheschliessung vorgenommener Vermögensverzicht ist bei den…",
@@ -199,26 +229,6 @@
         "zitierung": "BGE 150 V 7",
         "regesteKurz": "Art. 10 Abs. 3 lit. c ELG; Art. 14a Abs. 2 ELV; Berücksichtigung des AHV/ IV/EO-Mindestbeitrags für Nichterwerbstätige bei Teilinvaliden mit Anrechnung eines hypothetischen Erwerbseinkommens als anerkannte Ausgabe. Der einer teilinvaliden,…",
         "datum": "2024-01-31",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_149_V_185",
-        "zitierung": "BGE 149 V 185",
-        "regesteKurz": "Art. 9, 10 und 11 ELG; Art. 4, 5, 11a und 14a ELV; gemeinsame Berechnung der Ergänzungsleistungen einer Bezügerin von Leistungen der IV und ihres Kindes, welches eine Kinderrente der IV bezieht und mit ihr in einem gemeinsamen Haushalt…",
-        "datum": "2023-05-15",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_147_V_441",
-        "zitierung": "BGE 147 V 441",
-        "regesteKurz": "Art. 9 Abs. 2 und Art. 10 Abs. 3 lit. e ELG; Berechnung der Ergänzungsleistung bei Personen, die eine Hilflosenentschädigung der IV beziehen. Eine gemeinsame EL-Berechnung im Sinne von Art. 9 Abs. 2 ELG findet bei Personen, die eine…",
-        "datum": "2021-09-01",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -393,6 +403,16 @@
     ],
     "13": [
       {
+        "key": "bge_152_V_238",
+        "zitierung": "BGE 152 V 238",
+        "regesteKurz": "Art. 9 Abs. 2 ELG i.V.m. Art. 7 Abs. 1 lit. b ELV; Zuständigkeit für die Berechnung und Festsetzung des Ergänzungsleistungsanspruchs eines Kindes mit Anspruch auf eine Invaliden-Kinderrente. Lebt ein Kind mit Anspruch auf eine…",
+        "datum": "2026-06-24",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_147_V_312",
         "zitierung": "BGE 147 V 312",
         "regesteKurz": "Art. 14 Abs. 1 lit. b ELG; Art. 13 Abs. 1 der st. gallischen Verordnung über die Vergütung von Krankheits- und Behinderungskosten bei Ergänzungsleistungen; Art. 8 Abs. 1 und Art. 13 Abs. 1 BV; Krankheits- und Behinderungskosten. Eine…",
@@ -475,6 +495,16 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 1
+      },
+      {
+        "key": "bge_152_V_238",
+        "zitierung": "BGE 152 V 238",
+        "regesteKurz": "Art. 9 Abs. 2 ELG i.V.m. Art. 7 Abs. 1 lit. b ELV; Zuständigkeit für die Berechnung und Festsetzung des Ergänzungsleistungsanspruchs eines Kindes mit Anspruch auf eine Invaliden-Kinderrente. Lebt ein Kind mit Anspruch auf eine…",
+        "datum": "2026-06-24",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
       },
       {
         "key": "bge_151_V_270",

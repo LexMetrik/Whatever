@@ -77,30 +77,30 @@
         "gewicht": 1
       },
       {
+        "key": "bge_150_II_346",
+        "zitierung": "BGE 150 II 346",
+        "regesteKurz": "Art. 82 lit. a, Art. 86 Abs. 1 lit. d und Abs. 2 BGG; zur Beschwerde omisso medio (unter \"Überspringen\" der kantonalen Oberinstanz) im öffentlich-rechtlichen Bereich und deren Voraussetzungen. Eine Beschwerde omisso medio an das…",
+        "datum": "2024-05-03",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_I_200",
+        "zitierung": "BGE 152 I 200",
+        "regesteKurz": "Art. 49 Abs. 1 BV; Art. 83 lit. f Ziff. 1, Art. 86 Abs. 1 und 2, Art. 120 BGG; Art. 52 Abs. 2 IVöB; Beschwerden gegen Beschaffungen der oberen kantonalen Gerichtsbehörden; Vorrang des Bundesrechts; Vorinstanzen des Bundesgerichts;…",
+        "datum": "2026-05-04",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_151_I_113",
         "zitierung": "BGE 151 I 113",
         "regesteKurz": "Art. 27, 48 Abs. 5, Art. 49 Abs. 1 und Art. 94 BV; Art. 63 Abs. 4 der Interkantonalen Vereinbarung über das öffentliche Beschaffungswesen (IVöB 2019); Art. 27, 29 und 31 BöB/IVöB 2019; Art. VIII Abs. 1 des Übereinkommens der…",
         "datum": "2025-01-30",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_151_I_314",
-        "zitierung": "BGE 151 I 314",
-        "regesteKurz": "Art. 8 Abs. 2 und 3, Art. 15 und 35 BV; Übertragung der Führung einer öffentlichen Mädchensekundarschule an die Stiftung Schule St. Katharina. (Grundrechtliche) Gewährleistungsverantwortung des Gemeinwesens bei der Übertragung der…",
-        "datum": "2025-01-17",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_151_I_137",
-        "zitierung": "BGE 151 I 137",
-        "regesteKurz": "a Automatische Fahrzeugfahndung und Verkehrsüberwachung (AFV) gemäss § 4 quinquies PolG/LU; Gesetzgebungskompetenz (Art. 3 und 123 BV; Art. 15 Abs. 1 StPO); Verhältnismässigkeit des Grundrechtseingriffs (Art. 13 Abs. 2 und Art. 36 BV; Art.…",
-        "datum": "2024-10-17",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -137,6 +137,16 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
+      },
+      {
+        "key": "bge_152_IV_281__voll",
+        "zitierung": "Urteil 7B_206/2024 (nicht publ. in BGE 152 IV 281)",
+        "regesteKurz": null,
+        "datum": "2026-03-02",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
       }
     ],
     "5": [
@@ -158,7 +168,7 @@
         "leitcharakter": "routine",
         "gericht": "bger",
         "kanton": "CH",
-        "gewicht": 8
+        "gewicht": 10
       },
       {
         "key": "bge_149_II_337",
@@ -168,7 +178,7 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 6
+        "gewicht": 7
       },
       {
         "key": "bge_148_II_475",
@@ -188,7 +198,7 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 4
+        "gewicht": 5
       },
       {
         "key": "bge_147_I_393",
@@ -324,7 +334,7 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 20
+        "gewicht": 21
       },
       {
         "key": "bge_148_I_160",
@@ -334,7 +344,7 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 11
+        "gewicht": 12
       },
       {
         "key": "bge_147_I_16",
@@ -406,7 +416,7 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 43
+        "gewicht": 44
       },
       {
         "key": "bge_147_IV_73",
@@ -416,7 +426,7 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 28
+        "gewicht": 29
       },
       {
         "key": "bge_150_II_346",
@@ -426,7 +436,7 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 22
+        "gewicht": 28
       },
       {
         "key": "bge_148_IV_409",
@@ -436,7 +446,7 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 21
+        "gewicht": 22
       },
       {
         "key": "bge_148_IV_356",
@@ -449,6 +459,16 @@
         "gewicht": 19
       },
       {
+        "key": "bge_149_II_337",
+        "zitierung": "BGE 149 II 337",
+        "regesteKurz": "Art. 10 Abs. 3 lit. a und b, Art. 28 Abs. 1, 2 und 3, Art. 34b Abs. 1 lit. a und Abs. 2 BPG; Art. 26 Abs. 2, Art. 173 Abs. 1 lit. a und b, Art. 183 Abs. 1 lit. a GAV SBB (2019); Art. 328b OR; Art. 2 Abs. 1 lit. b, Art. 3 lit. c Ziff. 2,…",
+        "datum": "2023-08-21",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 12
+      },
+      {
         "key": "bge_146_IV_114",
         "zitierung": "BGE 146 IV 114",
         "regesteKurz": "Art. 116 StGB; Kindstötung. Tötet eine Mutter ihr Kind nach der Geburt, setzt der privilegierende Tatbestand der Kindstötung voraus, dass sie unter dem Einfluss des Geburtsvorganges handelte, welcher bis zur Nachgeburt unwiderlegbar…",
@@ -459,16 +479,6 @@
         "gewicht": 12
       },
       {
-        "key": "bge_149_II_337",
-        "zitierung": "BGE 149 II 337",
-        "regesteKurz": "Art. 10 Abs. 3 lit. a und b, Art. 28 Abs. 1, 2 und 3, Art. 34b Abs. 1 lit. a und Abs. 2 BPG; Art. 26 Abs. 2, Art. 173 Abs. 1 lit. a und b, Art. 183 Abs. 1 lit. a GAV SBB (2019); Art. 328b OR; Art. 2 Abs. 1 lit. b, Art. 3 lit. c Ziff. 2,…",
-        "datum": "2023-08-21",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 11
-      },
-      {
         "key": "bge_150_I_50",
         "zitierung": "BGE 150 I 50",
         "regesteKurz": "Art. 10 Abs. 2, Art. 13 und 36 BV, Art. 8 EMRK, Art. 236 StPO, Art. 74 und 84 StGB sowie Art. 82 des Reglements des Kantons Waadt über den Status verurteilter Personen, die sich im Straf- oder Massnahmenvollzug befinden (RSPC); Prüfung, ob…",
@@ -476,7 +486,7 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 10
+        "gewicht": 11
       }
     ],
     "10": [
@@ -603,6 +613,16 @@
         "gewicht": 1
       },
       {
+        "key": "bge_152_III_381",
+        "zitierung": "BGE 152 III 381",
+        "regesteKurz": "Art. 314b Abs. 1 ZGB; Abgrenzung zwischen fürsorgerischer Unterbringung und freiwilligem Eintritt eines Kindes in eine Einrichtung. Ein freiwilliger Eintritt in eine Einrichtung geht einer fürsorgerischen Unterbringung vor, soweit dadurch…",
+        "datum": "2026-04-20",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_152_I_75",
         "zitierung": "BGE 152 I 75",
         "regesteKurz": "Art. 10 und 11 EMRK; Art. 16 und 22 BV; Art. 85 KV/VD; verweigerte Bewilligung einer politischen Debatte in einer Bildungseinrichtung. Die Verweigerung der Durchführung einer Debatte mit einer ausgewogenen Vertretung der politischen Kräfte…",
@@ -627,16 +647,6 @@
         "zitierung": "BGE 151 III 1",
         "regesteKurz": "Art. 30b Abs. 1 und 4 Ziff. 1 ZGB in Verbindung mit Art. 16 ZGB; Art. 16 ZStV; Aushändigung von Identitätsdokumenten des Kindes, Änderung des Geschlechtseintrages im Personenstandsregister; Prüfung der Urteilsfähigkeit der erklärenden…",
         "datum": "2024-11-06",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_148_III_384",
-        "zitierung": "BGE 148 III 384",
-        "regesteKurz": "Art. 32, 68, 70, 72, 73 IPRG; Art. 252 ZGB; Art. 8 EMRK; Eintragung einer georgischen Geburtsurkunde in das Personenstandsregister im Fall von Leihmutterschaft. Eine georgische Geburtsurkunde stellt keine ausländische Entscheidung im Sinne…",
-        "datum": "2022-07-01",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -1055,6 +1065,16 @@
         "gewicht": 1
       },
       {
+        "key": "bge_152_I_219",
+        "zitierung": "BGE 152 I 219",
+        "regesteKurz": "a Art. 34 BV; Art. 76b-k und 77 Abs. 2 BPR; eidg. Volksabstimmung vom 28. September 2025 zum Bundesgesetz vom 20. Dezember 2024 über den elektronischen Identitätsnachweis und andere elektronische Nachweise (E-ID-Gesetz, BGEID); Zuwendungen…",
+        "datum": "2026-04-21",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_151_IV_153",
         "zitierung": "BGE 151 IV 153",
         "regesteKurz": "Art. 172 und 264 Abs. 1 lit. c StPO; Art. 17 Abs. 3 BV; Art. 10 EMRK; Verbot der Beschlagnahme von Unterlagen aus dem Verkehr des Beschuldigten mit Medienschaffenden. Das Motiv des Informanten, mithin auch ein allfällig \"täuschendes\"…",
@@ -1069,16 +1089,6 @@
         "zitierung": "BGE 151 IV 135",
         "regesteKurz": "Art. 33 Abs. 1 lit. a WG; Art. 14 StGB; Art. 10 EMRK; Widerhandlung gegen das Waffengesetz; gesetzlich erlaubte Handlung; Berufspflicht des Journalisten; Meinungsäusserungsfreiheit; Grundsatz der Verhältnismässigkeit. Journalisten, die…",
         "datum": "2024-12-12",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_151_II_164",
-        "zitierung": "BGE 151 II 164",
-        "regesteKurz": "Art. 4 Abs. 4 RTVG; Art 17 Abs. 1, Art. 34 und 93 BV; Ansprache von Bundesrat Maurer im Radio SRF im Vorfeld der eidgenössischen Abstimmung zur \"Frontex-Vorlage\"; Vereinbarkeit der Ausstrahlung von Bundesratsansprachen im Vorfeld von…",
-        "datum": "2024-08-28",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -1109,6 +1119,16 @@
     ],
     "19": [
       {
+        "key": "bge_151_I_73",
+        "zitierung": "BGE 151 I 73",
+        "regesteKurz": "Art. 2 Abs. 5 lit. a, Art. 8 und 11 Abs. 1 BehiG; Art. 8 Abs. 2 BV; Art. 13 Abs. 2 lit. c UNO-Pakt I; Art. 24 Abs. 5 BRK; Art. 8 Ziff. 1 i.V.m. Art. 14 EMRK; Bestellung und Bezahlung einer Assistenz für Menschen mit Behinderungen in der…",
+        "datum": "2024-09-20",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
         "key": "bge_149_I_191",
         "zitierung": "BGE 149 I 191",
         "regesteKurz": "Art. 8 EMRK; Art. 10 Abs. 2 und Art. 36 BV; Art. 40 EpG; abstrakte Normenkontrolle von Art. 2 der Verordnung vom 14. September 2021 über die Covid-19-Zertifikatspflicht für den Studienbetrieb an Hochschulen des Kantons Freiburg. Rechtslage…",
@@ -1127,6 +1147,16 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 1
+      },
+      {
+        "key": "bge_152_I_253",
+        "zitierung": "BGE 152 I 253",
+        "regesteKurz": "Art. 41 Abs. 1 lit. d und Abs. 3, Art. 50 Abs. 1 BV; Art. 1 Abs. 4, Art. 19, 85 Abs. 1, Art. 97 Abs. 1 und Art. 111 KV/ZH; Art. 82 lit. b, Art. 87, 89 Abs. 2 lit. c BGG; Verletzung der Gemeindeautonomie bei Aufhebung einer kommunalen…",
+        "datum": "2026-05-12",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
       },
       {
         "key": "bge_151_I_314",
@@ -1149,16 +1179,6 @@
         "gewicht": 0
       },
       {
-        "key": "bge_151_I_73",
-        "zitierung": "BGE 151 I 73",
-        "regesteKurz": "Art. 2 Abs. 5 lit. a, Art. 8 und 11 Abs. 1 BehiG; Art. 8 Abs. 2 BV; Art. 13 Abs. 2 lit. c UNO-Pakt I; Art. 24 Abs. 5 BRK; Art. 8 Ziff. 1 i.V.m. Art. 14 EMRK; Bestellung und Bezahlung einer Assistenz für Menschen mit Behinderungen in der…",
-        "datum": "2024-09-20",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
         "key": "bge_149_I_282",
         "zitierung": "BGE 149 I 282",
         "regesteKurz": "Art. 19 BV; § 41c Abs. 2 und 3 VG/TG; Anspruch auf Unentgeltlichkeit des Grundschulunterrichts; Gesetzesvorlage des Kantons Thurgau vom 12. Januar 2022 zur vorschulischen Sprachförderung; Pflicht zum Besuch eines Angebots der…",
@@ -1173,16 +1193,6 @@
         "zitierung": "BGE 148 I 89",
         "regesteKurz": "Art. 5 Abs. 2, Art. 11 und Art. 49 BV; Art. 40 EpG; Art. 8 Covid-19-Verordnung besondere Lage; Art. 10 Covid-19-Verordnung des Kantons Bern vom 4. November 2020; abstrakte Normenkontrolle; Maskentragpflicht ab dem 5. Schuljahr der…",
         "datum": "2021-11-23",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_146_II_56",
-        "zitierung": "BGE 146 II 56",
-        "regesteKurz": "Art. 5 Abs. 1, 8 Abs. 1, 63a, 164 Abs. 1 und 2 BV, Art. 4 Abs. 3 und 16 Abs. 2 lit. a ETH-Gesetz, Art. 22 Abs. 2 und 5, 23 Abs. 1 Studienkontrollverordnung ETHL; Grundsätze der Gesetzmässigkeit und der Rechtsgleichheit; obligatorische…",
-        "datum": "2019-12-05",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -1522,23 +1532,33 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 4
-      },
-      {
-        "key": "bge_148_II_564",
-        "zitierung": "BGE 148 II 564",
-        "regesteKurz": "Art. 2 Abs. 7 und Art. 9 Abs. 3 BGBM; Vergabe eines Monopols zum Plakataushang ohne Ausschreibung; Frage und Folgen der Nichtigkeit eines solchen Entscheids. Der Entscheid über die Vergabe eines Monopols zum Plakataushang ohne vorgängige…",
-        "datum": "2022-11-30",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 3
+        "gewicht": 5
       },
       {
         "key": "bge_147_V_423",
         "zitierung": "BGE 147 V 423",
         "regesteKurz": "a Art. 1 Covid-19-Verordnung Erwerbsausfall; Art. 1 EOG i.V.m. Art. 58 Abs. 1 ATSG und Art. 24 Abs. 1 EOG (e contrario). Im Gegensatz zur Zuständigkeit bei Beschwerden gegen Verfügungen und Einspracheentscheide kantonaler Ausgleichskassen…",
         "datum": "2021-09-15",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 5
+      },
+      {
+        "key": "bge_149_I_146",
+        "zitierung": "BGE 149 I 146",
+        "regesteKurz": "Art. 29a BV; Rechtsweggarantie; Ermessenssubventionen. Dem Entscheid über die Ausrichtung von Beiträgen aus dem kommunalen Kurtaxenertrag, die nach dem kantonalen Recht Ermessenssubventionen darstellen, kommt kein vorwiegend politischer…",
+        "datum": "2023-03-31",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 3
+      },
+      {
+        "key": "bge_148_II_564",
+        "zitierung": "BGE 148 II 564",
+        "regesteKurz": "Art. 2 Abs. 7 und Art. 9 Abs. 3 BGBM; Vergabe eines Monopols zum Plakataushang ohne Ausschreibung; Frage und Folgen der Nichtigkeit eines solchen Entscheids. Der Entscheid über die Vergabe eines Monopols zum Plakataushang ohne vorgängige…",
+        "datum": "2022-11-30",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -1555,6 +1575,16 @@
         "gewicht": 3
       },
       {
+        "key": "bge_149_I_329__voll",
+        "zitierung": "Urteil 2C_414/2022 (nicht publ. in BGE 149 I 329)",
+        "regesteKurz": null,
+        "datum": "2023-07-12",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 3
+      },
+      {
         "key": "bge_150_I_120",
         "zitierung": "BGE 150 I 120",
         "regesteKurz": "Art. 8, 27, 49 Abs. 1, 74, 82 Abs. 1, 89 Abs. 3 und 94 BV; Art. 106 Abs. 3 SVG; Art. 10-13 CO2-Gesetz; Art. 17f Abs. 2 lit. a CO2-Verordnung; Art. 10 und Anhang 4.1 EnEV; Art. 10 Abs. 2 lit. c, 18 Abs. 2, 24 Abs. 2 und 26 Abs. 2 des Genfer…",
@@ -1565,30 +1595,10 @@
         "gewicht": 2
       },
       {
-        "key": "bge_149_I_146",
-        "zitierung": "BGE 149 I 146",
-        "regesteKurz": "Art. 29a BV; Rechtsweggarantie; Ermessenssubventionen. Dem Entscheid über die Ausrichtung von Beiträgen aus dem kommunalen Kurtaxenertrag, die nach dem kantonalen Recht Ermessenssubventionen darstellen, kommt kein vorwiegend politischer…",
-        "datum": "2023-03-31",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 2
-      },
-      {
         "key": "bge_149_I_248",
         "zitierung": "BGE 149 I 248",
         "regesteKurz": "Art. 8 Abs. 2, Art. 10 Abs. 2, Art. 16, 27 und 36 BV; Art. 8, 10 und 14 EMRK; Grund- und Menschenrechtskonformität eines partiellen Bettelverbots; abstrakte Normenkontrolle. Bettelei fällt in den Schutzbereich des Grundrechts der…",
         "datum": "2023-03-13",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 2
-      },
-      {
-        "key": "bge_147_IV_73",
-        "zitierung": "BGE 147 IV 73",
-        "regesteKurz": "Art. 146 Abs. 1 StGB; Betrug; Entgelt für sexuelle Dienstleistungen; Täuschung über die Zahlungsbereitschaft; Arglist; Vermögensschaden. Die Vorspiegelung der Zahlungsbereitschaft ist als Täuschung über innere Tatsachen grundsätzlich…",
-        "datum": "2021-01-08",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -1636,7 +1646,7 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 14
+        "gewicht": 16
       },
       {
         "key": "bge_147_I_89",
@@ -1649,16 +1659,6 @@
         "gewicht": 14
       },
       {
-        "key": "bge_149_II_337",
-        "zitierung": "BGE 149 II 337",
-        "regesteKurz": "Art. 10 Abs. 3 lit. a und b, Art. 28 Abs. 1, 2 und 3, Art. 34b Abs. 1 lit. a und Abs. 2 BPG; Art. 26 Abs. 2, Art. 173 Abs. 1 lit. a und b, Art. 183 Abs. 1 lit. a GAV SBB (2019); Art. 328b OR; Art. 2 Abs. 1 lit. b, Art. 3 lit. c Ziff. 2,…",
-        "datum": "2023-08-21",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 7
-      },
-      {
         "key": "bge_149_I_91",
         "zitierung": "BGE 149 I 91",
         "regesteKurz": "Art. 29 Abs. 2 BV; Art. 83 lit. b und Art. 90 BGG; Art. 14 lit. c und d aBüG; Beschwerde ans Bundesgericht gegen einen Entscheid des Bundesverwaltungsgerichts, mit dem dieses eine Beschwerde gegen die Verweigerung der eidgenössischen…",
@@ -1666,13 +1666,43 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 7
+        "gewicht": 10
+      },
+      {
+        "key": "bge_149_II_337",
+        "zitierung": "BGE 149 II 337",
+        "regesteKurz": "Art. 10 Abs. 3 lit. a und b, Art. 28 Abs. 1, 2 und 3, Art. 34b Abs. 1 lit. a und Abs. 2 BPG; Art. 26 Abs. 2, Art. 173 Abs. 1 lit. a und b, Art. 183 Abs. 1 lit. a GAV SBB (2019); Art. 328b OR; Art. 2 Abs. 1 lit. b, Art. 3 lit. c Ziff. 2,…",
+        "datum": "2023-08-21",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 8
       },
       {
         "key": "bge_149_IV_9",
         "zitierung": "BGE 149 IV 9",
         "regesteKurz": "a Art. 6 EMRK, Art. 14 Abs. 3 lit. g UNO-Pakt II, Art. 32 BV und Art. 113 StPO; Selbstbelastungsprivileg (\"nemo tenetur se ipsum accusare\") und Recht zu schweigen; Verpflichtung, die Personalien anzugeben. Allgemeiner Geltungsbereich des…",
         "datum": "2022-09-27",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 8
+      },
+      {
+        "key": "bge_150_III_1",
+        "zitierung": "BGE 150 III 1",
+        "regesteKurz": "Art. 505 Abs. 1 und Art. 520 Abs. 1 ZGB; Formmangel einer eigenhändigen letztwilligen Verfügung. Zwecke der erbrechtlichen Formvorschriften allgemein und in Bezug auf die Unterschrift (E. 3). Die blosse Namensangabe am Anfang des Dokuments…",
+        "datum": "2023-07-19",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 7
+      },
+      {
+        "key": "bge_148_III_30",
+        "zitierung": "BGE 148 III 30",
+        "regesteKurz": "a Art. 79, Art. 80 und Art. 82 Abs. 1 SchKG; Art. 59 Abs. 2 lit. d ZPO. Verhältnis der Anerkennungsklage zur Rechtsöffnung. Rechtsnatur der Anerkennungsklage und der Verfahren auf definitive und provisorische Rechtsöffnung. Die…",
+        "datum": "2021-10-22",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -1685,26 +1715,6 @@
         "datum": "2021-08-11",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 7
-      },
-      {
-        "key": "bge_149_IV_376__voll",
-        "zitierung": "Urteil 1C_624/2022 (nicht publ. in BGE 149 IV 376)",
-        "regesteKurz": null,
-        "datum": "2023-04-21",
-        "leitcharakter": "routine",
-        "gericht": "bger",
-        "kanton": "CH",
-        "gewicht": 7
-      },
-      {
-        "key": "bge_148_II_392__voll",
-        "zitierung": "Urteil 2C_336/2021 (nicht publ. in BGE 148 II 392)",
-        "regesteKurz": null,
-        "datum": "2022-05-18",
-        "leitcharakter": "routine",
-        "gericht": "bger",
         "kanton": "CH",
         "gewicht": 7
       }
@@ -1738,7 +1748,7 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 3
+        "gewicht": 4
       },
       {
         "key": "bge_147_III_577",
@@ -1781,10 +1791,10 @@
         "gewicht": 1
       },
       {
-        "key": "bge_148_I_145",
-        "zitierung": "BGE 148 I 145",
-        "regesteKurz": "Art. 6 Ziff. 1 EMRK; Art. 9 BV; Art. 431 Abs. 1 StPO; aArt. 60 Abs. 1 OR; Art. 7 des Gesetzes des Kantons Waadt über die Haftung des Staats, der Gemeinden und ihrer Amtsträger (LRECA/VD); Staatshaftung für rechtswidrige Zwangsmassnahmen;…",
-        "datum": "2022-05-12",
+        "key": "bge_151_I_93",
+        "zitierung": "BGE 151 I 93",
+        "regesteKurz": "Art. 29a und 30 Abs. 1 BV; Art. 86 Abs. 1 lit. d und Abs. 2 BGG; § 42 lit. c Ziff. 1 des Verwaltungsrechtspflegegesetzes des Kantons Zürich vom 24. Mai 1959; Anforderungen an die Vorinstanzen des Bundesgerichts im Bereich der…",
+        "datum": "2024-08-22",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -1957,6 +1967,16 @@
     ],
     "33": [
       {
+        "key": "bge_152_I_219",
+        "zitierung": "BGE 152 I 219",
+        "regesteKurz": "a Art. 34 BV; Art. 76b-k und 77 Abs. 2 BPR; eidg. Volksabstimmung vom 28. September 2025 zum Bundesgesetz vom 20. Dezember 2024 über den elektronischen Identitätsnachweis und andere elektronische Nachweise (E-ID-Gesetz, BGEID); Zuwendungen…",
+        "datum": "2026-04-21",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_152_IV_73",
         "zitierung": "BGE 152 IV 73",
         "regesteKurz": "Art. 181 und 239 Ziff. 1 StGB i.V.m. Art. 22 BV und Art. 11 EMRK; Straftaten, die im Rahmen einer nicht bewilligten, friedlichen Kundgebung begangen werden, und Vereinbarkeit einer solchen Verurteilung mit dem Recht auf…",
@@ -1986,13 +2006,43 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 3
+        "gewicht": 4
       },
       {
         "key": "bge_147_I_194",
         "zitierung": "BGE 147 I 194",
         "regesteKurz": "Art. 34, 142 Abs. 2, Art. 189 Abs. 4 BV, Art. 77 BPR; Eidgenössische Volksabstimmung über die Konzernverantwortungsinitiative; die Kritik am Erfordernis des Ständemehrs ist sofort gegen die Abstimmungsanordnung zu erheben. Die allgemeine…",
         "datum": "2021-03-23",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 4
+      },
+      {
+        "key": "bge_151_I_41",
+        "zitierung": "BGE 151 I 41",
+        "regesteKurz": "Art. 34 Abs. 2 und Art. 161 Abs. 1 BV, Art. 52 Abs. 1 KV/ZH; Wahl des Zürcher Kantonsrats und Wahl von dessen Kommissionen; Parteiwechsel einer Kantonsrätin zwischen Wahltermin und Konstituierung des Parlaments. Nichteintreten auf die…",
+        "datum": "2024-05-22",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 3
+      },
+      {
+        "key": "bge_149_I_354",
+        "zitierung": "BGE 149 I 354",
+        "regesteKurz": "Art. 34 BV, Art. 31 Abs. 1 bis und Art. 77 Abs. 2 BPR; Nationalratswahlen vom 22. Oktober 2023; Unterlistenverbindungen zwischen Listen verschiedener politischer Parteien. Zulässigkeit der Beschwerde, insbesondere Qualifikation des…",
+        "datum": "2023-08-25",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 3
+      },
+      {
+        "key": "bge_147_I_420",
+        "zitierung": "BGE 147 I 420",
+        "regesteKurz": "Art. 37 Abs. 1 KV/ZH; Art. 34 Abs. 1 BV; Voraussetzungen für die Dringlicherklärung eines kantonalen Gesetzes (Urnenabstimmungsgesetz/ZH). Mit der Dringlicherklärung werden die Referendumsrechte der Stimmberechtigten eingeschränkt; die…",
+        "datum": "2021-03-11",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -2019,40 +2069,10 @@
         "gewicht": 3
       },
       {
-        "key": "bge_151_I_41",
-        "zitierung": "BGE 151 I 41",
-        "regesteKurz": "Art. 34 Abs. 2 und Art. 161 Abs. 1 BV, Art. 52 Abs. 1 KV/ZH; Wahl des Zürcher Kantonsrats und Wahl von dessen Kommissionen; Parteiwechsel einer Kantonsrätin zwischen Wahltermin und Konstituierung des Parlaments. Nichteintreten auf die…",
-        "datum": "2024-05-22",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 2
-      },
-      {
-        "key": "bge_149_I_354",
-        "zitierung": "BGE 149 I 354",
-        "regesteKurz": "Art. 34 BV, Art. 31 Abs. 1 bis und Art. 77 Abs. 2 BPR; Nationalratswahlen vom 22. Oktober 2023; Unterlistenverbindungen zwischen Listen verschiedener politischer Parteien. Zulässigkeit der Beschwerde, insbesondere Qualifikation des…",
-        "datum": "2023-08-25",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 2
-      },
-      {
-        "key": "bge_149_I_291",
-        "zitierung": "BGE 149 I 291",
-        "regesteKurz": "Art. 26, Art. 34 Abs. 1 und Art. 73 BV; kantonales Energiegesetz (KEnG/ LU) und baurechtliche Bestandesgarantie; Gültigkeit einer kommunalen Volksinitiative zur Umstellung aller Heizungssysteme auf die Nutzung erneuerbarer Energien bis…",
-        "datum": "2023-05-03",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 2
-      },
-      {
-        "key": "bge_147_I_297",
-        "zitierung": "BGE 147 I 297",
-        "regesteKurz": "Art. 82 lit. c BGG, Art. 34 Abs. 2 BV; Art. 17 Abs. 3 des Gesetzes des Kantons Tessin über die politischen Rechte und Art. 10 Abs. 1 der dazugehörigen Verordnung. Grundsätze der Objektivität und Transparenz betreffend die in der…",
-        "datum": "2021-04-09",
+        "key": "bge_151_I_354",
+        "zitierung": "BGE 151 I 354",
+        "regesteKurz": "Art. 34, 39 Abs. 1 und 2, Art. 150 Abs. 1 und 3 BV; Art. 3 Abs. 1 BPR; Art. 1 VPR; Ständeratswahl im Kanton Schaffhausen; Wohnsitzerfordernis für Kandidatur. Art. 34 BV gewährleistet das passive Wahlrecht (E. 1.1); Beginn der…",
+        "datum": "2025-03-24",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -2203,6 +2223,16 @@
         "gewicht": 6
       },
       {
+        "key": "bge_146_II_335",
+        "zitierung": "BGE 146 II 335",
+        "regesteKurz": "Art. 1 Abs. 1, Art. 2 Ziff. 6 und Art. 12 Abs. 1 AVEG; Allgemeinverbindlicherklärung von Gesamtarbeitsverträgen; Prinzip der \"offenen Türe\"; Zulässigkeit von Nebenbestimmungen. Zulässigkeit der Beschwerde in öffentlich-rechtlichen…",
+        "datum": "2020-05-11",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 6
+      },
+      {
         "key": "bge_146_I_70",
         "zitierung": "BGE 146 I 70",
         "regesteKurz": "Art. 26 Abs. 1, Art. 27 Abs. 1, Art. 36, Art. 49 Abs. 1, Art. 109 Abs. 1, Art. 122 Abs. 1 BV; kommunale Bestimmungen zum preisgünstigen Wohnungsbau; abstrakte Normenkontrolle; Vorrang von Bundesrecht; Eigentumsgarantie;…",
@@ -2211,16 +2241,6 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 6
-      },
-      {
-        "key": "bge_150_IV_149",
-        "zitierung": "BGE 150 IV 149",
-        "regesteKurz": "a aArt. 221 Abs. 1 lit. c und Art. 221 Abs. 1bis StPO; Haftgrund der qualifizierten Wiederholungsgefahr nach alter und revidierter StPO (in Kraft seit 1. Januar 2024). Bisherige Praxis gestützt auf aArt. 221 Abs. 1 lit. c StPO (E. 3.1).…",
-        "datum": "2024-03-05",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 5
       }
     ],
     "37": [
@@ -2361,20 +2381,30 @@
     ],
     "41": [
       {
-        "key": "bge_152_I_75",
-        "zitierung": "BGE 152 I 75",
-        "regesteKurz": "Art. 10 und 11 EMRK; Art. 16 und 22 BV; Art. 85 KV/VD; verweigerte Bewilligung einer politischen Debatte in einer Bildungseinrichtung. Die Verweigerung der Durchführung einer Debatte mit einer ausgewogenen Vertretung der politischen Kräfte…",
-        "datum": "2026-02-25",
+        "key": "bge_151_I_73",
+        "zitierung": "BGE 151 I 73",
+        "regesteKurz": "Art. 2 Abs. 5 lit. a, Art. 8 und 11 Abs. 1 BehiG; Art. 8 Abs. 2 BV; Art. 13 Abs. 2 lit. c UNO-Pakt I; Art. 24 Abs. 5 BRK; Art. 8 Ziff. 1 i.V.m. Art. 14 EMRK; Bestellung und Bezahlung einer Assistenz für Menschen mit Behinderungen in der…",
+        "datum": "2024-09-20",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_I_253",
+        "zitierung": "BGE 152 I 253",
+        "regesteKurz": "Art. 41 Abs. 1 lit. d und Abs. 3, Art. 50 Abs. 1 BV; Art. 1 Abs. 4, Art. 19, 85 Abs. 1, Art. 97 Abs. 1 und Art. 111 KV/ZH; Art. 82 lit. b, Art. 87, 89 Abs. 2 lit. c BGG; Verletzung der Gemeindeautonomie bei Aufhebung einer kommunalen…",
+        "datum": "2026-05-12",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
       },
       {
-        "key": "bge_151_I_73",
-        "zitierung": "BGE 151 I 73",
-        "regesteKurz": "Art. 2 Abs. 5 lit. a, Art. 8 und 11 Abs. 1 BehiG; Art. 8 Abs. 2 BV; Art. 13 Abs. 2 lit. c UNO-Pakt I; Art. 24 Abs. 5 BRK; Art. 8 Ziff. 1 i.V.m. Art. 14 EMRK; Bestellung und Bezahlung einer Assistenz für Menschen mit Behinderungen in der…",
-        "datum": "2024-09-20",
+        "key": "bge_152_I_75",
+        "zitierung": "BGE 152 I 75",
+        "regesteKurz": "Art. 10 und 11 EMRK; Art. 16 und 22 BV; Art. 85 KV/VD; verweigerte Bewilligung einer politischen Debatte in einer Bildungseinrichtung. Die Verweigerung der Durchführung einer Debatte mit einer ausgewogenen Vertretung der politischen Kräfte…",
+        "datum": "2026-02-25",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -2659,20 +2689,20 @@
         "gewicht": 1
       },
       {
-        "key": "bge_151_II_673",
-        "zitierung": "BGE 151 II 673",
-        "regesteKurz": "Art. 127 Abs. 3 BV; Art. 147 DBG; Art. 51 StHG; formelle Anforderungen an Revisionsgesuche; interkantonale Doppelbesteuerung; nachträgliche Aufhebung oder Änderung von Veranlagungsentscheiden; Revision oder Wiedererwägung. Ersucht eine…",
-        "datum": "2025-05-01",
+        "key": "bge_152_I_200",
+        "zitierung": "BGE 152 I 200",
+        "regesteKurz": "Art. 49 Abs. 1 BV; Art. 83 lit. f Ziff. 1, Art. 86 Abs. 1 und 2, Art. 120 BGG; Art. 52 Abs. 2 IVöB; Beschwerden gegen Beschaffungen der oberen kantonalen Gerichtsbehörden; Vorrang des Bundesrechts; Vorinstanzen des Bundesgerichts;…",
+        "datum": "2026-05-04",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
       },
       {
-        "key": "bge_151_II_918",
-        "zitierung": "BGE 151 II 918",
-        "regesteKurz": "Art. 25 Abs. 2 und Art. 25a RPG; Art. 87 Abs. 3 des Raumplanungsgesetzes für den Kanton Graubünden vom 6. Dezember 2004 (KRG/GR); Unvereinbarkeit der Bündner Zuständigkeitsordnung mit Art. 25 Abs. 2 RPG und Verletzung des…",
-        "datum": "2025-03-05",
+        "key": "bge_151_II_673",
+        "zitierung": "BGE 151 II 673",
+        "regesteKurz": "Art. 127 Abs. 3 BV; Art. 147 DBG; Art. 51 StHG; formelle Anforderungen an Revisionsgesuche; interkantonale Doppelbesteuerung; nachträgliche Aufhebung oder Änderung von Veranlagungsentscheiden; Revision oder Wiedererwägung. Ersucht eine…",
+        "datum": "2025-05-01",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -2689,6 +2719,16 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 2
+      },
+      {
+        "key": "bge_152_I_200",
+        "zitierung": "BGE 152 I 200",
+        "regesteKurz": "Art. 49 Abs. 1 BV; Art. 83 lit. f Ziff. 1, Art. 86 Abs. 1 und 2, Art. 120 BGG; Art. 52 Abs. 2 IVöB; Beschwerden gegen Beschaffungen der oberen kantonalen Gerichtsbehörden; Vorrang des Bundesrechts; Vorinstanzen des Bundesgerichts;…",
+        "datum": "2026-05-04",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
       },
       {
         "key": "bge_151_I_285",
@@ -2744,16 +2784,6 @@
         "key": "bge_148_I_19",
         "zitierung": "BGE 148 I 19",
         "regesteKurz": "Art. 22, Art. 34, Art. 36 Abs. 1 und 3, Art. 49 BV; Art. 40 EpG; Art. 8 Covid-19-Verordnung besondere Lage; Covid-19-Reglement des Kantons Uri vom 26. März 2021; Beschränkung der Teilnehmerzahl an politischen und zivilgesellschaftlichen…",
-        "datum": "2021-09-03",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_148_I_33",
-        "zitierung": "BGE 148 I 33",
-        "regesteKurz": "Art. 22, Art. 36 Abs. 1 und 3, Art. 49 BV; Art. 40 EpG; Art. 8 Covid-19-Verordnung besondere Lage; Covid-19-Verordnung des Kantons Bern vom 4. November 2020; Beschränkung der Teilnehmerzahl an politischen und zivilgesellschaftlichen…",
         "datum": "2021-09-03",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
@@ -2815,6 +2845,26 @@
         "gewicht": 5
       },
       {
+        "key": "bge_150_I_213",
+        "zitierung": "BGE 150 I 213",
+        "regesteKurz": "Art. 49 Abs. 1 und Art. 77 BV; Art. 699 ZGB; Art. 14 WaG; Art. 19 Abs. 1 WaldG/GE; Art. 23 Abs. 3 WaldV/GE; Grundsatz des Vorrangs des Bundesrechts; Unterstellung von Lasergame-Spielen im Wald unter eine vorherige punktuelle…",
+        "datum": "2024-05-24",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 4
+      },
+      {
+        "key": "bge_152_I_26",
+        "zitierung": "BGE 152 I 26",
+        "regesteKurz": "Art. 49 Abs. 1 BV; Art. 36 und 37 MedBG; Art. 57 Abs. 1 des Gesetzes von Republik und Kanton Neuenburg vom 6. Februar 1995 über die Gesundheit (LS/NE); Vorrang des Bundesrechts; Festlegung einer absoluten Altersgrenze für die Ausübung des…",
+        "datum": "2025-04-14",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 3
+      },
+      {
         "key": "bge_147_III_351",
         "zitierung": "BGE 147 III 351",
         "regesteKurz": "Art. 49 Abs. 1 BV, Art. 59 und 124 Abs. 1 ZPO, Art. 12 lit. c und 34 Abs. 1 BGFA; Zuständigkeit für den Entscheid über die Vertretungsbefugnis des Anwalts in einem hängigen Verfahren. Der Entscheid über die Vertretungsbefugnis des Anwalts…",
@@ -2845,10 +2895,10 @@
         "gewicht": 3
       },
       {
-        "key": "bge_150_I_213",
-        "zitierung": "BGE 150 I 213",
-        "regesteKurz": "Art. 49 Abs. 1 und Art. 77 BV; Art. 699 ZGB; Art. 14 WaG; Art. 19 Abs. 1 WaldG/GE; Art. 23 Abs. 3 WaldV/GE; Grundsatz des Vorrangs des Bundesrechts; Unterstellung von Lasergame-Spielen im Wald unter eine vorherige punktuelle…",
-        "datum": "2024-05-24",
+        "key": "bge_150_II_308",
+        "zitierung": "BGE 150 II 308",
+        "regesteKurz": "a Art. 20 BGFA; aArt. 369 Abs. 7 StGB; Berücksichtigung von im kantonalen Anwaltsregister bereits gelöschten Disziplinarmassnahmen bei der Bemessung von Sanktionen. Bisherige Rechtsprechung des Bundesgerichts zur Berücksichtigung von…",
+        "datum": "2024-03-25",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -2859,26 +2909,6 @@
         "zitierung": "BGE 150 I 120",
         "regesteKurz": "Art. 8, 27, 49 Abs. 1, 74, 82 Abs. 1, 89 Abs. 3 und 94 BV; Art. 106 Abs. 3 SVG; Art. 10-13 CO2-Gesetz; Art. 17f Abs. 2 lit. a CO2-Verordnung; Art. 10 und Anhang 4.1 EnEV; Art. 10 Abs. 2 lit. c, 18 Abs. 2, 24 Abs. 2 und 26 Abs. 2 des Genfer…",
         "datum": "2024-02-23",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 2
-      },
-      {
-        "key": "bge_148_II_121",
-        "zitierung": "BGE 148 II 121",
-        "regesteKurz": "Art. 9, 27, 49, 94 Abs. 1, 127 BV; Art. 34 KAG; Art. 39 FINIG; Art. 103 FusG; Handänderungsabgabe, die anlässlich des Wechsels der Leitung eines Immobilien-Anlagefonds erhoben wird; Wirtschaftsfreiheit und Wettbewerbsneutralität; Vorrang…",
-        "datum": "2022-03-28",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 2
-      },
-      {
-        "key": "bge_148_I_198",
-        "zitierung": "BGE 148 I 198",
-        "regesteKurz": "Art. 49 Abs. 1 BV; Art. 23 Abs. 1 des Tessiner Ladenöffnungsgesetzes (LAN/ TI); Prinzip des Vorrangs des Bundesrechts; Bestimmung, welche den Schutz des Arbeitnehmers bezweckt. Kognition des Bundesgerichts im Rahmen der abstrakten…",
-        "datum": "2021-12-22",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -2894,7 +2924,27 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 4
+        "gewicht": 5
+      },
+      {
+        "key": "bge_149_I_81",
+        "zitierung": "BGE 149 I 81",
+        "regesteKurz": "Art. 82 lit. b, Art. 89 Abs. 1 lit. b und c BGG; Beschwerde in öffentlich-rechtlichen Angelegenheiten; abstrakte Normenkontrolle; Beschwerde gegen ein kantonales, eine kantonale Norm aufhebendes Urteil; anfechtbarer Entscheid;…",
+        "datum": "2022-12-23",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_147_I_136",
+        "zitierung": "BGE 147 I 136",
+        "regesteKurz": "Art. 50 Abs. 1 BV; § 68, 77 und 78 KV/LU; Art. 95 lit. c BGG; Verletzung der Gemeindeautonomie durch Entzug der Kompetenz zur Festsetzung des Gemeindesteuerfusses (\"Steuerfussabtausch\" zwischen Kanton und Gemeinden gemäss Gesetz vom 18.…",
+        "datum": "2020-05-18",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
       },
       {
         "key": "bge_146_I_83",
@@ -2905,6 +2955,26 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 1
+      },
+      {
+        "key": "bge_152_I_253",
+        "zitierung": "BGE 152 I 253",
+        "regesteKurz": "Art. 41 Abs. 1 lit. d und Abs. 3, Art. 50 Abs. 1 BV; Art. 1 Abs. 4, Art. 19, 85 Abs. 1, Art. 97 Abs. 1 und Art. 111 KV/ZH; Art. 82 lit. b, Art. 87, 89 Abs. 2 lit. c BGG; Verletzung der Gemeindeautonomie bei Aufhebung einer kommunalen…",
+        "datum": "2026-05-12",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_II_535",
+        "zitierung": "BGE 152 II 535",
+        "regesteKurz": "Art. 89 Abs. 1 und 2 lit. c BGG; Beschwerdelegitimation einer Gemeinde bzw. einer kommunalen Baubehörde. Eine Gemeinde ist grundsätzlich nicht legitimiert, gegen die Verweigerung einer Baubewilligung Beschwerde beim Bundesgericht zu…",
+        "datum": "2026-04-01",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
       },
       {
         "key": "bge_152_II_276",
@@ -2921,46 +2991,6 @@
         "zitierung": "BGE 152 II 364",
         "regesteKurz": "Art. 6 Abs. 3 und Art. 14 Abs. 1 StromVG; aArt. 4 Abs. 1 StromVV; stromversorgungsrechtliche Tarifzuordnung der Gewinnablieferung der Energie Wasser Bern (ewb) an die Stadt Bern. Bundesgerichtlicher Rückweisungsentscheid und vorliegender…",
         "datum": "2025-12-03",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_151_II_918",
-        "zitierung": "BGE 151 II 918",
-        "regesteKurz": "Art. 25 Abs. 2 und Art. 25a RPG; Art. 87 Abs. 3 des Raumplanungsgesetzes für den Kanton Graubünden vom 6. Dezember 2004 (KRG/GR); Unvereinbarkeit der Bündner Zuständigkeitsordnung mit Art. 25 Abs. 2 RPG und Verletzung des…",
-        "datum": "2025-03-05",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_149_I_81",
-        "zitierung": "BGE 149 I 81",
-        "regesteKurz": "Art. 82 lit. b, Art. 89 Abs. 1 lit. b und c BGG; Beschwerde in öffentlich-rechtlichen Angelegenheiten; abstrakte Normenkontrolle; Beschwerde gegen ein kantonales, eine kantonale Norm aufhebendes Urteil; anfechtbarer Entscheid;…",
-        "datum": "2022-12-23",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_147_I_433",
-        "zitierung": "BGE 147 I 433",
-        "regesteKurz": "Art. 29 Abs. 2 und Art. 50 BV, Art. 85 und 95 KV/ZH, Art. 4 und 9 f. RPG, Art. 31 Abs. 1 USG, Art. 4 f. VVEA, § 23 f. und 35 AbfG/ZH; Abfall- und Deponieplanung; Festsetzung der Deponiestandorte im Richtplan; Mitwirkung der Gemeinden und…",
-        "datum": "2021-02-04",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_146_II_367",
-        "zitierung": "BGE 146 II 367",
-        "regesteKurz": "Art. 18a Abs. 4 und Art. 33 Abs. 3 lit. b RPG. Beurteilungsspielraum des Kantonsgerichts bei der Auslegung eines Gemeindereglements; Interesse an der Produktion von Solarenergie. Das Kantonsgericht prüfte einzig, ob die von der Gemeinde…",
-        "datum": "2020-06-03",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -3369,6 +3399,16 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
+      },
+      {
+        "key": "bge_152_II_558__voll",
+        "zitierung": "Urteil 1C_438/2025 (nicht publ. in BGE 152 II 558)",
+        "regesteKurz": null,
+        "datum": "2026-03-31",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
       }
     ],
     "75": [
@@ -3549,6 +3589,16 @@
         "gewicht": 1
       },
       {
+        "key": "bge_152_II_545",
+        "zitierung": "BGE 152 II 545",
+        "regesteKurz": "Art. 18a Abs. 1, Art. 18a Abs. 2 lit. b und Art. 18a Abs. 4 RPG; Abweichung von der Bewilligungsfreiheit für Solaranlagen in durch kantonales Recht festgelegten Schutzzonen; Nichtanwendung des materiellen Vorrangs der Solarenergie in…",
+        "datum": "2026-02-24",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_152_II_350",
         "zitierung": "BGE 152 II 350",
         "regesteKurz": "Art. 14 ff., 24 und 25 Abs. 2 RPG; Qualifikation einer Zone als Bau- oder Nichtbauzone bei ober- und unterirdisch verschieden ausgestalteter Bebaubarkeit; kantonales Bewilligungserfordernis und Vorliegen einer Bundesaufgabe. Der Untergrund…",
@@ -3583,16 +3633,6 @@
         "zitierung": "BGE 149 I 182",
         "regesteKurz": "Art. 3, 73, 81a Abs. 2 und 87 BV, Art. 2 Abs. 1 lit. a des Klimaübereinkommens von Paris; die im Kanton Freiburg eingereichte Verfassungsinitiative für kostenlose öffentliche Verkehrsmittel verstösst gegen übergeordnetes Recht. Prüfung des…",
         "datum": "2023-03-31",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_148_II_359",
-        "zitierung": "BGE 148 II 359",
-        "regesteKurz": "Publikation von Baugesuchen im Anwendungsbereich des ZWG (Art. 20 Abs. 1 ZWG; Art. 12b NHG). Art. 20 Abs. 1 ZWG ist lex specialis zu Art. 12b Abs. 1 Satz 1 und Abs. 2 NHG. Die Publikation von Baugesuchen im Anwendungsbereich des ZWG…",
-        "datum": "2022-03-17",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -4207,6 +4247,16 @@
     ],
     "110": [
       {
+        "key": "bge_152_I_241",
+        "zitierung": "BGE 152 I 241",
+        "regesteKurz": "Art. 9 und 49 BV; Art. 1, 2, 7 ff., 12 Abs. 2 und Art. 17 AVEG; Art. 23 und 25 LIRT/GE; Art. 30 Abs. 2 lit. f LAPr/GE; Bezugnahme auf einen nicht allgemeinverbindlich erklärten Gesamtarbeitsvertrag (GAV) zur Bestimmung der sog. \"Usages…",
+        "datum": "2026-06-25",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_151_II_699",
         "zitierung": "BGE 151 II 699",
         "regesteKurz": "Art. 39 Abs. 1 und 3 EBG; Art. 18 Abs. 1 und Art. 27 Abs. 1 ArG; Art. 26 Abs. 2 und 4 ArGV 2; koordinierte Auslegung von Art. 39 Abs. 1 und 3 EBG sowie von Art. 26 Abs. 2 und 4 ArGV 2 betreffend die Sonntagsarbeit an Bahnhöfen. Bei…",
@@ -4248,6 +4298,16 @@
       }
     ],
     "111": [
+      {
+        "key": "bge_152_I_253",
+        "zitierung": "BGE 152 I 253",
+        "regesteKurz": "Art. 41 Abs. 1 lit. d und Abs. 3, Art. 50 Abs. 1 BV; Art. 1 Abs. 4, Art. 19, 85 Abs. 1, Art. 97 Abs. 1 und Art. 111 KV/ZH; Art. 82 lit. b, Art. 87, 89 Abs. 2 lit. c BGG; Verletzung der Gemeindeautonomie bei Aufhebung einer kommunalen…",
+        "datum": "2026-05-12",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_148_V_427",
         "zitierung": "BGE 148 V 427",
@@ -4359,6 +4419,16 @@
         "datum": "2021-11-24",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_I_193__voll",
+        "zitierung": "Urteil 1C_506/2025 (nicht publ. in BGE 152 I 193)",
+        "regesteKurz": null,
+        "datum": "2026-04-17",
+        "leitcharakter": "routine",
+        "gericht": "bger",
         "kanton": "CH",
         "gewicht": 0
       }
@@ -4661,6 +4731,16 @@
         "gewicht": 1
       },
       {
+        "key": "bge_152_I_253",
+        "zitierung": "BGE 152 I 253",
+        "regesteKurz": "Art. 41 Abs. 1 lit. d und Abs. 3, Art. 50 Abs. 1 BV; Art. 1 Abs. 4, Art. 19, 85 Abs. 1, Art. 97 Abs. 1 und Art. 111 KV/ZH; Art. 82 lit. b, Art. 87, 89 Abs. 2 lit. c BGG; Verletzung der Gemeindeautonomie bei Aufhebung einer kommunalen…",
+        "datum": "2026-05-12",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_151_III_282",
         "zitierung": "BGE 151 III 282",
         "regesteKurz": "Art. 4 Abs. 1 und Art. 276 ZPO; Art. 49 Abs. 1 und Art. 122 BV; funktionelle Zuständigkeit zur Beurteilung eines Prozesskostenvorschussgesuchs (provisio ad litem) im Scheidungsverfahren. Ist das Scheidungsverfahren bei der Berufungsinstanz…",
@@ -4705,16 +4785,6 @@
         "zitierung": "BGE 148 I 251",
         "regesteKurz": "Art. 49 BV; Art. 310 Abs. 1, Art. 440 Abs. 2 und 3 und Art. 445 Abs. 1 und 2 ZGB; Entscheid über vorsorgliche Massnahmen, mit dem der Entzug des Aufenthaltsbestimmungsrechts über das Kind und dessen Fremdplatzierung angeordnet wird.…",
         "datum": "2022-03-08",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_148_I_1",
-        "zitierung": "BGE 148 I 1",
-        "regesteKurz": "Art. 426 ZGB; Art. 5 Ziff. 1 lit. e EMRK; disziplinarische Massnahme gegen einen Arzt aufgrund der Anordnung einer ungerechtfertigten fürsorgerischen Unterbringung einer Patientin in einer Einrichtung. Das Recht auf Selbstbestimmung,…",
-        "datum": "2021-06-09",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -5373,10 +5443,30 @@
     ],
     "164": [
       {
+        "key": "bge_150_IV_255",
+        "zitierung": "BGE 150 IV 255",
+        "regesteKurz": "Art. 1 StGB; Art. 10, 11 Abs. 1 und Art. 20 Abs. 1 lit. e BetmG; Beihilfe zum Suizid; Verschreibung einer tödlich wirkenden Substanz (Natriumpentobarbital); Legalitätsprinzip. Die Verschreibung von Natriumpentobarbital durch einen Arzt an…",
+        "datum": "2024-03-13",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
         "key": "bge_148_IV_234",
         "zitierung": "BGE 148 IV 234",
         "regesteKurz": "Art. 3 und 8 EMRK; Art. 36 Istanbul-Konvention; Art. 189 und 190 StGB; die Nötigungshandlung als Tatbestandsmerkmal; Legalitätsprinzip; Zustimmungsprinzip (\"Nur-Ja-heisst-Ja\") und Widerspruchsprinzip (\"Nein-heisst-Nein\"). Auch wenn die…",
         "datum": "2022-03-28",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_147_IV_510",
+        "zitierung": "BGE 147 IV 510",
+        "regesteKurz": "Art. 86 StPO und Art. 9 VeÜ-ZSSV; kein Rechtsanspruch auf elektronische Zustellung von Mitteilungen der Strafbehörden. In Strafsachen sieht Art. 86 StPO vor, dass Mitteilungen der Strafbehörden an die betroffene Person mit deren…",
+        "datum": "2021-06-04",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -5393,6 +5483,26 @@
         "gewicht": 1
       },
       {
+        "key": "bge_152_V_200",
+        "zitierung": "BGE 152 V 200",
+        "regesteKurz": "Art. 19 Abs. 1 FamZG; Art. 16 lit. b FamZV; Anspruch nichterwerbstätiger Personen auf Familienzulagen; Auslegung. Art. 16 lit. b FamZV kann keine Anwendung finden, weil damit der Kreis der nichterwerbstätigen Personen mit Anspruch auf…",
+        "datum": "2026-05-07",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_IV_266",
+        "zitierung": "BGE 152 IV 266",
+        "regesteKurz": "Art. 169 StGB; Art. 152 SchKG; Art. 806 ZGB; Art. 92 VZG; Verfügung über mit Beschlag belegte Vermögenswerte; auf Mietzinsforderungen ausgedehnte Betreibung auf Grundpfandverwertung; reduzierte Verwaltung. Die Liste der Konstellationen der…",
+        "datum": "2026-02-06",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_151_III_553",
         "zitierung": "BGE 151 III 553",
         "regesteKurz": "Art. 44 SchKG; Art. 184 Abs. 3 BV; Art. 2 des Embargogesetzes; Art. 15 der Ukraine-Verordnung. Auf sanktionsrechtliche Vermögenssperren, die sich auf die Ukraine-Verordnung stützen, ist Art. 44 SchKG analog anwendbar (E. 3 und 4).",
@@ -5407,46 +5517,6 @@
         "zitierung": "BGE 151 I 382",
         "regesteKurz": "Art. 2 UNO-Pakt II; Art. 6 und 13 EMRK; Art. 29, 30, 190 und 191c BV; Art. 99 AIG; Prüfung der Kompetenz des Staatssekretariats für Migration (SEM), kantonalen Gerichtsurteilen die Zustimmung zu verweigern, auf ihre Verfassungs- und…",
         "datum": "2025-03-19",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_152_I_38",
-        "zitierung": "BGE 152 I 38",
-        "regesteKurz": "a Art. 7 EMRK; Art. 11A des Genfer Strafgesetzes vom 17. November 2006; Bettelei; konkrete Prüfung der Gesetzmässigkeit von gestützt auf kantonales Recht verhängten Bussen. Wiederholung der Anforderungen an die Bestimmtheit des Gesetzes…",
-        "datum": "2025-03-19",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_151_II_593",
-        "zitierung": "BGE 151 II 593",
-        "regesteKurz": "Art. 11 Abs. 2 USG; Art. 12 Abs. 1 und 2, Art. 14 Abs. 2 NISV; Ziff. 63 Anhang 1 NISV; adaptive Mobilfunkantennen; Anwendung eines Korrekturfaktors auf die maximale Sendeleistung und Mittelung der massgeblichen Sendeleistung; Tauglichkeit…",
-        "datum": "2024-12-09",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_151_II_475",
-        "zitierung": "BGE 151 II 475",
-        "regesteKurz": "Art. 1 und 8 Abs. 1, Art. 10 und 11 Abs. 2, Art. 17 und 32 LVA; Art. 4 Abs. 1, Art. 5 Abs. 1 und 3 lit. a sowie Art. 49a Abs. 1 KG; Art. 29 Abs. 1 BV; Art. 6 Ziff. 1 EMRK; Preisabreden im Bereich Luftfracht; anwendbares Recht und…",
-        "datum": "2024-11-26",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_150_II_334",
-        "zitierung": "BGE 150 II 334",
-        "regesteKurz": "Art. 19 Abs. 1 lit. e, Art. 19 Abs. 4 lit. d und Art. 72 Abs. 1 EnG; Art. 2 lit. a, Art. 16 Abs. 2 und Anhang 1.5 Ziff. 2.1.2 lit. g EnFV; Unterscheidung zwischen \"Mischanlagen\" und Hybridanlagen; Klärgas als nicht förderungsberechtigter…",
-        "datum": "2024-03-22",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -5565,6 +5635,36 @@
     ],
     "182": [
       {
+        "key": "bge_147_IV_510",
+        "zitierung": "BGE 147 IV 510",
+        "regesteKurz": "Art. 86 StPO und Art. 9 VeÜ-ZSSV; kein Rechtsanspruch auf elektronische Zustellung von Mitteilungen der Strafbehörden. In Strafsachen sieht Art. 86 StPO vor, dass Mitteilungen der Strafbehörden an die betroffene Person mit deren…",
+        "datum": "2021-06-04",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_V_259",
+        "zitierung": "BGE 152 V 259",
+        "regesteKurz": "Art. 66 Abs. 3 KVG; Zuständigkeit des Bundesrates. Art. 66 Abs. 3 KVG ist - entgegen dessen klarem Wortlaut - nicht so zu verstehen, dass der Bundesrat den konkreten Anteil eines Kantons am Bundesbeitrag zur Prämienverbilligung in einem…",
+        "datum": "2026-07-23",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_V_200",
+        "zitierung": "BGE 152 V 200",
+        "regesteKurz": "Art. 19 Abs. 1 FamZG; Art. 16 lit. b FamZV; Anspruch nichterwerbstätiger Personen auf Familienzulagen; Auslegung. Art. 16 lit. b FamZV kann keine Anwendung finden, weil damit der Kreis der nichterwerbstätigen Personen mit Anspruch auf…",
+        "datum": "2026-05-07",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_151_I_382",
         "zitierung": "BGE 151 I 382",
         "regesteKurz": "Art. 2 UNO-Pakt II; Art. 6 und 13 EMRK; Art. 29, 30, 190 und 191c BV; Art. 99 AIG; Prüfung der Kompetenz des Staatssekretariats für Migration (SEM), kantonalen Gerichtsurteilen die Zustimmung zu verweigern, auf ihre Verfassungs- und…",
@@ -5589,16 +5689,6 @@
         "zitierung": "BGE 148 III 172",
         "regesteKurz": "Art. 5 Abs. 5 StromVV, Art. 1 lit. a ZPO, Art. 164 und Art. 182 Abs. 1 BV; Zuständigkeitsordnung; Regelung auf der Stufe des formellen Gesetzes. Art. 5 Abs. 5 der Stromversorgungsverordnung (StromVV) verstösst gegen Art. 164 und Art. 182…",
         "datum": "2022-01-11",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_147_IV_510",
-        "zitierung": "BGE 147 IV 510",
-        "regesteKurz": "Art. 86 StPO und Art. 9 VeÜ-ZSSV; kein Rechtsanspruch auf elektronische Zustellung von Mitteilungen der Strafbehörden. In Strafsachen sieht Art. 86 StPO vor, dass Mitteilungen der Strafbehörden an die betroffene Person mit deren…",
-        "datum": "2021-06-04",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -5957,6 +6047,16 @@
         "gewicht": 3
       },
       {
+        "key": "bge_148_II_392",
+        "zitierung": "BGE 148 II 392",
+        "regesteKurz": "Art. 27, 29 Abs. 2, Art. 94 Abs. 4, Art. 106 und 190 BV; Art. 3 lit. a, Art. 4, 9, 21, 24 Abs. 1 und Art. 86 ff. BGS; DNS-Zugangssperre für von ausländischen Unternehmen in der Schweiz angebotene Online-Geldspiele. Gegen Entscheide des…",
+        "datum": "2022-05-18",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 3
+      },
+      {
         "key": "bge_147_I_280",
         "zitierung": "BGE 147 I 280",
         "regesteKurz": "Unterlassungs- und Feststellungsgesuche betreffend Funk- und Kabelaufklärung (Art. 38 ff. NDG); Anspruch auf materielle Beurteilung der Gesuche (Art. 25 Abs. 1 DSG; Art. 13 EMRK). Bei der Funk- und Kabelaufklärung werden Personendaten…",
@@ -6007,16 +6107,6 @@
         "gewicht": 2
       },
       {
-        "key": "bge_148_II_392",
-        "zitierung": "BGE 148 II 392",
-        "regesteKurz": "Art. 27, 29 Abs. 2, Art. 94 Abs. 4, Art. 106 und 190 BV; Art. 3 lit. a, Art. 4, 9, 21, 24 Abs. 1 und Art. 86 ff. BGS; DNS-Zugangssperre für von ausländischen Unternehmen in der Schweiz angebotene Online-Geldspiele. Gegen Entscheide des…",
-        "datum": "2022-05-18",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 2
-      },
-      {
         "key": "bge_147_I_206",
         "zitierung": "BGE 147 I 206",
         "regesteKurz": "Art. 73, 77 und 80 BPR, Art. 29a und 34 BV; Rückzug einer eidgenössischen Volksinitiative. Gegen den Rückzug einer eidgenössischen Volksinitiative ist die Beschwerde ans Bundesgericht möglich (E. 2). Der Rückzug einer eidgenössischen…",
@@ -6028,6 +6118,16 @@
       }
     ],
     "191": [
+      {
+        "key": "bge_152_I_200",
+        "zitierung": "BGE 152 I 200",
+        "regesteKurz": "Art. 49 Abs. 1 BV; Art. 83 lit. f Ziff. 1, Art. 86 Abs. 1 und 2, Art. 120 BGG; Art. 52 Abs. 2 IVöB; Beschwerden gegen Beschaffungen der oberen kantonalen Gerichtsbehörden; Vorrang des Bundesrechts; Vorinstanzen des Bundesgerichts;…",
+        "datum": "2026-05-04",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_151_II_533",
         "zitierung": "BGE 151 II 533",
@@ -6286,13 +6386,23 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 1
+        "gewicht": 2
       },
       {
         "key": "bge_152_I_105",
         "zitierung": "BGE 152 I 105",
         "regesteKurz": "Art. 8 EMRK; Art. 67 Abs. 3 lit. d StGB; Verbot einer Tätigkeit mit Minderjährigen nach Verurteilung wegen Pornografie, die sexuelle Handlungen mit Minderjährigen zum Gegenstand hatte. Beschränkungen des Zugangs zu einem oder mehreren…",
         "datum": "2025-10-30",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_I_275",
+        "zitierung": "BGE 152 I 275",
+        "regesteKurz": "Art. 8 EMRK; Art. 67 Abs. 3 lit. c (in der bis zum 24. Juni 2024 geltenden Fassung) und Art. 67a Abs. 5 StGB; lebenslängliches Tätigkeitsverbot aufgrund einer Verurteilung wegen Schändung eines minderjährigen Opfers; Tätigkeiten mit…",
+        "datum": "2026-02-13",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -6467,6 +6577,16 @@
         "gewicht": 3
       },
       {
+        "key": "bge_149_I_146",
+        "zitierung": "BGE 149 I 146",
+        "regesteKurz": "Art. 29a BV; Rechtsweggarantie; Ermessenssubventionen. Dem Entscheid über die Ausrichtung von Beiträgen aus dem kommunalen Kurtaxenertrag, die nach dem kantonalen Recht Ermessenssubventionen darstellen, kommt kein vorwiegend politischer…",
+        "datum": "2023-03-31",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 2
+      },
+      {
         "key": "bge_149_I_2",
         "zitierung": "BGE 149 I 2",
         "regesteKurz": "Art. 10 und 13 EMRK; Art. 16, 29a, 35 und 93 Abs. 3 BV; Art. 2 lit. cbis, Art. 5a, 25 Abs. 3 lit. b, Art. 83 Abs. 1 lit. a und Art. 93 Abs. 1 und 95 Abs. 1 RTVG; Art. 28 ff. ZGB; Art. 1, 3, 5 Abs. 4 und Art. 18 der SRG-Konzession; Löschen…",
@@ -6481,16 +6601,6 @@
         "zitierung": "BGE 147 I 194",
         "regesteKurz": "Art. 34, 142 Abs. 2, Art. 189 Abs. 4 BV, Art. 77 BPR; Eidgenössische Volksabstimmung über die Konzernverantwortungsinitiative; die Kritik am Erfordernis des Ständemehrs ist sofort gegen die Abstimmungsanordnung zu erheben. Die allgemeine…",
         "datum": "2021-03-23",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 2
-      },
-      {
-        "key": "bge_146_IV_30",
-        "zitierung": "BGE 146 IV 30",
-        "regesteKurz": "Art. 85 Abs. 4 lit. a und 356 Abs. 4 StPO; Einsprache gegen einen Strafbefehl, Nichterscheinen an der Hauptverhandlung im Verfahren vor dem erstinstanzlichen Gericht, Rückzugsfiktion der Einsprache. Die gesetzliche Fiktion, wonach bei…",
-        "datum": "2019-11-21",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",

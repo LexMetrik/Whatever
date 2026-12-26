@@ -17,6 +17,16 @@
     ],
     "3": [
       {
+        "key": "bge_152_II_586",
+        "zitierung": "BGE 152 II 586",
+        "regesteKurz": "Art. 83 lit. d Ziff. 1 BGG; Nichteintreten auf die Beschwerde in öffentlich-rechtlichen Angelegenheiten infolge fehlenden Koordinationsbedarfs zwischen dem Asyl- und dem Auslieferungsverfahren vor Bundesgericht. Gegen asylrechtliche…",
+        "datum": "2026-04-22",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_152_I_157",
         "zitierung": "BGE 152 I 157",
         "regesteKurz": "Art. 3 EMRK; Art. 50 Abs. 1 lit. b und Abs. 2 und Art. 52 AIG; Härtefall nach Auflösung der Ehe oder Familiengemeinschaft, wenn Homosexualität im Wegweisungsland strafbar ist. Wichtige persönliche Gründe, die eine Verlängerung der…",
@@ -39,6 +49,16 @@
         "gewicht": 2
       },
       {
+        "key": "bge_152_II_586",
+        "zitierung": "BGE 152 II 586",
+        "regesteKurz": "Art. 83 lit. d Ziff. 1 BGG; Nichteintreten auf die Beschwerde in öffentlich-rechtlichen Angelegenheiten infolge fehlenden Koordinationsbedarfs zwischen dem Asyl- und dem Auslieferungsverfahren vor Bundesgericht. Gegen asylrechtliche…",
+        "datum": "2026-04-22",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_152_II_89",
         "zitierung": "BGE 152 II 89",
         "regesteKurz": "Art. 82 Abs. 1 Satz 2 AsylG; Art. 86 Abs. 1 bis lit. b AIG. Die Sozialhilfebezüge eines Flüchtlings, der rechtskräftig mit einer Landesverweisung nach Art. 66a Abs. 1 StGB belegt wurde, können bis zur tatsächlichen Ausreise aus der Schweiz…",
@@ -55,6 +75,18 @@
         "datum": "2025-09-12",
         "leitcharakter": "routine",
         "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
+    "7": [
+      {
+        "key": "bge_152_II_586",
+        "zitierung": "BGE 152 II 586",
+        "regesteKurz": "Art. 83 lit. d Ziff. 1 BGG; Nichteintreten auf die Beschwerde in öffentlich-rechtlichen Angelegenheiten infolge fehlenden Koordinationsbedarfs zwischen dem Asyl- und dem Auslieferungsverfahren vor Bundesgericht. Gegen asylrechtliche…",
+        "datum": "2026-04-22",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
       }

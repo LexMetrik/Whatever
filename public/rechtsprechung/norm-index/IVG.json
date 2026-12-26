@@ -63,6 +63,16 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
+      },
+      {
+        "key": "bge_152_V_162__voll",
+        "zitierung": "Urteil 8C_672/2025 (nicht publ. in BGE 152 V 162)",
+        "regesteKurz": null,
+        "datum": "2026-05-28",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
       }
     ],
     "2": [
@@ -1345,6 +1355,16 @@
     ],
     "57": [
       {
+        "key": "bge_152_V_217",
+        "zitierung": "BGE 152 V 217",
+        "regesteKurz": "Art. 44 ATSG in der ab 1. Januar 2022 geltenden Fassung; Anordnung eines medizinischen Gutachtens. Bei Uneinigkeit über die Anordnung eines Gutachtens hat der Versicherungsträger unter neuem Recht weiterhin eine anfechtbare…",
+        "datum": "2026-07-10",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_152_IV_249",
         "zitierung": "BGE 152 IV 249",
         "regesteKurz": "Art. 104 Abs. 1 lit. b i.V.m. Art. 118 Abs. 1 und Art. 119 Abs. 2 lit. a, Art. 104 Abs. 2, Art. 105 Abs. 2, Art. 115 Abs. 1 sowie Art. 322 Abs. 2 i.V.m. Art. 382 Abs. 1 StPO; Parteistellung und Beschwerdelegitimation der…",
@@ -1615,6 +1635,16 @@
     ],
     "21bis": [
       {
+        "key": "bge_152_V_230",
+        "zitierung": "BGE 152 V 230",
+        "regesteKurz": "Art. 42 quater ff. IVG; Assistenzbeitrag. Während der Anspruchsabklärung vor der Anstellung einer Assistenzperson im Sinne von Art. 42 quinquies IVG von Familienangehörigen erbrachte Hilfeleistungen sind nicht durch den Assistenzbeitrag zu…",
+        "datum": "2026-06-05",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_147_V_242",
         "zitierung": "BGE 147 V 242",
         "regesteKurz": "Art. 21 ter Abs. 4 IVG und Art. 9 Abs. 2 HVI; monatliche Vergütung für von Dritten erbrachte Dienstleistungen. Soweit Art. 9 Abs. 2 HVI vorsieht, dass die monatliche Vergütung für von Dritten erbrachte Dienstleistungen den Betrag des…",
@@ -1840,7 +1870,27 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
-        "gewicht": 1
+        "gewicht": 2
+      },
+      {
+        "key": "bge_152_V_230",
+        "zitierung": "BGE 152 V 230",
+        "regesteKurz": "Art. 42 quater ff. IVG; Assistenzbeitrag. Während der Anspruchsabklärung vor der Anstellung einer Assistenzperson im Sinne von Art. 42 quinquies IVG von Familienangehörigen erbrachte Hilfeleistungen sind nicht durch den Assistenzbeitrag zu…",
+        "datum": "2026-06-05",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_V_167",
+        "zitierung": "BGE 152 V 167",
+        "regesteKurz": "Art. 42 quater ff. IVG; Art. 39c und 39g IVV; Assistenzbeitrag. Die aufgrund des BGE 148 V 408 durch das Bundesamt für Sozialversicherungen (BSV) vorgenommenen Anpassungen in Rz. 4035 und 4036 des Kreisschreibens über den Assistenzbeitrag…",
+        "datum": "2026-04-27",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
       },
       {
         "key": "bge_151_I_73",
@@ -1892,6 +1942,36 @@
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_148_V_408",
+        "zitierung": "BGE 148 V 408",
+        "regesteKurz": "Art. 42sexies Abs. 1 IVG; Assistenzbeitrag. BGE 140 V 543 E. 3.2.2 ist in dem Sinne zu präzisieren, als das standardisierte Abklärungsinstrument FAKT2 kein geeignetes Instrument zur Ermittlung des gesamten Hilfebedarfs einer versicherten…",
+        "datum": "2022-09-06",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_V_230",
+        "zitierung": "BGE 152 V 230",
+        "regesteKurz": "Art. 42 quater ff. IVG; Assistenzbeitrag. Während der Anspruchsabklärung vor der Anstellung einer Assistenzperson im Sinne von Art. 42 quinquies IVG von Familienangehörigen erbrachte Hilfeleistungen sind nicht durch den Assistenzbeitrag zu…",
+        "datum": "2026-06-05",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_V_167",
+        "zitierung": "BGE 152 V 167",
+        "regesteKurz": "Art. 42 quater ff. IVG; Art. 39c und 39g IVV; Assistenzbeitrag. Die aufgrund des BGE 148 V 408 durch das Bundesamt für Sozialversicherungen (BSV) vorgenommenen Anpassungen in Rz. 4035 und 4036 des Kreisschreibens über den Assistenzbeitrag…",
+        "datum": "2026-04-27",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
         "gewicht": 0
       },
       {
@@ -1899,16 +1979,6 @@
         "zitierung": "BGE 150 V 105",
         "regesteKurz": "Art. 8 Abs. 1 BV; Art. 14 Abs. 1 lit. b und Abs. 2 ELG; Art. 12 Abs. 1 der st. gallischen Verordnung vom 11. Dezember 2007 über die Vergütung von Krankheits- und Behinderungskosten bei den Ergänzungsleistungen; Pflege und Betreuung durch…",
         "datum": "2024-03-06",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_148_V_408",
-        "zitierung": "BGE 148 V 408",
-        "regesteKurz": "Art. 42sexies Abs. 1 IVG; Assistenzbeitrag. BGE 140 V 543 E. 3.2.2 ist in dem Sinne zu präzisieren, als das standardisierte Abklärungsinstrument FAKT2 kein geeignetes Instrument zur Ermittlung des gesamten Hilfebedarfs einer versicherten…",
-        "datum": "2022-09-06",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -1926,6 +1996,16 @@
       }
     ],
     "42septies": [
+      {
+        "key": "bge_152_V_230",
+        "zitierung": "BGE 152 V 230",
+        "regesteKurz": "Art. 42 quater ff. IVG; Assistenzbeitrag. Während der Anspruchsabklärung vor der Anstellung einer Assistenzperson im Sinne von Art. 42 quinquies IVG von Familienangehörigen erbrachte Hilfeleistungen sind nicht durch den Assistenzbeitrag zu…",
+        "datum": "2026-06-05",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_148_V_408",
         "zitierung": "BGE 148 V 408",
@@ -1979,6 +2059,16 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 1
+      },
+      {
+        "key": "bge_152_V_230",
+        "zitierung": "BGE 152 V 230",
+        "regesteKurz": "Art. 42 quater ff. IVG; Assistenzbeitrag. Während der Anspruchsabklärung vor der Anstellung einer Assistenzperson im Sinne von Art. 42 quinquies IVG von Familienangehörigen erbrachte Hilfeleistungen sind nicht durch den Assistenzbeitrag zu…",
+        "datum": "2026-06-05",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
       },
       {
         "key": "bge_151_V_212",
