@@ -38,7 +38,7 @@ export function gliederungslage(snap: Pick<EntscheidSnapshot, 'quelle' | 'gliede
 }
 
 /** Hinweis-Wortlaut — EINE Quelle für Leser und prerenderte Seite (§5). */
-export const GLIEDERUNG_UNGEPRUEFT = 'Gliederung maschinell übernommen und noch nicht am Volltext geprüft — Nummern und Abschnitte können vom amtlichen Urteil abweichen. Massgeblich ist das amtliche Urteil.';
+export const GLIEDERUNG_UNGEPRUEFT = 'Text maschinell übernommen und noch nicht am Volltext geprüft — Nummern, Reihenfolge und Vollständigkeit können vom amtlichen Urteil abweichen. Massgeblich ist das amtliche Urteil.';
 
 /** Anker-Id eines Abschnitts (für die Sprung-Navigation). */
 export function abschnittAnker(typ: Abschnittstyp): string {
