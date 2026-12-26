@@ -30,7 +30,13 @@ export const BEKANNTER_FEHLER_SATZ =
   'Für dieses Werkzeug sind falsche Ergebnisse belegt, die noch nicht behoben sind. '
   + 'Ob die eigene Eingabe betroffen ist, lässt sich nicht sicher ausschliessen.';
 
-export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {};
+export const BEKANNTE_FEHLER: Readonly<Record<string, readonly BekannterFehler[]>> = {
+  lohnfortzahlung: [
+    { fb: 'RV-282', text: 'Betroffen ist nur der Franken-Betrag der Lohnfortzahlung («Geldminimum» im Rechenweg, nur mit Monatslohn), nicht die Daten und nicht die Dauer: Er nennt nur den ersten Kredit, auch wenn mehrere Dienstjahre zahlen (Basel-Stadt, Monatslohn 6000, Eintritt 1.1.2020, krank 1.12.2020–31.12.2022: 4200 statt 28 200). Endet die Verhinderung oder das Arbeitsverhältnis früher oder sind schon Tage bezogen, nennt er trotzdem das ganze Budget statt den Lohn der bezahlten Tage (krank 1.6.–10.6.2025: 12 000 statt 2000).' },
+    { fb: 'RV-285', text: 'Nur bei Teil-Arbeitsunfähigkeit: Die gestreckte Dauer der Lohnfortzahlung wird auf ganze Monate oder Wochen gerundet; letzter bezahlter Tag und «Geldminimum» passen darum nicht zusammen (Bern, 2. Dienstjahr, 80 %, Monatslohn 6000: 1 ÷ 0,8 = 1 Monat, gezeigt 6000 bei Lohnausfall 4800; Basel-Stadt, 3. Dienstjahr, 80 %: 2 ÷ 0,8 = 3 Monate, gezeigt 12 000 bei 14 400).' },
+    { fb: 'RV-284', text: 'Nur bei Unfall, wenn das Arbeitsverhältnis vor Beginn der Verhinderung endete: Neben «Kein Anspruch» steht trotzdem «Arbeitgeber trägt 80 % des Lohns für die 2 Karenztage».' },
+  ],
+};
 
 /** Vereinigung über die Werkzeuge eines Ergebnisses (verschachtelte Rahmen), ohne Doppel. */
 export function bekannteFehlerFuer(werkzeuge: readonly string[]): BekannterFehler[] {
