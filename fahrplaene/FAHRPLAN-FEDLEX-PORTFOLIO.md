@@ -410,7 +410,7 @@ heisst für den Bund: die ganze SR, nicht nur der Kern.
   Build-Regeln), in Tranchen ≤ 500 Erlasse mit je einer Gegenprüfungs-Stichprobe n ≥ 10.
 - **Harte Auflage Datenlast (§15):** Voraussetzung ist der Register-Schnitt aus `QS-PERF` — Register
   je Erlass/Shard, Katalog-Projektion getrennt; `check:perf-budget` ist das Tor, der Deckel wird nicht
-  angehoben. Ohne Schnitt kein Tranchen-Start.
+  angehoben. Ohne Schnitt kein Tranchen-Start; Ausnahme: Probelieferung 20 Bundesgesetze (David 26.12.2026).
 - Bestand golden byte-gleich; neue Erlasse Status «entwurf», Abnahme-Welle ab 1.12.2026.
 - Ausserhalb: fr/it (Zielbild Deutschschweiz), Staatsverträge ohne deutsches XML (bleiben Live-Link).
 
