@@ -1,5 +1,5 @@
 // Dossier: bibliothek/recherche/arbeitsrecht-rechner.md
-import { parseISO, addDays, addMonths, subMonths, isAfter, isBefore, isEqual } from 'date-fns';
+import { parseISO, addDays, addMonths, addYears, subMonths, isAfter, isBefore, isEqual } from 'date-fns';
 import type { KuendigungsfristInput, SperrfristenInput, Berechnungsergebnis, Normverweis } from '../types/legal';
 import {
   berechneDienstjahr,
@@ -46,6 +46,49 @@ export function subFristMonate(d: Date, monate: number): Date {
   return subMonths(ohneHalbmonat, ganz);
 }
 
+// ─── Dienstjahr (Art. 335c Abs. 1, 336c Abs. 1 lit. b OR) ─────────────────
+//
+// Beide Normen knüpfen am selben Wort an («im ersten Dienstjahr», «ab zweitem …
+// Dienstjahr»): EINE Funktion für Kündigungs- und Sperrfrist (§5, RV-243, 25.12.2026).
+// Der Jahrestag des Eintritts gehört zum neuen Dienstjahr. Offen ist nur, welcher Tag das
+// bei Eintritt am 29.2. in Jahren ohne Schalttag ist: Das Gesetz regelt es nicht; Art. 77
+// Abs. 1 Ziff. 3 OR (fehlt der Tag, gilt der letzte des Monats) bestimmt das Ende einer Frist,
+// nicht den Beginn des nächsten Dienstjahrs; Rechtsprechung wurde am 25.12.2026 keine gefunden.
+// Die Kündigungsfrist rechnet mit dem 28.2. (längere Fristen, für die kündigende Partei vorsichtiger);
+// `ab1Maerz` liefert die andere Lesart. Bei Krankheit kann der 1.3. die vorsichtigere sein, weil die auflebende
+// Sperrfrist dann später endet: `berechneSperrfristen` stellt beide gegenüber (RV-275). Vorher zählte die Kündigungsfrist den 28.2. zum alten,
+// die Sperrfrist zum neuen Dienstjahr. `berechneDienstjahr` (auch Lohnfortzahlung) bleibt unverändert.
+
+/** Erster Tag des Dienstjahrs nach `jahre` vollendeten Jahren. */
+export function jahrestagAm(vertragsbeginn: Date, jahre: number, ab1Maerz = false): Date {
+  const tag = addYears(vertragsbeginn, jahre); // 29.2. → 28.2. in Jahren ohne Schalttag
+  return ab1Maerz && tag.getDate() !== vertragsbeginn.getDate() ? addDays(tag, 1) : tag;
+}
+
+/** Dienstjahr am Stichtag; der Jahrestag gehört zum neuen. */
+export function dienstjahrAm(vertragsbeginn: Date, tag: Date, ab1Maerz = false): number {
+  const dj = berechneDienstjahr(vertragsbeginn, tag);
+  return isBefore(tag, jahrestagAm(vertragsbeginn, dj, ab1Maerz)) ? dj : dj + 1;
+}
+
+/** Zugang am 28.2., Eintritt am 29.2.: Hier kann die offene Frage das Ergebnis kippen. */
+export function zugangAmOffenenJahrestag({ vertragsbeginn, zugangKuendigung }: Pick<KuendigungsfristInput, 'vertragsbeginn' | 'zugangKuendigung'>): boolean {
+  const vb = parseISO(vertragsbeginn);
+  const zugang = parseISO(zugangKuendigung);
+  return isAfter(zugang, vb) && dienstjahrAm(vb, zugang) !== dienstjahrAm(vb, zugang, true);
+}
+
+/** Hinweis beim Ergebnis (§8), auch für die Lohnfortzahlung. `was`: was am 28.2. geschieht; `ab1Maerz`: gerechnete
+ *  Lesart; `gerechnet` und `anders` sind Folgesätze («endet das Arbeitsverhältnis am …»). */
+export const jahrestagFrage = ({ was, normen, ab1Maerz = false, gerechnet, anders }: {
+  was: string; normen: string; ab1Maerz?: boolean; gerechnet: string; anders: string;
+}): string =>
+  `Eintritt am 29. Februar, ${was} am 28. Februar: Wann das neue Dienstjahr in einem Jahr ohne Schalttag beginnt, regelt das Gesetz nicht; Rechtsprechung dazu ist, soweit ersichtlich, keine vorhanden. ` +
+  `Gerechnet ist der ${ab1Maerz ? '1. März' : '28. Februar'} als erster Tag des neuen Dienstjahrs (${normen}): Danach ${gerechnet}. ` +
+  `Beginnt es ${ab1Maerz ? 'schon am 28. Februar' : 'erst am 1. März'}, ${anders}.`;
+
+export const DIENSTJAHR_NORMEN = 'Art. 335c Abs. 1, 336c Abs. 1 lit. b OR';
+
 // ─── Probezeit (Art. 335b OR) ─────────────────────────────────────────────
 
 /** Wirksame Probezeitdauer: höchstens drei Monate (Art. 335b Abs. 2 OR). */
@@ -77,7 +120,7 @@ function probezeitEnde(vertragsbeginn: Date, probezeitMonate: number): Date | nu
 }
 
 /** Womit die Engine nicht genau rechnen kann, je Zahlenfeld gemeldet: EINE Prüfung für die Reiter «Kündigung» und
- *  «Kombiniert» und die Vorlage «Kündigung durch Arbeitgeber:in» (§5, RV-183). */
+ *  «Kombiniert» und die Vorlagen «Kündigung durch Arbeitgeber:in» und «Arbeitnehmer:in» (§5, RV-183, RV-256). */
 export function zahlenFehler(
   f: Pick<SperrfristenInput, 'probezeitMonate' | 'abweichendeFristMonate' | 'vaterschaftsurlaubResttage' | 'kuendigendePartei'>,
 ): { probezeit?: string; frist?: string; urlaub?: string } {
@@ -116,6 +159,20 @@ function istInProbezeit(zugang: Date, ende: Date | null): boolean {
  *  Sperrfristen-Rechner, damit Formular und Vorlagen EIN Probezeitende sehen. */
 export function berechneKuendigungsfrist(
   input: KuendigungsfristInput & Pick<SperrfristenInput, 'sperrereignisse'>,
+): KuendigungsfristResultat {
+  const r = rechneKuendigungsfrist(input);
+  if (!r.beendigungsdatum || !zugangAmOffenenJahrestag(input)) return r;
+  const alt = rechneKuendigungsfrist(input, true);
+  if (!alt.beendigungsdatum || isEqual(alt.beendigungsdatum, r.beendigungsdatum)) return r;
+  const folge = (x: KuendigungsfristResultat) => `endet das Arbeitsverhältnis am ${formatDatum(x.beendigungsdatum!)}`;
+  const frage = jahrestagFrage({ was: 'Zugang', normen: DIENSTJAHR_NORMEN, gerechnet: folge(r), anders: folge(alt) });
+  return { ...r, ergebnis: { ...r.ergebnis, warnungen: [...r.ergebnis.warnungen, frage], offeneRechtsfragen: [frage] } };
+}
+
+/** Eine Lesart, ohne Hinweis auf die andere (die Sperrfristen stellen beide samt Hemmung gegenüber). */
+export function rechneKuendigungsfrist(
+  input: KuendigungsfristInput & Pick<SperrfristenInput, 'sperrereignisse'>,
+  dienstjahrAb1Maerz = false,
 ): KuendigungsfristResultat {
   const {
     vertragsbeginn,
@@ -215,7 +272,7 @@ export function berechneKuendigungsfrist(
 
   // ─── Dienstjahr und gesetzliche Frist (Art. 335c OR) ─────────────────
 
-  const dienstjahr = berechneDienstjahr(vb, zugang);
+  const dienstjahr = dienstjahrAm(vb, zugang, dienstjahrAb1Maerz);
 
   let gesetzlicheFristMonate: number;
   if (dienstjahr <= 1) {

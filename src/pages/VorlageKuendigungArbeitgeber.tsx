@@ -7,6 +7,7 @@ import type { PdfBanner } from '../lib/vorlagen/banner';
 import { DatumsFeld } from '../components/DatumsFeld';
 import { Checkbox, Field, GruppenTitel, inputCls, NormLink } from '../components/vorlagen/ui';
 import { SperrereignisseEditor } from '../components/forms/SperrereignisseEditor';
+import { probezeitHinweis } from '../components/forms/kuendigungEingaben';
 import { ArbeitstageFeld } from '../components/forms/ArbeitstageFeld';
 import { istGueltigeArbeitstage } from '../lib/kuendigungsfristProbezeit';
 import { SperrtageZaehler } from '../components/SperrtageZaehler';
@@ -105,7 +106,7 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KagAntworten, KagZusammenstellung
           </select>
         </Field>
         {a.probezeit === 'vereinbart' && (
-          <Field label="Vereinbarte Probezeit (Monate)" fehlt={zahlen.probezeit}>
+          <Field label="Vereinbarte Probezeit (Monate)" hint={probezeitHinweis(a.probezeitMonate)} fehlt={zahlen.probezeit}>
             <input type="number" min={KAG_PROBEZEIT.MIN_MONATE} max={KAG_PROBEZEIT.MAX_MONATE} className={inputCls + ' num sm:max-w-[9rem]'} value={a.probezeitMonate}
               onChange={(e) => set('probezeitMonate', Number(e.target.value))} />
           </Field>
@@ -192,6 +193,7 @@ function eingabeInhalt({ a, set, z }: SeiteCtx<KagAntworten, KagZusammenstellung
             onChange={(e) => set('vaterschaftsurlaubResttage', Math.max(0, Number(e.target.value)))} />
         </Field>
         {statusKachel(a, z)}
+        {engine?.offeneRechtsfragen?.map((w) => <div key={w} className="lc-notice-warn text-body-s"><NormText text={w} /></div>)}
         <div className="lc-notice text-body-s">{KDG_ZUGANGS_HINWEIS}</div>
       </div>
     );
@@ -235,7 +237,6 @@ function fehlerEingabe(a: KagAntworten, schritt: number): string[] {
   }
   if (schritt === 1) {
     if (!istIsoDatum(a.vertragsbeginn)) f.push('Vertragsbeginn angeben (für Dienstjahr und Probezeit).');
-    if (a.probezeit === 'vereinbart' && (a.probezeitMonate < KAG_PROBEZEIT.MIN_MONATE || a.probezeitMonate > KAG_PROBEZEIT.MAX_MONATE)) f.push(`Vereinbarte Probezeit: ${KAG_PROBEZEIT.MIN_MONATE}–${KAG_PROBEZEIT.MAX_MONATE} Monate (${KAG_PROBEZEIT.NORM}).`);
     f.push(...[zahlen.probezeit, zahlen.frist].filter((x) => x !== undefined));
   }
   if (schritt === 2) {

@@ -133,8 +133,11 @@ describe('Fünfter Jahrestag: 180 Tage, gleich in welchem Dienstjahr die Krankhe
   it('Eintritt am 29. Februar: am Jahrestag selbst gilt schon die längere Sperrfrist, beim ersten Eintritt und beim Rückfall', () => {
     // Eintritt 29.2.2024, krank ab dem Jahrestag 28.2.2025: 90 Tage bis 29.5. (Anfangstag nicht gezählt).
     expect(kurz(kuendigung('2024-02-29', '2025-04-15', krank(['2025-02-28', '2025-12-31'])))).toBe('nichtig, neu 2025-05-30');
-    // 30 Tage 2024 bezogen, Rückfall ab dem Jahrestag: 60 Tage bis 28.4.
-    expect(kurz(kuendigung('2024-02-29', '2025-04-15', krank(['2024-10-01', '2024-11-30'], ['2025-02-28', '2025-12-31', 0])))).toBe('nichtig, neu 2025-04-29');
+    // 30 Tage 2024 bezogen, Rückfall ab dem Jahrestag: 60 Tage bis 28.4., nach der anderen Lesart (Dienstjahr ab 1.3.) bis 29.4.
+    // Deklarierte Fachänderung RV-275 (25.12.2026): gerechnet ist die vorsichtigere, neu ab 30.4. statt 29.4.
+    const rueckfall = kuendigung('2024-02-29', '2025-04-15', krank(['2024-10-01', '2024-11-30'], ['2025-02-28', '2025-12-31', 0]));
+    expect(kurz(rueckfall)).toBe('nichtig, neu 2025-04-30');
+    expect(frage(rueckfall, 'Eintritt am 29. Februar')).toContain('Beginnt es schon am 28. Februar, ist die Kündigung nichtig und frühestens am 29.04.2025');
   });
 
   it('die Vorlage «Kündigung durch Arbeitgeber:in» sperrt den Export (vorher «ordentlich per 30.06.2025»)', () => {
@@ -271,9 +274,10 @@ describe('Prüflücken der fünften Gegenprüfung (Mutationen mit Wirkung)', () 
   const montags = (probezeitMonate: number) => ({ probezeitMonate, arbeitstageWoche: [1] });
 
   it('Art. 336c Abs. 1 OR: Krankheit bis genau zum letzten Tag der Probezeit verbraucht keine Sperrtage', () => {
-    // Eintritt 4.3.2021, Probezeit bis So 4.4.; krank Do 1.4.–So 4.4. (kein Montag). Rückfall ab 10.4.: volle 30 Tage bis 9.5.
+    // Eintritt 4.3.2021, Probezeit bis So 4.4.; krank Do 1.4.–So 4.4. (kein Montag). Rückfall ab 10.4.: volle 30 Tage bis 10.5.
+    // DEKLARIERTE ÄNDERUNG (RV-241, 25.12.2026, §6.3): Erst der Rückfall löst die Sperrfrist aus, sein Anfangstag zählt nicht mit (Art. 77 OR).
     const r = kuendigung('2021-03-04', '2021-04-18', krank(['2021-04-01', '2021-04-04'], ['2021-04-10', '2021-05-17', 0]), montags(1));
-    expect(kurz(r)).toBe('nichtig, neu 2021-05-10');
+    expect(kurz(r)).toBe('nichtig, neu 2021-05-11');
     // Zähler: die erfassten Tage, kein Beginn nach dem Ende.
     expect(r.sperrtage![0]).toMatchObject({ vonISO: '2021-04-01', bisISO: '2021-04-04', beansprucht: 0 });
   });
@@ -373,12 +377,13 @@ describe('Nachzug 8: Eintritt am 29. Februar, Krankheit in der Probezeit, unvoll
 
   it('Art. 336c Abs. 1 OR: eine Krankheit ganz in der verlängerten Probezeit verbraucht auch über den Jahrestag nichts', () => {
     // Eintritt 22.5.2020, krank 8.6.2020–21.4.2022, Probezeit verlängert bis 6.5.2022. Rückfall ab 21.5.2022 (2. Dienstjahr):
-    // 90 Tage, jeder zählt: Mai 11, Juni 30, Juli 31, August 18 → bis 18.8.2022.
+    // 90 Tage: Mai 10, Juni 30, Juli 31, August 19 → bis 19.8.2022.
+    // DEKLARIERTE ÄNDERUNG (RV-241, 25.12.2026, §6.3): Erst der Rückfall löst die Sperrfrist aus, sein Anfangstag zählt nicht mit (Art. 77 OR).
     const r = kuendigung('2020-05-22', '2022-05-21', krank(['2020-06-08', '2022-04-21'], ['2022-05-21', '2023-07-08', 0]));
-    expect(kurz(r)).toBe('nichtig, neu 2022-08-19');
+    expect(kurz(r)).toBe('nichtig, neu 2022-08-20');
     expect(r.sperrtage).toMatchObject([{ beansprucht: 0 }, { beansprucht: 90, kontingent: 90, verbleibend: 0 }]);
     // Zählt die Probezeit mit, sind die 90 Tage am Jahrestag bezogen: Frist 1.6.–31.7. ohne Stillstand.
-    expect(frage(r, 'Verhinderung schon in der Probezeit')).toMatch(/frühestens am 19\.08\.2022.*Zählen sie, .*endet am 31\.07\.2022\.$/);
+    expect(frage(r, 'Verhinderung schon in der Probezeit')).toMatch(/frühestens am 20\.08\.2022.*Zählen sie, .*endet am 31\.07\.2022\.$/);
   });
 
   it('Kombinierte Ansicht: «Von» ohne «Bis» gibt dieselbe Meldung wie das Rechner-Formular, die Lohnfortzahlung bleibt', () => {

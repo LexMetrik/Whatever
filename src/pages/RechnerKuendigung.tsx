@@ -109,9 +109,10 @@ export function RechnerKuendigung() {
 
       <ReiterAdresse.Provider value={reiterAdresse}>
       <Card>
-        {tab === 'a' && <LohnfortzahlungForm />}
+        {tab === 'a' && <BekannteFehlerRahmen werkzeug="lohnfortzahlung"><LohnfortzahlungForm /></BekannteFehlerRahmen>}
         {/* WARNHINWEIS: Kündigung/Sperrfristen (B+C, auch in «Kombiniert») und
-            die 336b-Fristen unten sind das Werkzeug `kuendigung-sperrfristen`. */}
+            die 336b-Fristen unten sind das Werkzeug `kuendigung-sperrfristen`.
+            Teil A in «Kombiniert» trägt seinen Rahmen dort (`KombinierteAnsicht`). */}
         {tab === 'b_c' && <BekannteFehlerRahmen werkzeug="kuendigung-sperrfristen"><KuendigungSperrForm /></BekannteFehlerRahmen>}
         {tab === 'kombiniert' && <BekannteFehlerRahmen werkzeug="kuendigung-sperrfristen"><KombinierteAnsicht /></BekannteFehlerRahmen>}
       </Card>

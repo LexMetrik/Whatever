@@ -1,5 +1,6 @@
 import { BeruehrtRahmen, Checkbox, FehlerBox, Field, inputCls } from '../vorlagen/ui';
 import { ErgebnisBlock } from '../ErgebnisBlock';
+import { BekannteFehlerRahmen, BekannterFehlerHinweis } from '../BekannterFehler';
 import { PflichtDisclaimer } from '../PflichtDisclaimer';
 import { useState } from 'react';
 import type { ArbeitsrechtInput, Kanton } from '../../types/legal';
@@ -276,7 +277,11 @@ export function KombinierteAnsicht({ startwerte }: {
 
       <div className="space-y-4">
         {ergebnisse.lohnfortzahlung && (
-          <ErgebnisAnzeige titel="A – Lohnfortzahlung (Art. 324a OR)" ergebnis={ergebnisse.lohnfortzahlung} />
+          // WARNHINWEIS nur bei Teil A: um die ganze Ansicht stünde er auch über dem Kündigungs-Ergebnis und in dessen Kopie.
+          <BekannteFehlerRahmen werkzeug="lohnfortzahlung">
+            <BekannterFehlerHinweis />
+            <ErgebnisAnzeige titel="A – Lohnfortzahlung (Art. 324a OR)" ergebnis={ergebnisse.lohnfortzahlung} />
+          </BekannteFehlerRahmen>
         )}
         {ergebnisse.lohnfortzahlung?.status === 'ok' && ergebnisse.lohnfortzahlung.zeitraumVonISO && ergebnisse.lohnfortzahlung.letzterTagISO && (
           <FristenKalender
@@ -286,7 +291,7 @@ export function KombinierteAnsicht({ startwerte }: {
             kanton={form.kanton}
             stillstandAktiv={false}
             feiertage={false}
-            labels={kalenderLabels(ergebnisse.lohnfortzahlung.zeitraumVonISO !== form.verhinderungBeginn, form.verhinderungsgrund)}
+            labels={kalenderLabels(ergebnisse.lohnfortzahlung.zeitraumVonISO !== form.verhinderungBeginn, form.verhinderungsgrund, ergebnisse.lohnfortzahlung.mitUnterbruch)}
           />
         )}
         {ergebnisse.kuendigung && (
@@ -296,7 +301,10 @@ export function KombinierteAnsicht({ startwerte }: {
         {ergebnisse.kuendigung?.sperrtage && ergebnisse.kuendigung.sperrtage.length > 0 && (
           <SperrtageZaehler sperrtage={ergebnisse.kuendigung.sperrtage} />
         )}
-        <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig} query={kombiQuery} />
+        {/* Das PDF enthält Teil A nur, wenn er gerechnet ist; nur dann trägt es dessen Hinweis. */}
+        <BekannteFehlerRahmen werkzeug={ergebnisse.lohnfortzahlung ? 'lohnfortzahlung' : 'kuendigung-sperrfristen'}>
+          <ErgebnisExport aktenzeichen={aktenzeichen} onAktenzeichen={setAktenzeichen} pdf={pdfConfig} query={kombiQuery} />
+        </BekannteFehlerRahmen>
       </div>
       </ErgebnisBlock>
       )}

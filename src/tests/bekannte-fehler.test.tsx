@@ -19,7 +19,7 @@ import { RechnerTeuerung } from '../pages/RechnerTeuerung';
 import { RechnerVerjaehrung } from '../pages/RechnerVerjaehrung';
 import { RechnerVerzugszins } from '../pages/RechnerVerzugszins';
 import { afterEach, describe, expect, it } from 'vitest';
-import { BEKANNTE_FEHLER, BEKANNTER_FEHLER_TITEL, bekannteFehlerFuer, type BekannterFehler } from '../lib/bekannteFehler';
+import { BEKANNTE_FEHLER, BEKANNTER_FEHLER_TITEL, bekannteFehlerFuer, bekannterFehlerZeile, bekannteFehlerTextblock, type BekannterFehler } from '../lib/bekannteFehler';
 import { ALLE_KARTEN } from '../lib/startseiteConfig';
 import { BekannteFehlerRahmen } from '../components/BekannterFehler';
 import { ErgebnisBlock } from '../components/ErgebnisBlock';
@@ -30,8 +30,8 @@ const FB = readFileSync(join(__dirname, '..', '..', 'plan', 'FEHLERBESTAND.md'),
 const BEREICH_5 = FB.slice(FB.indexOf('\n## 5 · '), FB.indexOf('\n## 6 · '));
 const WERKZEUGE = Object.keys(BEKANNTE_FEHLER);
 
-// DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Mit RV-06, RV-33, RV-40 und RV-44 (Mietrecht, Kündigung) ist die Liste
-// leer. Anzeige und Vereinigung prüfen darum Beispiel-Einträge, die nur im einzelnen Test in der Liste stehen.
+// DEKLARIERTE ÄNDERUNG (25.12.2026, §6.3): Mit RV-06, RV-33, RV-40 und RV-44 (Mietrecht, Kündigung) war die Liste
+// leer; seit 26.12.2026 steht dort die Lohnfortzahlung (RV-282, RV-284, RV-285). Anzeige und Vereinigung prüfen darum Beispiel-Einträge, die nur im einzelnen Test in der Liste stehen.
 const LISTE = BEKANNTE_FEHLER as Record<string, readonly BekannterFehler[]>;
 const beispiel = (eintraege: Record<string, readonly BekannterFehler[]>) => { Object.assign(LISTE, eintraege); };
 afterEach(() => { for (const w of Object.keys(LISTE)) if (!WERKZEUGE.includes(w)) delete LISTE[w]; });
@@ -110,6 +110,18 @@ describe('WARNHINWEIS · Anzeige', () => {
     expect(block(['prozesskosten'])).not.toContain(BEKANNTER_FEHLER_TITEL);
   });
 
+  it.each([
+    ['RV-282', ['nur der Franken-Betrag', '4200 statt 28 200', '12 000 statt 2000']],
+    ['RV-285', ['Nur bei Teil-Arbeitsunfähigkeit', '6000 bei Lohnausfall 4800', '12 000 bei 14 400']],
+    ['RV-284', ['Nur bei Unfall', '80 % des Lohns für die 2 Karenztage']],
+  ])('Lohnfortzahlung: %s steht mit den Zahlen der Fehlerbestand-Zeile am Ergebnis', (fb, teile) => {
+    const html = block(['lohnfortzahlung']);
+    const zeile = BEREICH_5.split('\n').find((z) => z.startsWith(`| ${fb} |`))!;
+    expect(html).toContain(`(${fb})`);
+    for (const t of teile) expect(html).toContain(t);
+    for (const t of teile.slice(1)) expect(zeile).toContain(t);
+  });
+
   it('ohne Rahmen und bei Werkzeug ohne Eintrag: kein Hinweis', () => {
     expect(block([])).not.toContain(BEKANNTER_FEHLER_TITEL);
     for (const w of ['verzugszins', 'verjaehrung']) expect(block([w])).not.toContain(BEKANNTER_FEHLER_TITEL);
@@ -179,5 +191,14 @@ describe('WARNHINWEIS · PDF', () => {
     expect(mit.blocks[1]).toMatchObject({ art: 'hinweisbox', ton: 'warn' });
     expect(modelText(mit)).toContain('(RV-19)');
     expect(mit.blocks.length).toBe(ohne.blocks.length + 2);
+  });
+
+  it('Lohnfortzahlung: PDF und Kopie nennen alle drei Einträge', () => {
+    const fehler = bekannteFehlerFuer(['lohnfortzahlung']);
+    const pdf = modelText(buildPdfModel({ ...cfg, bekannteFehler: { titel: BEKANNTER_FEHLER_TITEL, eintraege: fehler.map(bekannterFehlerZeile) } }, jetzt));
+    for (const fb of ['RV-282', 'RV-284', 'RV-285']) {
+      expect(pdf).toContain(`(${fb})`);
+      expect(bekannteFehlerTextblock(fehler).join()).toContain(`(${fb})`);
+    }
   });
 });

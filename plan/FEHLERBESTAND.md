@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 72 | 37 | 0 | 109 |
+| 5 Rechner und Vorlagen | 72 | 39 | 0 | 111 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **216** | **132** | **37** | **385** |
+| **gesamt** | **216** | **134** | **37** | **387** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -228,7 +228,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (109 Zeilen)
+## 5 · Rechner und Vorlagen (111 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -327,19 +327,21 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-265 | N | Katalogtext Prozesskosten nennt nur den «erstinstanzlichen Zivilprozess»; der Rechner rechnet auch Rechtsmittel, Bundesgericht und Instanzenzug | startseiteKartenBetraegeWerkzeuge.ts:82 | ja | – | Bau #1487, Session 25.12.2026 |
 | RV-266 | R | Vorlagen mit offenen R-Fehlern (RV-06, RV-30, RV-31, RV-47, RV-74) zeigen keinen Warnhinweis; `bekannteFehler.ts` nimmt Vorlagen ausdrücklich aus | bekannteFehler.ts, Kopf «AUSWAHL» | ja | – | Hinweis Filed 8.11.2026 |
 | RV-267 | N | ZPO-Fristenrechner ohne Vorlage für Art. 51, 148, 260, 260b, 270 Abs. 3 und 350 ZPO | zpoPresets.ts (kein Treffer) | ja | – | Hinweis Filed 13.11.2026 |
-| RV-256 | R | Vorlage «Kündigung durch Arbeitnehmer:in»: Probezeit 1.5 Monate still als 1 gerechnet; sehr grosse abweichende Frist wirft beim Zusammenstellen | kuendigungArbeitnehmer.ts (kanEngine, kanZusammenstellen); Beginn 1.1.2026, Zugang 10.2.2026: 31.03.2026; Frist 1000000000: «Invalid time value» | ja | – | Nebenfund RV-183, 25.12.2026 |
 | RV-257 | N | KTG-Checkliste nimmt unmögliche Zahlen an (Taggeld 9999 %, Karenzfrist −5 Tage) und meldet «Kriterien erfüllt»; über den Link auch Zahl statt ja/nein und Leistungsdauer 1e999 (rechnerPermalinks.ts:154) | lohnfortzahlung.ts, ktgIndikation; lohnfortzahlungEingaben.ts prüft sie nicht | ja | – | Nebenfund RV-184, 25.12.2026 |
-| RV-258 | N | KTG-Checkliste: «Alle relevanten Risiken abgedeckt» ist vorangehakt und zählt ohne Eingabe als «ja»; in «Kombiniert» unsichtbar und in der Checklisten-Zeile nicht genannt | LohnfortzahlungForm.tsx:248, lohnfortzahlungEingaben.ts:86 | ja | – | GP #1500 25.12.2026 |
-| RV-259 | R | Vorlage «Kündigung durch Arbeitgeber:in»: vereinbarte Probezeit 0 oder geleertes Feld rechnet als 1 Monat (7 Tage Frist); der Schritt meldet «1–3 Monate», der Export ist nicht gesperrt | kuendigungArbeitgeber.ts:84, :131; Beginn 1.1.2026, Zugang 20.1.2026, Probezeit 0: 27.01.2026 | ja | – | GP #1500 25.12.2026 |
 | RV-268 | N | PDF des Reiters Lohnfortzahlung druckt «Kriterien erfüllt», führt unter den Eingaben aber nur «KTG gleichwertig: Ja», nicht die Checklisten-Werte | LohnfortzahlungForm.tsx:93-103 | ja (aus dem Code gelesen) | – | GP #1500 25.12.2026 |
 | RV-272 | R | Instanzenzug «eine kantonale Instanz», ordentliches Verfahren: SG, AR, AI mit Gebühr der unteren Instanz (SG 500–6000 statt 800–8000, Art. 10 Ziff. 221 GKV; Handelsgericht 1000–15 000) und ohne Honorarzuschlag von 20 % (SG Art. 15 HonO, AI Art. 12 AnwHV); nur allgemeiner Satz «eigenen Tarif» | src/lib/prozesskosten.ts (einzigeInstanzBefund); verwandt RV-260 | ja | – | Bau RV-271, 25.12.2026 |
+| RV-277 | N | PDF-Eingaben unvollständig: «Kombiniert» ohne Probezeit, «Kündigung» ohne nicht bezogene Tage nach Art. 329g OR | KombinierteAnsicht.tsx, KuendigungSperrForm.tsx (`eingaben`) | ja | – | Nebenfund RV-243, 25.12.2026 |
+| RV-282 | R | Lohnfortzahlung mit Monatslohn: Das Geldminimum nennt nur den ersten Kredit, auch wenn mehrere Dienstjahre zahlen (BS, 6000, Eintritt 1.1.2020, krank 1.12.2020–31.12.2022: 4200 statt 28 200), und bei früher beendeter Verhinderung das ganze Budget statt den Lohn der bezahlten Tage (Eintritt 1.1.2024, krank 1.6.–10.6.2025: 12 000 statt 2000); bei Unfall oder Dienst der volle Lohn über die ganze Skala-Dauer, obwohl das Ergebnis höchstens die Karenztage bzw. die Differenz zu 80 % nennt (Art. 324b OR; Eintritt 1.1.2020, Unfall 1.6.–30.9.2025: 18 000) | lohnfortzahlung.ts, Schritt 7; ebenso das ganze Budget bei schon bezogenen Tagen und bei früherem Ende des Arbeitsverhältnisses | ja | – | Nebenfund RV-278; zwei Behebungsversuche in #1503 verworfen (Gegenprüfung 26.12.2026) |
+| RV-283 | N | Lohnfortzahlung ohne Ende der Verhinderung: Endet der Kredit vor dem Jahrestag, steht der neue Anspruch bei Fortdauer nur unter «Annahmen» (zugeklappt), in der Kopie gar nicht | lohnfortzahlung.ts, Schritt 6b; ErgebnisAnzeige.tsx, `ergebnisAlsText` | ja | – | Nebenfund RV-281, 25.12.2026 |
+| RV-284 | R | Lohnfortzahlung, «Kein Anspruch» bzw. «Kein … Anspruch mehr» bei Unfall, Dienst oder Schwangerschaft: Im selben Ergebnissatz steht eine Zahlungspflicht («Arbeitgeber trägt 80 % des Lohns für die 2 Karenztage», «schuldet er die Differenz zu 80 %», «Lohnfortzahlung im gleichen Umfang»), obwohl das Arbeitsverhältnis vor Beginn der Verhinderung endete | lohnfortzahlung.ts, `koordHinweis` im Ergebnis-Text; Eintritt 1.1.2020, Unfall ab 1.6.2025, Vertragsende 15.5.2025, BS | ja | – | Gegenprüfung #1503, 26.12.2026 |
+| RV-285 | R | Lohnfortzahlung bei Teil-Arbeitsunfähigkeit: Die gestreckte Skala-Dauer wird ohne Hinweis auf ganze Monate oder Wochen gerundet; letzter bezahlter Tag und Geldminimum passen nicht zusammen (kürzere Dauer: weniger Tage bezahlt als das Budget; längere: mehr) | `skaliereSkalaDauer`, datumsUtils.ts; BE 2. DJ 80 %: 1 ÷ 0,8 = 1 Monat, gezeigt 6000 bei Lohnausfall 4800; BS 3. DJ 80 %: 2 ÷ 0,8 = 3 Monate, gezeigt 12 000 bei 14 400 | ja | – | Bau und Gegenprüfung #1503, 26.12.2026 |
+| RV-286 | R | Der Absatz «Für die Rechtsschrift» trägt den Hinweis «Bekannter Fehler» nicht, weder sichtbar noch im kopierten Text; bei der Lohnfortzahlung enthält er die von RV-285 und RV-284 betroffenen Sätze | BegruendungSlot.tsx, BegruendungAbsatz.tsx (alle Werkzeuge mit Absatz) | ja | – | Bau und Gegenprüfung #1503, 26.12.2026 |
+| RV-287 | N | SchKG-Rechner, Hinweis Arrestprosekution: Stillstand während des Einspracheverfahrens mit «Art. 278 Abs. 5» zitiert statt Art. 279 Abs. 5 Ziff. 1 SchKG | schkgPresets.ts, `arrestprosekution` | ja | – | Nebenfund 25.12.2026 |
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | RV-215 | N | Rechtsmittel gegen Endentscheide: Ab 10 000 oder ohne Vermögensinteresse steht nur die Berufung offen (Art. 308, 309 ZPO), darunter nur die Beschwerde; der gemeinsame Rahmen enthält beide und ist zu weit, im Vermerk offengelegt | NW 3 Mio: 300–70 000 statt 40 000–70 000; auch BS, BL, OW, SZ, GR, BE, SG, VS | ja | – | Bau PR B, 25.12.2026 |
 | RV-217 | N | Handelsgericht: Die Verfahrensart ist ausgeblendet; summarische Entscheide der Präsidentin oder des Präsidenten (SG 300–3000, Art. 10 Ziff. 312 GKV) nennt nur der Tarifhinweis | prozesskosten.ts; SG 1 Mio: 1000–90 000 | ja | – | Gegenprüfung #1495, 25.12.2026 |
 | RV-240 | R | Sperrfristen: Schliesst ein «Rückfall» lückenlos an, nennt der Hinweis die kürzere Sperrfrist als offene Lesart; für andauernde Krankheit ist die längere entschieden (BGE 133 III 517 E. 3.3). Ergebnis richtig | sperrfristen.ts; Eintritt 1.1.2024, krank 3.9.2024–1.1.2025 und 2.–11.1.2025, Zugang 11.1.2025 | ja | – | Gegenprüfung #1476, 25.12.2026 |
-| RV-241 | R | Sperrfristen, offene Zählweise: Beim Rückfall nach einer Krankheit ganz in der Probezeit zählt der erste Tag mit, beim Ersteintritt nicht (Art. 77 OR); Sperrfrist einen Tag kürzer | sperrfristen.ts; Eintritt 22.5.2020, krank 8.6.2020–21.4.2022 und ab 21.5.2022: frei ab 19. statt 20.8.2022 | ja | – | Gegenprüfung #1476, 25.12.2026 |
 | RV-242 | N | Sperrfristen: Verweist ein Rückfall ungültig und zeigt ein früherer Eintrag auf ihn, entfällt die Meldung «Bitte die Angabe prüfen»; Datum richtig | sperrfristen.ts, `zeitlicheFolge` | ja | – | Gegenprüfung #1476, 25.12.2026 |
-| RV-243 | R | Eintritt 29.2.: Am 28.2. rechnet die Kündigungsfrist noch im alten, die Sperrfrist im neuen Dienstjahr; Frist ein oder zwei Monate, welche Zählung gilt, ist offen | datumsUtils.ts, `berechneDienstjahr`; Eintritt 29.2.2020, Zugang 28.2.2021 | ja | – | Gegenprüfung #1476, 25.12.2026 |
 | N10-01 | N | Nachtrag 10.10.: ZpoFristenForm.tsx:386 Zustellfiktion-Throw ungefangen (praktisch unerreichbar); property-invarianten-2026-08-15.md «nie Samstag» gilt nur noch für gesetzliche Fristen (Dokument nachtragen); Fristengesetz SR 173.110.3 Wortlaut nicht amtlich nachgeprüft (RL-24-Nebenfund 24.9.) | ZpoFristenForm.tsx:386 | ja (laut Posten) | – | 2026-09-25-property-invarianten-nie-samstag-nur-gesetzliche-fristen-zpo |
 
 ## 6 · Oberfläche (84 Zeilen)

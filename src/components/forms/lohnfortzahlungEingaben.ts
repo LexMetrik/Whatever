@@ -33,10 +33,8 @@ export function rechneLohnfortzahlung(f: LohnfortzahlungInput) {
   const sichtbar: LohnfortzahlungInput = f.ktgGleichwertigVorhanden ? f : { ...f, ktgKriterien: undefined };
   const fehler = validiere(f);
   let ergebnis: ReturnType<typeof berechneLohnfortzahlung> | null = null;
-  // «Alle Risiken abgedeckt» steht ohne Eingabe angehakt da; gerechnet wird, was dasteht.
-  const ktgKriterien = sichtbar.ktgKriterien && { alleRisikenAbgedeckt: true, ...sichtbar.ktgKriterien };
   if (fehler.length === 0) {
-    try { ergebnis = berechneLohnfortzahlung({ ...sichtbar, ktgKriterien }); } catch { fehler.push(`Lohnfortzahlung: ${NICHT_BERECHENBAR}`); }
+    try { ergebnis = berechneLohnfortzahlung(sichtbar); } catch { fehler.push(`Lohnfortzahlung: ${NICHT_BERECHENBAR}`); }
   }
   return { sichtbar, fehler, ergebnis };
 }
@@ -44,14 +42,16 @@ export function rechneLohnfortzahlung(f: LohnfortzahlungInput) {
 // RL-25b (rechtslogik-rest-01/-05): Kalender-Beschriftung. Nach Karenzfrist
 // beginnt der Zeitraum nicht mit der Verhinderung; bei Unfall/Dienst ist er
 // nur die «beschränkte Zeit» einer Differenzpflicht (Art. 324b Abs. 2 OR).
-export function kalenderLabels(nachKarenz: boolean, grund: Verhinderungsgrund | undefined) {
+// Das Band reicht vom Beginn bis zum letzten bezahlten Tag; liegen Tage ohne Lohn dazwischen, sagt es die Legende (RV-278).
+export function kalenderLabels(nachKarenz: boolean, grund: Verhinderungsgrund | undefined, mitUnterbruch = false) {
   const beginn = nachKarenz ? 'Beginn des Anspruchs (nach Karenzfrist)' : 'Beginn der Verhinderung';
   const differenz = grund === 'unfall' || grund === 'dienst';
   return {
     ereignis: beginn,
     aquo: beginn,
     adquem: differenz ? 'Ende der beschränkten Zeit' : 'Letzter bezahlter Tag',
-    band: differenz ? 'beschränkte Zeit (Differenz zu 80 %, Art. 324b Abs. 2 OR)' : 'bezahlter Zeitraum',
+    band: (differenz ? 'beschränkte Zeit (Differenz zu 80 %, Art. 324b Abs. 2 OR)' : 'bezahlter Zeitraum') +
+      (mitUnterbruch ? ', mit Unterbruch: nicht jeder Tag ist bezahlt, Kredite siehe Ergebnis' : ''),
   };
 }
 
@@ -83,7 +83,7 @@ function ktgAngaben({ ktgGleichwertigVorhanden, ktgKriterien: k }: Lohnfortzahlu
     k.karenzTage != null ? `Karenzfrist ${k.karenzTage} Tage` : '',
     k.praemienAnteilArbeitgeberProzent != null ? `Prämienanteil Arbeitgeber ${k.praemienAnteilArbeitgeberProzent} %` : '',
     k.schriftlichVereinbart != null ? `schriftlich vereinbart: ${k.schriftlichVereinbart ? 'ja' : 'nein'}` : '',
-    k.alleRisikenAbgedeckt === false ? 'nicht alle Risiken abgedeckt' : '',
+    k.alleRisikenAbgedeckt != null ? `alle Risiken abgedeckt: ${k.alleRisikenAbgedeckt ? 'ja' : 'nein'}` : '',
   ].filter(Boolean);
   return [`KTG gleichwertig (Checkliste: ${teile.join(', ') || 'ohne Angaben'})`];
 }
