@@ -16,6 +16,8 @@ const SH = [
 type Optionen = {
   /** Neueste geltende Konsolidierung je ELI (Default: das gepinnte Datum). */
   geltend?: Record<string, string>;
+  /** ELIs, deren `geltend`-Fassung Fedlex (noch) nicht als HTML liefert (Default: HTML liegt vor). */
+  ohneHtml?: string[];
   /** Kanonisches html-N je ELI (Default: das gepinnte n). */
   kanonischN?: Record<string, number>;
   /** inForceStatus-Code je ELI, ohne Enddatum (Default: keiner). */
@@ -51,11 +53,16 @@ function stub(o: Optionen): typeof fetch {
     if (s === 'html') return new Response('<html>Fehler</html>', { headers: { 'content-type': 'text/html' } });
     const q = decodeURIComponent(String(init?.body ?? '').replace(/^query=/, ''));
     const elis = [...q.matchAll(/<https:\/\/fedlex\.data\.admin\.ch\/eli\/([^>]+)>/g)].map((m) => m[1]);
-    const bindings = elis.map((eli) => {
+    const bindings = elis.flatMap((eli) => {
       const p = PINS[eli];
       const abstract = { value: `https://fedlex.data.admin.ch/eli/${eli}` };
       if (q.includes('isExemplifiedBy')) {
-        return p ? { abstract, date: { value: iso(p.kons) }, file: { value: datei(eli, p.kons, o.kanonischN?.[eli] ?? p.n) } } : null;
+        if (!p) return [];
+        const neu = o.geltend?.[eli];
+        return [
+          { abstract, date: { value: iso(p.kons) }, file: { value: datei(eli, p.kons, o.kanonischN?.[eli] ?? p.n) } },
+          ...(neu && !o.ohneHtml?.includes(eli) ? [{ abstract, date: { value: neu }, file: { value: datei(eli, neu.replace(/-/g, ''), 1) } }] : []),
+        ];
       }
       const code = o.status?.[eli];
       return {
@@ -63,7 +70,7 @@ function stub(o: Optionen): typeof fetch {
         date: { value: o.geltend?.[eli] ?? (p ? iso(p.kons) : '2000-01-01') },
         ...(code ? { status: { value: `https://fedlex.data.admin.ch/vocabulary/enforcement-status/${code}` } } : {}),
       };
-    }).filter(Boolean);
+    });
     return new Response(JSON.stringify({ results: { bindings } }), {
       headers: { 'content-type': 'application/sparql-results+json' },
     });
@@ -107,6 +114,25 @@ describe('check:fedlex-versionen — Exit-Vorrang Drift vor Netz (Befund 1)', ()
 
   it('alles aktuell ⇒ Exit 0', async () => {
     expect(await lauf({})).toBe(0);
+  });
+
+  // 26.12.2026: Fassung gilt, Fedlex liefert sie aber noch nicht als HTML ⇒ eigener Zustand.
+  const ZGB = 'cc/24/233_245_233';
+  it('überholt MIT HTML ⇒ ÜBERHOLT, Exit 1; dieselbe Lage OHNE HTML ⇒ gemeldet, Exit 0', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    log.mockClear();
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01' } })).toBe(1);
+    expect(log.mock.calls.flat().join('\n')).toMatch(/^ÜBERHOLT +zgb: /m);
+    log.mockClear();
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01' }, ohneHtml: [ZGB] })).toBe(0);
+    const text = log.mock.calls.flat().join('\n');
+    expect(text).toMatch(/^OHNE HTML +zgb: gepinnt 2026-07-01, Fedlex führt 2026-10-01 als geltend/m);
+    expect(text).toContain('1 Pin(s) OHNE HTML');
+    expect(text).not.toContain('Alle Pins aktuell');
+  });
+
+  it('ohne HTML verdeckt keinen anderen Befund: zweiter Pin überholt mit HTML ⇒ Exit 1', async () => {
+    expect(await lauf({ geltend: { [ZGB]: '2026-10-01', 'cc/27/317_321_377': '2026-10-10' }, ohneHtml: [ZGB] })).toBe(1);
   });
 
   // Alle Pins (auch pdf-embed) sind beliefert: PRÜFEN ist der EINZIGE Rot-Befund des Laufs.

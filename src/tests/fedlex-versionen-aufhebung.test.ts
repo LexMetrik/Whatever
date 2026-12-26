@@ -89,6 +89,23 @@ describe('bewerte — anerkannte Aufhebung (§8: OK statt Dauer-Rot)', () => {
   });
 });
 
+describe('bewerte — OHNE HTML ist eng definiert (§6.7)', () => {
+  const pin = { name: 'vzae', eli: 'cc/2007/759', kons: '2026-10-01' };
+  const daten = ['2026-10-01', '2027-01-01', '2027-01-15'];
+  const art = (html: string[], noLonger: string | null = null) =>
+    bewerte(pin, daten, noLonger, '2027-01-18', undefined, html.map((kons) => ({ kons, file: 'x' }))).art;
+  it('nur wenn KEINE neuere geltende Fassung HTML hat', () => {
+    expect(art(['2026-10-01'])).toBe('OHNE HTML');
+    expect(art(['2026-10-01', '2027-06-01'])).toBe('OHNE HTML'); // künftige Fassung zählt nicht
+    expect(art(['2026-10-01', '2027-01-15'])).toBe('ÜBERHOLT');
+    expect(art(['2026-10-01', '2027-01-01'])).toBe('ÜBERHOLT'); // Zwischenfassung wäre hebbar
+  });
+  it('kein HTML-Beleg zum Erlass ⇒ ÜBERHOLT; aufgehoben ⇒ AUFGEHOBEN', () => {
+    expect(art([])).toBe('ÜBERHOLT');
+    expect(art(['2026-10-01'], '2027-01-01')).toBe('AUFGEHOBEN');
+  });
+});
+
 describe('bewerte — bestehende Grün-Semantik unverändert (byte-genau)', () => {
   it('OK: geltend, kein Aufhebungsdatum ⇒ exakter Alt-Wortlaut', () => {
     const v = bewerte(pin(), ['2020-01-01'], null, HEUTE);

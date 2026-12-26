@@ -41,6 +41,9 @@
 //          pinnen bzw. Snapshot entfernen/ersetzen oder aufhebungen.ts
 //          nachführen, Anker/Wortlaute neu verifizieren (§7), Quellen-Register
 //          nachführen.
+//          Eigener Zustand OHNE HTML (nicht rot, 26.12.2026): neuere geltende Konsolidierung,
+//          aber KEINE davon als HTML ausgeliefert — neu pinnen ist dann unmöglich. Gemeldet
+//          über Handschritt-Zettel + Verfallsregister; sobald HTML vorliegt, wieder ÜBERHOLT.
 // Exit 0 → alle Pins aktuell; künftige Fassungen/Aufhebungen nur als HINWEIS;
 //          anerkannte Aufhebungen als ehrliches OK «bewusst historisch».
 // Exit 2 → Endpoint/Netz-Fehler (keine Aussage möglich) — NUR wenn kein Rot-Befund vorliegt:
@@ -61,7 +64,7 @@
 // SSoT §5: die Pin-Liste wird aus scripts/fedlex-cache.sh geparst — die
 // Parse-Logik liegt einmal in scripts/fedlex-pins.ts (auch vom Gegenprüfungs-Tor genutzt).
 import { lesePins, lesePinsVoll, type Pin } from './fedlex-pins';
-import { loeseHtmlManifeste } from './fedlex-manifest';
+import { loeseHtmlManifeste, ohneHtml, type HtmlStand, type ManifestBefund } from './fedlex-manifest';
 import { PDF_EMBED_QUELLEN } from '../src/lib/normtext/pdf-embed.ts';
 import { anerkannteAufhebungNachEli } from '../src/lib/normtext/aufhebungen.ts';
 import { istWiederholbarerStatus } from './normtext/netz-retry';
@@ -221,6 +224,7 @@ SELECT ?abstract ?date ?noLonger ?status ?endApp WHERE {
 export type Verdikt =
   | { art: 'OK'; text: string }
   | { art: 'ÜBERHOLT'; text: string }
+  | { art: 'OHNE HTML'; text: string }
   | { art: 'HINWEIS'; text: string }
   | { art: 'AUFGEHOBEN'; text: string }
   | { art: 'AUFHEBUNG'; text: string }
@@ -254,6 +258,8 @@ export function bewerte(
   noLonger: string | null,
   heute: string,
   amtlich?: AmtlichStatus,
+  /** html-Stände des Erlasses; fehlen sie (pdf-embed, Abruf gescheitert), bleibt ÜBERHOLT rot. */
+  html: readonly HtmlStand[] = [],
 ): Verdikt {
   if (!daten || daten.length === 0) {
     // Kein Treffer kann auch heissen: ELI-Schreibweise weicht ab → laut melden.
@@ -329,6 +335,12 @@ export function bewerte(
   const kuenftig = daten.filter((d) => d > heute);
   const neuesteGeltende = geltend[geltend.length - 1] ?? '(keine)';
 
+  if (neuesteGeltende > pin.kons && ohneHtml(html, pin.kons, heute)) {
+    return {
+      art: 'OHNE HTML',
+      text: `OHNE HTML  ${pin.name}: gepinnt ${pin.kons}, Fedlex führt ${neuesteGeltende} als geltend, liefert sie aber noch nicht als HTML → neu pinnen, sobald sie vorliegt${vermerk}`,
+    };
+  }
   if (neuesteGeltende > pin.kons) {
     return {
       art: 'ÜBERHOLT',
@@ -398,14 +410,28 @@ async function lauf(opt: LaufOptionen = {}): Promise<number> {
   let aufgehoben = 0;
   let zuPruefen = 0;
   let aufhebungAngekuendigt = 0;
-  let ohneAussage = 0; // Netzfehler NACH der Datums-Prüfung (Kanonik-Teil)
+  let ohneHtmlFassung = 0;
+  let ohneAussage = 0; // Netzfehler im Kanonik-Teil
+
+  // html-Manifestationen VOR der Datums-Prüfung holen: sie trennen ÜBERHOLT von OHNE HTML.
+  // Scheitert der Abruf, bleibt jeder überholte Pin ÜBERHOLT (rot vor «keine Aussage»).
+  const vollPins = lesePinsVoll(opt.shText);
+  let manifeste: Map<string, ManifestBefund> | null = null;
+  try {
+    manifeste = await loeseHtmlManifeste(vollPins, f);
+  } catch (e) {
+    if (!(e instanceof NetzFehler)) throw e;
+    console.error(`FEHLER: Kanonik-Auflösung nicht möglich (${e.message}) — Kanonik-Arbiter ohne Aussage.`);
+    ohneAussage++;
+  }
 
   console.log(`Fedlex-Versions-Monitoring: ${pins.length} gepinnte Gesetze (${cachePins.length} cache.sh + ${pins.length - cachePins.length} pdf-embed; heute: ${heute})\n`);
   for (const pin of pins) {
     const befund = konsolidierungen.get(pin.eli);
-    const v = bewerte(pin, befund?.daten, befund?.noLonger ?? null, heute, befund ? { status: befund.status, endApp: befund.endApp } : undefined);
+    const v = bewerte(pin, befund?.daten, befund?.noLonger ?? null, heute, befund ? { status: befund.status, endApp: befund.endApp } : undefined, manifeste?.get(pin.name)?.html);
     console.log(v.text);
     if (v.art === 'FEHLER' || v.art === 'ÜBERHOLT') ueberholt++;
+    else if (v.art === 'OHNE HTML') ohneHtmlFassung++;
     else if (v.art === 'AUFGEHOBEN') aufgehoben++;
     else if (v.art === 'PRÜFEN') zuPruefen++;
     else if (v.art === 'AUFHEBUNG') aufhebungAngekuendigt++;
@@ -420,18 +446,9 @@ async function lauf(opt: LaufOptionen = {}): Promise<number> {
   // isExemplifiedBy auflösen und gegen das gepinnte n prüfen. Fedlex re-issued
   // dieselbe Konsolidierung (Fussnoten/Soft-Hyphen), das -N inkrementiert → ein
   // Pin unter der neuesten Revision ist die einzige treue Fassung (§7).
-  const vollPins = lesePinsVoll(opt.shText);
   const textvergleich = opt.textvergleich ?? false;
   let unkanonisch = 0;
   let nurMarkup = 0;
-  let manifeste: Awaited<ReturnType<typeof loeseHtmlManifeste>> | null = null;
-  try {
-    manifeste = await loeseHtmlManifeste(vollPins, f);
-  } catch (e) {
-    if (!(e instanceof NetzFehler)) throw e;
-    console.error(`FEHLER: Kanonik-Auflösung nicht möglich (${e.message}) — Kanonik-Arbiter ohne Aussage.`);
-    ohneAussage++;
-  }
   if (manifeste) {
     console.log('\n── Kanonik-Arbiter (html-N vs. isExemplifiedBy) ──');
     for (const p of vollPins) {
@@ -475,16 +492,20 @@ async function lauf(opt: LaufOptionen = {}): Promise<number> {
   if (ohneAussage > 0) {
     console.log(`${ohneAussage} Kanonik-Prüfung(en) ohne Aussage (Quelle nicht erreichbar)${rot ? ' — echter Befund hat Vorrang, Exit 1.' : ' — Exit 2.'}`);
   }
+  if (ohneHtmlFassung > 0) {
+    console.log(`${ohneHtmlFassung} Pin(s) OHNE HTML — Fedlex führt eine neuere geltende Fassung, liefert sie aber noch nicht als HTML; unser Text ist dort NICHT der geltende Stand (Zettel «Fedlex-Re-Pin Handschritt», Verfallsregister).`);
+  }
   const exit = verbindeExits([rot ? 1 : 0, ohneAussage > 0 ? 2 : 0]);
   if (exit !== 0) return exit;
   // G-AUFH: künftige Ganz-Aufhebung(en) sind eine Vorwarnung, blockieren nicht.
   if (aufhebungAngekuendigt > 0) {
     console.log(`${aufhebungAngekuendigt} Gesetz(e) mit ANGEKÜNDIGTER Ganz-Aufhebung — Ablösung/Entfernung im Verfallsregister/Gesetzgebungs-Monitoring einplanen.`);
   }
+  const aktuell = ohneHtmlFassung > 0 ? 'Übrige Pins aktuell' : 'Alle Pins aktuell';
   if (angekuendigt > 0) {
-    console.log(`Alle Pins aktuell. ${angekuendigt} Gesetz(e) mit ANGEKÜNDIGTEN künftigen Fassungen — Inkrafttreten im Verfallsregister/Gesetzgebungs-Monitoring einplanen.`);
+    console.log(`${aktuell}. ${angekuendigt} Gesetz(e) mit ANGEKÜNDIGTEN künftigen Fassungen — Inkrafttreten im Verfallsregister/Gesetzgebungs-Monitoring einplanen.`);
   } else {
-    console.log('Alle Pins aktuell, keine künftigen Fassungen angekündigt.');
+    console.log(`${aktuell}, keine künftigen Fassungen angekündigt.`);
   }
   return 0;
 }

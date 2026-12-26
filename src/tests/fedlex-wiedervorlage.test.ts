@@ -299,6 +299,28 @@ describe('AUTO-Block ist Verfall-grammatik-konform', () => {
   });
 });
 
+describe('Fassung ohne HTML (26.12.2026): sichtbar im Register statt verschwunden', () => {
+  const erlasse = [
+    erlass({ key: 'VEV', sr: '142.204', kuerzel: 'VEV', quelleUrl: 'https://www.fedlex.admin.ch/eli/cc/2018/493/de', fassungsToken: '20261001' }),
+    erlass({ key: 'MEPV', sr: '812.213', kuerzel: 'MepV', quelleUrl: 'https://www.fedlex.admin.ch/eli/cc/2020/552/de', fassungsToken: '20260701' }),
+  ];
+  const f = fakeFetch([{ eli: 'cc/2018/493', date: '2027-01-15' }, { eli: 'cc/2020/552', date: '2027-01-15' }]);
+  const stand = (kons: string) => ({ kons, file: 'x' });
+
+  it('Zeile mit Vermerk und Termin + 7 Tage; mit vorliegendem HTML keine Zeile', async () => {
+    const r = await erhebe(erlasse, '2027-01-18', f, new Map(), new Map([
+      ['cc/2018/493', [stand('2026-10-01')]],
+      ['cc/2020/552', [stand('2026-07-01'), stand('2027-01-15')]],
+    ]));
+    expect(r.ohneHtml.map((o) => o.key)).toEqual(['VEV']);
+    expect(r.currency.VEV).toBeUndefined(); // kein geprüft-Chip (§8)
+    const { termine } = sammleTermine(baueAutoBlock(r.wiedervorlage, '2027-01-18', [], r.ohneHtml));
+    expect(termine).toHaveLength(1);
+    expect(termine[0]).toMatchObject({ label: 'Fassung ohne HTML: VEV (SR 142.204)', datum: '2027-01-25' });
+    expect(termine[0].wert).toContain('Fedlex führt die Fassung 15.1.2027 als geltend, liefert sie aber noch nicht als HTML (geprüft 18.1.2027)');
+  });
+});
+
 describe('schreibeVerfallMd idempotent', () => {
   const md = 'Kopf\n\n## Konventionen\n1. x\n';
   it('fügt vor «## Konventionen» ein und ersetzt beim zweiten Lauf (nie appenden)', () => {
