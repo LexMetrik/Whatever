@@ -1,6 +1,6 @@
 import { useState, type MouseEvent } from 'react';
 import type { EntscheidAbschnitt, EntscheidBlock } from '../../lib/rechtsprechung/typen';
-import { ABSCHNITT_TITEL, abschnittAnker, segmente, gruppiereErwaegungen, GLIEDERUNG_UNGEPRUEFT, type Gliederungslage } from '../../lib/rechtsprechung/abschnitte';
+import { abschnittTitel, abschnittAnker, segmente, gruppiereErwaegungen, GLIEDERUNG_HINWEIS, type Gliederungslage } from '../../lib/rechtsprechung/abschnitte';
 import { NormText } from '../NormText';
 import { zitatMitAusweis, heuteIso } from '../../lib/format';
 import { QuellLink } from '../ui/QuellLink';
@@ -88,7 +88,7 @@ export function EntscheidBody({ abschnitte, zitierung, bgeReferenz, quarantaene,
   amtlicheUrl?: string;
 }) {
   // «E. n» ist nur dann eine zitierbare Fundstelle, wenn die Nummer belegt ist (§8).
-  const zitierbar = gliederung !== 'ungeprueft';
+  const zitierbar = gliederung === null || gliederung === 'am-volltext-geprueft';
   // Kopier-Bestätigung für Screenreader (aria-live): zählt mit hoch, damit auch das
   // wiederholte Kopieren derselben Fundstelle erneut angekündigt wird.
   const [kopiert, setKopiert] = useState<{ text: string; n: number }>({ text: '', n: 0 });
@@ -179,10 +179,14 @@ export function EntscheidBody({ abschnitte, zitierung, bgeReferenz, quarantaene,
 
   function Dispositiv({ bloecke }: { bloecke: EntscheidBlock[] }) {
     const nummeriert = bloecke.filter((b) => b.marke);
-    const schluss = bloecke.filter((b) => !b.marke);
+    // Die Spruchformel steht vor der ersten Ziffer, Unterschriften und Belehrung danach.
+    const erste = bloecke.findIndex((b) => b.marke);
+    const formel = bloecke.slice(0, Math.max(0, erste));
+    const schluss = bloecke.slice(formel.length).filter((b) => !b.marke);
     if (!nummeriert.length) return <>{bloecke.map((b, i) => <p key={i} className={ABSATZ}><BodyText text={b.text} /></p>)}</>;
     return (
       <>
+        {formel.map((b, i) => <p key={`f${i}`} className={ABSATZ}><BodyText text={b.text} /></p>)}
         <ol className="space-y-3">
           {nummeriert.map((b, i) => (
             <li key={i} className="grid grid-cols-[1.7rem_minmax(0,1fr)] gap-x-2">
@@ -228,10 +232,10 @@ export function EntscheidBody({ abschnitte, zitierung, bgeReferenz, quarantaene,
   function Abschnitt({ a }: { a: EntscheidAbschnitt }) {
     return (
       <section id={abschnittAnker(a.typ)} className="scroll-mt-[7rem] space-y-3">
-        <h2 className="lc-overline text-brass-700">{ABSCHNITT_TITEL[a.typ]}</h2>
-        {a.typ === hinweisVor && !zitierbar && (
-          <p className="lc-notice-warn text-body-s max-w-reading-s" data-gliederung={gliederung}>
-            {GLIEDERUNG_UNGEPRUEFT}
+        <h2 className="lc-overline text-brass-700">{abschnittTitel(a)}</h2>
+        {a.typ === hinweisVor && !zitierbar && gliederung && (
+          <p className={`${gliederung === 'ungeprueft' ? 'lc-notice-warn' : 'lc-notice'} text-body-s max-w-reading-s`} data-gliederung={gliederung}>
+            {GLIEDERUNG_HINWEIS[gliederung]}
             {amtlicheUrl && <>{' '}<QuellLink href={amtlicheUrl} /></>}
           </p>
         )}

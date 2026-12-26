@@ -17,6 +17,8 @@
 //    Quellausfall und bricht nicht ab.
 import type { EntscheidSnapshot } from '../../src/lib/rechtsprechung/typen';
 import { oclAktenzeichen } from '../../src/lib/rechtsprechung/kantonale-gerichte';
+import type { NichtQuelltreu } from './adapter-entscheide';
+import { KEIN_URTEIL } from './quelltreue';
 import type { Zurueckgehalten } from './entscheid-kantonsdatum';
 export type { Zurueckgehalten };
 
@@ -78,6 +80,28 @@ export function waehleNeue(
   sortierer: (xs: EntscheidSnapshot[]) => EntscheidSnapshot[],
 ): EntscheidSnapshot[] {
   return sortierer(geholt.filter((s) => !bestandIds.has(s.id))).slice(0, n);
+}
+
+/**
+ * Ein Gericht liefert kein einziges Urteil (`gefragt` IDs; `zurueck` = ohne eigenen Urteilskopf zurückgehalten).
+ * AUSFALL, wenn nichts geholt wurde oder ein Urteil an der Quelltreue scheiterte: dann hat die Quelle womöglich ihr
+ * Format geändert, und «nichts Neues» wäre falsch (§8). Führt die Quelle nur Zusammenfassungen (SG, Normalfall) oder
+ * Auszüge der Aargauer Sammlung, ist das kein Ausfall, sondern ein Befund im Bericht — ausser die Mehrheit der IDs blieb ohne Antwort.
+ */
+export function gerichtOhneErgebnis(
+  zweig: 'kanton' | 'eidg', court: string, gefragt: number, durchgefallen: readonly NichtQuelltreu[], zurueck = 0,
+): { zeilen: string[]; ausfall: string | null } {
+  const n = durchgefallen.length;
+  const ohneAntwort = gefragt - n - zurueck;
+  if (n && durchgefallen.every((d) => KEIN_URTEIL.includes(d.grund)) && ohneAntwort <= gefragt / 2) {
+    return {
+      zeilen: [`[${zweig}] ${court}: 0 aufgenommen — ${n} von ${gefragt} sind in der Quelle kein einzelnes Urteil`,
+        `[quelltreue] ${court}: alle ${n} geholten Einträge sind in der Quelle kein einzelnes Urteil, nichts aufgenommen: ${durchgefallen.map((d) => `${d.nummer} (${d.grund})`).join(', ')}`],
+      ausfall: null,
+    };
+  }
+  const grund = n ? `AUSFALL: ${gefragt} IDs, keines aufgenommen, ${n} nicht quelltreu abbildbar` : `${gefragt} IDs, aber 0 Details geholt`;
+  return { zeilen: [`[${zweig}] ${court}: übersprungen — ${grund}`], ausfall: `${court} (${n ? grund : '0 Details'})` };
 }
 
 /** Bestand + neue Zweige zusammenführen; Bestand gewinnt jede id-Kollision. */

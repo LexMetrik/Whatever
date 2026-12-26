@@ -78,6 +78,7 @@ describe('ersetzeKonflatiertenAuszug', () => {
     regeste: { text: 'Sperrung von Vermögenswerten (Art. 4 SRVG); Anspruch auf vorgängige Anhörung (Art. 29 Abs. 2 BV; Art. 30 VwVG).', quelle: 'opencaselaw' },
     regesteAmtlich: true,
     abschnitte: [{ typ: 'erwaegung', bloecke: [{ marke: null, text: bodyText }] }],
+    gliederung: 'am-volltext-geprueft',
     dispositivOrders: ['fremd'], zitierteNormen: ['Art. 25 Abs. 3 EIMP'], normKeys: ['IRSG'],
     zitierteEntscheide: ['BGE 152 I 20'], bestand: 'snapshot', kuratierung: 'maschinell', quelle: 'opencaselaw',
     quelleUrl: 'https://search.bger.ch/x', abgerufen: '2026-09-25', fassungsToken: 'x', sha: 'alt',
@@ -98,6 +99,7 @@ describe('ersetzeKonflatiertenAuszug', () => {
     const r = ersetzeKonflatiertenAuszug(basis('Texte étranger BGE 152 I 20 S. 21 suite.'), clir, sprache)!;
     expect(r.abschnitte).toBe(clir);
     expect(r.sprache).toBe('de');
+    expect(r.gliederung).toBeUndefined(); // das Kennzeichen galt dem ersetzten Text
     expect(r.rubrum).toBeNull();
     expect(r.dispositivOrders).toEqual([]);
     expect(r.zitierteNormen).toEqual([]);

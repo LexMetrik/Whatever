@@ -22,11 +22,15 @@ export type Gerichtstyp =
   | 'bundespatentgericht' | 'kantonal';
 
 /**
- * Kennzeichen «die Erwägungs-Gliederung wurde beim Abruf über OpenCaseLaw gegen den Volltext
- * abgeglichen». Fehlt es bei `quelle: 'opencaselaw'` (heute überall), warnt die UI und bietet keine
- * «E. n»-Fundstellen an (§8). Maschineller Abgleich, KEINE fachliche Abnahme (§7).
+ * Ergebnis des Abgleichs «Gliederung gegen Volltext» beim Abruf über OpenCaseLaw
+ * (scripts/normtext/quelltreue.ts). Fehlt das Feld bei `quelle: 'opencaselaw'`, wurde nie
+ * abgeglichen — die UI warnt dann und bietet keine «E. n»-Fundstellen an (§8).
+ *  · am-volltext-geprueft — jede «E. n» steht im Volltext am Zeilenanfang, der Text folgt ihm lückenlos;
+ *  · ungegliedert         — die Gliederung der Quelle war falsch: Volltext ohne Marken;
+ *  · ohne-begruendung     — das Urteil erging ohne schriftliche Begründung (keine Erwägungen).
+ * Maschineller Abgleich, KEINE fachliche Abnahme (`kuratierung` bleibt davon unberührt, §7).
  */
-export type Gliederungsstand = 'am-volltext-geprueft';
+export type Gliederungsstand = 'am-volltext-geprueft' | 'ungegliedert' | 'ohne-begruendung';
 
 /** Abschnitts-Achse folgt der amtlichen Gliederung (OCL /structure). */
 export type Abschnittstyp = 'regeste' | 'sachverhalt' | 'erwaegung' | 'dispositiv';
@@ -42,6 +46,8 @@ export interface EntscheidBlock {
 
 export interface EntscheidAbschnitt {
   typ: Abschnittstyp;
+  /** Eigener Titel statt des üblichen je Typ (Text vor den Erwägungen, der kein Sachverhalt ist). */
+  titel?: string;
   /** false ⇒ Inhalt ist nur ein Auszug (z.B. Sachverhalt-Kappung); UI labelt „Auszug". */
   vollstaendig?: boolean;
   bloecke: EntscheidBlock[];

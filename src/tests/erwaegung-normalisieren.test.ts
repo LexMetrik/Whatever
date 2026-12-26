@@ -215,7 +215,9 @@ describe('Renderer-Vertrag', () => {
   });
   it('mappeEntscheidOCL strukturiert den Auszug-ab-3 BGE (Live-Import-Pfad, der grosse Hebel)', () => {
     const str = lies('ocl-structure-auszug-ab3.json') as OclStructure;
-    const det = { decision_id: 'bger_auszug_ab3', court: 'bger', canton: 'CH', language: 'de', decision_date: '2025-03-12', docket_number: '5A_999/2025', full_text: 'Sachverhalt:\n\nText.\n\nErwägungen:\n\nText.' };
+    const det = { decision_id: 'bge_auszug_ab3', court: 'bge', canton: 'CH', language: 'de', decision_date: '2025-03-12', docket_number: 'BGE 151 III 999',
+      // Sammlungsauszug (nur dort beginnt die Zählung bei consid. 3); der Volltext trägt denselben Text wie die Struktur.
+      full_text: `Erwägungen\nAus den Erwägungen:\n${(str.erwaegungen_paragraphs as OclParagraph[]).map((p) => `${p.e_number}\n${p.text ?? p.text_excerpt}`).join('\n')}` };
     const snap = mappeEntscheidOCL(det, str, '2026-06-24')!;
     const erw = snap.abschnitte.find((a) => a.typ === 'erwaegung')!;
     expect(erw.bloecke.every((b) => b.marke)).toBe(true);

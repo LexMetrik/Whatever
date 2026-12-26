@@ -136,7 +136,8 @@ EntscheidSnapshot {
   abschnitte[]    { typ:'sachverhalt'|'erwaegung'|'dispositiv', vollstaendig?, bloecke[] }
                   bloecke: { marke('E. 3.2.1'|null), tiefe?, text }   (Typen `EntscheidAbschnitt`/`EntscheidBlock`)
   auszugAbschnitte[]  amtlicher BGE-Sammlungstext (UI-Umschalter gegen abschnitte=Volltext)
-  dispositivOrders[]  OCL dispositiv_orders
+  dispositivOrders[]  Ziffern des angezeigten Dispositivs
+  gliederung      Abgleich OCL-Gliederung ↔ `full_text` bei jedem Abruf (quelltreue.ts); fehlt ⇒ UI warnt
   // Verzahnung
   zitierteNormen[]  OCL statutes[] (Roh-Drittextraktion, NICHT verifiziert)
   normKeys[]        normalisiert auf Register-key (build-time)

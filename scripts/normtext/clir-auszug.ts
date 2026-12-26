@@ -153,6 +153,7 @@ export function ersetzeKonflatiertenAuszug(
   const neu: EntscheidSnapshot = {
     ...basis,
     abschnitte: clirAuszug,
+    gliederung: undefined, // das Kennzeichen galt dem ersetzten OCL-Body
     sprache,
     rubrum: null,
     dispositivOrders: [],
@@ -163,4 +164,19 @@ export function ersetzeKonflatiertenAuszug(
   };
   neu.normKeys = normKeysVonSnapshot(neu);
   return neu;
+}
+
+/** Stuft einen BGE auf Auszug-only zurück (Body = Sammlungstext, kein azaUrteil/Volltext,
+ *  Bandjahr-Platzhalterdatum). Für die Kollisions-Quarantäne (§8): unsichere aza-Zuordnung. */
+export function aufAuszugZurueck(s: EntscheidSnapshot): void {
+  if (s.auszugAbschnitte && s.auszugAbschnitte.length) {
+    s.abschnitte = s.auszugAbschnitte;
+    s.auszugAbschnitte = undefined;
+    s.gliederung = s.gliederungAuszug;
+    s.gliederungAuszug = undefined;
+    s.sha = sha256EntscheidBloecke(s.abschnitte);
+  }
+  const band = parseInt(s.bgeReferenz ?? '', 10);
+  if (band) s.datum = `${band + 1874}-01-01`;   // Bandjahr-Platzhalter (UI: «BGE-Jahrgang»)
+  s.azaUrteil = null;
 }

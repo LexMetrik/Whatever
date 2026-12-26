@@ -37,8 +37,18 @@ export function gliederungslage(snap: Pick<EntscheidSnapshot, 'quelle' | 'gliede
   return (auszug ? snap.gliederungAuszug : snap.gliederung) ?? 'ungeprueft';
 }
 
+/** Titel eines Abschnitts: der eigene (Text vor den Erwägungen), sonst der übliche je Typ. */
+export const abschnittTitel = (a: Pick<EntscheidAbschnitt, 'typ' | 'titel'>): string => a.titel ?? ABSCHNITT_TITEL[a.typ];
+
 /** Hinweis-Wortlaut — EINE Quelle für Leser und prerenderte Seite (§5). */
 export const GLIEDERUNG_UNGEPRUEFT = 'Text maschinell übernommen und noch nicht am Volltext geprüft — Nummern, Reihenfolge und Vollständigkeit können vom amtlichen Urteil abweichen. Massgeblich ist das amtliche Urteil.';
+/** Wortlaut je Lage; null = die Gliederung ist belegt oder stammt aus der Amtsquelle. */
+export const GLIEDERUNG_HINWEIS: Record<Gliederungslage, string | null> = {
+  ungeprueft: GLIEDERUNG_UNGEPRUEFT,
+  'am-volltext-geprueft': null,
+  ungegliedert: 'Eine Gliederung nach Erwägungen fehlt: Die Nummern der Quelle stimmen nicht mit ihrem Text überein. Der Text folgt der Quelle in ihrer Reihenfolge, Seitenköpfe sind entfernt.',
+  'ohne-begruendung': 'Dieser Entscheid ist ohne schriftliche Begründung ergangen — wiedergegeben ist nur das Dispositiv.',
+};
 
 /** Anker-Id eines Abschnitts (für die Sprung-Navigation). */
 export function abschnittAnker(typ: Abschnittstyp): string {
