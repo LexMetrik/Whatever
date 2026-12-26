@@ -49,10 +49,10 @@ Gezählt am 26.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 76 | 39 | 0 | 115 |
+| 5 Rechner und Vorlagen | 77 | 39 | 0 | 116 |
 | 6 Oberfläche | 6 | 70 | 0 | 76 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 39 | 40 |
-| **gesamt** | **219** | **127** | **39** | **385** |
+| **gesamt** | **220** | **127** | **39** | **386** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -230,7 +230,7 @@ Gezählt am 26.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (115 Zeilen)
+## 5 · Rechner und Vorlagen (116 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -296,6 +296,7 @@ Gezählt am 26.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-14 | R | Dublette zu RL-58: BGE 133 III 201 amtlich prüfen (Zitat in Vorlage) | VC-03 | ja | – | 2026-09-23-q-7-vc-03-bge-133-iii-201-amtlich-pruefen-rl-58 |
 | RV-15 | R | Dublette zu RL-55: Gebühr CHF 420 gegen Ziff. 1.3 GebV-HReg prüfen | HReg-Gebühr | ja | – | 2026-09-23-q-9-vs1-05-satzbau-gebuehr-chf-420-vs-ziff-1-3-gebv-hreg-rl |
 | RV-16 | R | Vermutete Praxisänderung (R2-09) nicht belegt | R2-09 | unklar | – | 2026-09-23-r2-09-praxisaenderung-vermutet-nur-posten |
+| RV-17 | R | UR-Verbandstarif: 23 Einträge rechnen weiter, obwohl «nicht mehr rechnen» entschieden (W-14); Ort (Posten): notariat-grundbuch.ts:28-32 | UR Grundstückkauf 2625 statt 2500 | erledigt RECHTSLOGIK (#1379); bleibt als Anker von bekannte-fehler.test.tsx | – | 2026-09-23-rl-26-ur-verbandstarif-abschalten-entschieden-alle-23-eintra |
 | RV-24 | R | MWST auf Notariatsgebühren: erledigt RECHTSLOGIK (Teil 1 #1388; Teil 2 erledigt 15.10.2026 RL-33 Teil 2, #1399: Hinweis je Kanton in beiden Formularen sichtbar, Hinweistexte nach `MWST_BEHANDLUNG`); Rest-Vermerk W-16 BS/VD/JU (Tarif schweigt, Betrag nach Bundesrecht) wartet auf David, offengelegt im Hinweis | ZH AG-Gründung 500 +40.50 | ja | wartet-auf: David (BS/VD/JU) | 2026-09-23-rl-33-mwst-notariate |
 | RV-230 | R | NE: Schlichtungsstellen heissen «Tribunal régional»; OJN (RSN 161.1, Stand 1.2.2026) nennt «Tribunal d'instance». Name und Standorte amtlich prüfen; Ort: schlichtungsstellen.ts `NE_TRIBUNAUX` | OJN Art. 12 | ja | – | – |
 | RV-36 | R | Vorlagen-Offenlegung Rest: BGE-Zitat ungeprüft, Berufungsinstanz/Art. 60 BGG im Rubrum; Ort (Posten): vorlagen/testament.ts:52-91, vorlagenText.ts:9, klageVereinfacht.ts:349, klageOrdentlich.ts:199 … | testament.ts, rubrum.ts:103 | ja | – | 2026-09-23-rl-58-vorlagen-offenlegung-rest |
