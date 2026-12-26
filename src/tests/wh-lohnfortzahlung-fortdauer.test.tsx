@@ -93,10 +93,9 @@ describe('RV-280: Vorbehalt zur Skala für jedes genannte Dienstjahr', () => {
 
 describe('RV-282: Geldminimum deckt alle zahlenden Kredite', () => {
   const geld = (x: Partial<LohnfortzahlungInput>) => schritt(fall({ monatslohnBrutto: 6000, ...x }), '7');
-  it('zwei Kredite: Dezember 6000 + zwei Monate 12000 = 18000, auch im PDF', () => {
+  it('zwei Kredite: drei lückenlos bezahlte Monate = 18000, auch im PDF', () => {
     const x = { monatslohnBrutto: 6000, verhinderungEnde: '2026-06-01' };
-    expect(geld(x)).toContain('1. Kredit (2. DJ): Skala-Dauer 2 Monate ≈ 60 Tage = ~CHF 12000.00 voller Lohn, davon geschuldet 30 Tage = ~CHF 6000.00; ' +
-      '2. Kredit (3. DJ): Skala-Dauer 2 Monate ≈ 60 Tage = ~CHF 12000.00 voller Lohn. Geldminimum (primär geschuldet) zusammen: 90 Tage × CHF 200.00 = ~CHF 18000.00.');
+    expect(geld(x)).toContain('Bezahlt 01.12.2025 bis 28.02.2026: 3 Monate = 90 Tage = ~CHF 18000.00. Geldminimum (primär geschuldet) zusammen: 90 Tage × CHF 200.00 = ~CHF 18000.00.');
     expect(pdf(fall(x)).replace(/['’\s]/g, '')).toContain('90Tage×CHF200.00=~CHF18000.00');
   });
   it('drei Kredite: 4200 + 12000 + 12000 = 28200', () => {
@@ -114,5 +113,44 @@ describe('RV-282: Geldminimum deckt alle zahlenden Kredite', () => {
     const satz = 'Geldminimum (primär geschuldet): Skala-Dauer 2 Monate ≈ 60 Tage × CHF 200.00 = ~CHF 12000.00 voller Lohn. ';
     expect(geld({ verhinderungBeginn: '2025-06-01' })).toContain(satz + 'Die Kalenderdauer');
     expect(geld({})).toContain(satz + 'Ein neuer Anspruch bei Fortdauer über den 31.12.2025 hinaus ist nicht enthalten.');
+  });
+});
+
+describe('Geldminimum hängt nur an den bezahlten Tagen, nicht an ihrer Verteilung auf die Kredite', () => {
+  const f = (vertragsbeginn: string, verhinderungBeginn: string, verhinderungEnde: string, x: Partial<LohnfortzahlungInput> = {}) =>
+    fall({ monatslohnBrutto: 6000, vertragsbeginn, verhinderungBeginn, verhinderungEnde, ...x });
+  const geld = (e: Ergebnis) => schritt(e, '7').match(/Geldminimum.*?: (.*?) Tage × CHF 200\.00 = ~CHF (\d+\.\d\d)/)!.slice(1);
+  it.each<[string, string, string, Partial<LohnfortzahlungInput>, string, string]>([
+    ['2020-02-15', '2022-01-01', '2022-02-28', {}, '60', '12000.00'], // Januar und Februar
+    ['2020-02-15', '2022-02-01', '2022-02-28', {}, '30', '6000.00'], // Februar
+    ['2020-07-15', '2022-07-01', '2022-08-31', {}, '60', '12000.00'], // Juli und August
+    ['2020-02-15', '2022-01-01', '2022-02-28', { arbeitsunfaehigkeitProzent: 50 }, '30', '6000.00'],
+    ['2020-02-15', '2022-02-01', '2022-02-28', { kanton: 'ZH' }, '30', '6000.00'],
+  ])('ganze Kalendermonate, Jahrestag mittendrin (Eintritt %s, krank %s bis %s)', (vb, von, bis, x, tage, chf) => {
+    expect(geld(f(vb, von, bis, x))).toEqual([tage, chf]);
+  });
+  it('Lücke zwischen zwei Krediten: jeder zusammenhängende Zeitraum für sich', () => {
+    // 20.1.–30.4.2022: 3 Monate + 11 Tage = 101; Lücke; 1.–10.3.2023: 10 Tage.
+    const e = f('2020-03-01', '2022-01-20', '2023-03-10');
+    expect(e.mitUnterbruch).toBe(true);
+    expect(geld(e)).toEqual(['111', '22200.00']);
+    expect(schritt(e, '7')).toContain('Bezahlt 20.01.2022 bis 30.04.2022: 3 Monate und 11 Tage = 101 Tage = ~CHF 20200.00; 01.03.2023 bis 10.03.2023: 10 Tage = ~CHF 2000.00.');
+  });
+  it('Eintritt am 29.2.: gleiche bezahlte Tage, gleicher Betrag, kein Hinweis', () => {
+    for (const [bis, tage, chf] of [['2022-03-15', '45', '9000.00'], ['2022-04-15', '75', '15000.00']]) {
+      for (const vb of ['2020-02-28', '2020-02-29', '2020-03-01']) {
+        const e = f(vb, '2022-02-01', bis);
+        expect(geld(e), vb).toEqual([tage, chf]);
+        expect(e.offeneRechtsfragen).toBeUndefined();
+      }
+    }
+  });
+  it('Eintritt am 29.2.: weicht der Betrag ab, nennt der Hinweis beide', () => {
+    // 70 %: Ab 28.2. ist es ein ganzer Kredit (Budget 60 Tage), ab 1.3. ein Tag und ein abgebrochener Kredit (90 Tage zu 70 % = 63).
+    const e = f('2020-02-29', '2022-02-28', '2022-05-27', { arbeitsunfaehigkeitProzent: 70 });
+    expect(geld(e)).toEqual(['60', '12000.00']);
+    expect(e.offeneRechtsfragen![0]).toMatch(/Geldminimum ~CHF 12000\.00\. Beginnt es erst am 1\. März, .*Geldminimum ~CHF 12600\.00\.$/);
+    // Andere Tage, anderer Betrag: 28.2. ist ein Lohntag mehr oder weniger.
+    expect(f('2020-02-29', '2021-01-01', '2021-03-15').offeneRechtsfragen![0]).toMatch(/Geldminimum ~CHF \d+\.\d\d\. Beginnt es .*01\.03\.2021 bis 15\.03\.2021, Geldminimum ~CHF 7200\.00\.$/);
   });
 });

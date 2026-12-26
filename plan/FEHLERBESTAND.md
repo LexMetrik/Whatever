@@ -47,10 +47,10 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | 2 Kantonstext | 17 | 8 | 0 | 25 |
 | 3 Urteilsdaten | 24 | 1 | 0 | 25 |
 | 4 Verweise | 8 | 2 | 0 | 10 |
-| 5 Rechner und Vorlagen | 68 | 38 | 0 | 106 |
+| 5 Rechner und Vorlagen | 69 | 38 | 0 | 107 |
 | 6 Oberfläche | 7 | 77 | 0 | 84 |
 | 7 Sicherheit und Betrieb | 1 | 0 | 37 | 38 |
-| **gesamt** | **212** | **131** | **37** | **380** |
+| **gesamt** | **213** | **131** | **37** | **381** |
 
 **Herkunft:** Sichtungen 5.10. (Zeilen ≠ Postendateien, Bereich je Zeile von Hand zugeordnet, Eszett als ss; frühere Zählfassung: `git log -p -- plan/FEHLERBESTAND.md`). Zeilen `N10-*` und der Zusatz «Ort (Posten): …» stammen vom Abgleich 10.10.; Fundstellen dort nicht nachgemessen.
 
@@ -226,7 +226,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | V-09 | N | «§ N» in Fremdgesetz-Chapeau unverlinkt | ArtikelBody | ja | – | 2026-09-24-n-in-fremdgesetz-chapeau-items-verlinken |
 | V-10 | N | 802 von 7790 SG-Zitaten unaufgelöst (Zitat-Brücke ohne Link) | SG 154.100 | ja | – | 2026-09-24-sg-langform-erstzitate-heben-recall-der-zitat-bruecke |
 
-## 5 · Rechner und Vorlagen (106 Zeilen)
+## 5 · Rechner und Vorlagen (107 Zeilen)
 
 | Nr | Kl. | Klartext | Beispiel | offen? | David? | Postendatei(en) |
 |---|---|---|---|---|---|---|
@@ -330,6 +330,7 @@ Gezählt am 25.12.2026 (Tabellenzeilen mit Nummer je Abschnitt: `awk '/^## [0-9]
 | RV-271 | R | Instanzenzug «eine kantonale Instanz» und Kantonsvergleich rechnen im summarischen Verfahren bei SG, AR, AI mit dem Rahmen der unteren Instanz (200–3000 / 30–1500 / 200–3000 statt 300–5000 / 30–2000 / 300–5000 Endentscheid) und nennen den Einzelrichter-Rahmen nicht (nur allgemeiner Satz «eigener Tarif») | src/lib/prozesskosten.ts (einzigeInstanzBefund, berechneInstanzenzug) | ja | – | Gegenprüfung #1502, 25.12.2026 |
 | RV-277 | N | PDF-Eingaben unvollständig: «Kombiniert» ohne Probezeit, «Kündigung» ohne nicht bezogene Tage nach Art. 329g OR | KombinierteAnsicht.tsx, KuendigungSperrForm.tsx (`eingaben`) | ja | – | Nebenfund RV-243, 25.12.2026 |
 | RV-283 | N | Lohnfortzahlung ohne Ende der Verhinderung: Endet der Kredit vor dem Jahrestag, steht der neue Anspruch bei Fortdauer nur unter «Annahmen» (zugeklappt), in der Kopie gar nicht | lohnfortzahlung.ts, Schritt 6b; ErgebnisAnzeige.tsx, `ergebnisAlsText` | ja | – | Nebenfund RV-281, 25.12.2026 |
+| RV-284 | R | Lohnfortzahlung, «Kein Anspruch» bzw. «Kein … Anspruch mehr» bei Unfall: Im selben Ergebnissatz steht «Arbeitgeber trägt 80 % des Lohns für die 2 Karenztage», obwohl das Arbeitsverhältnis vor Beginn der Verhinderung endete | lohnfortzahlung.ts, `koordHinweis` im Ergebnis-Text; Eintritt 1.1.2020, Unfall ab 1.6.2025, Vertragsende 15.5.2025, BS | ja | – | Gegenprüfung #1503, 26.12.2026 |
 | RV-245 | R | Instanzenzug zählt das Bundesgericht auch unter der Streitwertgrenze (Art. 74 Abs. 1 BGG) mit, ohne Hinweis, dass dort meist nur die Verfassungsbeschwerde offensteht | prozesskosten.ts, `berechneInstanzenzug`; ZH 10 000 | ja | – | Gegenprüfung #1487, 25.12.2026 |
 | RV-215 | N | Rechtsmittel gegen Endentscheide: Ab 10 000 oder ohne Vermögensinteresse steht nur die Berufung offen (Art. 308, 309 ZPO), darunter nur die Beschwerde; der gemeinsame Rahmen enthält beide und ist zu weit, im Vermerk offengelegt | NW 3 Mio: 300–70 000 statt 40 000–70 000; auch BS, BL, OW, SZ, GR, BE, SG, VS | ja | – | Bau PR B, 25.12.2026 |
 | RV-217 | N | Handelsgericht: Die Verfahrensart ist ausgeblendet; summarische Entscheide der Präsidentin oder des Präsidenten (SG 300–3000, Art. 10 Ziff. 312 GKV) nennt nur der Tarifhinweis | prozesskosten.ts; SG 1 Mio: 1000–90 000 | ja | – | Gegenprüfung #1495, 25.12.2026 |
