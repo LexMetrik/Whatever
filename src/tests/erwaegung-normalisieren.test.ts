@@ -111,15 +111,14 @@ describe('spalteMonolith — kein Falsch-Split auf echtem Korpus', () => {
       + 'macht die Beschwerdeführerin das Gegenteil geltend.';
     expect(spalteMonolith(real)).toBeNull();
   });
+  // Beide Texte eingefroren: seit 26.12.2026 steht SG B 2023/225 nicht mehr im Bestand (nur Zusammenfassung),
+  // GR ZR2 26 24 ist gegliedert.
   it('SG-Monolith mit PDF-Kopf-Leak → null', () => {
-    const sg = readFileSync(join(process.cwd(), 'public', 'rechtsprechung', 'kanton', 'SG', 'sg_gerichte', 'B2023_225.json'), 'utf8');
-    const erw = JSON.parse(sg).eintraege[0].abschnitte.find((a: { typ: string }) => a.typ === 'erwaegung');
-    expect(spalteMonolith(erw.bloecke[0].text)).toBeNull();
+    const sg = lies('kern-probe-entscheid.json').find((x: { art: string; meta: { key: string } }) => x.art === 'voll' && x.meta.key.includes('B2023_225'));
+    expect(spalteMonolith(sg.eingabe.abschnitte.find((a: { typ: string }) => a.typ === 'erwaegung').bloecke[0].text)).toBeNull();
   });
   it('GR-Monolith (Start mitten im Satz „April 2026 …") → null', () => {
-    const gr = readFileSync(join(process.cwd(), 'public', 'rechtsprechung', 'kanton', 'GR', 'gr_gerichte', 'ZR2202624.json'), 'utf8');
-    const erw = JSON.parse(gr).eintraege[0].abschnitte.find((a: { typ: string }) => a.typ === 'erwaegung');
-    expect(spalteMonolith(erw.bloecke[0].text)).toBeNull();
+    expect(spalteMonolith("April 2026 von Amtes wegen dem Obergericht weitergeleitet. Damit ist die Beschwerdefrist gewahrt. 1.4. Die Streitigkeit betrifft das Auftragsverhältnis zwischen den Parteien und fällt daher in die Zuständigkeit der Zweiten zivilrechtlichen Kammer (Art. 10 lit. a OGV [BR 173.010]). Diese entscheidet über Beschwerden in einzelrichterlicher Kompetenz (Art. 7 Abs. 2 lit. a EGzZPO [BR 320.100]). 2.1. Es ist unbestritten, dass der Entscheid des Regionalgerichts vom 2. Februar 2026 dem Beschwerdeführer am 10. Februar 2026 zugestellt wurde, mit der Folge, dass die Motivationsfrist des Art. 239 Abs. 2 Satz 1 ZPO am 11. Februar 2026 zu")).toBeNull();
   });
 });
 
