@@ -81,7 +81,7 @@ export function baueBericht(d: BerichtDaten): string {
     d.basis.nr
       ? `Baut auf dem offenen Auto-PR #${d.basis.nr} (${d.basis.branch}) auf — Vorwoche plus main eingemergt; die Zahlen unten gelten für den ganzen PR gegen main.`
       : d.basis.vorwocheVerworfen
-        ? `**Vorwoche verworfen:** ${d.basis.vorwocheVerworfen} — dieser PR baut auf main auf; die Einträge der Vorwoche müssen neu nachgezogen werden.`
+        ? `**Vorwoche nicht übernommen:** ${d.basis.vorwocheVerworfen}. Dieser PR baut auf main auf; Einträge, die nur im alten PR stehen, dort sichern, bevor er geschlossen wird.`
         : 'Baut auf main auf (kein offener Auto-PR).',
     '',
     '## Zahlen je Gericht (PR gesamt gegen main)',
