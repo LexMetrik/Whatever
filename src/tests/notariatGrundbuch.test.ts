@@ -99,6 +99,10 @@ describe('Notariat/Grundbuch — Ehrlichkeit & Robustheit', () => {
     expect(vd.beurkundung.ergebnis.deterministisch).toBe(true);
     expect(det(vd.beurkundung)).toBe(2875);
   });
+  it('TI Hinweise: Sätze der Grundbuchgebühr alt und neu, Achtel in den Fällen von Art. 12 LTORF', () => {
+    expect(HANDAENDERUNGSSTEUER.TI.hinweis).toContain('(12‰/15‰, bis 31.12.2026 11‰/13‰, LTORF Art. 11)');
+    expect(GRUNDBUCH.TI.hinweis).toContain('sowie für Entschädigungsansprüche wegen ausserordentlicher Beiträge eines Ehegatten an den Unterhalt der Familie.');
+  });
   it('alle 26 Kantone: jeder Posten hat eine amtliche Quelle (oder ist als "keine" markiert)', () => {
     for (const k of KANTONE) {
       for (const tarif of [NOTARIAT[k], GRUNDBUCH[k], GRUNDPFAND[k], HANDAENDERUNGSSTEUER[k]]) {

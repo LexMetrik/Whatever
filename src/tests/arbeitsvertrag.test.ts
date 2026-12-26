@@ -254,6 +254,7 @@ describe('Arbeitsvertrag – Vertiefungs-Gutachten 5.6.2026', () => {
     expect(offen).toContain('der Beschluss für 2027 war beim Abruf noch nicht in der Gesetzessammlung.');
     expect(offen).toContain('ob er für 2027 an die Teuerung angepasst wurde, ist nicht bestätigt.');
     expect(offen).toContain('die kommunale Mindestlöhne untersagt (Motion 419); Stand offen.');
+    for (const s of ['Mitteilung des Staatsrats vom 7.10.2026', 'Der Kantonsrat hat am 15.9.2025', 'AVEG-Änderung vom 19.6.2026, BBl 2026 1770)', 'zustande gekommen (BBl 2026 2877), Volksabstimmung am 28.2.2027']) expect(offen).toContain(s);
   });
 });
 
