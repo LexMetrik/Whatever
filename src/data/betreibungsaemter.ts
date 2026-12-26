@@ -18,8 +18,10 @@ import type { Kanton } from '../types/legal';
 // Jeder Kanton trägt quelle + stand. Status der Schicht: Recherche zweifach
 // geprüft, FACHLICHE ABNAHME DURCH DAVID AUSSTEHEND — die UI legt das offen.
 //
-// ACHTUNG Pflege (Verfallsregister): ZH-Reorganisation 56→34/18 Kreise in
-// Vernehmlassung (RR-Beschluss 5.11.2025); BE 4 Regionen erst seit 1.1.2026.
+// ACHTUNG Pflege (Verfallsregister): ZH-Varianten 34/18 Kreise verworfen, neuer
+// Vorschlag des Obergerichts offen (RRB 906/2026); BE 4 Regionen erst seit
+// 1.1.2026. Die Gemeinde-Karte zeigt per INDEX in diese Listen: fällt ein Amt
+// weg, rücken gemeinden UND stadtKreise in betreibung/aemterKantone.json nach.
 
 export interface BetreibungsamtAdresse {
   name: string;
@@ -114,9 +116,9 @@ export const BETREIBUNGSAEMTER: Record<Kanton, KantonBetreibungsaemter> = {
   //    adversarial stichproben-geprüft 7.6.2026; Gemeinde→Amt-Auflösung via
   //    betreibung/amtAufloesung.ts, Karten in betreibung/aemterKantone.json) ──
   ZH: {
-    stand: '7.6.2026', quelle: 'Betreibungsinspektorat ZH (geo_det.php-Detailseiten + Ämterliste, alle Adressen von den Detailseiten)',
+    stand: '7.6.2026', quelle: 'Betreibungsinspektorat ZH (geo_det.php-Detailseiten + Ämterliste, alle Adressen von den Detailseiten); Kreis Thalwil nachgeführt 26.12.2026 (RRB 687/2026)',
     url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo.php',
-    aufloesung: { modus: 'kreise', hinweis: '55 Kreis-Ämter nach § 1 EG SchKG (Stadt Zürich 12, Winterthur 3 Stadtkreis-Ämter); Reorganisation (Reduktion der Kreise) in Vernehmlassung — Stand 7.6.2026 massgeblich.', aemter: [
+    aufloesung: { modus: 'kreise', hinweis: '54 Kreis-Ämter nach § 1 EG SchKG (Stadt Zürich 12, Winterthur 3 Stadtkreis-Ämter); der Kreis Sihltal (Adliswil, Langnau am Albis) gehört seit 1.9.2026 zum Kreis Thalwil. Eine weitere Verringerung der Kreise wird geprüft, ist aber nicht beschlossen (Regierungsratsbeschluss 906/2026).', aemter: [
       { name: 'Betreibungs- und Stadtammannamt Affoltern am Albis', strasse: 'Obere Bahnhofstrasse 4', plzOrt: '8910 Affoltern a.A.', zustaendigFuer: 'Affoltern am Albis, Obfelden, Ottenbach', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=5' },
       { name: 'Betreibungs- und Gemeindeammannamt Andelfingen', strasse: 'Schlossgasse 14', plzOrt: '8450 Andelfingen', zustaendigFuer: 'Bezirk Andelfingen (Adlikon bis Waltalingen)', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=8' },
       { name: 'Betreibungs- und Gemeindeammannamt Bassersdorf-Nürensdorf', strasse: 'Bungertweg 1', plzOrt: '8303 Bassersdorf', zustaendigFuer: 'Bassersdorf, Nürensdorf', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=13' },
@@ -150,8 +152,7 @@ export const BETREIBUNGSAEMTER: Record<Kanton, KantonBetreibungsaemter> = {
       { name: 'Betreibungs- und Gemeindeammannamt Rüti', strasse: 'Breitenhofstrasse 30', plzOrt: '8630 Rüti', zustaendigFuer: 'Bubikon, Dürnten, Rüti sowie Fischenthal, Wald', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=114' },
       { name: 'Betreibungs- und Stadtammannamt Schlieren/Urdorf', strasse: 'Brunngasse 5', plzOrt: '8952 Schlieren', zustaendigFuer: 'Schlieren, Urdorf', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=117' },
       { name: 'Betreibungs- und Gemeindeammannamt Seuzach', strasse: 'Birchstrasse 4', plzOrt: '8472 Seuzach', zustaendigFuer: 'Seuzach-Region u. Elgg-Region (Dinhard, Neftenbach, Pfungen, Elgg, Elsau, Wiesendangen u.a.)', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=121' },
-      { name: 'Betreibungs- und Stadtammannamt Sihltal', strasse: 'Zürichstrasse 10', plzOrt: '8134 Adliswil', zustaendigFuer: 'Adliswil, Langnau am Albis', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=2' },
-      { name: 'Betreibungs- und Stadtammannamt Thalwil-Rüschlikon-Kilchberg', strasse: 'Gotthardstrasse 11', plzOrt: '8800 Thalwil', zustaendigFuer: 'Kilchberg, Rüschlikon, Thalwil', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=128' },
+      { name: 'Betreibungs- und Gemeindeammannamt Thalwil', strasse: 'Gotthardstrasse 11', plzOrt: '8800 Thalwil', zustaendigFuer: 'Adliswil, Kilchberg, Langnau am Albis, Rüschlikon, Thalwil', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=128' },
       { name: 'Betreibungs- und Stadtammannamt Uster', strasse: 'Oberlandstrasse 82', plzOrt: '8610 Uster', zustaendigFuer: 'Egg, Greifensee, Mönchaltorf, Uster', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=136' },
       { name: 'Betreibungs- und Gemeindeammannamt Volketswil', strasse: 'Zentralstrasse 21', plzOrt: '8604 Volketswil', zustaendigFuer: 'Volketswil', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=138' },
       { name: 'Betreibungs- und Stadtammannamt Wädenswil', strasse: 'Schönenbergstrasse 4a', plzOrt: '8820 Wädenswil', zustaendigFuer: 'Hütten, Richterswil, Schönenberg, Wädenswil', url: 'https://www.betreibungsinspektorat-zh.ch/deu/geo_det.php?amt_search=139' },

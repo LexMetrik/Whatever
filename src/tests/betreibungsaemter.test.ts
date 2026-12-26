@@ -71,7 +71,7 @@ describe('Betreibungsämter — Stichproben (dossier-verifizierte Werte)', () =>
 });
 
 describe('Betreibungsämter — Kreis-Kantone (Etappen 2+3, Extraktion 7.6.2026)', () => {
-  const ERWARTET: Partial<Record<Kanton, number>> = { ZH: 55, BE: 8, FR: 7, SO: 5, AR: 3, GR: 11, TG: 5, TI: 8, VD: 10, VS: 5, ZG: 7, UR: 2, SZ: 11 };
+  const ERWARTET: Partial<Record<Kanton, number>> = { ZH: 54, BE: 8, FR: 7, SO: 5, AR: 3, GR: 11, TG: 5, TI: 8, VD: 10, VS: 5, ZG: 7, UR: 2, SZ: 11 };
   it('Ämterzahlen entsprechen den amtlich verifizierten Strukturen', () => {
     for (const [k, n] of Object.entries(ERWARTET)) {
       const a = BETREIBUNGSAEMTER[k as Kanton].aufloesung;
@@ -140,6 +140,34 @@ describe('Betreibungsämter — Gemeinde-Auflösung (Goldwerte aus den Prüf-Sti
     const wald = await betreibungsamtFuer('ZH', 'Wald (ZH)');
     expect(wald?.art).toBe('amt');
     if (wald?.art === 'amt') expect((wald.amt.zustaendigFuer ?? '') + wald.amt.name).toContain('Wald');
+  });
+  it('ZH: Kreis Thalwil umfasst seit 1.9.2026 auch Adliswil und Langnau a. A.; Amt Sihltal aufgehoben (RRB 687/2026)', async () => {
+    for (const g of ['Adliswil', 'Langnau am Albis', 'Kilchberg (ZH)', 'Rüschlikon', 'Thalwil']) {
+      const t = await betreibungsamtFuer('ZH', g);
+      expect(t?.art, g).toBe('amt');
+      if (t?.art === 'amt') {
+        expect(t.amt.name, g).toBe('Betreibungs- und Gemeindeammannamt Thalwil');
+        expect(`${t.amt.strasse}, ${t.amt.plzOrt}`, g).toBe('Gotthardstrasse 11, 8800 Thalwil');
+      }
+    }
+    const a = BETREIBUNGSAEMTER.ZH.aufloesung;
+    expect(a.modus).toBe('kreise');
+    if (a.modus === 'kreise') {
+      expect(a.aemter.length).toBe(54); // RRB 906/2026: «Zurzeit bestehen im Kanton Zürich 54 Betreibungskreise.»
+      expect(a.aemter.filter((x) => x.name.includes('Sihltal'))).toEqual([]);
+    }
+  });
+  it('ZH: Zuordnung per Index trifft auch nach dem Wegfall eines Amts (Nachbarn, letzte Einträge, Stadtkreise)', async () => {
+    for (const [g, amt] of [['Horgen', 'Horgen'], ['Seuzach', 'Seuzach'], ['Uster', 'Uster'], ['Volketswil', 'Volketswil'], ['Wädenswil', 'Wädenswil'], ['Wallisellen', 'Wallisellen-Dietlikon'], ['Wetzikon (ZH)', 'Wetzikon'], ['Brütten', 'Winterthur-Stadt'], ['Turbenthal', 'Zell-Turbenthal']] as const) {
+      const t = await betreibungsamtFuer('ZH', g);
+      expect(t?.art === 'amt' ? t.amt.name : null, g).toMatch(new RegExp(` ${amt}$`));
+    }
+    const namen = async (stadt: string) => {
+      const t = await betreibungsamtFuer('ZH', stadt);
+      return t?.art === 'stadtkreise' ? t.aemter.map((x) => x.name.replace('Betreibungs- und Stadtammannamt ', '')) : null;
+    };
+    expect(await namen('Zürich')).toEqual(Array.from({ length: 12 }, (_, i) => `Zürich ${i + 1}`));
+    expect(await namen('Winterthur')).toEqual(['Oberwinterthur', 'Winterthur-Stadt', 'Winterthur-Wülflingen']);
   });
   it('ZH-Städte lösen auf Stadtkreis-Ämter auf (Zürich 12, Winterthur 3)', async () => {
     const zh = await betreibungsamtFuer('ZH', 'Zürich');
