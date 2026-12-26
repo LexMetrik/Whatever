@@ -169,6 +169,72 @@ describe('Betreibungsämter — Gemeinde-Auflösung (Goldwerte aus den Prüf-Sti
     expect(await namen('Zürich')).toEqual(Array.from({ length: 12 }, (_, i) => `Zürich ${i + 1}`));
     expect(await namen('Winterthur')).toEqual(['Oberwinterthur', 'Winterthur-Stadt', 'Winterthur-Wülflingen']);
   });
+  // Soll maschinell aus der Ämterliste des Betreibungsinspektorats ZH erzeugt, nicht aus dem Code
+  // (https://www.betreibungsinspektorat-zh.ch/deu/documents/Aemterliste_002.pdf, Dateistand 18.6.2026,
+  // abgerufen 26.12.2026); aufgehobene Gemeinden nach den Fussnoten 16–25 zum EG SchKG entfernt.
+  // Gegenprobe: Anhang EG SchKG (LS 281, Nachtrag 134) ergibt dieselben Kreise; einzig den Bezirk
+  // Andelfingen führt er in zwei Gruppen (ein Amt). Schreibweise der Amtsnamen: Detailseiten geo_det.php.
+  const ZH_SOLL: readonly (readonly [string, readonly string[]])[] = [
+    ['Affoltern am Albis', ['Affoltern am Albis', 'Obfelden', 'Ottenbach']],
+    ['Andelfingen', ['Andelfingen', 'Benken (ZH)', 'Berg am Irchel', 'Buch am Irchel', 'Dachsen', 'Dorf', 'Feuerthalen', 'Flaach', 'Flurlingen', 'Henggart', 'Kleinandelfingen', 'Laufen-Uhwiesen', 'Marthalen', 'Ossingen', 'Rheinau', 'Stammheim', 'Thalheim an der Thur', 'Truttikon', 'Trüllikon', 'Volken']],
+    ['Bassersdorf-Nürensdorf', ['Bassersdorf', 'Nürensdorf']],
+    ['Birmensdorf', ['Aesch (ZH)', 'Birmensdorf (ZH)', 'Uitikon']],
+    ['Bonstetten', ['Bonstetten', 'Hedingen', 'Stallikon', 'Wettswil am Albis']],
+    ['Bülach', ['Bachenbülach', 'Bülach', 'Hochfelden', 'Höri', 'Winkel']],
+    ['Dielsdorf - Nord', ['Bachs', 'Dielsdorf', 'Neerach', 'Niederweningen', 'Oberweningen', 'Regensberg', 'Schleinikon', 'Schöfflisdorf', 'Stadel', 'Steinmaur', 'Weiach']],
+    ['Dietikon', ['Dietikon']],
+    ['Dübendorf', ['Dübendorf', 'Wangen-Brüttisellen']],
+    ['Embrachertal', ['Embrach', 'Freienstein-Teufen', 'Lufingen', 'Oberembrach', 'Rorbas']],
+    ['Engstringen', ['Oberengstringen', 'Unterengstringen']],
+    ['Fällanden', ['Fällanden', 'Maur', 'Schwerzenbach']],
+    ['Furttal', ['Boppelsen', 'Buchs (ZH)', 'Dällikon', 'Dänikon', 'Hüttikon', 'Otelfingen']],
+    ['Geroldswil - Oetwil an der Limmat - Weiningen', ['Geroldswil', 'Oetwil an der Limmat', 'Weiningen (ZH)']],
+    ['Hausen am Albis', ['Aeugst am Albis', 'Hausen am Albis', 'Kappel am Albis', 'Knonau', 'Maschwanden', 'Mettmenstetten', 'Rifferswil']],
+    ['Hinwil', ['Gossau (ZH)', 'Grüningen', 'Hinwil']],
+    ['Horgen', ['Horgen', 'Oberrieden']],
+    ['Illnau-Effretikon', ['Illnau-Effretikon', 'Lindau']],
+    ['Kloten', ['Kloten']],
+    ['Küsnacht-Zollikon-Zumikon', ['Küsnacht (ZH)', 'Zollikon', 'Zumikon']],
+    ['Meilen-Herrliberg-Erlenbach', ['Erlenbach (ZH)', 'Herrliberg', 'Meilen']],
+    ['Mittleres Tösstal', ['Bauma', 'Wila', 'Wildberg']],
+    ['Niederhasli-Niederglatt', ['Niederglatt', 'Niederhasli']],
+    ['Opfikon', ['Opfikon']],
+    ['Pfäffikon', ['Fehraltorf', 'Hittnau', 'Pfäffikon', 'Russikon', 'Weisslingen']],
+    ['Pfannenstiel', ['Hombrechtikon', 'Männedorf', 'Oetwil am See', 'Stäfa', 'Uetikon am See']],
+    ['Rafzerfeld', ['Eglisau', 'Glattfelden', 'Hüntwangen', 'Rafz', 'Wasterkingen', 'Wil (ZH)']],
+    ['Regensdorf', ['Regensdorf']],
+    ['Rümlang-Oberglatt', ['Oberglatt', 'Rümlang']],
+    ['Rüti', ['Bubikon', 'Dürnten', 'Fischenthal', 'Rüti (ZH)', 'Wald (ZH)']],
+    ['Schlieren/Urdorf', ['Schlieren', 'Urdorf']],
+    ['Seuzach', ['Altikon', 'Dinhard', 'Dägerlen', 'Dättlikon', 'Elgg', 'Ellikon an der Thur', 'Elsau', 'Hagenbuch', 'Hettlingen', 'Neftenbach', 'Pfungen', 'Rickenbach (ZH)', 'Schlatt (ZH)', 'Seuzach', 'Wiesendangen']],
+    ['Thalwil', ['Adliswil', 'Kilchberg (ZH)', 'Langnau am Albis', 'Rüschlikon', 'Thalwil']],
+    ['Uster', ['Egg', 'Greifensee', 'Mönchaltorf', 'Uster']],
+    ['Volketswil', ['Volketswil']],
+    ['Wädenswil', ['Richterswil', 'Wädenswil']],
+    ['Wallisellen-Dietlikon', ['Dietlikon', 'Wallisellen']],
+    ['Wetzikon', ['Bäretswil', 'Seegräben', 'Wetzikon (ZH)']],
+    ['Winterthur-Stadt', ['Brütten']],
+    ['Zell-Turbenthal', ['Turbenthal', 'Zell (ZH)']],
+  ];
+  it('ZH-Volltest: alle 158 Gemeinden treffen ihr Amt gemäss amtlicher Ämterliste', async () => {
+    const ist: Record<string, string | null> = {};
+    const soll: Record<string, string> = {};
+    for (const [amt, gemeinden] of ZH_SOLL) {
+      for (const g of gemeinden) {
+        const t = await betreibungsamtFuer('ZH', g);
+        ist[g] = t?.art === 'amt' ? t.amt.name.replace(/^Betreibungs- und (Gemeinde|Stadt)ammannamt /, '') : null;
+        soll[g] = amt;
+      }
+    }
+    expect(Object.keys(soll).length).toBe(158);
+    expect(ist).toEqual(soll);
+  });
+  it('ZH: Adressen Zürich 1 (umgezogen) und Zürich 2 (Besuchsadresse mit Strassen-PLZ, nicht Postfach-PLZ 8027)', async () => {
+    // stadt-zuerich.ch, Seiten Betreibungsamt Zürich 1 und 2; Zürich 1 ebenso geo_det.php?amt_search=160 (abgerufen 26.12.2026)
+    const t = await betreibungsamtFuer('ZH', 'Zürich');
+    const adressen = t?.art === 'stadtkreise' ? t.aemter.slice(0, 2).map((a) => `${a.strasse}, ${a.plzOrt}`) : null;
+    expect(adressen).toEqual(['Werdmühleplatz 3 / Amtshaus V, 8001 Zürich', 'Ulmbergstrasse 1, 8002 Zürich']);
+  });
   it('ZH-Städte lösen auf Stadtkreis-Ämter auf (Zürich 12, Winterthur 3)', async () => {
     const zh = await betreibungsamtFuer('ZH', 'Zürich');
     expect(zh?.art).toBe('stadtkreise');
