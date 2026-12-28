@@ -569,6 +569,14 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "rhythmus": "einmalig: Sätze, Stand und Hinweise umstellen"
   },
   {
+    "label": "Fassung ohne HTML: ZEMIS-V (SR 142.513)",
+    "datum": "2027-01-04",
+    "quelle": "Tabelle",
+    "fundstelle": "`scripts/fedlex-cache.sh` (ZEMIS_V)",
+    "wert": "gepinnt 1.11.2026; Fedlex führt die Fassung 24.12.2026 als geltend, liefert sie aber noch nicht als HTML (geprüft 28.12.2026); unser Text ist seit 24.12.2026 überholt",
+    "rhythmus": "wöchentlich — re-pinnen, sobald HTML vorliegt (§7)"
+  },
+  {
     "label": "Betreibungsämter-Stammdaten 26 Kt. (Kreis-Ämter in 13 Kt. + 10 Einheitsämter, Gemeinde-Karten 11 Kt.)",
     "datum": "2027-01-15",
     "quelle": "Tabelle",
