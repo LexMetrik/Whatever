@@ -73,7 +73,7 @@ Laufdatum) je Bund-Volltext-Erlass geerntet — Fedlex führt künftige Fassunge
 bereits im Triplestore. Jede Zeile ist eine angekündigte künftige Fassung; am
 genannten Tag `scripts/fedlex-cache.sh` neu pinnen + §7-Verifikation. Massgeblich
 bleibt stets die amtliche Quelle. NICHT von Hand editieren — Block wird von
-`npm run gen:fedlex-wiedervorlage` regeneriert. Stand des Laufs: 2026-12-25.
+`npm run gen:fedlex-wiedervorlage` regeneriert. Stand des Laufs: 2026-12-28.
 
 | Erlass (künftige Fassung) | Fundstelle | Aktuell gepinnt | Rhythmus | Nächste Prüfung |
 |---|---|---|---|---|
@@ -159,6 +159,12 @@ bleibt stets die amtliche Quelle. NICHT von Hand editieren — Block wird von
 | Künftige Fassung VRV (SR 741.11) | `scripts/fedlex-cache.sh` (VRV) | gepinnt 1.10.2026 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.1.2031 |
 | Künftige Fassung GlG (SR 151.1) | `scripts/fedlex-cache.sh` (GLG) | gepinnt 1.7.2020 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.7.2032 |
 | Künftige Fassung VKL (SR 832.104) | `scripts/fedlex-cache.sh` (VKL) | gepinnt 1.6.2025 | einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7) | 1.7.2032 |
+
+### Geltende Fassung noch ohne HTML (Re-Pin noch nicht möglich)
+
+| Erlass (überholt, ohne HTML) | Fundstelle | Aktuell gepinnt | Rhythmus | Nächste Prüfung |
+|---|---|---|---|---|
+| Fassung ohne HTML: ZEMIS-V (SR 142.513) | `scripts/fedlex-cache.sh` (ZEMIS_V) | gepinnt 1.11.2026; Fedlex führt die Fassung 24.12.2026 als geltend, liefert sie aber noch nicht als HTML (geprüft 28.12.2026); unser Text ist seit 24.12.2026 überholt | wöchentlich — re-pinnen, sobald HTML vorliegt (§7) | 4.1.2027 |
 
 ### Aufgehobene und zur Aufhebung angekündigte Erlasse (Aufhebungs-Posten, G-AUFH-Follow-up #259)
 
