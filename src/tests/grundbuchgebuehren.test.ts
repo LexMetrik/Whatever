@@ -89,8 +89,8 @@ describe('Grundbuch — amtliche Stützstellen (3-fach verifiziert: find→Doppe
     expect(det('grundpfand', 'NW', 1_000_000)).toBe(2000);    // 2‰ bis 3 Mio
   });
   it('Schwellensatz-Tarife auf Gesamtwert (TI Erbgang) + 70%-Basis (SZ Stockwerkeigentum)', () => {
-    expect(det('eigentum_erbgang', 'TI', 1_000_000)).toBe(1375); // 1,375‰ × ganzem Wert
-    expect(det('eigentum_erbgang', 'TI', 3_000_000)).toBe(4875); // 1,625‰ über 2 Mio
+    expect(det('eigentum_erbgang', 'TI', 1_000_000)).toBe(1500); // 1,5‰ × ganzem Wert (ab 1.1.2027)
+    expect(det('eigentum_erbgang', 'TI', 3_000_000)).toBe(5625); // 1,875‰ über 2 Mio
     expect(det('stockwerkeigentum', 'SZ', 1_000_000)).toBe(630); // 0,63‰ (70%-Basis)
     expect(det('stockwerkeigentum', 'SZ', 3_000_000)).toBe(1890);
   });
@@ -242,7 +242,7 @@ describe('Grundbuch — Rundung und Höchstbeträge (RV-97, RV-99)', () => {
 
 // ─── Geltende Fassungen (Nachzug 25.12.2026) ────────────────────────────────
 // Stützstellen von Hand: NE LERF RSN 215.411.6 (Stand 1.1.2026) Art. 9 al. 2 und Art. 10 («maximum 40’000 francs»), Arrêté RSN
-// 215.411.60 Art. 12, 13, 14, 20 und 27 · TI LTORF RL 216.200 (Stand 17.5.2024) Art. 12, 15 und 18 · NW NG 265.51 Ziff. 2.6.1.5 ·
+// 215.411.60 Art. 12, 13, 14, 20 und 27 · TI LTORF RL 216.200 Art. 11 cpv. 1 (Änderung vom 9.6.2026, BU 2026, 281, in Kraft 1.1.2027), Art. 12, 15 und 18 · NW NG 265.51 Ziff. 2.6.1.5 ·
 // SZ SRSZ 213.512 (Stand 1.7.2026) § 5 Abs. 1 Nr. 5 und 6 (Nr. 17 aufgehoben).
 describe('Grundbuch — geltende Fassungen', () => {
   const g = (art: Parameters<typeof berechneGrundbuchgebuehr>[0]['eintragsart'], k: KantonCode, w: number): number => {
@@ -271,10 +271,27 @@ describe('Grundbuch — geltende Fassungen', () => {
       expect(g(art, 'NE', 1_000_000), art).toBe(chf);
     }
   });
-  it('TI Erbgang: bis 20’000 fest 30, darüber 1,375 ‰; Stockwerkeigentum mindestens 500', () => {
+  it('TI Kauf: 12 ‰ bis und mit 2 Mio, darüber 15 ‰ auf dem ganzen Wert', () => {
+    expect(g('eigentum_kauf', 'TI', 1_000)).toBe(12);               // kein Mindestbetrag
+    expect(g('eigentum_kauf', 'TI', 1_999_999)).toBe(23_999.99);    // 23’999.988
+    expect(g('eigentum_kauf', 'TI', 2_000_000)).toBe(24_000);       // «fino a»
+    expect(g('eigentum_kauf', 'TI', 2_000_001)).toBe(30_000.02);    // 30’000.015
+    expect(g('eigentum_kauf', 'TI', 5_000_000)).toBe(75_000);       // nur auf dem Mehrwert wären es 69’000
+  });
+  it('TI Baurecht: bleibt bei 11 ‰ (Art. 19 cpv. 3 nicht geändert)', () => {
+    expect(g('baurecht', 'TI', 1_000_000)).toBe(11_000);
+  });
+  it('TI Erbgang: bis 20’000 fest 30, darüber 1,5 ‰, über 2 Mio 1,875 ‰; Stockwerkeigentum mindestens 500', () => {
     expect(g('eigentum_erbgang', 'TI', 20_000)).toBe(30);
-    expect(g('eigentum_erbgang', 'TI', 20_001)).toBe(27.5);
-    expect(g('eigentum_erbgang', 'TI', 2_000_000)).toBe(2750);
+    expect(g('eigentum_erbgang', 'TI', 20_001)).toBe(30);           // 30.0015
+    expect(g('eigentum_erbgang', 'TI', 20_100)).toBe(30.15);        // schon Promille, nicht mehr fest 30
+    expect(g('eigentum_erbgang', 'TI', 25_000)).toBe(37.5);
+    expect(g('eigentum_erbgang', 'TI', 10_000_000)).toBe(18_750);   // 1,875 ‰ des ganzen Werts, ohne Obergrenze
+    // 20’001 rundet auf 30.00: die Grenze selbst zeigt nur das Band
+    const regel = tarifFuerGb('eigentum_erbgang', 'TI')!.tarif.regel;
+    expect(regel).toMatchObject({ typ: 'staffel_voll_prozent', baender: [{ bisChf: 20_000, fixChf: 30, prozent: 0 }, { bisChf: 2_000_000, fixChf: 0, prozent: 0.15 }, { bisChf: Infinity, fixChf: 0, prozent: 0.1875 }] });
+    expect(g('eigentum_erbgang', 'TI', 2_000_000)).toBe(3000);
+    expect(g('eigentum_erbgang', 'TI', 2_000_001)).toBe(3750);      // 3750.001875
     expect(g('stockwerkeigentum', 'TI', 1_000_000)).toBe(500);
   });
   it('NW Erbgang: fest 200 (Gesamtnachfolge), der Hinweis nennt die Gegenlesart', () => {

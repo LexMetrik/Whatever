@@ -183,7 +183,8 @@ Rechtsmittelgebühr-Rahmen, anwendbarer Erlass + Link; Warnung «Behördenermess
 
 **5. Datenbedarf.** Vollständige Staffeln je Kanton (Teil B + ✓2 sind
 **Vorbedingung**). Datierte Parameter im Verfallsregister: **SG GKV 30.6.2026**,
-**GR HV 31.12.2026**, **BE EAV 31.12.2026**, JU-Punktwert (jährl. indexiert),
+**GR HV 31.12.2026**, **BE EAV 31.12.2026** (Nachtrag 26.12.2026: beide mit neuer
+Fassung ab 1.1.2027, AGS 2026-004 bzw. BAG 26-019), JU-Punktwert (jährl. indexiert),
 GebV SchKG 1.1.2026 (signiert). Quellen-URLs: pro Kanton in den kosten-Dossiers
 und `src/data/erlassLinks.ts`.
 

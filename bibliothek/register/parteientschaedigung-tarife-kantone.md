@@ -81,7 +81,7 @@ durable Persistenz; Vorlage für `src/data/tarif/parteientschaedigung.ts`.
 
 - **FR** — RJ (RSF 130.11) Art. 65/66 · 1.1.2018 — Stundenansatz CHF 250 + streitwertabhängige *majoration* (max 350 %); Pauschale Art. 64 (≤30k: max 6000). Quelle: https://bdlf.fr.ch/app/fr/texts_of_law/130.11
 - **SO** — GT (BGS 615.11) § 160 · 1.3.2026 — Aufwand × Stundenansatz 230–330 (uR 180). Quelle: https://bgs.so.ch/app/de/texts_of_law/615.11
-- **GR** — HV (BR 310.250) Art. 2/3 · Stand 1.1.2011 · re-verifiziert ✓ 14.6.2026 — Stundenansatz 210–270 + Interessenwertzuschlag (>1 Mio max 2 %). Quelle: https://www.gr-lex.gr.ch/app/de/texts_of_law/310.250
+- **GR** — HV (BR 310.250) Art. 2/3 · Stand 1.1.2011 · re-verifiziert ✓ 14.6.2026 — Stundenansatz 210–270 (ab 1.1.2027 250–320, AGS 2026-004) + Interessenwertzuschlag (>1 Mio max 2 %). Quelle: https://www.gr-lex.gr.ch/app/de/texts_of_law/310.250
 - **GL** — EG ZPO (GS III C/1) Art. 20 · re-verifiziert ✓ 14.6.2026 — reines Ermessen (kein vom OG erlassener Tarif); Art. 20 III: Arbeit ≤30k keine Parteientschädigung. Quelle: https://gesetze.gl.ch/app/de/texts_of_law/III-C.1
 - **SH** — JG (SHR 173.200) Art. 86 · re-verifiziert ✓ 14.6.2026 — kein Streitwert-Tarif; Ermessen nach effektivem Aufwand (HonV 173.811: 200/Std). Quelle: https://rechtsbuch.sh.ch/app/de/texts_of_law/173.200
 

@@ -369,7 +369,7 @@ HRegV).
 | Revisions-Schwellen ordentlich | 20 Mio. / 40 Mio. / 250 VZS (2 von 3, 2 Jahre) — **Verein: 10/20/50** | Art. 727 OR / Art. 69b ZGB @ 1.1.2026 | gesetzesfest |
 | Opting-out | alle Aktionäre + ≤ 10 VZS; nur künftige Geschäftsjahre, Anmeldung vor Geschäftsjahresbeginn + letzte Jahresrechnung | Art. 727a II/IIbis OR @ 1.1.2026 | gesetzesfest |
 | MWST-Pflicht | ≥ CHF 100 000 Umsatz aus nicht ausgenommenen Leistungen in 12 Monaten (rollend); Neugründung: Pflicht ab Tätigkeitsaufnahme bei absehbarem Erreichen; **CHF 150 000** für gemeinnützige/Vereine | Art. 10/14 MWSTG via ESTV-Seite, Abruf 6.6.2026 — **[am MWSTG-Cache noch zu verifizieren]** | Verfallsregister |
-| AHV/IV/EO Selbständige | max. **10,0 %** (8,1/1,4/0,5); sinkende Skala unter **CHF 60 500** | Merkblatt 2.02 AHV/IV, Stand 2026 — **indexiert!** | **Verfallsregister (jährlich)** |
+| AHV/IV/EO Selbständige | max. **10,0 %** (8,1/1,4/0,5); sinkende Skala **CHF 10 300 bis unter 61 500** | Art. 21 AHVV @ 1.1.2027 (AS 2026 541; Grenzen: AS 2026 542 Art. 1); bis 31.12.2026: unter 60 500 (Merkblatt 2.02 AHV/IV, Stand 2026) — **indexiert!** | **Verfallsregister (jährlich)** |
 
 ## 5.1 Änderungen durch die Aktienrechtsrevision (1.1.2023) — Delta-Liste
 

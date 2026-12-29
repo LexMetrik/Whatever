@@ -284,6 +284,8 @@
 | anmerkung | fix 30 | Art. 18 LTORF (RL 216.200) | 27.6.2012 |
 | loeschung | fix 30 | Art. 18 (allgemein) bzw. Art. 20/26 (Pfand) LTORF (RL 2 | 17.12.2014 |
 
+**Nachtrag 26.12.2026 (Abruf):** eigentum_erbgang ab 1.1.2027 **1,5‰/1,875‰** (ein Achtel von 12‰ bis 2 Mio bzw. 15‰ darüber); 1,375‰/1,625‰ gelten bis 31.12.2026. Änderung vom 9.6.2026, BU 2026, 281 (https://www3.ti.ch/CAN/fu/2026/BU_028.pdf); Art. 12 und das Baurecht (Art. 19 cpv. 3, 11‰) sind nicht geändert.
+
 ## VD — Waadt
 
 | Art | Regel | Artikel | Stand |

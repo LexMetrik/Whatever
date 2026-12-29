@@ -12,34 +12,11 @@ export type VerfallTermin = {
   rhythmus?: string;
 };
 
-export const VERFALL_STAND = "25.12.2026";
+export const VERFALL_STAND = "26.12.2026";
 export const VERFALL_QUELLE = "bibliothek/register/parameter-verfall.md";
 export const VERFALL_MANUELL_ANZAHL = 22;
 
 export const VERFALL_TERMINE: VerfallTermin[] = [
-  {
-    "label": "BE EAV (BSG 168.711, amtliche Anwälte): bis 31.12.2026 (Nachfolge 1.1.2027).",
-    "datum": "2026-12-31",
-    "quelle": "Freitext"
-  },
-  {
-    "label": "GR Honorarverordnung (HV, BR 310.250): bis 31.12.2026 (Nachfolge 1.1.2027).",
-    "datum": "2026-12-31",
-    "quelle": "Freitext"
-  },
-  {
-    "label": "TI LTORF (Legge sulle tasse e gli emolumenti del registro fondiario, RL 216.200 = `TI-ti-181`): geltende Fassung 17.5.2024 gilt bis 31.12.2026 (Nachfolge 1.1.2027, Änderung BU 2026, 281).",
-    "datum": "2026-12-31",
-    "quelle": "Freitext"
-  },
-  {
-    "label": "AHV/IV/EO Selbständige (Satz, sinkende Skala) + Bundes-Verzugszinsen",
-    "datum": "2027-01-01",
-    "quelle": "Tabelle",
-    "fundstelle": "nur Dossiers (`gesellschaftsgruendung.md` Teil 5; `recherche/INDEX.md`-Nachträge) — nicht verdrahtet",
-    "wert": "10,0 % / Skala < CHF 60'500 (Merkblatt 2.02, 2026); EFD 4,0 %",
-    "rhythmus": "jährlich + vor Verdrahtung"
-  },
   {
     "label": "Aufhebung angekündigt: PatV (SR 232.141)",
     "datum": "2027-01-01",
@@ -57,36 +34,12 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "rhythmus": "einmalig — Snapshot ersetzen/entfernen (§7/§8), Nachfolge prüfen"
   },
   {
-    "label": "Emissionsabgabe (1 %, Freibetrag CHF 1 Mio.)",
-    "datum": "2027-01-01",
-    "quelle": "Tabelle",
-    "fundstelle": "`gruendungsunterlagen.ts` (`emissionsabgabe`, `EMISSIONSABGABE_FREIBETRAG_CHF`)",
-    "wert": "Art. 6 Abs. 1 lit. h / 8 Abs. 1 StG @ 1.1.2024 (Cache)",
-    "rhythmus": "jährlich — politisch volatil (Abschaffungs-Vorlagen)"
-  },
-  {
     "label": "Fedlex-Re-Pins terminiert: ZGB+ZPO 1.7.2026 VOLLZOGEN 1.7.2026 (AS 2026 94/16); StGB 12.6.2026 (AS 2026 231) VOLLZOGEN 12.6.2026",
     "datum": "2027-01-01",
     "quelle": "Tabelle",
     "fundstelle": "`scripts/fedlex-cache.sh` ← `normen/fedlex-pin-nachverifikation-2026-06.md`",
     "wert": "ZGB→20260701/html-1 (FALLE: n=0 ist STALE ohne AS 2026 94 art_302 — nur html-1 kanonisch; 6 Anker byte-identisch, Inventar 1099→1099). ZPO→20260701/no-suffix (14 Anker operativ byte-identisch, art_314 nur Fussnoten-Reklassifikation; neu art_260a/b). Volltext-Snapshots + Struktur + Manifest gezielt regeneriert (`--erlass=zgb,zpo`), Engine-golden byte-gleich, adversarial QS-GP. `check:caches`/`check:zitate` grün 1.7.2026",
     "rhythmus": "einmalig je Stichtag (`check:caches`+`check:zitate`+ggf. `normtext --erlass`)"
-  },
-  {
-    "label": "HReg-Gebühren (Neueintragung 420/280/210 …)",
-    "datum": "2027-01-01",
-    "quelle": "Tabelle",
-    "fundstelle": "`src/lib/gruendungsunterlagen.ts` + Masken-/Mappen-Texte",
-    "wert": "GebV-HReg-Anhang @ 1.1.2021 (einzige Konsolidierung, Cache)",
-    "rhythmus": "jährlich (Verordnungs-Pauschalen)"
-  },
-  {
-    "label": "Kantonale Mindestlöhne",
-    "datum": "2027-01-01",
-    "quelle": "Tabelle",
-    "fundstelle": "`src/lib/vorlagen/arbeitsvertrag.ts` (`AV_MINDESTLOEHNE`)",
-    "wert": "je Eintrag datiert",
-    "rhythmus": "jährlich (Indexierung per 1.1.)"
   },
   {
     "label": "Künftige Fassung AHVG (SR 831.10)",
@@ -561,14 +514,6 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "rhythmus": "einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7)"
   },
   {
-    "label": "TI LTORF (RL 216.200) Art. 11 cpv. 1 — Grundbuchgebühr Eigentum",
-    "datum": "2027-01-01",
-    "quelle": "Tabelle",
-    "fundstelle": "`src/data/tarif/notariat-grundbuch.ts` (`GRUNDBUCH.TI`, `HANDAENDERUNGSSTEUER.TI`), `src/data/tarif/grundbuch.ts` (`eigentum_erbgang.TI`: ein Achtel, Art. 12)",
-    "wert": "bis 31.12.2026 11 ‰ / 13 ‰; ab 1.1.2027 12 ‰ bis CHF 2 Mio., 15 ‰ darüber (Achtel 1,5 ‰ / 1,875 ‰; Änderung vom 9.6.2026, BU 2026, 281, https://www3.ti.ch/CAN/fu/2026/BU_028.pdf S. 3, Abruf 25.12.2026; nur Art. 11 cpv. 1 geändert)",
-    "rhythmus": "einmalig: Sätze, Stand und Hinweise umstellen"
-  },
-  {
     "label": "Betreibungsämter-Stammdaten 26 Kt. (Kreis-Ämter in 13 Kt. + 10 Einheitsämter, Gemeinde-Karten 11 Kt.)",
     "datum": "2027-01-15",
     "quelle": "Tabelle",
@@ -577,12 +522,9 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "rhythmus": "jährlich; ZH bei Kreis-Reorganisation KOMPLETT neu; ZG-PDF + AG/LU bei amtlicher Gesamtliste nachziehen"
   },
   {
-    "label": "Formularpflicht-Kantone (Mietzins)",
+    "label": "GR Honorarverordnung (HV, BR 310.250), gespeicherter Gesetzestext: bis 15.1.2027 neu ziehen (Fassung 3629, in Kraft 1.1.2027).",
     "datum": "2027-01-15",
-    "quelle": "Tabelle",
-    "fundstelle": "`src/lib/vorlagen/mietvertrag.ts` (`MV_FORMULARPFLICHT`)",
-    "wert": "BWO 16.9.2026 (https://www.bwo.admin.ch/de/formularpflicht, Abruf 25.12.2026); BE ganzes Kantonsgebiet (RRB 1195/2025 vom 12.11.2025, https://www.rrgr-service.apps.be.ch/api/rr/documents/document/fbcd19d26e114ec380ee8bede5b6b21e-332/14/RRB-12.11.2025-de.pdf; Leerwohnungsziffer 1.6.2026: 1.04 %)",
-    "rhythmus": "jährlich; Änderungen per 1. November (BS, BE, LU, ZH) und 1. Januar (NE, VD: eigene Zeile)"
+    "quelle": "Freitext"
   },
   {
     "label": "Künftige Fassung AsylV 3 (SR 142.314)",
@@ -599,6 +541,11 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "fundstelle": "`scripts/fedlex-cache.sh` (VEV)",
     "wert": "gepinnt 1.10.2026",
     "rhythmus": "einmalig — Fedlex-Konsolidierung, dann re-pinnen (§7)"
+  },
+  {
+    "label": "TI LTORF (RL 216.200, `TI-ti-181`), gespeicherter Gesetzestext: bis 15.1.2027 neu ziehen (Art. 11 cpv. 1, BU 2026, 281, in Kraft 1.1.2027).",
+    "datum": "2027-01-15",
+    "quelle": "Freitext"
   },
   {
     "label": "Künftige Fassung MepV (SR 812.213)",
@@ -631,6 +578,14 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "fundstelle": "`src/lib/vorlagen/mietvertrag.ts` (`MV_PARAMETER.referenzzinssatz`)",
     "wert": "1.25 % (unverändert; Stand 2.12.2026, publiziert 1.12.2026, BWO https://www.bwo.admin.ch/de/referenzzinssatz; Durchschnittszinssatz 30.9.2026: 1.31 %, https://www.bwo.admin.ch/de/newnsb/1EQUzdyTB18f; Abruf 25.12.2026)",
     "rhythmus": "quartalsweise (bwo.admin.ch/de/referenzzinssatz)"
+  },
+  {
+    "label": "Kantonale Mindestlöhne",
+    "datum": "2027-03-01",
+    "quelle": "Tabelle",
+    "fundstelle": "`src/lib/vorlagen/arbeitsvertrag.ts` (`AV_MINDESTLOEHNE`, `AV_MINDESTLOEHNE_KOMMUNAL`, `AV_OFFENE_VERIFIKATIONEN`)",
+    "wert": "Stand 1.1.2027 (Abruf 26.12.2026, Quellen im Code): GE 24.73 · BS 22.50 · NE 21.52 · JU 21.40 · TI 20.50 bis 21.00; Städte Luzern 23.00 · Zürich 23.90 (Umsetzung bis 31.12.2027; Indexierung 2027 unbestätigt) · Winterthur 24.70 (zwingend ab 1.1.2028). AVEG-Änderung vom 19.6.2026 (BBl 2026 1770) nicht in Kraft",
+    "rhythmus": "jährlich (Anpassung per 1.1., Bekanntgabe Oktober bis Dezember); dazu nach der Volksabstimmung zur AVEG-Änderung"
   },
   {
     "label": "Künftige Fassung BVV 3 (SR 831.461.3)",
@@ -689,12 +644,44 @@ export const VERFALL_TERMINE: VerfallTermin[] = [
     "rhythmus": "vor Ablauf neu ausstellen («Regenerate token») und Secret ersetzen — nur David (§18); danach Datum hier nachführen"
   },
   {
+    "label": "Formularpflicht-Kantone (Mietzins)",
+    "datum": "2027-11-01",
+    "quelle": "Tabelle",
+    "fundstelle": "`src/lib/vorlagen/mietvertrag.ts` (`MV_FORMULARPFLICHT`)",
+    "wert": "BWO 16.9.2026 (https://www.bwo.admin.ch/de/formularpflicht, Abruf 25.12.2026); BE ganzes Kantonsgebiet (RRB 1195/2025 vom 12.11.2025, https://www.rrgr-service.apps.be.ch/api/rr/documents/document/fbcd19d26e114ec380ee8bede5b6b21e-332/14/RRB-12.11.2025-de.pdf; Leerwohnungsziffer 1.6.2026: 1.04 %)",
+    "rhythmus": "jährlich; Änderungen per 1. November (BS, BE, LU, ZH) und 1. Januar (NE, VD: eigene Zeile)"
+  },
+  {
     "label": "Formularpflicht VD und NE, Jahresbeschlüsse",
     "datum": "2027-12-27",
     "quelle": "Tabelle",
     "fundstelle": "`src/lib/vorlagen/mietvertrag.ts` (`MV_FORMULARPFLICHT_VD`, `MV_FORMULARPFLICHT`)",
-    "wert": "VD nur für das Kalenderjahr 2027: alle Bezirke (ALFOCL vom 16.12.2026, https://www.vd.ch/fileadmin/user_upload/accueil/fichiers_pdf/2026_d%C3%A9cembre_actus/Arr%C3%AAt%C3%A9_LFOCL_2027.pdf); 2026 ohne Aigle; NE für 2026 (Beschluss vom 10.12.2025, https://rsn.ne.ch/DATA/program/books/rsne/htm/846.02.htm)",
+    "wert": "VD nur für das Kalenderjahr 2027: alle Bezirke (ALFOCL vom 16.12.2026, https://www.vd.ch/fileadmin/user_upload/accueil/fichiers_pdf/2026_d%C3%A9cembre_actus/Arr%C3%AAt%C3%A9_LFOCL_2027.pdf); 2026 ohne Aigle; NE für 2027 (Beschluss vom 16.12.2026, https://www.ne.ch/sites/default/files/2026-12/FO51_07_2026_12_16_DDTE_502_ACE_LVAL_2027.pdf; Laténa neu mit 3, 4 und 5 Zimmern); NE für 2026 (Beschluss vom 10.12.2025, https://rsn.ne.ch/DATA/program/books/rsne/htm/846.02.htm)",
     "rhythmus": "jährlich; Beschluss jeweils Mitte Dezember, Wirkung 1. Januar"
+  },
+  {
+    "label": "AHV/IV/EO Selbständige (Satz, sinkende Skala) + Bundes-Verzugszinsen",
+    "datum": "2028-01-01",
+    "quelle": "Tabelle",
+    "fundstelle": "nur Dossiers (`gesellschaftsgruendung.md` Teil 5; `recherche/INDEX.md`-Nachträge) — nicht verdrahtet",
+    "wert": "10,0 % / sinkende Skala 10 300 bis unter 61 500 (AHVV Art. 21, AS 2026 541; Grenzen: AS 2026 542 Art. 1; Stand 1.1.2027); EFD-Verzugszins 4,0 % (SR 631.014, ab 2026)",
+    "rhythmus": "jährlich + vor Verdrahtung"
+  },
+  {
+    "label": "Emissionsabgabe (1 %, Freibetrag CHF 1 Mio.)",
+    "datum": "2028-01-01",
+    "quelle": "Tabelle",
+    "fundstelle": "`gruendungsunterlagen.ts` (`emissionsabgabe`, `EMISSIONSABGABE_FREIBETRAG_CHF`)",
+    "wert": "Art. 6 Abs. 1 lit. h / 8 Abs. 1 StG @ 1.1.2024 (jüngste Konsolidierung, gilt am 1.1.2027; Fedlex-SPARQL 26.12.2026)",
+    "rhythmus": "jährlich — politisch volatil (Abschaffungs-Vorlagen)"
+  },
+  {
+    "label": "HReg-Gebühren (Neueintragung 420/280/210 …)",
+    "datum": "2028-01-01",
+    "quelle": "Tabelle",
+    "fundstelle": "`src/lib/gruendungsunterlagen.ts`, `src/lib/beurkundungZusatzkosten.ts` + Masken-/Mappen-Texte",
+    "wert": "GebV-HReg-Anhang @ 1.1.2021 (einzige Konsolidierung, gilt am 1.1.2027; Fedlex-SPARQL 26.12.2026)",
+    "rhythmus": "jährlich (Verordnungs-Pauschalen)"
   },
   {
     "label": "Künftige Fassung GSchV (SR 814.201)",

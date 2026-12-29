@@ -151,6 +151,7 @@ Notariat (selbständig, Tarif teils mit Bandbreite) · gemischt.
 ### TI — Tessin (keine separate Handänderungssteuer; Grundbuchgebühr = tassa di trapasso)
 - **N** Beurkundung: Höchst-Staffel (kumulativ) **5‰ bis 250k + 4‰ + 3.5‰ + 3‰ bis 1 Mio**, min. 500 (Notar darf unterschreiten, Art. 1 cpv. 5) → CHF 3'875. Tariffa notarile **RL 952.300, Art. 5 cpv. 1**, Stand 1.7.2015.
 - **G** Grundbuch/Handänderung: **11‰** (Wert < 2 Mio) / 13‰ (> 2 Mio), auf Gesamtwert → CHF 11'000. LTORF **RL 216.200, Art. 11 cpv. 1** (Reduktion 1/8 Ehegatten/Erbgang Art. 12), Stand 1.1.2017.
+  - **Nachtrag 26.12.2026 (Abruf):** ab 1.1.2027 **12‰** (Wert bis 2 Mio) / **15‰** (darüber) → CHF 12'000; 11‰/13‰ gelten bis 31.12.2026. Änderung vom 9.6.2026, BU 2026, 281 (https://www3.ti.ch/CAN/fu/2026/BU_028.pdf). Art. 12 setzt die Gebühr **auf** ein Achtel herab, nur in den dort genannten Fällen. Lesart «ganzer Wert»: Wortlaut und Messaggio 8673 Ziff. 2.2 (https://www4.ti.ch/user_librerie/php/GC/allegato.php?allid=183117), kein amtliches Rechenbeispiel gefunden. Geltende Fassung: https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/181
 - **P** Schuldbrief: Beurkundung 952.300 Art. 6 (halber Art.-5 ab 100k) + Eintrag 216.200 Art. 25 (7‰).
 - **H** = Posten G (keine separate Steuer).
 

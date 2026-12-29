@@ -1487,8 +1487,14 @@ describe('RV-22 eigene Tarife je Verfahrensart: SZ, GR, BE, SG, AI, AR', () => {
       const h = hinweis('GR', GK, vf, true);
       expect(h).toContain('Berufung: 1000–30 000, wenn das Obergericht als Kollegialgericht entscheidet, 1000–15 000 bei einzelrichterlicher Kompetenz (Art. 11). Beschwerde: 500–8000 als Kollegialgericht, 500–4000 bei einzelrichterlicher Kompetenz (Art. 12).');
       expect(h).toMatch(/Einzelrichterlich entscheidet das Obergericht über Beschwerden, über Berufungen gegen Entscheide im summarischen Verfahren und über Rechtsmittel, die offensichtlich .*\(Art\. 7 Abs\. 2 EGzZPO.*beantragt, der Streitwert 10 000 übersteigt und kein offensichtlicher Fall vorliegt \(Art\. 7 Abs\. 3 EGzZPO\).*bis 100 000 \(Art\. 13\)/);
-      expect(hinweis('GR', PE, vf, false)).toMatch(/nach Ermessen fest\. Es geht vom Betrag aus, .* in Rechnung stellt, .*\(Art\. 2\)\. Als üblich gelten 210–270 je Stunde bis 31\.12\.2026 und 250–320 je Stunde ab 1\.1\.2027 \(Art\. 3 Abs\. 1\), .* höchstens 2 % \(Art\. 3 Abs\. 2\)\. Die Verordnung unterscheidet nicht nach Verfahrensart oder Instanz\.$/);
-      expect(rechne('GR', vf, false, 50000).parteientschaedigung.quelle.kriterien).toContain('üblicher Stundenansatz (210–270 Fr., ab 1.1.2027 250–320 Fr.)');
+      expect(hinweis('GR', PE, vf, false)).toMatch(/nach Ermessen fest\. Es geht vom Betrag aus, .* in Rechnung stellt, .*\(Art\. 2\)\. Als üblich gelten seit 1\.1\.2027 250–320 je Stunde, vorher 210–270 \(Art\. 3 Abs\. 1\), .* höchstens 2 % \(Art\. 3 Abs\. 2\)\. Offen ist, welcher Ansatz für Verfahren gilt, die am 1\.1\.2027 bereits hängig waren: .* Die Verordnung unterscheidet nicht nach Verfahrensart oder Instanz\.$/);
+      expect(rechne('GR', vf, false, 50000).parteientschaedigung.quelle.kriterien).toContain('üblicher Stundenansatz (250–320 Fr., vor dem 1.1.2027 210–270 Fr.)');
+      for (const sw of [50000, 'nv'] as const) {
+        const pe = rechne('GR', vf, false, sw).parteientschaedigung;
+        expect(pe.ergebnis).toMatchObject({ hinweis: expect.stringContaining('üblich CHF 250–320 je Stunde, vor dem 1.1.2027 CHF 210–270 (Art. 3 Abs. 1; welcher Ansatz für am 1.1.2027 bereits hängige Verfahren gilt, ist offen)') });
+        expect(pe.quelle.stand).toBe('1.1.2027');
+        expect(pe.quelle.hinweis).toContain('Die Änderung vom 7.4.2026 regelt den Übergang nicht');
+      }
     }
   });
 
