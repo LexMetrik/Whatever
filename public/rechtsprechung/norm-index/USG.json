@@ -57,6 +57,16 @@
         "gewicht": 1
       },
       {
+        "key": "bge_152_II_518",
+        "zitierung": "BGE 152 II 518",
+        "regesteKurz": "Art. 56 lit. g DBG; Art. 23 Abs. 1 lit. f StHG; Art. 32a Abs. 3 USG; Steuerbefreiung; öffentlicher Zweck; Abfallverbrennungsanlage; erforderliche Rückstellungen. Zusammenfassung der Rechtsprechung zur Definition des öffentlichen Zwecks (E.…",
+        "datum": "2026-03-26",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_148_II_155",
         "zitierung": "BGE 148 II 155",
         "regesteKurz": "Art. 7 Abs. 6 und 6 bis , Art. 30 und 32c USG; Art. 2 und 5 AltlV; Art. 19 VVEA; Kataster der belasteten Standorte (KbS); Ablagerungsstandort. Eintragung von Ablagerungsstandorten in den KbS; Abgrenzung zwischen der Ablagerung von Abfällen…",
@@ -133,6 +143,16 @@
     ],
     "11": [
       {
+        "key": "bge_151_II_593",
+        "zitierung": "BGE 151 II 593",
+        "regesteKurz": "Art. 11 Abs. 2 USG; Art. 12 Abs. 1 und 2, Art. 14 Abs. 2 NISV; Ziff. 63 Anhang 1 NISV; adaptive Mobilfunkantennen; Anwendung eines Korrekturfaktors auf die maximale Sendeleistung und Mittelung der massgeblichen Sendeleistung; Tauglichkeit…",
+        "datum": "2024-12-09",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
         "key": "bge_146_II_17",
         "zitierung": "BGE 146 II 17",
         "regesteKurz": "Beschränkungen der privaten Verwendung von Feuerwerk und Knallkörpern im Immissionsschutzreglement der Stadt Wil; Vereinbarkeit mit dem USG (Art. 1, 7 und 11 ff. USG; Art. 12 TSchV). Feuerwerks- und Knallkörper fallen in den…",
@@ -141,16 +161,6 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 1
-      },
-      {
-        "key": "bge_151_II_593",
-        "zitierung": "BGE 151 II 593",
-        "regesteKurz": "Art. 11 Abs. 2 USG; Art. 12 Abs. 1 und 2, Art. 14 Abs. 2 NISV; Ziff. 63 Anhang 1 NISV; adaptive Mobilfunkantennen; Anwendung eines Korrekturfaktors auf die maximale Sendeleistung und Mittelung der massgeblichen Sendeleistung; Tauglichkeit…",
-        "datum": "2024-12-09",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
       },
       {
         "key": "bge_150_II_547",
@@ -199,6 +209,16 @@
         "datum": "2019-10-09",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_II_558__voll",
+        "zitierung": "Urteil 1C_438/2025 (nicht publ. in BGE 152 II 558)",
+        "regesteKurz": null,
+        "datum": "2026-03-31",
+        "leitcharakter": "routine",
+        "gericht": "bger",
         "kanton": "CH",
         "gewicht": 0
       }
@@ -593,6 +613,18 @@
         "gewicht": 0
       }
     ],
+    "32": [
+      {
+        "key": "bge_152_II_518",
+        "zitierung": "BGE 152 II 518",
+        "regesteKurz": "Art. 56 lit. g DBG; Art. 23 Abs. 1 lit. f StHG; Art. 32a Abs. 3 USG; Steuerbefreiung; öffentlicher Zweck; Abfallverbrennungsanlage; erforderliche Rückstellungen. Zusammenfassung der Rechtsprechung zur Definition des öffentlichen Zwecks (E.…",
+        "datum": "2026-03-26",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
     "34": [
       {
         "key": "bge_152_II_311__voll",
@@ -862,6 +894,16 @@
       }
     ],
     "32a": [
+      {
+        "key": "bge_152_II_518",
+        "zitierung": "BGE 152 II 518",
+        "regesteKurz": "Art. 56 lit. g DBG; Art. 23 Abs. 1 lit. f StHG; Art. 32a Abs. 3 USG; Steuerbefreiung; öffentlicher Zweck; Abfallverbrennungsanlage; erforderliche Rückstellungen. Zusammenfassung der Rechtsprechung zur Definition des öffentlichen Zwecks (E.…",
+        "datum": "2026-03-26",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_149_I_305",
         "zitierung": "BGE 149 I 305",

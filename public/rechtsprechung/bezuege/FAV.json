@@ -1,0 +1,20 @@
+{
+"erzeugt":"2026-12-26",
+"erlass":"FAV",
+"erlassEbene":"bund",
+"dokumente":{
+"bge_152_II_563":{"zitierung":"BGE 152 II 563","regesteKurz":"Art. 27 BV; Art. 31 Abs. 1 und Art. 33 Abs. 3 FMG; Art. 18 Abs. 1 und 2 sowie Art. 39 Abs. 3 FAV; Art. 19 Abs. 7 THG; Art. 30 der Verordnung (EG) Nr. 765/2008 des Europäischen Parlaments und des Rates vom 9. Juli 2008 über die Vorschriften…","datum":"2026-03-12","facetten":{"quelltyp":"rechtsprechung","ebene":"bund","kanton":"CH","gericht":"bge","status":"bge"}}
+},
+"proArtikel":{
+"6":[{"key":"bge_152_II_563","gewicht":0}],
+"18":[{"key":"bge_152_II_563","gewicht":0}],
+"23":[{"key":"bge_152_II_563","gewicht":0}],
+"39":[{"key":"bge_152_II_563","gewicht":0}]
+},
+"gesamtProArtikel":{
+"6":{"bge":1},
+"18":{"bge":1},
+"23":{"bge":1},
+"39":{"bge":1}
+}
+}

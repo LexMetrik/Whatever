@@ -85,7 +85,8 @@
 "bs_sozialversicherungsgericht_AL.2025.4":{"zitierung":"Sozialversicherungsgericht BS AL.2025.4 vom 22.05.2025","regesteKurz":"Erfüllung der Beitragszeit","datum":"2025-05-22","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_sozialversicherungsgericht","status":"kantonal"}},
 "bs_sozialversicherungsgericht_AL.2025.7":{"zitierung":"Sozialversicherungsgericht BS AL.2025.7 vom 11.09.2025","regesteKurz":"Versicherter Verdienst bei Verlust einer von mehreren Teilzeitstellen","datum":"2025-09-11","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_sozialversicherungsgericht","status":"kantonal"}},
 "bs_sozialversicherungsgericht_AL.2025.9":{"zitierung":"Sozialversicherungsgericht BS AL.2025.9 vom 29.04.2026","regesteKurz":"Ungenügende Arbeitsbemühungen vor der Anmeldung, Einstellung in der Bezugsberechtigung","datum":"2026-04-29","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_sozialversicherungsgericht","status":"kantonal"}},
-"bs_sozialversicherungsgericht_AL.2026.1":{"zitierung":"Sozialversicherungsgericht BS AL.2026.1 vom 04.06.2026","regesteKurz":"AVIG","datum":"2026-06-04","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_sozialversicherungsgericht","status":"kantonal"}}
+"bs_sozialversicherungsgericht_AL.2026.1":{"zitierung":"Sozialversicherungsgericht BS AL.2026.1 vom 04.06.2026","regesteKurz":"AVIG","datum":"2026-06-04","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"BS","gericht":"bs_sozialversicherungsgericht","status":"kantonal"}},
+"gr_gerichte_SV2202679":{"zitierung":"Obergericht GR SV2 26 79 vom 11.12.2026","regesteKurz":null,"datum":"2026-12-11","facetten":{"quelltyp":"rechtsprechung","ebene":"kanton","kanton":"GR","gericht":"gr_gerichte","status":"kantonal"}}
 },
 "proArtikel":{
 "1":[{"key":"bs_sozialversicherungsgericht_AL.2022.21","gewicht":null}],
@@ -122,6 +123,7 @@
 "90":[{"key":"be_verwaltungsgericht_2002026243","gewicht":null}],
 "110":[{"key":"bge_150_V_249","gewicht":0}],
 "119":[{"key":"bge_147_V_225","gewicht":0},{"key":"bs_sozialversicherungsgericht_AL.2025.17","gewicht":null},{"key":"bs_sozialversicherungsgericht_AL.2024.17","gewicht":null},{"key":"bs_sozialversicherungsgericht_AL.2023.16","gewicht":null},{"key":"bs_sozialversicherungsgericht_AL.2023.22","gewicht":null}],
+"128":[{"key":"gr_gerichte_SV2202679","gewicht":null}],
 "10a":[{"key":"bs_sozialversicherungsgericht_AL.2025.19","gewicht":null}],
 "10c":[{"key":"bs_sozialversicherungsgericht_AL.2025.19","gewicht":null}],
 "10d":[{"key":"bs_sozialversicherungsgericht_AL.2025.19","gewicht":null}],
@@ -171,6 +173,7 @@
 "90":{"kantonal":1},
 "110":{"bge":1},
 "119":{"bge":1,"kantonal":4},
+"128":{"kantonal":1},
 "10a":{"kantonal":1},
 "10c":{"kantonal":1},
 "10d":{"kantonal":1},

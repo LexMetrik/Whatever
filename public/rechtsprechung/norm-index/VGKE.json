@@ -15,12 +15,36 @@
         "gewicht": 0
       }
     ],
+    "7": [
+      {
+        "key": "bge_152_II_563__voll",
+        "zitierung": "Urteil 2C_403/2024 (nicht publ. in BGE 152 II 563)",
+        "regesteKurz": null,
+        "datum": "2026-03-12",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
     "9": [
       {
         "key": "bge_152_II_450__voll",
         "zitierung": "Urteil 2C_127/2023 (nicht publ. in BGE 152 II 450)",
         "regesteKurz": null,
         "datum": "2025-12-03",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
+      }
+    ],
+    "10": [
+      {
+        "key": "bge_152_II_563__voll",
+        "zitierung": "Urteil 2C_403/2024 (nicht publ. in BGE 152 II 563)",
+        "regesteKurz": null,
+        "datum": "2026-03-12",
         "leitcharakter": "routine",
         "gericht": "bger",
         "kanton": "CH",
@@ -40,6 +64,16 @@
       }
     ],
     "14": [
+      {
+        "key": "bge_152_II_563__voll",
+        "zitierung": "Urteil 2C_403/2024 (nicht publ. in BGE 152 II 563)",
+        "regesteKurz": null,
+        "datum": "2026-03-12",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_152_II_169__voll",
         "zitierung": "Urteil 2C_416/2024 (nicht publ. in BGE 152 II 169)",

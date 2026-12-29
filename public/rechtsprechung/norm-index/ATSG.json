@@ -1015,42 +1015,42 @@
         "gewicht": 2
       },
       {
+        "key": "bge_148_V_49__voll",
+        "zitierung": "Urteil 8C_280/2021 (nicht publ. in BGE 148 V 49)",
+        "regesteKurz": null,
+        "datum": "2021-11-17",
+        "leitcharakter": "routine",
+        "gericht": "bger",
+        "kanton": "CH",
+        "gewicht": 2
+      },
+      {
+        "key": "bge_150_V_67",
+        "zitierung": "BGE 150 V 67",
+        "regesteKurz": "Art. 16 ATSG; Festsetzung des Validen- und Invalideneinkommens anhand der vom Bundesamt für Statistik herausgegebenen Schweizerischen Lohnstrukturerhebung (LSE); massgebliche statistische Grundlage bei Einholung eines Gerichtsgutachtens…",
+        "datum": "2024-03-06",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_148_V_408",
+        "zitierung": "BGE 148 V 408",
+        "regesteKurz": "Art. 42sexies Abs. 1 IVG; Assistenzbeitrag. BGE 140 V 543 E. 3.2.2 ist in dem Sinne zu präzisieren, als das standardisierte Abklärungsinstrument FAKT2 kein geeignetes Instrument zur Ermittlung des gesamten Hilfebedarfs einer versicherten…",
+        "datum": "2022-09-06",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
         "key": "bge_147_V_213",
         "zitierung": "BGE 147 V 213",
         "regesteKurz": "Art. 15 UVG; Art. 24 Abs. 3 UVV; Berentung eines Lehrlings und Rentenrevision. Unter dem Vorbehalt von Art. 24 Abs. 4 UVV bleibt der bei Rentenbeginn gemäss zweitem Teilsatz von Art. 15 Abs. 2 UVG erstmalig festgesetzte versicherte…",
         "datum": "2021-01-21",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 1
-      },
-      {
-        "key": "bge_147_V_133",
-        "zitierung": "BGE 147 V 133",
-        "regesteKurz": "Art. 29 bis Abs. 1 AHVG i.V.m. Art. 36 Abs. 2 IVG; Art. 8 Abs. 2 BV; Berechnungsgrundlage des Betrags der Invalidenrente bei Revision des Rentenanspruchs einer Person, die an einem Geburtsgebrechen leidet. Die Änderung des…",
-        "datum": "2020-11-16",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 1
-      },
-      {
-        "key": "bge_147_V_124",
-        "zitierung": "BGE 147 V 124",
-        "regesteKurz": "Art. 17 Abs. 1 ATSG; Art. 28a Abs. 3 IVG; Art. 27 bis Abs. 2-4 IVV (in Kraft seit 1. Januar 2018); gemischte Bemessungsmethode. Ein familiär bedingter Statuswechsel hin zu einer teilzeitlichen Erwerbstätigkeit gilt seit der am 1. Januar…",
-        "datum": "2020-10-27",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 1
-      },
-      {
-        "key": "bge_151_V_66__voll",
-        "zitierung": "Urteil 8C_104/2024 (nicht publ. in BGE 151 V 66)",
-        "regesteKurz": null,
-        "datum": "2024-10-22",
-        "leitcharakter": "routine",
-        "gericht": "bger",
         "kanton": "CH",
         "gewicht": 1
       }
@@ -1088,6 +1088,16 @@
       }
     ],
     "19": [
+      {
+        "key": "bge_152_V_230",
+        "zitierung": "BGE 152 V 230",
+        "regesteKurz": "Art. 42 quater ff. IVG; Assistenzbeitrag. Während der Anspruchsabklärung vor der Anstellung einer Assistenzperson im Sinne von Art. 42 quinquies IVG von Familienangehörigen erbrachte Hilfeleistungen sind nicht durch den Assistenzbeitrag zu…",
+        "datum": "2026-06-05",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_148_V_265",
         "zitierung": "BGE 148 V 265",
@@ -1435,6 +1445,46 @@
     ],
     "27": [
       {
+        "key": "bge_148_V_427",
+        "zitierung": "BGE 148 V 427",
+        "regesteKurz": "Art. 1a Abs. 1 und Art. 10 Abs. 1 und 2 EOG; Art. 1 Abs. 2 lit. b und Art. 4 Abs. 2 EOV; Art. 27 Abs. 1 und 2 ATSG; Bemessungsgrundlage der Erwerbsausfallentschädigung; Personen, die glaubhaft machen, dass sie eine Erwerbstätigkeit von…",
+        "datum": "2022-08-11",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
+        "key": "bge_152_V_217",
+        "zitierung": "BGE 152 V 217",
+        "regesteKurz": "Art. 44 ATSG in der ab 1. Januar 2022 geltenden Fassung; Anordnung eines medizinischen Gutachtens. Bei Uneinigkeit über die Anordnung eines Gutachtens hat der Versicherungsträger unter neuem Recht weiterhin eine anfechtbare…",
+        "datum": "2026-07-10",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_V_230",
+        "zitierung": "BGE 152 V 230",
+        "regesteKurz": "Art. 42 quater ff. IVG; Assistenzbeitrag. Während der Anspruchsabklärung vor der Anstellung einer Assistenzperson im Sinne von Art. 42 quinquies IVG von Familienangehörigen erbrachte Hilfeleistungen sind nicht durch den Assistenzbeitrag zu…",
+        "datum": "2026-06-05",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_V_162",
+        "zitierung": "BGE 152 V 162",
+        "regesteKurz": "Art. 37 VGG; Art. 3 lit. d bis und Art. 21a VwVG; Art. 55 ATSG; Zulässigkeit der elektronischen Beschwerde an das BVGer im invalidenversicherungsrechtlichen Verfahren. Die Verfahrensregeln des ATSG, insbesondere Art. 55 und 56 ff., finden…",
+        "datum": "2026-05-28",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_152_V_79",
         "zitierung": "BGE 152 V 79",
         "regesteKurz": "Art. 43a Abs. 1-6 und Art. 61 lit. c ATSG; Observationsmaterial des Privatversicherers im Sozialversicherungsverfahren. Die Zulässigkeit der Observation richtet sich für den Privatversicherer nicht nach Art. 43a und 43b ATSG (E. 3.1). Im…",
@@ -1465,42 +1515,12 @@
         "gewicht": 0
       },
       {
-        "key": "bge_148_V_427",
-        "zitierung": "BGE 148 V 427",
-        "regesteKurz": "Art. 1a Abs. 1 und Art. 10 Abs. 1 und 2 EOG; Art. 1 Abs. 2 lit. b und Art. 4 Abs. 2 EOV; Art. 27 Abs. 1 und 2 ATSG; Bemessungsgrundlage der Erwerbsausfallentschädigung; Personen, die glaubhaft machen, dass sie eine Erwerbstätigkeit von…",
-        "datum": "2022-08-11",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
         "key": "bge_147_V_70",
         "zitierung": "BGE 147 V 70",
         "regesteKurz": "Art. 39 Abs. 3 AHVG; Art. 55 quater Abs. 1 Satz 2 AHVV; Rentenaufschub. Die in Art. 55 quater Abs. 1 Satz 2 AHVV statuierte Frist zur Erklärung des Rentenaufschubs ist gesetzes- und verfassungskonform (E. 3.2.3). Regeste Art. 39 al. 3…",
         "datum": "2020-12-17",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_146_V_185",
-        "zitierung": "BGE 146 V 185",
-        "regesteKurz": "Art. 34 Abs. 1 und 2 KVG; Art. 36 Abs. 2 KVV; Übernahme der Kosten von im Ausland erbrachten Leistungen aus der obligatorischen Krankenpflegeversicherung. Die Behandlung, welche in einem zeitlichen und sachlichen Zusammenhang mit einer…",
-        "datum": "2020-02-26",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_148_V_209__voll",
-        "zitierung": "Urteil 8C_432/2021 (nicht publ. in BGE 148 V 209)",
-        "regesteKurz": null,
-        "datum": "2022-01-20",
-        "leitcharakter": "routine",
-        "gericht": "bger",
         "kanton": "CH",
         "gewicht": 0
       }
@@ -1725,6 +1745,16 @@
     ],
     "42": [
       {
+        "key": "bge_152_V_217",
+        "zitierung": "BGE 152 V 217",
+        "regesteKurz": "Art. 44 ATSG in der ab 1. Januar 2022 geltenden Fassung; Anordnung eines medizinischen Gutachtens. Bei Uneinigkeit über die Anordnung eines Gutachtens hat der Versicherungsträger unter neuem Recht weiterhin eine anfechtbare…",
+        "datum": "2026-07-10",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_151_V_306__voll",
         "zitierung": "Urteil 9C_539/2024 (nicht publ. in BGE 151 V 306)",
         "regesteKurz": null,
@@ -1741,6 +1771,16 @@
         "zitierung": "BGE 151 V 258",
         "regesteKurz": "Art. 43 Abs. 1 und Art. 61 lit. c ATSG; Grundsatz der freien Beweiswürdigung; Beweiswert eines Berichts einer Psychologin. Wohl kann eine fachärztliche Beurteilung des Gesundheitszustandes und der Arbeitsfähigkeit grundsätzlich nur…",
         "datum": "2025-05-23",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 2
+      },
+      {
+        "key": "bge_149_V_218",
+        "zitierung": "BGE 149 V 218",
+        "regesteKurz": "Art. 4 ATSG; Art. 6 Abs. 1 UVG; Zahnschaden beim Beissen auf einen Stein, der sich in einem abgepackten verzehrfertigen Salat befand; Kausalzusammenhang; krankhafter Vorzustand; Gelegenheits- und Zufallsursache. Hält ein bereits…",
+        "datum": "2023-08-08",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -1767,6 +1807,26 @@
         "gewicht": 1
       },
       {
+        "key": "bge_152_V_217",
+        "zitierung": "BGE 152 V 217",
+        "regesteKurz": "Art. 44 ATSG in der ab 1. Januar 2022 geltenden Fassung; Anordnung eines medizinischen Gutachtens. Bei Uneinigkeit über die Anordnung eines Gutachtens hat der Versicherungsträger unter neuem Recht weiterhin eine anfechtbare…",
+        "datum": "2026-07-10",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_V_210",
+        "zitierung": "BGE 152 V 210",
+        "regesteKurz": "Art. 17 Abs. 1 ATSG; Rentenrevision. Wurde im Rahmen einer Rentenprüfung der gutachterlich-medizinischen Einschätzung im strukturierten Beweisverfahren nach BGE 141 V 281 die rechtliche Massgeblichkeit abgesprochen, kann der versicherten…",
+        "datum": "2026-04-30",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_152_V_79",
         "zitierung": "BGE 152 V 79",
         "regesteKurz": "Art. 43a Abs. 1-6 und Art. 61 lit. c ATSG; Observationsmaterial des Privatversicherers im Sozialversicherungsverfahren. Die Zulässigkeit der Observation richtet sich für den Privatversicherer nicht nach Art. 43a und 43b ATSG (E. 3.1). Im…",
@@ -1781,36 +1841,6 @@
         "zitierung": "BGE 151 V 219",
         "regesteKurz": "a Art. 15 Abs. 2 BVG i.V.m. Art. 12 lit. j und k BVV 2; Art. 104 f. OR; Verzugszinssatz. Ist dem Vorsorgereglement in Bezug auf die in zeitlicher Hinsicht massgebliche Höhe des Verzugszinssatzes keine Regelung zu entnehmen, gelangen die…",
         "datum": "2024-10-24",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_151_V_158",
-        "zitierung": "BGE 151 V 158",
-        "regesteKurz": "Art. 32, 41, 42, 56 und 62 KVG; Art. 90c und 99 KVV; Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit (WZW-Kriterien). Die Überprüfung der WZW-Kriterien durch den Krankenversicherer resp. die Anordnung von Massnahmen zur…",
-        "datum": "2024-10-04",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_150_V_410",
-        "zitierung": "BGE 150 V 410",
-        "regesteKurz": "Art. 16 ATSG; Art. 28a Abs. 1 IVG; Art. 26 Abs. 2, Art. 26 bis Abs. 3 und Art. 49 Abs. 1 bis IVV (in der Fassung vom 3. November 2021, in Kraft vom 1. Januar 2022 bis 31. Dezember 2023); Invalideneinkommen; Abzug vom Tabellenlohn. Die mit…",
-        "datum": "2024-07-08",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_150_V_273",
-        "zitierung": "BGE 150 V 273",
-        "regesteKurz": "Art. 25 Abs. 2 lit. a Ziff. 3, Art. 25a Abs. 1, Art. 35 Abs. 2 lit. e KVG; Art. 7 Abs. 1 lit. b, Art. 7 Abs. 2 lit. c KLV; Hauspflege. Laut BGE 145 V 161 E. 5 können Familienangehörige der versicherten Person, die bei einer zugelassenen…",
-        "datum": "2024-05-08",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -1837,6 +1867,16 @@
         "gericht": "bger",
         "kanton": "CH",
         "gewicht": 1
+      },
+      {
+        "key": "bge_152_V_217",
+        "zitierung": "BGE 152 V 217",
+        "regesteKurz": "Art. 44 ATSG in der ab 1. Januar 2022 geltenden Fassung; Anordnung eines medizinischen Gutachtens. Bei Uneinigkeit über die Anordnung eines Gutachtens hat der Versicherungsträger unter neuem Recht weiterhin eine anfechtbare…",
+        "datum": "2026-07-10",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
       },
       {
         "key": "bge_151_V_306",
@@ -1887,16 +1927,6 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
-      },
-      {
-        "key": "bge_147_V_16",
-        "zitierung": "BGE 147 V 16",
-        "regesteKurz": "a Art. 43 ATSG; Art. 18 Abs. 1 UVV in der bis am 31. Dezember 2016 gültig gewesenen Fassung; Abklärung des Anspruchs auf Hauspflegeleistungen. Art. 43 ATSG statuiert keine Rechtspflicht, eine bestimmte Methode, genau definierte Verfahren…",
-        "datum": "2020-08-28",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
       }
     ],
     "45": [
@@ -1934,6 +1964,16 @@
       }
     ],
     "49": [
+      {
+        "key": "bge_152_V_217",
+        "zitierung": "BGE 152 V 217",
+        "regesteKurz": "Art. 44 ATSG in der ab 1. Januar 2022 geltenden Fassung; Anordnung eines medizinischen Gutachtens. Bei Uneinigkeit über die Anordnung eines Gutachtens hat der Versicherungsträger unter neuem Recht weiterhin eine anfechtbare…",
+        "datum": "2026-07-10",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_152_V_40",
         "zitierung": "BGE 152 V 40",
@@ -2167,6 +2207,26 @@
     ],
     "55": [
       {
+        "key": "bge_152_V_217",
+        "zitierung": "BGE 152 V 217",
+        "regesteKurz": "Art. 44 ATSG in der ab 1. Januar 2022 geltenden Fassung; Anordnung eines medizinischen Gutachtens. Bei Uneinigkeit über die Anordnung eines Gutachtens hat der Versicherungsträger unter neuem Recht weiterhin eine anfechtbare…",
+        "datum": "2026-07-10",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
+        "key": "bge_152_V_162",
+        "zitierung": "BGE 152 V 162",
+        "regesteKurz": "Art. 37 VGG; Art. 3 lit. d bis und Art. 21a VwVG; Art. 55 ATSG; Zulässigkeit der elektronischen Beschwerde an das BVGer im invalidenversicherungsrechtlichen Verfahren. Die Verfahrensregeln des ATSG, insbesondere Art. 55 und 56 ff., finden…",
+        "datum": "2026-05-28",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_151_II_673",
         "zitierung": "BGE 151 II 673",
         "regesteKurz": "Art. 127 Abs. 3 BV; Art. 147 DBG; Art. 51 StHG; formelle Anforderungen an Revisionsgesuche; interkantonale Doppelbesteuerung; nachträgliche Aufhebung oder Änderung von Veranlagungsentscheiden; Revision oder Wiedererwägung. Ersucht eine…",
@@ -2225,19 +2285,19 @@
         "gericht": "bger",
         "kanton": "CH",
         "gewicht": 0
-      },
-      {
-        "key": "bge_147_V_79__voll",
-        "zitierung": "Urteil 9C_174/2020 (nicht publ. in BGE 147 V 79)",
-        "regesteKurz": null,
-        "datum": "2020-11-02",
-        "leitcharakter": "routine",
-        "gericht": "bger",
-        "kanton": "CH",
-        "gewicht": 0
       }
     ],
     "56": [
+      {
+        "key": "bge_152_V_162",
+        "zitierung": "BGE 152 V 162",
+        "regesteKurz": "Art. 37 VGG; Art. 3 lit. d bis und Art. 21a VwVG; Art. 55 ATSG; Zulässigkeit der elektronischen Beschwerde an das BVGer im invalidenversicherungsrechtlichen Verfahren. Die Verfahrensregeln des ATSG, insbesondere Art. 55 und 56 ff., finden…",
+        "datum": "2026-05-28",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_151_V_219",
         "zitierung": "BGE 151 V 219",
@@ -2459,20 +2519,20 @@
         "gewicht": 1
       },
       {
-        "key": "bge_152_V_79",
-        "zitierung": "BGE 152 V 79",
-        "regesteKurz": "Art. 43a Abs. 1-6 und Art. 61 lit. c ATSG; Observationsmaterial des Privatversicherers im Sozialversicherungsverfahren. Die Zulässigkeit der Observation richtet sich für den Privatversicherer nicht nach Art. 43a und 43b ATSG (E. 3.1). Im…",
-        "datum": "2026-03-27",
+        "key": "bge_152_V_246",
+        "zitierung": "BGE 152 V 246",
+        "regesteKurz": "Art. 25 Abs. 2 lit. a, Art. 32 und 33 Abs. 1 KVG; Art. 33 lit. a KVV; Ziff. 3 Anhang 1 KLV; Geschlechtsdysphorie; Gewinnung und Kryokonservierung von Spermien. Die Kryokonservierung von Spermien bei Geschlechtsdysphorie stellt keine…",
+        "datum": "2026-06-24",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 0
       },
       {
-        "key": "bge_151_V_219",
-        "zitierung": "BGE 151 V 219",
-        "regesteKurz": "a Art. 15 Abs. 2 BVG i.V.m. Art. 12 lit. j und k BVV 2; Art. 104 f. OR; Verzugszinssatz. Ist dem Vorsorgereglement in Bezug auf die in zeitlicher Hinsicht massgebliche Höhe des Verzugszinssatzes keine Regelung zu entnehmen, gelangen die…",
-        "datum": "2024-10-24",
+        "key": "bge_152_V_162",
+        "zitierung": "BGE 152 V 162",
+        "regesteKurz": "Art. 37 VGG; Art. 3 lit. d bis und Art. 21a VwVG; Art. 55 ATSG; Zulässigkeit der elektronischen Beschwerde an das BVGer im invalidenversicherungsrechtlichen Verfahren. Die Verfahrensregeln des ATSG, insbesondere Art. 55 und 56 ff., finden…",
+        "datum": "2026-05-28",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
@@ -2631,6 +2691,16 @@
     ],
     "67": [
       {
+        "key": "bge_152_V_162",
+        "zitierung": "BGE 152 V 162",
+        "regesteKurz": "Art. 37 VGG; Art. 3 lit. d bis und Art. 21a VwVG; Art. 55 ATSG; Zulässigkeit der elektronischen Beschwerde an das BVGer im invalidenversicherungsrechtlichen Verfahren. Die Verfahrensregeln des ATSG, insbesondere Art. 55 und 56 ff., finden…",
+        "datum": "2026-05-28",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
+      {
         "key": "bge_146_V_129",
         "zitierung": "BGE 146 V 129",
         "regesteKurz": "Art. 70 Abs. 2 ATSG; Vorleistungspflicht; Gesetzeslücke. In Ergänzung von Art. 70 Abs. 2 ATSG ist die Invalidenversicherung vorleistungspflichtig für Hilfsmittel, deren Übernahme durch die Invaliden- oder Unfallversicherung umstritten (und…",
@@ -2642,6 +2712,16 @@
       }
     ],
     "68": [
+      {
+        "key": "bge_152_V_193",
+        "zitierung": "BGE 152 V 193",
+        "regesteKurz": "Art. 20 Abs. 2 und 3 UVG; Art. 32 Abs. 1 UVV; Komplementärrente; Festsetzung der Komplementärrente beim erstmaligen Zusammentreffen mit einer Invalidenrente. Wird mit der Rente der Invalidenversicherung nicht nur die Erwerbsunfähigkeit in…",
+        "datum": "2026-04-08",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
+      },
       {
         "key": "bge_151_V_198",
         "zitierung": "BGE 151 V 198",
@@ -2675,6 +2755,16 @@
     ],
     "69": [
       {
+        "key": "bge_149_V_129",
+        "zitierung": "BGE 149 V 129",
+        "regesteKurz": "Art. 20 Abs. 2 UVG; Art. 69 Abs. 2 ATSG; Komplementärrente; Anrechnung von Anwaltskosten. Das Komplementärrentensystem der Unfallversicherung geht der Überentschädigungsregel des Art. 69 Abs. 2 ATSG vor. Im Unterschied zu Letzterer lässt…",
+        "datum": "2023-03-27",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 1
+      },
+      {
         "key": "bge_148_V_28",
         "zitierung": "BGE 148 V 28",
         "regesteKurz": "Art. 10 Abs. 3 UVG (in der seit 1. Januar 2017 geltenden Fassung); Art. 18 Abs. 2 lit. b UVV (in der seit 1. Januar 2017 geltenden Fassung); Hilfe und Pflege zu Hause; Verhältnis des Beitrags des Versicherers an nichtmedizinische Hilfe zu…",
@@ -2693,6 +2783,16 @@
         "gericht": "bge",
         "kanton": "CH",
         "gewicht": 1
+      },
+      {
+        "key": "bge_152_V_193",
+        "zitierung": "BGE 152 V 193",
+        "regesteKurz": "Art. 20 Abs. 2 und 3 UVG; Art. 32 Abs. 1 UVV; Komplementärrente; Festsetzung der Komplementärrente beim erstmaligen Zusammentreffen mit einer Invalidenrente. Wird mit der Rente der Invalidenversicherung nicht nur die Erwerbsunfähigkeit in…",
+        "datum": "2026-04-08",
+        "leitcharakter": "leitentscheid",
+        "gericht": "bge",
+        "kanton": "CH",
+        "gewicht": 0
       },
       {
         "key": "bge_151_V_1",
@@ -2715,16 +2815,6 @@
         "gewicht": 0
       },
       {
-        "key": "bge_149_V_129",
-        "zitierung": "BGE 149 V 129",
-        "regesteKurz": "Art. 20 Abs. 2 UVG; Art. 69 Abs. 2 ATSG; Komplementärrente; Anrechnung von Anwaltskosten. Das Komplementärrentensystem der Unfallversicherung geht der Überentschädigungsregel des Art. 69 Abs. 2 ATSG vor. Im Unterschied zu Letzterer lässt…",
-        "datum": "2023-03-27",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
         "key": "bge_148_V_419",
         "zitierung": "BGE 148 V 419",
         "regesteKurz": "Art. 16 ATSG; Art. 18 Abs. 2 UVG; Art. 28 Abs. 4 UVV; Anwendungsfall von Art. 28 Abs. 4 UVV; Verhältnis zum Abzug vom Tabellenlohn wegen des Alters. Bei Anwendungsfällen von Art. 28 Abs. 4 UVV fällt ein Abzug zufolge fortgeschrittenen…",
@@ -2739,16 +2829,6 @@
         "zitierung": "BGE 148 V 286",
         "regesteKurz": "Art. 5 und 15 UVG; Art. 24 Abs. 2 und Art. 138 UVV; Anpassung des versicherten Verdienstes bei verzögertem Rentenbeginn in der freiwilligen Versicherung. Der erhebliche und langandauernde Unterschied zwischen dem im Unfallzeitpunkt…",
         "datum": "2022-05-04",
-        "leitcharakter": "leitentscheid",
-        "gericht": "bge",
-        "kanton": "CH",
-        "gewicht": 0
-      },
-      {
-        "key": "bge_147_V_55",
-        "zitierung": "BGE 147 V 55",
-        "regesteKurz": "Art. 51 Abs. 2 UVV; Anmeldung bei einer anderen Sozialversicherung. Die Aufforderung zur Anmeldung bei einer anderen, möglicherweise leistungspflichtigen Sozialversicherung ist nicht bloss einmalig und auch nicht nur vor der erstmaligen…",
-        "datum": "2020-08-26",
         "leitcharakter": "leitentscheid",
         "gericht": "bge",
         "kanton": "CH",
