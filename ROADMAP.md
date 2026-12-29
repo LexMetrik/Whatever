@@ -143,14 +143,14 @@ E3·W
 - Go David 5.10.: CI: Dauer-Wackler an der Wurzel (git 3fd5db8f9:bibliothek/betrieb/e2e-fang-historie-2026-10-05/), leser-kopf-cls-s3 hängt an Fedlex, Läufer-Kontingent
 - Go David 7.10.: Leser-Logik (162 .ts unter src/pages|components, ~22k Zeilen) nach src/lib/leser, danach Lint-Grenze — §3
 - 7.10./10.10.: §5 vs. Ist (ingest.ts liest public/*.json in die DB, STRUKTUR legt es offen); Einzelentscheide (300 MB) als Release-Artefakt; wartet auf David: scripts/archiv/ (9 Skripte) löschen
-- 25.12.: wartet auf David: #1441 (Lizenz-Ausnahme). Landbar nach Wartefrist: #1458 ab 27.12.2026 12:00 UTC, #1464 ab 31.12.2026 05:15 UTC. Offen: #1352 (JETZT 3), #1315 (JETZT 1)
+- 29.12.: #1441 (Lizenz) und #1458 seit 26.12. geschlossen, Lizenz-Frage bleibt bei David; #1464 landbar ab 31.12.2026 05:15 UTC, ruht; offen #1352 (JETZT 3)
 - 25.12.: Routinen aus; Playwright ≥1.61, dann Pin ubuntu-24.04 lösen (FB O-85), axe 4.14 (O-86) — ci.yml
 - 26.12.: Materialien-Bot: erster Nachzug #1505 gelandet, Zähler von Hand (FB B-96), Drift-Probe sieht Neupublikationen nicht (B-97); Takt Mo 02:43 UTC; offen #1337
 - 25.12.: Registerdatei erzwingt serielle Landung quittierter PRs (je ≈ 25 min); korpus-werkstatt verlangt n/a-Trailer, den das Tor nie grün macht (normtext.md:176, SKILL.md:287) — FB S-45
 - 25./26.12.: Prozess-Funde: Lande-Sperre verwaist bei Neustart; fb-konflikt.py setzt gelöschte FB-Zeilen wieder ein — Skill lehren
 - 26.12. wartet auf David: Wochenlauf nennt der Quelle eine private Adresse als Client-Namen; Empfehlung neutrale Kennung — FB S-50
 - 29.12.: bger.ch weist Regeste-Abrufe ab (403); David «nein» zur Anfrage ans Gericht (ENTSCHEIDE); kein neuer BGE — FB U-43
-- 29.12.: Bot-PR #1524 (Fedlex-Frische 28.12.) rot: Merge-Schutz ohne Verdikt, landet nicht von selbst — `fedlex-frische.yml`
+- 29.12.: Bot-Alarme offen, nicht behoben: #1526 Normen-Monitor rot (`check:fedlex-versionen`), #1525 Re-Pin zemis_v von Hand, #1524 blockiert, #1527 Perf-Nacht, #1528 Wächter; #1337: 77 Termine
 E4
 - David 21.9./7.10.: Impressum/Datenschutz erst vor Live-Gang (FB S-01); Staatsverträge SR 0.* (3186, 28 gepinnt) bis dahin Link auf Fedlex; Vercel Hobby nur nicht-kommerziell ⇒ Planwahl vor Live-Gang
 ```
