@@ -65,6 +65,10 @@ deutscher Fassung, ~2150 (David 7.10.).
 E0, vor JETZT. `check:verfall` läuft nicht in der PR-Prüfung; ein verfallener Termin färbt lokal `npm run check` und
 den Bot-Lauf vom 4.1. rot (Normen-Monitor: nur Warnung). Darum alles bis und mit 1.1. vor dem 4.1. nachführen.
 
+**Bau angehalten 29.12.** (David «stop», ENTSCHEIDE). Nichts unten ist erledigt; ohne neuen Start bleiben ab 1.1. die
+Werte in #1509 auf Stand 2026, 59 Erlasse auf alter Fassung (Hinweis im Leser, #1516), PatV/VGV ohne Aufhebung, die
+Fusionen fehlen; Bot-Lauf 4.1. rot. #1464 (vite) offen, #1522 ruht mit Label.
+
 - **bis 31.12.** (rot ab 1.1.): GR Honorarverordnung (FB RV-120), BE EAV, TI LTORF — Nachfolgefassungen vorher klären, landen ab 1.1.; gebaut und geprüft: Entwurf #1509.
 - **1.1.** (nie vorher landen: künftiges Recht; rot ab 2.1.): 59 Pins mit neuer Fassung; Aufhebung PatV/VGV (auch in `aufhebungen.ts`), Nachfolger cc/2026/291, cc/2026/358, V-08;
   TI Grundbuchgebühr 12/15 ‰ statt 11/13 ‰ (BU 2026, 281); Mindestlöhne, Handelsregister-Gebühren, Emissionsabgabe,
@@ -145,7 +149,8 @@ E3·W
 - 25.12.: Registerdatei erzwingt serielle Landung quittierter PRs (je ≈ 25 min); korpus-werkstatt verlangt n/a-Trailer, den das Tor nie grün macht (normtext.md:176, SKILL.md:287) — FB S-45
 - 25./26.12.: Prozess-Funde: Lande-Sperre verwaist bei Neustart; fb-konflikt.py setzt gelöschte FB-Zeilen wieder ein — Skill lehren
 - 26.12. wartet auf David: Wochenlauf nennt der Quelle eine private Adresse als Client-Namen; Empfehlung neutrale Kennung — FB S-50
-- 26.12. wartet auf David: bger.ch weist Regeste-Abrufe des Wochenlaufs ab (403); Zugang beim Gericht anfragen? Bis dahin kein neuer BGE — FB U-43
+- 29.12.: bger.ch weist Regeste-Abrufe ab (403); David «nein» zur Anfrage ans Gericht (ENTSCHEIDE); kein neuer BGE — FB U-43
+- 29.12.: Bot-PR #1524 (Fedlex-Frische 28.12.) rot: Merge-Schutz ohne Verdikt, landet nicht von selbst — `fedlex-frische.yml`
 E4
 - David 21.9./7.10.: Impressum/Datenschutz erst vor Live-Gang (FB S-01); Staatsverträge SR 0.* (3186, 28 gepinnt) bis dahin Link auf Fedlex; Vercel Hobby nur nicht-kommerziell ⇒ Planwahl vor Live-Gang
 ```
