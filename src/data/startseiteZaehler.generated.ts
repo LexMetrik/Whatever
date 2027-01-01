@@ -280,8 +280,8 @@ export const STARTSEITE_ZAEHLER: StartseiteZaehler = {
   "vorlagen": 26,
   "standGesetze": "2026-12-24",
   "standRechtsprechung": "2026-12-26",
-  "standMaterialien": "2026-12-25",
+  "standMaterialien": "2027-01-01",
   "juengsterGesetzStand": "2026-12-18",
   "juengsterEntscheid": "2026-10-30",
-  "juengsteMaterialie": "2026-12-25"
+  "juengsteMaterialie": "2027-01-01"
 };
